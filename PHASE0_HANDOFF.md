@@ -659,3 +659,17 @@ INDEX §172 and research-note §15 add a source/history trace of the legacy “S
 - Do not revert the Philosophical default or add Mind Aspect veto authority from this observation. No defect ID, runtime change or policy decision is made.
 
 Next: keep tracing the existing Sentence Code owner/schema and consumers in NEX v5.0. For each candidate, distinguish a prompt/register classifier from a semantic operation representation, and prove the actual caller-to-consumer edge. Gate 0 remains pending; Phase 1 remains unauthorized.
+
+
+## Continuity checkpoint — active chat sentence readers and ordering (28 November 2026)
+
+INDEX §173 and research-note §16 map the current /api/chat route more precisely.
+
+- QueryRouter: INSIDE/OUTSIDE retrieval and possible register hint.
+- ExecutiveControl: register classifier, but current route deliberately hardcodes Philosophical by default (29 May experiment).
+- `_is_instruction_query`: VoiceEngine substrate-branch bypass only.
+- Stage-B ToolCaller: raw-sentence selection of the bounded capability; the selected ToolRegistry action executes before the Technical thin-belief response gate.
+- The thirteen Mind Aspect/faculty blocks are composed later for the normal voice prompt. They do not reach ToolCaller on this path and do not acquire action authority.
+- PR #459 and #460 characterize two consequences at fixture level: a pure capability can execute before chat refusal, and one unique belief can contribute two tier-marker entries. Neither establishes host frequency or a defect verdict.
+
+The existing Sentence Code owner/schema and full producer/consumer path remain UNKNOWN. Do not infer it from register, retrieval, instruction-bypass, ThoughtPacket, ToolResult or RDO obligation types. Preserve the Tibetan Mind Map's descriptive-only role and the separation of interpretation, operation representation, capability validation, approval, execution and verification. No runtime change or Gate 0/Phase 1 status change.
