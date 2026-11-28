@@ -6300,3 +6300,48 @@ The full-route fixture passed: one distinct belief contributed two tier-labelled
 **Disposition:** component and route characterization passed. No defect ID assigned pending review of the intended meaning of the two-entry threshold and whether distinct evidence identity is required. Host occurrence remains UNKNOWN. No runtime retrieval, prompt, threshold, selector, schema or authority changed.
 
 **Source anchors:** `theory_x/stage4_membrane/router.py:23-78`; `theory_x/stage3_world_model/retrieval.py`; `theory_x/stage_capability/tools.py` (`_beliefs_query`); `gui/server.py` (normal retrieval, Stage-B call and gap gate); `tests/test_membrane.py`; PR #460; workflow `46187314674`.
+
+
+## §171 — Expanded Sentience 5.5 comparison: action components are not a verified sentence-to-actuator chain (28 November 2026)
+
+**Separate repository:** `kron777/Sentience_5.5`, inspected at main `1767acf1fdb321d046261eb3c3059084c85fc0c8`. This is not the NEX v5.0 repository. `Sentience_5.5/NEX_REVIEW.md` explicitly scopes its review to that repository and warns against transferring its findings or files into `Nex_v5.0`; that review itself names the older snapshot `61adb34`, so the present comparison is independently source-read at the current main commit above.
+
+### What the current Sentience 5.5 source actually contains
+
+The initial comparison of Voice_Interaction_Node, Action_Execution_Node and Integration_Node was too narrow. The repository also contains Cognitive_Reasoning_Node, Cognitive_Control_Node, Behavior_Execution_Node, Control_Node, Hardware_Interface_Node and Interaction_Interface_Node. Their existence gives several structured action-shaped surfaces, but the inspected call paths remain separate:
+
+- **Voice intake:** `VoiceInteractionNode.submit_command(str)` queues a raw string. `_generate_response()` inserts that string into an LLM prompt and returns text. This path does not construct an operation object or dispatch to the action components.
+- **Cognitive reasoning:** `CognitiveReasoningNode` ingests message/JSON-shaped state, builds a dictionary for its LLM request and reads returned fields such as `decision_type`, `action`, rationale, confidence and factors. `_async_perform_reasoning()` returns a tuple. The inspected `perform_reasoning()` merely schedules that coroutine; it does not retain/await the result or publish it in that wrapper. Whether another uninspected integration path consumes it remains UNKNOWN.
+- **Cognitive control:** `CognitiveControlNode.evaluate(directive: dict)` performs deterministic risk scoring, may consult an advisory stub, records an approval boolean and returns it. No call from the inspected BehaviorExecutionNode into this evaluator was found.
+- **Behavior execution:** `BehaviorExecutionNode.receive_state()` accepts dictionaries by state name. Its periodic cycle asks an LLM for action fields and `_apply_action()` writes an `executed` note to its SQLite behavior log. The inspected method does not invoke HardwareInterfaceNode or a physical actuator.
+- **Hardware interface:** `HardwareInterfaceNode.actuator_callback()` accepts JSON, queues a dictionary, and `_execute_command()` checks local rate/state thresholds. Its purported execution step is explicitly `asyncio.sleep(0.01)` labelled a hardware-latency placeholder, after which it emits `status: executed`. No physical device driver call is present in that method.
+- **Separate control and interaction paths:** `ControlNode` turns integration/motivation/adaptation updates into a JSON `/control_output` message. `InteractionInterfaceNode` converts incoming action labels to canned response strings; for `execute_task` it reports `task_execution_started`, not task completion. Neither inspected component establishes the missing voice-to-validated-operation-to-actuator join.
+- **Additional action sketches:** `ActionExecutionNode.execute_action(dict)` is a separate path whose `_perform_action()` randomly simulates success. `The_Central_Column.py` defines a generic `Signal(origin, content, context)` and node broadcast/synthesis loop, but the inspected notebook source does not join VoiceInteractionNode to a verified actuator.
+
+The repository's ROS launch file declares several similarly named services, but a launch declaration is not proof that message/topic wiring, package installation, live service activation or physical hardware behavior works. The checked class methods expose different state and command contracts. No live ROS graph, robot, external endpoint or hardware was exercised.
+
+### Test boundary
+
+The current tracked Sentience 5.5 test directory contains seven focused tests: judgement rationale, idle behavior, unauthenticated binds, calibrated abstention, no code execution from crawled content, doctrine/implementation correspondence, and credential-harvesting prevention. These are useful safeguards, but the inspected suite does not demonstrate a full test that starts with a human voice sentence, produces a typed operation, traverses approval/capability validation, reaches a real actuator, and verifies its physical outcome.
+
+### Architectural conclusion
+
+Sentience 5.5 contains more action-oriented scaffolding than the first three-file comparison showed. It still does not establish the target integrated pathway. The current evidence is a set of separate raw-text, LLM-shaped dictionary, decision-boolean, action-log, simulated-hardware and canned-interaction interfaces. These should be treated as historical/design material, not transplanted into NEX as a ready-made executor.
+
+This comparison reinforces, rather than changes, NEX's separation:
+1. cognitive interpretation by existing Mind Aspects;
+2. a typed representation of the user's intended operation (the existing Sentence Code owner/schema remains UNKNOWN);
+3. type/schema and capability validation;
+4. approval by the appropriate authority, if required;
+5. execution;
+6. post-execution verification of the actual effect.
+
+The Tibetan Mind Map remains descriptive only. No Mind Aspect may gain gate, score, block, veto or execution-approval authority by virtue of its map position.
+
+**Disposition:** expanded comparative source trace only. No NEX defect ID, no Sentience 5.5 remediation, no new runtime framework, no runtime code/test/flag/schema change, and no Gate 0 or Phase 1 decision. Do not infer live behavior from source, test names or launch declarations.
+
+**Source anchors:** Sentience 5.5 `Voice_Interaction_Node.py:151-160`; `Cognitive_Reasoning_Node.py:58-75,145-205,418-481`; `Cognitive_Control_Node.py:60-135`; `Behavior_Execution_Node.py:131-257`; `Control_Node.py:125-168`; `Hardware_Interface_Node.py:66-175`; `Action_Execution_Node.py:90-175`; `Integration_Node.py`; `Interaction_Interface_Node.py:51-90`; `The_Central_Column.py`; `sentience.xml`; `tests/test_check*.py`. Snapshot: `1767acf1fdb321d046261eb3c3059084c85fc0c8`.
+
+### Next bounded study
+
+Return to NEX v5.0 only. Search the existing Sentence Code representation by tracing actual producers and consumers from the source tree and authoritative project material, not by inventing a new name or class. Then select one sentence and prove each transition independently. The first fixture should terminate at a pure/read-only capability and verify its result. If the owner/schema or intended contract cannot be located, leave it UNKNOWN and record precisely which search surfaces were covered.
