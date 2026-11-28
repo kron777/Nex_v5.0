@@ -6434,3 +6434,43 @@ The missing representation is therefore still the same unresolved wire: the exis
 **Disposition:** source-order clarification only. No defect ID, no runtime or prompt change, no classifier reactivation, and no new framework. The Tibetan Mind Map remains descriptive only; Mind Aspects remain interpretive/context contributors, never action gates or vetoes. Gate 0 remains pending founder review; Phase 1 remains unauthorized.
 
 **Source anchors:** `gui/server.py:1485-1590,1912-1965,2048-2065,2193-2215,2335-2525`; `theory_x/stage4_membrane/router.py:1-111`; `theory_x/stage_capability/tool_caller.py:1-113`; `theory_x/stage_capability/tools.py:1-265`; `theory_x/executive_control.py`; PR #459/workflow `46186063413`; PR #460/workflow `46187314674`.
+
+
+## §174 — Sister-repository opcode research is an output grammar, not a user-sentence operation compiler (28 November 2026)
+
+**Separate research repository:** `kron777/Nex_v5.0_research`, main snapshot `b9ca75d8076d09b9facd338fb7801932d986b3d3`. The repository README describes it as a decipherment corpus for NEX5 output, with a method of structural form classification, distributional analysis, source/target mapping, falsifiable predictions and verification. Its discipline explicitly says to decrypt before modifying and not to engineer NEX runtime until the protocol has been mapped in NEX-native grammar.
+
+### What the recovered opcode material actually describes
+
+- `A5_sentence_skeletons.txt` is headed “fountain_insight stripped to function words”; it inventories 238 recurring skeletons extracted from Fountain-generated text. For example, “the _ between _” and “how to _ while _”. These are descriptive output-form regularities, not an incoming request schema.
+- `nex5_opcode_verification.txt` states its hypothesis as metaphor templates being signatures for cognitive operations. It tests five observed Fountain output templates—SENSE_OBS/OBSERVE, ABSTRACT_NOMINAL/INTROSPECT, SIMILE, DIALECTICAL/HOLD_CONTRADICTION and QUESTION/UNRESOLVE—against prior sense events or recent Fountain context. Its observations concern when those generated forms appear, not how an incoming user sentence becomes a machine operation.
+- The current NEX source `decryption/classifier.py` is unambiguous in its module contract: “Template and register classifier for fountain output.” `classify_text(text)` returns an eight-category template for one Fountain output; `register_from_template()` maps it to observer/action/question/unknown buckets.
+- The surrounding `decryption/` package is an external-style probe/analysis harness. Its README says it characterizes behavior and does not drive the live fire loop. `probe_runner.py` waits for a new `fountain_insight` belief, classifies that generated text and records the result; `atlas_builder.py` aggregates output-template distributions by the experimental input conditions. The experimental conditions describe mode, sense pattern, prior context, prompt framing and foundation type. They do not define a typed imperative action.
+- `Phase1_ACTION_decryption.txt` scans 205 historical NEX chat responses: 69 contain first-person action-verb markers. Its own conclusion says 93% are reactive to direct user queries, 7% indirect, and none self-initiated. The dominant clusters are declarations and negations (“I am”, “I don't”), with one commitment and one enactive example. It also says the eight historical Fountain fires labelled ACTION are false positives under the inspected classifier.
+- The old `ACTION` label is therefore especially easy to misread. In this corpus it classifies NEX's own linguistic output—mostly identity/capability claims—not the user's requested operation and not evidence that an actuator was invoked.
+- `Phase2_UNRESOLVE_subopcodes.txt` calls one sub-phase ACTION_PROPOSAL. It is a four-fire segment of an internally generated question episode (for example, “Why don't I check…?”). The report says no user messages occurred during the 2.5-hour episode and classifies UNRESOLVE as an episodic-arc opcode. ACTION_PROPOSAL is a descriptive sub-opcode of that internal linguistic arc, not a permission object, tool request or execution record.
+- `Phase2_TRANSLATE_note.txt` says TRANSLATE is not a separate classifier category; it was a theoretical label for source-to-target mapping already observed in SIMILE. That mapping is metaphor/meaning translation inside generated language, not natural-language-to-machine-code compilation.
+
+### What this contributes—and what it does not
+
+This is a substantive prior-art layer for NEX's *native output grammar*: the repository contains an empirical vocabulary for generated thought-form, recurring sentence skeletons, output templates, sub-opcode patterns and correlations with the conditions under which Fountain fires.
+
+It does **not** locate the target input-side contract. The inspected artifacts do not specify a canonical incoming-sentence AST/IR, argument schema, operation identity, capability/precondition representation, approval state, execution binding or verified result. The user-side request is a corpus stimulus or a condition label, not a parsed typed operation. No inspected artifact demonstrates that a user sentence passes through Mind Aspect interpretation into a Sentence Code object and then into the Recursive Extrapolator or Stage-B capability interface.
+
+The distinction is now:
+
+1. **Input semantics:** what the person is asking NEX to understand or do.
+2. **Mind Aspect interpretation:** existing cognitive/affective readings that may inform understanding and response.
+3. **Output grammar:** the researched opcode/skeleton structures NEX may use when generating its own text or Fountain thoughts.
+4. **Typed operation representation:** the still-unlocated object that would represent a specific requested machine operation.
+5. **Capability validation / approval / execution / verification:** separate downstream transitions, not supplied by an output opcode label.
+
+The Tibetan Mind Map stays descriptive only. No Mind Aspect may gate, score, block, veto or approve an operation based on its map position. Output grammar can contribute interpretive context; it must not silently become action authority.
+
+**Disposition:** read-only cross-repository research. The opcode material is recognized as valuable output-grammar prior art, but it is not adopted as the missing Sentence Code and is not transplanted into NEX. No NEX defect ID, no runtime or test change, no database/flag/schema change, and no Gate 0/Phase 1 authority change.
+
+**Source anchors:** sister repo main `b9ca75d8076d09b9facd338fb7801932d986b3d3`: `README.md`, `A5_sentence_skeletons.txt`, `nex5_opcode_verification.txt`, `Phase1_ACTION_decryption.txt`, `Phase2_UNRESOLVE_subopcodes.txt`, `Phase2_TRANSLATE_note.txt`, `Phase2_SYNTHESIS.txt`; NEX main `18c8f06171e1de35c3210831a49b63d0e2487af0`: `decryption/README.md`, `decryption/classifier.py`, `decryption/probe_runner.py`, `decryption/atlas_builder.py`, `theory_x/stage_capability/tool_caller.py`, `gui/server.py`.
+
+### Next research move
+
+Continue source discovery only on the NEX input side. Locate the earliest actual consumer of the human sentence beyond the chat prompt, and test any candidate representation for directionality: does it classify or shape NEX's generated text, or does it encode the user's requested task? Then verify its producer, schema, callers and first downstream consumer. Keep UNKNOWN where no owner or contract is established. Do not relabel the output opcode taxonomy as an action IR or create a competing representation to fill the gap.
