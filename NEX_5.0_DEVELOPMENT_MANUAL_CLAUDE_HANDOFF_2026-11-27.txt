@@ -6583,3 +6583,50 @@ However, its object is an **engineering objective**, not an **operation the runt
 ### Next study
 
 Keep the two contracts distinct. For RDO, continue evaluating whether its supplied development intent and seed obligations are preserved and reviewed correctly. For runtime Sentence Code, search for its actual producer, schema and consumer in NEX source or authoritative design artifacts. A valid candidate must encode an operational request—not merely an engineering work package—and must carry provenance through capability validation, any required approval, execution and verification.
+
+
+## §177 — Mainline Stage-B tests cover three bounded tools; the only GUI tool fixture uses probe bypass (28 November 2026)
+
+**Source snapshot:** NEX main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Test files re-read directly: `tests/test_tools.py` (40 test methods) and `tests/test_gui.py` (11 test methods).
+
+### Component-level contract coverage
+
+`tests/test_tools.py` confirms `ToolRegistry.available()` lists exactly three capability names: `web_fetch`, `python_exec` and `beliefs_query`. Its 40 test methods cover:
+- bounded arithmetic interpretation and rejection of imports, dynamic import, file access, query-as-code, assignment/loops and excessive exponent/complexity;
+- HTTP GET allowlist, credential and scheme rejection, redirect suppression and supported CoinGecko target parsing;
+- read-only belief lookup's missing-reader failure and ToolResult shape;
+- ToolCaller keyword/URL selection, unsupported-target non-selection and safe tool-argument construction;
+- a direct component trace of `calculate 15 * 37` through ToolCaller → ToolRegistry → ToolResult → formatted response-context text, plus rejection of an import-injection sentence.
+
+The calculation trace in `test_calculation_sentence_traces_through_registry` directly invokes the caller and registry in the test. It does **not** send a Flask `/api/chat` request. It verifies the bounded expression returns `555` and that the result can be formatted into a prompt block.
+
+### Mainline GUI route coverage
+
+`tests/test_gui.py` contains 11 test methods. Its `test_chat_calculation_uses_safe_tool_wire` is the current-main Flask route fixture: it wires a real ToolCaller and ToolRegistry into isolated AppState, POSTs `/api/chat` with `calculate 15 * 37`, captures the mocked voice request and checks `tool_used == python_exec` plus `Result: 555` in the prompt.
+
+Important qualification: this route fixture explicitly sends `is_probe=True`. It proves the successful calculation wire through the route and into the mocked voice prompt on the probe path; it does not characterize the ordinary non-probe Technical thin-belief refusal branch. That missing route ordering is what draft PR #459 separately characterizes.
+
+### What these tests do not demonstrate
+
+Neither current test file contains a test that:
+- converts arbitrary user language into a general typed operation object;
+- uses Mind Aspect output or a mind-map node as a capability input;
+- connects the current Stage-B tools to an actuator, shell, filesystem-write or other state-changing capability;
+- performs a separate approval step for an operation;
+- records and independently verifies an external or physical side effect.
+
+This is consistent with current source: the registered tool surface remains three bounded capabilities, and the Stage-B caller receives the raw sentence. The tests support the narrow implementation claim; they do not establish the broader Sentence Code → capability → approval → execution → verification pathway.
+
+### Related test-only candidates outside current main
+
+- PR #459 (draft) adds the non-probe Technical route fixture for successful arithmetic followed by gap refusal; exact-head workflow `46186063413` passed 3,078 passed, 7 skipped, 86 subtests.
+- PR #460 (draft) adds component and full-route characterization that the same unique belief can appear through OUTSIDE RAG and `beliefs_query`; exact-head workflow `46187314674` passed 3,079 passed, 7 skipped, 86 subtests.
+- Both remain test-only proposals against the same main snapshot. They do not change runtime behavior or resolve the intended evidence-count contract.
+
+**Disposition:** coverage inventory and evidence-scope clarification only. No defect ID assigned; no test or runtime code changed. No new operation representation or authority is inferred. The Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive only.
+
+**Source anchors:** `tests/test_tools.py:20-277` (40 methods; ToolRegistry and ToolCaller); `tests/test_gui.py:128-153` (probe-bypass route fixture); `theory_x/stage_capability/tool_caller.py:50-113`; `theory_x/stage_capability/tools.py:1-265`; `gui/server.py:1912-1965,2048-2065`; PR #459/workflow `46186063413`; PR #460/workflow `46187314674`.
+
+### Next bounded study
+
+Keep the current three-tool surface unchanged until authority permits more. Continue locating the existing Sentence Code producer/schema and its callers. For any candidate, add a fixture that proves the type is constructed from the user's intended task, reaches the appropriate capability, and remains separate from prompt text, output grammar, engineering obligations and response-grounding counts. Any future state-changing or embodied tool must have its own capability/approval/execution/verification boundary; do not add it as a side effect of this Phase 0 study.
