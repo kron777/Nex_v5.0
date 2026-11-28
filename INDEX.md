@@ -6531,3 +6531,55 @@ The current NEX Stage-B ToolCaller remains a separate raw-sentence-to-three-capa
 ### Next probe
 
 Continue looking for the *producer and consumer* of the input-side Sentence Code contract in the active NEX repository and its authoritative design material. A candidate must carry the user's intended operation, not just a label describing NEX's next generated utterance. Trace one real or fixture sentence through the same object into a capability boundary, then separately prove validation, any required approval, execution and outcome verification.
+
+
+## §176 — RDO objective.v1 is the existing typed engineering-intake path, not runtime Sentence Code (28 November 2026)
+
+**Current source snapshot:** NEX main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Relevant source: `rdo/schemas/objective.v1.schema.json`, `rdo_adapters/objective_intake.py`, `rdo/OBJECTIVE_INTAKE.md`, `rdo/orchestrator.py`, `rdo/extrapolator.py`.
+
+### It is a genuine typed input contract
+
+RDO's `rdo.objective.v1` contract is provider-neutral and preserves both:
+- `original_text`: the original submitted request;
+- `intent`: the submitted interpretation of that request.
+
+It also requires an objective ID/revision, caller-attributed owner and source, scope/affected paths, constraints, exclusions, assumptions, acceptance criteria, **1–200 structured seed obligations**, typed relationships, bounded reconciliation signatures and a maximum expansion depth of 0–4.
+
+This is a real typed representation of a *development objective*. It is not merely a prompt string. The schema and validator reject unknown properties, and the adapter validates portable IDs/paths, duplicate JSON keys, exact seed shapes and relationship references. `original_text` and `intent` are accepted as separate caller-supplied fields; the inspected adapter does not derive a typed operation by parsing the original sentence. The initial seed obligations and relationships are already structured input.
+
+### What the Recursive Extrapolator does with it
+
+The intake adapter validates and retains the objective revision, converts its supplied seeds into RDO `Obligation` objects, and invokes the deterministic cycle driver. `rdo/extrapolator.py::expand()` consumes a list of those typed engineering obligations, applies generic engineering decomposition rules, reconciles against the selected repository snapshot, converges compatible obligations and records a bounded frontier. The output is an obligation/dependency graph and proposed development work packages.
+
+That is precisely the RDO role: discover and organise the development work hidden inside an engineering idea. It is not a natural-language runtime command compiler, robotic action planner or runtime executor. `gui/server.py` has no inspected call to `rdo_adapters.objective_intake`; the chat-to-RDO intake wire remains absent in this source snapshot.
+
+### The authority boundary is deliberately explicit
+
+- The validator says the input accepts only source/proposal fields. Reconciliation outcomes, evidence claims, approval flags and arbitrary execution instructions are excluded.
+- Seed confidence is only `stated` or `inferred`; measured evidence cannot be asserted by the proposer.
+- RDO context items derived from intent, scope, constraints and acceptance criteria begin unmapped and review-required. The current cycle marks execution readiness blocked while such context remains unmapped.
+- The objective-intake document explicitly says work-package eligibility is advisory and the intake does not approve or execute work. Stage-7 handoff review remains a distinct human authority boundary.
+- A reviewed-seed lineage can retain a separate proposal/review event. That is review provenance for engineering seed selection, not permission to execute a NEX runtime operation.
+
+### How this relates to the target pathway
+
+RDO provides a useful example of how to preserve a human's original wording alongside a typed, attributed interpretation and a decomposable obligation graph. It can inform principles for provenance, constraints, acceptance criteria, explicit unknowns and bounded extrapolation.
+
+However, its object is an **engineering objective**, not an **operation the runtime should perform**. The two may share representation techniques, but their semantics and authority differ. Reusing RDO directly as the missing Sentence Code would conflate development planning with runtime action.
+
+| Question | RDO objective.v1 | Runtime Sentence Code target |
+|---|---|---|
+| What is represented? | Work to develop in a repository | What NEX is being asked to do in its operating environment |
+| Who supplies typed semantics? | Caller supplies `intent`, seeds and relationships | Not yet located; producer/schema UNKNOWN |
+| What does extrapolation produce? | Engineering obligations and work packages | Not yet demonstrated; must not be assumed to be work packages |
+| What validates it? | Schema, source/proposal validation, repository reconciliation | Would need type/schema and capability validation |
+| What permits action? | Advisory work-package/handoff review only | Separate runtime approval policy, where required |
+| What proves completion? | Separate evidence and review/handoff records | Post-execution verification of the actual runtime effect |
+
+**Disposition:** RDO objective.v1 is acknowledged as a mature, typed, provider-neutral engineering-intake mechanism and a useful design precedent. It is not adopted as NEX's runtime Sentence Code. No new wire, defect ID, RDO change, runtime change or authority change is made.
+
+**Source anchors:** `rdo/schemas/objective.v1.schema.json`; `rdo_adapters/objective_intake.py:1-30,118-228,230-310`; `rdo/OBJECTIVE_INTAKE.md`; `rdo/orchestrator.py:1-95`; `rdo/extrapolator.py:1-35,86-165`; `gui/server.py` chat route; PR #447 evidence branch. Main snapshot `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+
+### Next study
+
+Keep the two contracts distinct. For RDO, continue evaluating whether its supplied development intent and seed obligations are preserved and reviewed correctly. For runtime Sentence Code, search for its actual producer, schema and consumer in NEX source or authoritative design artifacts. A valid candidate must encode an operational request—not merely an engineering work package—and must carry provenance through capability validation, any required approval, execution and verification.
