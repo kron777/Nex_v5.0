@@ -2206,7 +2206,8 @@ This is a test proposal, not a validated result. PR #463 is draft; exact-head fu
 
 - The Dynamic `_sense_poll_loop` calls `run_pipeline()` on the shared BonsaiTree; the pipeline calls `tree.attend()` for matched branches.
 - The separate `_accumulator_loop` calls `tree.decay_pass()` every 30 seconds, mutating focus and texture across the same node objects.
-- `DynamicState.status()` calls `tree.snapshot()`. Fountain obtains this status for the current generation and reuses the resulting status dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`.
+- The separately started `_consolidation_loop` calls `consolidation_pass()` every 60 seconds. When external input is quiet, that function also calls `tree.decay_pass()` and `tree.prune_pass()`, so it can perform a second decay and delete non-seed branches while the sense-poll worker and other readers are active.
+- `DynamicState.status()` calls `tree.snapshot()`. Fountain obtains this status for the current generation and reuses the resulting status dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`; the aperture loop separately reads `all_nodes()`.
 - `BonsaiTree` has no explicit lock or other synchronization around `_nodes`, node fields, `attend()`, `decay_pass()` or `snapshot()`. `snapshot()` first obtains a list of node references, then reads their fields and computes aggregate values.
 - The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. The inspected tests do not characterize concurrent `attend()`/`decay_pass()` mutation against `snapshot()`.
 
