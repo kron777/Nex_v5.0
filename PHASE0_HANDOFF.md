@@ -685,3 +685,16 @@ INDEX §174 and sentence/tool research-note §17 now locate the earlier opcode w
 - Continue locating the existing user-input Sentence Code producer/schema/consumers; preserve directionality and UNKNOWN. Do not transplant or repurpose output opcode taxonomy as action IR.
 
 Validation at the start of this update: current PR #447 head `b2dc714b6aa2b0ca6d362be069cb80010773009c`, workflow `46193888992` was still in progress (pytest job `141130657187`). Earlier passed workflow `46188108056` applies only to superseded head `92ed54a`. The new §174/§17 and handoff refresh require a later exact-head CI result. Gate 0 remains pending founder review; Phase 1 remains unauthorized. No runtime, host, flag, schema, database, test, frozen-specification or roadmap change.
+
+
+## Continuity checkpoint — opcode operation terminology clarified (28 November 2026)
+
+INDEX §175 and research-note §18 sharpen the prior-art distinction:
+
+- The five Phase 2 “operation types” are temporal classes of generated output (register, interrupt, reactive, reg-saturating, episodic-arc), not machine-operation kinds.
+- Historical ACTION is explicitly self-directed output (identity/capability/commitment text), with no outward action on external objects in that corpus.
+- COMMITMENT_SINGULAR is a response promising adherence to one explicit instruction; it is not a verified execution.
+- ACTION_PROPOSAL is a forward-looking question phase in an autonomous UNRESOLVE output episode that ran without user messages. It is not a tool invocation.
+- These are useful output grammar/cognitive dynamics and remain distinct from incoming sentence semantics, typed operation representation, capability validation, approval, execution and verification.
+
+No taxonomy is discarded, promoted to execution authority or integrated into NEX runtime. The existing Sentence Code owner/schema remains UNKNOWN. Continue NEX-side producer/consumer tracing rather than creating a replacement.
