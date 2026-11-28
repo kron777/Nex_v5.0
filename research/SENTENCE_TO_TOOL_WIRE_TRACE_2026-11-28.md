@@ -292,3 +292,16 @@ This confirms source-level normal boot wiring—not merely a test fixture or opt
 Do not overstate this as live host observation. No user machine process/environment/request was inspected. This pass establishes the tracked startup implementation only. It also does not alter §177's test boundary: current-main GUI tool test uses is_probe=True; PR #459 is the separate normal Technical gap-gate fixture.
 
 No runtime behavior or authority changed. The remaining unknown is not “are the current three capabilities wired in the repo?”—yes, by source. It is “where is the typed user-operation representation upstream of capability selection, and how would a broader side-effecting capability be validated, approved, executed and verified?” Continue with that direction; no new tool or autonomous caller.
+
+
+## 22. Chat ingress to Stage-B consumes the same trimmed prompt string, with no typed request object (28 November 2026)
+
+Current NEX main: 18c8f06171e1de35c3210831a49b63d0e2487af0. The exact POST /api/chat ingress in gui/server.py reads request JSON, takes the prompt field, defaults missing/falsy input to an empty string, strips surrounding whitespace and rejects empty text with HTTP 400.
+
+That same trimmed string is then persisted as the user message, supplied to the Stage-4 membrane QueryRouter, and passed to Stage-B ToolCaller.should_use_tool(prompt). Separate register and is_probe fields affect presentation/test routing; neither is an operation schema. No typed sentence AST/IR, operation identity, typed argument envelope, precondition, side-effect class or approval requirement is constructed before Stage-B selection on this route.
+
+The source order is HTTP JSON → trimmed prompt → session persistence/membrane retrieval → raw-prompt ToolCaller selection → tool-specific kwargs → ToolRegistry execution → ToolResult staged in belief_text → later Technical response-grounding gate → downstream voice/faculty composition. Mind Aspect context is added later and is not an input to ToolCaller. Membrane classification and Stage-B selection therefore read the same string for distinct purposes.
+
+This establishes a narrow, real text-to-capability bridge but not the general Sentence Code. The only representation established at ingress is the string itself. A separate Sentence Code may exist elsewhere; global absence remains UNKNOWN.
+
+No runtime change, defect ID or new parser proposed. Preserve Mind Aspect interpretation / typed operation / capability validation / approval / execution / verification separation.
