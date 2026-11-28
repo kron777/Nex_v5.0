@@ -2173,7 +2173,7 @@ PR #461 tests the actual Fountain workspace prompt consumer for the Bonsai-deriv
 
 ## 72. Full Fountain branch-to-self-narrative continuity probe — PR #463 (29 November 2026)
 
-**Test candidate:** draft PR #463, head `37a454d9945951d16cc50bdfcb81850ff31f0875`, based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+**Test candidate:** draft PR #463, head `3c26932c22c57d069028cde135672eff7516f303`, based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`.
 
 ### Probe design
 
@@ -2184,7 +2184,7 @@ The new isolated test in `tests/test_fountain.py` supplies a deterministic statu
 3. the next `_build_prompt()` includes the recent-attention branch summary from Fountain events;
 4. the next prompt includes the branch-labelled carried-thread line from momentum.
 
-The hot observer and retrieval-teeth diversion are explicitly disabled in this test so they cannot add unrelated writes or change the selected carry branch. The test does not alter any project or host configuration.
+The test passes the beliefs Reader required by the actual SelfNarrative prompt-injection block, alongside the canonical beliefs Writer. The hot observer and retrieval-teeth diversion are explicitly disabled so they cannot add unrelated writes or change the selected carry branch. The test does not alter any project or host configuration.
 
 ### Evidence boundary
 
