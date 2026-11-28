@@ -6386,3 +6386,51 @@ None is demonstrated to be the missing general Sentence Code representation.
 ### Development-method lesson
 
 A named classifier, a passing classifier test suite and a caller import do not prove production reachability. For every interpretive or intent mechanism, verify the exact route call, the arguments it receives, the returned representation, its actual consumer and its downstream effect. Use commit history when a bypass may be a deliberate experiment; do not “repair” it from a stale design note.
+
+
+## §173 — The chat route has several distinct intent-like classifiers; none is a Sentence Code pipeline (28 November 2026)
+
+**Source snapshot:** NEX main `18c8f06171e1de35c3210831a49b63d0e2487af0`. This is a route-order trace across `gui/server.py`, the Stage-4 membrane router, Stage-B ToolCaller, ExecutiveControl and the chat faculty composer. It extends §§167, 172 and 170; it does not claim live host activation.
+
+### Distinguish the four sentence-reading mechanisms
+
+| Mechanism | Input | Output / effect | What it is not |
+|---|---|---|---|
+| Stage-4 `QueryRouter` / membrane classifier | Raw sentence | INSIDE vs OUTSIDE retrieval path; optional Philosophical register hint for INSIDE | Not an operation parser or action approval |
+| `ExecutiveControl.select()` | Raw sentence plus optional session ID | A `Register` (Analytical / Technical / Philosophical / Conversational); current chat route deliberately bypasses it (§172) | Not a Sentence Code or capability request |
+| `_is_instruction_query()` | Raw sentence | Boolean used to skip the VoiceEngine substrate-retrieval branch for certain explicit mechanical/factual forms | Not a tool selector; it does not create executable input |
+| Stage-B `ToolCaller.should_use_tool()` | Raw sentence only | One of three bounded capability names; `build_tool_kwargs()` derives tool-specific input and ToolRegistry executes it | Not Mind Aspect interpretation, a general compiler, or approval authority |
+
+The mechanisms have different downstream contracts. Similar words such as “intent”, “instruction”, “route” and “tool” must not collapse them into one conceptual organ.
+
+### Actual /api/chat ordering
+
+The inspected route does the following:
+
+1. Reads the raw `prompt` and any explicit register supplied by the caller. The default register is the deliberately hardcoded Philosophical selection from §172.
+2. Calls `state.membrane.route(query=prompt, ...)`. The Stage-4 `QueryRouter` invokes its classifier; INSIDE returns self-model/INSIDE belief context and a Philosophical hint, while OUTSIDE retrieves ordinary world beliefs and supplies no hint.
+3. Calls `ToolCaller.should_use_tool(prompt)` with the original sentence. On a recognised query it derives tool arguments, executes through ToolRegistry, and appends a successful ToolResult block to local `belief_text`. The selector does not receive the Mind Aspect blocks, the membrane's returned `belief_text`, or the ExecutiveControl result.
+4. Applies the membrane's optional register hint, then evaluates the Technical thin-belief gate. This gate counts `- [Tier` markers in the assembled text; it is a response-grounding condition, not permission to execute.
+5. If the route continues, `_is_instruction_query(prompt)` can bypass the VoiceEngine substrate-response branch. It does not reverse, approve or validate the earlier Stage-B capability.
+6. The later normal voice-prompt path composes the ordered faculty/context blocks (operator, operator anchor, compassion, compass, equanimity, apramada, virya, sraddha, prasrabdhi, affect-carry, conversation, spectrum and tag) and sends the assembled prompt to VoiceClient. This is where the existing faculty outputs contribute to the response.
+
+This sequence explains two already-characterized edge conditions:
+- PR #459 proves a bounded arithmetic capability can execute successfully before a Technical thin-belief refusal stops the route before voice invocation.
+- PR #460 proves, under an isolated route fixture, that one unique belief can be represented twice through OUTSIDE retrieval plus `beliefs_query`, contributing two tier markers to that response-grounding count.
+
+These are characterization results, not automatic defect verdicts. Neither establishes a live-host frequency or changes the intended trust policy.
+
+### Architectural consequence
+
+For a sentence such as “calculate 17 × 23”, the active operation path is the raw-sentence Stage-B pattern/expression extractor followed by the bounded arithmetic interpreter. The Mind Aspect blocks are downstream prompt context; they are not supplied to the capability selector. A query register, retrieval-side classification and substrate-bypass boolean likewise do not compile an operation.
+
+The missing representation is therefore still the same unresolved wire: the existing Sentence Code (if present elsewhere) must be found at its real producer, schema and consumer. It must not be inferred from:
+- `ThoughtPacket` (belief-substrate ingestion);
+- `Register` (voice presentation);
+- `QueryRouter` output (retrieval side and context);
+- `ToolResult` (post-execution result envelope);
+- RDO `objective.v1` / seed obligations (advisory engineering planning).
+
+**Disposition:** source-order clarification only. No defect ID, no runtime or prompt change, no classifier reactivation, and no new framework. The Tibetan Mind Map remains descriptive only; Mind Aspects remain interpretive/context contributors, never action gates or vetoes. Gate 0 remains pending founder review; Phase 1 remains unauthorized.
+
+**Source anchors:** `gui/server.py:1485-1590,1912-1965,2048-2065,2193-2215,2335-2525`; `theory_x/stage4_membrane/router.py:1-111`; `theory_x/stage_capability/tool_caller.py:1-113`; `theory_x/stage_capability/tools.py:1-265`; `theory_x/executive_control.py`; PR #459/workflow `46186063413`; PR #460/workflow `46187314674`.
