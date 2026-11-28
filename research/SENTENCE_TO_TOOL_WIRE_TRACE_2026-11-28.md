@@ -255,3 +255,16 @@ ACTION_PROPOSAL is a four-fire phase inside the UNRESOLVE generated question epi
 This narrows the previous conclusion: the old research contains output-form and self-generated proposal/commitment patterns, but it does not demonstrate the incoming user sentence becoming a typed machine operation. Keep that research as prior art; do not relabel or transplant it as an execution IR.
 
 No NEX runtime code, feature flags, schemas, tests, prompt policies, databases or authority changed.
+
+
+## 19. RDO objective.v1 is typed development intake, not runtime Sentence Code (28 November 2026)
+
+Current NEX main: `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+
+RDO provides the closest structured human-request representation found so far. Its `rdo.objective.v1` schema preserves `original_text` and a separate caller-supplied `intent`, plus source/owner, scope, constraints, exclusions, assumptions, acceptance criteria, 1–200 typed seed obligations, typed relationships, bounded reconciliation signatures and max_depth 0–4. The adapter validates these fields and stores revisions append-only. It does not derive seed obligations by parsing `original_text`; the structured seeds and relationships are required input.
+
+The deterministic RDO then converts the supplied seeds to `Obligation` objects and runs its engineering decomposition/reconciliation/prioritisation pipeline. The Recursive Extrapolator expands a development graph and emits candidate work packages; it does not execute them and is not a runtime sentence-to-actuator compiler. The GUI chat path does not call objective intake.
+
+The authority boundary is explicit: objective payloads exclude reconciliation outcomes, evidence claims, approval flags and arbitrary execution instructions. Context items start unmapped/review-required; execution readiness is blocked while context remains unmapped. Work-package eligibility is advisory and Stage-7 human review is separate. Reviewed-seed lineage can preserve proposal-selection approval provenance, but that is not runtime action approval.
+
+Thus RDO is a valuable typed engineering-intake precedent (especially for preserving wording, intent, provenance, constraints, acceptance criteria and bounded decomposition), but it cannot be silently reused as the runtime Sentence Code. Keep engineering obligations and operating-environment operations semantically distinct. No runtime change or authority change.
