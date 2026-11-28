@@ -234,8 +234,16 @@ class TestFountainGenerator(unittest.TestCase):
             "NEX5_HOT_OBSERVER": "0",
             "NEX5_GLOBAL_WORKSPACE": "1",
         }):
-            gen = self._make_generator(
-                "A fresh research signal changes how I frame this question today"
+            from theory_x.stage6_fountain.generator import FountainGenerator
+            gen = FountainGenerator(
+                sense_writer=self.writers["sense"],
+                dynamic_writer=self.writers["dynamic"],
+                voice_client=_mock_voice_client(
+                    "A fresh research signal changes how I frame this question today"
+                ),
+                dynamic_reader=self.readers["dynamic"],
+                beliefs_writer=self.writers["beliefs"],
+                beliefs_reader=self.readers["beliefs"],
             )
             for i in range(21):
                 self.writers["beliefs"].write(
