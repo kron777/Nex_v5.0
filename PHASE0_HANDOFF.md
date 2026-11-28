@@ -744,3 +744,15 @@ INDEX §179 and research-note §22 pin the current /api/chat ingress.
 - The route is a narrow text-to-capability bridge, not a general sentence-to-operation compiler. The current route starts at a raw string; global existence of the user's broader Sentence Code elsewhere remains UNKNOWN.
 
 No runtime change or authority change. Continue tracing downstream operation/result contracts and the existing Sentence Code owner/schema without inventing a replacement.
+
+
+## Continuity checkpoint — speech input versus speech output (28 November 2026)
+
+INDEX §180 and research-note §23 distinguish the tracked channels.
+
+- NEX's speech package is outbound Kokoro TTS: queue consumption and on-demand speaking of text, with GUI speak/stop routes.
+- Current speech tests cover quiet hours, queueing, deduplication, pause/flush and synthesis shutdown; no inbound ASR/transcription fixture was found in that package/test surface.
+- /api/chat accepts text; /api/speech/speak accepts text to play. No inbound audio-to-transcript route was established in the inspected NEX speech/voice files.
+- This does not rule out browser/OS transcription outside the repository or external/untracked experiments. Do not infer ASR from TTS.
+
+The sentence-to-operation trace therefore begins at verified text ingress. If spoken commands are in scope, identify the actual capture/transcription owner and provenance hand-off separately before adding operation semantics. No runtime/audio change or authority change.
