@@ -673,3 +673,15 @@ INDEX §173 and research-note §16 map the current /api/chat route more precisel
 - PR #459 and #460 characterize two consequences at fixture level: a pure capability can execute before chat refusal, and one unique belief can contribute two tier-marker entries. Neither establishes host frequency or a defect verdict.
 
 The existing Sentence Code owner/schema and full producer/consumer path remain UNKNOWN. Do not infer it from register, retrieval, instruction-bypass, ThoughtPacket, ToolResult or RDO obligation types. Preserve the Tibetan Mind Map's descriptive-only role and the separation of interpretation, operation representation, capability validation, approval, execution and verification. No runtime change or Gate 0/Phase 1 status change.
+
+
+## Continuity checkpoint — prior opcode research recovered and correctly scoped (28 November 2026)
+
+INDEX §174 and sentence/tool research-note §17 now locate the earlier opcode work in separate sister repo `kron777/Nex_v5.0_research` at `b9ca75d8076d09b9facd338fb7801932d986b3d3`.
+
+- `A5_sentence_skeletons` describes 238 Fountain-output skeletons; `nex5_opcode_verification` correlates generated Fountain templates with preceding sense/Fountain context; NEX `decryption/classifier.py` explicitly classifies Fountain output.
+- ACTION chat corpus examples are NEX's own responses (mostly first-person declarations/negations). ACTION_PROPOSAL is a sub-opcode in an internally generated UNRESOLVE episode, not a user operation envelope. TRANSLATE is SIMILE metaphor mapping.
+- This is valuable output-grammar prior art. It does not establish a typed incoming-sentence operation representation, nor connect Mind Aspects to capability selection/execution.
+- Continue locating the existing user-input Sentence Code producer/schema/consumers; preserve directionality and UNKNOWN. Do not transplant or repurpose output opcode taxonomy as action IR.
+
+Validation at the start of this update: current PR #447 head `b2dc714b6aa2b0ca6d362be069cb80010773009c`, workflow `46193888992` was still in progress (pytest job `141130657187`). Earlier passed workflow `46188108056` applies only to superseded head `92ed54a`. The new §174/§17 and handoff refresh require a later exact-head CI result. Gate 0 remains pending founder review; Phase 1 remains unauthorized. No runtime, host, flag, schema, database, test, frozen-specification or roadmap change.
