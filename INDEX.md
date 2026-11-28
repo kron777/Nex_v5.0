@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `fe2103d11473ccd61565744d911b9ac455283bb3`; test-only PR #463 at `3c26932c22c57d069028cde135672eff7516f303` (exact-head CI in progress on its original base; current-main rerun required)
+**Last verified against:** `main` at `85388b87f671f384c8afeafdad2f726efeea9ebb`; test-only PR #463 at `4014ebce7732cf1a85625c689c91737a7f69f749` (corrected fixture; exact-head workflow 46196053517 in progress)
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2143,7 +2143,7 @@ One test file only: `tests/test_dynamic.py` (+19 lines). No runtime source, feat
 
 ## 71. Fountain branch selection → carried context → self-narrative trace (29 November 2026)
 
-**Source snapshot:** main at `fe2103d11473ccd61565744d911b9ac455283bb3`. This is a source/configuration trace only; no host environment or running process was inspected.
+**Source snapshot:** main at `85388b87f671f384c8afeafdad2f726efeea9ebb`. This is a source/configuration trace only; no host environment or running process was inspected.
 
 ### Connected source path
 
@@ -2174,7 +2174,7 @@ PR #461 is merged and exact-head CI passed (see §70). The separate full-generat
 
 ## 72. Full Fountain branch-to-self-narrative continuity probe — PR #463 (29 November 2026)
 
-**Test candidate:** draft PR #463, head `3c26932c22c57d069028cde135672eff7516f303`, originally based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Main now includes PR #461 at `fe2103d11473ccd61565744d911b9ac455283bb3`; the in-progress PR #463 CI run is therefore not a current-main validation and must be repeated after rebasing/replaying the test.
+**Test candidate:** draft PR #463, corrected head `4014ebce7732cf1a85625c689c91737a7f69f749`, originally based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Main now includes PR #461 at `fe2103d11473ccd61565744d911b9ac455283bb3` and documentation PR #462 at `85388b87f671f384c8afeafdad2f726efeea9ebb`. Corrected exact-head workflow 46196053517 is in progress; verify its merge ref/current-main base before accepting the result.
 
 ### Probe design
 
@@ -2189,7 +2189,7 @@ The test passes the beliefs Reader required by the actual SelfNarrative prompt-i
 
 ### Evidence boundary
 
-This is a test proposal, not a validated result. PR #463 is draft; exact-head full baseline CI has not yet reported. If it passes, it will establish a fixture-level, two-fire source path from the selected numeric-attention branch through persistence into the next self-narrative prompt. It will not establish host activation, model uptake, improved behaviour or subjective continuity.
+The first attempt, head `3c26932c22c57d069028cde135672eff7516f303`, failed only in the new test: 3,077 passed, 7 skipped, 86 subtests, 1 failed. `ReadinessEvaluator.score()` consumes the categorical `focus_increment` label, while branch ranking consumes numeric `focus_num`; the fixture initially supplied only the latter, so readiness correctly returned below threshold and `generate()` returned None. The corrected fixture now supplies `focus_increment='f'` for `focus_num=0.9` (the Bonsai mapping) and `focus_increment='b'` for `focus_num=0.2`. Corrected exact-head workflow 46196053517 is in progress. If it passes, it will establish a fixture-level, two-fire source path from the selected numeric-attention branch through persistence into the next self-narrative prompt. It will not establish host activation, model uptake, improved behaviour or subjective continuity.
 
 **Next step:** inspect exact-head CI and review any failure at the specific persistence or prompt-injection boundary. Do not merge or promote the claim without a green exact-head result.
 
@@ -2207,13 +2207,14 @@ This is a test proposal, not a validated result. PR #463 is draft; exact-head fu
 - The Dynamic `_sense_poll_loop` calls `run_pipeline()` on the shared BonsaiTree; the pipeline calls `tree.attend()` for matched branches.
 - The separate `_accumulator_loop` calls `tree.decay_pass()` every 30 seconds, mutating focus and texture across the same node objects.
 - The separately started `_consolidation_loop` calls `consolidation_pass()` every 60 seconds. When external input is quiet, that function also calls `tree.decay_pass()` and `tree.prune_pass()`, so it can perform a second decay and delete non-seed branches while the sense-poll worker and other readers are active.
-- `DynamicState.status()` calls `tree.snapshot()`. Fountain obtains this status for the current generation and reuses the resulting status dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`; the aperture loop separately reads `all_nodes()`.
+- `DynamicState.status()` calls `tree.snapshot()`, then separately reads `membrane.aperture`, `_consolidation_active` and `_pipeline_runs`. Those values are maintained by separate worker loops, so the returned status is a composite observation rather than a transactionally captured whole-state snapshot. Fountain obtains a status for its prompt/branch phase and reuses that dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`; the aperture loop separately reads `all_nodes()`.
+- There are at least two status reads in a normal Fountain generation: `ReadinessEvaluator.score()` calls `dynamic_state.status()` to decide eligibility, then `_generate()` calls `dynamic_state.status()` again after the readiness gate for prompt framing and branch attribution. Thus readiness and current-fire framing can observe different moments; the latter two consumers share the second status dictionary.
 - `BonsaiTree` has no explicit lock or other synchronization around `_nodes`, node fields, `attend()`, `decay_pass()` or `snapshot()`. `snapshot()` first obtains a list of node references, then reads their fields and computes aggregate values.
 - The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. The inspected tests do not characterize concurrent `attend()`/`decay_pass()` mutation against `snapshot()`.
 
 ### What this does and does not establish
 
-This is a source-derived concurrency/consistency question, not a reproduced defect. Concurrent updates could make a status read reflect values from slightly different moments, and competing read-modify-write updates deserve examination. No data corruption, lost focus increment, exception or incorrect Fountain decision has been observed from this review. A short best-effort status read may be entirely adequate for the current consumers; the code does not state a formal snapshot-consistency contract.
+This is a source-derived concurrency/consistency question, not a reproduced defect. Concurrent updates could make a status read reflect values from slightly different moments, and competing read-modify-write updates deserve examination. The separate readiness and prompt status reads also create a time-of-check/time-of-use boundary: a fire can pass readiness on one snapshot and be framed from a later one. No data corruption, lost focus increment, exception or incorrect Fountain decision has been observed from this review. A short best-effort status read may be entirely adequate for the current consumers; the code does not state a formal snapshot-consistency contract.
 
 ### Next research step — do not add a lock yet
 
