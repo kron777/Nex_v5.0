@@ -6672,3 +6672,47 @@ This positive wiring fact complements §177 rather than replacing its test bound
 ### Next bounded study
 
 Continue to trace the input-side representation, not the mere availability of the terminal capabilities. The next meaningful edge is the production caller contract that supplies text to Stage-B and the upstream route that shapes the request. Keep the proof chain directional: raw human sentence → existing interpretive representation (if one exists) → typed operation (owner/schema UNKNOWN) → capability validation → any required approval → bounded execution → verification. Do not add broader tools or an autonomous Fountain caller during Phase 0.
+
+
+## §179 — The current chat ingress preserves a trimmed prompt string; no typed request object precedes Stage-B (28 November 2026)
+
+**Source snapshot:** NEX main 18c8f06171e1de35c3210831a49b63d0e2487af0. Exact route: gui/server.py POST /api/chat.
+
+### Input boundary
+
+The current route starts by reading the JSON request body, selecting payload["prompt"], defaulting a missing/falsy value to an empty string and calling strip(). An empty result is rejected with HTTP 400. The resulting prompt variable is then:
+- written as the user message content in conversations.db;
+- passed as query=prompt to the Stage-4 membrane route (or the fallback WorldModel retriever);
+- passed as prompt to Stage-B ToolCaller.should_use_tool(prompt);
+- used for the explicit register-independent instruction-query check and later prompt-context composition.
+
+The separate register field is read as an optional caller-supplied presentation choice; it is not an operation schema. The is_probe field is a boolean route/test mode. Neither is a typed representation of the user's requested action.
+
+No JSON schema, sentence AST, canonical operation ID, typed argument object, operation precondition, requested side-effect class or approval requirement is constructed at this HTTP ingress. The same trimmed text is the input to the membrane and the capability selector.
+
+### Route order and data direction
+
+The verified source order is:
+1. HTTP JSON → trimmed prompt string.
+2. Session/user-message persistence and Stage-4 membrane classification/retrieval using that string.
+3. Stage-B ToolCaller receives that same string and may derive tool-specific kwargs for one of the three registered capabilities.
+4. ToolRegistry executes the selected capability and returns ToolResult.
+5. The result is staged into belief_text.
+6. The Technical response-grounding count/gap gate runs later.
+7. The later response path composes Mind Aspect/faculty context and calls the voice model if the route continues.
+
+This clarifies an important separation: the membrane and ToolCaller each inspect the same human text for different purposes. The membrane chooses retrieval side/context; ToolCaller selects a bounded capability. Neither consumes a shared typed semantic representation. The Mind Aspect blocks are composed later and do not feed upstream into ToolCaller.
+
+### Architectural conclusion
+
+At this route boundary, NEX is not yet synthesizing the human sentence into a general typed machine operation. It trims a text field, routes the text to separate lexical/heuristic readers, and uses one bounded expression extractor to form an arithmetic-specific registry argument where applicable. That is a real narrow sentence-to-capability bridge, but it is not the missing general Sentence Code.
+
+The earliest sentence representation shown here is the original prompt string. No source evidence in this path identifies a separate Sentence Code producer, schema or consumer. Its global existence elsewhere remains UNKNOWN; this section only describes the current /api/chat route.
+
+**Disposition:** ingress/call-order trace only. No defect ID or runtime change. No new type or parser is proposed. Mind Aspects remain interpretive/context contributors; the Tibetan Mind Map remains descriptive only. Capability validation, any required approval, execution and post-execution verification remain distinct.
+
+**Source anchors:** gui/server.py:1462-1467,1485-1494,1500-1510,1556-1565,1912-1936,2046-2057,2178-2220,2335-2525; theory_x/stage_capability/tool_caller.py:64-113; theory_x/stage4_membrane/router.py:23-78. Main snapshot 18c8f06171e1de35c3210831a49b63d0e2487af0.
+
+### Next bounded study
+
+Trace the first real consumer after ToolResult staging and the precise boundaries between selected capability, permitted effect and postcondition. Keep this separate from response-grounding, voice-register choice and Mind Aspect interpretation. Search for the existing Sentence Code schema/producer only; do not create a substitute in Phase 0.
