@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `18c8f06171e1de35c3210831a49b63d0e2487af0`; test-only PR #461 at `9cb7c4cc2bff7068042264d24526f7f4e6f70782` (exact-head CI pending)
+**Last verified against:** `main` at `fe2103d11473ccd61565744d911b9ac455283bb3`; test-only PR #463 at `3c26932c22c57d069028cde135672eff7516f303` (exact-head CI in progress on its original base; current-main rerun required)
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -1040,7 +1040,7 @@ The current source contains several distinct interaction paths. They should be u
 
 ### Current disposition
 
-This trace is source-verified and hypothesis-generating. It identifies several existing connections and important non-connections; it does not yet establish runtime liveness, beneficial cognitive effect, or a unified integrated subject. No new node or runtime wire was added. A test-only characterization has now been added to `tests/test_dynamic.py`: an external `ai_research.arxiv` event must increase that branch's Bonsai focus and texture, while an `internal.proprioception` event is confirmed to match the systems branch but produce zero magnitude, no focus/texture change and no Stage-2 F-step event. This strengthens the previously weak internal-event assertion and adds a positive control. Implementation/test head `611ad5f6aff4c1aea44574fb9defae8a80309def` passed exact-head workflows `46149016907` and `46149041938`, each reporting **3,076 tests passed, 7 skipped, 86 subtests**; baseline check OK and isolated sandbox probe passed. The subsequent documentation-only synchronization is on the current PR branch and is receiving its own exact-head CI run before merge. The original test establishes the Stage-2 pipeline → Bonsai edge and exercises the branch-pick/workspace helper functions. The follow-on PR #461 adds a test of the actual FountainGenerator._build_prompt() consumer using the same Bonsai-derived status; it is test-only and exact-head CI is pending. Until that CI passes, the real prompt-consumer edge remains a candidate test, not a validated claim.
+This trace is source-verified and hypothesis-generating. It identifies several existing connections and important non-connections; it does not yet establish runtime liveness, beneficial cognitive effect, or a unified integrated subject. No new node or runtime wire was added. A test-only characterization has now been added to `tests/test_dynamic.py`: an external `ai_research.arxiv` event must increase that branch's Bonsai focus and texture, while an `internal.proprioception` event is confirmed to match the systems branch but produce zero magnitude, no focus/texture change and no Stage-2 F-step event. This strengthens the previously weak internal-event assertion and adds a positive control. Implementation/test head `611ad5f6aff4c1aea44574fb9defae8a80309def` passed exact-head workflows `46149016907` and `46149041938`, each reporting **3,076 tests passed, 7 skipped, 86 subtests**; baseline check OK and isolated sandbox probe passed. The subsequent documentation-only synchronization is on the current PR branch and is receiving its own exact-head CI run before merge. The original test establishes the Stage-2 pipeline → Bonsai edge and exercises the branch-pick/workspace helper functions. The follow-on PR #461 added an assertion through the actual FountainGenerator._build_prompt() consumer. PR #461 is merged as `fe2103d11473ccd61565744d911b9ac455283bb3`; exact-head workflow 46195148112 passed 3,077 tests, 7 skipped and 86 subtests, with sandbox probe and baseline check OK. This validates the isolated prompt-consumer edge, not live runtime liveness or behavioural benefit.
 
 No frozen S-01–S-25/M1.8 specification content, Master Roadmap, M0/M1 gate, mind-map policy, live runtime flag, service or database was changed.
 
@@ -2113,32 +2113,31 @@ No live dual-writer or host/robot rehearsal is claimed. The mind map remains des
 
 ---
 
-## 70. Stage-2 → Bonsai → Fountain workspace consumer test — PR #461 (29 November 2026)
+## 70. Stage-2 → Bonsai → Fountain workspace consumer test — merged PR #461 (29 November 2026)
 
-**Source snapshot:** main at `18c8f06171e1de35c3210831a49b63d0e2487af0`. **Test candidate:** draft PR #461, head `9cb7c4cc2bff7068042264d24526f7f4e6f70782`.
+**Source snapshot:** main at `fe2103d11473ccd61565744d911b9ac455283bb3`. **Test head:** `9cb7c4cc2bff7068042264d24526f7f4e6f70782`. **Merge commit:** `fe2103d11473ccd61565744d911b9ac455283bb3`.
 
-### Why this increment exists
+### Why this increment existed
 
 The existing `tests/test_dynamic.py::test_bonsai_focus_propagates_to_fountain_branch_pick_and_workspace_frame` sends controlled external `ai_research.arxiv` events through the Stage-2 A–F pipeline, verifies Bonsai focus/texture changes, and exercises Fountain's branch-pick helper plus the pure Global Workspace arbitration core. Source tracing separately confirms that Fountain obtains `dynamic_state.status()`, passes that status into `_build_prompt()`, and that the normal prompt builder calls `global_workspace.arbitrate(dynamic_status)` when `NEX5_GLOBAL_WORKSPACE=1` (source default).
 
-The prior test did not cross that final application boundary: it called the pure candidate and arbitration helpers directly. PR #461 adds a test-only assertion that instantiates `FountainGenerator`, invokes its actual `_build_prompt()` consumer with the Bonsai-derived status, and expects the resulting prompt to contain the Bonsai-derived frame.
+The prior test did not cross that final application boundary: it called the pure candidate and arbitration helpers directly. PR #461 added a test-only assertion that instantiates `FountainGenerator`, invokes its actual `_build_prompt()` consumer with the Bonsai-derived status, and expects the resulting prompt to contain the Bonsai-derived frame.
 
-### Scope and evidence status
+### Exact-head validation
 
-- One test file only: `tests/test_dynamic.py`.
-- No runtime source, feature-flag default, database schema, live service, host state or experiment state changed.
-- PR #461 is draft; exact-head CI has not yet reported a result. **No pass is claimed.**
-- If exact-head CI passes, this establishes the isolated fixture path through the real Fountain prompt consumer. It still does not establish live host liveness, prompt influence on the model's output, a beneficial behavioural effect, or whole-system cognitive integration.
-- Branch-pick helper coverage remains distinct from proof of a complete real Fountain generation cycle.
+- Exact-head workflow run **46195148112** on test head `9cb7c4cc2bff7068042264d24526f7f4e6f70782`: **3,077 passed, 7 skipped, 86 subtests passed** in 247.18 seconds.
+- Disposable sandbox probe: **OK** (unprivileged, no capabilities or credentials, read-only source, disposable data/tmpfs, no default route and no outbound network).
+- Baseline checker: **OK**, zero known-intentional deselections.
+- Mind-map verification completed with 30 nodes, 0 unverified, 12 dark and 2 blocked; it emitted existing warnings for missing cited files `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, plus the past-due `p13_finitude` unblock. These warnings did not fail the workflow and are not claimed as resolved by this PR.
+- Merged as PR #461, squash merge commit `fe2103d11473ccd61565744d911b9ac455283bb3`.
 
-### Next evidence step
+### Scope and evidence boundary
 
-Inspect exact-head CI for PR #461. If it passes, retain the narrow test claim and then separately consider whether an isolated full-generation probe can observe the branch-selection result without introducing runtime changes. If it fails, diagnose the fixture/consumer boundary before widening scope. Do not change `NEX5_GLOBAL_WORKSPACE`, `NEX5_BRANCH_TEMP`, live services or databases to make the test pass.
+One test file only: `tests/test_dynamic.py` (+19 lines). No runtime source, feature-flag default, database schema, live service, host state or experiment state changed. This validates the isolated fixture path through the real Fountain prompt consumer. It does not establish live host liveness, prompt influence on the model's output, a beneficial behavioural effect, or whole-system cognitive integration. Branch-pick helper coverage remains distinct from proof of a complete real Fountain generation cycle.
+
+**Next evidence step:** PR #463 separately probes a full mocked generation and next-fire self-narrative carry. Its CI must be reviewed on the current main base before any merge.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, Tibetan mind-map policy, cognitive/action-authority separation, runtime behaviour or deployment state changed.
-
-
----
 
 ## 71. Fountain branch selection → carried context → self-narrative trace (29 November 2026)
 
@@ -2164,7 +2163,7 @@ It still does not prove that the host is running this launcher, that the flags a
 
 ### Next bounded test seam
 
-PR #461 tests the actual Fountain workspace prompt consumer for the Bonsai-derived frame, pending exact-head CI. The separate full-generation continuity probe is now proposed in PR #463: provide a controlled Bonsai status, observe the selected branch in `fountain_events` and momentum persistence, then build the next prompt with `NEX5_SELF_NARRATIVE=1` and verify the branch-labelled carry/narrative is present. Keep it separate from PR #461 so a failure identifies which edge is weak. PR #463 is draft and requires its own exact-head full baseline CI. No live flags, host services, databases or experiment state should be changed.
+PR #461 is merged and exact-head CI passed (see §70). The separate full-generation continuity probe is proposed in PR #463: provide a controlled Bonsai status, observe the selected branch in `fountain_events` and momentum persistence, then build the next prompt with `NEX5_SELF_NARRATIVE=1` and verify the branch-labelled carry/narrative is present. Keep it separate from PR #461 so a failure identifies which edge is weak. PR #463 is draft; its current CI runs on the pre-PR-461 base and must be repeated against current main before merge. No live flags, host services, databases or experiment state should be changed.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, runtime code, feature defaults, host state or action authority changed by this source study.
 
@@ -2173,7 +2172,7 @@ PR #461 tests the actual Fountain workspace prompt consumer for the Bonsai-deriv
 
 ## 72. Full Fountain branch-to-self-narrative continuity probe — PR #463 (29 November 2026)
 
-**Test candidate:** draft PR #463, head `3c26932c22c57d069028cde135672eff7516f303`, based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+**Test candidate:** draft PR #463, head `3c26932c22c57d069028cde135672eff7516f303`, originally based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Main now includes PR #461 at `fe2103d11473ccd61565744d911b9ac455283bb3`; the in-progress PR #463 CI run is therefore not a current-main validation and must be repeated after rebasing/replaying the test.
 
 ### Probe design
 
@@ -2199,7 +2198,7 @@ This is a test proposal, not a validated result. PR #463 is draft; exact-head fu
 
 ## 73. Bonsai concurrent mutation and status-snapshot consistency — source review (29 November 2026)
 
-**Source snapshot:** main at `18c8f06171e1de35c3210831a49b63d0e2487af0`. Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `tests/test_dynamic.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
+**Source snapshot:** main at `fe2103d11473ccd61565744d911b9ac455283bb3` (Bonsai source unchanged by the intervening test-only merge). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `tests/test_dynamic.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
 
 ### Observed ownership and access pattern
 
