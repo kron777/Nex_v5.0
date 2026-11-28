@@ -268,3 +268,16 @@ The deterministic RDO then converts the supplied seeds to `Obligation` objects a
 The authority boundary is explicit: objective payloads exclude reconciliation outcomes, evidence claims, approval flags and arbitrary execution instructions. Context items start unmapped/review-required; execution readiness is blocked while context remains unmapped. Work-package eligibility is advisory and Stage-7 human review is separate. Reviewed-seed lineage can preserve proposal-selection approval provenance, but that is not runtime action approval.
 
 Thus RDO is a valuable typed engineering-intake precedent (especially for preserving wording, intent, provenance, constraints, acceptance criteria and bounded decomposition), but it cannot be silently reused as the runtime Sentence Code. Keep engineering obligations and operating-environment operations semantically distinct. No runtime change or authority change.
+
+
+## 20. Current-main capability test coverage is narrow; route fixture uses probe bypass (28 November 2026)
+
+NEX main snapshot: `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+
+`tests/test_tools.py` has 40 test methods and confirms exactly three ToolRegistry capabilities: allowlisted HTTP GET, bounded arithmetic AST interpretation and read-only beliefs retrieval. It covers selection, tool arguments, target restrictions, AST safety, URL allowlisting/redirects and ToolResult formatting. Its `test_calculation_sentence_traces_through_registry` directly calls ToolCaller and ToolRegistry; it is a component trace, not a Flask route test.
+
+`tests/test_gui.py` has 11 test methods. Its only current-main Stage-B route fixture, `test_chat_calculation_uses_safe_tool_wire`, posts `calculate 15 * 37` to `/api/chat`, confirms `tool_used=python_exec` and checks the mocked voice prompt contains `Result: 555`. It explicitly sets `is_probe=True`, so it does not cover the ordinary Technical thin-belief refusal path. Draft PR #459 adds that separate non-probe route characterization (workflow 46186063413 passed: 3,078 passed, 7 skipped, 86 subtests). Draft PR #460 adds duplicate retrieval characterization (workflow 46187314674 passed: 3,079 passed, 7 skipped, 86 subtests).
+
+This test inventory supports the narrow three-capability implementation, not a general operation compiler. No tests in these inspected files cover Mind Aspect inputs to operation selection, a general typed operation IR, action approval, an actuator/state-changing tool, or independent external/physical outcome verification. Do not infer these from passing unit or probe-route fixtures.
+
+No runtime/test code or authority changed. Continue locating the existing Sentence Code producer/schema and callers; preserve the separation from output grammar, RDO engineering work and response-grounding gates.
