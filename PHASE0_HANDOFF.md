@@ -756,3 +756,14 @@ INDEX §180 and research-note §23 distinguish the tracked channels.
 - This does not rule out browser/OS transcription outside the repository or external/untracked experiments. Do not infer ASR from TTS.
 
 The sentence-to-operation trace therefore begins at verified text ingress. If spoken commands are in scope, identify the actual capture/transcription owner and provenance hand-off separately before adding operation semantics. No runtime/audio change or authority change.
+
+
+## Continuity checkpoint — consolidated sentence-to-operation status (28 November 2026)
+
+INDEX §181 and research-note §24 consolidate the full pathway. The proven path starts as a trimmed text prompt; the Mind Aspect faculty network shapes later response context; Stage-B independently applies raw-text patterns and invokes one of three bounded capabilities. The Tibetan Mind Map stays descriptive. No typed operation object is demonstrated between interpretation and capability selection.
+
+The RDO objective contract is typed engineering intake, not runtime Sentence Code. The sister-repository opcode corpus is generated-output grammar, not an input compiler. Speech in NEX's tracked package is outbound TTS; inbound STT remains unlocated in that surface.
+
+Stage-B is wired in normal run.py boot, but its three capabilities remain bounded. There is no general operation-approval or postcondition-verification chain, and no actuator tool on this route. ToolResult is post-execution data. The Technical thin-belief gate is response grounding, not execution permission.
+
+**Next milestone:** identify the existing Sentence Code's real owner/schema/producer/consumer and prove one sentence through it to the first pure/read-only capability. Do not add more tools or invent a replacement before that proof. Gate 0 remains pending founder review; Phase 1 remains unauthorized.
