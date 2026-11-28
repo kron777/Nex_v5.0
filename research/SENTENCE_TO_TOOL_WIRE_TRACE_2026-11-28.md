@@ -189,3 +189,16 @@ The current repository's seven tests cover focused judgement, idle, bind exposur
 **Interpretation:** more action-shaped scaffolding exists than the first comparison showed, but an integrated verified sentence-to-actuator path remains unproven. Treat this as comparative research only, not a remediation plan for Sentience 5.5 and not a substitute for the existing NEX Sentence Code. NEX's owner/schema for that representation remains UNKNOWN. Maintain the interpretive Mind Aspect / descriptive-only Mind Map boundary; validation, approval, execution and verification remain separate.
 
 Next: resume source-first discovery in NEX v5.0, locate the existing Sentence Code producer/schema/consumers, and trace one sentence to a pure/read-only capability with a verifiable result. Do not create a replacement representation or autonomous caller in Phase 0.
+
+
+## 15. ExecutiveControl intent/register path: implemented classifier, deliberately bypassed chat caller (28 November 2026)
+
+A follow-up to §11 was triggered by the older `SPECIFICATION.md` §5 statement that the Soul loop's `intend` stage classifies query intent. Current main has a concrete `theory_x.executive_control.ExecutiveControl` class that scores lexical/pattern signals for Analytical, Technical and Philosophical registers and applies a session continuity bias. It returns a `voice.registers.Register`, not an operation object, action schema or capability request.
+
+The base `voice.registers.classify()` remains a stub returning Conversational. `gui/server.py` imports and constructs ExecutiveControl and registers it as a process-lifetime Theory X SentienceNode. However, the active `/api/chat` route chooses a caller-supplied register or hardcodes Philosophical; it does not call `_executive.select()` or `classify()`. The source comment identifies this as a deliberate 29 May 2026 Philosophical-default experiment. Commit `b4883ed7d85d38d31b9c5df562209ead0c5170f0` records the Philosophical default as a deliberate win and says restoring the ExecutiveControl branch is a reversion.
+
+`tests/test_executive_control.py` covers the standalone classifier and `tests/test_gui.py` covers the Philosophical default plus explicit register override. The former does not prove the latter calls it. This is not a defect verdict and no register change is proposed.
+
+The classifier is for voice presentation, not the user's typed machine operation. Keep it distinct from Mind Aspect interpretation and from Stage-B ToolCaller. The Mind Aspects remain interpretive/context contributors; the Tibetan Mind Map remains descriptive only. The existing general Sentence Code owner/schema and its consumer path remain UNKNOWN.
+
+Method refinement: a class definition, import, process registration and standalone passing tests are separate evidence levels. Confirm the route call, actual arguments, returned value, downstream consumer and resulting effect. Recover commit history before changing a deliberate bypass that an older architecture note still describes as planned.
