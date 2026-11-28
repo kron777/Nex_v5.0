@@ -6474,3 +6474,60 @@ The Tibetan Mind Map stays descriptive only. No Mind Aspect may gate, score, blo
 ### Next research move
 
 Continue source discovery only on the NEX input side. Locate the earliest actual consumer of the human sentence beyond the chat prompt, and test any candidate representation for directionality: does it classify or shape NEX's generated text, or does it encode the user's requested task? Then verify its producer, schema, callers and first downstream consumer. Keep UNKNOWN where no owner or contract is established. Do not relabel the output opcode taxonomy as an action IR or create a competing representation to fill the gap.
+
+
+## §175 — “Operation type” in the opcode taxonomy means output-event dynamics, not machine execution (28 November 2026)
+
+**Research source:** `kron777/Nex_v5.0_research` main `b9ca75d8076d09b9facd338fb7801932d986b3d3`, specifically `Phase2_SYNTHESIS.txt` and `Phase2_UNRESOLVE_subopcodes.txt`; companion evidence in `Phase1_ACTION_decryption.txt`.
+
+This distinction is worth pinning because the old research deliberately uses the words *operation*, *action*, *proposal* and *commitment*.
+
+### Two different meanings of “operation”
+
+The Phase 2 “five operation types” classify the **temporal behavior of generated output fires**:
+- REGISTER: repeated/sustained output runs;
+- INTERRUPT: a short output transition;
+- REACTIVE: output produced in response to user input;
+- REG-SATURATING: cross-domain metaphor output after a register run;
+- EPISODIC-ARC: generated output occupying a phase in a bounded multi-fire sequence.
+
+These types describe trigger, run length, sequence position and grounding of generated text. They are not machine-operation kinds such as read-file, move-actuator, send-message or write-database. The research does not define executable arguments, preconditions, side-effect classes or permission semantics for these five types.
+
+### ACTION is explicitly not world-manipulation in the examined corpus
+
+The Phase 1 ACTION row states that the output is self-directed: identity claims, capability limitations or a behavioral commitment. It explicitly records **no outward action on external objects** and describes “ACTION” as self-assertion rather than world-manipulation. Its “reactive-single” type means one response per user probe; it does not mean that NEX ran a physical or digital task.
+
+The lone `COMMITMENT_SINGULAR` example follows an explicit user instruction (“only DO it!”) and replies “I will adhere”. That is a linguistic commitment in the response corpus. The study's later prediction that an explicit imperative should produce such a commitment is a prediction about the *wording of the response*, not a verified task execution. No tool invocation or external outcome is attached to that example.
+
+### ACTION_PROPOSAL is an internal generated question phase
+
+In the UNRESOLVE episode, the four ACTION_PROPOSAL fires are examples such as:
+- “Why don't I catch that dip today?”
+- “Why don't I check crypto dips again?”
+- “Why don't I check that kraken dip?”
+
+The report classifies these as forward-facing, operational questions within a generated Fountain episode. It separately states that the entire 2.5-hour episode ran without user messages. The phase is grounded in prior sense-feed content and earlier generated fires, but it remains a textual proposal/question. The episode's final phase may redirect away from the original topic or express a self-answer; no executable operation envelope, capability call or verified outcome is recorded.
+
+### Consequence for the input-to-operation investigation
+
+The output-opcode work does contain a rich account of:
+- generated internal registers and interrupts;
+- language forms that respond to user probes;
+- autonomous self-questioning and proposal-like output;
+- grounding and temporal sequencing within generated thought.
+
+Those are useful cognitive/output grammar findings. They do not supply a type-safe bridge from an incoming human sentence to a capability request. In particular:
+- REACTIVE does not equal “approved”; it means externally triggered text.
+- COMMITMENT_SINGULAR does not equal “executed”; it means a response promises or asserts an action.
+- ACTION_PROPOSAL does not equal “operation”; it means a generated question about a possible course of action.
+- EPISODIC-ARC does not equal RDO planning or a runtime execution workflow.
+
+The current NEX Stage-B ToolCaller remains a separate raw-sentence-to-three-capabilities path. No inspected call or schema maps the historical opcode labels to ToolCaller, ToolRegistry, a robot driver or a verified external effect.
+
+**Disposition:** terminology and directionality clarification only. This refines §174; it does not devalue or discard the research taxonomy. No opcode is promoted to a runtime tool, approval authority or Sentence Code. No defect ID, runtime/test/schema/flag change, or authority change. Preserve the distinction between cognition expressed in language and machine operations represented for execution.
+
+**Source anchors:** research repo `Phase2_SYNTHESIS.txt:60-105,272-278`; `Phase2_UNRESOLVE_subopcodes.txt:335-359,566-581,792-835`; `Phase1_ACTION_decryption.txt:194-215,458-490,600-640`; NEX `decryption/README.md`, `decryption/classifier.py`, `decryption/probe_runner.py`; Stage-B `theory_x/stage_capability/tool_caller.py` and `tools.py`.
+
+### Next probe
+
+Continue looking for the *producer and consumer* of the input-side Sentence Code contract in the active NEX repository and its authoritative design material. A candidate must carry the user's intended operation, not just a label describing NEX's next generated utterance. Trace one real or fixture sentence through the same object into a capability boundary, then separately prove validation, any required approval, execution and outcome verification.
