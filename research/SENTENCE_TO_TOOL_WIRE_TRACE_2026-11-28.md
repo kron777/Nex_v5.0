@@ -167,3 +167,25 @@ The current-day `NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` records thirteen order
 PR #460 studies another reader-to-reader interaction. The membrane's normal OUTSIDE RAG and Stage-B `beliefs_query` use the same retriever with no side filter. Their independent reads can select the same belief ID, then both format it as a `- [Tier` line. The route gap gate counts tier lines, not distinct IDs. The component-level fixture demonstrates shared IDs and duplicate formatting. A full route fixture is intended to show the potential effect against the Technical minimum of two, using one unique seed in an isolated substrate. Exact-head workflow 46187314674 completed successfully on 6b016802831350ff1cf1cf1c19c99fb49e3964b2: 3,079 passed, 7 skipped, 86 subtests; disposable sandbox probe and baseline check OK. The full-route fixture confirms a single unique belief can be represented twice, produce two tier markers and reach the mocked voice request. This is fixture-level evidence only; live host occurrence and impact remain UNKNOWN. No runtime change or defect declaration.
 
 The next evidence step is the exact-head result. If it passes, document the narrow fixture behaviour, then decide whether this is an intended evidence-count contract, a test-only artefact, or a candidate defect requiring source-specific provenance and distinct-evidence counting. Do not silently alter counts or combine arbitrary tool output with belief evidence.
+
+
+## 14. Expanded Sentience 5.5 action-surface comparison (28 November 2026)
+
+Current separate-repository source snapshot: `kron777/Sentience_5.5` main `1767acf1fdb321d046261eb3c3059084c85fc0c8`. Do not conflate it with `kron777/Nex_v5.0`; its own `NEX_REVIEW.md` carries an explicit one-repository-only warning and its reviewed historical snapshot is `61adb34`.
+
+A second pass corrected the scope of §7: the repository also contains Cognitive_Reasoning_Node, Cognitive_Control_Node, Behavior_Execution_Node, Control_Node, Hardware_Interface_Node and Interaction_Interface_Node, beyond the three initially inspected modules.
+
+The inspected surfaces are distinct:
+- VoiceInteractionNode queues a raw string and places it into an LLM response prompt.
+- CognitiveReasoningNode assembles LLM input from state dictionaries and extracts action-shaped fields from JSON output; its `perform_reasoning()` schedules a coroutine and does not retain, await or publish the returned tuple in that wrapper.
+- CognitiveControlNode accepts a pre-structured directive dictionary and returns an approval boolean; no call from the inspected BehaviorExecutionNode path is shown.
+- BehaviorExecutionNode accepts generic state dictionaries, asks an LLM for action fields, and records them with an `executed` note in SQLite; its inspected apply path does not call a hardware interface.
+- HardwareInterfaceNode accepts JSON commands and its execution method performs only a simulated sleep before emitting `status=executed`; no physical driver call appears in the method.
+- ControlNode emits a `/control_output` JSON message; InteractionInterfaceNode emits canned acknowledgements, including `task_execution_started`, not a verified task result.
+- ActionExecutionNode is a separate dictionary-based path whose action method randomly simulates success. The generic CentralColumn Signal notebook is not shown connected to voice intake or a verified executor.
+
+The current repository's seven tests cover focused judgement, idle, bind exposure, abstention, crawler code execution, doctrine correspondence and credential harvesting. They do not establish one full voice-sentence → typed operation → capability validation → approval → real actuator → verified physical outcome path. The ROS launch file declares nodes/endpoints but is not runtime wiring evidence. No ROS graph, robot, external endpoint or hardware was exercised.
+
+**Interpretation:** more action-shaped scaffolding exists than the first comparison showed, but an integrated verified sentence-to-actuator path remains unproven. Treat this as comparative research only, not a remediation plan for Sentience 5.5 and not a substitute for the existing NEX Sentence Code. NEX's owner/schema for that representation remains UNKNOWN. Maintain the interpretive Mind Aspect / descriptive-only Mind Map boundary; validation, approval, execution and verification remain separate.
+
+Next: resume source-first discovery in NEX v5.0, locate the existing Sentence Code producer/schema/consumers, and trace one sentence to a pure/read-only capability with a verifiable result. Do not create a replacement representation or autonomous caller in Phase 0.
