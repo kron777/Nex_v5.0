@@ -316,3 +316,22 @@ SPEECH.md describes NEX speaking her own crystallized observations via Kokoro TT
 The inspected speech/ and voice/ inventories do not show an inbound ASR/STT module or microphone-to-transcript route. /api/chat accepts a text prompt; /api/speech/speak accepts text for playback. This is a scoped source finding only: it does not establish what the user's browser/OS or an external application may do before submitting text, nor exclude experiments in other repositories/untracked files.
 
 For the current sentence-to-operation trace, NEX's verified ingress is text. If spoken commands are later in scope, trace audio capture → transcription → transcript provenance/correction → text request hand-off independently. Outbound TTS does not imply inbound speech understanding. No new audio integration or runtime change.
+
+
+## 24. Consolidated source-evidence map and next milestone (28 November 2026)
+
+Current NEX main baseline: 18c8f06171e1de35c3210831a49b63d0e2487af0. See INDEX §181 for the full stage matrix.
+
+Condensed result:
+- Verified text intake is POST /api/chat's trimmed prompt string.
+- Mind Aspect/faculty interpretation is later prompt context, not a Stage-B selector input; the Tibetan Mind Map is descriptive only.
+- Membrane classification and ExecutiveControl/register logic are separate route/presentation readers; neither is an operation IR.
+- Existing Sentence Code owner/schema/producer/consumer remains UNKNOWN.
+- RDO objective.v1 is structured engineering intake and its Extrapolator produces development obligations/work packages, not runtime operations.
+- Sister-repo opcodes/sentence skeletons classify NEX's generated output, not user commands.
+- Stage-B is normal-boot wired and has exactly three bounded capabilities: allowlisted HTTP GET, bounded arithmetic AST, read-only belief retrieval. The ToolCaller reads raw prompt text and selects via patterns.
+- No separate approval step is visible for these bounded current tools, but this must not be generalized to state-changing/embodied operations.
+- ToolResult is a post-execution result envelope; no general pre-execution operation IR or postcondition verifier is established.
+- Current-main GUI tool test uses is_probe=True; draft PR #459 separately covers non-probe Technical gap refusal. The exact test evidence and current documentation CI status remain separately qualified.
+
+The next milestone is location and proof of the existing Sentence Code producer/schema/consumer, not tool expansion. If it cannot be found in authoritative material/source, keep UNKNOWN and report the exact surfaces examined. No new framework, autonomous caller, actuator or authority change belongs in Phase 0.
