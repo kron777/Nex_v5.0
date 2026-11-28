@@ -698,3 +698,15 @@ INDEX §175 and research-note §18 sharpen the prior-art distinction:
 - These are useful output grammar/cognitive dynamics and remain distinct from incoming sentence semantics, typed operation representation, capability validation, approval, execution and verification.
 
 No taxonomy is discarded, promoted to execution authority or integrated into NEX runtime. The existing Sentence Code owner/schema remains UNKNOWN. Continue NEX-side producer/consumer tracing rather than creating a replacement.
+
+
+## Continuity checkpoint — RDO structured-intake boundary clarified (28 November 2026)
+
+INDEX §176 and research-note §19 record RDO's objective.v1 contract as the closest existing typed human-request path discovered.
+
+- objective.v1 preserves `original_text` and caller-supplied `intent`, but also requires 1–200 structured engineering seed obligations and typed relationships. The intake validator does not parse the raw request into seeds.
+- The Recursive Extrapolator converts these seeds into development obligations, reconciles against a repository snapshot, and emits proposed work packages. It does not compile runtime user sentences into machine operations or execute them.
+- Payloads reject reconciliation outcomes, evidence claims, approval flags and arbitrary execution instructions. Context requirements begin unmapped/review-required, and execution readiness is blocked while context remains unmapped. Human handoff review remains separate.
+- This is valuable precedent for provenance-rich, bounded structured intake, but not the existing runtime Sentence Code. Do not conflate development work packages and runtime operations.
+
+The next runtime-Sentence-Code study must locate an actual producer/schema/consumer in NEX source or authoritative design material, and prove that its meaning is an operating-environment operation rather than a development objective. No runtime, RDO, schema, flag or authority change was made.
