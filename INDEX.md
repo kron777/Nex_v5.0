@@ -6716,3 +6716,32 @@ The earliest sentence representation shown here is the original prompt string. N
 ### Next bounded study
 
 Trace the first real consumer after ToolResult staging and the precise boundaries between selected capability, permitted effect and postcondition. Keep this separate from response-grounding, voice-register choice and Mind Aspect interpretation. Search for the existing Sentence Code schema/producer only; do not create a substitute in Phase 0.
+
+
+## §180 — The tracked speech subsystem is outbound TTS; inbound human voice transcription is not established (28 November 2026)
+
+**Source snapshot:** NEX main 18c8f06171e1de35c3210831a49b63d0e2487af0. Scope: SPEECH.md, the tracked speech/ and voice/ file inventories, speech/queue_consumer.py, speech/on_demand.py, gui/server.py speech routes and tests/test_speech.py.
+
+### What is implemented
+
+The speech documentation describes NEX speaking its own crystallized self-observations aloud through Kokoro TTS. The tracked speech package contains configuration, Kokoro synthesis, playback, a queue consumer, voice selection/state, and on-demand speaking. The queue consumer reads text rows and sends them to synthesis/playback; the on-demand route accepts text and speaks it. GUI routes include POST /api/speech/speak and POST /api/speech/stop.
+
+The speech tests focus on quiet hours, queue creation/enqueue/deduplication, flushing, pause behavior and shutdown during synthesis. They exercise synthesis/playback with stubs; they do not cover audio capture, speech recognition or transcript construction.
+
+### What is not established by this surface
+
+The tracked speech/ package does not expose an inbound microphone/ASR/STT module or route in the inspected file inventory. The inspected voice/ package holds the LLM client and register catalogue; the GUI speech routes are outbound playback controls. Separately, POST /api/chat accepts a text prompt field, not an audio payload.
+
+This is a scoped repository finding, not proof that the user's browser, operating system or an external application cannot transcribe speech before submitting text to /api/chat. It also does not prove that no ASR experiment exists in an uninspected external repo or untracked file.
+
+### Consequence for the sentence-to-operation goal
+
+The current NEX route begins at a text string. If voice interaction is in scope, the inbound path—audio capture, transcription, transcript provenance/correction and hand-off to the same sentence interpretation boundary—must be traced separately. Outbound TTS is not evidence of inbound voice perception, just as a generated-language opcode is not an executable operation.
+
+**Disposition:** input/output channel boundary only. No missing feature defect ID, no new speech-recognition component, no external audio integration and no runtime change. Gate 0 and Phase 1 boundaries remain unchanged.
+
+**Source anchors:** SPEECH.md:1-18,31-66,79-112; speech/queue_consumer.py; speech/on_demand.py; speech/kokoro_backend.py; gui/server.py:3140-3174; tests/test_speech.py. Main snapshot 18c8f06171e1de35c3210831a49b63d0e2487af0.
+
+### Next bounded study
+
+Keep textual input and audio input separate in the evidence map. If the target includes spoken commands, identify the actual transcription provider/owner and the transcript hand-off before looking for operation compilation. Do not infer ASR from a TTS package or browser-level microphone UI.
