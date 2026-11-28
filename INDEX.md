@@ -2193,3 +2193,33 @@ This is a test proposal, not a validated result. PR #463 is draft; exact-head fu
 **Next step:** inspect exact-head CI and review any failure at the specific persistence or prompt-injection boundary. Do not merge or promote the claim without a green exact-head result.
 
 **Boundaries:** tests only; no runtime code, feature defaults, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 authority, host process, live database or experiment state changed.
+
+
+---
+
+## 73. Bonsai concurrent mutation and status-snapshot consistency — source review (29 November 2026)
+
+**Source snapshot:** main at `18c8f06171e1de35c3210831a49b63d0e2487af0`. Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `tests/test_dynamic.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
+
+### Observed ownership and access pattern
+
+- The Dynamic `_sense_poll_loop` calls `run_pipeline()` on the shared BonsaiTree; the pipeline calls `tree.attend()` for matched branches.
+- The separate `_accumulator_loop` calls `tree.decay_pass()` every 30 seconds, mutating focus and texture across the same node objects.
+- `DynamicState.status()` calls `tree.snapshot()`. Fountain obtains this status for the current generation and reuses the resulting status dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`.
+- `BonsaiTree` has no explicit lock or other synchronization around `_nodes`, node fields, `attend()`, `decay_pass()` or `snapshot()`. `snapshot()` first obtains a list of node references, then reads their fields and computes aggregate values.
+- The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. The inspected tests do not characterize concurrent `attend()`/`decay_pass()` mutation against `snapshot()`.
+
+### What this does and does not establish
+
+This is a source-derived concurrency/consistency question, not a reproduced defect. Concurrent updates could make a status read reflect values from slightly different moments, and competing read-modify-write updates deserve examination. No data corruption, lost focus increment, exception or incorrect Fountain decision has been observed from this review. A short best-effort status read may be entirely adequate for the current consumers; the code does not state a formal snapshot-consistency contract.
+
+### Next research step — do not add a lock yet
+
+1. Establish which consumers require a coherent multi-field snapshot and which only need a best-effort ranking signal.
+2. Check whether focus/texture invariants are relied on across fields, or whether the branch list's focus values are sufficient for Fountain's current selection use.
+3. If coherent snapshots are required, design a deterministic interleaving probe before choosing a lock, immutable-copy or ownership-serialization approach. Include the write path, snapshot path, Dynamic cadence and Fountain read cost.
+4. If eventual/best-effort consistency is the intended contract, document it and test the required weaker invariants rather than introducing synchronization for appearance.
+
+Do not interpret the absence of a lock as permission to add one. This is a research obligation discovered by tracing the actual shared object across worker owners and downstream consumers.
+
+**Boundaries:** no runtime code, thread model, feature flag, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 or host state changed.
