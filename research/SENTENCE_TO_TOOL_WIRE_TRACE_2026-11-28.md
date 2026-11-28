@@ -240,3 +240,18 @@ The key artifacts are directional:
 This research is valuable as a native grammar for NEX's own generated language and the conditions that shape it. It does not define an incoming-sentence AST/IR or prove a connection to Mind Aspect interpretation, RDO Recursive Extrapolator, capability validation, approval, execution or outcome verification. The existing user-facing Sentence Code owner/schema remains UNKNOWN. Do not repurpose output opcodes or sentence skeletons as a user-operation contract.
 
 The next study remains NEX input-side producer/consumer discovery, with directionality as the first test: generated language classification versus encoding a user's requested task. No NEX runtime change or authority change is proposed.
+
+
+## 18. Opcode “operation types” are temporal classes of generated output, not machine execution types (28 November 2026)
+
+Follow-up to §§14 and 17 after reading the full Phase 2 taxonomy and UNRESOLVE/ACTION sections.
+
+`Phase2_SYNTHESIS.txt` defines five “operation types”: REGISTER, INTERRUPT, REACTIVE, REG-SATURATING and EPISODIC-ARC. These classify the cadence/trigger/sequence behavior of generated Fountain/chat output. They do not represent machine operations with typed arguments, preconditions, side-effect classes or permission semantics.
+
+The Phase 1 ACTION row is explicit: in the historical corpus it is user-triggered self-description (identity claims, capability limitations, behavioral commitments), with no outward action on external objects. “Reactive-single” means one textual response per user probe. The lone COMMITMENT_SINGULAR sample answers an explicit “only DO it!” user instruction with “I will adhere”; the evidence records a linguistic commitment, not that any task ran.
+
+ACTION_PROPOSAL is a four-fire phase inside the UNRESOLVE generated question episode (“Why don't I catch/check the dip?”). Its report says the 2.5-hour episode occurred without user messages. It is a grounded, forward-facing question within an internal narrative arc, not a ToolCaller request or execution record. The taxonomy's final EPISODIC-ARC type is therefore also not interchangeable with RDO development work packages or runtime action execution.
+
+This narrows the previous conclusion: the old research contains output-form and self-generated proposal/commitment patterns, but it does not demonstrate the incoming user sentence becoming a typed machine operation. Keep that research as prior art; do not relabel or transplant it as an execution IR.
+
+No NEX runtime code, feature flags, schemas, tests, prompt policies, databases or authority changed.
