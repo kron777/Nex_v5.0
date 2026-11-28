@@ -213,7 +213,7 @@ class TestFountainGenerator(unittest.TestCase):
                     "branches": [
                         # Readiness consumes focus_increment labels; branch
                         # selection and workspace arbitration consume focus_num.
-                        {"branch_id": "ai_research", "focus_increment": "g", "focus_num": 0.9},
+                        {"branch_id": "ai_research", "focus_increment": "f", "focus_num": 0.9},
                         {"branch_id": "systems", "focus_increment": "b", "focus_num": 0.2},
                     ],
                     "consolidation_active": True,
