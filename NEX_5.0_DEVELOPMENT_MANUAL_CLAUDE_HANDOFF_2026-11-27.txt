@@ -2143,3 +2143,34 @@ The prior test did not cross that final application boundary: it called the pure
 Inspect exact-head CI for PR #461. If it passes, retain the narrow test claim and then separately consider whether an isolated full-generation probe can observe the branch-selection result without introducing runtime changes. If it fails, diagnose the fixture/consumer boundary before widening scope. Do not change `NEX5_GLOBAL_WORKSPACE`, `NEX5_BRANCH_TEMP`, live services or databases to make the test pass.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, Tibetan mind-map policy, cognitive/action-authority separation, runtime behaviour or deployment state changed.
+
+
+---
+
+## 71. Fountain branch selection → carried context → self-narrative trace (29 November 2026)
+
+**Source snapshot:** main at `18c8f06171e1de35c3210831a49b63d0e2487af0`. This is a source/configuration trace only; no host environment or running process was inspected.
+
+### Connected source path
+
+1. Fountain's `_generate()` obtains `dynamic_state.status()`, which includes the Stage-2 Bonsai branch focus vector. After the generated thought returns, it sorts those branches and selects `hot_branch` through `_weighted_branch_pick()`.
+2. The selected branch is recorded in `recursion_attrib` and in the resulting `fountain_events.hot_branch` row. The thought and selected branch are also passed to the carry path.
+3. Unless `NEX5_RETRIEVAL_TEETH=1` diverts the carry, `_carry_branch` remains the selected `hot_branch`. The tracked `nex_keepalive.sh` launch command does not set `NEX5_RETRIEVAL_TEETH`; any parent/systemd override remains unknown.
+4. When enabled, `NEX5_HOT_OBSERVER=1` passes the thought and carried branch to `hot_observer.observe()`. That observer writes a branch-tagged meta-belief every third eligible fire; it is not a per-fire write.
+5. When enabled, `NEX5_MOMENTUM=1` calls `capture_momentum()` with the thought and carried branch. The momentum row stores both the fragment and branch.
+6. `SelfNarrative.build_narrative()` independently reads recent branch IDs from the last two hours of `fountain_events.hot_branch`, reads the most recent eligible hot-observer belief, and calls `read_momentum()`, whose returned carry line includes the branch label when present.
+7. Fountain constructs its `SelfNarrative` instance only when `NEX5_SELF_NARRATIVE=1`, and `_build_prompt()` injects the resulting narrative only under that same flag.
+
+The tracked `nex_keepalive.sh` launch command sets `NEX5_SELF_NARRATIVE=1`, `NEX5_HOT_OBSERVER=1`, `NEX5_MOMENTUM=1`, `NEX5_GLOBAL_WORKSPACE=1` and `NEX5_BRANCH_TEMP=0.35`. This establishes the checked-in launcher configuration, not the actual environment of a running host. Parent environment files, systemd overrides, process identity and current flag values remain unverified.
+
+### Interpretation and evidence boundary
+
+This is a meaningful source-level route from numeric Stage-2 attention through a Fountain branch choice into persisted, branch-labelled context that can be reintroduced into a later prompt. It is not merely a list of faculties. The workspace frame and the carried self-narrative are separate prompt contributions with different producers and timing.
+
+It still does not prove that the host is running this launcher, that the flags are active, that the next prompt actually receives the expected narrative in deployment, or that the language model uses it to change subsequent thought selection. A prompt contribution is not a measured behavioural effect. The Tibetan mind map remains descriptive and does not participate as an action authority in this pathway.
+
+### Next bounded test seam
+
+PR #461 tests the actual Fountain workspace prompt consumer for the Bonsai-derived frame, pending exact-head CI. A subsequent isolated test can separately exercise a complete mocked Fountain generation cycle: provide a controlled Bonsai status, observe the selected branch in `fountain_events` and momentum persistence, then build the next prompt with `NEX5_SELF_NARRATIVE=1` and verify the branch-labelled carry/narrative is present. Keep this separate from PR #461 so a failure identifies which edge is weak. No live flags, host services, databases or experiment state should be changed.
+
+**Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, runtime code, feature defaults, host state or action authority changed by this source study.
