@@ -710,3 +710,15 @@ INDEX §176 and research-note §19 record RDO's objective.v1 contract as the clo
 - This is valuable precedent for provenance-rich, bounded structured intake, but not the existing runtime Sentence Code. Do not conflate development work packages and runtime operations.
 
 The next runtime-Sentence-Code study must locate an actual producer/schema/consumer in NEX source or authoritative design material, and prove that its meaning is an operating-environment operation rather than a development objective. No runtime, RDO, schema, flag or authority change was made.
+
+
+## Continuity checkpoint — Stage-B capability test boundary (28 November 2026)
+
+INDEX §177 and research-note §20 inventory the current-main test surface.
+
+- `tests/test_tools.py`: 40 methods; ToolRegistry exposes exactly `web_fetch`, `python_exec`, `beliefs_query`. The calculation sentence trace is component-level ToolCaller → ToolRegistry → ToolResult → prompt-formatting.
+- `tests/test_gui.py`: 11 methods; `test_chat_calculation_uses_safe_tool_wire` is the only current-main GUI Stage-B route fixture, and it explicitly uses `is_probe=True`. It verifies the mocked voice prompt receives the result, not ordinary Technical refusal ordering.
+- Draft PR #459 is the separate non-probe Technical route characterization; draft PR #460 covers duplicate belief retrieval across the normal membrane and Stage-B query path. Both exact-head workflows passed; neither changes runtime behavior.
+- The tests do not establish a general typed Sentence Code, Mind Aspect → capability-selector wire, action approval, actuator/state-changing capability, or independently verified external effect.
+
+Keep the current three-capability scope unchanged. Continue input-side producer/schema/caller discovery; do not mistake component tests or a probe route for the general runtime operation chain.
