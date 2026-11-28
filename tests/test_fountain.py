@@ -207,14 +207,14 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertEqual(gen.last_thought(), "the loop is closed")
 
     def test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt(self):
-        gen = None
-
         class BranchState:
             def status(self):
                 return {
                     "branches": [
-                        {"branch_id": "ai_research", "focus_num": 0.9},
-                        {"branch_id": "systems", "focus_num": 0.2},
+                        # Readiness consumes focus_increment labels; branch
+                        # selection and workspace arbitration consume focus_num.
+                        {"branch_id": "ai_research", "focus_increment": "g", "focus_num": 0.9},
+                        {"branch_id": "systems", "focus_increment": "b", "focus_num": 0.2},
                     ],
                     "consolidation_active": True,
                     "active_branch_count": 2,
