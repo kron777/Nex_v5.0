@@ -722,3 +722,12 @@ INDEX §177 and research-note §20 inventory the current-main test surface.
 - The tests do not establish a general typed Sentence Code, Mind Aspect → capability-selector wire, action approval, actuator/state-changing capability, or independently verified external effect.
 
 Keep the current three-capability scope unchanged. Continue input-side producer/schema/caller discovery; do not mistake component tests or a probe route for the general runtime operation chain.
+
+
+## Continuity checkpoint — Stage-B normal boot wiring confirmed (28 November 2026)
+
+INDEX §178 and research-note §21 record positive production-source reachability: run.py constructs ToolRegistry + ToolCaller at startup, attaches both to AppState, and then passes that state to create_app. The alternate build_state factory defaults with_tools=True; /api/tools/available exposes the inventory.
+
+The three capabilities are still exactly allowlisted HTTP GET, bounded arithmetic AST and read-only belief retrieval. No separate approval stage is visible between heuristic selection and direct execute call; keep this claim limited to those three tools. HTTP GET is an external network read. No shell, filesystem-write, arbitrary Python or actuator tool is registered.
+
+This is source-level normal-boot wiring, not live host evidence. User host build/version and current process state remain UNKNOWN. The general typed Sentence Code is still unlocated. No capability expansion, autonomous Fountain caller, runtime modification, feature flag or authority change occurred.
