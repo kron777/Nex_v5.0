@@ -202,3 +202,24 @@ The base `voice.registers.classify()` remains a stub returning Conversational. `
 The classifier is for voice presentation, not the user's typed machine operation. Keep it distinct from Mind Aspect interpretation and from Stage-B ToolCaller. The Mind Aspects remain interpretive/context contributors; the Tibetan Mind Map remains descriptive only. The existing general Sentence Code owner/schema and its consumer path remain UNKNOWN.
 
 Method refinement: a class definition, import, process registration and standalone passing tests are separate evidence levels. Confirm the route call, actual arguments, returned value, downstream consumer and resulting effect. Recover commit history before changing a deliberate bypass that an older architecture note still describes as planned.
+
+
+## 16. Full /api/chat intent-like classifier order and the missing typed operation wire (28 November 2026)
+
+Current NEX main snapshot: `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+
+The route contains several distinct sentence readers; their outputs are not interchangeable:
+- Stage-4 QueryRouter classifies INSIDE/OUTSIDE and selects a retrieval path; INSIDE may return a Philosophical register hint.
+- ExecutiveControl is a lexical/pattern voice-register classifier, but the current route bypasses it in favour of the documented Philosophical default (see §15).
+- `_is_instruction_query()` is a boolean bypass for the VoiceEngine substrate path on selected mechanical/factual queries; it is not a tool parser.
+- Stage-B ToolCaller reads the raw prompt, returns one of three bounded capability names, derives tool-specific keyword arguments, and ToolRegistry executes. It does not receive faculty outputs, the membrane's retrieved belief text or ExecutiveControl's result.
+
+Order from source: initial register → membrane retrieval route → Stage-B ToolCaller execution/result staging → register hint → Technical thin-belief response gate → optional VoiceEngine substrate branch (where `_is_instruction_query` may skip it) → later ordered faculty-block composition → VoiceClient prompt/reply. The normal prompt faculty set contains thirteen blocks; these are downstream interpretation/context contributions, not upstream ToolCaller inputs or action-control gates.
+
+The route-order evidence explains the already-passing fixture characterizations:
+- PR #459: successful pure arithmetic can occur before the Technical response-grounding gate returns a refusal.
+- PR #460: the same distinct belief can be formatted twice by normal OUTSIDE retrieval and `beliefs_query`, clearing the two tier-marker threshold in an isolated fixture.
+
+No change to either behavior is proposed. The distinction is response grounding versus operation execution, not approval. A future typed operation representation must remain separate from query route, register, substrate retrieval bypass, ThoughtPacket, ToolResult and RDO objective/obligations. The actual Sentence Code owner/schema remains UNKNOWN.
+
+No Mind Aspect is added as a gate, score, veto, permission or approval authority. No runtime source, flag, schema, prompt policy or database changed.
