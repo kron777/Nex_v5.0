@@ -305,3 +305,14 @@ The source order is HTTP JSON → trimmed prompt → session persistence/membran
 This establishes a narrow, real text-to-capability bridge but not the general Sentence Code. The only representation established at ingress is the string itself. A separate Sentence Code may exist elsewhere; global absence remains UNKNOWN.
 
 No runtime change, defect ID or new parser proposed. Preserve Mind Aspect interpretation / typed operation / capability validation / approval / execution / verification separation.
+
+
+## 23. Tracked speech path is outbound Kokoro TTS, not demonstrated inbound transcription (28 November 2026)
+
+Current NEX main snapshot: 18c8f06171e1de35c3210831a49b63d0e2487af0.
+
+SPEECH.md describes NEX speaking her own crystallized observations via Kokoro TTS. The tracked speech package contains synthesis, playback, voice state/configuration, a queue consumer and an on-demand text-to-speech interface. The GUI exposes /api/speech/speak and /api/speech/stop. tests/test_speech.py covers quiet hours, queueing, deduplication, flush/pause and shutdown around synthesis/playback using stubs.
+
+The inspected speech/ and voice/ inventories do not show an inbound ASR/STT module or microphone-to-transcript route. /api/chat accepts a text prompt; /api/speech/speak accepts text for playback. This is a scoped source finding only: it does not establish what the user's browser/OS or an external application may do before submitting text, nor exclude experiments in other repositories/untracked files.
+
+For the current sentence-to-operation trace, NEX's verified ingress is text. If spoken commands are later in scope, trace audio capture → transcription → transcript provenance/correction → text request hand-off independently. Outbound TTS does not imply inbound speech understanding. No new audio integration or runtime change.
