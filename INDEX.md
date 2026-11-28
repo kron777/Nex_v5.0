@@ -6630,3 +6630,45 @@ This is consistent with current source: the registered tool surface remains thre
 ### Next bounded study
 
 Keep the current three-tool surface unchanged until authority permits more. Continue locating the existing Sentence Code producer/schema and its callers. For any candidate, add a fixture that proves the type is constructed from the user's intended task, reaches the appropriate capability, and remains separate from prompt text, output grammar, engineering obligations and response-grounding counts. Any future state-changing or embodied tool must have its own capability/approval/execution/verification boundary; do not add it as a side effect of this Phase 0 study.
+
+
+## §178 — Stage-B tool capabilities are constructed and attached during the normal run.py boot path (28 November 2026)
+
+**Source snapshot:** NEX main 18c8f06171e1de35c3210831a49b63d0e2487af0. Relevant paths: run.py, gui/server.py, theory_x/stage_capability/tool_caller.py, theory_x/stage_capability/tools.py.
+
+### Positive production-wiring evidence
+
+The current run.py boot sequence reaches its explicit “12. Tool use” stage, imports ToolRegistry and ToolCaller, constructs:
+- ToolRegistry(beliefs_reader=readers["beliefs"]);
+- ToolCaller(tool_registry).
+
+Later in the same boot path, it assigns both to the process AppState (state.tool_registry and state.tool_caller) before calling create_app(state, shutdown_gate=...) and starting the Flask application. No opt-in environment flag or user-supplied attachment is present in this run.py path.
+
+The alternate factory gui.server.build_state() also defaults with_tools=True; when true it constructs the same registry/caller pair and includes both in the resulting AppState. The public GET /api/tools/available route reports the registry's current inventory. This closes a possible ambiguity from test-only fixtures: Stage-B is explicitly wired in the tracked normal boot implementation, not merely created by individual tests.
+
+### Effective capability boundary
+
+The registered implementation still has exactly three capability names:
+1. web_fetch: allowlisted external HTTP GET;
+2. python_exec: bounded arithmetic AST interpreter;
+3. beliefs_query: read-only belief retrieval.
+
+For each selected chat request, gui/server.py directly calls ToolRegistry.execute() after ToolCaller.should_use_tool(prompt). No additional human-approval step is visible between this heuristic selection and invocation on the inspected chat path. This observation is bounded by the actual capability set: it does not establish that shell, file-write, arbitrary Python, robot, deployment or other state-changing tools are registered. The HTTP fetch does make an external network read; arithmetic is pure; belief lookup is read-only.
+
+The source-level normal-boot wiring is not a live host observation. No process environment, running Flask instance, host request log or live tool invocation was inspected during this pass. The current repository wiring is established; whether the user's host is currently running this exact mainline build remains UNKNOWN.
+
+### Test and architecture implications
+
+This positive wiring fact complements §177 rather than replacing its test boundary:
+- mainline unit coverage exercises the three bounded capabilities and ToolCaller selection;
+- the current mainline /api/chat tool fixture uses is_probe=True;
+- PR #459 separately characterizes the ordinary non-probe Technical gap-refusal ordering;
+- no current-main test establishes a general typed operation object, Mind Aspect inputs to capability selection, action approval, a state-changing capability or a verified actuator effect.
+
+**Disposition:** normal-boot source wiring confirmed. No defect ID and no remediation proposed for the bounded Stage-B surface. This does not close the general Sentence Code gap and is not a live host claim. No runtime source, test, flag, schema, database or authority changed.
+
+**Source anchors:** run.py:787-793,882-883,987-991; gui/server.py:950-975,1050-1100,1154-1172,1912-1948,4492-4499; theory_x/stage_capability/tool_caller.py; theory_x/stage_capability/tools.py. Main snapshot 18c8f06171e1de35c3210831a49b63d0e2487af0.
+
+### Next bounded study
+
+Continue to trace the input-side representation, not the mere availability of the terminal capabilities. The next meaningful edge is the production caller contract that supplies text to Stage-B and the upstream route that shapes the request. Keep the proof chain directional: raw human sentence → existing interpretive representation (if one exists) → typed operation (owner/schema UNKNOWN) → capability validation → any required approval → bounded execution → verification. Do not add broader tools or an autonomous Fountain caller during Phase 0.
