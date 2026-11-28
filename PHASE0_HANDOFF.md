@@ -731,3 +731,16 @@ INDEX §178 and research-note §21 record positive production-source reachabilit
 The three capabilities are still exactly allowlisted HTTP GET, bounded arithmetic AST and read-only belief retrieval. No separate approval stage is visible between heuristic selection and direct execute call; keep this claim limited to those three tools. HTTP GET is an external network read. No shell, filesystem-write, arbitrary Python or actuator tool is registered.
 
 This is source-level normal-boot wiring, not live host evidence. User host build/version and current process state remain UNKNOWN. The general typed Sentence Code is still unlocated. No capability expansion, autonomous Fountain caller, runtime modification, feature flag or authority change occurred.
+
+
+## Continuity checkpoint — HTTP chat ingress and typed-operation boundary (28 November 2026)
+
+INDEX §179 and research-note §22 pin the current /api/chat ingress.
+
+- The JSON prompt field is converted only to a trimmed string; empty input is rejected.
+- The same string is persisted, sent to the membrane QueryRouter and passed to Stage-B ToolCaller. Separate register and is_probe fields do not represent the requested operation.
+- No typed Sentence Code/operation schema, canonical operation ID, typed arguments, preconditions, side-effect class or approval request is created before tool selection in this route.
+- ToolCaller creates tool-specific kwargs only for its bounded three-capability set. Mind Aspect prompt blocks are assembled later and are not selector inputs.
+- The route is a narrow text-to-capability bridge, not a general sentence-to-operation compiler. The current route starts at a raw string; global existence of the user's broader Sentence Code elsewhere remains UNKNOWN.
+
+No runtime change or authority change. Continue tracing downstream operation/result contracts and the existing Sentence Code owner/schema without inventing a replacement.
