@@ -6345,3 +6345,44 @@ The Tibetan Mind Map remains descriptive only. No Mind Aspect may gain gate, sco
 ### Next bounded study
 
 Return to NEX v5.0 only. Search the existing Sentence Code representation by tracing actual producers and consumers from the source tree and authoritative project material, not by inventing a new name or class. Then select one sentence and prove each transition independently. The first fixture should terminate at a pure/read-only capability and verify its result. If the owner/schema or intended contract cannot be located, leave it UNKNOWN and record precisely which search surfaces were covered.
+
+
+## §172 — ExecutiveControl classifies voice register, but the current chat route deliberately bypasses it (28 November 2026)
+
+**Source snapshot:** NEX main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Relevant files: `theory_x/executive_control.py`, `voice/registers.py`, `gui/server.py`, `tests/test_executive_control.py`, `tests/test_gui.py`.
+
+### Why this study was triggered
+
+The project `SPECIFICATION.md` §5 says the Soul loop's `intend` stage classifies query intent and routes to a primary voice register. `ARCHITECTURE.md` §5 describes `voice/registers.py::classify()` as a Phase-1 stub, to be replaced by the real classifier in Phase 3. A targeted source search therefore needed to distinguish the specification's intended intent classifier, the implemented replacement, and the code path actually used by current chat.
+
+### What exists
+
+- `voice/registers.py::classify(text)` remains a stub: it returns `CONVERSATIONAL` for every input.
+- `theory_x/executive_control.py::ExecutiveControl.select(prompt, session_id)` is a real heuristic voice-register classifier. It scores Analytical, Technical and Philosophical lexical/pattern signals, applies a 0.15 prior-register continuity bias, and returns one of the four `Register` objects. Its scoring logic does not produce a typed operation, action schema, capability request, approval record or execution instruction.
+- `gui/server.py` imports `ExecutiveControl`, instantiates it with the register catalogue, and attempts to register it as a process-lifetime Theory X `SentienceNode`. Registration means the node is part of the process-level node registry; it does not prove that its `select()` method is called for each chat turn.
+- `tests/test_executive_control.py` validates its standalone 30-query classification set, philosophical boundary cases, continuity bias and SentienceNode protocol. These tests exercise the classifier API, not the complete `/api/chat` caller.
+
+### The active chat path is different
+
+The current `/api/chat` route chooses an explicit user-supplied register when present; otherwise it selects `Philosophical` directly. The route does not call `_executive.select()` or `voice.registers.classify()` on this path. `tests/test_gui.py` explicitly asserts the Philosophical default and explicit Technical override.
+
+The inline comment dates the choice to **29 May 2026**: “default chat to Philosophical (probe-quality richness)” and says to restore the `_executive.select` branch to revert. The historical commit `b4883ed7d85d38d31b9c5df562209ead0c5170f0` records the Philosophical default as one of that session's wins and retains the instruction to restore the classifier branch only on deliberate reversion. This is therefore an intentional experiment/selection, not an accidental missing import. Do not switch it back merely because the older architecture document still describes the classifier as the intended path.
+
+### Why this is not the Sentence Code
+
+This classifier makes a **presentation/register choice** about how the voice should answer. It is not the semantic interpretation of the user's requested task, and it does not create an operation representation. It is also separate from the Mind Aspect blocks assembled into prompt context and from Stage-B `ToolCaller`, which currently receives the raw sentence and selects one of its bounded capabilities. No source trace shows the Mind Aspect outputs or ExecutiveControl register result flowing into a typed Sentence Code object or operation request.
+
+The current architecture therefore has three distinct mechanisms which must not be conflated:
+1. Mind Aspect/faculty outputs: bounded interpretive and prompt-context contributions.
+2. ExecutiveControl: heuristic voice-register classification, currently bypassed by the normal chat default.
+3. ToolCaller: raw-sentence selection of a bounded Stage-B capability.
+
+None is demonstrated to be the missing general Sentence Code representation.
+
+**Disposition:** source-reachability and design-history observation only. No defect ID assigned: the classifier bypass is explicitly documented as a deliberate register choice. No register behavior changed. The Soul-loop intent description, current route choice, standalone test coverage and actual call reachability should remain distinct in the manual. No Gate 0 or Phase 1 status change.
+
+**Source anchors:** `SPECIFICATION.md:247-252`; `ARCHITECTURE.md:235-244`; `voice/registers.py:1-80`; `theory_x/executive_control.py:1-280`; `gui/server.py:157-168,1484-1496,1948-1960`; `tests/test_executive_control.py`; `tests/test_gui.py:112-121`; commit `b4883ed7d85d38d31b9c5df562209ead0c5170f0`.
+
+### Development-method lesson
+
+A named classifier, a passing classifier test suite and a caller import do not prove production reachability. For every interpretive or intent mechanism, verify the exact route call, the arguments it receives, the returned representation, its actual consumer and its downstream effect. Use commit history when a bypass may be a deliberate experiment; do not “repair” it from a stale design note.
