@@ -281,3 +281,14 @@ NEX main snapshot: `18c8f06171e1de35c3210831a49b63d0e2487af0`.
 This test inventory supports the narrow three-capability implementation, not a general operation compiler. No tests in these inspected files cover Mind Aspect inputs to operation selection, a general typed operation IR, action approval, an actuator/state-changing tool, or independent external/physical outcome verification. Do not infer these from passing unit or probe-route fixtures.
 
 No runtime/test code or authority changed. Continue locating the existing Sentence Code producer/schema and callers; preserve the separation from output grammar, RDO engineering work and response-grounding gates.
+
+
+## 21. Stage-B registry/caller are wired in the tracked normal run.py boot path (28 November 2026)
+
+On NEX main 18c8f06171e1de35c3210831a49b63d0e2487af0, run.py reaches its “Tool use” boot stage, constructs ToolRegistry(readers["beliefs"]) and ToolCaller(registry), attaches both to AppState, then calls create_app(state, ...). The alternate build_state factory also defaults with_tools=True. GET /api/tools/available exposes the registry inventory.
+
+This confirms source-level normal boot wiring—not merely a test fixture or optional manually attached instance. The three registered capabilities remain allowlisted HTTP GET, bounded arithmetic AST and read-only belief retrieval. /api/chat calls ToolRegistry.execute() directly following raw-sentence heuristic selection; no separate human-approval step is visible on this path. The actual capability set is limited: no shell, filesystem-write, arbitrary Python or robot actuator tool is registered. HTTP GET is an external network read; arithmetic is pure and belief retrieval is read-only.
+
+Do not overstate this as live host observation. No user machine process/environment/request was inspected. This pass establishes the tracked startup implementation only. It also does not alter §177's test boundary: current-main GUI tool test uses is_probe=True; PR #459 is the separate normal Technical gap-gate fixture.
+
+No runtime behavior or authority changed. The remaining unknown is not “are the current three capabilities wired in the repo?”—yes, by source. It is “where is the typed user-operation representation upstream of capability selection, and how would a broader side-effecting capability be validated, approved, executed and verified?” Continue with that direction; no new tool or autonomous caller.
