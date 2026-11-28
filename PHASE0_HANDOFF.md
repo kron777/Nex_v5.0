@@ -647,3 +647,15 @@ Current NEX main source snapshot remains `18c8f06171e1de35c3210831a49b63d0e2487a
 - The next study is NEX-only: identify the existing Sentence Code owner/schema and callers, then trace one sentence through existing Mind Aspect interpretation and the Recursive Extrapolator to the first pure/read-only capability. No parallel representation, runtime connector or autonomous caller is justified by this comparison.
 
 **Documentation candidate validation before this refresh:** PR #447 head `92ed54aecb2b3766dd1b6868e19d0caaad5d322b`, workflow `46188108056`, passed **3,077 passed, 7 skipped, 86 subtests**; disposable sandbox probe and baseline check passed. Mind-map check: 30 nodes, 0 unverified, 12 dark, 2 blocked; existing warnings remain for missing `VIRTUE_SLATE.md`, missing `mental_factors_inventory_alobha_spec.txt`, and the past-due `p13_finitude` unblock marker. This run validates that candidate revision only. The new §171/§14 updates require a new exact-head run. PR #447 remains draft; Gate 0 remains pending founder review and Phase 1 remains unauthorized.
+
+
+## Continuity checkpoint — intent/register wire clarified (28 November 2026)
+
+INDEX §172 and research-note §15 add a source/history trace of the legacy “Soul loop intend” reference.
+
+- The project specification describes query intent → voice register. `ExecutiveControl` implements heuristic register scoring, but the active normal `/api/chat` route bypasses `_executive.select()` and directly defaults to Philosophical unless the user chooses a register. The comment and commit `b4883ed` show this is a deliberate 29 May probe-quality choice, not an unexplained omission.
+- Standalone `tests/test_executive_control.py` validate register scoring; `tests/test_gui.py` validates the route default/override. There is no test proving ExecutiveControl is the current chat selector.
+- The classifier's output is a voice Register, not a typed Sentence Code or machine-operation representation. It does not close the gap between Mind Aspect interpretation and Stage-B capability selection.
+- Do not revert the Philosophical default or add Mind Aspect veto authority from this observation. No defect ID, runtime change or policy decision is made.
+
+Next: keep tracing the existing Sentence Code owner/schema and consumers in NEX v5.0. For each candidate, distinguish a prompt/register classifier from a semantic operation representation, and prove the actual caller-to-consumer edge. Gate 0 remains pending; Phase 1 remains unauthorized.
