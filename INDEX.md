@@ -6745,3 +6745,39 @@ The current NEX route begins at a text string. If voice interaction is in scope,
 ### Next bounded study
 
 Keep textual input and audio input separate in the evidence map. If the target includes spoken commands, identify the actual transcription provider/owner and the transcript hand-off before looking for operation compilation. Do not infer ASR from a TTS package or browser-level microphone UI.
+
+
+## §181 — Consolidated sentence-to-operation pathway status (28 November 2026)
+
+**Source baseline:** NEX main 18c8f06171e1de35c3210831a49b63d0e2487af0. This consolidates §§163–180 and research §§10–23. It is a source/fixture evidence map, not a Gate 0 acceptance report or live-host certification.
+
+| Path stage | Current evidence | Status and boundary |
+|---|---|---|
+| Human text intake | POST /api/chat reads JSON prompt, trims it, rejects empty input and retains that text as the user message | **Implemented/source-observed.** No typed operation object is built at ingress |
+| Inbound speech | Tracked speech subsystem is Kokoro TTS queue/on-demand playback; no inbound ASR/STT route was identified in the inspected NEX speech/voice surface | **Not established in this repository surface.** Browser/OS transcription outside NEX remains possible and unverified |
+| Mind Aspect interpretation | Thirteen bounded faculty/context blocks and cross-faculty dependencies are source-mapped; they are composed into the later voice prompt | **Implemented/source-mapped.** Host activation and behavioural effect remain UNKNOWN; these blocks do not feed Stage-B selection |
+| Tibetan Mind Map | Descriptive-only YAML; checker/tests prohibit runtime action-authority consumption | **Implemented guard.** No node may gate, score, block, veto or approve an action because of map position |
+| Voice-register selection | ExecutiveControl classifies registers in isolation; current chat deliberately defaults Philosophical unless register supplied; membrane may provide a Philosophical hint | **Separate presentation path.** Not task semantics or operation IR |
+| Other sentence readers | Membrane INSIDE/OUTSIDE query classification and _is_instruction_query substrate-path bypass | **Separate routing decisions.** Neither produces executable intent |
+| Existing Sentence Code | No confirmed owner/schema/producer/consumer chain located in the inspected mainline source/design corpus | **UNKNOWN.** Do not claim global absence; do not invent a replacement |
+| RDO objective.v1 | Provenance-rich engineering objective with caller-supplied intent and typed development seed obligations; Recursive Extrapolator produces work packages | **Implemented for development planning only.** Not a runtime user operation |
+| Output opcode grammar | Fountain/chat skeletons and opcode classes describe generated language/cadence, not inbound commands | **Research prior art.** Not a machine execution language |
+| Stage-B selection | ToolCaller receives the trimmed raw prompt and pattern-selects one of three tool names | **Implemented/source-wired.** Narrow heuristic text-to-capability bridge |
+| Capability set | Allowlisted HTTP GET; bounded arithmetic AST; read-only belief query | **Implemented and normal-boot wired.** HTTP GET is an external read; arithmetic is pure; belief retrieval is read-only |
+| Approval | No distinct approval object/step is visible between Stage-B selection and direct registry execution for these three bounded tools | **Not present on this bounded route.** This is not authority to add state-changing tools |
+| Execution/result | ToolRegistry returns ToolResult; successful content is staged into response context | **Implemented for bounded tools.** ToolResult is post-execution data, not a pre-execution operation envelope |
+| Chat grounding/refusal | Technical gap gate counts tier markers after Stage-B execution; tool result is not a belief and can precede refusal | **Fixture-characterized.** Response-grounding is not execution approval |
+| Post-execution verification | No general operation postcondition/effect verifier or actuator outcome chain is established on this chat path | **UNKNOWN / not implemented as a general contract** |
+| Physical/embodied action | No actuator or robot capability is registered in the three-tool Stage-B surface | **Not established by this path** |
+
+### What this means
+
+NEX presently has two real but bounded structures:
+1. an interpretive faculty network that shapes later natural-language response composition;
+2. a separate text-pattern capability caller that can invoke three narrow tools.
+
+There is no demonstrated typed bridge between those structures. The Tibetan Mind Map remains descriptive; the Mind Aspects remain interpretive and cannot gain action authority. RDO objective intake is engineering planning, and the recovered opcode taxonomy describes generated output. Neither fills the missing runtime Sentence Code contract.
+
+The next meaningful development milestone is therefore not “add more tools”. It is to locate the user's existing Sentence Code representation and prove its actual producer → schema → consumer path. Until that is found, the safest current behavior is to keep the three existing Stage-B capabilities bounded and keep all autonomous/embodied callers out of scope.
+
+**No runtime code, tests, feature flags, schemas, database state, host services, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed in this synthesis.**
