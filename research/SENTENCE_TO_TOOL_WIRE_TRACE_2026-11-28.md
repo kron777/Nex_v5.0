@@ -223,3 +223,20 @@ The route-order evidence explains the already-passing fixture characterizations:
 No change to either behavior is proposed. The distinction is response grounding versus operation execution, not approval. A future typed operation representation must remain separate from query route, register, substrate retrieval bypass, ThoughtPacket, ToolResult and RDO objective/obligations. The actual Sentence Code owner/schema remains UNKNOWN.
 
 No Mind Aspect is added as a gate, score, veto, permission or approval authority. No runtime source, flag, schema, prompt policy or database changed.
+
+
+## 17. Recovered opcode/sentence-skeleton work is an output grammar, not a user-operation IR (28 November 2026)
+
+Sister research repository snapshot: `kron777/Nex_v5.0_research` main `b9ca75d8076d09b9facd338fb7801932d986b3d3`. Its README defines the corpus as NEX5 decipherment work, with structural classification, distributional analysis, source/target mapping, falsifiable predictions and verification; it says decrypt before modifying and do not engineer NEX runtime until the protocol is mapped in NEX-native grammar.
+
+The key artifacts are directional:
+- `A5_sentence_skeletons.txt` explicitly extracts function-word skeletons from `fountain_insight` generated text (238 structures). These are observed output forms.
+- `nex5_opcode_verification.txt` checks the relation between five generated Fountain template types and preceding sense/Fountain conditions. It does not test incoming user-sentence compilation.
+- NEX `decryption/classifier.py` explicitly labels itself a template/register classifier for Fountain output. `classify_text()` returns a generated-text category; `probe_runner.py` waits for a new `fountain_insight` belief, classifies it and stores the probe result. The `decryption/` README states this tooling characterizes behavior rather than driving the live fire loop.
+- `Phase1_ACTION_decryption.txt` scans NEX's own 205 historical chat responses; 69 contain first-person action markers, 93% reactive to direct user questions. Most are declarations/negations, not enacted operations. Eight historical Fountain ACTION labels were false positives against the current output classifier.
+- `Phase2_UNRESOLVE_subopcodes.txt` uses ACTION_PROPOSAL for a four-fire phase inside an autonomous generated question episode; its report says the 2.5-hour episode had no user messages. This is an internal language-arc label, not an operation request or execution record.
+- `Phase2_TRANSLATE_note.txt` identifies TRANSLATE with SIMILE source/target metaphor mapping, not user-language-to-machine-code.
+
+This research is valuable as a native grammar for NEX's own generated language and the conditions that shape it. It does not define an incoming-sentence AST/IR or prove a connection to Mind Aspect interpretation, RDO Recursive Extrapolator, capability validation, approval, execution or outcome verification. The existing user-facing Sentence Code owner/schema remains UNKNOWN. Do not repurpose output opcodes or sentence skeletons as a user-operation contract.
+
+The next study remains NEX input-side producer/consumer discovery, with directionality as the first test: generated language classification versus encoding a user's requested task. No NEX runtime change or authority change is proposed.
