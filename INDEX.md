@@ -2164,6 +2164,32 @@ It still does not prove that the host is running this launcher, that the flags a
 
 ### Next bounded test seam
 
-PR #461 tests the actual Fountain workspace prompt consumer for the Bonsai-derived frame, pending exact-head CI. A subsequent isolated test can separately exercise a complete mocked Fountain generation cycle: provide a controlled Bonsai status, observe the selected branch in `fountain_events` and momentum persistence, then build the next prompt with `NEX5_SELF_NARRATIVE=1` and verify the branch-labelled carry/narrative is present. Keep this separate from PR #461 so a failure identifies which edge is weak. No live flags, host services, databases or experiment state should be changed.
+PR #461 tests the actual Fountain workspace prompt consumer for the Bonsai-derived frame, pending exact-head CI. The separate full-generation continuity probe is now proposed in PR #463: provide a controlled Bonsai status, observe the selected branch in `fountain_events` and momentum persistence, then build the next prompt with `NEX5_SELF_NARRATIVE=1` and verify the branch-labelled carry/narrative is present. Keep it separate from PR #461 so a failure identifies which edge is weak. PR #463 is draft and requires its own exact-head full baseline CI. No live flags, host services, databases or experiment state should be changed.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, runtime code, feature defaults, host state or action authority changed by this source study.
+
+
+---
+
+## 72. Full Fountain branch-to-self-narrative continuity probe — PR #463 (29 November 2026)
+
+**Test candidate:** draft PR #463, head `37a454d9945951d16cc50bdfcb81850ff31f0875`, based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`.
+
+### Probe design
+
+The new isolated test in `tests/test_fountain.py` supplies a deterministic status with `ai_research` as the hottest branch, enables the existing self-narrative and momentum paths only within the test process, and forces branch temperature to zero for deterministic selection. It runs a real `FountainGenerator.generate()` call against a mocked VoiceClient and temporary test databases, then checks:
+
+1. the selected branch is recorded in `fountain_events.hot_branch`;
+2. the same branch is stored in the momentum row;
+3. the next `_build_prompt()` includes the recent-attention branch summary from Fountain events;
+4. the next prompt includes the branch-labelled carried-thread line from momentum.
+
+The hot observer and retrieval-teeth diversion are explicitly disabled in this test so they cannot add unrelated writes or change the selected carry branch. The test does not alter any project or host configuration.
+
+### Evidence boundary
+
+This is a test proposal, not a validated result. PR #463 is draft; exact-head full baseline CI has not yet reported. If it passes, it will establish a fixture-level, two-fire source path from the selected numeric-attention branch through persistence into the next self-narrative prompt. It will not establish host activation, model uptake, improved behaviour or subjective continuity.
+
+**Next step:** inspect exact-head CI and review any failure at the specific persistence or prompt-injection boundary. Do not merge or promote the claim without a green exact-head result.
+
+**Boundaries:** tests only; no runtime code, feature defaults, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 authority, host process, live database or experiment state changed.
