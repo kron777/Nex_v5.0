@@ -239,6 +239,25 @@ class TestPipeline(unittest.TestCase):
         ])
         self.assertIn("ai_research", frame)
 
+        # Exercise the real Fountain prompt consumer, not only the pure
+        # Global Workspace candidate/arbitration helpers above. The isolated
+        # test data directory supplies the dynamic.db read used by arbitrate().
+        from voice.llm import VoiceClient
+        from theory_x.stage6_fountain.generator import FountainGenerator
+        generator = FountainGenerator(
+            sense_writer=self.writers["sense"],
+            dynamic_writer=self.writers["dynamic"],
+            voice_client=VoiceClient(
+                request_fn=lambda _url, _payload: {
+                    "choices": [{"message": {"content": "test thought"}}]
+                }
+            ),
+            dynamic_reader=self.readers["dynamic"],
+        )
+        with mock.patch.dict(os.environ, {"NEX5_GLOBAL_WORKSPACE": "1"}):
+            prompt, _ = generator._build_prompt(status, 0, {})
+        self.assertIn("attention is settled on ai_research", prompt)
+
     def test_pipeline_logs_to_dynamic_db(self):
         from theory_x.stage2_dynamic.bonsai import BonsaiTree
         from theory_x.stage2_dynamic.membrane import Membrane
