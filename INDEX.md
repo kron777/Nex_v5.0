@@ -1,7 +1,7 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `dd0f2c32bb5669d85a9b01bdf4cdc5636cc3f96f` plus boot-ownership candidate branch (exact-head CI pending)
-**Evidence date:** 28 November 2026  
+**Last verified against:** `main` at `18c8f06171e1de35c3210831a49b63d0e2487af0`; test-only PR #461 at `9cb7c4cc2bff7068042264d24526f7f4e6f70782` (exact-head CI pending)
+**Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
@@ -1040,7 +1040,7 @@ The current source contains several distinct interaction paths. They should be u
 
 ### Current disposition
 
-This trace is source-verified and hypothesis-generating. It identifies several existing connections and important non-connections; it does not yet establish runtime liveness, beneficial cognitive effect, or a unified integrated subject. No new node or runtime wire was added. A test-only characterization has now been added to `tests/test_dynamic.py`: an external `ai_research.arxiv` event must increase that branch's Bonsai focus and texture, while an `internal.proprioception` event is confirmed to match the systems branch but produce zero magnitude, no focus/texture change and no Stage-2 F-step event. This strengthens the previously weak internal-event assertion and adds a positive control. Implementation/test head `611ad5f6aff4c1aea44574fb9defae8a80309def` passed exact-head workflows `46149016907` and `46149041938`, each reporting **3,076 tests passed, 7 skipped, 86 subtests**; baseline check OK and isolated sandbox probe passed. The subsequent documentation-only synchronization is on the current PR branch and is receiving its own exact-head CI run before merge. The test currently establishes the Stage-2 pipeline → Bonsai edge only. Fountain branch selection and workspace framing remain the next separate test seam.
+This trace is source-verified and hypothesis-generating. It identifies several existing connections and important non-connections; it does not yet establish runtime liveness, beneficial cognitive effect, or a unified integrated subject. No new node or runtime wire was added. A test-only characterization has now been added to `tests/test_dynamic.py`: an external `ai_research.arxiv` event must increase that branch's Bonsai focus and texture, while an `internal.proprioception` event is confirmed to match the systems branch but produce zero magnitude, no focus/texture change and no Stage-2 F-step event. This strengthens the previously weak internal-event assertion and adds a positive control. Implementation/test head `611ad5f6aff4c1aea44574fb9defae8a80309def` passed exact-head workflows `46149016907` and `46149041938`, each reporting **3,076 tests passed, 7 skipped, 86 subtests**; baseline check OK and isolated sandbox probe passed. The subsequent documentation-only synchronization is on the current PR branch and is receiving its own exact-head CI run before merge. The original test establishes the Stage-2 pipeline → Bonsai edge and exercises the branch-pick/workspace helper functions. The follow-on PR #461 adds a test of the actual FountainGenerator._build_prompt() consumer using the same Bonsai-derived status; it is test-only and exact-head CI is pending. Until that CI passes, the real prompt-consumer edge remains a candidate test, not a validated claim.
 
 No frozen S-01–S-25/M1.8 specification content, Master Roadmap, M0/M1 gate, mind-map policy, live runtime flag, service or database was changed.
 
@@ -2109,3 +2109,30 @@ No live dual-writer or host/robot rehearsal is claimed. The mind map remains des
 
 ---
 
+
+
+---
+
+## 70. Stage-2 → Bonsai → Fountain workspace consumer test — PR #461 (29 November 2026)
+
+**Source snapshot:** main at `18c8f06171e1de35c3210831a49b63d0e2487af0`. **Test candidate:** draft PR #461, head `9cb7c4cc2bff7068042264d24526f7f4e6f70782`.
+
+### Why this increment exists
+
+The existing `tests/test_dynamic.py::test_bonsai_focus_propagates_to_fountain_branch_pick_and_workspace_frame` sends controlled external `ai_research.arxiv` events through the Stage-2 A–F pipeline, verifies Bonsai focus/texture changes, and exercises Fountain's branch-pick helper plus the pure Global Workspace arbitration core. Source tracing separately confirms that Fountain obtains `dynamic_state.status()`, passes that status into `_build_prompt()`, and that the normal prompt builder calls `global_workspace.arbitrate(dynamic_status)` when `NEX5_GLOBAL_WORKSPACE=1` (source default).
+
+The prior test did not cross that final application boundary: it called the pure candidate and arbitration helpers directly. PR #461 adds a test-only assertion that instantiates `FountainGenerator`, invokes its actual `_build_prompt()` consumer with the Bonsai-derived status, and expects the resulting prompt to contain the Bonsai-derived frame.
+
+### Scope and evidence status
+
+- One test file only: `tests/test_dynamic.py`.
+- No runtime source, feature-flag default, database schema, live service, host state or experiment state changed.
+- PR #461 is draft; exact-head CI has not yet reported a result. **No pass is claimed.**
+- If exact-head CI passes, this establishes the isolated fixture path through the real Fountain prompt consumer. It still does not establish live host liveness, prompt influence on the model's output, a beneficial behavioural effect, or whole-system cognitive integration.
+- Branch-pick helper coverage remains distinct from proof of a complete real Fountain generation cycle.
+
+### Next evidence step
+
+Inspect exact-head CI for PR #461. If it passes, retain the narrow test claim and then separately consider whether an isolated full-generation probe can observe the branch-selection result without introducing runtime changes. If it fails, diagnose the fixture/consumer boundary before widening scope. Do not change `NEX5_GLOBAL_WORKSPACE`, `NEX5_BRANCH_TEMP`, live services or databases to make the test pass.
+
+**Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, Tibetan mind-map policy, cognitive/action-authority separation, runtime behaviour or deployment state changed.
