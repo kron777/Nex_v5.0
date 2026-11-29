@@ -3854,3 +3854,13 @@ The candidate interaction recorded in Supplement 72 is now reproduced by six tes
 This is fixture-level test verification of current behavior, not host runtime observation, not a decision that the behavior is intended, and not a production defect classification. PR #508 is separate, draft and test-only; no runtime code changed or merged. The ledger's actual host activation remains UNKNOWN.
 
 Do not patch only the regex. First define how negative intention/refusal differs from withdrawing a prior promise, give the release an explicit target, and prevent self-release unless deliberately specified. No frozen-spec amendment or Gate 0 advancement.
+
+
+
+# Supplement 77 — Three typed interfaces, three different jobs (30 November 2026)
+
+NEX has a typed ThoughtPacket for internal thought admission through CoherenceGate; ToolCaller/ToolRegistry for three bounded capabilities; and StrikeProtocol with explicit StrikeType values for manually fired observation instruments. They are not interchangeable.
+
+CoherenceGate evaluates whether an internal thought enters the belief substrate (ACCEPT/REJECT/HOLD/RESHAPE). Its documented error fallback is ACCEPT, a fail-open availability policy, not an action authorization boundary. ToolRegistry validates and executes a small allowlist of capabilities. StrikeProtocol records manually selected probes; it is not a natural-language command interpreter.
+
+Do not use CoherenceGate ACCEPT as permission to execute an external action. Do not let Mind Aspects, map position, thought confidence or coherence scores become approval authority. Preserve the sequence for any future external operation: interpret → propose typed operation → validate capability/schema/constraints → obtain required approval → execute → verify effect → report. This is an architecture distinction, not a runtime change or new gate.

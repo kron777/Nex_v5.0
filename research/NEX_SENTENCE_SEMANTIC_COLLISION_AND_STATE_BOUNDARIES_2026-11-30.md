@@ -101,3 +101,10 @@ Therefore the current route is a bounded capability bridge, not a general typed 
 PR #508 adds six test-only characterization cases for the negative-polarity collision. Exact test head 2b1622d555860169fc2fb299e29a1e587bafa766, workflow 46321194590 passed: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox baseline OK. The fixture confirms the negative “I will not reflect … by tomorrow” sentence is parsed as a deadline-bearing commitment and then releases its own row; a prior same-topic row is also released. Different-topic and no-deadline controls pass, and a second scan is cursor-idempotent.
 
 This elevates the evidence from source-inspected candidate to test-verified in isolated fixtures. It is not runtime-observed, does not establish host activation, and does not define the desired speech-act semantics. The separate PR remains draft/test-only and unmerged. Before any fix, distinguish refusal/negative intention from withdrawal of a prior promise and explicitly identify the release target.
+
+
+## Finding F — typed interfaces serve separate layers
+
+CoherenceGate consumes ThoughtPacket and makes ACCEPT/REJECT/HOLD/RESHAPE decisions about admission of internal thoughts to the belief substrate. Its documented evaluation-error fallback is ACCEPT, explicitly fail-open, so it is not an external action authorization boundary. ToolCaller/ToolRegistry selects and executes three bounded capabilities. StrikeProtocol uses explicit StrikeType enum values through a manually fired GUI endpoint; it is an observation instrument, not a natural-language action parser.
+
+These should not be merged. For future external operations, keep interpretation, typed operation proposal, capability/schema validation, approval authority, execution, effect verification and user reporting as separate stages. Mind Aspects and the descriptive mind map do not become gates or approval authorities.

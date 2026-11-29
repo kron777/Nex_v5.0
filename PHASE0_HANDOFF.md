@@ -1021,3 +1021,9 @@ ToolCaller selects one of three capabilities and has a small arithmetic sentence
 ## 30 November — §153 fixture reproduction result
 
 PR #508 adds six test-only characterization tests. Exact head 2b1622d555860169fc2fb299e29a1e587bafa766, workflow 46321194590: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox baseline OK. The fixture confirms that “I will not reflect on the threshold problem by tomorrow” is parsed as a commitment and then self-released; with a prior same-topic row, both are released. Different-topic controls and no-deadline behavior are also covered. This is fixture-level test verification, not host runtime observation or intended semantics. PR #508 remains draft/test-only, no merge. Resolve negative-intention versus withdrawal semantics before any implementation change. See INDEX §153 and manual Supplement 76.
+
+
+
+## 30 November — §154 interface boundary map
+
+ThoughtPacket/CoherenceGate is internal thought admission; ToolCaller/ToolRegistry is bounded capability selection/execution; StrikeProtocol uses explicit StrikeType values for manually fired observation instruments. They are not interchangeable. CoherenceGate documents ACCEPT as its fail-open fallback on evaluation errors, so it is not an external action authorization boundary. Never treat ACCEPT, Mind Aspect position, map position, confidence or coherence score as approval. Preserve interpret → propose typed operation → validate capability → obtain required approval → execute → verify effect → report. See INDEX §154 and manual Supplement 77.

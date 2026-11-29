@@ -3805,3 +3805,17 @@ The fixture tests establish that:
 Evidence level is now test-verified in isolated fixtures, not runtime-observed. This is no longer only a source-level possibility, but it remains a characterization of current behavior, not an approved semantic contract or production defect classification. The test branch is separate and draft; no production code changed, and nothing was merged. The ledger's host-level activation remains UNKNOWN.
 
 Next decision is semantic, not regex-only: distinguish a negative intention/refusal from withdrawal of a prior promise, identify the release target explicitly, and ensure a new row cannot release itself unless that behavior is deliberately defined. Do not change implementation until the intended speech-act semantics and governance authority are established.
+
+
+
+## §154 — Keep internal-thought admission, capability validation and manual instruments separate (30 November 2026)
+
+Three existing interfaces can look superficially similar because each accepts a typed object or produces an outcome, but they serve different purposes:
+
+- stage_gate/coherence_gate.py accepts a ThoughtPacket (content, source_node, confidence, branch_id, metadata) and returns ACCEPT/REJECT/HOLD/RESHAPE for internal thought admission to the belief substrate. Its own module contract states that an evaluation exception returns ACCEPT with gate_error_fallback: fail-open availability, not a fail-closed authorization boundary.
+- stage_capability/ToolCaller and ToolRegistry select and execute three bounded capabilities. The registry allowlists tool names and constrains inputs/operations; this is capability validation and execution, not cognitive interpretation or approval of arbitrary future actions.
+- strikes/protocols.py exposes five explicit StrikeType values, and gui.server's /api/strikes/fire endpoint requires a typed strike_type. The README says these are manually fired observation instruments. This is not a natural-language action parser or a general execution pathway.
+
+Do not route a future human sentence into CoherenceGate and treat ACCEPT as permission to execute. Do not treat a Mind Aspect, map position, thought confidence or coherence score as approval authority. For a future external operation, preserve the separate sequence: interpret sentence → propose typed operation → validate capability/schema/constraints → obtain approval where required → execute → verify actual effect → report. Each stage must have its own evidence and explicit authority.
+
+This is an architectural boundary map, not a proposal to add another gate or event store. No runtime or frozen-specification change.
