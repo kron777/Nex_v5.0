@@ -115,7 +115,7 @@ The internal `intentions` aspect reads the latest open problem and active drive 
 
 A source-level mismatch was found in the historical path. The snapshot writer stores `current_themes_json`, and Metacognition's attention-groove detector parses that field. The real `aspect_history("attention")` SQL projection omits it. Because the detector defaults a missing field to `[]`, the real reader supplies empty sets and the recurring-theme overlap condition cannot fire. The uncertainty projection does include `open_problem_count`, which its consumer reads correctly.
 
-The existing tests cover beliefs and uncertainty history, but not this attention reader/consumer contract. Draft test-only PR #488 characterizes the omission and demonstrates that the detector condition is reachable when the expected field is supplied; exact-head CI is pending. See `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`.
+The existing tests cover beliefs and uncertainty history, but not this attention reader/consumer contract. Draft test-only PR #488 characterizes the omission and demonstrates that the detector condition is reachable when the expected field is supplied. Latest head `5d545085603f6607a5e2b33bce25803ca683e879`, workflow `46274342458`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. See `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`.
 
 **Method lesson:** verify producer → stored field → projection → actual consumer. A persisted field can silently disappear at an intermediate reader, especially when the consumer uses a default value rather than raising. No runtime fix or policy change is selected; preserve Phase 0 / Gate 0.
 
@@ -125,3 +125,10 @@ The existing tests cover beliefs and uncertainty history, but not this attention
 The GUI route calls `ProblemMemory.find_matching(prompt)` and injects the first qualifying open problem's title, description, plan and observations. The matcher requires at least two shared content words; because open problems are returned most-recently-touched first and the matcher preserves order, the route selects the first recent qualifying match rather than ranking by overlap score. Module tests cover the lexical matcher; the inspected GUI tests do not cover route injection.
 
 This path is distinct from SelfMindView's internal current problem/drive projection and from ToolCaller. ToolCaller still receives the raw sentence and does not consume ProblemMemory output or assembled faculty context. ProblemMemory supplies retrieval context, not a typed operation. It is not Sentence Code.
+
+
+## 9. ProblemMemory consumer fan-out is not a single sentence parser
+
+The shared ProblemMemory object is a persistent open-problem ledger. The chat route uses raw-sentence lexical matching and injects the first recency-ordered match. TimeFetch uses the same matcher as a `gap` candidate source; Throw-Net and VoiceEngine call `TimeFetch.run()`. Fountain separately uses `select_for_injection()` to surface a self-posed question and can write an observation back. CounterfactualNode receives TimeFetch but its current `_process_one()` calls only `fetch_from_beliefs()`, not the ProblemMemory branch.
+
+Throw-Net's `ThoughtPacket` is a typed candidate-belief admission object passed to CoherenceGate, not an external operation. The 13 chat slots, ProblemMemory, SelfMindView, Metacognition and ToolCaller remain separate paths. They do not form a verified shared Sentence Code.
