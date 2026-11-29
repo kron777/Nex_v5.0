@@ -3262,7 +3262,7 @@ A new test candidate, `tests/test_commitments.py::TestSemanticEvidenceLimits.tes
 
 This demonstrates the selector's lexical criterion, not a defect verdict. A topic-bearing thought may or may not satisfy the owner's intended meaning of “reflect on”; that semantic contract remains UNKNOWN. The parallel `speak` path checks topic overlap in any NEX reply in an admin session during the time window. That proves a matching reply was written, not that a counterparty received, understood or acted on it. Describe these as reconciliation against configured text evidence, not independent verification of an external-world effect.
 
-Exact-head CI for this additional test is pending on the latest PR #500 head. The first run, workflow `46304327193`, was cancelled during sandbox build after a superseding report commit; the fresh run `46304361212` is pending. No pass is claimed yet. Do not add a negation filter, semantic model judge, new threshold or policy change without a founder-approved evidence contract.
+The additional test is now on restacked PR #503 branch `phase0/sentence-operation-path-current-2026-11-29`, based on the current PR #491 head `536e50a974ddb31f1ee98640477fb1a169830065`. Exact-head workflow `46305040624` is pending at this manual revision; earlier old-branch attempts `46304327193` and `46304361212` were cancelled during sandbox build after superseding branch updates. No pass is claimed for this test yet. Do not add a negation filter, semantic model judge, new threshold or policy change without a founder-approved evidence contract.
 
 ### Comparison: two different sentence transformations
 
