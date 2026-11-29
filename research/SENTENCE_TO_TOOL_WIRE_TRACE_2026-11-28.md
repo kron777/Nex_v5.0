@@ -621,3 +621,10 @@ Fountain's separate governor can write a similar tier-6 `self_rut_notice` belief
 - Schema permits multiple rows for the same event across weights versions. The governor counts rows, not distinct events or an explicit active version. The striking prompt query caps 200 rows before content dedup, so version duplicates may occupy candidate slots. Optional continuity mode selects IDs by score without version/class/age selection and can request repeated IDs; it is default-off.
 
 This is a source-confirmed, backfill-conditional **temporal-semantics defect candidate**, not a demonstrated host incident. The event timestamp is already available in `fountain_events.ts`; future correction, subject to authority, should separate event age from scoring time and specify one active score/version per event at the consumer boundary. No new store, timestamp rewrite, experiment or runtime change. Tests reviewed do not characterize this backfill-consumer combination. Phase 0/Gate 0 unchanged.
+
+
+## 26. Rut-mirror OFF flag bypassed by direct chat caller (29 November 2026)
+
+Correction to §25: `NEX5_RUT_MIRROR_OFF=1` is checked only in `SelfNarrative.tick()`. The currently active route is different: `run.py` passes the instance into `Metacognition`; `gui/server.py::api_chat` invokes `state.metacognition.tick()`; and `Metacognition.tick()` calls the injected `_maybe_notice_rut()` method directly, without checking that flag. The helper itself has no flag guard. Therefore the direct chat path bypasses the declared OFF control and can write a rut note when the threshold/throttle predicates are met even while the variable is set to 1. This is a source-confirmed flag-coverage defect, with host occurrence unverified.
+
+Reviewed tests cover SelfNarrative's no-qualifying-data tick and Metacognition's general tick, but not a qualifying Genius dataset passed through an injected narrative with `NEX5_RUT_MIRROR_OFF=1`. A future Phase-0-authorized repair should centralize the guard at the shared helper/decision boundary and add positive and negative tests for both invocation paths. No production code change now; Gate 0 remains unchanged.
