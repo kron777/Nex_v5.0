@@ -1,0 +1,126 @@
+"""Characterize the real PredictiveSubstrate producer-to-Fountain consumer wire.
+
+The prediction row and embedding result are controlled fixtures. The production
+PredictiveSubstrate._verify() method writes the surprise event, and the real
+FountainCrystallizer consumes that event through confidence_for_fire().
+No model, network, host state, or live database is used.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+
+import numpy as np
+
+
+def test_real_prediction_verification_event_weights_later_fountain_belief(
+    tmp_path, monkeypatch
+):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    for key in list(os.environ):
+        if key.startswith("NEX5_"):
+            monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("NEX5_DATA_DIR", str(data_dir))
+    monkeypatch.setenv("NEX5_ADMIN_HASH_FILE", str(data_dir / "admin.argon2"))
+    monkeypatch.setenv("NEX5_SPEECH_ENABLED", "false")
+    monkeypatch.setenv("NEX5_INTAKE_RESONANCE_OFF", "1")
+    monkeypatch.setenv("NEX5_SURPRISE_WEIGHT", "1")
+
+    from substrate.init_db import init_all
+    from substrate import Reader, Writer, db_paths
+    from theory_x.stage_prediction import PredictiveSubstrate
+    from theory_x.stage6_fountain.crystallizer import FountainCrystallizer
+    from theory_x.tag_protocol.writer_wrapper import TaggingBeliefWriter
+
+    init_all()
+    paths = db_paths()
+    writers = {name: Writer(path, name=name) for name, path in paths.items()}
+    readers = {name: Reader(path) for name, path in paths.items()}
+    writers["beliefs"] = TaggingBeliefWriter(writers["beliefs"])
+
+    predicted_x = "The harbour water will remain clear through noon."
+    actual_z = "A volcanic ash plume darkens the mountain horizon."
+    thought_y = "I notice a pull toward complexity that I cannot fully name."
+    now = time.time()
+    centroid = np.zeros(384, dtype=np.float32)
+    centroid[0] = 1.0
+    opposite = np.zeros(384, dtype=np.float32)
+    opposite[0] = -0.8
+    opposite[1] = 0.6
+
+    try:
+        prediction_id = writers["dynamic"].write(
+            "INSERT INTO predictions "
+            "(made_at, target_window_end, prediction_type, centroid_embedding, "
+            "representative_content, tags) VALUES (?, ?, 'external_input', ?, ?, ?)",
+            (
+                now - 20.0,
+                now - 1.0,
+                centroid.tobytes(),
+                predicted_x,
+                json.dumps([]),
+            ),
+        )
+        writers["sense"].write(
+            "INSERT INTO sense_events (stream, payload, timestamp) VALUES (?, ?, ?)",
+            ("external.fixture", actual_z, now - 10.0),
+        )
+
+        producer = PredictiveSubstrate(
+            dynamic_reader=readers["dynamic"],
+            dynamic_writer=writers["dynamic"],
+            beliefs_reader=readers["beliefs"],
+            conversations_reader=readers["conversations"],
+            sense_reader=readers["sense"],
+        )
+        # Keep the production verification and distance calculation real while
+        # making the embedding geometry deterministic and offline.
+        producer._embed = lambda _content: opposite.copy()
+        assert producer._verify() == 1
+
+        event = readers["dynamic"].read_one(
+            "SELECT id, prediction_id, prediction_type, surprise_score, "
+            "surprise_flag, big_surprise, predicted_content, actual_content "
+            "FROM surprise_events WHERE prediction_id = ?",
+            (prediction_id,),
+        )
+        assert event is not None
+        assert event["prediction_type"] == "external_input"
+        assert event["predicted_content"] == predicted_x
+        assert event["actual_content"] == actual_z
+        assert abs(float(event["surprise_score"]) - 0.9) < 1e-6
+        assert int(event["surprise_flag"]) == 1
+        assert int(event["big_surprise"]) == 1
+
+        crystallizer = FountainCrystallizer(
+            beliefs_writer=writers["beliefs"],
+            beliefs_reader=readers["beliefs"],
+            dynamic_writer=writers["dynamic"],
+        )
+        belief_id = crystallizer.crystallize(
+            thought=thought_y,
+            fountain_event_id=1,
+            ts=time.time(),
+        )
+        assert belief_id is not None
+        belief = readers["beliefs"].read_one(
+            "SELECT content, confidence, source FROM beliefs WHERE id = ?",
+            (belief_id,),
+        )
+        assert belief is not None
+        assert belief["content"] == thought_y
+        assert belief["source"] == "fountain_insight"
+        assert abs(float(belief["confidence"]) - 0.898) < 1e-6
+    finally:
+        for reader in readers.values():
+            try:
+                reader.close()
+            except Exception:
+                pass
+        for writer in writers.values():
+            try:
+                writer.close()
+            except Exception:
+                pass
