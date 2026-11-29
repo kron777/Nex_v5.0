@@ -849,3 +849,42 @@ lifecycle/guard-contract caveat, not evidence of current runtime activity.
 Do not substitute either record for Sentence Code, and never reuse
 CoherenceGate ACCEPT as machine-action approval. Canonical Sentence Code
 remains NOT LOCATED. No runtime changes; Phase 0/Gate 0 remains.
+
+======================================================================
+RESEARCH SUPPLEMENT 9 — 29 NOVEMBER 2026
+CROSS-REPOSITORY SENTENCE-CODE NEAR-MATCHES
+======================================================================
+
+See INDEX.md §83 and:
+research/NEX_SENTENCE_CODE_CROSS_REPO_NEAR_MATCHES_2026-11-29.md
+
+Checked historical and adjacent candidates:
+- NEX v4 Eunoia is semantic belief-graph translation. EXPAND maps human
+  query concepts/keywords to belief topics and retrieves matching beliefs;
+  COMPRESS and BRIDGE translate belief/response text. It is not a typed
+  operation compiler. No Eunoia callers were found in the bounded set of
+  active v4 entrypoints inspected; do not claim a full-repository absence.
+- NEX v4 NRP classify_intent() labels response purpose and influences
+  response framing/retrieval/token budget. It is not an action schema.
+- NEX v4 nex_intent_guard is a regex action/capability refusal classifier;
+  no typed operation is produced and current v4 API wiring was not
+  established by the bounded check.
+- NEX v4 RouteInput/RouteDecision are response-routing structures.
+- The separate NEX v5 research corpus contains 238 sentence skeletons
+  extracted from Fountain-generated thoughts and proposed cognitive
+  opcodes (OBSERVE, INTROSPECT, HOLD_CONTRADICTION, UNRESOLVE, etc.).
+  Its ACTION analysis classifies eight previously labelled Fountain
+  ACTION fires as false positives. This describes NEX-generated thought
+  language, not human command syntax.
+
+These candidates may inform a future cognitive language crosswalk, but none
+is the canonical user-confirmed Sentence Code or a typed machine operation.
+The canonical Sentence Code remains NOT YET LOCATED, not proven absent.
+Do not combine Eunoia, response intent, refusal classifier, response router
+or generated-thought opcodes into an invented replacement.
+
+Next: follow the owner-authored Sentence Code source pointer. Once located,
+record its schema/version, producer, serializer, consumers and tests before
+evaluating any connection to ToolCaller. No runtime changes, test changes,
+flag changes, host observations or action-authority changes; Phase 0/Gate 0
+remains in force.
