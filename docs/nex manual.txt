@@ -736,3 +736,40 @@ Continue the faculty census by tracing exact imported symbols, arguments,
 reads/writes, flags, output and prompt destination. No tests were run or
 runtime changes made in this source-only pass; do not start ablations or
 behavioural experiments under Phase 0/Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 6 — 29 NOVEMBER 2026
+CHAT PROMPT SLOTS VERSUS MIND MAP NODES
+======================================================================
+
+See INDEX.md §80 and:
+research/NEX_CHAT_BLOCKS_VS_MIND_MAP_CROSSWALK_2026-11-29.md
+
+Use “13 chat prompt-block slots”, not “13 Mind Aspects”. The current
+ordered list comprises:
+- Eight stance/affect slots: compassion, compass, equanimity, apramada,
+  virya, sraddha, prasrabdhi, affect_carry.
+- Five support/context slots: operator, operator_anchor, convo, spectrum,
+  tag.
+
+The descriptive Mind Map has some same-name factor alignments (karuna,
+upeksa, apramada, virya, prasrabdhi, sraddha), but a chat slot is not
+automatically the same implementation as a map node. Compass is composite,
+and affect_carry is not proven identical to vedana. Many map factors are
+not separate chat prompt slots.
+
+The chat workspace takes (kind, text) pairs and consults the Python
+_CHAT_BLOCK_SALIENCE mapping, optionally carrying that kind-level vector
+across turns, then selects text within a character budget. It does not
+consult the Tibetan map. Compassion/Compass exempt status means prompt
+blocks are preserved from eviction, not that either can approve or veto
+machine actions.
+
+MIND_MAP.yaml explicitly enforces descriptive-only/no action-authority.
+The validator scans runtime Python for imports of the map or YAML loads;
+tests/test_mind_map_policy.py protects this rule. Keep map semantics,
+faculty interpretation and prompt composition as separate layers.
+
+The thirteen slots are not the canonical Sentence Code and do not form
+a typed operation representation. No runtime, prompt budget, flags or map
+changed; no behavioural experiment was performed.
