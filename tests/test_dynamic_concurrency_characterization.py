@@ -430,6 +430,7 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
 
 def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
     """Unchanged scheduled clusters can repeatedly advance real belief counters."""
+    import json
     import sqlite3
     from unittest.mock import patch
 
@@ -537,6 +538,18 @@ def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
     assert all(row["corroboration_count"] == 0 for row in promoted)
     assert len(pending) == 2
     assert all(row["corroboration_count"] == 2 for row in pending)
+
+    promotion_rows = reader.read(
+        "SELECT id, promotion_log FROM beliefs WHERE tier = 6 ORDER BY id"
+    )
+    assert len(promotion_rows) == 3
+    for row in promotion_rows:
+        entries = json.loads(row["promotion_log"])
+        assert len(entries) == 1
+        event = json.loads(entries[0]) if isinstance(entries[0], str) else entries[0]
+        assert set(event) == {"event", "from", "to", "ts"}
+        assert event["event"] == "corroboration"
+        assert (event["from"], event["to"]) == (7, 6)
 
     candidate_queries = [
         sql for sql in reader.queries
