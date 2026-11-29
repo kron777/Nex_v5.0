@@ -399,3 +399,11 @@ GeniusTagger backfills a default 14-day event window on its immediate first tick
 Also refine G-98: the Genius panel lists versioned score rows and computes all-time class totals by raw row count, while /api/decoder/recent collapses to newest score per fountain event. Rut-rate also counts raw recent score rows. Treat row/version and unique-event measures separately until the design specifies which population each metric represents.
 
 Next fixture characterization: (1) old fountain ts values backfilled at one tagged_at; (2) same fountain_event_id under two weights versions; (3) NEX5_RUT_MIRROR_OFF through both tick callers. No code/DB/flag changes; Phase 0/Gate 0 unchanged.
+
+### Fountain-side SelfNarrative prompt route — 29 November 2026
+
+The optional stage_tom SelfNarrative is built inside FountainGenerator only when NEX5_SELF_NARRATIVE=1 and injected into the Fountain prompt before static spectrum standing-points. It reads up to six substantive recent fires, two-hour branch counts, latest T6 beliefs, latest tier<8 HOT observation, aggregate self-model and momentum. Those sources have different age windows; it is a multi-window synthesis, not one coherent timestamp snapshot.
+
+tests/test_fountain.py::test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt verifies a forced branch and momentum appear in the next assembled Fountain prompt. It is fixture prompt-assembly evidence, not model-behaviour evidence. This class does not read the persistent chat narrative_log and is not the same class instance as run.py wires into Metacognition and the chat route.
+
+Keep the two prompt routes distinct. A previous EmphasisEngine integration of the Fountain narrative was removed after a self_relevance contamination finding; do not rejoin them without tracing the original contamination and proving the intended contract. No test run or runtime flag change in this audit.
