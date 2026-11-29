@@ -561,3 +561,10 @@ INDEX §93, wire trace §30 and locator §7 carry the evidence. No runtime chang
 `problem_classify.py` is a live filter over stored open-problem records, not a current-user-sentence parser. The Stage-B web-fetch result already has source URL in `ToolResult.input`, but `build_tool_prompt()` drops it and injects returned page text without an explicit UNTRUSTED boundary. `tests/test_tool_prompt_trust.py` deliberately xfails on exactly these two omissions. D-06 records this as a source/test-characterized gap, not a demonstrated prompt-injection outcome. Existing HTTP/domain/redirect/size guardrails remain intact. INDEX §94 and wire trace §31 describe the boundary. No runtime change or experiment.
 
 The classifier candidate matrix still does not locate the canonical Sentence Code. Its exact source/schema/producer/first consumer remains NOT LOCATED, not absent.
+
+
+## Post-snapshot source addendum — descriptive mind map verified in remote main (29 November 2026)
+
+Current remote main contains `mind_map/MIND_MAP.yaml`: 30 substantive aspect/phenomenological entries plus four structural rows, sorted into Prices/Writes/Readers/Consumers/Scope markers. Its YAML explicitly forbids any node gating/scoring/blocking/vetoing actions. `mind_map.py::check_descriptive_only()` enforces descriptive-only status, and eight policy tests plus the CI `--check --verify` step verify that runtime imports/loads remain disallowed while external RDO evidence reading is allowed. This is the descriptive aspect map, not Sentence Code. A prior local host snapshot that lacked the directory is a different snapshot and does not negate its presence on remote main. INDEX §95, wire trace §32 and locator §8 record this distinction.
+
+Canonical Sentence Code source/schema/producer/consumer remains NOT LOCATED. No change to runtime or authority. Phase 0/Gate 0 unchanged.
