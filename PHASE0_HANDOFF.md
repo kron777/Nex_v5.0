@@ -757,3 +757,8 @@ The canonical Sentence Code remains NOT LOCATED in the bounded repository/docume
 ## ProblemMemory consumer boundary — 29 November 2026
 
 ProblemMemory is a shared open-problem ledger. The GUI chat route uses its lexical `find_matching(prompt)` method; TimeFetch uses it as a `gap` candidate source for Throw-Net and VoiceEngine; Fountain has a separate self-question injection/observation path. CounterfactualNode receives TimeFetch but its current processing method calls only `fetch_from_beliefs()`, not the ProblemMemory branch. Throw-Net's ThoughtPacket is a candidate-belief packet for CoherenceGate, not an external operation. See INDEX §118 and manual Supplement 44.
+
+
+## SelfMindView history projection contract audit — 29 November 2026
+
+The G-97 investigation now includes a bounded comparison of all SelfMindView aspect-history consumers in Phase-40 Metacognition drift detection. Attention requires current_themes_json but the real attention projection omits it; uncertainty requires open_problem_count and the uncertainty projection includes it. The attention fallback silently turns the absent field into empty theme sets. This is one exact projection/consumer mismatch, not evidence that all SelfMindView history is broken. The intended ownership of the contract remains UNKNOWN. See INDEX §120, manual Supplement 45 and research/NEX_SELFMINDVIEW_ASPECT_HISTORY_CONSUMER_CONTRACT_AUDIT_2026-11-29.md. PR #488 test-only exact-head CI passed; no runtime fix selected.
