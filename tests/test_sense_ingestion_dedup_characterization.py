@@ -186,3 +186,108 @@ def test_repeated_identical_arxiv_poll_creates_distinct_sense_rows():
         "the two poll-created rows should produce two real promoter counter updates"
     )
     assert all("event_id" not in event for event in high)
+
+
+
+def test_distinct_arxiv_articles_share_provenance_match_not_payload_match():
+    """Different items from one endpoint must not look like article-specific evidence to the hook."""
+    atom = """<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://export.arxiv.org/api/query</id>
+  <title>arXiv Query Results</title>
+  <entry>
+    <id>https://arxiv.org/abs/2611.11111v1</id>
+    <title>Quantum Lattice Entanglement in Photonic Systems</title>
+    <link href="https://arxiv.org/abs/2611.11111v1" rel="alternate"/>
+    <summary>We measure quasar lattice photonic entanglement under controlled conditions.</summary>
+    <published>2026-11-28T12:00:00Z</published>
+    <author><name>Researcher One</name></author>
+  </entry>
+  <entry>
+    <id>https://arxiv.org/abs/2611.22222v1</id>
+    <title>Neural Robotics Planning with Sparse Feedback</title>
+    <link href="https://arxiv.org/abs/2611.22222v1" rel="alternate"/>
+    <summary>We evaluate tactile locomotion policies using sparse feedback.</summary>
+    <published>2026-11-28T13:00:00Z</published>
+    <author><name>Researcher Two</name></author>
+  </entry>
+</feed>
+"""
+    writer = MemoryWriter()
+    adapter = ArxivAI(writer, request_fn=lambda url, params: atom)
+    events = adapter.poll()
+    assert len(events) == 2
+    assert events[0].provenance == events[1].provenance
+    assert events[0].payload != events[1].payload
+    assert events[0].payload != events[1].payload
+
+    assert adapter.submit(events) == 2
+    rows = writer.conn.execute(
+        "SELECT id, stream, payload, provenance, timestamp FROM sense_events ORDER BY id"
+    ).fetchall()
+    assert len(rows) == 2
+    assert rows[0][0] != rows[1][0]
+    assert rows[0][2] != rows[1][2]
+    assert rows[0][3] == rows[1][3] == "https://export.arxiv.org/api/query"
+
+    # One belief matches only the fixed endpoint/branch token set. The other
+    # matches only item-specific payload words and is a negative control.
+    writer.conn.executemany(
+        "INSERT INTO beliefs (id, content, tier, corroboration_count) VALUES (?, ?, 7, 0)",
+        [
+            (81, "arxiv export api query research",),
+            (82, "quasar lattice photonic entanglement tactile locomotion",),
+        ],
+    )
+    writer.conn.commit()
+
+    class PipelineWriter:
+        def write(self, sql, params=()):
+            return 1
+
+    class MemoryBeliefsReader:
+        def read(self, sql, params=()):
+            return writer.conn.execute(sql, params).fetchall()
+
+    class RecordingRealPromoter(BeliefPromoter):
+        def __init__(self, beliefs_writer, beliefs_reader):
+            super().__init__(beliefs_writer, beliefs_reader)
+            self.calls = []
+
+        def corroborate(self, belief_id):
+            self.calls.append(belief_id)
+            return super().corroborate(belief_id)
+
+    tree = BonsaiTree()
+    tree.init_tree()
+    membrane = Membrane()
+    membrane._aperture = 1.0
+    promoter = RecordingRealPromoter(writer, MemoryBeliefsReader())
+    hook = PipelineHooks(promoter, MemoryBeliefsReader())
+    callbacks = []
+
+    for row in rows:
+        event_row = {
+            "id": row[0],
+            "stream": row[1],
+            "payload": row[2],
+            "provenance": row[3],
+            "timestamp": row[4],
+        }
+        hits = run_pipeline(
+            event_row,
+            tree,
+            membrane,
+            PipelineWriter(),
+            hook=lambda event: (callbacks.append(dict(event)), hook.on_pipeline_event(event)),
+        )
+        assert hits >= 1
+
+    high = [event for event in callbacks if event["magnitude"] >= 0.6]
+    assert len(high) == 2
+    assert all(event["branch_id"] == "ai_research" for event in high)
+    assert promoter.calls == [81, 81]
+    counts = dict(writer.conn.execute(
+        "SELECT id, corroboration_count FROM beliefs WHERE id IN (81, 82)"
+    ).fetchall())
+    assert counts == {81: 2, 82: 0}
