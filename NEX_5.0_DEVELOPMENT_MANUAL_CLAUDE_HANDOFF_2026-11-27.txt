@@ -2384,3 +2384,81 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 7. Carry PR #471 into a bounded trust-boundary study: trace source metadata from `ToolResult` through prompt construction and later consumers; distinguish provenance display from enforced policy; design tests for source retention, untrusted-input isolation and deterministic downstream authorization. A textual marker alone is not a security boundary, and no runtime change is authorized by this characterization.
 
 **Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
+
+## 75. Adaptive NEX development practice — when to study, build and reassess (29 November 2026)
+
+**Purpose:** refine the human-led NEX development method so it can recognise when its understanding is no longer sufficient, when a bounded implementation is justified, and when a result needs observation before the next change. This is an engineering practice, not a NEX runtime faculty, autonomous authority, new roadmap or permission to cross Gate 0.
+
+### One continuous process, three operating modes
+
+- **STUDY — reduce consequential uncertainty.** Trace the actual source, callers, consumers, ownership, lifecycle, flags, tests, authority and operational assumptions. Keep competing explanations alive and identify evidence that could disprove them. Study may conclude with a test, a bounded change, a design correction, a deliberate non-change or an explicit UNKNOWN.
+- **DEVELOP — change a demonstrated invariant or test a valuable hypothesis.** Proceed when the relevant contract is understood well enough, the change is bounded and reversible, the authority boundary is clear, and the test can distinguish success from failure. Change one coherent wire or invariant at a time.
+- **OBSERVE — compare the result with the prediction.** Inspect exact-head CI, test outputs, the changed code, adjacent callers and consumers, integration effects and available runtime evidence. A green component test is not proof of subsystem coherence or beneficial whole-system behaviour.
+
+These are modes, not phases or a fixed waterfall. Research and development can proceed concurrently when the proposed change remains justified. While CI runs, inspect a neighbouring contract, a caller, an alternate consumer, a test blind spot or a competing explanation. Do not claim the result before the exact-head check completes.
+
+### When to return to STUDY
+
+Study is triggered by evidence, not a calendar or a user having to say “study again”. Reassess after every substantive implementation, CI result, merge, source-snapshot change or material surprise. Strong signals include:
+
+1. **Prediction failure:** a test fails unexpectedly, passes for a reason not understood, or the observed downstream effect differs from the hypothesis.
+2. **Model staleness:** a new caller, consumer, owner, lifecycle stage, flag, branch head or source contract is discovered; existing documentation no longer matches the source.
+3. **Repeated friction:** similar fixes recur across components, workarounds accumulate, or one local fix repeatedly exposes unexplained dependencies.
+4. **Uncertainty exceeds consequence:** a broad, irreversible, cross-subsystem or externally consequential change is proposed while ownership, data meaning, persistence, rollback or runtime state remains unclear.
+5. **Weak learning yield:** implementation adds activity without demonstrating consumption or value; a simpler existing mechanism may suffice; or more code would obscure the question that determines whether the feature is needed.
+6. **Boundary confusion:** cognitive interpretation is being mistaken for an operation; a capability is being mistaken for approval; prompt text or a test is being mistaken for execution or verification; or a Mind Aspect/map position is being treated as action authority.
+7. **Authority uncertainty:** the proposed change could affect the frozen register, Master Roadmap, Phase 0/Gate 0, Phase 1, or another approval boundary. This is a hard stop for the affected change until the proper authority is established.
+
+A surprise is a reason to investigate the smallest relevant boundary, not automatically to redesign the whole system. Repeated surprises in supposedly independent components are stronger evidence that the shared architectural model may be wrong.
+
+### The Study Gate before a non-trivial change
+
+Ask five questions:
+
+1. Have we traced the real source-to-sink path, caller, consumer, owner and lifecycle?
+2. Can we explain the behaviour and name plausible alternative explanations and a disconfirming probe?
+3. Is the invariant to preserve, including governance and action-authority boundaries, explicit?
+4. Can a test or observation distinguish success from failure at the exact scope of the claim?
+5. Would more study plausibly change the implementation decision?
+
+If the first four cannot be answered for a consequential change, study first. If authority is unclear, do not cross the boundary. If the first four are sufficiently answered and another study is unlikely to change the decision, develop the smallest justified increment. If a change has landed or evidence is arriving, observe before selecting the next increment.
+
+Scale study intensity to the uncertainty: a light refresh of changed code and its callers; a neighbourhood trace across direct consumers; a subsystem study of ownership, state transitions and failure recovery; or a system study only when evidence points to boot, persistence, global configuration or cross-subsystem authority. Do not expand the scope merely because more files exist.
+
+### The recurring “How could this be better?” review
+
+At each substantive checkpoint, review both NEX and the development method:
+
+- **Causality:** Did we change the actual cause or only the visible symptom? Is there a simpler explanation or an existing mechanism we should reuse?
+- **Coverage:** What neighbouring reader, alternate route, failure path, restart boundary or shared consumer could invalidate the result?
+- **Evidence:** What did the test actually prove? What remained source-derived, unmeasured, host-unknown or only inferred? What counterexample would change our conclusion?
+- **Efficiency:** Which repeated manual inspection, fragile step or duplicate record could be simplified? Can a validated check be automated without automating an assumption?
+- **Architecture:** Did the change create a second owner, parallel store, duplicated policy, hidden coupling or unnecessary abstraction? Did it preserve canonical ownership and lifecycle?
+- **Balance:** Are we doing too much development before understanding the system, or too much study after the decision is already clear? Keep OFT — not too much development, not too little — as a judgement about evidence and consequence, not a numeric target.
+- **Next learning:** What did this work teach us about the system and our method? What specific observation would have the highest information gain now?
+
+Keep the distinction: **discover the pattern before automating it; automate validated knowledge, not assumptions.** A repeated pattern creates a reason to investigate, not automatic permission for a bulk refactor.
+
+### The learning pulse after each increment
+
+Record a short, durable pulse in the relevant manual or handoff:
+
+- **Expected:** the causal claim and predicted effect.
+- **Observed:** exact source revision, test/CI/host evidence and outcome.
+- **Delta:** what differed, including an expected effect that did not occur.
+- **Confidence:** what is established and what remains uncertain, using evidence labels rather than false precision.
+- **Consequences:** affected callers, consumers, owners, lifecycle and architecture notes.
+- **Next mode:** STUDY, DEVELOP or OBSERVE, with the trigger and the smallest next action.
+
+Then rescan the changed code and its callers, shared readers, alternate consumers, tests and shutdown/rollback owner. “One wire is never local”: a connection is not complete until its upstream inputs, downstream consumers and unintended side effects are understood.
+
+### Practical loop
+
+`ORIENT → STUDY when triggered → HYPOTHESISE → PROBE → DEVELOP when justified → OBSERVE → COMPARE → DISCOVER → VALIDATE → FORMALISE → AUTOMATE validated knowledge → REASSESS`
+
+Stop studying when decision-relevant uncertainty is resolved or further evidence is unlikely to change the decision. Stop developing when the invariant is validated, the next step crosses an authority boundary, or the evidence model becomes inadequate. Record unavailable host/runtime evidence as UNKNOWN and specify the exact observation needed; do not fill the gap with a plausible story.
+
+**Boundaries:** this method chapter changes no NEX runtime code, feature flags, schemas, databases, cognitive behaviour, tool permissions or action authority. Frozen S-01–S-25/M1.8, the Master Roadmap, Phase 0/Gate 0 and the Phase 1 prohibition remain unchanged. The Tibetan mind map stays descriptive; Mind Aspects remain interpretive, not action vetoes.
+
+---
+
