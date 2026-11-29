@@ -807,3 +807,11 @@ salience metric. First establish whether W3 intended fixed priority or a
 dynamic current-turn signal. If fixed, correct the capability description;
 if dynamic, locate/define the authoritative producer before wiring.
 No runtime or test changes; Phase 0/Gate 0 remains.
+
+The current suite has lower-level selector coverage, but no adapter-level
+assertion that _assemble_chat_blocks() chooses a high-priority non-exempt
+text block over a lower-priority one under a tight budget. Its wrapper suite
+checks default-off identity, exempt retention and return type only. This is
+missing adapter coverage, not a demonstrated ranking bug. Do not add a test
+until the static-versus-dynamic salience contract is settled; then test the
+agreed contract at the final selected-text boundary.
