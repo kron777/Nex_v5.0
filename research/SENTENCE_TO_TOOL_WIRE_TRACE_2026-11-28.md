@@ -710,3 +710,10 @@ No timestamp/version changes or tests/flags modified. Phase 0/Gate 0 unchanged.
 `_select_wide_mode()` produces an item that wide-mode generation records as `self._last_focal_item`. This write is explicitly observational within the current fire. On the next Fountain generation, `_retrieve_context_beliefs()` checks `NEX5_ASSOC_RECALL=1` and `own_n>1`, then calls `_associative_recall()`. The latter uses that prior focal item as a token-overlap query against the own-content belief pool (tier<8), takes up to the configured associative slots while reducing the regular own-content budget by the same count, and maintains a six-hour per-thread shown set. `nex_keepalive.sh` sets the flag to 1; eight `tests/test_associative_recall.py` tests cover its retrieval mechanics.
 
 This is a real cross-fire continuity wire corresponding to MIND_MAP's vitarka (taking hold of a focal object) and vicara (keeping it across the next moment). It is inside Stage-6 Fountain generation, not the user-facing chat ToolCaller path. Its output is retrieved belief context, not an executable operation or Sentence Code. The mapping is interpretive; the code implements the actual behavior. Runtime process flag remains unverified from the current host.
+
+
+## 35. Vitarka/vicara activation correction — both launcher gates present
+
+`nex_keepalive.sh` sets `NEX5_WIDE_MODES=1` **and** `NEX5_ASSOC_RECALL=1`. Wide mode chooses the concrete item and records `_last_focal_item`; associative recall uses that prior focal item during a later Fountain retrieval when `own_n>1`. Both the setter and reader are enabled by the repository launch configuration.
+
+`mind_map/MIND_MAP.yaml` records 2,821 historical `[WIDE MODE] item=...` hits from the 15-Nov soak log. This is past runtime evidence in the source artifact, not a current host process observation. The path remains limited to wide-mode fires; the 8 associative-recall tests cover retrieval mechanics. No evidence says it translates a human chat sentence into an operation.
