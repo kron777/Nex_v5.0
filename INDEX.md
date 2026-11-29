@@ -2436,3 +2436,43 @@ The final two assertions use an imperative XFAIL while either property is missin
 A comparison with the parallel Phase 0 branch found that PR #474 already carried the fuller route-level characterization using the actual `ToolRegistry` with only `_tools["web_fetch"]["fn"]` replaced by a deterministic fixture. The duplicate PR #477 was closed. Its two useful extra assertions—external text must be in the user-role rather than system-role message, and `ToolCaller.should_use_tool()` is invoked exactly once—were consolidated into #474's existing test. The #474 fixture also asserts one registry fetch and one model request.
 
 The prior #474 head `c35fcf1543566d4b4fcfe072a44e0b297d9e9150` has verified workflow `46235017162`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**; the job log also confirms the sandbox probe and baseline passed. The augmented exact head is `cf3e31eb858f864ff2f6e442bebafd50d03f1af6`; workflow `46254862894` is **in progress**, so its result is not yet established. PR #474 remains open/draft. Do not count the previous head's green CI as validation of the augmented test.
+
+---
+
+## 78. Cognitive causal participation — registry, invocation, prompt presence and effect are separate (29 November 2026)
+
+**Source snapshot:** NEX `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_COGNITIVE_CAUSAL_PARTICIPATION_TRACE_2026-11-29.md`.
+
+### Current route examples
+
+- `theory_x/__init__.py` registers protocol-conforming process-lifetime nodes for monitoring; it does not schedule `tick()` or `decay()`. Registration is not invocation.
+- `FocalSet` is directly invoked in `api_chat`: it updates from up to ten retrieved candidates and logs selected IDs. Those IDs also populate session WorkingMemory. A later block can append up to five active WorkingMemory items to `belief_text`, but only for `Conversational` register and when the initial belief-count threshold is met. Since population and injection occur in the same handler, same-turn use is possible despite the “cross-turn” label. The main RAG belief set is not replaced by the focal subset in the inspected path. The FocalSet “log-only” comment is therefore a partial description of the route, not the entire downstream effect.
+- `ExecutiveControl` is constructed and registered, and its `select()` method exists, but current `api_chat` chooses explicit register or `Philosophical`. A source comment says to restore the `_executive.select` branch only if reverting that choice. Its presence is not evidence it currently selects chat register.
+- `ConversationMemory` is instantiated at module level, but its `tick()`/`state()` methods are not called in the inspected chat route. Dialogue replay uses the separate `_recent_dialogue()` path behind its own admin/flag gate. Those are different continuity mechanisms.
+
+These are source/call-path findings, not proof of host frequency, model attention or behavioural value. Do not reactivate, remove or rewire any of these components based on the census alone.
+
+### Reusable evidence ladder
+
+For every claimed cognitive wire, record the highest proven level: **defined → instantiated → registered/scheduled → invoked → output retained → consumed → conditionally eligible → decision-relevant → behaviourally observed → replicated**.
+
+Specify the exact producer, output field, construction/ownership scope, direct caller or scheduler, ordering, downstream consumer, conditions/flags/thresholds, side effects, test boundary and runtime unknowns. Do not use “wired”, “integrated” or “active” without naming the consumer and effect level.
+
+In particular:
+- prompt-present is not model-conditioned;
+- model-conditioned is not task-beneficial;
+- unit-test success is not host observation;
+- log presence is not causal consumption;
+- registry presence is not a scheduled lifecycle.
+
+### Adaptive STUDY trigger and method improvement
+
+Return to STUDY when registration is mistaken for execution, a “log-only” or “cross-turn” label conflicts with source ordering, output has no named consumer, shared continuity paths have different scope/filters, or prompt presence is being treated as behavioural influence. This is an evidence-refresh trigger, not permission to alter runtime.
+
+The smallest process improvement is to add two explicit lines to every wiring claim:
+
+`SOURCE LEVEL: invoked / retained / consumed at <consumer>; conditions <...>.`
+`EFFECT LEVEL: unmeasured / controlled / observed / replicated.`
+
+**Next mode:** continue the Mind Aspect producer-to-consumer census. Record each faculty's exact invocation, output, prompt destination and guards; do not run ablations or change flags under Phase 0/Gate 0. No runtime, test, host, prompt, database, map, cognitive authority or action permission changed in this source study.
