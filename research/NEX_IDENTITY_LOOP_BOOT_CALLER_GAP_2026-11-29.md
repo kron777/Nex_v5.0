@@ -49,3 +49,12 @@ Keep these claims separate:
 3. Do not start the writer or adjust prompt composition as part of Phase 0.
 
 **Boundaries:** source research only; no runtime code, flags, database, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+## Lazy table and silent reader qualification (29 November 2026)
+
+The tracked `substrate/schema/dynamic.sql` does not create `identity_log`. The table is created lazily by `identity_loop._ensure_identity_log()`, which is reached from the identity-loop writer path. The bounded scan found no production caller of `identity_loop()` or `identity_tick()` from the tracked normal boot/GUI/Fountain/life entrypoints.
+
+The Fountain reader opens dynamic.db and queries `identity_log` inside a broad `try/except`; a missing-table/query error is swallowed and the optional block is omitted. Thus on a fresh database with no prior manual/external identity-loop invocation, the table may not exist and the reader silently contributes nothing. An existing table/row from a prior or external invocation remains readable. The actual host DB state is UNKNOWN.
+
+This tightens the classification: implementation present; lazy schema creator present; normal-boot producer caller NOT LOCATED; prompt reader present but conditional on table existence and row content. Do not describe the identity_log line as an established live continuity contribution from normal startup.
