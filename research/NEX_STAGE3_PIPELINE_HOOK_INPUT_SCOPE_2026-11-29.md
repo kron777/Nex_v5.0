@@ -2,7 +2,7 @@
 
 **Repository:** `kron777/Nex_v5.0`  
 **Source snapshot:** main `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
-**Related test:** draft PR #486, candidate head `41d7a1c2f8be09abaece63efaef78f3bb10da522`; exact-head CI not yet reported.  
+**Related test:** draft PR #486, candidate head `b6cbb133805578ada8787c757e16b2054c96b39a`; exact-head CI not yet reported.  
 **Status:** Phase 0 source/fixture characterization; no policy or runtime change.
 
 ## 1. The data available at each boundary
@@ -56,3 +56,13 @@ The fixture still uses test doubles for the pipeline-event Writer, belief Reader
 **Disposition:** an important evidence-provenance and consumer-contract question, not yet a defect verdict. A feed descriptor and branch label may intentionally represent source-level corroboration, but the frozen specification/roadmap contract for that choice has not been located. Do not silently add payload text, pass a new stream field, deduplicate events, change thresholds or alter promotion behavior. First establish what kind of corroborating evidence the contract intends and whether source-level repetition is supposed to count independently.
 
 **Next bounded study:** trace the active producers and their provenance values as a set, then determine whether the same fixed provenance/branch token combination can repeatedly match the same belief population under the current source-tier policy. Use controlled fixtures only; no live database/host mutation. Phase 0/Gate 0 remains; Phase 1 is not authorized.
+
+## 6. Event-granularity fan-out — one source row may corroborate the same belief repeatedly
+
+Source review of `run_pipeline()` shows that after Step F returns, the hook is called once for every valenced branch whose magnitude is at least 0.001. Each callback carries only the same source/provenance descriptor plus one branch ID; no source-event ID is included. PipelineHooks independently applies its 0.6 threshold and can call `corroborate()` for the same belief again on another branch callback. It has no per-source-row or per-belief/per-event deduplication.
+
+The latest draft PR #486 adds a second deterministic test: one synthetic source row is matched through the real A-F pipeline with controlled aperture and content tokens; at least three branch hits exceed the Stage-3 threshold. The same controlled belief ID matches the provenance/branch tokens for three distinct branch callbacks, and a recording promoter receives three corroboration calls from that single source row. The fixture's writer, belief reader and promoter are test doubles. Exact-head CI for candidate head `b6cbb133805578ada8787c757e16b2054c96b39a` is pending; no pass is claimed.
+
+Existing World Model tests establish that three real promoter calls can promote a Tier-7 belief to Tier 6. Combined with the fan-out fixture, this creates a conditional source/test-level implication: a single multi-branch sense row could provide enough hook-level corroboration calls to cross a Tier-7 threshold if the same real candidate belief qualifies on all three callbacks. No production belief promotion or live occurrence is reproduced.
+
+**Disposition:** event-granularity ambiguity, not yet a defect verdict. Different branch matches may intentionally count as distinct aspects of one incoming event, or the intended policy may require at most one corroboration per belief per source event. No event ID or deduplication contract is located. Do not change callback shape, thresholds, deduplication or promoter policy before locating the governing contract.
