@@ -43,7 +43,14 @@ The selected branch documents were checked for Sentence Code / Sentience Code / 
 | RDO `rdo.objective.v1` / Recursive Extrapolator | Versioned, external/advisory development-objective intake preserving `original_text` and submitted `intent`; typed obligation expansion, reconciliation and work packages | Excludes executable commands, deployment instructions and approvals; work-package eligibility is advisory; resume does not continue execution or grant approval |
 | Stage B `ToolCaller` / `ToolRegistry` | Raw sentence heuristic selects bounded arithmetic, belief retrieval or allowlisted web retrieval | Narrow capability bridge; does not consume the Mind Aspect outputs or a verified Sentence Code |
 | `theory_x.stage_world.commitments` | Regex parser records NEX-authored time-bound `I will...` statements as commitments/intentions for later evidence reconciliation | Reads NEX Fountain/chat output, not incoming human action requests; no command schema or executor; no live caller confirmed in `run.py` / `api_chat` |
+| `decryption/classifier.py` and `decryption/probe_runner.py` | Classify generated `fountain_insight` output into eight language-template/register buckets; the probe runner waits for the next generated belief and records its class; the atlas aggregates output-template frequencies by experimental conditions | This is an observation/analysis harness for NEX-generated output. Its `ACTION` category is a first-person text-template label, not a typed operation, parsed human request, capability call or executable instruction |
 
+
+### Fountain-output classifier — the `ACTION` label is not an action instruction
+
+The `decryption/README.md` describes this directory as a probe/analysis subsystem that characterises NEX cognition from outside the live fire loop. `classifier.py` is explicitly a “Template and register classifier for fountain output”; its `classify_text()` returns one of eight textual categories, including `ACTION`, and `register_from_template()` maps that label to the `action` register bucket. The `ACTION` regex looks for first-person verbs in NEX-generated prose (for example “I track” or “I build”). It does not parse an incoming human sentence into an operation.
+
+The source caller confirms the direction: `decryption/probe_runner.py` imports the classifier, waits for a new `fountain_insight` belief produced by NEX, classifies that output and records it in the probe database. `decryption/atlas_builder.py` aggregates the resulting output-template distributions by experimental condition. The probe runner can configure test conditions and seed synthetic prior-context beliefs, but the observed classification target is still generated Fountain text. This is evidence about NEX's output patterns, not a Sentence Code producer or consumer. Do not promote `ACTION`/opcode terminology from this research harness into machine-operation semantics.`
 
 ### Commitment parser — related language analysis, not operation code
 
