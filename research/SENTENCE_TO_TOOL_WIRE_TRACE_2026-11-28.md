@@ -572,3 +572,9 @@ AffectState separately consumes surprise_flag=1 events since its last tick and a
 SocialPresence class reads arousal and could render it in a summary, but current run.py explicitly says it was cut and sets `_social_presence=None`; AppState/chat prompt guard therefore leaves this route inactive in the current boot graph. Class/module/test presence is not runtime wiring.
 
 G-98/G-99 scope now includes AffectState's 90m Genius rate. No tests run, no host state observed, no code/flags changed.
+
+## 41. AffectState tests and startup-order evidence boundary
+
+`tests/test_affect_state.py` tests flagged surprise raising arousal using a mocked dynamic reader, plus no-reader/unflagged cases. It does not test a real DB row with actual_content NULL passing through the production query. The same test file has no Genius-tag valence nudge coverage (`genius_tags`, `_GENIUS_VALENCE_WEIGHT`, `genius_nudge` absent). Prompt formatter tests establish only the mood+valence text, not arousal.
+
+run.py starts the GeniusTagger thread before the AffectState thread. Both loops perform immediate first ticks; there is no join/barrier ensuring that Genius backfill completes before AffectState's first query. Thus first-tick influence is nondeterministic; later 300s affect ticks may read backfill rows depending on batch completion and current timestamp. No test exercises this actual startup ordering. Source/test inspection only, tests not run.
