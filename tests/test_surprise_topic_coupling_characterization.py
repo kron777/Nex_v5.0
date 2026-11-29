@@ -11,7 +11,8 @@ _PREDICTED_X = "The harbour water will remain clear through noon."
 _ACTUAL_X = "A volcanic ash plume darkens the mountain horizon."
 
 
-def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool, with_gate: bool = False):
+def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool,
+                 with_gate: bool = False, with_retrieval: bool = False):
     data_dir = tmp_path / "data"
     data_dir.mkdir(parents=True)
     for key in list(os.environ):
@@ -34,6 +35,15 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool, with_gate: boo
     readers = {name: Reader(path) for name, path in paths.items()}
     writers["beliefs"] = TaggingBeliefWriter(writers["beliefs"])
     try:
+        competitor_id = None
+        if with_retrieval:
+            competitor_id = writers["beliefs"].write(
+                "INSERT INTO beliefs (content, tier, confidence, created_at, "
+                "source, branch_id, locked) VALUES (?, 6, 0.80, ?, "
+                "'retrieval_competitor', NULL, 0)",
+                ("A pull toward complexity remains visible in this analysis.",
+                 int(time.time())),
+            )
         if insert_surprise:
             writers["dynamic"].write(
                 "INSERT INTO surprise_events "
@@ -75,6 +85,17 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool, with_gate: boo
             )
             assert gate_row is not None
             result["gate_confidence"] = float(gate_row["confidence"])
+        if with_retrieval:
+            # Remove graph edges in this disposable fixture so the test isolates
+            # the documented keyword-overlap * confidence ordering contract.
+            writers["beliefs"].write("DELETE FROM belief_edges")
+            from theory_x.stage3_world_model.retrieval import BeliefRetriever
+            retrieved = BeliefRetriever(readers["beliefs"]).retrieve(
+                "complexity pull", limit=100
+            )
+            result["retrieval_ids"] = [int(row["id"]) for row in retrieved]
+            result["competitor_id"] = int(competitor_id)
+            result["belief_id"] = int(belief_id)
         return result
     finally:
         for writer in writers.values():
@@ -118,3 +139,27 @@ def test_coherence_gate_records_pre_weight_confidence_before_final_belief_write(
     assert weighted["gate_confidence"] == 0.70
     assert baseline["confidence"] == 0.70
     assert abs(weighted["confidence"] - (0.70 + 0.22 * 0.9)) < 1e-9
+
+
+
+def test_unrelated_surprise_can_change_real_retrieval_order_for_topic_y(
+        tmp_path, monkeypatch):
+    baseline = _crystallize(
+        tmp_path / "baseline", monkeypatch,
+        insert_surprise=False, with_retrieval=True,
+    )
+    weighted = _crystallize(
+        tmp_path / "weighted", monkeypatch,
+        insert_surprise=True, with_retrieval=True,
+    )
+
+    # Both candidates share the same two query tokens, so their keyword-overlap
+    # fractions are equal. The fixed competitor remains at 0.80 confidence.
+    # Without surprise, it outranks topic Y at 0.70; with unrelated surprise,
+    # topic Y's persisted 0.898 confidence puts it first in the real retriever.
+    assert baseline["retrieval_ids"].index(baseline["competitor_id"]) < (
+        baseline["retrieval_ids"].index(baseline["belief_id"])
+    )
+    assert weighted["retrieval_ids"].index(weighted["belief_id"]) < (
+        weighted["retrieval_ids"].index(weighted["competitor_id"])
+    )
