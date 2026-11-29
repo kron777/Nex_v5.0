@@ -3243,3 +3243,20 @@ Updated consumer classification: Genius scores can (1) select recent striking ex
 Backlog cross-reference: D-04 (stale system-level “log-only” description), G-98 (multi-version denominator), G-99 (backfill timestamp semantics and downstream consumers), G-109 (rut-mirror OFF bypass), and G-108 (separate EXPECT_MOOD measurement-design issue). Do not duplicate the open items or silently reinterpret them.
 
 No production code, weights, feature flags or tests changed; no runtime/DB inspection was performed. Phase 0/Gate 0 unchanged.
+
+
+## 92. Fire-path tool scope: current arithmetic executor is an AST interpreter, not a Python subprocess (29 November 2026)
+
+The historical scope note `observation_reports/fire_path_tools_SCOPE.md` correctly distinguishes the human-triggered chat path from a proposed autonomous Fountain caller, but its description of `python_exec` no longer matches current-main source.
+
+- Current `theory_x/stage_capability/tools.py::_python_exec()` parses in `ast` mode and interprets a narrow allowlist of numeric AST nodes. It does not call `subprocess`, `exec`, `eval` or a Python interpreter. It accepts only expression statements plus a narrowly handled `import math`; the import node is skipped and supported `math` constants/functions are interpreted through local allowlists. Assignments, loops, arbitrary calls, attributes and general imports are rejected.
+- The chat selector is narrower still: `ToolCaller._extract_math_expression()` accepts only a prefix such as calculate/compute/evaluate/what is/what's/result of, followed by numeric characters/operators/parentheses; it validates expression length and AST-node count before selection. It then constructs `print(<expression>)`. The ordinary user-sentence path never forwards general Python source.
+- `tests/test_tools.py` checks bounded arithmetic, math constants/functions, OS/sys import denial, dunder import denial, filesystem access denial, assignments/loops denial, oversized exponents and query-as-code rejection. This is unit-test/source evidence, not a sandboxed Python runtime.
+- Therefore the older scope-note claims about a subprocess, a broad module allowlist (`statistics`, `json`, `datetime`, etc.) and blocked subprocess/network/filesystem imports describe a different/older implementation or are otherwise stale. Preserve the old report as historical evidence; do not use it as the current capability contract.
+- The tool path is still only found in the chat route in the inspected current-main tree; `observation_reports/fire_path_tools_SCOPE.md` describes autonomous Fountain access as a candidate, not something built. No `ToolCaller`/`ToolRegistry` call was found in `theory_x/stage6_fountain/generator.py` during this bounded source check.
+
+### Sentence-to-operation boundary consequence
+
+The existing bridge remains a lexical selector → tool-specific kwargs → registry dispatch → `ToolResult` → prompt formatter. It does not yet demonstrate a canonical Sentence Code object, a general typed operation envelope, approval object or execution receipt contract. The constrained arithmetic AST is an internal parser/evaluator for one capability, not the missing general Sentence Code artifact. Keep the canonical artifact status NOT LOCATED.
+
+Backlog cross-reference: D-05 records the scope-report implementation drift. No tool, parser, registry, prompt or autonomy behavior was modified. Phase 0/Gate 0 unchanged.
