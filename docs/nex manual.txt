@@ -511,3 +511,59 @@ Next research:
 - if required, create a deterministic consumer-boundary probe before proposing a synchronization or API change.
 
 Do not change cache behaviour, add locks or reroute prompt injection based on this source trace alone.
+
+======================================================================
+RESEARCH SUPPLEMENT 2 — 29 NOVEMBER 2026
+CURRENT SENTENCE-TO-OPERATION BOUNDARY
+======================================================================
+
+See INDEX.md §76 and:
+research/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md
+
+Current NEX main snapshot: b0b1171dce7757daa20ce1f417de2530b789b6cc.
+Separate Sentience 5.5 snapshot: 1767acf1fdb321d046261eb3c3059084c85fc0c8.
+
+Current NEX chat calls ToolCaller.should_use_tool(prompt) with one raw-prompt
+argument. An older note described a call with an empty belief list; that
+observation is historical and must not be treated as a current defect. The
+ToolCaller does not receive the faculty blocks or assembled belief_text.
+The faculty prompt path and capability-selection path remain separate and
+converge later in response context.
+
+The narrow current path is real: the GUI route selects bounded arithmetic
+or retrieval tools and injects successful results into the response context.
+The route test test_chat_calculation_uses_safe_tool_wire checks calculate
+15 * 37, selects python_exec and sees Result: 555 in the captured voice
+request. This is not general sentence compilation or arbitrary code execution.
+
+The current capability interface uses a tool-name string, kwargs dictionary
+and ToolResult output record. It is not a general typed operation request
+with identity, schema version, provenance, preconditions, side-effect class,
+idempotency, approval and independent verification.
+
+The separate Sentience_5.5 repository contains useful historical sketches,
+but no verified integrated sentence-to-execution path in the inspected
+components:
+- Voice_Interaction_Node accepts raw text for conversational generation.
+- Cognitive_Reasoning_Node's instruction placeholder stores a directive that
+  its reasoning coroutine does not read; its computed tuple is scheduled and
+  the returned Future is discarded by perform_reasoning().
+- Action_Execution_Node uses a random simulation placeholder instead of a
+  real actuator.
+- Cognitive_Control_Node is a separate approval sketch.
+- Integration_Node aggregates posted component outputs but the inspected
+  source does not connect these reasoning and execution components.
+
+Do not treat these sketches as the canonical NEX Sentence Code. The user's
+existing Sentence Code remains NOT YET LOCATED by canonical NEX path/schema,
+producer and consumer; this is not proof that it is absent. Do not recreate
+or replace it. Do not substitute RDO development intake/extrapolation or a
+Sentience 5.5 demo dictionary.
+
+The next step remains source discovery and edge tracing. Mind Aspect outputs
+may contribute cognitive interpretation to a future operation proposal, but
+they and their map positions must not become capability validators or
+approval authorities. Keep representation, capability validation, approval,
+execution and independent verification separate.
+
+No runtime changes or tests were made in this research pass.
