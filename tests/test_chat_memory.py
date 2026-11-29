@@ -219,7 +219,8 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
             sess["chat_session_id"] = session_id
 
         # The outside-source rows are deliberately ranked above the inside
-        # rows by the unfiltered FocalSet update.
+        # rows if the secondary FocalSet retrieval remains unfiltered.
+        working_memory = WorkingMemory()
         focal = FocalSet(
             K=2,
             min_hold_ticks=0,
@@ -242,24 +243,29 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
                     )
 
         self.assertEqual(response.status_code, 200, response.get_json())
-        self.assertEqual(
-            world_model.retriever.calls,
-            [("INSIDE", 5), (None, 10)],
-            "the Membrane route is filtered, then FocalSet retrieves without a side filter",
-        )
+        self.assertEqual(world_model.retriever.calls[0], ("INSIDE", 5))
+        self.assertEqual(world_model.retriever.calls[1][1], 10)
         self.assertTrue(captured, "the route should reach the prompt-capturing voice")
 
         prompt_blob = json.dumps(captured[-1])
         self.assertIn("inside-only belief alpha", prompt_blob)
-        if (
-            "outside-only focal memory alpha" in prompt_blob
-            or "outside-only focal memory beta" in prompt_blob
-        ):
+        active_contents = [item["content"] for item in working_memory.get_active()]
+        outside_is_active = any(
+            "outside-only focal memory" in item for item in active_contents
+        )
+        outside_is_in_prompt = "outside-only focal memory" in prompt_blob
+
+        if outside_is_active and outside_is_in_prompt:
             pytest.xfail(
-                "the process-global FocalSet path retrieves with side_filter=None "
-                "and WorkingMemory appends those candidates to the INSIDE route prompt"
+                "the secondary attention path selected outside-source beliefs "
+                "and appended them to the INSIDE route's current model prompt"
             )
-        self.assertNotIn("outside-only focal memory", prompt_blob)
+        if outside_is_active and not outside_is_in_prompt:
+            self.fail(
+                "the fixture selected outside-source WorkingMemory items but "
+                "the expected prompt-injection path did not consume them"
+            )
+        self.assertFalse(outside_is_in_prompt)
 
 
 if __name__ == "__main__":
