@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §111 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. This documentation update has no new exact-head CI result.
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §117 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. PR #476 exact-head workflow `46273545507` passed; the latest documentation update awaits its own exact-head rerun.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -3236,3 +3236,17 @@ The exact current heads of two separate test-only Phase 0 pull requests have now
 Both PRs remain draft and unmerged. Green exact-head CI validates the test additions and the inspected source behaviour; it does not establish that the observed repeat/cadence semantics are intended. No runtime code, schema, flags, host state, cognition, frozen S-01–S-25/M1.8, accepted C-1 through C-4, revised U-08, Master Roadmap, Phase 0 boundary or Gate 0 status changed. Preserve UNKNOWN where the governing contract or live behaviour is not established.
 
 The documentation PR's first workflow `46272769048` failed after the full baseline passed (**3,079 passed, 7 skipped, 5 xfailed, 86 subtests**): the mind-map verifier's broad literal search treated the newly added explanatory prose naming a map factor as implementation evidence. The prose now uses the factor's descriptive meaning rather than its exact identifier; this does not alter the map, its validator, or runtime policy. Re-run the updated documentation head before treating PR #476 as CI-validated.
+
+
+## §117 — SelfMindView historical attention projection drops a field required by Metacognition — 29 November 2026
+
+Research: `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`; continuity crosswalk §7.
+
+- `run.py` starts SelfMindView's 300-second snapshot loop and assigns the same object to `metacognition._smv`.
+- The chat route calls `current_summary()`, which computes a concise template from live database reads. This is distinct from the periodic `self_mind_snapshots` history consumed by Metacognition.
+- SelfMindView's `_aspect_intentions()` reads the latest open problem and active drive; it does not parse the current human sentence. It is not Sentence Code.
+- Snapshot writes include `current_themes_json`. Metacognition's attention-groove detector reads `current_themes_json` from `aspect_history("attention")`, but the real reader's SELECT list omits that column. The detector defaults the missing value to an empty list, making the overlap threshold unreachable through this reader even when stored snapshots contain recurring themes.
+- The uncertainty history projection includes the field its consumer reads, so the observed mismatch is specific to attention.
+- Existing tests cover beliefs/uncertainty history but not the attention field contract. Draft test-only PR #488 characterizes the real reader omission and detector behavior; exact-head workflow is pending. No runtime fix selected.
+
+This extends the causal-participation method: verify the required fields at the actual consumer boundary, not only in the producer or persisted record. No runtime, schema, cadence, flag, host, action-authority, frozen-specification, roadmap or Gate 0 change.
