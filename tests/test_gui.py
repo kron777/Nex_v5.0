@@ -173,8 +173,19 @@ class TestGuiEndpoints(unittest.TestCase):
             )
 
         registry._tools["web_fetch"]["fn"] = _fake_web_fetch
+
+        class CountingToolCaller(ToolCaller):
+            def __init__(self, registry):
+                super().__init__(registry)
+                self.selection_calls = 0
+
+            def should_use_tool(self, query):
+                self.selection_calls += 1
+                return super().should_use_tool(query)
+
+        caller = CountingToolCaller(registry)
         self.state.tool_registry = registry
-        self.state.tool_caller = ToolCaller(registry)
+        self.state.tool_caller = caller
         captured = []
         original_request = self.state.voice._request_fn
         self.state.voice._request_fn = (
@@ -190,12 +201,20 @@ class TestGuiEndpoints(unittest.TestCase):
             )
             self.assertEqual(response.status_code, 200, response.get_json())
             self.assertEqual(fetch_calls, [f"Summarise this page {source}"])
-            self.assertTrue(captured)
+            self.assertEqual(caller.selection_calls, 1)
+            self.assertEqual(len(captured), 1)
 
-            # The route's actual model-facing user message must contain the
-            # fetched text. Restrict provenance/marker checks to the tool block:
-            # the original user sentence contains the URL independently.
-            user_message = captured[-1]["messages"][1]["content"]
+            # The fetched text belongs in the user-role request context, not
+            # the system message. The user message is the route's actual
+            # model-facing content.
+            messages = captured[-1]["messages"]
+            system_message = next(m for m in messages if m["role"] == "system")
+            user_message = next(m for m in messages if m["role"] == "user")
+            self.assertNotIn(hostile_text, system_message["content"])
+            user_message = user_message["content"]
+
+            # Restrict provenance/marker checks to the tool block: the original
+            # user sentence contains the URL independently.
             tool_start = user_message.index("Tool used: web_fetch")
             prompt_start = user_message.index("Someone has just said to you:", tool_start)
             tool_block = user_message[tool_start:prompt_start]
