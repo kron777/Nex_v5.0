@@ -2903,3 +2903,22 @@ Existing `tests/test_identity_block.py` exercises OFF/ON behavior, guaranteed fl
 **Next:** when host evidence is available, read effective flag values and capture one actual prompt composition read-only. No runtime change is selected.
 
 **Boundaries:** research/documentation only; no runtime, flag, schema, database, host state, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §96 — Identity-log producer exists, but normal-boot invocation is not located (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_IDENTITY_LOOP_BOOT_CALLER_GAP_2026-11-29.md`.
+
+`theory_x/life/identity_loop.py` contains a real producer: `identity_tick()` writes a dynamic.db `identity_log` row and attempts a Tier-6 belief with source `identity_loop`; `identity_loop(state, stop)` calls the tick immediately, then every 300 seconds. Its module docstring describes four local composition hours.
+
+Fountain also has a reader: `FountainGenerator._build_prompt()` selects the latest `identity_log` row and passes it through the identity-ablation adapter. This reader can surface an existing row; it does not prove a writer is currently producing fresh rows.
+
+A bounded caller scan covered `run.py`, `gui/server.py`, Fountain builder/generator, every tracked Python module under `theory_x/life/`, `nex_keepalive.sh` and tracked systemd service/timer paths. No call to `identity_loop()`, `identity_tick()` or import/call of that module was found outside its own implementation in that set. `run.py` contains no construction/start site; the tracked launcher starts `run.py` and enables `NEX5_IDENTITY_BLOCK=1`, but no separate identity-loop service/entrypoint was located in the inspected tracked paths.
+
+**Disposition:** producer implementation present; tracked normal-boot invocation NOT LOCATED. This is not proof the loop never runs: manual or external/untracked invocation and live process state remain UNKNOWN. Do not wire it by analogy. If necessary, use read-only host process and effective-flag inspection before making runtime claims.
+
+**Continuity model:** Identity Block floor, optional identity_loop extras, identity_log prompt reader and self_downtime witness are distinct. The Identity Block can use existing source='identity' or source='self_location' floor rows even if the scheduled identity_log writer is not running.
+
+**Boundaries:** source research/documentation only; no runtime, flags, data, host, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
