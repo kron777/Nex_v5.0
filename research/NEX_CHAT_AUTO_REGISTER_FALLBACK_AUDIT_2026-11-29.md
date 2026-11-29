@@ -1,0 +1,34 @@
+# Chat AUTO register fallback — source and route-contract audit
+
+**Source snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Question:** what does the chat UI's `AUTO` register choice actually select?  
+**Scope:** source inspection and comparison with existing isolated route characterization. No runtime, UI, prompt, policy or host change.
+
+## Actual UI → route path
+
+1. `gui/templates/index.html` renders the first chat-register option as `<option value="">AUTO</option>`. It is the first option and has no explicit `selected` attribute, so the fresh HTML select starts on that empty-valued option.
+2. `gui/static/app.js::sendChat()` reads the select value into `reg` and sends `register: reg || undefined`. An empty AUTO value therefore omits the register field from the JSON request.
+3. `gui/server.py::api_chat()` reads `register_name = payload.get("register")`. With no explicit register, it chooses `by_name("Philosophical")` before falling back to `default_register()`.
+4. The adjacent source comment explicitly records the override: “EDIT A 2026-05-29: default chat to Philosophical (probe-quality richness).”
+5. `voice/registers.py::default_register()` returns `CONVERSATIONAL`; `classify()` is still a stub that also returns `CONVERSATIONAL`. Neither is called by this route's no-register branch.
+6. `gui/server.py` defines `_ALLOW_THIN_REGISTERS = {"Philosophical"}`. The gap gate skips its minimum-belief refusal when the selected register is Philosophical. Therefore the AUTO → omitted field → Philosophical fallback also takes the Philosophical thin-belief exemption.
+
+## Evidence level
+
+- **Source-confirmed:** HTML label/value, client request serialization, API fallback, helper defaults/classifier stub, and the register-specific gap-gate exemption.
+- **Route-characterized elsewhere:** PR #495's default-register control records that a chat request with no explicit register resolves to Philosophical and reaches the model with zero beliefs because Philosophical is exempt. PR #491's route-lineage fixture likewise omits the register and exercises the default path.
+- **Not established:** whether the founder intends AUTO to mean “always Philosophical,” “choose by current intent,” or “use Conversational fallback”; whether the UI sets the register through any external runtime script not present in this inspected template/app code; live user frequency and behavioural effect.
+
+## Disposition
+
+This is a **UI label ↔ server fallback contract ambiguity**, not a selected defect. The server comment suggests the Philosophical default was intentional. However, the label AUTO and the helper's Conversational default communicate different semantics, and the route does not run the existing classifier. The practical consequence is also material: the default UI path receives the Philosophical thin-belief exemption, whereas explicit Technical/Analytical/Conversational requests can be subject to the graph-gap gate.
+
+Do not change the register default, classifier, UI label or gap-gate exemption in Phase 0. Record the decision required for a future founder review:
+
+- retain the existing fixed Philosophical default and rename the UI option to make that explicit;
+- implement a real automatic intent classifier with defined fallback semantics; or
+- use the documented Conversational default when the UI sends AUTO.
+
+These options have different cognitive/prompt and refusal semantics; none is selected here.
+
+**Method lesson:** trace the blank/default value through the actual browser serialization and API fallback. A UI label is not proof of a classifier, and a helper's default is not proof that every caller uses it.
