@@ -366,5 +366,81 @@ class TestCrossRestartPersistence(unittest.TestCase):
             _cleanup(writers, tmp)
 
 
+
+# ── Phase 40 SelfMindView attention-history contract characterization ─────────
+
+class TestSelfMindViewAttentionHistoryContract(unittest.TestCase):
+    """The attention-groove consumer requires a field omitted by its real reader."""
+
+    def setUp(self):
+        self.writers, self.readers, self.tmp = _make_env()
+        self.mc = _build_mc(self.writers, self.readers)
+
+    def tearDown(self):
+        _cleanup(self.writers, self.tmp)
+
+    def test_real_history_reader_drops_themes_required_by_attention_groove(self):
+        from theory_x.stage_tom import SelfMindView
+
+        smv = SelfMindView(
+            dynamic_reader=self.readers["dynamic"],
+            dynamic_writer=self.writers["dynamic"],
+            beliefs_reader=self.readers["beliefs"],
+            conversations_reader=self.readers["conversations"],
+        )
+
+        expected_themes = ["focus", "memory"]
+        for _ in range(4):
+            self.assertTrue(smv._snapshot())
+            latest = self.readers["dynamic"].read(
+                "SELECT taken_at FROM self_mind_snapshots ORDER BY taken_at DESC LIMIT 1"
+            )[0]
+            self.writers["dynamic"].write(
+                "UPDATE self_mind_snapshots SET current_themes_json = ? WHERE taken_at = ?",
+                (json.dumps(expected_themes), latest["taken_at"]),
+            )
+            time.sleep(0.01)
+
+        stored = self.readers["dynamic"].read(
+            "SELECT current_themes_json FROM self_mind_snapshots ORDER BY taken_at ASC"
+        )
+        self.assertEqual(len(stored), 4)
+        self.assertTrue(
+            all(json.loads(row["current_themes_json"]) == expected_themes for row in stored)
+        )
+
+        history = smv.aspect_history("attention", window_s=3600)
+        self.assertEqual(len(history), 4)
+        self.assertTrue(
+            all("current_themes_json" not in row for row in history),
+            "the real attention reader currently omits the theme JSON column",
+        )
+
+        self.mc._smv = smv
+        real_findings = self.mc._detect_drift()
+        self.assertNotIn(
+            "attention_groove",
+            [finding["event_type"] for finding in real_findings],
+            "the real reader's omitted field prevents the detector from seeing recurring themes",
+        )
+
+        class CompleteThemeHistory:
+            def aspect_history(self, aspect, window_s=3600):
+                if aspect == "attention":
+                    return [
+                        {"current_themes_json": json.dumps(expected_themes)}
+                        for _ in range(4)
+                    ]
+                return []
+
+        self.mc._smv = CompleteThemeHistory()
+        supplied_findings = self.mc._detect_drift()
+        self.assertIn(
+            "attention_groove",
+            [finding["event_type"] for finding in supplied_findings],
+            "the detector's recurring-theme condition is reachable when its required field is supplied",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
