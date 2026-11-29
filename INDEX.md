@@ -2321,3 +2321,33 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 6. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
 
 **Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
+
+---
+
+## 75. Stage-4 SelfModel cache versus live query snapshot — source trace (29 November 2026)
+
+**Source snapshot:** main source reviewed against the current INDEX snapshot. Paths inspected: `theory_x/stage4_membrane/self_model.py`, `theory_x/stage4_membrane/router.py`, `theory_x/stage4_membrane/__init__.py`, `gui/server.py`, `theory_x/__init__.py`, and `tests/test_self_model.py`.
+
+### Two distinct read paths
+
+- `SelfModel.tick()` refreshes `_snapshot_cache` only when empty or older than `_SNAPSHOT_TTL = 30.0` seconds. It then returns `state()`, which reads the cached snapshot summary under `_lock`.
+- `SelfModel.snapshot()` itself assembles a fresh live snapshot. It does not read or return `_snapshot_cache`; it reads the sense and beliefs stores and, when supplied, calls `DynamicState.status()` twice: once for meta-awareness and again for attention.
+- Stage-4 `MembraneState.snapshot()` delegates directly to `self_model.snapshot()`.
+- The INSIDE branch of `QueryRouter._inside_route()` calls `self_model.snapshot()` directly, formats that live snapshot into prompt context, and returns the same object as `self_model_snap`.
+- `gui/server.py` then uses that returned `self_model_snap` for the observability log. Thus prompt formatting and the log refer to the same live SelfModel snapshot for that route. The 30-second cache is not the source of the INSIDE prompt injection.
+- `gui/server.py` registers SelfModel as a process-lifetime SentienceNode. In the inspected GUI route, the explicit per-turn `.tick()` call is for BehaviouralSelfModel, not SelfModel. The Theory X protocol describes tick as called once per chat turn, but registration alone does not establish that a scheduler actually invokes it; that caller path remains to be located.
+- `tests/test_self_model.py` checks protocol conformance, cache population/TTL behaviour, and that direct `snapshot()` returns expected keys. Its header explicitly says it does not test GUI wiring. These tests therefore do not establish that the cached snapshot supplies the prompt or that the full route is temporally coherent.
+
+### Consequence and evidence boundary
+
+The previous broad phrase “SelfModel cache” must not be used as shorthand for the live INSIDE prompt path. There are at least two distinct contracts: a TTL-cached protocol/state summary and a fresh query-time snapshot. The query-time snapshot itself can combine two different DynamicState status reads, and each status is already a composite best-effort observation. This is a source-derived possibility of temporal inconsistency, not a demonstrated incorrect user-facing response.
+
+### Next bounded research
+
+1. Locate all actual callers of `SelfModel.tick()`, `SelfModel.state()` and the SentienceNode registry lifecycle; establish whether any central scheduler invokes the registered node.
+2. Establish the intended contract for the TTL cache: monitoring/state endpoint only, or intended prompt input as well.
+3. Characterize whether the live INSIDE prompt needs a coherent DynamicState snapshot or merely a best-effort attention/self-description.
+4. If coherence is required, design a deterministic consumer-boundary probe before proposing synchronization or API changes.
+5. Do not change the cache, add locks, or route prompt injection through the cache on this source trace alone.
+
+**Boundaries:** source study and documentation only; no runtime code, tests, flags, database, host state, frozen specification, roadmap or Gate 0 boundary changed.
