@@ -439,3 +439,7 @@ The dedicated retrieval slot selects one HOT belief from a 72h pool and bumps it
 ### Genius design-note status — 29 November 2026
 
 GENIUS_SCORE_v2.md §7 still describes the tagger as signal-only and Fountain prompt context as a future consumer. Current source already has a direct recent-STRIKING prompt block (default enabled unless NEX5_GENIUS_PROMPT_OFF=1), plus separate optional global-score continuity and persistent rut/narrative readers. Treat as historical design/current-source drift; it is not permission to amend the old design doc or proof of sign-off. Do not let producer-only inspection hide current consumers. No change to GENIUS_SCORE_v2.md.
+
+### Prompt-block manifest ordering — G-103 (29 November 2026)
+
+`_build_prompt()` captures `_last_prompt_blocks` and the belief-manifest trace before applying the optional `NEX5_PHRASING_ROTATE=1` text change. It returns the transformed prompt, which the caller sends to the model and later records in `fountain_voice_prompt_ready`. The persisted `fountain_prompt_blocks` hash/length/prefix can therefore represent pre-rotation text while model input is post-rotation. This affects audit fidelity only; the manifest does not alter generation. Existing phrase-rotation tests cover the pure helper, not manifest correspondence. G-103 OPEN; settle desired evidence contract before a fix. No tests/code run/changed; Phase 0/Gate 0 unchanged.
