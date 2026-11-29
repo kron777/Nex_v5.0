@@ -977,3 +977,57 @@ consumer when describing each continuity mechanism.
 Next: close snapshot-writer call chain, metacognition post-tick consumer,
 and interoception timestamp freshness. No runtime/tests/flags/DB/host/map/
 authority changes. Phase 0/Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 13 — 29 NOVEMBER 2026
+SNAPSHOT SHUTDOWN, METACOGNITION DELIVERY AND INTEROCEPTION FRESHNESS
+======================================================================
+
+See INDEX.md §87 and:
+research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md
+
+SNAPSHOT WRITER
+- run.py creates StateSnapshotWriter and passes it into the Fountain builder.
+- The Fountain loop writes after an eligible generation attempt, whether or
+  not the attempt returned a thought. This is broader than the class
+  docstring's "after each fountain fire".
+- StateSnapshotWriter.__init__ installs its own SIGTERM handler after
+  run.py has already installed the boot-shutdown handler. Until the final
+  graceful-standby handler is installed after app construction, this
+  temporarily replaces the intended boot handler.
+- Normal graceful standby drains/closes state and ends with os._exit(0).
+  It does not explicitly write a final snapshot, and os._exit bypasses
+  the registered atexit snapshot callback. The documented final-snapshot
+  guarantee is therefore not established on this path.
+- This is source evidence, not a host-level shutdown reproduction. Do not
+  change signal ownership or shutdown ordering without a focused test and
+  governance review.
+
+METACOGNITION
+- The active chat route calls tick(), then format_for_prompt(), appends
+  non-empty output to belief_text and sends the accumulated context through
+  the VoiceRequest path.
+- _write_event invalidates the cache after its synchronous Writer call;
+  tick() refreshes the cache before returning. New events can therefore
+  reach same-turn formatting.
+- PR #450 provides route-level fixture evidence through mocked transport.
+  This is prompt/transport delivery, not proof of model uptake or
+  beneficial behavioural effect.
+
+INTEROCEPTION
+- Stage-1 Interoception polls every 30 seconds. Its SenseEvent has a sample
+  timestamp; its payload also contains last_created_at and
+  beliefs_since_last_poll.
+- Stage-4 SelfModel reads only the latest payload, discards the row
+  timestamp and omits last_created_at and delta from its snapshot. Its
+  prompt formatter shows counts without a freshness qualifier and does
+  not consult scheduler last_poll_at/last_error.
+- A stale sample could be shown as current without a visible age. No stale
+  host sample has been observed; this is a source-level observability gap.
+
+NEXT STUDY
+Add isolated characterization for snapshot signal ownership and final
+write semantics, plus a controlled old-sample SelfModel test. Do not
+implement a shutdown redesign or invent a freshness threshold before the
+contract is tested and authority is clear. Keep Phase 0 / Gate 0 in force.
