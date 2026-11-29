@@ -2257,6 +2257,19 @@ This is a real sentence-triggered capability path through a GUI route into a too
 - `web_fetch` requires an explicit URL or supported CoinGecko symbol/price pattern. The registry restricts HTTP(S), rejects embedded credentials and unapproved domains, disables redirects, applies a timeout and limits fetched text. This is retrieval, not a general web search or an arbitrary network-action interface.
 - The selector uses explicit regular-expression/prefix patterns. It does not consume the existing Mind Aspect outputs or a typed Sentence Code representation in this call path. The map's source of truth is `mind_map/MIND_MAP.yaml`; its `.mmd`/SVG outputs are generated. Its `meta.constraint` states that the map is descriptive only, and `tests/test_mind_map_policy.py` enforces both that constraint and the prohibition on runtime imports/loads of the map. This is a repository-level guard for the interpretation/action-authority separation.
 
+### Artifact-location checkpoint — preserve, do not recreate
+
+The existing Mind Aspects are present in the current repository: `mind_map/MIND_MAP.yaml` is the descriptive source of truth (30 mapped nodes in the current map check), and `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` traces thirteen chat-faculty blocks and their actual source-level dependencies into prompt assembly. The modules themselves remain the cognitive interpretation sources; the map is not their runtime engine or an action authority.
+
+The canonical source path/schema for the user's existing **Sentence Code** has not yet been pinned by this trace. This is a locator gap, not a claim that the artifact is absent. A recursive tree inventory of main `3dc434439de7423db639b22d547bc103353c29c5` returned 1,086 entries, including 311 `theory_x/` files; none of the inspected paths is named for Sentence Code or a sentence compiler. GitHub code-search queries for `"Sentence Code"`, `sentence_code` and `SentenceCode` returned zero with `incomplete_results=true`, so those results cannot prove absence. Continue by identifying the existing representation from its actual source references, schema and consumers; do not create a substitute.
+
+Three similarly named artifacts must not be mistaken for it:
+- `SENTIENCE_PROGRAM.md` is a phased, dark-by-default programme of functional analogues. Its epistemic stance explicitly avoids sentience/consciousness claims; it is not a typed sentence-to-operation schema.
+- `SENTIENCE_SYNTHESIS.md` is explicitly a draft conceptual memo with no code change. Its Cost-and-Trace Ledger is a proposal, not a shipped operation representation.
+- `theory_x/SENTIENCE_TRANSLATION_MAP.md` says it was last updated 9 May 2026. It is a historical Sentience 5.5 node-to-NEX port crosswalk (100 source .py files / 74 classes in its own stated method), not a current runtime Sentence Code compiler or authority over the frozen specification.
+
+Likewise, the RDO Recursive Extrapolator consumes structured development obligations and produces development work packages. It is not the runtime sentence-to-tool path. Preserve that boundary.
+
 ### Boundaries that must not be conflated
 
 - The chat route performs the supported tool call automatically when a heuristic matches. That is currently bounded to arithmetic and retrieval capabilities; it is not evidence that arbitrary actions are safe to auto-execute. `create_app()` also places `api_chat` in the `_PUBLIC_MUTATIONS` allowlist, so the route does not require an admin session at the application auth gate. Current tools are calculation/read/retrieval only; do not attach state-changing capabilities to this public route without a separately designed authentication, approval and authorization boundary. Network exposure of the running host was not inspected.
@@ -2272,10 +2285,11 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 
 ### Next bounded research step — representation before expansion
 
-1. Inspect the existing Sentence Code/Mind Aspect source and authority documents directly; do not recreate or rename them from assumptions. The mind map is already present and policy-guarded; identify the actual cognitive interpretation outputs separately from the descriptive map.
-2. Map the existing interpretation outputs and Sentence Code representation to the existing ToolCaller/ToolRegistry interface and identify the exact representation mismatch.
-3. Specify a versioned, typed operation envelope that can represent intent, arguments, provenance, preconditions, side-effect class and verification requirements without granting authority by itself.
-4. Keep interpretation, operation representation, capability validation, approval, execution and verification as separate interfaces. A Mind Aspect or map position must never become an action veto.
-5. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
+1. Identify the canonical Sentence Code source path, schema and authoritative document from existing source references and consumers; the artifact is user-confirmed as existing, but its implementation location is not yet pinned in this trace.
+2. Trace each existing Mind Aspect output from its source module to its actual consumers, preserving the distinction between the thirteen chat-faculty blocks and the descriptive 30-node map.
+3. Trace the Sentence Code consumer chain and its actual Recursive Extrapolator/interface relationship. Do not assume the RDO development extrapolator is that runtime component.
+4. Compare the existing representation with ToolCaller/ToolRegistry and record the precise mismatch. Only if an existing contract truly lacks a required field should a bounded extension be proposed for review; do not replace or recreate the representation.
+5. Keep interpretation, operation representation, capability validation, approval, execution and verification as separate interfaces. A Mind Aspect or map position must never become an action veto.
+6. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
 
 **Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
