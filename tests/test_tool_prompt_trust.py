@@ -4,7 +4,7 @@ from __future__ import annotations
 import pytest
 
 from theory_x.stage_capability.tool_caller import ToolCaller
-from theory_x.stage_capability.tools import ToolResult
+from theory_x.stage_capability.tools import ToolRegistry, ToolResult
 
 
 def test_external_tool_output_has_source_and_untrusted_boundary():
@@ -17,7 +17,7 @@ def test_external_tool_output_has_source_and_untrusted_boundary():
         success=True,
     )
 
-    prompt = ToolCaller().build_tool_prompt("Summarise this page", result)
+    prompt = ToolCaller(ToolRegistry()).build_tool_prompt("Summarise this page", result)
     has_source = source in prompt
     has_untrusted_boundary = (
         "UNTRUSTED" in prompt.upper()
