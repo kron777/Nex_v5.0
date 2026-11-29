@@ -2813,6 +2813,17 @@ The unconditional `self_downtime` prompt block (§89) is different: it reads the
 
 ### Confirmed fan-out
 
+### Startup order changes which timestamp snapshot each consumer sees
+
+The run.py order is not uniform:
+- WorldModel construction/start is around line 301. Its decay worker waits 3600 seconds before the first pass.
+- DriveEmergence construction/start is around lines 478–483, **before** ResumptionSeeder around line 732. The background loop calls `_background_tick()` immediately, then waits 600 seconds. There is no boot barrier; its first query can race the seeder and may observe pre-resumption or partly/post-resumption rows. Later ticks normally occur after the seeder.
+- ResumptionSeeder runs around lines 729–746.
+- DiversityLoop starts around lines 827–830, **after** the seeder. Its first `_run()` pass calls its own `dormancy.scan_incremental()` before the first 60-second wait, so that initial scanner sees the resumed values.
+
+Therefore do not claim that all consumers receive one consistent post-resumption timestamp view. The DriveEmergence first tick is race-ordered, the first DiversityLoop dormancy scan is ordered after the seeder, and WorldModel decay is delayed by its initial hourly wait.
+
+
 - **DriveEmergence:** normal `run.py` startup constructs and starts its 600-second background loop. It selects up to 200 unpaused beliefs in a 14-day `created_at` window. Its repetition score counts cluster members inside a 7-day recency window. Resumption can move a belief into the candidate window or increase a cluster's recency weight. The same object is passed to Fountain, where its current drive topic is read into the focus prompt. The tracked launcher also sets `NEX5_DRIVE_CONTENT=1`; this makes its own-voice DF pass read the latest 2,000 `fountain_insight`/`synergized` rows by `created_at`, so promoted rows can alter that corpus too.
 - **Stage-3 promotion decay:** the normal WorldModel factory starts the hourly decay loop. `decay_pass()` uses `COALESCE(last_referenced_at, created_at)`. Its source comment already records the bounded interaction: for up to five selected beliefs with no `last_referenced_at`, resumption's `created_at` rewrite delays their decay window. If last_referenced_at is populated, this particular fallback is unaffected.
 - **Dormancy:** the normal DiversityLoop starts its 60-second scan and invokes its own DormancyScanner; ClockRunner also invokes a fresh DormancyScanner on its 20-fire fast cadence. The scanner orders the oldest 50 relevant beliefs by `created_at`, uses `last_referenced_at` or `created_at` for silence, and derives a global threshold from the created_at range of Fountain insights/synergized beliefs. Resumption can therefore change a row's fallback age, its position in the scan batch, and the min/max-derived threshold inputs. Net system effect has not been measured.
