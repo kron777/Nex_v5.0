@@ -261,11 +261,16 @@ def test_distinct_web_sources_with_same_body_have_no_tool_result_source_link(
     assert fetched_urls == [url_one, url_two]
 
     def _tool_block(run):
-        blocks = [
-            message["content"]
-            for message in run["model_requests"][-1]["messages"]
-            if "Tool used: web_fetch" in message.get("content", "")
-        ]
+        blocks = []
+        end_marker = "Answer the question using this information. Be direct."
+        for message in run["model_requests"][-1]["messages"]:
+            text = message.get("content", "")
+            start = text.find("Tool used: web_fetch")
+            if start < 0:
+                continue
+            end = text.find(end_marker, start)
+            assert end >= 0
+            blocks.append(text[start:end + len(end_marker)])
         assert len(blocks) == 1
         return blocks[0]
 
