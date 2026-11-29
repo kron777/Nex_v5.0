@@ -2974,9 +2974,12 @@ Observed result:
   `tool_name`, `success`, `error_type`.
 - The `tool_prompt_injected` metadata is identical:
   `tool_name`, `injection_length`.
-- Neither tool event explicitly binds the fetched URL or argument digest
-  to the result. The original user sentence remains separately stored;
-  this is missing source-to-result association, not complete erasure.
+- Input-level causal lineage does exist: `input_arrival` stores a digest/length
+  for the full prompt; the user-message writer-delta and `tool_execution`
+  both point to that event; `tool_prompt_injected` points to execution.
+- The narrower missing link is argument-level: the exact extracted URL
+  and returned body are not separately bound by argument/result digests
+  or source metadata. This is not absence of input-to-execution lineage.
 
 The test's first CI run compared the entire system prompt and failed
 because unrelated interior-state context differed. The corrected test
@@ -2990,16 +2993,18 @@ probes and is undergoing its own exact-head CI.
 This extends PR #471/#474's earlier finding that fetched external text
 reaches the model-facing prompt without an explicit untrusted-content
 marker. The new test adds source identity: the raw sentence is present,
-but the result is not explicitly bound to that source. No source URL,
+but the exact URL argument and returned body are not separately bound.
+The full-prompt digest and causal parent edges already exist; no exact
 argument digest, result digest or trust class was added. No runtime
 change, prompt change, trace schema change, allowlist change or policy
 decision is authorised.
 
-**Method lesson:** compare the original input row, tool invocation
-record, tool-result block and model prompt as separate objects. Do not
-claim that a source is erased when the raw sentence remains; do not
-claim provenance is preserved when the tool result has no explicit
-source binding.
+**Method lesson:** compare the input-arrival digest, user-row write,
+tool invocation, exact extracted argument, tool-result block and model
+prompt as separate objects. Distinguish sentence-level causal lineage
+from argument-level source/result binding. Do not claim all provenance
+is absent when parent edges exist; do not claim argument provenance is
+complete when the exact URL and result are not separately bound.
 
 This completes rank 3 of the three ranked Phase 0 probes:
 1. Surprise-to-belief producer/consumer coupling — PR #494.
