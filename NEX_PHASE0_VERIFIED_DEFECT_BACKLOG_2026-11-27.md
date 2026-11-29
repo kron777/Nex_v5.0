@@ -1,6 +1,6 @@
 # NEX Phase 0 — Verified Defect and Evidence-Gap Backlog (Mainline)
 
-**Snapshot index:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
+**Snapshot index:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Date:** 29 November 2026  
 **Purpose:** Separate confirmed documentation/source discrepancies from unknown host/runtime evidence and incomplete audits. This backlog is not approval to change cognition or policy. The header SHA is the latest repository snapshot for navigation only; each finding retains its own source/test evidence date and must be revalidated before being called current.
 
@@ -543,3 +543,16 @@ Related nuance now source-traced: `pipeline.py::step_F` ignores the return from 
 **Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. The CI map check in workflow `46230924363` warns that `meta.doctrine` cites `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, neither present in the current repository tree. A Library title-only search for both exact names returned no results. Preserve status as **NOT LOCATED / UNKNOWN**; this does not prove the files do not exist in another archive or source. Do not reconstruct them.
 
 The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. Its map note explicitly says this is not authorization to rearm; the launch line removal and live process state are separate facts. The Tibetan mind map is descriptive only. No feature flag, process, service or host state changed.
+
+
+### G-97 — SelfMindView attention history omits theme field required by Metacognition (OPEN / source-confirmed projection mismatch)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Relevant paths: `run.py`, `gui/server.py`, `theory_x/stage_tom/self_mind_view.py`, `theory_x/stage9_metacognition/metacognition.py`, `tests/test_self_mind_view.py`, and `tests/test_metacognition.py`.
+
+The SelfMindView snapshot writer stores `current_themes_json` in `self_mind_snapshots`. Metacognition's attention-groove detector reads that key from `aspect_history("attention")`, but the real SelfMindView attention projection selects only `taken_at`, `recent_belief_count_5m`, `recent_gate_count_5m` and `current_drive_theme`. It omits `current_themes_json`. The consumer uses `row.get("current_themes_json") or "[]"`, so the mismatch is silent: each row becomes an empty theme set and the recurring-theme overlap threshold cannot be reached through the real reader, even when the stored snapshots contain repeated themes. The detector requires at least four rows in its one-hour window.
+
+This is specifically a **historical attention-trend** failure, not absence of all attention context. The chat route separately calls `SelfMindView.current_summary()`, which computes a concise live database projection and can include recent processing themes. The same SelfMindView object is also assigned to Metacognition for historical snapshot analysis. The uncertainty projection includes `open_problem_count`, which its consumer reads correctly.
+
+The existing history tests cover beliefs and uncertainty but not the attention field contract. Draft test-only PR #488 adds an integrated fixture: four real temporary snapshots with repeated themes, the real reader's omission, and a controlled history provider showing that the detector condition is reachable when the expected field is supplied. Its first exact-head workflow `46273829269` passed **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**; the latest head `5d545085603f6607a5e2b33bce25803ca683e879` moves the unittest main guard after the new class and has workflow `46274342458` still in progress. Do not transfer the first head's pass to the latest head.
+
+**Disposition:** OPEN / source-confirmed projection-contract mismatch; no runtime correction selected. The future contract must decide whether the attention projection should expose `current_themes_json` or the detector should consume fields the projection intentionally exposes. Do not change cadence, schema, threshold, event store, host state, flags or cognitive/action authority in Phase 0. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive only.
