@@ -3161,3 +3161,22 @@ Yet PipelineHooks and WorldConsolidator both call the same `BeliefPromoter.corro
 **Synthesis:** runtime `corroboration_count` is a count of accepted corroboration updates, not demonstrably a count of independent external cases. It can aggregate new observations, duplicate polling, replay, branch fan-out and semantic reprocessing. This is the strongest current source-level explanation of the old root SPECIFICATION language ("across many cases") diverging from counter mechanics; it does not establish the current approved intent.
 
 **Disposition:** evidence identity/provenance contract remains UNKNOWN. Do not assume all repeats should be rejected: a repeated observation over time may intentionally add evidence, and distinct branches may intentionally contribute different aspects. Conversely, replay and unchanged semantic-cluster processing may not constitute new cases. The current approved authority must define this. If not located, preserve UNKNOWN. No deduplication, event-ID plumbing, counter redesign, new table, schema, reset or threshold change is authorized. Phase 0 / Gate 0 remains.
+
+
+---
+
+## §111 — Active Stage-1 feed provenance is shared adapter-level metadata (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §16; portable manual supplement 37.
+
+The Stage-1 feed directory contains 28 external adapter modules, but `build_scheduler()` imports 24 external adapters: 15 primary feeds, seven diversification feeds and two AGI/consciousness feeds. Reuters, AP News, PhilPapers and PapersWithCode remain present but are explicitly excluded from the boot list. Four internal sensors bring the scheduler total to 28. The scheduler constructor starts workers and calls `start_all()`; this is source boot wiring, not proof of current host liveness or successful polls.
+
+All 24 boot-wired external adapters declare class-level provenance descriptors. The shared RSS/Atom and JSON helpers copy the passed descriptor into each `SenseEvent`; item-specific title, link, summary and related content remain in `payload`. Some adapters use one endpoint and others join several configured endpoints into a stable descriptor.
+
+Stage 2's post-F callback sends `provenance or stream` plus `branch_id` to Stage-3 `PipelineHooks`. The hook tokenizes those metadata fields, not the original payload, item URL/GUID, title or summary. Thus different items from the same adapter/branch pair present the same token set to the hook. This is source/branch metadata matching, not direct article-content matching.
+
+For ArxivAI, the endpoint URL plus `ai_research` branch yields seven tokens under the current tokenizer: `https, export, arxiv, org, api, query, research`. The belief text `arxiv export api query research` overlaps five of seven (about 0.714), above the 0.7 threshold. This deterministic source calculation is consistent with PR #486's controlled matching belief. The existing feed fixture repeats one article; it does not yet compare two different article payloads from the same adapter.
+
+**Next falsifying probe:** after the current PR #486 exact-head workflow completes, use two different Atom items from the same adapter (different GUID/link/title/summary), real A-F and PipelineHooks, and isolated storage. Compare a belief matching only the fixed provenance/branch tokens with a negative-control belief matching only item-specific payload words. This distinguishes metadata-only matching from article-content matching without production DB or network access.
+
+**Disposition:** provenance granularity / consumer-contract question, not a defect verdict. No live feed frequency or production promotion is claimed. Do not pass payload, change provenance, add item IDs, deduplicate, alter thresholds or change promoter policy without the approved evidence contract. Phase 0 / Gate 0 remains.
