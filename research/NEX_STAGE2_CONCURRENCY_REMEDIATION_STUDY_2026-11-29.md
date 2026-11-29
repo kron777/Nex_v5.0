@@ -1,7 +1,7 @@
 # Stage-2 concurrency remediation study — 29 November 2026
 
 **Repository:** `kron777/Nex_v5.0`  
-**Evidence snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862`  
+**Evidence snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743`  
 **Status:** Phase 0 source/contract study only. No remediation selected or implemented.
 
 ## 1. Why this study was triggered
