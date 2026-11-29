@@ -2956,3 +2956,20 @@ This may be intentional for standing identity; source comments support a persist
 **Next:** verify CI; locate an approved identity-lifecycle contract; preserve UNKNOWN if absent. Do not weaken the standing floor or add filtering without authority.
 
 **Boundaries:** test-only characterization and documentation; no runtime, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §99 — E/F prune interleaving: processed event can outlive Bonsai attendance (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE2_E_F_PRUNE_HANDOFF_2026-11-29.md`.
+
+The Stage-2 sense-poll worker and consolidation worker run independently. The latter checks the latest `internal.temporal` payload and enters consolidation only when `seconds_since_last_user_message > 300`; it then runs Bonsai decay and pruning. A branch can therefore be removed after Step E reads it but before Step F calls `attend()`.
+
+Draft PR #486 adds a deterministic forced interleaving using the real `run_pipeline()`, `consolidation_pass()`, Step E/Step F and Bonsai/Membrane implementations. At the latest test head `10fc67c7630334c69782996b7be329c6053c5c7e`, the fixture establishes the intended current-path characterization: attendance returns `None`, but Step F still increments its logged-hit count, appends the stale branch ID to the Membrane accumulator, issues an F-row INSERT through a recording Writer, and invokes the post-F callback without an attendance-success field.
+
+The fixture additionally invokes the real Stage-3 `PipelineHooks.on_pipeline_event()` implementation. With a controlled magnitude above its 0.6 threshold and a synthetic matching belief returned by a test reader, the hook calls a recording promoter. The fixture does not commit a production database event or belief update: Writer, belief reader and promoter are controlled test doubles. It proves the consumer's current contract, not production persistence or live behavior.
+
+**Interpretation:** F currently signifies a qualifying processed/logged sensory event, not successful Bonsai attendance. Stage 3 uses source and branch tokens to corroborate beliefs; it does not inspect an attendance-success result. Whether a stale branch ID should remain as sensory provenance after pruning is still a semantic policy question, not automatically a defect. The live frequency of quiet consolidation/overlap remains UNKNOWN.
+
+Exact-head CI for PR #486's latest commit was pending when this note was written. Do not claim a pass until the final head's workflow result is checked. Keep the PR draft. No runtime source, schema, flags, host state, worker topology, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed. No lock, F-step semantic change, attendance field or accumulator feedback was selected.
