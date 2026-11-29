@@ -2682,3 +2682,26 @@ The source's own comments describe workspace as provisional and default-off. The
 For a future approved contribution study, separate the experiment into: (a) verify identical base prompt and controlled single-block intervention; (b) capture actual model inputs/outputs without leaking private text into trace artifacts; (c) predeclare task-specific scoring and counter-cases; (d) repeat across representative sessions; (e) inspect safety-relevant blocks and preserve exemptions; (f) report uncertainty and unintended side effects. The intervention should not begin until the governing Phase 0/Gate 0 authority explicitly permits it.
 
 **Disposition:** test/source evidence only. No flags enabled, no model calls or behavioural trials performed, no tests executed in this session, no runtime changes. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
+
+
+## 85. Conversation continuity is split across distinct stores and gates (29 November 2026)
+
+**Snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Sources: gui/server.py, theory_x/conversation_memory.py, theory_x/coincidence/tag_retrieval.py call sites.
+
+The ConversationMemory class is not the only nor the active chat-history path. Current api_chat uses at least three distinguishable forms of continuity:
+
+1. **Recent dialogue transcript:** _recent_dialogue() reads the conversations.messages table for the current session, selecting user/nex roles by descending message id, then reverses to chronological order. It excludes the just-inserted current user turn and normally includes up to three user+nex pairs. It sanitizes stored NEX replies before replay. This block is included only when NEX5_CHAT_MEMORY=1 and the session is admin. NEX5_CHAT_ANTIECHO=1 changes prior NEX turns to a short first-sentence gist while retaining the user's turns in full.
+2. **ConversationMemory object:** theory_x/conversation_memory.py independently reads the same messages table using timestamp ordering and a configurable n_turns limit (default constructed as eight), returning structured turns. It is instantiated at module load, but the inspected api_chat path does not call its state() or tick(). Its class-level log is not evidence of current route use.
+3. **Tagged thought memory:** coincidence.tag_retrieval supplies an always-in-prompt recent tag summary (up to three) and up to four prompt-matched tagged thoughts when available. This is a different retrieval representation from raw dialogue turns.
+
+These mechanisms overlap in source data domain but have different selection, transformation, activation and prompt semantics. The correct status is not “ConversationMemory supplies chat continuity”: the active conditional transcript path is _recent_dialogue; the separately instantiated ConversationMemory object is not invoked in this route; tagged thought retrieval is another active memory path.
+
+### Pattern / risk to investigate
+
+Continuity is not one scalar or one store. Raw turn history, sanitized dialogue replay, anti-echo gist, tagged autobiographical thought, WorkingMemory attended beliefs and SelfNarrative topic matches can all contribute different context. Some are admin/flag gated; others depend on query matches or component availability. Their combined effects may reinforce continuity, duplicate content, or create competing narratives. This is a hypothesis about composition, not a measured defect.
+
+### Next bounded study
+
+Map the exact source rows and retention windows for each path; compare their overlap and ordering; identify whether the same event can enter the prompt through more than one path; inspect admin/flag gates and sanitization; then use fixture-only prompt assembly tests to characterize duplication without running model behaviour experiments. Do not consolidate or remove stores based on naming similarity. No data migration or runtime change is authorized.
+
+**Evidence:** source and call-site inspection only. No host DB, logs or runtime configuration inspected. No tests executed. Phase 0/Gate 0 unchanged.
