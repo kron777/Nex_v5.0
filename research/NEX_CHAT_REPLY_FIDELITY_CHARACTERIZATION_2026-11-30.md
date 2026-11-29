@@ -2,8 +2,9 @@
 
 **Repository:** kron777/Nex_v5.0
 **Branch / PR:** claude/phase0-verification-docs-2026-11-29 / [#506](https://github.com/kron777/Nex_v5.0/pull/506)
-**Test commit:** 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78
-**CI:** workflow 46316372661 — [completed successfully](https://github.com/kron777/Nex_v5.0/actions/runs/46316372661)
+**Initial six-test commit:** 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78
+**Latest test commit:** e942226a9977e9317e79ce2939d7a2e11165dd04
+**Latest CI:** workflow 46318225403 — [completed successfully](https://github.com/kron777/Nex_v5.0/actions/runs/46318225403)
 **Source baseline:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc.
 
 ## Scope and evidence
@@ -77,10 +78,11 @@ The retry cases are the key discriminator: the first candidate is correct, but t
 
 ## Next discriminating research
 
-1. Characterize paraphrased numeric answers and partial/ambiguous answers without relaxing the fixture grammar by assumption.
-2. Examine non-deterministic results such as web_fetch, where exact equality is not a valid general strategy.
-3. Test combined anti-repeat and provenance retries and any output transformation between the selected candidate and sanitised reply.
-4. Keep interpretation, typed operation, capability validation, approval, execution, verification and final communication as separate contracts.
+1. Inspect host ownership, permissions and retention for /tmp/nex5_last_chat_prompt.log.
+2. Characterize source attribution and explicit untrusted-data boundaries for external web_fetch content.
+3. Expand sentence coverage only through a declared grammar and typed mappings with negative controls.
+4. Examine non-deterministic results, paraphrase and partial answers; keep unverifiable claims unverified.
+5. Keep interpretation, typed operation, capability validation, approval, execution, verification and final communication as separate contracts.
 
 Do not introduce a second store, production verifier, threshold, prompt change or authority change based on this characterization alone.
 
