@@ -663,3 +663,21 @@ INDEX §109 and portable NEX manual supplement 35 contain the result.
 - Test uses injected feed response, controlled belief reader/promoter and isolated memory DB; it establishes source insertion and repeated hook dispatch, not live-provider repetition frequency or production belief effects. No production DB or network used.
 
 This is distinct from cursor replay (§§107–108) and WorldConsolidator reprocessing (§103). Do not add GUID/URL dedupe, content hashing, schema uniqueness or poll watermarks without the current approved contract. The intended unit of corroboration remains UNKNOWN. Phase 0/Gate 0 only; no runtime or schema changes.
+
+## Corroboration repeat-class synthesis and evidence identity — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §15.
+INDEX §110 and portable NEX manual supplement 36 contain the synthesis.
+
+Five repeat classes have now been traced:
+1. same provider item appears in a later feed poll and is inserted as a new row;
+2. same persisted sense row replays after interruption before cursor checkpoint;
+3. repeated cursor-save failures expand the uncheckpointed range across multiple batches;
+4. one A-F sense row fans out to multiple branch callbacks;
+5. unchanged semantic Tier-7 candidates are reprocessed by later WorldConsolidator passes.
+
+The identities/meaning of these differ. Yet PipelineHooks and WorldConsolidator both call `BeliefPromoter.corroborate(belief_id)`; the API sees only the belief ID. The scalar count and generic promotion log preserve no source, pathway, article, source-row ID, branch, pass or case attribution. Stage-3 callback and pipeline_events also lack the originating sense row ID.
+
+Current runtime corroboration_count therefore counts accepted promoter updates, not demonstrably independent external cases. Do not assume every repeat is invalid (a repeated observation may legitimately add evidence) or that every repeat is independent (cursor replay may not be new evidence). The current approved definition of a "case" remains UNKNOWN.
+
+No event-ID plumbing, source-attribution schema, deduplication, reset or counter redesign is authorized. First retrieve the governing specification/approval. If absent, preserve UNKNOWN and keep Phase 0/Gate 0.
