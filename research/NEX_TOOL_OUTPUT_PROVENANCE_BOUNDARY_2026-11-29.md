@@ -94,3 +94,9 @@ A separate test-only Phase 0 branch adds `tests/test_gui.py::test_external_tool_
 The two desired trust properties are guarded by an imperative XFAIL while either remains absent. The test therefore characterizes the missing boundary without turning the Phase 0 baseline red; it will pass once both properties are present. It does not claim model immunity or behaviour change.
 
 Exact-head workflow `46254585988` for commit `1f5413d5e1274f89759019da80d7d66ae1ad66e8` was still `in_progress` at the time of this update. No pass/fail result is asserted. PR #477 is separate from docs PR #476 and remains draft. Inspect the completed run and test report before any further change or merge.
+
+## 8. Consolidation correction — PR #474 supersedes duplicate PR #477
+
+The parallel Phase 0 branch already contained a stronger route-level probe in PR #474. It patches the real `ToolRegistry` web-fetch function with a deterministic response, rather than replacing the registry. PR #477 was closed as a duplicate. Its additional assertions—external content is present in the user-role message and absent from the system message, and `ToolCaller.should_use_tool()` is invoked exactly once—were added to the PR #474 test. That test also verifies one web-fetch invocation and one model request.
+
+The prior PR #474 head `c35fcf1543566d4b4fcfe072a44e0b297d9e9150` completed workflow `46235017162`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**. The job log confirms the sandbox probe and baseline passed. The augmented exact head `cf3e31eb858f864ff2f6e442bebafd50d03f1af6` has a new workflow `46254862894` which was in progress when this note was updated. No result is claimed for that new head. Keep PR #474 open/draft until exact-head validation and review are complete.
