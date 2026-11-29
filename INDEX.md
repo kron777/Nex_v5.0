@@ -2801,3 +2801,31 @@ The unconditional `self_downtime` prompt block (§89) is different: it reads the
 **Next:** verify PR #481 CI; locate actual readers of `belief_activation`; revalidate PR #103 against current main before considering any fix; establish whether restart memory is intended as candidate warming, text rendering, or both.
 
 **Boundaries:** test-only characterization and documentation; no runtime code, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §92 — Resumption rewrites a shared temporal field used across NEX (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_RESTART_CREATED_AT_CROSS_CONSUMER_FANOUT_2026-11-29.md`.
+
+`ResumptionSeeder` changes `beliefs.created_at` for up to five selected IDs. This field is used by several active consumers, not only Fountain's recent-own-content selection.
+
+### Confirmed fan-out
+
+- **DriveEmergence:** normal `run.py` startup constructs and starts its 600-second background loop. It selects up to 200 unpaused beliefs in a 14-day `created_at` window. Its repetition score counts cluster members inside a 7-day recency window. Resumption can move a belief into the candidate window or increase a cluster's recency weight. The same object is passed to Fountain, where its current drive topic is read into the focus prompt. The tracked launcher also sets `NEX5_DRIVE_CONTENT=1`; this makes its own-voice DF pass read the latest 2,000 `fountain_insight`/`synergized` rows by `created_at`, so promoted rows can alter that corpus too.
+- **Stage-3 promotion decay:** the normal WorldModel factory starts the hourly decay loop. `decay_pass()` uses `COALESCE(last_referenced_at, created_at)`. Its source comment already records the bounded interaction: for up to five selected beliefs with no `last_referenced_at`, resumption's `created_at` rewrite delays their decay window. If last_referenced_at is populated, this particular fallback is unaffected.
+- **Dormancy:** the normal DiversityLoop starts its 60-second scan and invokes its own DormancyScanner; ClockRunner also invokes a fresh DormancyScanner on its 20-fire fast cadence. The scanner orders the oldest 50 relevant beliefs by `created_at`, uses `last_referenced_at` or `created_at` for silence, and derives a global threshold from the created_at range of Fountain insights/synergized beliefs. Resumption can therefore change a row's fallback age, its position in the scan batch, and the min/max-derived threshold inputs. Net system effect has not been measured.
+- **Interoception:** the 30-second internal adapter stores `MAX(created_at)` as `last_created_at` in its sense payload. A resumption rewrite can change that sampled value; Stage-4 SelfModel currently drops this field, so no user-facing SelfModel effect is established by this edge.
+
+### Deterministic score characterization
+
+Draft PR #482 supplies a four-member, two-branch cluster with use_count 1 for each member. With only one member inside the 7-day window, repetition score is 0.25, below the 0.30 threshold. Applying the ResumptionSeeder timestamp transformation to one more member makes the score 0.50 while convergence remains 0.50. This proves the arithmetic can cross the existing threshold for that fixture. It does not prove a qualifying production cluster exists or that a live drive forms.
+
+### Interpretation
+
+`created_at` is doing several jobs: record birth time, resumption recency proxy, retrieval ordering, drive-detection freshness, dormancy age and interoception's latest-created timestamp. This is cross-consumer coupling, not automatically a defect: the restart mechanism intentionally makes old beliefs recent. A future proposal to separate birth time from last surfaced time would require a complete reader/writer audit, schema migration and explicit authority; do not add such a field now.
+
+**Next:** verify PR #482 exact-head CI; preserve the known Stage-3 caveat in the evidence map; measure any claimed DriveEmergence/dormancy effect with a controlled probe before changing persistence semantics.
+
+**Boundaries:** source research and test-only characterization. No runtime code, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
