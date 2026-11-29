@@ -3195,3 +3195,14 @@ The fixture seeds a belief matching only the fixed endpoint/branch token set and
 The new test is committed at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c. **Exact-head CI has not yet been observed for this commit.** Do not claim a pass until it completes. No runtime or production state changed.
 
 If it passes, the supported conclusion is limited to these controlled fixtures: the hook's match is driven by shared endpoint/branch metadata rather than article-specific text. This is not a defect verdict and does not define what should count as independent corroboration. That contract remains UNKNOWN. No payload plumbing, item IDs, deduplication, threshold or promoter changes are authorized. Phase 0 / Gate 0 remains.
+
+
+---
+
+## §113 — Metacognition prompt-consumer wire is source-closed (29 November 2026)
+
+The earlier continuity note left the post-tick consumer open. A fresh source trace corrects that status: the active chat route calls `state.metacognition.tick()`, then `format_for_prompt()`. When non-empty, the returned cue is appended to `belief_text`; the INSIDE voice-prompt builder includes that text under “Your interior right now” in the `voice_prompt` sent through VoiceClient. See research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md §4 and portable manual supplement 39.
+
+The cue is conditional on a recent unresolved event. Some detector families remain separately flag-gated; the route does not prove all detectors are active. Existing tests cover mechanism detection, persistence, formatting and same-tick availability. The inspected `tests/test_gui.py` has no metacognition-specific route assertion. Thus invocation, output formatting and source-level prompt consumption are established; exact GUI payload delivery lacks a dedicated route test; model conditioning, behavioural benefit and replication remain unmeasured.
+
+Next bounded step: a route-level test with a deterministic unresolved event and captured VoiceClient payload, asserting one cue in the expected prompt section and role. This does not test model uptake. No runtime, prompt, detector flag or host state changed. Phase 0 / Gate 0 remains.
