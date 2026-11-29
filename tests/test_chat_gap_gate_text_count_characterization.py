@@ -162,7 +162,12 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
         )
         assert response.status_code == 200, response.get_json()
 
-        belief_count = readers["beliefs"].count("beliefs")
+        # init_all() installs baseline identity/seed beliefs. Count this
+        # fixture's actual belief row rather than assuming the whole DB is empty.
+        test_beliefs = readers["beliefs"].read(
+            "SELECT id FROM beliefs WHERE content = ?", (_BELIEF,)
+        )
+        belief_count = len(test_beliefs)
         assert belief_count == 1
         formatted_problem = (
             problem_memory.format_for_prompt(problem_id)
