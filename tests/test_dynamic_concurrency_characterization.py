@@ -746,8 +746,9 @@ def test_sense_poll_advances_cursor_after_partial_f_step_writer_failure():
     first_state = make_state()
     _sense_poll_loop(first_state, StopAfterPoll())
 
-    assert len(successful_pipeline_writes) == 3  # B, D, E were written before F failed
+    assert [params[1] for _, params in successful_pipeline_writes] == ["B", "D", "E"]
     assert len(failed_pipeline_writes) == 1
+    assert failed_pipeline_writes[0][1][1] == "F"
     assert first_state._pipeline_runs == 1
     assert cursor["value"] == 1, (
         "the caller advances last_id even though run_pipeline caught the Step-F Writer error and returned 0"
