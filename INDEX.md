@@ -2770,3 +2770,34 @@ Therefore the mtime records the **last successful restart-state snapshot written
 **Next:** retain the current fallback but describe it as a snapshot-mtime proxy. A stronger liveness claim requires controlled host observation of both last successful snapshot time and actual shutdown boundary.
 
 **Boundaries:** source research only; no runtime, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §91 — Restart-resumed belief candidates are not automatically prompt text (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_RESTART_BELIEF_CANDIDATES_VS_PROMPT_RENDER_2026-11-29.md`.
+
+### Snapshot → recency promotion
+
+The restart JSON selects up to five recent beliefs from `fountain_insight`, `synergized` and `auto_probe`, without filtering paused state, tier or the separate retired marker. `ResumptionSeeder` updates only `created_at = now - 1`; it does not unpause or change tier/retirement state.
+
+### Recency candidate → Fountain retrieval
+
+All three sources are in `_OWN_CONTENT_SOURCES`. The current own-content query selects `tier < 8` but does not filter `paused = 0` or `erosion_stage != 'retired'`. A paused non-Tier-8 row can therefore be returned as an own-content candidate after resumption. This overlaps the wider eligibility boundary proposed in older-base draft PR #103, which targets `claude/nex-continuity-wire` rather than current `main`; it remains unvalidated against current main and is not permission to transplant runtime changes.
+
+### Candidate → prompt text gate
+
+The `own_sense` source has a separate rendered block, but the snapshot-selected sources are not `precipitated_from_sense`. Distilled own-content text is added only when `NEX5_OWN_CONTENT_RENDER == "1"`; source comments specify default OFF, and the tracked keepalive command does not explicitly set the flag. Effective host environment inheritance remains UNKNOWN.
+
+The generator still calls `bump_activation()` for every retrieved context belief before this text-render gate. That establishes an activation write even when text is not rendered; the exact downstream decision consumers of this activation value were not established here. Do not equate it with prompt delivery.
+
+### Continuity distinction
+
+The unconditional `self_downtime` prompt block (§89) is different: it reads the latest downtime row directly into the prompt. The resumed prior-belief path first warms the recency candidate list, and requires the separate render flag for natural-language text. Report snapshot selection, lifecycle eligibility, activation bump and actual prompt inclusion as four distinct facts.
+
+**Characterization:** draft PR #481 adds a fixture that resumes a paused tier-6 `fountain_insight`, checks it remains paused while being returned by the own-content retrieval query, and checks text absence with render OFF versus inclusion with render ON. Latest head `15c63eeacafb4ac6144bf26618be12609fd381c3`; exact-head CI pending.
+
+**Next:** verify PR #481 CI; locate actual readers of `belief_activation`; revalidate PR #103 against current main before considering any fix; establish whether restart memory is intended as candidate warming, text rendering, or both.
+
+**Boundaries:** test-only characterization and documentation; no runtime code, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
