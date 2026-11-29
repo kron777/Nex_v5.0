@@ -652,3 +652,17 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Test boundary:** `test_erosion.py` proves record_use increments the counter. `test_drive_emergence.py` proves candidate use_count participates in scoring using fixtures. Neither tests whether selected rows were actually rendered or consumed by the model.
 
 **Disposition:** OPEN evidence-semantics contract. Establish whether use_count intentionally represents retrieval selection or whether “use” is expected to mean prompt/model exposure. Preserve the current counter as selection history; do not retroactively label it as model exposure. No new counter/store or code change proposed; Phase 0/Gate 0 unchanged.
+
+### G-106 — Empty prediction windows can be treated as maximum surprise by default consumers (OPEN / evidence-semantic mismatch)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage_prediction/predictive_substrate.py::_verify_one; theory_x/stage_tom/global_workspace.py::_surprise_candidate/arbitrate; theory_x/stage_prediction/surprise_weighting.py::confidence_for_fire; theory_x/stage6_fountain/crystallizer.py; theory_x/life/surprise_loop.py; tests/test_gw_surprise_nonempty.py.
+
+**Producer semantics:** when no belief/sense/user-message observations exist in a prediction window, `_verify_one()` sets surprise_score=1.0 and actual_content=None. It then sets surprise_flag and big_surprise to 1. The value means no observations were available to compare, not that an observed item was unexpectedly different.
+
+**Global Workspace consumer:** reads latest surprise row in prior 60s, requires score>0.3 but does not require actual_content. NEX5_GW_SURPRISE_NONEMPTY excludes NULL/near-1.0 empty windows only if set to 1; source default is OFF. `_W_SURPRISE=1.0`, higher than stakes .90, momentum .55, bonsai .50 and drive .45. `tests/test_gw_surprise_nonempty.py` explicitly asserts that an empty candidate wins when OFF and is skipped when ON. This is helper-level test evidence.
+
+**Confidence consumer:** `confidence_for_fire()` reads the newest surprise row in 60s without filtering NULL actual content, prediction_type or surprise_flag. FountainCrystallizer calls it unless NEX5_SURPRISE_WEIGHT is set away from 1 (source default is 1). A score 1.0 raises the next crystallized belief to 0.92 from 0.70 base with 0.22 maximum boost. This is a source-level path, not evidence that such an event occurred on the live host.
+
+**Different consumer rule:** life/surprise_loop.py::surprise_tick() requires nonempty predicted and actual content before promoting the row. No import/startup reference to surprise_loop was found in run.py, so this promotion helper is not established in the main startup graph.
+
+**Disposition:** OPEN. Decide whether empty observation windows are meaningful prediction failures or absence of evidence. Explicitly specify eligibility separately for workspace framing, confidence weighting and belief promotion. The right correction may differ by consumer; do not blindly apply one global filter. No code/flag/test changes; Phase 0/Gate 0 unchanged.
