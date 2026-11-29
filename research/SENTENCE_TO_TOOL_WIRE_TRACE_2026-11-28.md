@@ -659,3 +659,14 @@ The historical `observation_reports/fire_path_tools_SCOPE.md` states that `pytho
 `tests/test_tools.py` covers allowlisted arithmetic/math functions and rejects OS/sys imports, dunder import, file access, assignments/loops, excessive exponent, oversized selector expression and natural-language query as code. The fire-path scope report's older broad-sandbox detail should be treated as historical/stale, not the current contract. The tools remain chat-path only in the inspected route; no Fountain ToolCaller call was found in the bounded generator read.
 
 This bounded AST arithmetic route is not a general sentence compiler or the canonical Sentence Code. The selector/kwargs/registry/result/prompt path still lacks a located shared typed operation object and approval/verification contract. Canonical Sentence Code remains NOT LOCATED. No code or runtime behavior changed.
+
+
+## 30. Decryption classifier and opcode corpus are analysis artifacts, not runtime Sentence Code
+
+`decryption/README.md` says the package characterizes NEX from outside and does not drive the live fire loop. `decryption/probe_runner.py` imports `classify_text()` and `register_from_template()`; after waiting for an output belief from a live probe, it applies the classifier and stores the resulting template/register on the probe result. This is post-generation measurement.
+
+`decryption/classifier.py` uses regex priority and emits one of eight category strings (ABSTRACT_NOMINAL, DIALECTICAL, SENSE_OBS, SIMILE, QUESTION, ACTION, RECEPTIVITY, UNCATEGORIZED) plus a broad register bucket (observer/action/question/unknown). It is not a typed operation envelope: it has no operation ID/schema/version, arguments, provenance chain, preconditions, side-effect type, approval/authorization, execution receipt or verifier. Current-main `run.py`, `gui/server.py`, Stage6 Fountain generator and `ToolCaller` have no imports/calls to this classifier. No classifier-specific test path was found under `tests/`.
+
+The sister `NEX_v5.0_research` repository is a separate text-only corpus and analysis log. Its README expressly says not to engineer runtime until protocol mapping in NEX-native grammar is complete. Opcode verification, Phase 1/2 synthesis, SIMILE/TRANSLATE mapping and sentence skeletons are analytical/hypothesis artifacts; no machine-readable sentence-to-operation schema was located in that tree. The Phase2 note itself says TRANSLATE had no independent corpus class and was subsumed under SIMILE for that analysis.
+
+Thus the classifier/opcode material is potentially useful as an interpretation vocabulary and evidence base, but it is not the canonical NEX Sentence Code and must not be wired directly into action selection. The user's statement that Sentence Code exists remains authoritative as a project constraint; exact source, schema, producer and consumer remain NOT LOCATED. No runtime change; Gate 0 unchanged.
