@@ -3278,3 +3278,8 @@ See `docs/nex manual.txt` Supplement 44 and `research/NEX_SENTENCE_TO_OPERATION_
 5. End-to-end human-sentence-to-machine-operation test — not run.
 
 This is a transparent count of research milestones, not implementation completion or a consciousness/sentience measure. The user has stated the Sentence Code already exists; preserve that as a project constraint while its canonical repository location remains UNKNOWN. Do not create a replacement. The 13 chat slots, ProblemMemory, SelfMindView, Metacognition, ThoughtPacket and ToolCaller are not interchangeable.
+
+
+## §120 — SelfMindView aspect-history contract audit — 29 November 2026
+
+A bounded audit compared the two SelfMindView history projections used by Phase-40 Metacognition drift detection against their actual consumer keys. The attention-groove consumer reads current_themes_json, which the snapshot writer persists but aspect_history("attention") omits from its SELECT list; its empty-list fallback silently masks the missing field. The uncertainty-stagnation consumer reads open_problem_count, which aspect_history("uncertainty") does select. This narrows G-97 to one source-confirmed attention projection/consumer mismatch, not a general SelfMindView history failure. The intended contract (reader exposes themes vs consumer uses numerical-only fields) remains UNKNOWN. See the new research audit and manual Supplement 45. PR #488 remains draft/test-only; exact-head CI passed at 5d545085603f6607a5e2b33bce25803ca683e879, workflow 46274342458: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. No runtime change or fix selection. Phase 0 / Gate 0 only.
