@@ -114,3 +114,14 @@ For each integration test, state exactly which boundary it crosses and which it 
 - GUI `build_state()` rollback: separate open issue #445.
 - Host revision, live failures, event frequency and actual behavioural effects: UNKNOWN.
 - Governance: Phase 0 / Gate 0 only. Frozen S-01–S-25/M1.8, roadmap and approval authority remain unchanged.
+
+
+## 8. Exact-head follow-up — production factory composition committed
+
+The earlier note above records the state of the pushed PR #496 test file before the later factory test was committed. That historical statement is superseded by the current PR head `b2be201aad9b0f696b8dda5b48119ff3062fa892`.
+
+The current `tests/test_tagging_writer_transaction_contract.py` contains 12 tests. The added factory test calls the real `build_world_model()` with the same production `TaggingBeliefWriter` used at boot. It verifies object identity at `world_model.promoter._writer`, confirms the factory-registered `PipelineHooks` callback on the supplied dynamic state, and invokes that callback against an isolated belief. It preserves real factory construction, start gate, six worker creation and returned worker registry while replacing the six loop bodies with no-ops. Cleanup sets the real stop event, joins each worker with a bounded timeout, and asserts no worker survives.
+
+Seven targeted mutations were caught: transaction forwarding, generic `__getattr__`, suppressed corroboration, removed hook exception handling, altered demotion arithmetic, prose-statistics `write_many()` substitution, and disabled tier escalation in the raw synthesis arm.
+
+Exact-head workflow `46289206034` completed successfully on `b2be201aad9b0f696b8dda5b48119ff3062fa892`: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and full baseline passed. PR #496 remains open and unmerged. This verifies the factory test and test suite at that exact commit; it does not establish deployed-host revision, live failure frequency or authorize the runtime repair. The missing wrapper `transaction()` remains unresolved pending founder decision. The tier-8 retirement/demotion interaction is a separate semantic question.
