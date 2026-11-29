@@ -928,3 +928,14 @@ No runtime change. Phase 0 / Gate 0.
 **Next:** a trace-only operation-record probe (test-only).
 
 **Records:** manual Supplement 67; INDEX §144; research note and experiment artifact. No runtime change.
+
+
+## Trace-only operation-verification probe — 29 November 2026 (Claude)
+
+**Probe:** the existing `influence_trace` represented operation, typed-input/result digests and an exact-label verdict parented to the real route's `tool_execution` event, with no code change. Missing, failed or unparented results are never confirmed. 14/14 local.
+
+**Correction:** a central admin gate exists; `/api/chat` is public by design; the absence of approval is not a defect for read-only tools.
+
+**Gaps (from the file alone):** validation, approval, failure kind and reply fidelity cannot be answered.
+
+**Records:** manual Supplement 68; INDEX §145; research note and artifact. No runtime change.

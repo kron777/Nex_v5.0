@@ -3617,3 +3617,71 @@ The strongest existing facility is the causal-trace overlay: ids, parent links a
 **Stale documentation found:** the `init_db.py` schema header still says commitment is rejected on insert.
 
 No runtime or authority change. Phase 0 / Gate 0.
+
+
+---
+
+## Supplement 68 — Trace-only operation-verification probe; correction to Supplement 67's approval framing (29 November 2026)
+
+Full record: `research/NEX_TRACE_ONLY_OPERATION_VERIFICATION_PROBE_2026-11-29.md`.
+
+Artifact: `research/experiments/exp_trace_verification_probe_2026_11_29.py` (14/14 pass; not CI-collected).
+
+### Correction (Supplement 67 is left as written)
+
+**What exists:**
+- A central admin-authentication gate covers every mutating HTTP route: `_require_admin_for_mutations`, `gui/server.py:1206-1221`.
+- `/api/chat` is deliberately public (`_PUBLIC_MUTATIONS`).
+- The chat ToolRegistry is read-oriented: bounded arithmetic, allowlisted GET, belief retrieval.
+
+**What is absent, and how to read it:** the absence of per-operation approval in the ToolCaller path is **not a demonstrated safety defect for this toolset**. Authentication, authorisation, approval, execution and verification are separate concepts.
+
+**What changes with side-effecting tools:**
+- the public chat exemption, per-operation approval, idempotency and recorded capability decisions all become material;
+- a fail-silent, default-off trace cannot evidence that an effect happened.
+
+### Probe results
+
+**A chain was represented with no code change:**
+- a real `TraceContext` and real ToolCaller/ToolRegistry;
+- the expected value `"555"` supplied by the fixture;
+- one test-only `tool_verification` event parented to the real route's `tool_execution` event;
+- tool identity, typed-input/expected/actual digests, `decision` and `reason_code` (safe labels kept verbatim), and `success`.
+
+`adjudicate()` only maps the caller-computed exact-label discrepancy to a verdict.
+
+**Controls:**
+- 555 → `confirmed`; 554 → `violated`;
+- missing result, failed execution or missing parent → `unverified`, **never confirmed**;
+- trace disabled or sink rejected → nothing durable;
+- no raw sentence, arguments or result string in the JSONL.
+
+**New characteristics:**
+- parent ids are not validated;
+- a second writer on the same trace reuses sequence numbers;
+- **numbers bypass digesting**;
+- low-entropy digests are enumerable;
+- the trace is not atomic with database writes.
+
+### Answerability from the file alone
+
+| Question | Status |
+|---|---|
+| Selected operation | answerable |
+| Execution success | answerable |
+| Lineage | answerable |
+| Verdict versus an independent expectation | answerable, with the probe event |
+| Typed input and result | digest only |
+| Capability validation | not answerable |
+| Approval | not answerable |
+| Failure kind | not answerable |
+| Partial / ambiguous outcomes | not answerable |
+| Whether the reply accurately communicated the result | **not answerable** |
+
+### Assessment (bias safeguard; not a design decision)
+
+The trace is sufficient as a research and audit representation for read-only deterministic operations. It is not yet shown fit as a production operation record, especially for side-effecting tools.
+
+**Next experiment:** reply fidelity from in-process evidence, with a wrong-answer model stub as the control.
+
+No runtime or authority change. Phase 0 / Gate 0.

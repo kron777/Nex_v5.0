@@ -623,3 +623,14 @@ Metacognition.tick() is called from the chat route; each tick invokes _detect_dr
 ### Evidence gap — tool failure classification (29 Nov 2026)
 
 A failed tool leaves `messages.tool_used = NULL`, the same as no tool, and trace `error_type` is `"str"` for every failure kind. Characterization only.
+
+
+### Evidence gap — causal-trace properties relevant to any operation record (29 Nov 2026)
+
+**Properties (disposable experiment, real `influence_trace.TraceContext`):**
+- `record()` accepts unvalidated `parent_ids`;
+- a second context on the same `trace_id` restarts `sequence`;
+- `_safe_metadata()` digests strings but writes numbers verbatim;
+- a disabled context or rejected sink drops events silently.
+
+**Status:** characterization only. These are not defects for an observability overlay. They matter only if the trace were made an authoritative operation record. No change is proposed.

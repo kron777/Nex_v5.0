@@ -3557,3 +3557,21 @@ Manual Supplement 66 records:
 **Proposed next step:** a test-only trace-only operation-record probe.
 
 See manual Supplement 67, `research/NEX_SENTENCE_OPERATION_VERIFICATION_ARCHITECTURE_2026-11-29.md` and `research/experiments/exp_operation_verification_2026_11_29.py`. Phase 0 only.
+
+
+## §145 — Trace-only operation-verification probe; authentication/approval framing corrected (29 November 2026)
+
+**Corrections to §144:**
+- A central admin gate covers mutating routes; `/api/chat` is deliberately public.
+- The chat tools are read-oriented, and the absence of per-operation approval is not a demonstrated defect for them.
+- Authentication, authorisation, approval, execution and verification are distinct.
+- Side-effecting tools would change this.
+
+**Probe (disposable; real `TraceContext`, ToolCaller and ToolRegistry; expected value supplied by the fixture):** a test-only verification event parented to the real route's `tool_execution` carries tool identity, digests, the verdict and the reason.
+- Controls: missing, failed or unparented results are never confirmed; disabled or rejected sinks record nothing; strings are digested, but **numbers are not**.
+- Parents are unvalidated, and sequence numbers collide across writers.
+- From the file alone, the operation, success, lineage and verdict are answerable. Validation, approval, failure kind and reply fidelity are not.
+
+**Next:** a reply-fidelity probe.
+
+See manual Supplement 68, `research/NEX_TRACE_ONLY_OPERATION_VERIFICATION_PROBE_2026-11-29.md` and `research/experiments/exp_trace_verification_probe_2026_11_29.py`. Phase 0 only.
