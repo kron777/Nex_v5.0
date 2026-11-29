@@ -2165,7 +2165,7 @@ It still does not prove that the host is running this launcher, that the flags a
 
 ### Next bounded test seam
 
-PR #461 is merged and exact-head CI passed (see §70). The full-generation continuity test first passed on its original base in PR #463; it has been replayed against current main in draft PR #465. Do not merge until workflow 46228917398 reports green at exact head. No live flags, host services, databases or experiment state should be changed.
+PR #461 is merged and exact-head CI passed (see §70). The full-generation continuity test first passed on its original base in PR #463, then was replayed against current main in PR #465. Exact-head workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests; the sandbox probe and baseline check passed. PR #465 was squash-merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. No live flags, host services, databases or experiment state should be changed.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, runtime code, feature defaults, host state or action authority changed by this source study.
 
