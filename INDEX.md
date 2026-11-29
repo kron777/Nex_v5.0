@@ -2937,3 +2937,22 @@ Fountain's `identity_log` reader runs inside a broad `try/except`; missing-table
 **Refined classification:** identity-loop writer implementation present; lazy table creator present; normal-boot writer caller NOT LOCATED; Fountain reader present but conditional on table existence and row content. Do not describe identity_log as an established active normal-boot continuity contribution.
 
 **Boundaries:** source research only; no runtime, schema, flags, database or host state changed. Phase 0 / Gate 0 remains.
+
+
+---
+
+## §98 — Identity Block floor and extras ignore ordinary lifecycle filters (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_IDENTITY_BLOCK_LIFECYCLE_ELIGIBILITY_2026-11-29.md`.
+
+With `NEX5_IDENTITY_BLOCK=1`, the floor query selects one row from `identity` or `self_location`; the source comments describe this as a guaranteed standing claim independent of affinity. If no authored identity row exists, it falls back to the boot-written self_location commitment.
+
+The extras query selects up to two rows from `identity`, `identity_loop` and `self_location` with affinity >= 0.40. Neither query filters paused state, Tier 8, retired erosion marker or recency. A paused/Tier-8/retired row can therefore remain selected if its source/affinity still qualifies.
+
+This may be intentional for standing identity; source comments support a persistence rationale but do not explicitly settle pause/retirement semantics. Do not automatically classify the absence of filters as a defect. The floor and extras have different roles and must be assessed separately.
+
+**Characterization:** draft PR #485 marks the seeded authored identity claims paused, Tier 8 and retired, then verifies the real Fountain prompt builder still emits one floor plus two affinity extras. Exact-head CI pending. This is fixture-level behavior, not evidence such rows exist in the live host or that lifecycle exemption is intended.
+
+**Next:** verify CI; locate an approved identity-lifecycle contract; preserve UNKNOWN if absent. Do not weaken the standing floor or add filtering without authority.
+
+**Boundaries:** test-only characterization and documentation; no runtime, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
