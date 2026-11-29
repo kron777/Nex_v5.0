@@ -8,9 +8,13 @@
 ## 1. What is already present
 
 - `mind_map/MIND_MAP.yaml` is the source of truth for the Tibetan mind map. It explicitly says the map is descriptive only: no node may gate, score, block or veto an action. The generated diagram is not runtime authority.
-- The current map check reports 30 nodes. Their source anchors point to actual modules, not to a runtime mind-map interpreter.
+- The map contains 30 actual nodes (plus four structural void/arm placeholders). Source kinds: 18 composite, 7 direct-file, 3 explicitly absent and 2 inferred. Evidence classes: 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve are marked `dark` (code exists and is tested but nothing in the live loop invokes it); two are marked `blocked` (absent by principled refusal). Thus the map is a descriptive inventory with mixed implementation/live status, not evidence that all 30 aspects are operational.
 - `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` traces thirteen chat-faculty blocks (operator, operator anchor, compassion, compass, equanimity, apramada, virya, sraddha, prasrabdhi, affect carry, conversation memory, spectrum and tag) into prompt assembly, with explicit source dependencies and per-faculty authority boundaries.
 - The faculties' source modules contribute interpretation, stance, context and retrieval. They are not one generic emotion/morality score and do not form an action-approval service.
+
+### Map metadata discrepancy
+
+The map's `meta.policy.source` text lists only `file | absent | composite`, while `mind_map/mind_map.py` defines `SOURCE_KINDS = (\"file\", \"absent\", \"composite\", \"inferred\")` and the current map uses `inferred` for `p7_valence` and `p12_selfreport`. The validator accepts those values; the prose legend is stale. This is a documentation mismatch, not a runtime or action-authority defect. Record as G-94; no change made in this locator pass.
 
 ## 2. The Sentence Code locator gap
 
