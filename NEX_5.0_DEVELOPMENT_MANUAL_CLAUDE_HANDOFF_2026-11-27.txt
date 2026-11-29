@@ -2873,7 +2873,7 @@ If the beliefs Writer fails, `record_boot()` catches the exception and returns `
 
 This is a file-to-database two-resource workflow with no atomic commit across both resources. The current policy deliberately keeps an optional self-observation failure from aborting boot, but the trade-off between one-shot marker consumption and exact timestamp retry is unresolved.
 
-**Characterization:** draft PR #484 injects a beliefs Writer failure, verifies the clean marker is consumed with no belief row, then calls the recorder again and verifies the snapshot-mtime unclean fallback. Latest head `4c0e1f826657db0783b8fc110f655bde4c72e65e`; exact-head CI pending.
+**Characterization:** draft PR #484 injects a beliefs Writer failure, verifies the clean marker is consumed with no belief row, then calls the recorder again and verifies the snapshot-mtime unclean fallback. Latest head `4c0e1f826657db0783b8fc110f655bde4c72e65e`; Exact-head workflow 46263365709 passed at head `4c0e1f826657db0783b8fc110f655bde4c72e65e`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**. Baseline gate passed; Mind Map check: 30 nodes, 0 unverified, 12 dark, 2 blocked.
 
 **Disposition:** failure-path property, not an observed host failure or defect verdict. Do not move marker consumption, add a journal or change boot policy without a reviewed persistence contract.
 
