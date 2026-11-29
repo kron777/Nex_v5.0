@@ -1334,3 +1334,36 @@ No live stale prompt has been observed.
 Next: verify PR #483 CI and look for an approved exemption contract.
 Do not add expiry, acknowledgement, unpause or tier restoration without
 authority. Phase 0 / Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 20 — 29 NOVEMBER 2026
+CLEAN SHUTDOWN MARKER CONSUMED BEFORE BELIEF WRITE
+======================================================================
+
+See INDEX.md §94 and:
+research/NEX_DOWNTIME_MARKER_CONSUMPTION_WRITE_FAILURE_2026-11-29.md
+
+mark_clean_shutdown() writes last_shutdown.json through a temp file,
+fsyncs the file, atomically replaces the target and fsyncs the directory.
+
+On boot, record_boot():
+1. reads the clean marker or falls back to state_snapshot.json mtime;
+2. unlinks and directory-fsyncs the clean marker;
+3. then attempts the self_downtime belief INSERT;
+4. catches Writer failure and returns recorded=False without restoring
+   the marker.
+
+If the Writer fails, the exact clean timestamp is no longer available.
+A later boot without a new marker falls back to the remaining snapshot
+mtime, which may be older and less precise. This is a two-resource
+filesystem/SQLite workflow with no cross-resource transaction.
+
+The current fail-safe design keeps optional self-observation failure from
+aborting boot. Whether to retry exact marker persistence is a contract
+question, not a local fix. Draft PR #484 injects a Writer failure and
+tests the later fallback. Latest head:
+4c0e1f826657db0783b8fc110f655bde4c72e65e; CI pending.
+
+No production failure or incorrect live downtime record is claimed.
+Phase 0 / Gate 0 remains.
