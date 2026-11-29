@@ -400,3 +400,18 @@ INDEX §88 and portable manual supplement 14 contain the same findings.
 - PR #479 adds two deterministic test-only characterizations for these boundaries. Exact-head CI is pending. No retry/at-most-once policy or fix is selected.
 
 Next: confirm PR #479 CI; preserve boot order; determine the intended replay policy before any persistence redesign. Keep Phase 0 / Gate 0 in force.
+
+
+## Downtime-to-Fountain prompt continuity — 29 November 2026
+
+Research: `research/NEX_DOWNTIME_TO_FOUNTAIN_PROMPT_CONTINUITY_2026-11-29.md`.
+INDEX §89 and portable manual supplement 15 contain the same trace.
+
+- `run.py` calls `downtime.record_boot()` before `ResumptionSeeder.run()`.
+- The recorder writes a tier-6 `self_downtime` belief when a restart gap is established.
+- `FountainGenerator._build_prompt()` reads the latest such belief and inserts it under “Before now, there was a gap:”.
+- The normal LLM path passes the prompt to VoiceClient; VoiceClient serializes it in the provider user-role message.
+- The query has no age cutoff or consume/acknowledgement step, so the same record persists into later prompts until superseded. Desired lifetime remains UNKNOWN.
+- Draft PR #480 tests two successive prompt builds using the real recorder and temporary substrate files. Latest head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`; exact-head CI pending. Prompt construction does not prove model uptake or behavioural benefit.
+
+Next: verify PR #480 CI and preserve the no-age/no-consume behavior until the intended carry lifetime is established.
