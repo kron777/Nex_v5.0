@@ -11,6 +11,7 @@ from theory_x.stage2_dynamic.bonsai import BonsaiTree
 from theory_x.stage2_dynamic.membrane import Membrane
 from theory_x.stage2_dynamic.pipeline import run_pipeline
 from theory_x.stage3_world_model.pipeline_hooks import PipelineHooks
+from theory_x.stage3_world_model.promotion import BeliefPromoter
 
 
 _ATOM = """<?xml version="1.0" encoding="utf-8"?>
@@ -44,12 +45,40 @@ class MemoryWriter:
             )
             """
         )
+        self.conn.execute(
+            """
+            CREATE TABLE beliefs (
+                id INTEGER PRIMARY KEY,
+                content TEXT NOT NULL,
+                tier INTEGER NOT NULL,
+                corroboration_count INTEGER NOT NULL DEFAULT 0,
+                locked INTEGER NOT NULL DEFAULT 0,
+                paused INTEGER NOT NULL DEFAULT 0,
+                erosion_stage TEXT NOT NULL DEFAULT 'active',
+                created_at INTEGER NOT NULL DEFAULT 1,
+                confidence REAL NOT NULL DEFAULT 0.15,
+                last_promoted_at INTEGER,
+                last_referenced_at INTEGER,
+                promotion_log TEXT NOT NULL DEFAULT '[]'
+            )
+            """
+        )
         self.conn.commit()
 
     def write(self, sql, params=()):
         cur = self.conn.execute(sql, params)
         self.conn.commit()
         return cur.lastrowid
+
+    def transaction(self, operation):
+        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            result = operation(self.conn)
+            self.conn.execute("COMMIT")
+            return result
+        except BaseException:
+            self.conn.execute("ROLLBACK")
+            raise
 
 
 def test_repeated_identical_arxiv_poll_creates_distinct_sense_rows():
@@ -97,24 +126,33 @@ def test_repeated_identical_arxiv_poll_creates_distinct_sense_rows():
         def write(self, sql, params=()):
             return 1
 
-    class FixedBeliefsReader:
-        def read(self, sql, params=()):
-            return [{"id": 71, "content": "arxiv research api query export"}]
+    writer.conn.execute(
+        "INSERT INTO beliefs (id, content, tier, corroboration_count) "
+        "VALUES (?, ?, 7, 0)",
+        (71, "arxiv export api query research"),
+    )
+    writer.conn.commit()
 
-    class RecordingPromoter:
-        def __init__(self):
+    class MemoryBeliefsReader:
+        def read(self, sql, params=()):
+            return writer.conn.execute(sql, params).fetchall()
+
+    class RecordingRealPromoter(BeliefPromoter):
+        def __init__(self, beliefs_writer, beliefs_reader):
+            super().__init__(beliefs_writer, beliefs_reader)
             self.calls = []
 
         def corroborate(self, belief_id):
             self.calls.append(belief_id)
+            return super().corroborate(belief_id)
 
     tree = BonsaiTree()
     tree.init_tree()
     membrane = Membrane()
     membrane._aperture = 1.0
     callbacks = []
-    promoter = RecordingPromoter()
-    hook = PipelineHooks(promoter, FixedBeliefsReader())
+    promoter = RecordingRealPromoter(writer, MemoryBeliefsReader())
+    hook = PipelineHooks(promoter, MemoryBeliefsReader())
 
     for row in rows:
         event_row = {
@@ -139,5 +177,11 @@ def test_repeated_identical_arxiv_poll_creates_distinct_sense_rows():
     assert all(event["sensation_source"] == adapter.provenance for event in high)
     assert promoter.calls == [71, 71], (
         "the same feed item returned on a later poll can corroborate the same belief again"
+    )
+    belief = writer.conn.execute(
+        "SELECT tier, corroboration_count FROM beliefs WHERE id = 71"
+    ).fetchone()
+    assert tuple(belief) == (7, 2), (
+        "the two poll-created rows should produce two real promoter counter updates"
     )
     assert all("event_id" not in event for event in high)
