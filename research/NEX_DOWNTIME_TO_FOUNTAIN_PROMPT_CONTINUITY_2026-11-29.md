@@ -72,3 +72,8 @@ The test uses temporary substrate files and a mocked VoiceClient; it does not bo
 4. If a behavioural claim is desired later, design a separate controlled observation comparing prompt inclusion against a pre-registered outcome. Prompt delivery alone is not evidence of semantic uptake.
 
 **Boundaries:** no runtime code, schema, flags, databases, host state, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed.
+
+
+## Exact-head fixture result — PR #480 (29 November 2026)
+
+Workflow `46261098808` passed at head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests. Baseline gate and disposable sandbox probe passed. Mind Map check reported 30 nodes, 0 unverified, 12 dark, 2 blocked. This validates the two successive prompt-build assertions in temporary fixtures only; it does not establish live prompt frequency, model uptake or behavioural effect.
