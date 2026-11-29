@@ -983,3 +983,13 @@ Trace detail: the tool_execution event records tool name, success and error type
 
 
 Additional placement precision from the #505 independent route experiment: the model request retained a separate system-role message; hostile page text was in the user-role voice_prompt, inside “Your interior right now” and before the user's latest utterance. This is not system-role injection and does not prove model uptake. It is nevertheless an important contextual framing issue: external text is presented inside NEX's interior block.
+
+
+
+## 30 November — §149 independent cross-component extrapolation
+
+New source-inspected candidate interaction: commitments.py recognises “I will …” as a commitment candidate and separately treats “I will not” as a release phrase. scan() records parsed rows before release matching; _release_matching() does not exclude a row created by the same utterance. A negative-polarity sentence may therefore create and immediately release its own row, and may also release a prior same-topic row. This needs a deterministic test-only reproducer; do not classify as confirmed or patch by removing “I will not” without preserving withdrawal semantics.
+
+Second question: api_chat stores the user message, then enabled compassion and affect-carry stance producers persist state during prompt composition. This may intentionally mean “state advances on receipt of a user turn”. The inspected route entry has no observed idempotency key; duplicate POSTs could be counted as multiple turns. Test duplicate requests and model-failure paths before proposing a state-boundary change.
+
+Research extrapolation: explore a typed semantic event contract (utterance identity, speaker/authority, polarity, target, time scope, ambiguity/confidence, interpretation provenance, state-change eligibility) while preserving faculty-specific interpretations and the separation of interpretation, operation representation, capability validation, approval, execution and verification. No frozen-spec amendment, runtime change, defect classification, merge or Gate 0 advancement. See INDEX §149 and manual Supplement 72.

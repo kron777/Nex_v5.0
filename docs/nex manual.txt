@@ -3798,3 +3798,17 @@ Only after deterministic representation tests pass should a controlled live-mode
 ### 6. Evidence boundaries
 
 No production prompt, runtime, parser, registry, authority, threshold, flag, host state, second store or frozen-specification change. No exploit, data breach or model compliance outcome is claimed. The host permissions/retention question for /tmp/nex5_last_chat_prompt.log remains separate and unresolved. Phase 0 / Gate 0 remains.
+
+
+
+# Supplement 72 — Cross-component sentence semantics and state-transition boundaries (30 November 2026)
+
+See INDEX §149 for the source-level evidence and test plan. This supplement records an independent extrapolation from the commitment parser and composition-time affect updates.
+
+A sentence can trigger more than one faculty. The commitment parser currently recognises “I will …” as a commitment/intention candidate and separately recognises “I will not” as a release phrase. Because scan() records parsed rows before matching releases, a negative-polarity sentence may match and release the row it has just created. Topic overlap can also match a previous same-topic commitment. This is a candidate cross-rule collision, not a confirmed runtime defect. The required next step is deterministic test-only characterization across no-prior, prior-same-topic, prior-different-topic, deadline/no-deadline and explicit-release cases. Do not “fix” this by deleting a release phrase without preserving legitimate withdrawal semantics.
+
+A second question concerns the event boundary for affect state. The chat route writes the incoming user message, then the enabled compassion and affect-carry stance producers update persistent state while composing the prompt. The updates are based on the user's incoming words, which may be intentional. However, the route's inspected entry point has no observed idempotency key, so duplicate POSTs may be counted as separate turns. Test duplicate request and model-failure paths before deciding whether state advances on receipt, accepted turn, or successful reply.
+
+Research direction: consider a typed semantic event contract with utterance identity, speaker/authority, polarity, target, temporal scope, ambiguity/confidence, interpretation provenance and explicit state-change eligibility. Do not collapse all faculty into one parser. Keep cognitive interpretation, typed operation representation, capability validation, approval authority, execution and verification distinct. Mind Aspects interpret; the Tibetan map describes; neither becomes an action gate.
+
+No runtime change, specification amendment, defect classification, merge or Gate 0 advancement.

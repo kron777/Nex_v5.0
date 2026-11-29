@@ -1,6 +1,6 @@
 # NEX Phase 0 — Verified Defect and Evidence-Gap Backlog (Mainline)
 
-**Snapshot index:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
+**Snapshot index:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
 **Date:** 29 November 2026  
 **Purpose:** Separate confirmed documentation/source discrepancies from unknown host/runtime evidence and incomplete audits. This backlog is not approval to change cognition or policy. The header SHA is the latest repository snapshot for navigation only; each finding retains its own source/test evidence date and must be revalidated before being called current.
 
@@ -360,16 +360,6 @@ The former “no boot invocation” conclusion from main `99ae476` is superseded
 - Corroboration's read/decision/write is serialized in the canonical beliefs Writer transaction. Decay writes are conditional on the snapshot tier, unlocked state and unchanged idle cutoff; decisive contradiction performs its read/decision/write transactionally.
 - PR #270 merged as `d2a5c107019d79276879f3ade6ebefd348686e36`; run `46032636987` passed 2,624 tests, 7 skipped and 45 subtests with baseline OK. Thresholds and promotion/demotion policy are unchanged.
 
-
-**Production-wrapper correction (29 November 2026; PR #496):** the PR #270 raw-Writer atomicity closure does not cover the production `TaggingBeliefWriter` wrapper, which lacks `transaction()`. Three production consumers fail/no-op on that wrapper: corroboration, decisive contradiction and prose-statistics rebuild. PR #496's 12-case test-only characterization, including the real production World Model factory composition, passed exact-head workflow `46289206034` (3,091 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox/baseline green). Forwarding the method alone also exposes tier 8→7 after Harmonizer retirement. **Status:** raw-Writer race closed; production-wrapper contract gap OPEN, no fix authorised, host effect UNKNOWN. See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md`.
-
-**G-77 mutation recheck (29 November 2026):**
-- On `b2be201a`, removing the wrapper install from `run.py::main` or `gui/server.py::build_state` left all 12 cases green.
-- PR #496 `821d0be5` adds a static boot-order pin that catches both.
-- `8c026da4` removes #496's own INDEX/backlog hunk; this documentation channel carries G-77.
-- The tier-8 interaction dates from `aa0e4d56` (23 April).
-- The repair remains founder-gated.
-
 ### G-78 — Warrant survival parser did not decode stored promotion-log strings (CLOSED by PR #271)
 
 - **Sources:** `theory_x/stage_warrant/warrant.py::_promotion_events()`, `_survival()`; `tests/test_warrant_promotion_log_format.py`.
@@ -553,84 +543,3 @@ Related nuance now source-traced: `pipeline.py::step_F` ignores the return from 
 **Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. The CI map check in workflow `46230924363` warns that `meta.doctrine` cites `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, neither present in the current repository tree. A Library title-only search for both exact names returned no results. Preserve status as **NOT LOCATED / UNKNOWN**; this does not prove the files do not exist in another archive or source. Do not reconstruct them.
 
 The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. Its map note explicitly says this is not authorization to rearm; the launch line removal and live process state are separate facts. The Tibetan mind map is descriptive only. No feature flag, process, service or host state changed.
-
-
-### G-97 — SelfMindView attention history omits theme field required by Metacognition (OPEN / source-confirmed projection mismatch)
-
-**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Relevant paths: `run.py`, `gui/server.py`, `theory_x/stage_tom/self_mind_view.py`, `theory_x/stage9_metacognition/metacognition.py`, `tests/test_self_mind_view.py`, and `tests/test_metacognition.py`.
-
-The SelfMindView snapshot writer stores `current_themes_json` in `self_mind_snapshots`. Metacognition's attention-groove detector reads that key from `aspect_history("attention")`, but the real SelfMindView attention projection selects only `taken_at`, `recent_belief_count_5m`, `recent_gate_count_5m` and `current_drive_theme`. It omits `current_themes_json`. The consumer uses `row.get("current_themes_json") or "[]"`, so the mismatch is silent: each row becomes an empty theme set and the recurring-theme overlap threshold cannot be reached through the real reader, even when the stored snapshots contain repeated themes. The detector requires at least four rows in its one-hour window.
-
-This is specifically a **historical attention-trend** failure, not absence of all attention context. The chat route separately calls `SelfMindView.current_summary()`, which computes a concise live database projection and can include recent processing themes. The same SelfMindView object is also assigned to Metacognition for historical snapshot analysis. The uncertainty projection includes `open_problem_count`, which its consumer reads correctly.
-
-The existing history tests cover beliefs and uncertainty but not the attention field contract. Draft test-only PR #488 adds an integrated fixture: four real temporary snapshots with repeated themes, the real reader's omission, and a controlled history provider showing that the detector condition is reachable when the expected field is supplied. Its first exact-head workflow `46273829269` passed **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**. Latest head `5d545085603f6607a5e2b33bce25803ca683e879`, workflow `46274342458`, also passed **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The latest test head remains draft and unmerged.
-
-**Disposition:** OPEN / source-confirmed projection-contract mismatch; no runtime correction selected. The future contract must decide whether the attention projection should expose `current_themes_json` or the detector should consume fields the projection intentionally exposes. Do not change cadence, schema, threshold, event store, host state, flags or cognitive/action authority in Phase 0. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive only.
-
-
-**Consumer-contract cross-check (29 Nov 2026):** A bounded audit of the other Phase-40 aspect_history consumer found that uncertainty-stagnation reads open_problem_count, which the uncertainty projection does select. This confirms the known mismatch is specific to the attention projection/consumer pair in the inspected detector, not a general failure of every SelfMindView history aspect. The reader docstring says numerical metrics, while the attention consumer expects current_themes_json; whether the reader or consumer owns the intended interface remains UNKNOWN. See research/NEX_SELFMINDVIEW_ASPECT_HISTORY_CONSUMER_CONTRACT_AUDIT_2026-11-29.md. No remediation selected; Phase 0 / Gate 0 only.
-
-
-**Document/test provenance (29 Nov 2026):** THEORY_OF_SELF_PROTOCOL.md describes aspect_history() as numerical metrics, while its schema includes current_themes_json and its future-work section mentions attention narrowing; it does not settle the field-level contract and is not Founder Sign-Off/Frozen V2.1 authority. Existing SelfMindView tests omit attention history; the Metacognition attention-groove test uses a MagicMock with hand-built current_themes_json rows, bypassing the actual SQL projection. PR #488 adds real-reader characterization. This explains the integration seam where the defect escaped; it does not select whether reader or consumer should change. See manual Supplement 46 and the updated research audit. No runtime remediation; Phase 0 / Gate 0 only.
-
-
-**Historical provenance (29 Nov 2026):** SelfMindView's implementation commit 7418358c2a184cc8528e51e70305c8db3b35d81d predates the Phase-40 consumer. The later Phase-40 commit fc8a8b2fe457ef6d17c8eb390a9c27fc5a767e89 introduced attention_groove's current_themes_json read and added a MagicMock-based test with fabricated attention rows; the real SQL projection was not exercised. The older protocol predates both and does not define the field-level contract. This explains the seam and test escape, but does not determine which side should be changed. See manual Supplement 47 and the updated research audit. G-97 remains open; no runtime fix selected.
-
-
-**Chat-route reachability (29 Nov 2026):** run.py assigns SelfMindView to Metacognition; gui/server.py calls Metacognition.tick() in the chat route; tick invokes _detect_drift(), which calls the attention history projection. current_summary() is appended separately later in the route and does not repair the historical read. The path is source-reachable from an initialized chat request. Live host activation, row availability, event frequency and model effect remain UNKNOWN. See manual Supplement 48 and the updated research audit. No runtime change.
-
-
-### Unclassified Phase-40 cadence question — 29 Nov 2026
-
-Metacognition.tick() is called from the chat route; each tick invokes _detect_drift(), and Phase-40 findings are inserted by _write_event() without an evident per-event deduplication/cooldown. PR #489 test-only head ab01cf6efce874159852b08ae400dc2bc93eab57 characterizes unchanged qualifying uncertainty history across two real ticks; workflow 46276903485 is queued. Intended event semantics (per tick, transition-only, or cooldown reminder) remain UNKNOWN. No defect ID assigned; no runtime remediation. Phase 0 / Gate 0 only.
-
-
-### Unclassified ToolCaller selection-precedence question — 29 Nov 2026
-
-**Behaviour (EXP, real `ToolCaller`):** `ToolCaller.should_use_tool()` returns `None` when a math keyword (`evaluate`, `result of`, `math`) matches but no arithmetic expression is extractable. The URL branch is never reached, so `Evaluate this article: <url>` selects no tool.
-
-**Status:** characterization only. The intended precedence contract is UNKNOWN. No change is proposed. See INDEX §140.
-
-
-### Unclassified commitment release semantics — 29 Nov 2026
-
-**Behaviour (EXP, real `scan()`/`reconcile()`):**
-- `_RELEASE` includes bare "I won't" / "I will not".
-- Release matching reuses the topic-overlap rule (≥ `min(2, |topic|)`), implemented separately from `evidence()`.
-- Consequences:
-  - an utterance can create and release its own commitment;
-  - a rhetorical negation releases;
-  - an admin operator's aside that repeats the topic releases operator-owed commitments.
-- Releases count toward the `release_rate()` canary.
-- A discharge verdict does not record its evidencing thought; a release does record its trigger.
-
-**Status:** characterization only. The intended semantics are UNKNOWN and founder-owned. No change is proposed. See INDEX §142.
-
-
-### Unclassified reconciler pass-wide failure on unregistered producers — 29 Nov 2026
-
-**Behaviour (disposable-database experiment, real `reconcile()`):**
-- `expectations.producer` is unconstrained, and `reconcile()` sends unknown producers to `_evidence_owned()`.
-- One such due row makes the entire pass raise: `OperationalError` without the owned table, `TypeError` with it.
-- Legitimate due commitments therefore stay open, and the caller's catch-and-log repeats the failure every tick.
-
-**Status:** latent. No such row is written today. No change is proposed.
-
-### Documentation discrepancy — expectations schema header (29 Nov 2026)
-
-`substrate/init_db.py:684-689` says commitment and goal are rejected on insert, and that `breached`/`released` are unreachable. The trigger rejects only `goal`, and commitments have shipped.
-
-### Evidence gap — tool failure classification (29 Nov 2026)
-
-A failed tool leaves `messages.tool_used = NULL`, the same as no tool, and trace `error_type` is `"str"` for every failure kind. Characterization only.
-
-
-### Evidence gap — causal-trace properties relevant to any operation record (29 Nov 2026)
-
-**Properties (disposable experiment, real `influence_trace.TraceContext`):**
-- `record()` accepts unvalidated `parent_ids`;
-- a second context on the same `trace_id` restarts `sequence`;
-- `_safe_metadata()` digests strings but writes numbers verbatim;
-- a disabled context or rejected sink drops events silently.
-
-**Status:** characterization only. These are not defects for an observability overlay. They matter only if the trace were made an authoritative operation record. No change is proposed.

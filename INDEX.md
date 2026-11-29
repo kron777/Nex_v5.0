@@ -3706,3 +3706,37 @@ Only after deterministic representation tests pass should a controlled live-mode
 ### 6. Evidence boundaries
 
 No production prompt, runtime, parser, registry, authority, threshold, flag, host state, second store or frozen-specification change. No exploit, data breach or model compliance outcome is claimed. The host permissions/retention question for /tmp/nex5_last_chat_prompt.log remains separate and unresolved. Phase 0 / Gate 0 remains.
+
+
+
+## §149 — Cross-component sentence semantics: commitment polarity and composition-time state (30 November 2026)
+
+**Source snapshot:** main b0b1171dce7757daa20ce1f417de2530b789b6cc. The files examined are source-inspected; this section records a candidate interaction requiring deterministic reproduction, not a confirmed runtime defect. Exact docs-head CI for the preceding §148 update: workflow 46320169695, successful on baf3ab393b6962429f172f4c60eaa999b238f4c1 (docs head; the earlier code/test head e942226a9977e9317e79ce2939d7a2e11165dd04 had 3,087 passed, 7 skipped, 5 xfailed, 86 subtests).
+
+### 1. Candidate negative-polarity collision in commitments
+
+In theory_x/stage_world/commitments.py, _COMMIT recognises “I will …” and captures the following body. parse() does not separately represent grammatical polarity. For a sentence such as “I will not reflect on the threshold problem by tomorrow”, the body can therefore still be parsed as a time-bound commitment: _THINK finds “reflect”, _deadline finds “by tomorrow”, and the topic tokens include “threshold” and “problem”.
+
+The same module's _RELEASE expression explicitly recognises “I will not”. scan() processes a NEX utterance by recording parsed commitments first, then invoking _release_matching() when _RELEASE matches. _release_matching() selects all matching open commitments with a future deadline; it does not exclude the row just inserted from the same utterance. Its topic-overlap rule can therefore match the newly-created row itself, as well as an earlier commitment on the same topic. The release guard permits this if the release timestamp is before the deadline.
+
+**Candidate consequence:** one negative-polarity sentence may create a new positive-shaped commitment record and immediately release it in the same scan; if a prior same-topic commitment exists, that may be released too. This is a cross-rule interaction, not yet a confirmed runtime outcome. The meaning of “I will not X” is context-sensitive: sometimes it is a refusal, sometimes a release of a prior promise, and sometimes a new negative intention. The parser currently has no explicit polarity/target representation to distinguish those acts.
+
+Existing tests cover positive commitments, hedging, deadlines, uncheckable conditions, and explicit release phrases such as “I release my plan …”; the inspected tests do not cover “I will not …” as a negative commitment, its self-release, or a prior-commitment collision. Do not patch the regex by simply removing “I will not” from _RELEASE: that could break legitimate withdrawal language. First add test-only characterization for (a) no prior commitment, (b) a prior same-topic commitment, (c) a different-topic commitment, (d) “I will not” with and without an explicit deadline, and (e) explicit “I release …” controls. Assert parsed rows, release attribution, row IDs and state after a single scan.
+
+### 2. Composition-time state writes
+
+The api_chat source path stores the incoming user message before composition. In the admin/flag-enabled composition path, compassion.stance_for() calls _advance_level(), which persists the bounded compassion level; affect_carry.stance_for() calls update_and_carry(), which reads and writes the per-session carry. These are described in source comments as prompt-only stance/tone producers, but their calculation path also mutates persistent state while the reply is being prepared.
+
+This is not inherently wrong: both state updates are explicitly derived from the incoming user's words, and the design may intentionally treat receipt of a turn as the event. The unresolved semantic question is what constitutes a turn for those state transitions. The inspected api_chat route accepts prompt/is_probe/register fields and inserts a new user message per request; no request id/idempotency key was observed in the inspected route entry. A client retry or duplicate POST may therefore be treated as another turn. The likely effect differs by signal: repeated high distress can keep a level high, while repeated neutral turns can apply decay more than once. This is a hypothesis to test, not evidence that the actual client retries or that a production user experienced this.
+
+Discriminating tests: replay an identical request with and without a stable turn identifier; compare message rows, compassion_state and affect_carry after one request versus duplicate requests; inject model-generation failure after faculty updates and inspect whether state still advances; compare the intended rule “state changes on user-turn receipt” with “state changes on successfully accepted/committed turn”. Do not change the current semantics until the intended event boundary is established.
+
+### 3. Architectural extrapolation
+
+These examples support a broader research question: different NEX components independently infer speech acts from the same sentence, but their representations are not necessarily reconciled. The next useful research object is not a universal parser. It is a small, typed semantic event contract that can represent at least source utterance, speaker/authority, polarity, target, temporal scope, confidence/ambiguity, proposed interpretation, and whether the interpretation is allowed to cause state change. Each faculty can retain its own domain semantics; a shared event identity and explicit interpretation provenance would make their interactions inspectable without merging cognitive interpretation, capability validation, approval authority, execution and verification.
+
+This is a research proposal only, not a specification amendment. Mind Aspects remain interpretive; the Tibetan mind map remains descriptive and must not gate, score, block or veto actions.
+
+### 4. Evidence and boundaries
+
+Evidence level: source-inspected candidate interaction; test coverage inspected; no new reproducer executed against a checkout, no host observation, no runtime behaviour measured. The current exact-head documentation workflow passed. No production code, tests, schema, flags, prompt, threshold, authority, frozen specification, host state or roadmap phase changed. No defect classification, merge or Gate 0 advancement. Phase 0 remains active.
