@@ -2498,3 +2498,22 @@ Its downstream scheduler queues readiness but does not execute; the consequence 
 
 ---
 
+
+
+## 78. Current-main capability route ordering — learning pulse (29 November 2026)
+
+An independent re-read of `tool_caller.py`, `tools.py` and the relevant `gui/server.py::api_chat` sequence confirms the current narrow sentence-triggered capability path and its ordering. The full source trace, blob SHAs and contract breakdown are recorded in `research/SENTENCE_TO_TOOL_WIRE_TRACE_2026-11-28.md` §15.
+
+**Expected:** if the raw sentence is routed through ToolCaller, a recognised capability should be selected, receive bounded tool-specific arguments and return a ToolResult before the route decides whether to send a conversational response.
+
+**Observed:** this is the source sequence. ToolCaller returns a tool-name string, not a general typed operation. The registry exposes only `web_fetch`, `python_exec` and `beliefs_query`. The arithmetic path uses a restricted AST interpreter, not arbitrary Python execution. Successful results are appended to prompt context before the thin-belief gate. That gate counts tier-labelled belief rows rather than capability results, so a successful arithmetic call can precede a gap refusal and remain absent from the final `tool_used` response field. Draft PR #459's exact-head fixture characterizes this ordering; it does not establish host frequency or settle the intended evidence policy.
+
+**Trust boundary:** the current `build_tool_prompt()` emits the tool name and raw result output but drops `ToolResult.input`. For `web_fetch`, the fetched source URL is therefore lost from the tool block, and external content is not explicitly marked untrusted. PR #471 and route-level PR #474 are passing expected-failure characterizations, not repairs. A textual marker alone would not constitute an authorization boundary.
+
+**Delta / learning:** capability selection, argument construction, execution, evidence composition, chat grounding and response delivery are distinct stages today. The current registry is read-oriented plus local arithmetic; this audit does not demonstrate a mutating action executor. Do not overstate the issue, but do not treat the narrow tool path as a general operation schema or approval system.
+
+**Consequence:** future Sentence Code work must preserve a distinct typed operation and provenance contract, then separately establish capability validation and approval authority. Tool output must not be silently counted as belief evidence. Chat grounding must not be mistaken for execution approval. The Mind Map remains descriptive and Mind Aspects interpretive.
+
+**Next mode — STUDY:** continue locating the founder/user-confirmed Sentence Code through exact authoring/source references and its real producer/schema/consumer. Trigger: the current v5 path and historical adjacent repositories have been bounded without locating that canonical artifact. Do not invent a replacement or fuse fragments.
+
+**Governance:** documentation/research only. No runtime source, tests, flags, schema, database, tool allowlist, prompt policy, cognitive behaviour or action authority changed. Frozen S-01–S-25/M1.8, accepted C-1 through C-4, revised U-08, Master Roadmap, Phase 0/Gate 0 and the Phase 1 prohibition remain unchanged.
