@@ -483,3 +483,11 @@ FountainGenerator stores actual selected dynamic branch IDs for the main fire, b
 build_narrative() obtains events, T6 beliefs, branches, HOT observation, 24-hour aggregate and momentum through sequential helper calls and separate DB connections; it does not establish one atomic cross-source snapshot. The resulting self-narrative is a multi-window synthesis: recent fires with no fixed age cutoff, two-hour branch counts, 24-hour aggregate HOT statistics, latest T6/HOT rows with no explicit age cutoff, and momentum older than 30 minutes suppressed.
 
 Paused-state nuance: the main WorldModel retriever filters paused=0; Fountain-side T6/HOT reads do not. But Harmonizer's currently inspected use of pause is an intermediate resolution step; held tensions explicitly unpause, while retirement/synthesis resets paused=0. Do not label this a defect until other pause producers and interruption/recovery cases are traced. No changes or tests; Phase 0/Gate 0 unchanged.
+
+## 30. Momentum write versus core event commit boundary (29 November 2026)
+
+In the main voice-generated Fountain path, generator calls capture_momentum() first, then performs a second _stopping() check, then writes the sense_events internal.fountain record and the fountain_events record. capture_momentum() upserts dynamic.db momentum id=1. Shutdown arriving after that upsert but before the second check causes return None before either paired event write. Thus a cancelled/uncommitted fire can leave a durable momentum update. It may surface next fire only when NEX5_SELF_NARRATIVE is on, the row is younger than 30 minutes and build_narrative has substantive fires.
+
+Existing shutdown tests cover stops during voice generation/prompt assembly before momentum, not the post-momentum/pre-event seam. Momentum unit tests cover the singleton row's persistence, cap, expiry/resolution mechanics, not atomicity with event commit. G-101 is OPEN as a narrow source-level race pending deterministic characterization; no runtime reproduction or fix.
+
+The durable momentum row has no fountain_event_id; optional influence trace can link its write to the pending candidate when enabled, but the normal row does not carry a direct committed-event foreign key. This bounds post-hoc provenance. No code or test changes; Phase 0/Gate 0 unchanged.
