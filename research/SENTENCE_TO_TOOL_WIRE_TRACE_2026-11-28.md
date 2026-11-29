@@ -560,3 +560,15 @@ Empty comparison windows are intentionally scored 1.0 per PREDICTION_PROTOCOL §
 Consumers diverge: AffectState averages `surprise_flag=1` rows into arousal (factor 0.2); Global Workspace uses score>0.3 in last60s without flag check and admits empty unless NEX5_GW_SURPRISE_NONEMPTY=1; surprise_weighting chooses the latest event in last60s and linearly boosts confidence by .22*score without filtering flag/content/type; `life.surprise_loop` requires flag=1 and nonempty actual+predicted content (no run.py startup wiring found).
 
 Thus score .40 (below producer flag threshold .50) can be selected by GWT and produces confidence .788 (baseline .70 + .088), while not affecting AffectState/promotion. Empty 1.0 can affect GWT/confidence/mood but is excluded from promotion. G-107 OPEN: explicitly document intended per-consumer sensitivity; do not force common threshold without authority. No tests executed or runtime observed.
+
+## 40. Genius backfill and surprise into AffectState / active versus cut SocialPresence
+
+run.py constructs and starts AffectState every 300s, registers it and stores it in AppState. `gui/server.py::api_chat` injects its `format_for_prompt()` output into belief_text; that output is mood_label + valence, not arousal.
+
+AffectState._compute_valence_delta() (after at least one eligible tier>=5 confidence>0 belief) reads `genius_tags` WHERE tagged_at >= now-5400. With at least five rows it computes STRIKING rate, centres at 20%, clamps the nudge to [-1,1], multiplies by 0.30 and blends with confidence-weighted belief polarity. Hence G-99's 14d backfill-as-current-tagged_at can contaminate this 90m valence window, and G-98's multiple weights-version rows can count an event multiple times in the denominator. The resulting mood/valence is injected into ordinary chat. This is conditional source wiring; actual host row counts and effect unknown.
+
+AffectState separately consumes surprise_flag=1 events since its last tick and adds mean score * 0.2 to arousal. The ordinary chat formatter does not expose arousal. Fountain `_valence_reach()` consumes arousal only when NEX5_VALENCE_DRIVE=1 (default off); composed emotion prompt line requires NEX5_MOOD=1 (default off). Don't state default prompt/selection effects from arousal without those gates.
+
+SocialPresence class reads arousal and could render it in a summary, but current run.py explicitly says it was cut and sets `_social_presence=None`; AppState/chat prompt guard therefore leaves this route inactive in the current boot graph. Class/module/test presence is not runtime wiring.
+
+G-98/G-99 scope now includes AffectState's 90m Genius rate. No tests run, no host state observed, no code/flags changed.
