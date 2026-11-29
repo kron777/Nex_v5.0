@@ -31,6 +31,20 @@ With the normal fixed set of all thirteen kinds and unchanged weights, the first
 
 If a previous row contains older/different values, it will mean-revert toward the fixed mapping. Once aligned, the carried vector has no changing per-turn signal to preserve. This is a source-level adapter fact, not a claim about live runtime activation or user-visible model behaviour.
 
+## 3A. Persisted count and winner are not actual selected-prompt observations
+
+There is a second adapter boundary in the same call sequence:
+
+1. `_assemble_chat_blocks()` passes all thirteen ordered `(kind, text)` pairs into raw-salience construction.
+2. The raw-salience comprehension retains all kinds and ignores each text value: `{kind: _CHAT_BLOCK_SALIENCE.get(kind, 0.4) for kind, _ in ordered}`.
+3. `self_present.update()` is called before `select_within_budget()`. Its guard checks for a non-empty dictionary, not for any non-empty candidate text.
+4. `update()` computes and stores `winner_kind` from the full carried vector, then increments `turn_count`.
+5. Only afterwards does `select_within_budget()` ignore empty text and apply the budget/exemption rules to determine which text actually appears.
+
+Therefore, when the carry flags are enabled, a turn with thirteen empty strings can still increment the session's self-present `turn_count` and persist all thirteen fixed weights. With the full route's unchanged kind order and static values, `compassion` and `convo` tie at 0.90; the first-max rule makes `compassion` the stored `winner_kind`. That value is computed before checking whether the Compassion text exists or whether it fits a budget (it is exempt if present). It is not the actual selected prompt winner/set. The active selector uses the returned salience vector against non-empty text and does not read the stored `winner_kind`.
+
+The database field is therefore a **maximum-priority label for the raw vector**, not evidence that a block fired, was retained, entered the prompt, or influenced the model. The counter is an **assembler-update count**, not necessarily a count of meaningful faculty-present turns. This is source semantics; it does not establish that either flag is live on the host.
+
 ## 4. Precise classification
 
 - The pure `evolve()` algorithm is implemented and unit-tested against changing input vectors.
