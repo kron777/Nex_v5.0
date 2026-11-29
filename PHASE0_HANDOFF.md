@@ -547,3 +547,16 @@ INDEX §100 and portable NEX manual supplement 26 contain the trace.
 - No event-level deduplication/cooldown is present in the hook. Whether stable source/branch metadata is intended to count as corroborating evidence repeatedly remains UNKNOWN.
 
 Next: inventory actual adapter provenance values and assess repeated metadata matching before proposing any semantic change. Do not add payload/stream fields, cooldown, deduplication or alter thresholds without a located contract. No runtime, schema, flags, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
+
+## Stage-3 per-event corroboration fan-out — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md`.
+INDEX §101 and portable NEX manual supplement 27 contain the finding.
+
+- `run_pipeline()` calls the optional hook once per valenced branch with magnitude >= 0.001; Stage-3 applies a second >=0.6 threshold.
+- The callback contains no source-event ID. The same belief can match multiple branch-specific metadata token sets from one source row; the hook has no per-event/per-belief deduplication.
+- Draft PR #486 adds a deterministic fixture in which one source row yields at least three high-magnitude branch callbacks and the same synthetic belief ID is sent to a recording promoter three times.
+- Existing World Model tests independently verify that three real promoter calls can promote Tier 7 → Tier 6. This combined evidence gives a conditional possibility, not a production promotion or live occurrence; the fan-out fixture uses test doubles.
+- Latest test candidate `b6cbb133805578ada8787c757e16b2054c96b39a`; exact-head CI pending. Keep PR #486 draft.
+
+The intended unit of corroboration remains UNKNOWN: one call per branch/aspect versus one call per source event/belief. Do not add event IDs, deduplication or cooldown until the contract is located. No runtime, schema, flags, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
