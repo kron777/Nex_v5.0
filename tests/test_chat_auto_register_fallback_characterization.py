@@ -9,7 +9,6 @@ shared register helper and classifier stub both return Conversational.
 from __future__ import annotations
 
 import os
-import types
 
 
 _QUERY = "Quuxion zorbital fluminal?"
@@ -34,6 +33,10 @@ def test_no_register_auto_path_defaults_to_philosophical_and_bypasses_gap_gate(
     from voice.llm import VoiceClient
     from voice.registers import classify, default_register
     from theory_x.stage3_world_model.retrieval import BeliefRetriever
+    from theory_x.stage4_membrane import MembraneState
+    from theory_x.stage4_membrane.classifier import CLASSIFIER
+    from theory_x.stage4_membrane.router import QueryRouter
+    from theory_x.stage4_membrane.self_model import SelfModel
 
     init_all()
     paths = db_paths()
@@ -59,10 +62,20 @@ def test_no_register_auto_path_defaults_to_philosophical_and_bypasses_gap_gate(
         voice=VoiceClient(request_fn=deterministic_model),
         now_fn=lambda: 1_700_000_000,
     )
-    state.world_model = types.SimpleNamespace(
-        retriever=retriever,
-        get_disturbance=lambda: None,
+    # Use the real production Membrane/QueryRouter path. This synthetic query
+    # is OUTSIDE, so the router returns no register hint and the API's initial
+    # Philosophical fallback remains in force.
+    assert CLASSIFIER.classify_query(_QUERY).value == "OUTSIDE"
+    state.membrane = MembraneState(
+        classifier=CLASSIFIER,
+        self_model=SelfModel(readers["sense"], readers["beliefs"]),
+        router=QueryRouter(),
+        behavioural=None,
     )
+    state.world_model = type("WorldModelStub", (), {
+        "retriever": retriever,
+        "get_disturbance": staticmethod(lambda: None),
+    })()
     writers["conversations"].write(
         "INSERT INTO sessions (id, started_at, admin) VALUES (?, ?, 0)",
         ("auto-register-session", 1_700_000_000),
