@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §93 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. This documentation update has no new exact-head CI result.
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §94 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. This documentation update has no new exact-head CI result.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
