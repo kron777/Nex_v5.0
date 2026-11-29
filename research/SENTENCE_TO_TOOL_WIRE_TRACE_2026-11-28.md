@@ -673,3 +673,12 @@ Thus the classifier/opcode material is potentially useful as an interpretation v
 ### Live Membrane classifier is a retrieval-side classifier, not an operation schema
 
 `theory_x/stage4_membrane/classifier.py` is genuinely on the active chat path, via `MembraneState.route()` and `QueryRouter.route()`. It produces only `MembraneSide.INSIDE/OUTSIDE`; the router uses that to select self-model/inside-belief retrieval or ordinary world/outside-belief retrieval. This is not an opcode or operation compiler. Keep it distinct from `decryption/classifier.py` (post-probe output labels) and Stage-B `ToolCaller` (raw-prompt capability selection).
+
+
+## 31. Stage-7 problem filter and Stage-B source-provenance gap
+
+`theory_x/stage7_sustained/problem_classify.py` operates on stored open-problem title/description records. `is_template()` catches generated title shapes; `has_anchor()` delegates to `_has_anchor`; `is_real_question()` combines those checks. `ProblemMemory.select_for_injection()` uses this filter before resurfacing prior problem records. It is not a parser of the user's current sentence or a typed operation generator.
+
+At Stage B, `ToolResult` retains `input` and `output`. For successful `web_fetch`, `input` carries the target URL. `ToolCaller.build_tool_prompt()` includes only `tool_name` and `output`; the original URL is discarded and the fetched page is not explicitly framed as untrusted. The active chat route appends that wrapper to `belief_text`. `tests/test_tool_prompt_trust.py` constructs a hostile instruction-like page plus source URL and deliberately `xfail`s when provenance or an UNTRUSTED boundary is missing. Current source satisfies the xfail predicate. This is a source/test-characterized trust-boundary gap, not evidence of a successful prompt injection or model obedience.
+
+Transport guardrails remain: domain allowlist, HTTP(S) only, no URL credentials, redirects disabled, response byte/text bounds. These do not solve trust labelling at the model boundary. A future bounded repair can retain existing `ToolResult.input` as provenance and delimit fetched text as untrusted; no runtime change before Gate 0.
