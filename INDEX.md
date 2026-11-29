@@ -2878,3 +2878,28 @@ This is a file-to-database two-resource workflow with no atomic commit across bo
 **Disposition:** failure-path property, not an observed host failure or defect verdict. Do not move marker consumption, add a journal or change boot policy without a reviewed persistence contract.
 
 **Boundaries:** test-only characterization and documentation; no runtime, schema, flags, database, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §95 — Identity Block, identity_log and downtime witness are distinct continuity layers (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_IDENTITY_BLOCK_VS_DOWNTIME_WITNESS_CONTINUITY_2026-11-29.md`.
+
+The Identity Block is default-OFF when `NEX5_IDENTITY_BLOCK` is absent, but the tracked `nex_keepalive.sh` launch command explicitly sets `NEX5_IDENTITY_BLOCK=1`. The actual live process environment remains UNKNOWN until read-only host state is inspected.
+
+When enabled, its floor is one `source='identity'` authored claim, falling back to the boot-written `source='self_location'` commitment. Up to two extras from `identity`, `identity_loop` and `self_location` are selected by affinity; affinity controls extras, not whether the floor exists. The floor query does not use `self_downtime`.
+
+Fountain then has two other separate continuity contributions:
+1. The newest `identity_log` statement, read from the dynamic store and passed through the identity-ablation adapter.
+2. The newest `self_downtime` belief, read from the beliefs store and appended under `Before now, there was a gap:`.
+
+The downtime record therefore does not define who NEX is. It records that she was OFF and for how long. `affinity_loop.PROVENANCE_BASE` explicitly classifies `self_downtime` as `_WITNESSED` (0.45), observed about the self rather than authored.
+
+Existing `tests/test_identity_block.py` exercises OFF/ON behavior, guaranteed floor, affinity extras, self_location fallback and identity-ablation deferral in fixtures. These tests plus source establish the prompt-builder contract, not the effective flag state of a running host, model uptake or behavioral benefit.
+
+**Disposition:** three complementary, semantically distinct continuity layers. Preserve the distinction; do not merge downtime into the Identity Block or treat a witnessed event as an authored identity claim.
+
+**Next:** when host evidence is available, read effective flag values and capture one actual prompt composition read-only. No runtime change is selected.
+
+**Boundaries:** research/documentation only; no runtime, flag, schema, database, host state, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
