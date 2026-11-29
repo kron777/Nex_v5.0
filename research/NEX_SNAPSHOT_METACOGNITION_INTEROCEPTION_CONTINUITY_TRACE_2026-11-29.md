@@ -85,3 +85,29 @@ The bounded source trace found the per-fire capture calls in the generator and t
 5. Do not infer a consciousness, memory-quality or behavioural benefit from these data paths.
 
 **Boundaries:** no runtime source, tests, flags, schema, database, host state, mind map, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed. Phase 0 only.
+
+
+## Further call-site coverage — per-fire capture is conditional and not one row per event (29 November 2026)
+
+A second pass over the complete `theory_x/stage6_fountain/` Python inventory and its tracked launcher sharpens the capture claim:
+
+| Fountain event path | Event row written | Per-fire temporal-witness capture |
+|---|---:|---:|
+| Main successful LLM generation | Yes | Yes, after the event row and optional attachments, unless shutdown is observed |
+| Substrate-voice replay | Yes | The method calls capture, but only when `NEX5_RECONCILE != "1"` at the caller |
+| Quiescent/tick output | Yes | No; this branch returns before the main capture call |
+| Voice fallback | Yes | No; this branch returns before the main capture call |
+
+The tracked `nex_keepalive.sh` launch line sets `NEX5_RECONCILE=1`. Under that launcher configuration, the substrate-voice branch is bypassed, so its snapshot call is not reached. This is tracked configuration evidence, not confirmation of the current live host environment or any manual override.
+
+Accordingly, `substrate_snapshots` must not be described as a 1:1 ledger of every `fountain_events` row. The table schema enforces one snapshot per captured event ID, but some event-producing branches do not call the capture function. Existing design text about one snapshot per fire is broader than the current implementation path.
+
+The capture helper also constructs `recent_fires_ids` by subtracting 1..30 from the current auto-increment event ID. Its own comment calls this an approximation; it does not query the last 30 eligible fire rows. Treat this field as a nearby-ID estimate, not a verified list of recent generated fires.
+
+The scorer is exposed through `tools/snapshots.py` (`score-pending` and `backfill-coherence`). No automatic scoring invocation was found in the inspected `run.py`, `theory_x/stage6_fountain/`, `theory_x/snapshots/` and CLI path. This is a scoped call-site finding, not a repository-wide proof that no other caller exists.
+
+### Evidence and next probe
+
+The new PR #478 test adds one consumer-boundary assertion to the existing main LLM-generation integration test: it requires the exact `fountain_events.id` to have one matching temporal-witness row, with the expected hot branch and an unscored NULL retention tier. It is draft and exact-head CI is pending; no test pass is claimed.
+
+Next, separately characterize the no-snapshot boundaries for quiescent and voice-fallback event rows only if the governing intent requires those rows to have temporal-witness snapshots. Do not broaden capture to every event class by assumption. Determine whether substrate-voice capture is deliberately shadowed by `NEX5_RECONCILE=1` or merely retained as a dormant alternate path; runtime host values remain UNKNOWN.
