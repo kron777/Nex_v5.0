@@ -567,3 +567,46 @@ approval authorities. Keep representation, capability validation, approval,
 execution and independent verification separate.
 
 No runtime changes or tests were made in this research pass.
+
+======================================================================
+RESEARCH SUPPLEMENT 3 — 29 NOVEMBER 2026
+TOOL-OUTPUT PROVENANCE AND TRUST BOUNDARY
+======================================================================
+
+See INDEX.md §77 and:
+research/NEX_TOOL_OUTPUT_PROVENANCE_BOUNDARY_2026-11-29.md
+
+Current source trace:
+- web_fetch stores its resolved URL in ToolResult.input and page text in
+  ToolResult.output.
+- ToolCaller.build_tool_prompt() includes the tool name and raw output only.
+  It omits the source URL and has no explicit untrusted-data marker.
+- gui/server.py appends the wrapper to belief_text, then places that text
+  in the "Your interior right now" portion of VoiceRequest.prompt.
+- voice/llm.py sends req.prompt as the user-role message. The inspected GUI
+  call passes beliefs=None to the separate system-prompt input.
+- The build_tool_prompt() docstring calls this a "voice system prompt",
+  which is imprecise for the inspected chat route.
+
+tests/test_tool_prompt_trust.py contains an expected-failure detector using
+a URL and hostile-looking sample text. It xfails while source provenance or
+an UNTRUSTED boundary is absent. This test checks the wrapper only; it does
+not test the full GUI route or demonstrate model behaviour. No CI/test run
+was performed in this documentation pass.
+
+Source facts: the URL is dropped from the wrapper and the raw output is
+model-facing without an explicit untrusted delimiter. Inference only:
+retrieved text may influence the answer. No exploit was reproduced. The
+route selects tools once from the original raw user sentence, before the
+fetched output is appended; it does not rerun tool selection in that turn.
+
+Before any future operation-proposal path consumes retrieved content, its
+source must remain attributable and the body must remain untrusted data.
+It must not become an instruction, approval, capability grant or execution
+authority merely by entering prompt context.
+
+Next bounded research step: exercise the actual chat route with mocked tool
+output and inspect the VoiceClient payload, roles, source, delimiter and
+same-turn selector behaviour. This remains Phase 0 evidence work. No
+runtime, prompt, tool schema, flag, database, host state or authority was
+changed.
