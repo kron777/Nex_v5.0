@@ -636,3 +636,16 @@ INDEX §107 and portable NEX manual supplement 33 contain the evidence.
 - Latest test candidate head: `9a90afc471c983b4a06aea9a9bb75cea33c03553`; exact-head workflow is still running. Keep PR #486 draft.
 
 This is Phase 0 delivery/idempotency characterization, not a defect verdict. The intended delivery policy remains UNKNOWN. Do not add per-row acknowledgements, event IDs, deduplication, an outbox or cursor changes without authority. No runtime, schema, host or governance change. Gate 0 remains.
+
+## Repeated cursor checkpoint failures can exceed the nominal replay window — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §13.
+INDEX §108 and portable NEX manual supplement 34 contain the result.
+
+- `_sense_poll_loop()` resets `reads_since_save` after each attempt to call `_save_cursor()`, even when the helper caught a Writer error and failed to persist the cursor.
+- PR #486 adds a deterministic loop-level fixture with 100 rows and a patched successful pipeline. Cursor writes at IDs 50 and 100 both fail; the worker processes all 100, then abrupt exit prevents final save. Durable cursor remains 0.
+- A reliable restart reprocesses IDs 1–100 and saves cursor100. This uses test Readers/Writers and a minimal pipeline, not production data.
+- Therefore the nominal 49-row replay window is conditional on checkpoint write success. Repeated failures can let in-memory progress diverge across multiple poll batches; the source enforces no fixed bound in that condition.
+- Latest test candidate head: `973806db973fe8f49d32b21bc8f07b552f7ff476`; exact-head CI is pending. Keep PR #486 draft.
+
+This is a checkpoint durability weakness in the current best-effort cursor contract, not authorization to implement retries/backoff, acknowledgements, transactions or cadence changes. Intended delivery semantics remain UNKNOWN. No runtime, schema, host or governance changes. Gate 0 remains.
