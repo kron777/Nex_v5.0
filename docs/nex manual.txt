@@ -3090,3 +3090,6 @@ A new test-only control is present on PR #497: `tests/test_chat_auto_register_fa
 **Method lesson:** follow an empty UI value through browser serialization into the API fallback; inspect the historical reason for the choice; then seek counter-evidence from the same or adjacent generation path without collapsing different paths into one causal claim. A UI label is not proof of a classifier, and a helper's default is not proof that every caller uses it.
 
 See `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`. Phase 0 / Gate 0 only.
+
+
+**Membrane cross-check:** the real QueryRouter does not alter this default. Its OUTSIDE path returns `register_hint=None`; its INSIDE path returns `register_hint="philosophical"`. `api_chat()` applies a route hint only when the user did not explicitly select a register. Both sides therefore preserve the initial Philosophical fallback; AUTO is not being classified into Conversational or Analytical by the Membrane. The new PR #497 test exercises the real OUTSIDE route; the INSIDE return value is source-inspected and is also Philosophical. See the added cross-check in the research audit.
