@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`  
+**Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
