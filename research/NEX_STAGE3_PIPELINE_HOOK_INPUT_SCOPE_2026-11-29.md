@@ -144,7 +144,9 @@ The latest draft PR #486 adds two deterministic probes using the real A-F pipeli
 
 These paths establish a mixed delivery behavior:
 - abrupt exit before a successful cursor checkpoint can replay already-processed rows (normally up to 49 since the last successful checkpoint);
-- an internally caught pipeline failure can be acknowledged by cursor advancement and skipped, because the loop advances regardless of the result/hit count.
+- a caught Step-F Writer failure can leave a partial durable/in-memory prefix, then be acknowledged by cursor advancement and skipped: B/D/E event writes have committed, Bonsai attendance and Membrane accumulation have happened, F event write fails, and the post-F hook is not called.
+
+The real `substrate.Writer.write()` is synchronous. Each single-statement request is executed in its own `BEGIN IMMEDIATE` / `COMMIT` transaction; a failure rolls back that one statement, not the earlier B/D/E requests. The subsequent cursor write is another separate request/transaction. Thus this is not one atomic pipeline transaction. The PR #486 fixture asserts the exact committed prefix B/D/E, the failing F statement, the prior Bonsai/Membrane mutations, and absent hook.
 
 A failed cursor write is separately swallowed by `_save_cursor()`; its caller still resets `reads_since_save` to zero, so the source does not guarantee the 49-row bound when checkpoint writes themselves fail repeatedly. Actual host rates and failure frequency remain UNKNOWN.
 
