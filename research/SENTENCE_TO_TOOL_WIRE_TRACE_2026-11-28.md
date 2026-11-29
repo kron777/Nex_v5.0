@@ -682,3 +682,14 @@ Thus the classifier/opcode material is potentially useful as an interpretation v
 At Stage B, `ToolResult` retains `input` and `output`. For successful `web_fetch`, `input` carries the target URL. `ToolCaller.build_tool_prompt()` includes only `tool_name` and `output`; the original URL is discarded and the fetched page is not explicitly framed as untrusted. The active chat route appends that wrapper to `belief_text`. `tests/test_tool_prompt_trust.py` constructs a hostile instruction-like page plus source URL and deliberately `xfail`s when provenance or an UNTRUSTED boundary is missing. Current source satisfies the xfail predicate. This is a source/test-characterized trust-boundary gap, not evidence of a successful prompt injection or model obedience.
 
 Transport guardrails remain: domain allowlist, HTTP(S) only, no URL credentials, redirects disabled, response byte/text bounds. These do not solve trust labelling at the model boundary. A future bounded repair can retain existing `ToolResult.input` as provenance and delimit fetched text as untrusted; no runtime change before Gate 0.
+
+
+## 32. MIND_MAP is a tested descriptive index, not Sentence Code or an action gate
+
+Current main includes `mind_map/MIND_MAP.yaml` (SHA `80ebfc506830d297f328fb5ab715c71ccbcd6e85`). The metadata calls it a NEX5/Sentience aspect map sorted by ledger role, centred on one moment as a Cost-and-Trace Ledger entry. It has 30 substantive aspect/phenomenological entries and four structural/summary rows, organized across Prices, Writes, Readers, Consumers and Scope markers. The YAML explicitly says no node may gate, score, block or veto action.
+
+`mind_map/mind_map.py::check_descriptive_only()` validates the declaration, rejects action-authority fields, scans NEX runtime roots for `mind_map` imports and runtime reads of `MIND_MAP.yaml`, and allows external RDO to read it as evidence. Eight `tests/test_mind_map_policy.py` tests cover the current map, authority fields, forbidden runtime import/load and RDO evidence reading. CI runs `python mind_map/mind_map.py --check --verify` after the test baseline. This is an implemented policy boundary, not evidence the map controls runtime cognition.
+
+The map is an interpretive/descriptive index of aspects and ledger roles. It is not a sentence parser, typed operation schema, opcode grammar, capability envelope, approval contract or execution receipt. Keep it distinct from Mind Aspect source modules, Stage-4 Membrane query classification, Stage-B ToolCaller, and the decryption classifier. A previous local host snapshot reportedly lacked `mind_map/`; current remote main has it. Do not conflate those snapshots or infer host deployment from the remote tree.
+
+Canonical Sentence Code remains NOT LOCATED as a specific source/schema/producer/consumer. This is a boundary refinement, not a declaration that the artifact is absent.
