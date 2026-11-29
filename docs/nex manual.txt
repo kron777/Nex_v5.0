@@ -3016,3 +3016,45 @@ The Sentence-to-machine progress bar remains **20% (1 of 5)**. These
 supporting probes do not locate the canonical Sentence Code or complete
 the typed-operation, approval, execution, verification and end-to-end
 milestones. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 55 — 29 NOVEMBER 2026
+EVIDENCE HYGIENE: SUPERSEDED SEARCH CONCLUSIONS
+======================================================================
+
+A review of the supporting research note found an old, incomplete
+paragraph that still stated “no production caller” for
+`commitments.scan()`, followed later by the correction that a caller
+had been found. Although the later section explicitly superseded it,
+the earlier paragraph could still mislead a reader who stopped there.
+
+The research note now labels the first paragraph as a superseded initial
+observation and identifies the follow-up call-chain trace as the current
+conclusion. The evidence is:
+
+- `run.py:646-650` starts `SelfPredictionLoop` when
+  `NEX5_SELF_PRED=1`.
+- `self_prediction.py:1184-1194` calls
+  `commitments.scan()` from `SelfPredictionLoop.tick()` under
+  `commitments.enabled()`.
+- `nex_keepalive.sh:218-225` sets both `NEX5_SELF_PRED=1` and
+  `NEX5_COMMITMENTS=1`.
+
+This establishes a source-reachable path and launcher arming in the
+tracked snapshot, not proof that the loop is currently active on the
+user's host. The parser remains a NEX-authored `role == "nex"`
+statement parser, not a human sentence interpreter and not the
+canonical Sentence Code.
+
+**Method improvement:** when a new trace supersedes an earlier
+negative search, do not merely append a correction and leave the old
+claim unqualified. Mark the old result explicitly as superseded at the
+point of occurrence, state what the first search omitted, and point to
+the stronger trace. Search the manual, index, handoff and supporting
+research for stale formulations after any correction. Distinguish
+source reachability, launcher arming and live host observation.
+
+This is a documentation/evidence-quality correction only. No runtime
+code, specification, authority, environment setting or service state
+changed. Phase 0 / Gate 0 remains unchanged.
