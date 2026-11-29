@@ -12,7 +12,7 @@ import os
 import types
 
 
-_QUERY = "Tell me about quuxion zorbital fluminal."
+_QUERY = "Quuxion zorbital fluminal?"
 
 
 def test_no_register_auto_path_defaults_to_philosophical_and_bypasses_gap_gate(
