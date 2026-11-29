@@ -1,7 +1,7 @@
 # NEX Sentence Code artifact locator — 29 November 2026
 
 **Repository:** `kron777/Nex_v5.0`  
-**Evidence snapshot:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
+**Evidence snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`  
 **Purpose:** locate and distinguish the user's existing Sentence Code and Mind Aspect artifacts without recreating or re-specifying them.  
 **Scope:** source tree, selected architecture documents, current chat-faculty wire map and the bounded chat-to-tool path. No runtime, host, database, flag or policy change.
 
