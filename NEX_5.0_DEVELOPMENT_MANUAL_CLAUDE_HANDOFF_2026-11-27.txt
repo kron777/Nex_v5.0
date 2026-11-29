@@ -3192,7 +3192,7 @@ A new test-only probe in PR #486 injects two different Atom articles from the sa
 
 The fixture seeds a belief matching only the fixed endpoint/branch token set and a negative-control belief matching only article-specific payload words. Expected result: the metadata-matching belief receives two promoter calls; the payload-only control receives zero. This tests the current hook input boundary directly: the hook tokenizes provenance plus branch ID, not payload.
 
-The new test is committed at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c. **Exact-head CI has not yet been observed for this commit.** Do not claim a pass until it completes. No runtime or production state changed.
+The new test is committed at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c. **Exact-head workflow 46272255177 is in progress; no result is yet available.** Do not claim a pass until it completes. No runtime or production state changed.
 
 If it passes, the supported conclusion is limited to these controlled fixtures: the hook's match is driven by shared endpoint/branch metadata rather than article-specific text. This is not a defect verdict and does not define what should count as independent corroboration. That contract remains UNKNOWN. No payload plumbing, item IDs, deduplication, threshold or promoter changes are authorized. Phase 0 / Gate 0 remains.
 
