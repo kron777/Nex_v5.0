@@ -45,3 +45,105 @@ class TestConcurrentChatHistory(_ChatMemBase):
 if __name__ == "__main__":
     import unittest
     unittest.main()
+
+
+    def test_interleaved_http_turns_include_later_request_in_earlier_prompt(self):
+        import threading
+        from unittest.mock import patch
+
+        import gui.server as server_module
+
+        captured = []
+        capture_lock = threading.Lock()
+
+        def model_reply(_url, payload):
+            with capture_lock:
+                captured.append(payload)
+            return {"choices": [{"message": {"content": "fresh controlled reply"}}]}
+
+        self._build(model_reply)
+        os.environ["NEX5_CHAT_MEMORY"] = "1"
+        self._seed("S-HTTP-CONCURRENT", [])
+
+        client_a = self.app.test_client()
+        client_b = self.app.test_client()
+        for client in (client_a, client_b):
+            with client.session_transaction() as session:
+                session["admin"] = True
+                session["chat_session_id"] = "S-HTTP-CONCURRENT"
+
+        a_waiting_for_history = threading.Event()
+        b_user_row_committed = threading.Event()
+        original_history = server_module._recent_dialogue
+        conversation_writer = self.writers["conversations"]
+        original_write = conversation_writer.write
+
+        def hold_a_until_b_is_persisted(readers, session_id, current_prompt="", limit=3):
+            if current_prompt == "request A":
+                a_waiting_for_history.set()
+                if not b_user_row_committed.wait(timeout=10):
+                    raise AssertionError("request B user row was not committed")
+            return original_history(readers, session_id, current_prompt, limit)
+
+        def observe_user_insert(sql, params=()):
+            result = original_write(sql, params)
+            if ("INSERT INTO messages" in sql
+                    and len(params) > 1
+                    and params[1] == "request B"):
+                b_user_row_committed.set()
+            return result
+
+        responses = {}
+        errors = []
+
+        def post_turn(key, client, prompt):
+            try:
+                responses[key] = client.post("/api/chat", json={"prompt": prompt})
+            except BaseException as exc:
+                errors.append(exc)
+
+        thread_a = threading.Thread(
+            target=post_turn, args=("A", client_a, "request A"), daemon=True,
+        )
+        thread_b = threading.Thread(
+            target=post_turn, args=("B", client_b, "request B"), daemon=True,
+        )
+
+        with patch.object(conversation_writer, "write", side_effect=observe_user_insert), \
+             patch.object(server_module, "_recent_dialogue", side_effect=hold_a_until_b_is_persisted):
+            thread_a.start()
+            self.assertTrue(
+                a_waiting_for_history.wait(timeout=10),
+                "request A did not reach conversation-history assembly",
+            )
+            thread_b.start()
+            thread_a.join(timeout=20)
+            thread_b.join(timeout=20)
+
+        self.assertFalse(thread_a.is_alive(), "request A did not finish")
+        self.assertFalse(thread_b.is_alive(), "request B did not finish")
+        self.assertEqual(errors, [])
+        self.assertEqual(responses["A"].status_code, 200, responses["A"].get_data(as_text=True))
+        self.assertEqual(responses["B"].status_code, 200, responses["B"].get_data(as_text=True))
+
+        def user_prompt_for(prompt):
+            matches = [
+                message["content"]
+                for payload in captured
+                for message in payload.get("messages", [])
+                if message.get("role") == "user" and prompt in message.get("content", "")
+            ]
+            self.assertEqual(len(matches), 1, (prompt, len(matches)))
+            return matches[0]
+
+        a_prompt = user_prompt_for("request A")
+        b_prompt = user_prompt_for("request B")
+
+        # Once B is committed, A's current row is no longer the final row.
+        # The helper therefore treats both A and later B as prior conversation.
+        self.assertIn("Jon: request A", a_prompt)
+        self.assertIn("Jon: request B", a_prompt)
+
+        # B is the final row during its own history read and is removed correctly.
+        self.assertIn("Jon: request A", b_prompt)
+        self.assertNotIn("Jon: request B", b_prompt)
