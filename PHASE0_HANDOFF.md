@@ -383,3 +383,11 @@ Genius score rows have a downstream consumer: the persistent stage_self_narrativ
 Two SelfNarrative classes must remain distinct: the persistent conversations-DB class used by chat, and the optional stage_tom Fountain-prompt class behind NEX5_SELF_NARRATIVE=1. The latter builds narrative from recent fires/T6/branches/HOT/momentum and does not read the persistent narrative_log; its private write list is not consumed by get_narrative().
 
 No runtime code, DB, weights, environment flags or tests changed. Source inspection only; no test suite run. Continue with fixture-only characterization and verify the intended kill-switch contract before any fix. Phase 0/Gate 0 unchanged.
+
+### SelfNarrative registry/spec clarification — 29 November 2026
+
+NEX5_RUT_MIRROR_OFF is correctly registered in nex_config.KNOWN_FLAGS as str; NEX5_SELF_NARRATIVE is registered as bool. The G-97 concern is not a forgotten registry entry: Metacognition bypasses the guard in the active chat path.
+
+theory_x/SELF_NARRATIVE_SPEC.md remains explicitly DRAFT — awaiting Phase 26-build. It describes tick() as no-op and only two v1 write triggers, whereas current source includes rut checking and more trigger call sites. Its status has not been elevated; do not rewrite or treat it as authority. The test named test_tick_is_noop uses a fixture without eligible Genius rows and does not prove universal no-op behaviour.
+
+No spec or code changes. No tests executed. Preserve G-97/G-98 as above; continue with fixture design for the kill-switch and versioned scoring denominator. Phase 0/Gate 0 unchanged.
