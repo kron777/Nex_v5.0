@@ -562,6 +562,8 @@ def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
 
 def test_sense_poll_replays_uncheckpointed_rows_after_abrupt_exit():
     """49 processed rows replay when a worker exits before its 50-row cursor save."""
+    from unittest.mock import patch
+
     from theory_x.stage2_dynamic import _sense_poll_loop
     from theory_x.stage2_dynamic.pipeline import run_pipeline as real_run_pipeline
 
