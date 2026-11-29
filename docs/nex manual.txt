@@ -1,0 +1,479 @@
+NEX MANUAL
+AI DEVELOPER REFERENCE
+Repository companion edition — 29 November 2026
+
+PURPOSE
+This is a portable operating reference for any AI or human assisting with NEX research, development, testing, repository work, integration, documentation and handover. It is deliberately a manual, not a governing specification. It does not override Founder Sign-Off, the frozen specification, runtime truth or the roadmap. It is not permission to make changes.
+
+======================================================================
+0. READ THIS FIRST
+======================================================================
+
+Active repository: https://github.com/kron777/Nex_v5.0
+Current orientation/evidence index: INDEX.md
+Treat INDEX.md as an evidence index and orientation document, not as the authority that creates requirements.
+
+Governance hierarchy:
+1. Founder Sign-Off
+2. Frozen V2.1 Specification
+3. Runtime Truth
+4. Roadmap
+
+Do not reconstruct missing authority documents. If a document, sign-off, schema or reference cannot be located, record NOT LOCATED / UNKNOWN, including what was searched. Absence from one search is not proof of non-existence.
+
+The consolidated S-01–S-25 specification/register, including S-19, S-20 and M1.8, was explicitly frozen by the founder on 18 November 2026; C-1 through C-4 were accepted and U-08 revised. Treat that freeze as applying to the consolidated specification/register. Do not silently extend it to a separate proposal unless evidence establishes that.
+
+Current roadmap boundary: Phase 0 — Reality Audit & End-to-End Causal Trace. Do not begin Phase 1 behavioural experiments or fixes before Gate 0 is established by the governing process. RDO and Watcher are external engineering instruments, not NEX cognitive faculties.
+
+CORE RULES
+- Don't force the pattern. Discover it.
+- Don't automate assumptions. Automate validated knowledge.
+- Engineering, then allowing engineering to unfold.
+- OFT: not too much development, not too little development.
+- Build → Observe → Compare → Discover → Validate → Formalise → Automate.
+- One wire is never local: trace upstream, shared readers, alternate paths, lifecycle ownership and downstream effects.
+- Preserve UNKNOWN. A missing edge may be intentional.
+- A passing test is not proof of beneficial behaviour.
+- Do not claim consciousness or sentience.
+
+======================================================================
+1. THE DEVELOPMENT METHOD: RESEARCH–DEVELOP–OBSERVE
+======================================================================
+
+Operate three concurrent modes where safe:
+
+RESEARCH — understand the artifact before changing it.
+DEVELOP — make the smallest bounded change justified by authority and evidence.
+OBSERVE — measure what the change actually does at its real consumer boundary.
+
+Use the Cartographer, Scientist, Engineer and Gardener disciplines:
+
+CARTOGRAPHER
+Map structure, producers, consumers, callers, shared state, lifecycle ownership, data flow, control flow and authority boundaries. Map both present and absent connections. Mark evidence level on every important edge.
+
+SCIENTIST
+Form competing hypotheses. State what observation would falsify each one. Prefer a discriminating probe over a broad test that merely passes. Record negative, null, ambiguous and invalidated outcomes.
+
+ENGINEER
+Make the smallest reversible change permitted by governance. Establish invariants, preconditions, failure behaviour, rollback and tests before editing. Avoid unrelated cleanup and speculative abstractions.
+
+GARDENER
+Observe integration effects, remove accidental complexity only when justified, preserve useful restraint, and allow validated structures to mature. Do not prune something merely because it appears inactive; establish all consumers and intended semantics first.
+
+A safe bounded loop:
+1. Read the current governing constraints and INDEX.md.
+2. Verify repository, branch, commit, dirty state and active baseline.
+3. State one concrete question and its scope.
+4. Trace the relevant producer-to-consumer path, including alternate routes.
+5. Classify the gap and evidence.
+6. Form hypotheses and falsifiers.
+7. Choose the smallest safe probe or implementation.
+8. Test the real consumer boundary.
+9. Rescan changed code, all callers, shared readers and neighbouring subsystems.
+10. Compare expected and observed effects.
+11. Record what changed, what did not, what remains unknown and the next discriminating step.
+12. Update INDEX.md and required handover/backlog artifacts when evidence changes.
+
+Research and development may proceed concurrently when the implementation is already bounded and authorised. For example, while CI runs, study an adjacent contract that does not depend on the unverified result. Never report success before the result arrives.
+
+======================================================================
+2. WHEN TO STUDY AGAIN: ADAPTIVE RESEARCH TRIGGERS
+======================================================================
+
+Study again when any of these triggers occurs:
+- A test contradicts the current mental model.
+- A source comment, document and runtime path disagree.
+- A change has an unexpected effect outside its intended boundary.
+- A producer or consumer is discovered that was absent from the map.
+- A negative or missing edge may be deliberate but its purpose is unknown.
+- A lifecycle, concurrency, persistence or ordering assumption is unverified.
+- A test passes but does not observe the actual consumer.
+- A new merge, rebase or branch head changes the source being reasoned about.
+- A repeated defect suggests a shared invariant rather than a local bug.
+- An implementation is accumulating conditions, flags or special cases.
+- A proposed fix is based on analogy rather than the current contract.
+- Evidence is stale, incomplete or not independently reproducible.
+
+Before studying, ask:
+1. What changed in the evidence?
+2. Which assumption is now least secure?
+3. What is the smallest observation that could distinguish the competing explanations?
+4. What decision would that observation actually change?
+5. Is the information gain worth the cost and risk?
+
+Do not study endlessly. Return to development when the model is sufficiently precise for one bounded, authorised action. Return to observation after the action. Stop when the next step requires founder authority, missing access, or a decision that the evidence cannot settle.
+
+Meta-review after each material cycle:
+- How could this investigation have been simpler?
+- Which assumption did I carry too long?
+- Did I inspect the real consumer or only a helper?
+- Did I overlook shared state, time, ownership or alternate routes?
+- Did I test the negative path and failure path?
+- Did I preserve the unknown rather than filling it with a guess?
+- What should be automated now because it is validated?
+- What must remain manual because it is a judgement or authority decision?
+
+======================================================================
+3. MAP STRUCTURE, INFLUENCE AND AUTHORITY SEPARATELY
+======================================================================
+
+A structural map says what exists and connects.
+An influence map says what can affect what, and under which conditions.
+An authority map says who or what is allowed to decide, approve, execute or veto.
+
+Do not infer influence from structural proximity. Do not infer authority from influence. Do not infer runtime use from source presence.
+
+For each important edge, record:
+- producer and consumer;
+- data or event transferred;
+- call site / route / condition;
+- timing and ordering;
+- ownership and lifetime;
+- transformation or filtering;
+- error and retry behaviour;
+- evidence source and confidence;
+- what the edge does not establish.
+
+Study negative connections. A deliberate absence can be a safety boundary, a separation of concerns, a disabled feature, an unfinished integration or simply a locator gap. Do not automatically turn it into a defect.
+
+Useful gap classes:
+- LOCATOR: the artifact or source location is not yet found.
+- STRUCTURAL: the required component or edge is absent.
+- INFLUENCE: a component exists but does not affect the intended consumer.
+- AUTHORITY: decision rights are unclear or assigned to the wrong layer.
+- LIFECYCLE: ownership, startup, shutdown or restart semantics are unclear.
+- TEMPORAL: ordering, race, freshness or snapshot semantics are unclear.
+- PERSISTENCE: durability and recovery semantics are unclear.
+- OBSERVABILITY: the effect cannot be reliably observed.
+- CONTRACT: producer and consumer disagree on meaning or shape.
+- VALIDATION: tests do not discriminate success from failure.
+- BEHAVIOURAL: a claimed effect has not been demonstrated at the behaviour boundary.
+
+======================================================================
+4. NON-NEGOTIABLE NEX COGNITION / ACTION BOUNDARIES
+======================================================================
+
+Mind Aspects provide cognitive interpretation. The Tibetan mind map is descriptive only. No Mind Aspect may gate, score, block or veto an action merely because of its position in that map.
+
+Keep these layers distinct:
+1. Cognitive interpretation.
+2. Typed operation representation.
+3. Capability validation.
+4. Approval authority.
+5. Execution.
+6. Independent verification.
+7. Grounded reporting.
+
+A prompt contribution is not proof of control over an action selector. A descriptive map is not an authorization system. A thought-processing decision is not automatically a capability approval. A tool result is not independent verification of a real-world effect.
+
+Do not repurpose an existing cognitive or Stage Gate mechanism as action authorization without explicit governance, a reviewed contract and evidence.
+
+======================================================================
+5. CAUSAL TRACING: ONE WIRE IS NEVER LOCAL
+======================================================================
+
+For every proposed connection or fix:
+- Trace backward to the original source of the value/event.
+- Trace forward to every consumer, including indirect and conditional consumers.
+- Search all callers, readers, writers, subscriptions and alternate routes.
+- Inspect shared state, caches, queues, ledgers and persistence.
+- Establish lifecycle ownership and start/stop order.
+- Check timing, concurrency, snapshots and stale reads.
+- Identify whether the connection is already implemented, dead, dark, disabled or intentionally absent.
+- Inspect failure, retry, rollback and restart behaviour.
+- Prove that the change affects only the intended boundary.
+- Recheck adjacent subsystems after implementation.
+
+A local method can participate in a global invariant. A single write can invalidate a snapshot held by another consumer. A field can be populated yet never consumed. A consumer can exist but be gated off at runtime. A class can be instantiated without its result being used.
+
+Do not infer semantics from names. Read implementations, callers, tests and runtime evidence.
+
+======================================================================
+6. TIMING, OWNERSHIP, CONCURRENCY AND CONTINUITY
+======================================================================
+
+Treat time and ownership as first-class dimensions of architecture.
+
+Ask:
+- Who owns this object or task?
+- When is ownership published?
+- Can a producer run before its owner is visible?
+- What happens if startup partially fails?
+- What is the atomic unit of update?
+- Can a concurrent append be lost by a prune, decay or flush?
+- Are related reads from one consistent snapshot?
+- What does a flush promise: drain, copy, acknowledge, persist or feed back?
+- Does a logged event prove downstream processing or only receipt?
+- What survives process restart, session end and host reboot?
+
+Do not add locks reflexively. First understand snapshot, F-step, flush, ownership and performance contracts. Synchronization can prevent one race while introducing deadlocks, contention or changed semantics.
+
+Distinguish:
+- durable conversation history;
+- volatile per-session working memory;
+- affective or other carried state;
+- prompt context reconstructed from persisted records;
+- runtime state held only in memory.
+
+These are not interchangeable. Persistence alone does not prove useful continuity. Continuity requires a demonstrated chain of capture, retention, retrieval, interpretation and appropriate downstream use.
+
+======================================================================
+7. TESTING AND EVIDENCE DISCIPLINE
+======================================================================
+
+Use explicit evidence levels. Useful labels include:
+PROPOSED; DOCUMENTED; SOURCE-INSPECTED; IMPLEMENTED; TEST-VERIFIED; CI-VALIDATED AT EXACT HEAD; RUNTIME-OBSERVED; HOST-OBSERVED; CONSUMED; REPRODUCED; MEASURED; CAUSALLY CONNECTED; BEHAVIOURAL; VALIDATED; REPLICATED; UNKNOWN / NOT LOCATED.
+
+Do not promote one level into another:
+- Source trace is not runtime observation.
+- Passing test is not beneficial behavioural effect.
+- Prompt inclusion is not model uptake.
+- A model's self-report is not independent evidence.
+- CI success is not host behaviour.
+- A logged event is not necessarily successful downstream attendance.
+- An execution response is not independent verification.
+
+Tests should:
+- assert the actual consumer boundary, not only helper functions;
+- cover success, failure, empty, malformed, timeout and retry paths as relevant;
+- test ordering and concurrency where state is shared;
+- verify rollback and restart semantics;
+- reject ambiguous or duplicate representations where they can change meaning;
+- use deterministic reproductions for race conditions;
+- state exactly what the test does and does not prove.
+
+Record exact commit, command, environment, counts, skips, expected failures and workflow identity. Rerun or verify at the exact active head after rebase or merge. Historical test counts are historical, not current baselines.
+
+======================================================================
+8. INTEGRATION: ONE CONNECTION AT A TIME
+======================================================================
+
+Level A — individual connection: connect one producer to one intended consumer or one owner to one lifecycle. Test the edge and inspect unrelated consumers.
+
+Level B — subsystem integration: test connected components together under normal, boundary, failure, restart and concurrency conditions. Establish a new baseline.
+
+Level C — whole-system integration: after subsystem contracts stabilise, inspect boot ordering, global resources, cross-subsystem effects, observability and recovery.
+
+Do not jump from a unit test to a whole-system claim. Every new edge can create feedback, duplicate work, contention, authority confusion or a new failure route.
+
+After each change, rescan changed code and callers, search shared state and alternate routes, inspect tests/docs, check adjacent subsystem effects, and update evidence records.
+
+======================================================================
+9. CURRENT ARCHITECTURE LESSONS (REVALIDATE INDEX BEFORE ACTING)
+======================================================================
+
+This snapshot reflects research recorded around 29 November 2026. It is not guaranteed to remain current. Always fetch the latest INDEX.md and source before acting.
+
+STAGE-2 → BONSAI → FOUNTAIN → CARRIED CONTEXT
+A source trace and tests established a path from Stage-2 attention through Bonsai state into Fountain prompt framing and branch-labelled carry context. A full mocked generation test established that a selected branch is recorded, persisted with momentum and can appear in a later self-narrative prompt. PR #465 merged as 5d25453457308255ad17c003df0c4ffbe56b7d52; exact-main replay recorded 3,078 passed, 7 skipped and 86 subtests.
+
+Timing matters:
+- Global Workspace framing occurs before current model generation and can contribute to the current prompt.
+- _weighted_branch_pick() occurs after generation; it labels the completed fire and seeds later carry. It does not select the sentence already generated.
+- Workspace framing and carried self-narrative are separate prompt contributions.
+- internal.fountain telemetry is intentionally assigned zero Stage-2 attention magnitude. Do not repair this negative feedback edge without authority and evidence.
+
+BONSAI / MEMBRANE CONCURRENCY
+INDEX §73 recorded four deterministic, test-reproduced lost-update interleavings:
+- prune-after-successful-attend;
+- Membrane decay dropping a concurrent append;
+- Membrane flush dropping a concurrent append;
+- Bonsai decay overwriting concurrent attendance.
+
+The characterized runtime methods were not changed. Snapshot consistency is a separate question. Study snapshot, F-step and flush contracts before selecting synchronization. Do not add a lock merely because one is absent.
+
+A documentation/source mismatch was recorded: Stage-2 Membrane documentation says flush feedback is fed back through the pipeline, while the inspected worker logs the returned batch length and discards entries. Intended contract and authority were not established. Do not invent a feedback loop.
+
+F-step: a logged event proves a processed/logged sensory event, not necessarily successful Bonsai attendance.
+
+SENTENCE-TO-TOOL PATH
+A traced chat path:
+human sentence → POST /api/chat → ToolCaller.should_use_tool(prompt) → argument extraction → ToolRegistry.execute() → build_tool_prompt() → belief/voice prompt context.
+
+Bounded capabilities observed:
+- python_exec is a historical name for restricted arithmetic parsing and AST allowlist interpretation, not arbitrary Python execution;
+- beliefs_query is bounded retrieval from NEX's belief store;
+- web_fetch is restricted retrieval requiring an explicit URL or supported CoinGecko pattern, not general web search or arbitrary network action.
+
+The selector is heuristic and reads the raw human prompt. Thirteen chat-faculty blocks contribute interpretation/context to voice prompt assembly, but inspected source did not pass those faculty outputs into ToolCaller. The paths converge in final prompt context but did not establish a shared typed operation representation.
+
+The chat route was observed to automatically execute supported matches without a separate approval step. Current tools are narrow calculation/read/retrieval tools. Do not add state-changing capabilities to this public route without separately designed authentication, authorization, approval and verification.
+
+The canonical source/schema for the user's existing Sentence Code was not pinned in the earlier §74 trace. This was a locator gap, NOT proof of absence. The later INDEX may have advanced this investigation: re-read it before treating this as open. Do not create a substitute or confuse Sentence Code with RDO Recursive Extrapolator, historical Sentience 5.5 prototypes, old translation maps, SENTIENCE_PROGRAM.md or SENTIENCE_SYNTHESIS.md.
+
+MEMORY / CONTINUITY PATHWAYS
+Source inspection distinguished durable conversation history, volatile per-session Working Memory populated from focal beliefs and conditionally injected into prompts, and affective carry/compassion state. These are not interchangeable.
+
+Working Memory comments called the feed log-only, while later code could inject active contents into the voice prompt under conversational-register and belief-count conditions. Treat this as a characterization/documentation mismatch pending complete caller, test and runtime evidence.
+
+A ConversationMemory object was instantiated, but a live consumer was not established in that inspection. The GUI also had direct recent-dialogue retrieval. Do not assume duplicate classes are interchangeable or remove one before complete caller search.
+
+OTHER DEVELOPMENT PATTERNS
+Recent work highlighted:
+- startup rollback inside a builder differs from boot-level ownership by AppState;
+- lifecycle ownership must be published before producer start;
+- exact-head validation matters after rebases;
+- append-only ledgers need prospective-event replay validation, durability and safe path handling;
+- reading related ledger state in separate calls can create inconsistent snapshots;
+- duplicate JSON keys can silently change meaning unless rejected;
+- tests should assert the real consumer boundary, not only helpers.
+
+Treat these as patterns to investigate, not universal fixes to copy.
+
+======================================================================
+10. THE LONGER-TERM TARGET: HUMAN SENTENCE + MACHINE OPERATION
+======================================================================
+
+The user's stated goal is to synthesize a human sentence with machine code. The current bounded tool path is a foundation, not completion.
+
+Conceptual chain to investigate:
+HUMAN SENTENCE
+→ COGNITIVE INTERPRETATION (Mind Aspects)
+→ EXISTING SENTENCE CODE / TYPED REPRESENTATION
+→ CAPABILITY VALIDATION
+→ APPROVAL WHERE REQUIRED
+→ EXECUTION
+→ INDEPENDENT VERIFICATION
+→ GROUNDED NATURAL-LANGUAGE REPORT
+
+Keep every interface separate.
+
+A future representation may need stable operation identity, schema version, provenance, typed arguments, capability and side-effect class, preconditions, expected postconditions, idempotency, timeout semantics, approval provenance, execution result and independent verification evidence. This is a research checklist, not permission to create or replace the existing Sentence Code. Locate and understand the canonical existing representation first; extend only through an approved, evidence-backed proposal.
+
+======================================================================
+11. REPOSITORY WORKFLOW FOR ANY AI
+======================================================================
+
+At session start:
+1. Verify repository URL, working directory, branch, commit, status and dirty files.
+2. Fetch current default/main branch; do not rely on an old snapshot.
+3. Read INDEX.md and governing documents.
+4. Read current handover and relevant research notes.
+5. Inspect open PRs, recent merges and exact-head CI.
+6. Identify whether the task is research, tests, docs, bounded code or host observation.
+7. State what is verified, inferred and unknown.
+
+Before code changes:
+- confirm governance permits the change;
+- establish current baseline and exact revision;
+- identify all callers and consumers;
+- state invariant, hypotheses, falsifiers, test plan and rollback;
+- make the smallest isolated change on a branch;
+- do not bundle unrelated cleanup.
+
+After changes:
+- run focused tests and required baseline checks;
+- inspect diff and all changed callers/consumers;
+- rescan adjacent code for side effects;
+- review exact-head CI;
+- record exact commits, PRs and workflows;
+- update INDEX.md and handover evidence when changed;
+- keep the plain-text Claude handover mirror byte-for-byte synchronized with INDEX.md when that mirror is the agreed deliverable;
+- update verified defect backlog and PHASE0_HANDOFF if affected;
+- do not report merge or deployment unless confirmed.
+
+Host state is separate from repository and CI evidence. Services, flags, environment overrides, model backend, hardware and running processes require authorised observation. Never infer that a service is running because a launcher says it should be.
+
+Prefer automation for repeatable inspection, baseline checks and evidence capture. Avoid asking the user to paste huge terminal output. Ask for intervention only when a real approval, unavailable host action, credential or founder decision is required.
+
+If repository write access is unavailable, say so and provide a patch or portable artifact. Never pretend a repository change occurred.
+
+======================================================================
+12. DOCUMENTATION AND HANDOVER
+======================================================================
+
+INDEX.md is the active repository orientation/evidence index, not the governing authority. Keep it current with source-bounded implementation status, exact main/PR/CI evidence, host/runtime unknowns, research–develop–observe findings, negative connections, defects and next discriminating probes.
+
+The plain-text Claude handover mirror, when required, must be byte-for-byte synchronized with INDEX.md. Verify mechanically.
+
+Manuals orient and instruct; they do not quietly become specifications. Updating a manual does not authorize code changes or change roadmap status.
+
+For each new finding, record date, source revision and paths, evidence class, what it proves and does not prove, unresolved questions and what was not changed.
+
+Do not reconstruct missing documents. Use NOT LOCATED / UNKNOWN and preserve the search scope.
+
+AI systems are instruments, not authorities. Use multiple AIs for independent reading, alternative hypotheses, adversarial review, test design and documentation consistency. Do not treat AI consensus as proof. Ask reviewers for disconfirming evidence; verify all claims against source and runtime evidence. Preserve unresolved disagreement and founder authority.
+
+Every AI handover should include exact repository/branch/commit, task/scope, governing constraints, inspected files/symbols, evidence and tests, hypotheses, unresolved unknowns, next bounded action and actions explicitly not taken.
+
+======================================================================
+13. PRIORITY RESEARCH QUESTIONS — REVALIDATE BEFORE ACTING
+======================================================================
+
+1. Locate and trace the canonical existing Sentence Code and its consumers; do not recreate it.
+2. Trace each Mind Aspect output to actual consumers; preserve the distinction between interpretation and the descriptive 30-node map.
+3. Compare the existing representation with ToolCaller/ToolRegistry without collapsing interpretation, validation, approval, execution and verification.
+4. Reconcile Working Memory comments with prompt injection; inspect tests, flags, session boundaries and runtime evidence.
+5. Establish whether ConversationMemory has a live consumer or duplicates direct GUI dialogue retrieval; do not remove before complete caller search.
+6. Study Bonsai/Membrane snapshot contract, F-step meaning and flush feedback mismatch before selecting synchronization or feedback changes.
+7. Where authorised, establish actual host flags, services and runtime prompt receipt.
+8. After each bounded connection, inspect neighbouring and downstream consumers.
+
+These are research questions, not automatically approved implementation tasks. Prioritise by consequence, information gain, reversibility, dependencies and cost.
+
+======================================================================
+14. STOP CONDITIONS AND NON-GOALS
+======================================================================
+
+Stop or redirect when:
+- the next action crosses an unapproved governance boundary;
+- source/runtime evidence is insufficient for a consequential change;
+- the test cannot discriminate success from failure;
+- a proposed mechanism duplicates existing capability;
+- information gain is lower than cost/risk;
+- the next step requires unavailable host access or founder decision;
+- the work is becoming an unbounded redesign;
+- the change cannot be isolated or rolled back;
+- support consists only of an AI explanation, class name, diagram or self-report.
+
+Do not maximise the number of faculties, nodes, agents, loops or connections. Do not equate activity with capability, prompt inclusion with behavioural influence, persistence with useful continuity, source presence with runtime activation, or CI success with host behaviour. Do not treat every missing edge as a defect. Do not make consciousness claims. Do not make action-authority decisions based on a Mind Aspect or map position.
+
+======================================================================
+15. STANDARD WORK REPORT
+======================================================================
+
+For every material session report:
+TITLE / DATE
+REPOSITORY / BRANCH / COMMIT
+GOVERNANCE CHECK
+QUESTION AND SCOPE
+SOURCE PATHS / SYMBOLS INSPECTED
+STRUCTURE / INFLUENCE / AUTHORITY TRACE
+GAP CLASS
+HYPOTHESES AND FALSIFIERS
+TESTS / CI / HOST EVIDENCE
+EXACT RESULTS AND COUNTS
+WHAT THIS PROVES
+WHAT THIS DOES NOT PROVE
+CHANGES MADE (OR EXPLICITLY NONE)
+SIDE EFFECTS / ADJACENT PATHS RESCANNED
+UNKNOWN / NOT LOCATED
+NEXT MODE: STUDY / DEVELOP / OBSERVE
+NEXT BOUNDED ACTION
+BOUNDARIES PRESERVED
+
+Never omit “what this does not prove” for important claims.
+
+======================================================================
+16. FINAL OPERATING PRINCIPLES
+======================================================================
+
+Discover before duplicating.
+Trace every obligation.
+Separate fact from inference.
+Develop relationships, not just modules.
+Sequence by constraints first.
+Prefer small verified increments.
+Preserve the unknown.
+Keep engineering instruments external.
+Measure effects at the destination.
+Study again when evidence says the model is stale.
+Do not automate assumptions.
+Automate validated knowledge.
+Do not force the pattern. Discover it.
+Build, observe, compare, discover, validate, formalise, then automate.
+Let engineering unfold without surrendering governance, safety or evidence.
+
+NEX should earn every claimed capability through demonstrated behaviour, not declarations about what it has become.
+
+END OF NEX MANUAL
