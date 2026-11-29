@@ -493,3 +493,9 @@ Correction: SocialPresence is NOT active in current run.py. The code explicitly 
 `tests/test_affect_state.py` proves mocked flagged surprise rows raise arousal and no row/no reader does not; it has no `actual_content=NULL` database case. It contains no Genius valence (`genius_tags` / `genius_nudge`) test. `format_for_prompt` tests prove only mood+valence, not arousal.
 
 run.py starts GeniusTagger before AffectState, both with immediate background first ticks, but there is no join/barrier that guarantees backfill completes before AffectState's first query. First-tick consumption is therefore a race; later 300s ticks may see the backfill. Tests don't exercise startup scheduling. No tests run or source changed.
+
+### NEX5_EXPECT_MOOD dual-effect / pre-registration blocker — G-108 (29 November 2026)
+
+`mood_on()` is used twice: in `_compute_valence_delta()` it immediately changes the baseline belief sample from all `tier>=5/confidence>0` to only `source_kind IN (authored,self,seeded)`; in `_background_tick()` it separately gates the capped expectation mood_nudge on `mood_eligible()`. Thus NEX5_EXPECT_MOOD is a dual-effect switch. The Nov7 pre-registration says ON/OFF are identical until the first negative admitted event opens the gate, but the source-kind filter is active before that gate and may change valence immediately when the sample has external/read beliefs with different polarity.
+
+The source filter already existed in the Oct27 snapshot before the Nov7 pre-registration. tests/test_affect_state.py has no flag/source_kind/own_only test. G-108 OPEN and blocks arming until the treatment is properly specified. Decide whether the own-only restriction is part of the treatment and pre-register/source-control it explicitly. Do not silently alter the pre-registration or set the flag. No code/flag changes.
