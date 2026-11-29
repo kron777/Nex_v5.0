@@ -2899,3 +2899,47 @@ The momentum table is a single mutable id=1 row with no fountain_event_id foreig
 **Disposition:** G-101 remains OPEN characterization. Add a deterministic seam test that blocks immediately after momentum persistence, sets stop, and asserts the agreed outcome for momentum and the core event pair. Decide whether momentum is provisional staging or committed continuity state. Do not alter write order or add a second event store before Gate 0.
 
 **Evidence boundary:** current-main source/test inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; tests not executed. No live process, feature flag, database or cancellation race observed. No code/schema/flag changes. Phase 0/Gate 0 unchanged.
+
+## 94. Genius scores have a direct Fountain prompt consumer (29 November 2026)
+
+Correction/extension to §§87–90: Genius is not merely a dashboard/rut/narrative observability source. FountainGenerator has a direct prompt consumer, `_build_recent_striking_block()`, called from `_build_prompt()` unless `NEX5_GENIUS_PROMPT_OFF == "1"`. The flag is registered as a string; unset/other values leave this consumer enabled in source.
+
+### Direct recent-STRIKING prompt block
+
+- Reads `conversations.db.genius_tags` where class is `STRIKING`, `tagged_at` is within the previous 24 hours and older than five minutes; orders by score descending, initially up to 200 rows.
+- Fetches matching `dynamic.db.fountain_events.thought` text and rejects missing/short text (<=10 characters).
+- Greedily deduplicates first-sentence 5-gram overlap at Jaccard >=0.5, keeps up to ten, optionally applies the topic gate when `NEX5_CARRY_TOPIC_GATE=1`, samples up to two, then removes current groove-alert and static chronic-groove matches.
+- If anything survives, appends the explicit prompt block `Recent voice of yours that landed as itself:` and the selected fire texts.
+
+This is a real source-to-prompt edge: Genius tag → recent STRIKING selector → Fountain prompt text → next model generation. The stated design intent is an anti-template counterweight. It does not grant an action capability or approval authority.
+
+### Two more score consumers / their activation
+
+- A separate Layer-3 `CONTINUITY` prompt block reads the globally highest-scoring `genius_tags` rows when constructor setting `NEX5_CONTINUITY_N > 0`. It has no class/time/version filter in the visible query. Its constructor default is `0`, so this second prompt path is off unless configured. `NEX5_CONTINUITY_N` is registered as a string flag.
+- The previously mapped persistent SelfNarrative rut-detector path reads recent Genius rows and may write to narrative_log; separate from both Fountain blocks.
+
+### G-99 and G-98 interactions
+
+The 14-day first backfill writes current scoring time into `tagged_at`. Therefore the direct 24-hour prompt consumer can treat historical event text from the backfill as recent scored material, after its five-minute exclusion. This is not merely a rut-detector concern. The intended meaning of “recent” (event time or evaluation time) remains UNKNOWN.
+
+The direct selector also has no weights_version restriction or per-event grouping before its LIMIT 200. If one fountain event has rows under multiple versions, duplicate IDs can occupy multiple query slots. The subsequent thought de-duplication may remove duplicate text, but only after those rows have already consumed candidate capacity; distinct candidates below the limit can be crowded out. This extends G-98 from rut-denominator risk to candidate-pool diversity risk. No live duplicate distribution has been inspected.
+
+### Test boundary
+
+Inspected `tests/test_genius_tagger.py`, `tests/test_genius_tagger_shutdown.py`, `tests/test_fountain.py` and `tests/test_signal_rut.py`: they cover tagger scoring/writes/shutdown and other Fountain paths, but no targeted test was found for `_build_recent_striking_block()`'s query/window/version handling or the actual appended prompt block. The direct consumer is source-verified; test-verified integration is not established.
+
+**Evidence boundary:** current-main source at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. No tests run, no host flags/DB inspected, no generated model output observed. No code/runtime/flag changes. Phase 0/Gate 0 unchanged.
+
+## 95. HOT observer: retrieval/activation versus textual prompt inclusion (29 November 2026)
+
+`_retrieve_context_beliefs()` selects one `hot_observer` belief from a 72-hour pool, randomly ordered and near-duplicate filtered. It appends the selected record to its result, after which `_build_prompt()` calls `bump_activation()` and records use/diagnostic retrieval history for every selected belief.
+
+However, the prompt renderer then partitions `context_beliefs` into `_OWN_CONTENT_SOURCES` and `_SEED_SOURCES`. `hot_observer` belongs to neither tuple. The default `own_sense` block renders only `precipitated_from_sense`; the optional `NEX5_OWN_CONTENT_RENDER` block renders only distilled members of `_OWN_CONTENT_SOURCES`, explicitly excluding `precipitated_from_sense` and therefore also excluding `hot_observer`. No dedicated HOT text block or `retrieval_manifest` slot is written for the selected hot_observer row in this path. So the dedicated selection currently establishes retrieval + activation, not direct text injection into this prompt.
+
+There is a separate textual route: the optional stage_tom SelfNarrative's `_recent_hot()` reads the latest `source='hot_observer'` belief where `tier < 8` and, when `NEX5_SELF_NARRATIVE=1` and at least one substantive fire exists, `build_narrative()` inserts it as `What I most recently noticed about myself:`. The same HOT record may therefore influence the Fountain prompt through this separate narrative builder, but not because the dedicated retrieval slot renders its selected row.
+
+The comment on the dedicated retrieval slot says the meta-beliefs "actually reach the prompt". Against the current renderer, that statement is at least incomplete: prompt text inclusion depends on the separate SelfNarrative flag/read path. The retrieval diagnostic `/tmp/nex5_retrieval_history.log` records the selected HOT row, but it is not a durable prompt manifest. The persistent `fountain_retrieval_log` is populated from `retrieval_manifest`, and the HOT selection is not entered there.
+
+**G-102 — OPEN / source-comment and observability contract mismatch:** clarify whether the dedicated HOT slot is intended only to refresh activation/erosion statistics or also to render its selected content. If textual inclusion is intended, define its prompt slot and manifest semantics before altering code. If activation-only is intended, correct the stale comment and preserve the separate narrative route. Tests inspected do not explicitly assert that a selected HOT slot appears (or does not appear) in prompt text. No behaviour change proposed.
+
+**Evidence boundary:** source inspection at current-main snapshot above; tests inspected, not executed. The separate SelfNarrative test proves other prompt components (branch/momentum), not HOT text inclusion. No flags/runtime/DB state observed. Phase 0/Gate 0 unchanged.
