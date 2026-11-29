@@ -63,3 +63,12 @@ A third characterization now links the surprise event to that consumer through t
 - The test clears `belief_edges` only inside the disposable test database so the comparison isolates the documented keyword-overlap × confidence path; it does not touch any live database.
 
 **What this adds:** source + isolated test evidence that the global latest-surprise signal can change retrieval ordering for a belief about an unrelated topic. It demonstrates a real downstream substrate-ranking effect under the controlled fixture; it does not demonstrate that the changed ranking reaches a live chat/Fountain prompt or changes model output, and it does not establish production frequency or intended policy.
+
+## Source continuation into the chat prompt — not yet an integrated test
+
+The retrieval result has a source-reachable user-facing consumer:
+- `theory_x/stage4_membrane/router.py::QueryRouter._inside_route()` calls `belief_retriever.retrieve(..., limit=5, side_filter="INSIDE")`; `_outside_route()` calls it with `limit=8`. Both format the returned rows with `format_beliefs_for_prompt()`.
+- `gui/server.py` passes `state.world_model.retriever` into `state.membrane.route(query=prompt, ...)` and copies `route_result["belief_text"]` into the chat's `belief_text`.
+- The INSIDE voice-prompt builder places `belief_text` under “Your interior right now” in the `voice_prompt` sent to `state.voice.speak(VoiceRequest(...))`.
+
+Thus the source path is: surprise event → confidence assignment at T6 belief insertion → confidence-weighted retrieval ranking → membrane formatting → chat prompt assembly. The new test verifies the first three stages in temporary DBs; this source trace verifies the subsequent production call chain. There is **not yet one integrated test** that injects a surprise, makes an actual `/api/chat` request and asserts the selected belief in the captured `VoiceRequest`. No claim is made about a live host turn or LLM uptake.
