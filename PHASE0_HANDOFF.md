@@ -735,3 +735,12 @@ Two Phase 0 test-only PRs have completed exact-head validation:
 Both remain draft/unmerged. These results validate test fixtures and source-call characterization only. They do not establish intended corroboration policy, live snapshot freshness, retry policy or final-write guarantees. No runtime, schema, host, flag, frozen-specification, roadmap or Gate 0 change.
 
 PR #476's first exact-head workflow `46272769048` completed with the baseline passing (3,079 passed, 7 skipped, 5 xfailed, 86 subtests) but the final mind-map verifier failed because the new INDEX prose literally named a factor whose map entry uses a broad absence grep. The prose has been made descriptive rather than identifier-literal; rerun the updated documentation head before calling PR #476 validated.
+
+
+## SelfMindView / Metacognition attention-history contract — 29 November 2026
+
+A source trace found a mismatch in the real historical continuity path. SelfMindView stores `current_themes_json` in `self_mind_snapshots`; Metacognition's attention-groove detector reads that field; but `SelfMindView.aspect_history("attention")` omits it from its SELECT projection. The consumer silently defaults missing data to an empty list, so recurring-theme overlap cannot reach its threshold through the real reader. The uncertainty projection includes the field its consumer uses.
+
+The same SelfMindView object has two distinct consumers: the chat route calls `current_summary()` for a live database projection, while Metacognition reads periodic persisted snapshots. SelfMindView's “intentions” are internal open-problem/drive state, not user-sentence parsing or Sentence Code.
+
+Draft test-only PR #488 (head `8eec7b7fb9ce23bc100c8095bb41b6886bf87623`) characterizes the reader/consumer mismatch and demonstrates the detector condition when the required field is supplied. Exact-head workflow `46273829269` is still running; no pass is claimed. No runtime change or remediation selected. See INDEX §117 and manual supplement 43.
