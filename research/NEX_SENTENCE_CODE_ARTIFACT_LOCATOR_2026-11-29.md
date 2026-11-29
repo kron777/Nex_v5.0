@@ -14,7 +14,7 @@
 
 ### Map metadata discrepancy
 
-The map's `meta.policy.source` text lists only `file | absent | composite`, while `mind_map/mind_map.py` defines `SOURCE_KINDS = (\"file\", \"absent\", \"composite\", \"inferred\")` and the current map uses `inferred` for `p7_valence` and `p12_selfreport`. The validator accepts those values; the prose legend is stale. This is a documentation mismatch, not a runtime or action-authority defect. Record as G-94; no change made in this locator pass.
+The map's `meta.policy.source` text lists only `file | absent | composite`, while `mind_map/mind_map.py` defines `SOURCE_KINDS = (\"file\", \"absent\", \"composite\", \"inferred\")` and the current map uses `inferred` for `p7_valence` and `p12_selfreport`. The validator accepts those values; the prose legend was stale. G-94 was corrected by PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743`; the legend now lists `inferred`, and a policy test keeps it aligned. Exact-head workflow `46230924363` passed 3,079 tests, 7 skipped, 4 xfailed and 86 subtests.
 
 ## 2. The Sentence Code locator gap
 
@@ -70,3 +70,8 @@ The RDO Recursive Extrapolator must remain separate: it expands already structur
 This is a repository-source locator, not runtime certification. No live host flags, service state, database contents, model prompt receipt or behavioural effect was inspected here. The old translation map may be historically useful but is not current authority. Missing authority remains UNKNOWN until located; do not reconstruct it.
 
 No frozen S-01–S-25/M1.8 content, accepted C-1 through C-4, revised U-08, Master Roadmap, Phase 0/Gate 0 boundary or Founder Sign-Off was changed. Phase 1 remains unauthorized.
+
+
+### Missing doctrine references and p13_finitude marker
+
+The current map check still warns that meta.doctrine cites VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, neither of which appears in the current repository tree. A Library title-only search for both exact names returned no results. Preserve NOT LOCATED / UNKNOWN; do not reconstruct them. The p13_finitude note carries UNBLOCK 2026-11-21 PAST DUE and explicitly says the marker is not authorization to rearm. Live process state remains UNKNOWN. The map remains descriptive only.
