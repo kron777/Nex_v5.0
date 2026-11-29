@@ -2240,7 +2240,7 @@ loop does not use the write_snapshot() boolean return to stop its worker.
 
 The test uses in-memory fakes; it does not call a real model, write a real
 snapshot file, touch production databases, or start host services. The PR
-is draft. Exact-head CI is not yet visible; no test pass is claimed. This
+is draft. Exact-head workflow 46272699358 is in progress; no result is yet available. This
 is a characterization of current source behavior, not a recommendation to
 change snapshot cadence, retry policy, lifecycle or error handling. Phase 0
 / Gate 0.
