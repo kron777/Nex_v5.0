@@ -3679,6 +3679,10 @@ External page text is therefore not a separately typed or separately role-labell
 
 **Trace metadata limitation:** api_chat's tool_execution event records tool_name, success and error_type; the linked tool_prompt_injected event records tool_name and injection_length. The parent edge establishes sequence/causal ancestry, but neither event records ToolResult.input (the fetched URL) or the output content. This is an intentional-looking minimisation boundary in the observed event shape, not proof of a defect: raw external page text should not be copied into the trace merely to improve auditability. A future design could consider a separately classified source identifier or URL digest, with privacy/retention review and tests for joinability, without persisting page text.
 
+
+
+**Existing route-level placement experiment (from the #505 independent verification):** the real chat route, with the HTTP model opener mocked, produced a request with a separate system-role message from build_system_prompt() and a user-role message containing voice_prompt. The hostile fetched page text appeared inside the user-role voice_prompt under “Your interior right now”, before “Someone has just said to you”. Exactly one model request was made. This establishes placement and role separation; it does not establish model uptake or behavioural compliance. The correct distinction is therefore: not system-role injection, but untrusted external text framed inside NEX's own interior/context block in the user-role content.
+
 ### 3. Existing test meaning
 
 tests/test_tool_prompt_trust.py constructs a ToolResult with a source URL and hostile sample text, calls the real build_tool_prompt(), then conditionally calls pytest.xfail() if either the source URL or an UNTRUSTED marker is missing. The test records a reproduced wrapper gap; it does not demonstrate an exploit, a live model response or successful instruction override.

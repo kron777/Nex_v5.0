@@ -157,3 +157,8 @@ No runtime change, exploit classification, breach claim or Gate 0 advancement. H
 ### Trace provenance joinability
 
 The api_chat tool_execution trace event stores tool_name, success and error_type; the child tool_prompt_injected event stores tool_name and injection_length. The events are parent-linked, but neither records ToolResult.input (the fetched URL) or output. Thus the trace can establish that a tool injection followed a tool execution without identifying the source URL. This is a traceability limitation, not by itself a defect classification. Do not persist raw page text to solve it; consider a privacy-reviewed source identifier or URL digest only if the audit use case justifies it.
+
+
+### Role and placement precision from the existing #505 route experiment
+
+The independent route experiment observed a request with a separate system-role message from build_system_prompt() and a user-role message containing voice_prompt. Hostile fetched page text appeared inside the user-role content under “Your interior right now”, before “Someone has just said to you”; one mocked model request was made. Thus this is not system-role injection. It is untrusted external content framed inside NEX's own interior/context block. Model uptake and behavioural consequence remain UNKNOWN.

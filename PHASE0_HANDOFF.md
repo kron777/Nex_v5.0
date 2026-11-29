@@ -980,3 +980,6 @@ Next: deterministic builder tests for retained source URL, explicit untrusted-da
 
 
 Trace detail: the tool_execution event records tool name, success and error type; the linked tool_prompt_injected event records tool name and injection length. Neither carries the fetched URL or page text. The parent edge shows event ancestry but cannot identify the external source. Do not add raw page text to trace storage as a shortcut; assess a source identifier or URL digest separately with privacy/retention review.
+
+
+Additional placement precision from the #505 independent route experiment: the model request retained a separate system-role message; hostile page text was in the user-role voice_prompt, inside “Your interior right now” and before the user's latest utterance. This is not system-role injection and does not prove model uptake. It is nevertheless an important contextual framing issue: external text is presented inside NEX's interior block.
