@@ -588,3 +588,17 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Evidence boundary:** source-level data-contract mismatch verified. Whether these labels reach the top three in real data is UNKNOWN; no live DB or generated prompt inspected. No test run.
 
 **Disposition:** OPEN characterization. Measure event counts by producer/path and confirm the intended meaning of hot_branch before proposing a filter, separate provenance field or wording change. Do not alter schema or prompt before Gate 0.
+
+### G-101 — Momentum may commit before a Fountain fire is cancelled at shutdown (OPEN / narrow source-level consistency race)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py main generated-thought path around capture_momentum and paired event inserts; theory_x/stage_tom/momentum.py::capture_momentum; tests/test_fountain_shutdown.py; tests/test_momentum_writer.py.
+
+**Observed sequence:** generator checks _stopping(), calls capture_momentum() (when NEX5_MOMENTUM is enabled; source default is "1"), checks _stopping() again, then writes the sense_events internal.fountain row and the fountain_events row. capture_momentum() already upserts dynamic.db momentum id=1 through the shared writer.
+
+**Risk:** if stop is set after the momentum upsert but before the second check, generator returns None without either paired core event row. The durable carried fragment can refer to an output that did not become a committed Fountain event. It may be surfaced only under the optional stage_tom SelfNarrative path, if that flag is enabled, the momentum is still fresh (<30 minutes) and other substantive fires allow narrative assembly.
+
+**Test coverage boundary:** shutdown tests currently stop during prompt assembly or voice generation and assert that event writers are not called; they do not inject a stop after momentum persistence. Momentum tests verify its independent writer, carry count, resolution stamp and read-without-create behavior; they do not test atomicity with the event pair. No tests executed in this audit.
+
+**Provenance note:** momentum is a singleton id=1 row without fountain_event_id. When influence tracing is enabled its write-delta can reference the pending output candidate, but the durable row itself lacks a direct committed-event key.
+
+**Disposition:** OPEN characterization. Add a deterministic fixture around the post-capture/pre-event stop seam and decide whether momentum is provisional staging or committed continuity state. Do not alter order/schema until the intended commit contract is approved. Phase 0/Gate 0 unchanged.
