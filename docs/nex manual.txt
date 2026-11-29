@@ -943,3 +943,37 @@ Code. Source proves the prompt-context edge, not model uptake; the bounded
 test suite does not route-test that full injection. Canonical Sentence Code
 remains NOT YET LOCATED. No runtime/test/flag/database/host/action authority
 changed; Phase 0/Gate 0 remains.
+
+======================================================================
+RESEARCH SUPPLEMENT 12 — 29 NOVEMBER 2026
+THREE DIFFERENT CONTINUITY MECHANISMS
+======================================================================
+
+See INDEX.md §86 and:
+research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md
+
+Do not collapse continuity into one memory system.
+
+1. Restart resumption: run.py calls ResumptionSeeder.run() on startup.
+   It reads the previous state snapshot, promotes selected existing belief
+   rows into the current recency window, returns listed pending hypothesis
+   probes to pending with refreshed timing, and marks the snapshot consumed.
+   This reissues existing records; it does not fabricate history. The exact
+   production write trigger/cadence for the snapshot writer was not fully
+   closed in this bounded trace.
+2. Interoception: Stage-1 internal.interoception samples belief-substrate
+   measures; Stage-4 SelfModel reads the latest recorded payload and
+   formats the belief-graph line for INSIDE prompt context. This is sampled
+   telemetry, not dialogue recall. Its freshness depends on the feed cadence.
+3. Metacognition: the active chat route calls metacognition.tick() once on
+   its path. That proves invocation, not prompt consumption, model uptake or
+   behavioural benefit. Trace the post-tick output and route-test boundary
+   before calling it a prompt wire.
+
+Dialogue replay, WorkingMemory, SelfMindView and affective carry have
+different stores and gates. Use the exact temporal contract and downstream
+consumer when describing each continuity mechanism.
+
+Next: close snapshot-writer call chain, metacognition post-tick consumer,
+and interoception timestamp freshness. No runtime/tests/flags/DB/host/map/
+authority changes. Phase 0/Gate 0 remains.
