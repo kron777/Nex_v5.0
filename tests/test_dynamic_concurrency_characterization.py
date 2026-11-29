@@ -447,6 +447,14 @@ def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
             "id": 103,
             "content": "Many experiments document recurring neural learning research patterns.",
         },
+        {
+            "id": 104,
+            "content": "Neural research across papers repeatedly describes learning in experiments.",
+        },
+        {
+            "id": 105,
+            "content": "Research experiments repeatedly identify patterns in neural learning papers.",
+        },
     ]
 
     class FixedReader:
@@ -482,7 +490,7 @@ def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
 
     assert first["clusters_found"] == second["clusters_found"] == 1
     assert first["promoted"] == second["promoted"] == 0
-    assert promoter.calls == [101, 102, 103, 101, 102, 103]
+    assert promoter.calls == [101, 102, 103, 104, 105, 101, 102, 103, 104, 105]
     candidate_queries = [
         sql for sql in reader.queries
         if "SELECT id, content FROM beliefs" in sql
