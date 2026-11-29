@@ -3273,3 +3273,8 @@ The `decryption/classifier.py` lead has been checked end-to-end and must not be 
 ### Research implication for the next scan
 
 Search the original user-authored source references and any handoff/design docs that mention Sentence Code, rather than continuing to search for a guessed filename. Inspect the actual fields and object creation sites, then trace the first consumer and any Recursive Extrapolator interface. Keep RDO development obligations, the decryption opcode taxonomy, Mind Aspects and the runtime capability layer as distinct systems until a direct reference proves a join.
+### Additional classifier distinction — live Membrane is not an operation parser
+
+`theory_x/stage4_membrane/classifier.py` is a live chat-routing classifier, but it is a different kind of classifier from `decryption/classifier.py`. It assigns `MembraneSide.INSIDE` or `MembraneSide.OUTSIDE`, based on self-inquiry keywords, and is consumed by `QueryRouter` to choose self-model/inside-belief retrieval versus world/outside-belief retrieval. It does not produce an opcode, operation, action arguments or an executable instruction. The current chat route's call to `state.membrane.route()` makes this an active interpretation/retrieval distinction, not a Sentence Code producer.
+
+The distinction is therefore: (1) Stage-4 Membrane classifies the *query's self/world retrieval side*; (2) decryption classifier labels *generated Fountain output form after a probe*; (3) ToolCaller heuristically selects a narrow *capability* from raw user text. None of these by itself is the canonical Sentence Code or a typed join between cognition and operation.
