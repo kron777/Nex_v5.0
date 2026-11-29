@@ -11,7 +11,7 @@ import time
 
 import pytest
 
-from theory_x.stage2_dynamic.bonsai import BonsaiTree
+from theory_x.stage2_dynamic.bonsai import BonsaiTree, _DECAY_RATE, _RECENCY_PENALTY
 
 
 def _join(*threads: threading.Thread) -> None:
@@ -38,7 +38,9 @@ def test_bonsai_decay_does_not_overwrite_a_concurrent_attendance():
     node = tree.add_branch("decay_attend_probe", curiosity_weight=1.0)
     node.focus_num = PausingFloat(0.5)
     node.last_attended_at = time.time()
-    stale_decay_value = 0.5 * (1.0 - 0.05 - 0.12)
+    stale_decay_value = 0.5 * (1.0 - _DECAY_RATE - _RECENCY_PENALTY)
+    attendance_results = []
+    attendance_focus = []
 
     def decay():
         try:
@@ -52,8 +54,13 @@ def test_bonsai_decay_does_not_overwrite_a_concurrent_attendance():
 
     def attend():
         attend_started.set()
-        tree.attend("decay_attend_probe", 1.0)
-        attend_done.set()
+        try:
+            attendance_results.append(tree.attend("decay_attend_probe", 1.0))
+            attendance_focus.append(node.focus_num)
+        except Exception as exc:
+            errors.append(exc)
+        finally:
+            attend_done.set()
 
     attend_thread = threading.Thread(target=attend)
     attend_thread.start()
@@ -63,6 +70,10 @@ def test_bonsai_decay_does_not_overwrite_a_concurrent_attendance():
     resume_decay.set()
     _join(decay_thread, attend_thread)
     assert not errors, errors
+    assert attendance_results == [node], "attendance did not update the intended branch"
+    assert attendance_focus and attendance_focus[0] > 0.5, (
+        "attendance must demonstrably increment focus before decay resumes"
+    )
 
     if (
         attend_completed_before_decay_write
