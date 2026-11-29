@@ -1,7 +1,7 @@
 # NEX Sentence Code artifact locator — 29 November 2026
 
 **Repository:** `kron777/Nex_v5.0`  
-**Evidence snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`  
+**Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Purpose:** locate and distinguish the user's existing Sentence Code and Mind Aspect artifacts without recreating or re-specifying them.  
 **Scope:** source tree, selected architecture documents, current chat-faculty wire map and the bounded chat-to-tool path. No runtime, host, database, flag or policy change.
 
@@ -34,6 +34,16 @@ The next search must identify the artifact by its actual source references, sche
 | `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` | Current source trace of thirteen chat faculties and prompt composition | Maps interpretation and prompt effects, not the Sentence Code itself |
 | RDO `rdo.objective.v1` / Recursive Extrapolator | Versioned, external/advisory development-objective intake preserving `original_text` and submitted `intent`; typed obligation expansion, reconciliation and work packages | Excludes executable commands, deployment instructions and approvals; work-package eligibility is advisory; resume does not continue execution or grant approval |
 | Stage B `ToolCaller` / `ToolRegistry` | Raw sentence heuristic selects bounded arithmetic, belief retrieval or allowlisted web retrieval | Narrow capability bridge; does not consume the Mind Aspect outputs or a verified Sentence Code |
+| `theory_x.stage_world.commitments` | Regex parser records NEX-authored time-bound `I will...` statements as commitments/intentions for later evidence reconciliation | Reads NEX Fountain/chat output, not incoming human action requests; no command schema or executor; no live caller confirmed in `run.py` / `api_chat` |
+
+
+### Commitment parser — related language analysis, not operation code
+
+`theory_x.stage_world.commitments.parse()` recognises NEX's own first-person statements (`I will`, `I'll`, `I am going to`, `I commit to`, `I promise to`) and turns them into a structured obligation record only when an explicit deadline is present; hedged/no-deadline statements become intentions. A record carries statement, obligation, optional named counterparty, deadline, and a narrow discharge classifier (`think`, `speak` or `uncheckable`). `scan()` reads `fountain_events.thought` and NEX-role chat messages; it does not parse user-role messages into proposed actions. A user/admin utterance may release an already-open obligation, which is a separate operation.
+
+The expectation reconciler later evaluates whether NEX discharged the record using later Fountain thoughts or NEX replies in operator sessions. That is a semantic self-obligation/evidence model, not a machine-operation envelope and not an executor. `tests/test_commitments.py` tests parsing, frozen obligation records, release constraints and evidence handling; `tests/test_commitments_one_pen.py` tests injected Writer/Reader ownership. These tests do not establish a live chat path.
+
+The module docstring describes `NEX5_COMMITMENTS=1` as its activation flag and provides `enabled()`, but `scan()` itself does not consult that helper. No call to `scan()` was found in `run.py`, `gui/server.py::api_chat` or the inspected expectation/reconciliation paths. Therefore the documented flag's production caller/guard remains NOT LOCATED; no claim is made about all possible scripts or external invocations.
 
 ## 4. Current verified join points
 
