@@ -145,3 +145,15 @@ The next step is to inspect the existing Sentence Code and Mind Aspect source di
 The existing chat-faculty prompt path is separately mapped in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`. The current ToolCaller receives the raw user sentence and does not consume those faculty outputs; the two paths meet in the final voice prompt, not in a typed operation representation. This preserves the distinction between cognitive interpretation and action authority.
 
 Current-main replay update: PR #465 replayed this test on current main at 85388b87f671f384c8afeafdad2f726efeea9ebb. Exact-head workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests in 211.00s; the disposable sandbox probe and baseline check passed. PR #465 merged as 5d25453457308255ad17c003df0c4ffbe56b7d52. This is fixture-level continuity evidence only, not live host or behavioural proof.
+
+## 10. Sentience 5.5 execution sketches — verified limitations
+
+A direct source re-read of the relevant Sentience 5.5 files confirms that the separate pieces are not a complete execution bridge:
+
+- `Voice_Interaction_Node.submit_command()` queues a raw string; `_generate_response()` wraps it in a basic LLM prompt and returns language. No typed operation is created in that path.
+- `Action_Execution_Node.execute_action()` combines simple rule checks with optional LLM advice, but `_perform_action()` explicitly returns a random simulated result. The LLM-unavailable fallback reports `is_safe=True`; this is advisory demo logic and must not be copied as an execution permission policy.
+- `Behavior_Execution_Node._compute_action()` asks an LLM for action_type/target/parameters/confidence. `_apply_action()` updates in-memory history and writes a `behavior_log` row whose notes say `executed`; the inspected method does not call an actuator or verify a physical/external effect.
+- `Interaction_Interface_Node` maps action labels to canned response strings and emits a versioned frame. It acknowledges an `execute_task` label but does not perform the task.
+- `System_Safety_Node` checks CPU/memory thresholds and can request shutdown; it is not a per-operation capability validator or approval service.
+
+These sources offer useful shapes for separating voice intake, proposed action data, system health and interaction feedback. They do not establish a trusted sentence-to-operation, approval, execution and verification chain. Reuse schemas or ideas only after their actual contracts are mapped; do not import the demo fallback semantics or treat a logged "executed" row as proof of execution.
