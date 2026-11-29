@@ -723,3 +723,15 @@ The source call chain is closed: run.py constructs and passes StateSnapshotWrite
 ## Fountain snapshot writer test probe — 29 November 2026
 
 PR #487 adds a test-only no-thought tick characterization at b85d5f24e767c73d336f5389b578ba34f17b2805. Fake FountainGenerator returns None; fake writer returns False; the test expects repeated snapshot attempts. No real model, file, production DB or host service. Draft PR; exact-head workflow 46272699358 is in progress. See INDEX §115 and manual supplement 41. No runtime changes.
+
+
+## Exact-head CI update — 29 November 2026
+
+Two Phase 0 test-only PRs have completed exact-head validation:
+
+- PR #486 head `2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c`, workflow `46272255177`: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**; workflow successful. Covers the Stage-2/Stage-3 repeat and provenance characterization fixtures, including the two-distinct-article negative control.
+- PR #487 head `b85d5f24e767c73d336f5389b578ba34f17b2805`, workflow `46272699358`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**; workflow successful. Covers repeated Fountain snapshot attempts after no-thought ticks when the writer returns False.
+
+Both remain draft/unmerged. These results validate test fixtures and source-call characterization only. They do not establish intended corroboration policy, live snapshot freshness, retry policy or final-write guarantees. No runtime, schema, host, flag, frozen-specification, roadmap or Gate 0 change.
+
+PR #476's first exact-head workflow `46272769048` completed with the baseline passing (3,079 passed, 7 skipped, 5 xfailed, 86 subtests) but the final mind-map verifier failed because the new INDEX prose literally named a factor whose map entry uses a broad absence grep. The prose has been made descriptive rather than identifier-literal; rerun the updated documentation head before calling PR #476 validated.
