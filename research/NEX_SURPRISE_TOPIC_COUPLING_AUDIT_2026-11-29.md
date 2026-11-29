@@ -103,3 +103,39 @@ There is no need to assume that a new event store is required to investigate lin
 - `PredictiveSubstrate` currently has no `influence_trace`/`trace` references, and its `_verify()` writes `surprise_events` without emitting a trace event. The crystallizer's current confidence-weighting point likewise emits no event for which surprise row was selected.
 
 **Research implication:** if an authorised future phase requires explicit lineage, the existing sidecar has the parent-link and writer-delta primitives, and the Fountain trace context already reaches the crystallizer. But a single-read selected-event reference would first have to cross `confidence_for_fire()` (or an equivalent bounded result contract) into that trace. Re-querying the database after weighting to guess the selected row would introduce a race and would be especially ambiguous in a batch with tied timestamps. This is only an architectural reuse possibility, not a recommendation to enable or modify the overlay now. No new store, runtime instrumentation, flags or live evidence are introduced by this study.
+
+## Design history, regression gap and chat-route closure
+
+### Why global temporal weighting is not automatically a defect
+
+The repository's Prediction Protocol (theory_x/PREDICTION_PROTOCOL.md, commit 3d565af7, 12 May 2026) defines surprise as substrate state available to other components that want to consume it. AffectState is the initial named consumer; the protocol does not itself specify belief-confidence weighting.
+
+The later PEW consumer was introduced separately by commit adf0eeb0 on 30 June 2026. Its commit message explicitly says: when a Fountain fire crystallizes into a T6 belief, check for a recent (last 60 seconds) surprise; high surprise increases the next belief's confidence; novelty drives belief-formation strength. The same commit explicitly arms NEX5_SURPRISE_WEIGHT=1 in the tracked launcher. The current module also defaults the flag to on.
+
+Therefore global temporal coupling (including X affecting a later Y) is consistent with the PEW implementation rationale. This is not a confirmed defect merely because the topics differ. No topical/type filter, score floor, flag filter, or confidence-policy change is proposed. The narrower unresolved contract is whether a sub-threshold score such as 0.3 (surprise_flag=0) should still contribute; the current linear formula says yes, while “routine confirmation stays at baseline” is not precisely defined.
+
+### Previously missing regression seam
+
+- tests/test_predictive_substrate.py covers producer-side prediction creation/verification, distance score, flags and idempotency; it does not exercise PEW consumption.
+- tests/test_fountain_crystallizer.py covers T6 belief creation but not the surprise-event-to-confidence join.
+- The existing crystallizer trace noninterference test and complete Fountain-cycle trace test explicitly set NEX5_SURPRISE_WEIGHT=0.
+- Before this study, no current-main test directly exercised confidence_for_fire() through crystallization with a surprise event.
+
+The tests added in this Phase 0 branch now cover the missing seam and its consequences:
+
+1. Crystallizer: a producer-consistent surprise event about X raises an unrelated Y belief from 0.70 to 0.898.
+2. Coherence Gate: the Gate logs the pre-weight packet confidence of 0.70; the final belief is written later at 0.898. The current Gate threshold is 0.60, so this distinction does not change the inspected acceptance outcome.
+3. Retriever: an equally relevant fixed competitor at 0.80 is ahead of Y at 0.70 without surprise; Y at 0.898 moves ahead in the real BeliefRetriever.
+4. Actual chat route: the test uses the real OUTSIDE MembraneState / QueryRouter, real retriever and formatter, Flask POST /api/chat, and a deterministic VoiceClient capture. It asserts the order in the actual outbound model request changes: competitor first without surprise, Y first with the unrelated X event. The only stand-in is an AppState.world_model namespace containing the real retriever; this is not a full boot or build_world_model() factory test. No live model or network call occurs.
+
+Exact-head validation: commit ec0eec001786a5b2d583a2d7d35ddd1fbeeeacf6, workflow 46294716701: 3,083 passed, 7 skipped, 5 xfailed, 86 subtests passed; sandbox probe passed; baseline OK; mind map 30 nodes, 0 unverified, 12 dark, 2 blocked. This validates the four added tests and current documentation at that head, not live-host activation, model uptake or behavioural benefit.
+
+### Same-tick tie — upstream order is also unspecified
+
+The producer-side tie is stronger than simply sharing a timestamp:
+- PredictiveSubstrate._verify() captures one now per batch.
+- Its pending-predictions SELECT has no ORDER BY.
+- The loop passes the same now into each _verify_one(), which writes triggered_at = now.
+- The consumer orders only by triggered_at DESC LIMIT 1.
+
+A controlled in-memory SQLite 3.46.1 probe using the same descending timestamp index inserted two events at the same timestamp. The query selected the first inserted event (lowest row ID); EXPLAIN QUERY PLAN showed an index search on idx_surprise_events_triggered_at. This is a local implementation observation, not a SQL guarantee or an assertion about the exact SQLite version on the live host/CI. Since producer batch order itself is unspecified, the effective tied-event priority is not a defined policy. No ID sort, score-max selection or prediction-type priority is chosen.
