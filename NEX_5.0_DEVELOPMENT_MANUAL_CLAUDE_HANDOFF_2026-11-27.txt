@@ -7,7 +7,7 @@ The canonical Markdown manual remains INDEX.md; verify live source and evidence 
 
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; merged PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743` corrected the mind-map source-kind legend
+**Last verified against:** `main` at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; merged PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743` corrected the mind-map source-kind legend
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2215,7 +2215,7 @@ The first attempt, head `3c26932c22c57d069028cde135672eff7516f303`, failed only 
 
 ## 73. Bonsai concurrent mutation and status-snapshot consistency — source review and reproduced probes (29 November 2026)
 
-**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743` (PR #465, PR #466 and the follow-up commit add tests only; Bonsai/Membrane runtime source unchanged). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `theory_x/stage2_dynamic/membrane.py`, `tests/test_dynamic.py`, `tests/test_dynamic_concurrency_characterization.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
+**Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6` (PR #465, PR #466 and the follow-up commit add tests only; Bonsai/Membrane runtime source unchanged). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `theory_x/stage2_dynamic/membrane.py`, `tests/test_dynamic.py`, `tests/test_dynamic_concurrency_characterization.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
 
 ### Observed ownership and access pattern
 
@@ -2227,9 +2227,9 @@ The first attempt, head `3c26932c22c57d069028cde135672eff7516f303`, failed only 
 - `BonsaiTree` has no explicit lock or other synchronization around `_nodes`, node fields, `attend()`, `decay_pass()` or `snapshot()`. `snapshot()` first obtains a list of node references, then reads their fields and computes aggregate values.
 - The `decay_pass()`-versus-`attend()` stale-write candidate is now test-reproduced. The deterministic probe pauses decay at the focus assignment after the old value has been read, lets `attend()` complete and increment focus, then resumes the stale decay write; the final focus falls below the value captured after attendance. Main commit `52b93ddddf3e06e7701d291442f4e1992c07a862` adds this probe to `tests/test_dynamic_concurrency_characterization.py`. No runtime source changed.
 - The shared `Membrane` has a parallel ownership issue: pipeline `step_D()` reads `aperture`, `step_F()` calls `add_to_accumulator()`, the aperture worker calls `recalc_aperture()`, and the accumulator worker calls `decay_accumulator()`/`flush_accumulator()`. There is no explicit lock around `_aperture`, `_accumulator` or `_total_weight`. Both candidate interleavings are now reproduced by PR #466: (a) decay captures its iteration view, a concurrent pipeline append completes, then decay replaces the list/total from the earlier view and drops the accepted entry; (b) flush copies the list, a concurrent append completes, then flush resets the accumulator and total without returning that entry. These are test-reproduced lost-update defects. The runtime methods remain unchanged.
-- There is a narrower potential race inside one A–F pipeline pass: `step_E()` calls `tree.get(branch_id)` and reads the node's texture; `step_F()` later calls `tree.attend(branch_id, mag)`. `attend()` returns `None` if the node has been pruned in between, but `step_F()` currently ignores that return and still adds to the membrane accumulator, logs an F-step event and increments its hit count. If a consolidation prune overlaps a newly arriving event, this could record an F-step without a corresponding Bonsai update. No such overlap has been reproduced, and the intended meaning of an F-step record (attempted attendance versus successful tree mutation) must be established before treating this as a defect.
+- There is a narrower potential interleaving inside one A–F pipeline pass: `step_E()` reads a branch, then `step_F()` later calls `tree.attend()`. If pruning occurs between them, `attend()` returns `None`, but `step_F()` still accumulates and logs the F event. Cross-stage tracing now clarifies that F means a processed sensory event, not successful Bonsai attendance: Stage 3 `PipelineHooks` consumes the event using its sensation source and branch ID to corroborate matching beliefs, without checking the attendance return. The remaining question is whether a stale branch ID should be retained in the Stage-2 accumulator if flush feedback is ever implemented; no defect has been demonstrated.
 - `prune_pass()` has a second check-to-delete window: it reads a node's low `focus_num`, increments `prune_counter`, and if the hold threshold is met deletes the branch. PR #466 deterministically reproduced the interleaving: pause immediately before dictionary deletion, let `attend()` complete and return the node (raising focus and resetting `prune_counter`), then resume deletion. The branch is still removed because the prune path does not re-check either value. This is a test-reproduced lost update.
-- The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. `tests/test_dynamic_concurrency_characterization.py` now contains four deterministic lost-update probes: prune-after-attend, Membrane decay dropping a concurrent append, Membrane flush dropping a concurrent append, and Bonsai decay overwriting a concurrent attendance. Snapshot consistency and the E/F event-semantic boundary remain uncharacterized.
+- The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. `tests/test_dynamic_concurrency_characterization.py` now contains four deterministic lost-update probes: prune-after-attend, Membrane decay dropping a concurrent append, Membrane flush dropping a concurrent append, and Bonsai decay overwriting a concurrent attendance. Snapshot consistency across Stage 4 and Stage 6 consumers remains uncharacterized; F-event semantics is now source-traced.
 
 ### Membrane accumulator flush: documented feedback versus current call path
 
@@ -2239,6 +2239,16 @@ The A–F F-step has a related semantic nuance. `step_F()` calls `tree.attend()`
 
 **Disposition:** source/documentation contract mismatch, not yet a verified behavioural defect. The class docstring may be aspirational/stale, or the feedback wire may be missing. The frozen specification/roadmap authority for this loop has not been located in this pass. Do not implement feedback, remove the claim, add another event store, or change the F-step semantics until the intended contract and all consumers are traced.
 
+### Cross-stage consumers: F event and DynamicState status
+
+The Stage-2 state is consumed across later stages; do not confuse the two Membranes.
+
+- **Stage 3 World Model:** `build_world_model()` registers `PipelineHooks.on_pipeline_event` on `dynamic_state._pipeline_hook`. Stage-2 `run_pipeline()` calls it after F. The hook filters at magnitude 0.6, tokenizes the sensation source and branch ID, and corroborates a belief when overlap reaches 0.7. It does not require `tree.attend()` to have returned a node. This makes F a processed sensory event, not an attendance-success record.
+- **Stage 4 Membrane:** this is a separate `MembraneState` with its own classifier, self-model and query router. It receives DynamicState as a separate dependency. `SelfModel.snapshot()` calls `dynamic_state.status()` twice (meta-awareness and attention); `QueryRouter._outside_route()` calls it again for outside-query context. The GUI calls this Stage-4 router. These reads consume the composite Stage-2 status, not the Stage-2 accumulator.
+- **Stage 6 Fountain:** readiness calls `dynamic_state.status()`, then generation obtains a second status for prompt framing and branch attribution. The latter is shared with Global Workspace framing and post-generation attribution.
+
+The Stage-2 Membrane accumulator remains separate. Its flush result is still only counted in a log and discarded by `_accumulator_loop()`; neither the Stage-3 hook nor the Stage-4 Membrane consumes flushed batches. See `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md`.
+
 ### What this does and does not establish
 
 Four concrete lost-update interleavings are now represented by deterministic expected-failure tests: prune-after-successful-attend and the two Membrane append-loss races from PR #466, plus Bonsai decay overwriting concurrent attendance (main commit `52b93ddddf3e06e7701d291442f4e1992c07a862`). PR #467's equivalent standalone probe passed exact-head workflow 46230370327: 3,078 passed, 7 skipped, 4 xfailed and 86 subtests; sandbox, baseline and mind-map checks passed. PR #467 was closed as superseded because main now carries the probe in the existing concurrency test file. The main commit message records the same suite counts; no separate workflow run is attached to that commit in the GitHub run listing at this time. The broader snapshot-consistency question remains source-derived and unproven: concurrent updates could make a status read reflect values from slightly different moments, and readiness/prompt use separate status reads. No claim is made that snapshot inconsistency has itself caused an incorrect Fountain decision.
@@ -2247,7 +2257,7 @@ Four concrete lost-update interleavings are now represented by deterministic exp
 
 1. Preserve all four expected-failure characterization tests as active defect detectors; do not turn them into accepted behaviour or suppress their xfail reasons. The fourth probe is integrated on main in commit `52b93ddddf3e06e7701d291442f4e1992c07a862`.
 2. PR #467's separate probe passed exact-head workflow `46230370327` (3,078 passed, 7 skipped, 4 xfailed, 86 subtests; sandbox/baseline/mind-map checks passed) and was closed as superseded by the equivalent mainline test. PR #470's current-main CI will provide a full-suite validation including the integrated test.
-3. Characterize the prune-between-E-and-F boundary: `attend()` returns `None` if the branch has already been pruned, while `step_F()` currently ignores that result and still records an F-step. Establish whether F-step means attempted or successful attendance.
+3. Characterize whether a branch ID from an E/F prune interleaving should remain in the Stage-2 accumulator when `attend()` returns `None`; Stage 3 currently consumes the F event as processed sensory evidence, not successful tree attendance.
 4. Establish which consumers require a coherent multi-field snapshot and which only need a best-effort ranking signal across both BonsaiTree and Membrane.
 5. Read `research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md` for the source-bounded ownership map, invariants and lock/actor/snapshot options. No remediation is selected; first resolve F-step, flush-feedback and snapshot contracts. If coherent snapshots are required, design deterministic probes before choosing locks, immutable copies or ownership serialization.
 6. If eventual/best-effort consistency is the intended contract, document it and test the required weaker invariants rather than introducing synchronization for appearance.
@@ -2261,7 +2271,7 @@ Do not interpret the absence of a lock as permission to add one. This is a resea
 
 ## 74. Current chat sentence-to-tool path and the operation-authority gap (29 November 2026)
 
-**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743` (PR #466 and the follow-up commit added test-only characterization; no runtime code changed). Paths inspected: `gui/server.py`, `theory_x/stage_capability/tool_caller.py`, `theory_x/stage_capability/tools.py`, `tests/test_tools.py`, `tests/test_gui.py`, and `theory_x/stage_gate/coherence_gate.py`.
+**Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6` (PR #466 and the follow-up commit added test-only characterization; no runtime code changed). Paths inspected: `gui/server.py`, `theory_x/stage_capability/tool_caller.py`, `theory_x/stage_capability/tools.py`, `tests/test_tools.py`, `tests/test_gui.py`, and `theory_x/stage_gate/coherence_gate.py`.
 
 ### The existing live source path
 
