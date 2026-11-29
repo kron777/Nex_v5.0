@@ -67,3 +67,10 @@ The chat summary and history path also show why temporal semantics must be expli
 ## 6. Boundaries
 
 No runtime code, snapshot schema, writer cadence, metacognition thresholds, feature flags, production database, host process, Mind Map, action authority, frozen S-01–S-25/M1.8, accepted C-1 through C-4, revised U-08, Master Roadmap, Phase 0 or Gate 0 boundary changed. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive only. No formal sentience/consciousness claim is implied.
+
+
+## 7. Adjacent prompt context: ProblemMemory
+
+The GUI route also has a separate `ProblemMemory` block before the ToolCaller path. It calls `find_matching(prompt)` on the raw human sentence and, if any open problem matches, injects the first match's title, description, plan and observations. This can supply a problem title independently of SelfMindView's compact summary, so the summary's ID-only wording is not evidence that the model lacks problem titles globally.
+
+This is still lexical context retrieval (at least two content-word overlaps), not Sentence Code. The current SelfMindView intention projection (latest open problem/drive) and the ProblemMemory match (open problem matching the current prompt) are separate data paths and may refer to different records. ToolCaller does not receive either result; it receives the original prompt.
