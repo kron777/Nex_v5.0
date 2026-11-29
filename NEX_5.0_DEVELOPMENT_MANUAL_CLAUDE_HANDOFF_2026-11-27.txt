@@ -2734,3 +2734,30 @@ Map the exact source rows and retention windows for each path; compare their ove
 The earlier phrase “tagged thought retrieval supplies an always-in-prompt summary” was too broad: it is only potentially present when its kill switch is enabled and matching tagged data exists. Likewise, recent dialogue is not a general default continuity path; it is explicitly admin/flag gated. Correcting the evidence matters more than preserving a neat narrative.
 
 **Research consequence:** future continuity maps must show the activation predicate alongside producer and consumer. “In source path” must never be reported as “active by default.” Compare query windows only after capturing their exact predicates, ordering columns, role filters, sanitizers and current-turn exclusion rules. No flags changed; no runtime/test changes; no behavioural study. Phase 0/Gate 0 unchanged.
+
+
+## 87. Fountain event lineage — human coincidence labels versus automatic Genius scores (29 November 2026)
+
+The two tag families discussed in §86 are separate systems. They share fountain-event identity, not a shared classification pipeline.
+
+### Human-applied coincidence labels
+
+- Fountain producers write events into `dynamic.db.fountain_events`. The principal LLM fire path also writes a paired `sense.db.sense_events` record with stream `internal.fountain`; other paths include substrate-voice and quiescent outputs, while a duplicate-retrieval stillness marker can write an empty thought row.
+- The explicit `POST /api/coincidence/tag` endpoint accepts `fountain_event_id` and one of `coin`, `maybe`, `non`. It reads the thought/timestamp, then writes the label to `fountain_events.tag` and `word_contexts.fountain_tag` with `write_many`. It subsequently calls `capture_and_persist` to record substrate context in `coincidence_context` and attempts hypothesis auto-scoring.
+- The snapshot captures aperture, branch activation state, recent fountain events, recent surprises, recent daemon fires, one-hour fountain-event count, and last identity/pattern/witness context. It is a linked context row keyed by fountain event ID, not another event stream.
+- **The tag write and context snapshot are not one all-or-nothing endpoint outcome.** Snapshot capture/persist is inside a separate try/except after the tag writes. If snapshot capture fails, the handler records an error but still returns `ok: true` for the label operation. Therefore an acknowledged label does not by itself prove a complete context snapshot exists.
+- `tag_retrieval.py` reads `fountain_events.tag`, so this prompt pathway is driven by those explicit coincidence labels. Its rich formatter surfaces only `aperture`, `hot_branch` and `belief_delta_1h` from `coincidence_context`; other captured context remains stored but is not rendered by this formatter.
+- The prompt block can contain up to three recent examples per tag class plus up to four prompt-matched examples. No cross-list event-ID de-duplication is visible in the assembly code; the same event may therefore appear in both parts. This is a possible repetition path, not evidence that it occurs at a material rate.
+
+### Automatic Genius scores
+
+- `run.py` constructs `GeniusTagger`, starts its loop (immediate first tick, then 60-second interval), and registers the instance with Theory X. This is configured lifecycle wiring in source; it is not proof that the user's current host process is running it.
+- The tagger reads fountain-event rows and T6 beliefs, calculates a weighted score, and writes `STRIKING` or `ordinary` to `conversations.db.genius_tags`, one row per `(fountain_event_id, weights_version)`. It backfills a default 14-day window, then processes a rolling recent window. The module explicitly describes this as log-only with no behavioural effect on other nodes.
+- `tag_retrieval.py` does not read `genius_tags`; it reads the separate `fountain_events.tag` field. The inspected chat composition builds its tag block from that retrieval module, not from the Genius score table. Do not describe automatic Genius scores as the source of the currently inspected tagged-thought prompt block.
+- The scorer's documented V2 feature path is separately gated by `NEX5_SCORE_F2_V2`; the default is off, and a separately fitted weights file is selected when enabled. Keep the feature/weight pairing intact; do not infer host flag state from repository defaults.
+
+### Input-domain boundary to characterize
+
+The fountain generator can write empty-thought stillness marker rows into `fountain_events`. The Genius tagger's `_load_fires_window` query has no non-empty-thought predicate, so those rows enter the scoring loop. The coincidence tagging endpoint also validates the event ID and label but does not itself reject an empty thought; the retriever's tag queries filter only on non-NULL tag, not non-empty thought. This establishes a possible marker-row path through both label families, not a demonstrated bad label or live prompt injection. Characterize it with fixture tests before changing any filter or schema.
+
+**Causal boundary:** fountain event production → (A) explicit label endpoint → context snapshot + coincidence retrieval, or (B) periodic Genius scoring → versioned log row. These branches must remain distinct until an authoritative design explicitly connects them. No code, DB, runtime or flag changes; no behavioural experiment. Phase 0/Gate 0 unchanged.
