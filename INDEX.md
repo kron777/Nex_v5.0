@@ -2880,3 +2880,22 @@ build_narrative() assembles fires, T6 beliefs, active branches, HOT, aggregate s
 The T6/HOT narrative readers also do not filter paused=1, unlike the main WorldModel BeliefRetriever, which does. However, the inspected Harmonizer path uses paused as an intermediate resolution state: resolve() pauses the two beliefs, and the held-tension path explicitly unpauses them; the ordinary path retires/synthesizes and resets paused=0. This does not establish a broad persistent pause-policy violation. Treat paused-row visibility as an edge/interruption question until all pause producers and transaction failure semantics are traced.
 
 **Evidence boundary:** current-main source inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; no tests run and no host DB inspected. No code/schema/runtime/flag changes. Phase 0/Gate 0 unchanged.
+
+## 93. Momentum persistence precedes the paired Fountain event write (29 November 2026)
+
+In the main generated-thought path, FountainGenerator calls capture_momentum() before it writes the corresponding sense_events and fountain_events rows. The sequence is:
+
+1. Check _stopping().
+2. If NEX5_MOMENTUM is enabled (default "1" in source), capture_momentum() upserts the single-row dynamic.db momentum record through the shared dynamic writer.
+3. Check _stopping() again.
+4. Only then insert the internal.fountain sense_events row and corresponding fountain_events row.
+
+If shutdown arrives after the momentum upsert has committed but before the second stop check, the generator returns None without writing either event row. The carried thread can then refer to an output that was not committed as a Fountain event. It can be surfaced into the next Fountain SelfNarrative only if NEX5_SELF_NARRATIVE is enabled, the momentum is still within its 30-minute freshness limit and a substantive fire exists for build_narrative() to proceed.
+
+**G-101 — OPEN / narrow shutdown consistency race:** source-level ordering makes this interleaving possible; it has not been reproduced. Existing tests/test_fountain_shutdown.py stop during voice generation or prompt assembly and verify no core event writes; they do not inject stop after capture_momentum returns and before sense-event insertion. tests/test_momentum_writer.py tests the isolated one-row persistence and resolution helpers but not the joint fire/momentum commit contract.
+
+The momentum table is a single mutable id=1 row with no fountain_event_id foreign key. Its trace writer delta can link to an in-flight trace candidate when tracing is enabled, but the durable momentum row itself does not identify a committed event row. This is a provenance limitation, not by itself a functional defect.
+
+**Disposition:** G-101 remains OPEN characterization. Add a deterministic seam test that blocks immediately after momentum persistence, sets stop, and asserts the agreed outcome for momentum and the core event pair. Decide whether momentum is provisional staging or committed continuity state. Do not alter write order or add a second event store before Gate 0.
+
+**Evidence boundary:** current-main source/test inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; tests not executed. No live process, feature flag, database or cancellation race observed. No code/schema/flag changes. Phase 0/Gate 0 unchanged.
