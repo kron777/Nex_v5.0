@@ -138,3 +138,26 @@ def test_arithmetic_sentence_reaches_real_tool_and_result_in_chat_request(
         }
     finally:
         state.close()
+
+
+
+def test_date_shaped_question_is_currently_accepted_as_arithmetic():
+    """Pin an ambiguous surface form; this is not a policy verdict."""
+    from theory_x.stage_capability.tools import ToolRegistry
+    from theory_x.stage_capability.tool_caller import ToolCaller
+
+    query = "what is 29/11/2026?"
+    registry = ToolRegistry()
+    caller = ToolCaller(registry)
+
+    # The current prefix + numeric-character contract sees the date separators
+    # as division operators. This is a source-level ambiguity to resolve in a
+    # future sentence-intent contract, not proof that the parser's policy is wrong.
+    tool_name = caller.should_use_tool(query)
+    assert tool_name == "python_exec"
+    kwargs = caller.build_tool_kwargs(query, tool_name)
+    assert kwargs == {"code": "print(29/11/2026)"}
+
+    result = registry.execute(tool_name, **kwargs)
+    assert result.success, result.error
+    assert float(result.output) == 29 / 11 / 2026
