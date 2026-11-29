@@ -89,3 +89,14 @@ Do not replace it with the RDO objective schema, RDO Recursive Extrapolator, his
 5. Do not add an operation schema, join the RDO development path, connect Sentience 5.5 prototypes, or broaden execution without the source contract and governance authority.
 
 **Disposition:** source study only. No runtime change; no tests run as part of this documentation pass; no CI result claimed; no host/runtime behaviour inferred. Preserve frozen S-01–S-25/M1.8, Master Roadmap and Phase 0/Gate 0 boundaries.
+
+
+## Additional sentence path — ProblemMemory lexical retrieval
+
+The GUI chat route separately calls `state.problem_memory.find_matching(prompt)`. The implementation in `theory_x/stage7_sustained/problem_memory.py` strips stopwords and punctuation and matches open problems with at least two content-word overlaps between the raw query and the problem title plus description. `list_open()` returns most-recently-touched first; `find_matching()` preserves that order, and the route injects only `matching[0]` through `format_for_prompt()` (title, description, plan and observations). It does not rank by overlap score.
+
+The module tests cover the threshold, empty/single-word queries, closed-problem exclusion and punctuation. The inspected `tests/test_gui.py` has no route-specific ProblemMemory injection test. This is a source-traced retrieval/context path, not a general semantic parser and not a typed operation representation.
+
+ToolCaller independently receives the original raw prompt for both tool selection and argument construction. It does not receive the ProblemMemory match, formatted problem block, faculty outputs or assembled `belief_text`. ProblemMemory, Mind Aspects and ToolCaller are distinct paths that converge in response context. None is a verified common Sentence Code.
+
+The canonical Sentence Code remains NOT LOCATED in the bounded repository/document/issue search. Do not reconstruct it or promote ProblemMemory, ThoughtPacket, faculty blocks or the descriptive Mind Map into a substitute.
