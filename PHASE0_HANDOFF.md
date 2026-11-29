@@ -353,3 +353,20 @@ The Stage-2 Membrane module docstring claims flushed entries are synthesised int
 ### G-96 — unresolved MIND_MAP doctrine references and past-due marker
 
 The current map check (PR #470 workflow 46230924363) reports missing doctrine references to VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, plus p13_finitude's UNBLOCK 2026-11-21 marker as past due. Both files are not present in the current repository tree and a Library title-only search did not locate them. This is NOT proof they do not exist elsewhere. Preserve NOT LOCATED / UNKNOWN; do not reconstruct the documents. The p13_finitude node remains descriptive metadata: its own notes say the marker is not authorization to rearm, and live process state remains UNKNOWN. No flag or host state changed.
+
+
+### Cross-stage consumer clarification — 29 November 2026
+
+Stage 3 World Model registers `PipelineHooks.on_pipeline_event` on DynamicState; the Stage-2 pipeline calls it after F. The hook uses sensation source and branch ID tokens to corroborate beliefs when magnitude >= 0.6 and overlap >= 0.7. It does not require successful `tree.attend()`, so F is a processed sensory event, not an attendance-success record.
+
+Stage 4 Membrane is a separate MembraneState object from Stage-2 DynamicState.membrane. Its SelfModel reads DynamicState.status() twice (meta-awareness and attention); its QueryRouter reads it for outside-query context. Stage 6 Fountain reads status for readiness and again for generation. This broadens the snapshot-consumer set; whether these consumers need a coherent shared snapshot remains UNKNOWN.
+
+The Stage-2 Membrane flush still logs the number of entries and discards the returned batch. Neither the Stage-3 hook nor Stage-4 Membrane consumes the flushed accumulator. The module docstring's feedback claim remains unresolved; no runtime change made.
+
+
+Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md` distinguishes Stage-2 DynamicState.membrane from Stage-4 MembraneState, traces Stage-3 PipelineHooks as the immediate F-event consumer, and identifies Stage-4 SelfModel/QueryRouter and Stage-6 Fountain as DynamicState.status() readers. The status snapshot is also passed into Global Workspace salience arbitration. No snapshot-coherence failure is yet reproduced.
+
+
+### Sentence Code / Sentience Code distinction
+
+The separate `kron777/Sentience_5.5` repository contains prototype Cognitive_Reasoning_Node and Action_Execution_Node files. The NEX translation map dated 2026-05-09 historically marks those nodes out of scope and records 6 ports, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. Do not treat this historical map or those separate prototypes as the existing NEX Sentence Code. The user's current term “Sentence Code” is preserved separately from “Sentience Code”; the exact NEX path/schema remains NOT LOCATED. Continue source search; do not recreate or substitute.

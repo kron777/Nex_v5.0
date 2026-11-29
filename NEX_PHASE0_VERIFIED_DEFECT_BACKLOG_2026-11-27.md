@@ -497,7 +497,7 @@ The one-pen census of 112 sites is a pre-merge snapshot at `a6d08405`; rerun `py
 
 ### G-93 — Stage-2 Bonsai/Membrane concurrent mutation lost updates (OPEN / Phase 0 characterization)
 
-**Current source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743`. Relevant paths: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/membrane.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, and `tests/test_dynamic_concurrency_characterization.py`.
+**Current source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. Relevant paths: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/membrane.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, and `tests/test_dynamic_concurrency_characterization.py`.
 
 **Ownership path:** the Stage-2 sense-poll worker runs the A–F pipeline and mutates Bonsai through `attend()`; the accumulator worker calls Bonsai `decay_pass()` and Membrane `decay_accumulator()`/`flush_accumulator()`; the consolidation worker can call both `decay_pass()` and `prune_pass()`. These operations share in-memory objects without explicit synchronization in the inspected source.
 
@@ -519,18 +519,18 @@ The equivalent standalone probe in draft PR #467 passed exact-head workflow `462
 
 ### G-94 — Mind-map source-kind legend omits supported `inferred` kind (CLOSED / corrected by PR #470)
 
-**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743`. `mind_map/MIND_MAP.yaml` `meta.policy.source` says the source kind must be `file | absent | composite`. The validator in `mind_map/mind_map.py` defines `SOURCE_KINDS = ("file", "absent", "composite", "inferred")` and accepts `inferred`; current nodes `p7_valence` and `p12_selfreport` use that kind. The mismatch is in the descriptive policy prose, not the validator or runtime.
+**Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. `mind_map/MIND_MAP.yaml` `meta.policy.source` says the source kind must be `file | absent | composite`. The validator in `mind_map/mind_map.py` defines `SOURCE_KINDS = ("file", "absent", "composite", "inferred")` and accepts `inferred`; current nodes `p7_valence` and `p12_selfreport` use that kind. The mismatch is in the descriptive policy prose, not the validator or runtime.
 
 **Resolution:** PR #470 merged as `fa9cf508b21c48824fbf585ec9c77606caf2b743`. The metadata legend now includes `inferred`, and `tests/test_mind_map_policy.py` asserts that every validator source kind appears in the legend. Exact-head workflow `46230924363` passed 3,079 tests, 7 skipped, 4 xfailed, 86 subtests; baseline passed. The map remains descriptive only.
 
 
 ### G-95 — Stage-2 Membrane flush feedback contract not present in current worker (OPEN / contract unknown; not a verified defect)
 
-**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743`. `theory_x/stage2_dynamic/membrane.py` module docstring claims flush synthesises pattern-sensations and feeds them back through the A–F pipeline. In the current `theory_x/stage2_dynamic/__init__.py::_accumulator_loop`, the returned `flushed` entries are used only for an INFO log containing `len(flushed)`; the list is then discarded. The Stage-2 README describes patterns of engagement but does not specify the feedback mechanism. The inspected GUI, Fountain generator and crystallizer have no Stage-2 accumulator consumer.
+**Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. `theory_x/stage2_dynamic/membrane.py` module docstring claims flush synthesises pattern-sensations and feeds them back through the A–F pipeline. In the current `theory_x/stage2_dynamic/__init__.py::_accumulator_loop`, the returned `flushed` entries are used only for an INFO log containing `len(flushed)`; the list is then discarded. The Stage-2 README describes patterns of engagement but does not specify the feedback mechanism. The inspected GUI, Fountain generator and crystallizer have no Stage-2 accumulator consumer.
 
-Related nuance: `pipeline.py::step_F` ignores the return from `tree.attend()`, then appends to Membrane, logs an F event and increments the count. Its docstring defines the return as count logged, and the pipeline event schema has no attendance-success field. An F row therefore does not prove successful Bonsai mutation.
+Related nuance now source-traced: `pipeline.py::step_F` ignores the return from `tree.attend()`, then appends to the Stage-2 Membrane, logs an F event and increments the count. Stage 3 `PipelineHooks` consumes the F event using sensation-source and branch-ID tokens for belief corroboration at magnitude/overlap thresholds; it does not check attendance success. F therefore means processed sensory event, not successful Bonsai mutation. Stage 4 Membrane is a separate object; its SelfModel and QueryRouter read DynamicState.status().
 
-**Disposition:** OPEN / intended contract UNKNOWN. This may be a stale/aspirational module docstring or a missing feedback wire. It is not yet a verified defect because the controlling specification and expected feedback semantics have not been located. Do not implement feedback, silently rewrite the docstring, add a second event store, or change F-step semantics until the contract and consumers are traced. Phase 0 only; no runtime code changed.
+**Disposition:** OPEN / intended contract UNKNOWN. This may be a stale/aspirational module docstring or a missing feedback wire. It is not yet a verified defect because the controlling specification and expected feedback semantics have not been located. Stage 3's F-event hook is a separate immediate consumer and does not consume flushed accumulator batches; Stage 4 Membrane is a different object. Do not implement feedback, silently rewrite the docstring, add a second event store, or change F-step semantics until the contract and consumers are traced. Phase 0 only; no runtime code changed.
 
 
 ### G-95 continuation — remediation options recorded, no fix selected
@@ -540,6 +540,6 @@ Related nuance: `pipeline.py::step_F` ignores the return from `tree.attend()`, t
 
 ### G-96 — MIND_MAP doctrine references not located; p13_finitude unblock marker past due (OPEN / authority gap)
 
-**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743`. The CI map check in workflow `46230924363` warns that `meta.doctrine` cites `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, neither present in the current repository tree. A Library title-only search for both exact names returned no results. Preserve status as **NOT LOCATED / UNKNOWN**; this does not prove the files do not exist in another archive or source. Do not reconstruct them.
+**Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. The CI map check in workflow `46230924363` warns that `meta.doctrine` cites `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, neither present in the current repository tree. A Library title-only search for both exact names returned no results. Preserve status as **NOT LOCATED / UNKNOWN**; this does not prove the files do not exist in another archive or source. Do not reconstruct them.
 
 The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. Its map note explicitly says this is not authorization to rearm; the launch line removal and live process state are separate facts. The Tibetan mind map is descriptive only. No feature flag, process, service or host state changed.
