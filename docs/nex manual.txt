@@ -3446,3 +3446,127 @@ Full record: `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.
 AI consensus is not proof (§12). Disagreements go to the founder with evidence.
 
 No runtime or authority change.
+
+
+---
+
+## Supplement 65 — Human sentence → machine effect: cross-boundary findings (29 November 2026)
+
+Full record: `research/NEX_CROSS_BOUNDARY_SENTENCE_OPERATION_INVESTIGATION_2026-11-29.md`.
+
+All findings below are scratch experiments on the real `scan()`/`reconcile()` code (6/6 pass, release mutations 4/4 caught) or source reads. No runtime change.
+
+**Four paths from a sentence to a machine effect:**
+- **P1:** user → ToolCaller → typed kwargs → allowlisted execution → transient result → prompt. No approval, no verification.
+- **P2:** an admin user's release phrase plus topic overlap → commitment released. No approval or confirmation.
+- **P3:** a NEX "I will …" → frozen claim → reconciler verdict; NEX "I release / I won't / I will not" plus topic overlap → self-release.
+- **P4:** Mind Aspect stance producers that persist state while interpreting a sentence (compassion level, affect carry).
+
+**Findings:**
+- **Same-utterance self-cancellation.** "I will reflect on the threshold problem by tomorrow, and I won't rush it." creates and immediately releases the commitment.
+- **Rhetorical negation releases.** "I won't stop thinking about the threshold problem." releases the commitment.
+- **Operator asides release.** "Don't worry about lunch; the threshold problem still matters to me." releases an operator-owed commitment. Non-admin text cannot.
+- **Lineage asymmetry.** A release records its triggering utterance; a discharge does not record its evidencing thought.
+- **One heuristic, implemented twice.** The lexical overlap rule decides both discharge and release.
+- **Releases distort a canary.** Releases never breach and count toward the `release_rate()` canary.
+- **No verification join for user operations.** The expectations ledger has a closed set of five NEX-internal producers, so no user-sentence operation is ever verified.
+- **Latent dispatch trap.** `reconcile()` sends any unrecognised producer to `_evidence_owned()`. Extending the producer set without a dispatch branch would therefore adjudicate against an unrelated owned-belief row.
+
+**Negative censuses:** the G-77 pattern does not recur in AppState attribute checks (3 hits, none dead) or in `AttributeError` handlers (2, benign). It lives behind broad `except Exception` handlers.
+
+**Conclusion, in bias-safeguard form:**
+- For: every stage except approval exists somewhere, so composition may close the chain without a second store.
+- Against: the stages are lexical, local and unjoined.
+- The next missing connection is a verifier join for user-operation results, plus the absent approval stage.
+- The smallest discriminating experiment is a test-local producer for the #503 arithmetic operation, run through the real `reconcile()`.
+- The canonical Sentence Code location remains NOT LOCATED. It now needs an external input (the separate repository).
+
+**Challenges to co-investigator conclusions:**
+- the §119 20% metric is bound to the unlocated artifact;
+- "not a human command compiler" is overstated, given P2;
+- "explicit denial confirmed" is contract ambiguity;
+- the trust-boundary placement is under the interior header, not only the user role.
+
+Each challenge names the source or experiment that would resolve it.
+
+---
+
+## Supplement 66 — Investigative method: tracing, wiring, interaction, mutation and challenge (29 November 2026)
+
+### 1. Trace a complete causal path
+
+Record nine stages for every promising path:
+1. input;
+2. parsing and interpretation;
+3. intermediate representation;
+4. selection and routing;
+5. capability and approval;
+6. execution;
+7. result capture;
+8. feedback to the model or user;
+9. persistence and every later reader.
+
+At each stage, note what is transformed, lost, duplicated, reinterpreted or silently ignored. Then follow one boundary further than the apparent endpoint.
+
+### 2. Test production wiring
+
+- Call the real factory or route with the production object, not a reconstruction.
+- Pin the boot premise (which object fills the slot).
+- Prove the test is a path test with a wiring mutation: hand over a raw object, remove the install. If that mutation survives, the test verifies a helper.
+- Match fixtures to the real caller's conventions (for example the `Row` row factory).
+
+### 3. Discover cross-component interactions
+
+- Enumerate every reader of any field a change would alter.
+- Look for two rules acting on one input: commit and release in the same utterance; retire then demote; execute then refuse.
+- Run the candidate change only in a scratch worktree, against the readers' own tests.
+
+### 4. Use mutation tests and negative controls
+
+- Apply mutations singly and record a kill matrix.
+- Require each test to have an independent killer, not only "the fix".
+- Add control mutations that must survive, plus premise and wiring mutations.
+- Pair every positive characterization with negative controls: no evidence, below threshold, wrong role, same timestamp.
+- **A surviving mutation is a question, not permission to add code.** Investigate why it survived first.
+
+### 5. Implementation defect versus unresolved semantic decision
+
+- **A defect** contradicts a located specification, a stated invariant or the code's own documented contract. Examples:
+  - the wrapper's "all other methods are delegated" claim;
+  - the "discard at Tier 7" docstring.
+- **A semantic decision** is a behaviour that follows correctly from a rule whose intended meaning is not located. Examples:
+  - lexical discharge;
+  - "I won't" as release;
+  - tool precedence.
+- Record semantic decisions as UNKNOWN, with the founder as owner. Never "fix" them on the strength of a test.
+
+### 6. When research should resume instead of coding
+
+Return to research when any of these holds:
+- the next change would choose a meaning that is not located;
+- a mutation survives for reasons not yet understood;
+- a fix would re-enable a masked behaviour (G-77 tier-8);
+- two documentation channels disagree;
+- the evidence is helper-level only;
+- the change cannot be isolated, tested at its consumers or rolled back.
+
+### 7. How an AI challenges its own and another AI's conclusions
+
+- State each conclusion with the exact evidence class (SRC / TEST / EXP / CI / RUNTIME).
+- Design the control that would falsify it, and run that control before reporting.
+- Record corrected assumptions explicitly. Never delete them silently.
+- When conclusions differ, name the exact source line, test or experiment that would decide between them. Never settle by agreement.
+- Agreement between AIs is not evidence.
+
+### 8. Bias safeguard for architectural proposals
+
+For each major proposal, record:
+1. the strongest case for;
+2. the strongest case against;
+3. the available evidence;
+4. the missing evidence;
+5. the smallest discriminating experiment.
+
+Distinguish impossible, unsupported, unimplemented and unknown. Do not dismiss emergent or learned architectures because they are unconventional, and do not assume conventional patterns are superior.
+
+No runtime or authority change.

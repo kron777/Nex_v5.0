@@ -3496,3 +3496,45 @@ See manual Supplement 63 and `research/NEX_PHASE0_INDEPENDENT_VERIFICATION_2026-
 **Roles:** author, independent verifier and docs steward rotate per PR. Consensus is not proof.
 
 A proposed Claude development environment covers `CLAUDE.md`, skills, subagents, hooks, evidence capture and continuity. It is recorded as a founder-approval proposal, not installed: manual Supplement 64 and `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.md`.
+
+
+## §142 — Human sentence → machine effect: four paths and cross-boundary findings (29 November 2026)
+
+**Paths:**
+- **P1:** the ToolCaller lexical operation; no approval, no verification.
+- **P2:** admin release phrase plus topic overlap → commitment released.
+- **P3:** NEX commitments and self-release, including bare "I won't".
+- **P4:** Mind Aspect stance producers that persist state while interpreting.
+
+**Findings (scratch experiments on real code; controls and release mutations all caught):**
+- same-utterance self-cancellation;
+- rhetorical negation releases;
+- operator asides release operator-owed commitments;
+- release records its trigger, discharge does not;
+- one lexical overlap rule is implemented twice and decides both discharge and release;
+- releases feed the `release_rate()` canary;
+- the closed five-producer expectations ledger means no user operation is verified.
+- latent: `reconcile()` sends any unrecognised producer to `_evidence_owned()`.
+
+**Negative censuses:** AppState attribute checks and `AttributeError` handlers do not show the G-77 pattern.
+
+**Conclusion (bias-safeguard form):**
+- The next missing connection is a verifier join for user-operation results, plus the absent approval stage.
+- The smallest experiment is a test-local producer run through the real `reconcile()`.
+- The Sentence Code location needs an external input.
+
+**Challenges** to the §119 metric and to the #503/#504/#505 framings are recorded with their resolving evidence.
+
+See manual Supplement 65 and `research/NEX_CROSS_BOUNDARY_SENTENCE_OPERATION_INVESTIGATION_2026-11-29.md`. Phase 0 only.
+
+## §143 — Investigative method chapter (29 November 2026)
+
+Manual Supplement 66 records:
+- complete nine-stage causal tracing;
+- production-wiring tests with wiring and premise mutations;
+- interaction discovery through a reader census;
+- mutation kill matrices with negative controls (a surviving mutation is a question, not permission to add code);
+- the defect-versus-semantic-decision rule;
+- when research should resume instead of coding;
+- AI self-challenge and cross-challenge rules;
+- the architectural bias safeguard (strongest case for and against, evidence, missing evidence, discriminating experiment).

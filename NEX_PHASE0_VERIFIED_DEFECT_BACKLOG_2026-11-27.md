@@ -590,3 +590,18 @@ Metacognition.tick() is called from the chat route; each tick invokes _detect_dr
 **Behaviour (EXP, real `ToolCaller`):** `ToolCaller.should_use_tool()` returns `None` when a math keyword (`evaluate`, `result of`, `math`) matches but no arithmetic expression is extractable. The URL branch is never reached, so `Evaluate this article: <url>` selects no tool.
 
 **Status:** characterization only. The intended precedence contract is UNKNOWN. No change is proposed. See INDEX §140.
+
+
+### Unclassified commitment release semantics — 29 Nov 2026
+
+**Behaviour (EXP, real `scan()`/`reconcile()`):**
+- `_RELEASE` includes bare "I won't" / "I will not".
+- Release matching reuses the topic-overlap rule (≥ `min(2, |topic|)`), implemented separately from `evidence()`.
+- Consequences:
+  - an utterance can create and release its own commitment;
+  - a rhetorical negation releases;
+  - an admin operator's aside that repeats the topic releases operator-owed commitments.
+- Releases count toward the `release_rate()` canary.
+- A discharge verdict does not record its evidencing thought; a release does record its trigger.
+
+**Status:** characterization only. The intended semantics are UNKNOWN and founder-owned. No change is proposed. See INDEX §142.

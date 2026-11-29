@@ -899,3 +899,19 @@ The manual now records these as Supplements 61–62; INDEX §§138–139. No run
 **Records:** manual Supplements 63–64; INDEX §§140–141; `research/NEX_PHASE0_INDEPENDENT_VERIFICATION_2026-11-29.md`; `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.md` (environment proposal, not installed).
 
 No runtime change. Phase 0 / Gate 0.
+
+
+## Sentence → machine effect census and method chapter — 29 November 2026 (Claude)
+
+**Paths:** four (P1–P4). New characterizations from scratch experiments on real code:
+- same-utterance commitment self-release;
+- rhetorical "I won't" release;
+- operator-aside release;
+- the discharge/release lineage asymmetry;
+- no verifier join for user operations.
+
+**Next missing connection:** the verification and approval join for user-sentence operations. Smallest experiment: a test-local producer run through the real `reconcile()`.
+
+**Records:** manual Supplements 65–66; INDEX §§142–143; `research/NEX_CROSS_BOUNDARY_SENTENCE_OPERATION_INVESTIGATION_2026-11-29.md`.
+
+No runtime change. Phase 0 / Gate 0.
