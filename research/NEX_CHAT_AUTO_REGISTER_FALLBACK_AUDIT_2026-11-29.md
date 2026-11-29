@@ -41,3 +41,14 @@ The fixed Philosophical fallback was an explicit 29 May 2026 choice, not an acci
 A later, separate Fountain experiment on 3 June 2026 (commit `1151e439093d`, report included in that commit) found a register-direction effect in the **Fountain fire path**: repeated Philosophical self-nature framing was associated with narrow, recurring self-existence output when fed varied hot beliefs; a gated SYNTH_EMIT path using Conversational and an explicit outward synthesis prompt produced cross-domain outputs across eight fires. This is not a chat-route A/B and does not prove the chat default is harmful. It is counter-evidence to treating Philosophical as universally richer for every task; register direction changes what the same model is invited to do.
 
 **Reconciled disposition:** the chat default was intentional in its original context, but the AUTO label still does not mean intent classification, and the present code still bypasses `ExecutiveControl.select()`. The later Fountain experiment supplies a reason to review context-specific register choice rather than promote one register as universally best. No chat or Fountain register change is selected. The historical test and the later Fountain evidence must not be conflated into a single causal claim.
+
+
+## Membrane register-hint cross-check
+
+The normal route also invokes `MembraneState` / `QueryRouter`, so I checked whether it replaces the initial fallback. It does not select an alternative register:
+
+- `QueryRouter._outside_route()` returns `register_hint=None`.
+- `QueryRouter._inside_route()` returns `register_hint="philosophical"`.
+- `gui.server.api_chat()` only applies `register_override` when `register_name` was omitted. Therefore both route sides leave the initial `Philosophical` selection intact.
+
+This is source-confirmed for the current router; it narrows the ambiguity. AUTO still doesn't mean an intent classifier, and Membrane side doesn't cause a non-Philosophical selection. The new PR #497 route test exercises a real OUTSIDE Membrane path; the INSIDE return contract is source-inspected and yields the same register. No route or classifier change is selected.
