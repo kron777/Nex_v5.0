@@ -66,3 +66,8 @@ Latest head `15c63eeacafb4ac6144bf26618be12609fd381c3`; exact-head CI is pending
 5. Establish the intended restart-memory policy: candidate warming, text rendering, or both. No configuration change is authorized by this source study.
 
 **Boundaries:** no runtime code, schema, feature flags, data, host state, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed.
+
+
+## Exact-head fixture result — PR #481 (29 November 2026)
+
+Workflow `46261700858` passed at head `15c63eeacafb4ac6144bf26618be12609fd381c3`: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests. Baseline gate and disposable sandbox probe passed. Mind Map check reported 30 nodes, 0 unverified, 12 dark, 2 blocked. The fixture proves candidate selection and OFF/ON prompt rendering for a paused Tier-6 resumed belief under explicit environment settings; it does not prove the actual host's inherited flag value.
