@@ -319,3 +319,22 @@ The route consequence is larger than a classification label: INSIDE attaches a s
 **Next probe:** table-drive positive, negative and boundary cases (including “youth employment trends”), assert classifier side, then assert route fields with fake retriever/self-model objects. Check the intended membrane contract before classifying any mismatch as a defect. Do not change runtime code merely to make the test pass.
 
 **Evidence status:** source-derived deterministic hypothesis + identified test-coverage gap; not test-executed, not runtime-observed, not frequency-measured. No behaviour fix or policy interpretation is authorized by this note.
+
+
+## 18. Membrane intent semantics and ExecutiveControl invocation recheck (29 November 2026)
+
+**Snapshot:** current `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+### Membrane: intended distinction versus matching mechanism
+
+`classifier.py` performs substring membership against the configured self-inquiry set, including `you`. The architecture document describes the contract as “self-inquiry queries” versus “world queries”; the classifier docstring says the same. The doctrine's smoke examples distinguish self-inquiry from OUTSIDE-route queries, but do not specify a token grammar. A world query containing `youth` is therefore a source-derived false-positive candidate. The INSIDE route's effect includes self-model snapshot composition, inside-filtered belief retrieval and a Philosophical register hint. A test must capture all of these outputs and include ambiguous/mixed examples; a simple expected-side assertion is not enough to establish intent.
+
+### ExecutiveControl: constructed, registered, but not invoked in current chat route
+
+Current `gui/server.py` creates `_executive = _ExecControl(...)` and registers it as a process-lifetime node. However, in `api_chat` the active default register expression selects an explicitly requested register or defaults to Philosophical. The adjacent comment (2026-05-29) says “Revert: restore the _executive.select branch below,” confirming the classifier call was intentionally disabled in that route. Later, the route may apply the Membrane's Philosophical override when the user did not choose a register. A full search of the current file finds no `_executive.select()` invocation.
+
+This appears to conflict with the historical `theory_x/DOCTRINE.md` §5 row 3, which records Executive Control as wired and cites EC-A HUD results. The correct status is not “the node is absent”: it is present and registered, while its current chat selection path is disabled. The historical Doctrine records an earlier state and should not be treated as current runtime proof. No runtime log or host counter was inspected.
+
+**Audit rule reinforced:** distinguish module construction, SentienceNode registration, per-request invocation, downstream output consumption and live-host behavioural evidence. These are separate evidence levels.
+
+**Disposition:** source/documentation reconciliation only. No ExecutiveControl wiring or register policy changed. No Membrane classifier change proposed pending a controlled characterization and authoritative intent confirmation.
