@@ -917,3 +917,29 @@ sentence requests. Do not repurpose it as NEX Sentence Code.
 
 Canonical Sentence Code remains NOT YET LOCATED. No runtime, tests, flags,
 host or action authority changed; Phase 0/Gate 0 remains.
+
+======================================================================
+RESEARCH SUPPLEMENT 11 — 29 NOVEMBER 2026
+SELFMINDVIEW INTENTIONS ARE NOT USER INTENT
+======================================================================
+
+See INDEX.md §85 and:
+research/NEX_SELFMINDVIEW_INTENTIONS_NOT_SENTENCE_CODE_2026-11-29.md
+
+SelfMindView is a real live internal-state context path:
+run.py constructs it, starts its 300-second snapshot loop and assigns it
+to AppState; gui/server.py calls current_summary() and adds that text to
+belief_text under "Current cognitive state".
+
+Its "intentions" read the latest open problem and active drive from NEX's
+existing conversations store and present problem/drive samples. They are
+NEX's own focus/drive indicators, not the human's current sentence decoded
+into an operation. They are not opcodes, arguments, capability requests or
+execution instructions. SelfMindView is a projection of existing state,
+not an authoritative new store.
+
+Keep it as internal cognitive-state context, not a substitute for Sentence
+Code. Source proves the prompt-context edge, not model uptake; the bounded
+test suite does not route-test that full injection. Canonical Sentence Code
+remains NOT YET LOCATED. No runtime/test/flag/database/host/action authority
+changed; Phase 0/Gate 0 remains.
