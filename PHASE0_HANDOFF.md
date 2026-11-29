@@ -1079,3 +1079,10 @@ PR #503 exact-head workflow 46305554996 passed 3,095 passed / 7 skipped / 5 xfai
 ## 30 November — §161 tracked ToolCaller wiring
 
 run.py constructs ToolRegistry + ToolCaller in its “12. Tool use” block, assigns both to AppState, then calls create_app(state). api_chat invokes them when non-None. run.py starts Flask threaded=True; nex_keepalive.sh launches run.py. This establishes source reachability under the tracked launcher, not live host activation or model uptake. It is still only three bounded capabilities; no shared Sentence Code, no Mind Aspect→ToolCaller handoff, no general typed operation IR or final-answer/result verifier. Canonical owner-authored Sentence Code remains NOT LOCATED. See INDEX §161 and manual Supplement 84.
+
+
+## 30 November — §162 message-row identity and chat-history ordering
+
+`messages.id` is already an AUTOINCREMENT primary key; `Writer.write()` returns `lastrowid`; and `api_chat` captures the incoming user row ID in `_user_message_id`. `_recent_dialogue()` ignores that ID and drops the tail by text equality only. Candidate: pass the current row ID and bound history to `id < current_user_message_id` (same session/role filters) to snapshot at request arrival without adding schema or a second store. Initialize the ID to `None` before the insert branch; absent writer/failed insert otherwise leaves it unbound. Reply-completion ordering remains an open semantic question. No production change.
+
+PR #509's affect-state cases are direct concurrent faculty-function tests, not HTTP route tests. The separate two-client history test's first run failed only on a missing test import; the import and current-prompt capture helper have both been corrected. Latest test head `c10d879d0a2e5ce749db80175f16fc901be0f9d4`, workflow `46324397288`, is in progress; do not claim route-level verification until it passes. No live-host observation or defect classification. See INDEX §162 and manual Supplement 85.
