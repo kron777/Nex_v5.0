@@ -291,13 +291,30 @@ def test_distinct_web_sources_with_same_body_have_no_tool_result_source_link(
     assert reply_one["tool_used"] == reply_two["tool_used"] == "web_fetch"
     assert first["payload"]["tool_used"] == second["payload"]["tool_used"] == "web_fetch"
 
+    arrival_one = _one(first["events"], stage="input_arrival")
+    arrival_two = _one(second["events"], stage="input_arrival")
+    user_delta_one = _one(
+        first["events"], stage="sqlite_writer_delta", table="messages", role="user"
+    )
+    user_delta_two = _one(
+        second["events"], stage="sqlite_writer_delta", table="messages", role="user"
+    )
     execution_one = _one(first["events"], event="tool_execution")
     execution_two = _one(second["events"], event="tool_execution")
     injection_one = _one(first["events"], event="tool_prompt_injected")
     injection_two = _one(second["events"], event="tool_prompt_injected")
 
-    # The original user message differs, but neither the durable tool event
-    # nor the model-facing result block binds the fetched URL to the result.
+    # Input-level causal lineage exists: both the user-row write and tool
+    # execution point to the same input-arrival event, and injection points
+    # to execution. The exact URL argument and returned body are not separately
+    # bound by argument/result digests or source metadata.
+    assert arrival_one["metadata"]["sha256"] != arrival_two["metadata"]["sha256"]
+    assert arrival_one["event_id"] in user_delta_one["parent_ids"]
+    assert arrival_two["event_id"] in user_delta_two["parent_ids"]
+    assert arrival_one["event_id"] in execution_one["parent_ids"]
+    assert arrival_two["event_id"] in execution_two["parent_ids"]
+    assert injection_one["parent_ids"] == [execution_one["event_id"]]
+    assert injection_two["parent_ids"] == [execution_two["event_id"]]
     assert execution_one["metadata"] == execution_two["metadata"]
     assert set(execution_one["metadata"]) == {"tool_name", "success", "error_type"}
     assert execution_one["metadata"]["tool_name"] == "web_fetch"
