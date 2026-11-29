@@ -596,3 +596,10 @@ No flags changed. Phase 0/Gate 0 unchanged.
 Reviewed the separate Sentience_5.5 action-related files. Directive capture, LLM action proposal, deterministic approval and action execution are distinct classes, with no evidenced end-to-end call chain between them. The Behavior_Execution_Node records generated fields as 'executed' in a log but does not perform a physical/tool action in the inspected method; Action_Execution_Node's `_perform_action()` is a random placeholder and is not wired to The_Central_Column. The CentralColumn has a generic Signal and node protocol that these action classes do not implement. This is historical lineage, not the canonical Sentence Code. INDEX §100, wire trace §37 and locator §9 record the boundary. Keep Sentience_5.5 separate from NEX.
 
 Canonical Sentence Code in active NEX remains NOT LOCATED. No production code or runtime changed; Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot test addendum — G-109 rut-mirror OFF caller coverage (29 November 2026)
+
+The Phase 0 evidence branch adds `tests/test_metacognition.py::TestRutMirrorGateCharacterization` at commit `159c86067c7aa687ba92d0424cc019e5e4df250f`. The fixture seeds four recent ordinary Genius-tag rows, then compares the positive Metacognition path with the OFF-flag paths through both SelfNarrative and Metacognition. The Metacognition OFF-path test dynamically xfails if a rut note is written despite `NEX5_RUT_MIRROR_OFF=1`; the direct SelfNarrative entrypoint is expected to suppress it. The exact-head CI result must be checked before treating the characterization as validated.
+
+This is a test-only Phase 0 probe. It does not repair the source guard, change any flag or host configuration, inspect live databases, or establish a runtime occurrence. G-109 remains OPEN. A later repair requires the relevant approval and should place the guard at the shared effect boundary, then re-check every caller. INDEX §101 records the source comparison and method refinement. Frozen specification, Master Roadmap, Phase 0/Gate 0 and Phase 1 boundaries remain unchanged.
