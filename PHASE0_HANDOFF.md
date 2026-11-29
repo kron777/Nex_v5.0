@@ -1045,3 +1045,12 @@ Writer.transaction(callback) already runs a read/write callback on the single Wr
 ## 30 November — §157 concurrent chat-history candidate
 
 sendChat() permits a second submission while a prior request is pending; Flask runs threaded=True. api_chat inserts user rows before composition. _recent_dialogue() removes current_prompt only when its matching user row is the final row. If request B inserts after request A but before A's history query, A is no longer the tail; A and B may both appear as prior dialogue while A is also the current prompt. The messages schema has no turn_id/reply_to_message_id; assistant rows are inserted after generation and may follow completion order. Test the helper interleaving, then route-level delays if feasible. Consider history bounded by current user_message_id and explicit assistant-to-user turn link; a per-session queue may serialize slow model calls. See INDEX §157 and manual Supplement 80.
+
+
+## 30 November 2026 — reply-fidelity test retention / PR #510
+
+The route-level reply-fidelity characterization passed historically at exact commit `e942226a9977e9317e79ce2939d7a2e11165dd04` (workflow `46318225403`: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests). Source comparison shows that the final #506 documentation branch is 14 commits beyond that commit and removes the 447-line test module in its net diff. Do not interpret the historical pass as proof that the final documentation branch retains the tests.
+
+Draft PR #510 restores the eight-test module on current main as a single test-only file. Commit `b097915f9f328f6868d955066a2e78de9cff46cc`; exact-head workflow `46323124617` was in progress at this snapshot. Recheck this workflow before stating CI is green. Keep #510 separate from production remediation and keep it draft pending owner review.
+
+The test-local verifier/fidelity observer runs after `/api/chat` returns. It is a post-hoc characterization aid, not a production verifier or in-request gate. The exact reply grammar applies only to the deterministic arithmetic fixture. No runtime, prompt, schema, authority, frozen-specification or host change; Gate 0 remains pending.
