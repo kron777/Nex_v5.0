@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; merged PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743` corrected the mind-map source-kind legend
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §87 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. This documentation update has no new exact-head CI result.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2650,3 +2650,32 @@ The existing SelfMindView tests check protocol, interval, state shape, persisten
 These mechanisms are not interchangeable with dialogue history, WorkingMemory, SelfMindView or affective carry. Use the exact temporal contract and consumer when describing continuity.
 
 **Next bounded research:** close the snapshot-writer trigger/consumer chain; close metacognition's post-tick output destination and its route-test boundary; verify interoception cadence and timestamp freshness at prompt assembly. No runtime, test, flag, database, host, map, frozen spec, roadmap or action authority changed. Phase 0 / Gate 0 remains.
+
+
+---
+
+## §87 — Snapshot shutdown, metacognition delivery and interoception freshness (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md`.
+
+### Snapshot writer
+
+`run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain loop calls `write_snapshot()` after each eligible generation attempt; the call is not conditional on a non-empty thought. The class docstring's “after each fountain fire” description is therefore narrower than the actual loop call site.
+
+A more important ownership interaction is visible in source: `run.py` first installs its boot SIGTERM handler, then `StateSnapshotWriter.__init__()` replaces it with a handler that writes a snapshot, resets SIGTERM to default and re-raises. The final `_graceful_standby` handler is only installed after the Flask app is built. A SIGTERM during that intervening boot window can bypass the intended boot-shutdown request/rollback path.
+
+During normal standby, `_graceful_standby` drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish the documented final snapshot on normal graceful standby. No host shutdown was induced.
+
+### Metacognition post-tick consumer
+
+The active chat route calls `metacognition.tick()`, then `format_for_prompt()`, appends non-empty text to `belief_text`, records an injection log and later sends the accumulated context through the VoiceRequest path. `_write_event()` invalidates the recent-event cache after its synchronous Writer call; `tick()` refreshes the cache before returning. A newly committed event can therefore be selected for same-turn formatting rather than waiting for the 60-second cache TTL. PR #450 supplies route-level fixture evidence for metacognitive text reaching the mocked voice transport. This proves a prompt/transport edge, not model uptake or behavioural benefit.
+
+### Interoception freshness boundary
+
+Stage-1 Interoception polls every 30 seconds and persists both a SenseEvent timestamp and a payload containing `last_created_at`. Stage-4 SelfModel reads only the payload, drops the SenseEvent timestamp, `last_created_at` and `beliefs_since_last_poll`, and formats belief counts without sample age. The SelfModel consumer does not consult scheduler freshness/error status. A stale last-known sample could therefore be presented without a freshness qualifier; no stale host sample was observed.
+
+**Disposition:** source-level continuity and lifecycle findings. No runtime fix or defect verdict is selected. The exact shutdown and stale-sample behaviours need isolated characterization before backlog classification.
+
+**Next:** add focused tests for snapshot signal ownership/final-write semantics and SelfModel sample-age visibility. Preserve centralized shutdown ownership; do not choose a freshness threshold without evidence.
+
+**Boundaries:** documentation/research only; no runtime, schema, flags, database, host state, frozen specification, roadmap or action authority changed. Phase 0 / Gate 0 remains.
