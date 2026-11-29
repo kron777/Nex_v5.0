@@ -306,3 +306,16 @@ A bounded edge-case candidate is visible in the classifier: the keyword `you` is
 **Architectural consequence:** preserve at least four separate concepts: self/world retrieval routing, voice-register selection, cognitive interpretation by Mind Aspects, and typed operation/capability authority. Similar language such as “Executive Control” or “Membrane” must not promote a presentation/retrieval component into an executor or approval authority. The Mind Map remains descriptive only.
 
 **Disposition:** Phase 0 source audit. No runtime, test, flag, map, schema, database, tool allowlist or approval policy changed. The broad-substring classifier edge case remains a candidate for isolated characterization, not a verified defect. Canonical Sentence Code remains NOT LOCATED; no substitute is proposed.
+
+
+## 17. Membrane classifier substring boundary — next isolated probe (29 November 2026)
+
+**Current-main snapshot:** `52b93ddddf3e06e7701d291442f4e1992c07a862`. Source blob `theory_x/stage4_membrane/classifier.py`: `84f68975083266ba1a3fecf5322664392711bf10`. Existing test blob `tests/test_membrane.py`: `2137d27538ad6e510dca6f94abbd9e5a677c910e`.
+
+The classifier's self-inquiry keyword set includes `you`; `classify_query` performs raw substring matching. Consequently, `youth` contains the keyword and a world-oriented query containing that word is predicted to return INSIDE. This is deterministic from the inspected implementation, but the exact query has not yet been executed against the test harness. Existing `tests/test_membrane.py` includes positive self-inquiry and world-query examples but no substring-boundary/near-collision cases.
+
+The route consequence is larger than a classification label: INSIDE attaches a self-model snapshot, retrieves inside-filtered beliefs and returns `register_hint="philosophical"`; OUTSIDE retrieves ordinary beliefs and returns no register hint. Controlled route fakes should capture these outputs to avoid conflating classifier behaviour with database ranking.
+
+**Next probe:** table-drive positive, negative and boundary cases (including “youth employment trends”), assert classifier side, then assert route fields with fake retriever/self-model objects. Check the intended membrane contract before classifying any mismatch as a defect. Do not change runtime code merely to make the test pass.
+
+**Evidence status:** source-derived deterministic hypothesis + identified test-coverage gap; not test-executed, not runtime-observed, not frequency-measured. No behaviour fix or policy interpretation is authorized by this note.
