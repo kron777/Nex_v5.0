@@ -18,6 +18,12 @@
 - **Impact:** The 30-node convention is correct. The prior Phase 0 report/crosswalk mislabelled the aggregate 39 entries as nodes.
 - **Disposition:** CLOSED as an audit counting error. No map entries were removed, merged or changed. Preserve the existing 30 nodes, 5 arms and 4 findings.
 
+### D-04 — GeniusTagger “log-only” source descriptions are stale at system level (rechecked 29 November 2026)
+
+- **Sources:** theory_x/genius/tagger.py, run.py, substrate/init_db.py, theory_x/stage6_fountain/generator.py, theory_x/stage_self_narrative/self_narrative.py, theory_x/stage9_metacognition/metacognition.py, theory_x/stage_affect/affect_state.py, gui/server.py.
+- **Discrepancy:** tagger module/class docs, run.py startup log and schema comment describe genius_tags as log-only / say downstream consumers do not exist. Current source reads the score table in the Fountain recent-striking prompt block, Fountain adaptive reanimation governor, optional Fountain continuity block, Metacognition→SelfNarrative rut mirror, AffectState valence calculation, and HUD/panel presentation.
+- **Qualification:** score-row writes remain a separate producer; downstream consumers are now implemented in source. Prompt/predicate participation is established, not model attention, behavioural benefit or current host activation. The tracked log-only descriptions need correction when source-comment edits are authorized.
+- **Disposition:** OPEN documentation/source-map discrepancy. Do not disable consumers or alter the score system on the strength of the old log-only description. Phase 0/Gate 0 unchanged.
 ### D-03 — MIND_MAP doctrine references absent
 
 - **Evidence:** Current-main CI warns that `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt` are missing. Both paths are absent from the current Git tree; path-specific commit-history searches returned no source-file history. Library searches found references to the filenames in an audit/carry-over text, but did not surface either authoritative source document.
@@ -577,6 +583,7 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 
 **Disposition:** OPEN characterization / contract question. Establish whether the rut threshold is about source-event time or score-evaluation time. Build fixtures spanning old fountain ts values but one common tagged_at, then compare expected windows. Do not change timestamps or query semantics until the intended time basis is approved. Phase 0/Gate 0 unchanged.
 
+**G-99 addendum (29 November 2026) — additional consumers of the same scoring clock:** Stage 6 FountainGenerator._retrieve_context_beliefs() uses the last 90 minutes of genius_tags.tagged_at for its adaptive governor. If at least four rows exist and STRIKING rate is <=5%, it changes dormant-belief reanimation cadence from every 20th fire to every fifth and can write a tier-6 self_rut_notice belief once per two hours. Thus the same historical backfill cohort can influence Fountain selection cadence and create a belief notice, not only affect the chat rut mirror and AffectState. The separate 24-hour recent-striking prompt selector likewise uses tagged_at (already noted above). These are conditional source effects; no host backfill/threshold firing observed.
 ### G-100 — Fountain branch summary can classify producer paths as attention branches (OPEN / source-verified semantic risk)
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py alternate event writers; theory_x/stage_tom/self_narrative.py::_active_branches() and build_narrative().
@@ -702,3 +709,15 @@ Because AffectState uses `tagged_at >= now-5400`, the 14-day backfill rows stamp
 **Coverage:** `tests/test_affect_state.py` contains no `NEX5_EXPECT_MOOD`, `source_kind` or own-only filter test. Tests do not characterize the two flag effects together.
 
 **Disposition:** OPEN / arming blocker. Before any owner's explicit arming decision, decide whether own-only filtering is intended as part of this treatment. Either pre-register both effects and a source-mix baseline, or seek authority to separate controls. Preserve the existing pre-registration record; do not silently edit or arm it. No code/flag changes. Phase 0/Gate 0 unchanged.
+
+### G-109 — NEX5_RUT_MIRROR_OFF bypassed by active Metacognition caller (OPEN / source-confirmed control-path defect)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: run.py, gui/server.py::api_chat, theory_x/stage9_metacognition/metacognition.py::tick, theory_x/stage_self_narrative/self_narrative.py::tick/_maybe_notice_rut, tests/test_self_narrative.py, tests/test_metacognition.py.
+
+**Observed wiring:** run.py injects the SelfNarrative instance into Metacognition and stores it in AppState. Every active chat call to state.metacognition.tick() reaches Metacognition.tick(), which directly invokes the injected _maybe_notice_rut() helper when present.
+
+**Control mismatch:** NEX5_RUT_MIRROR_OFF=1 is checked inside SelfNarrative.tick() only. The active Metacognition caller bypasses that method and calls the private helper directly; the helper itself contains no flag guard. Thus the named OFF flag does not suppress the active chat-path rut write when the data/threshold/throttle predicates are met. The flag is present in nex_config.KNOWN_FLAGS; this is not a missing-registration issue.
+
+**Test gap:** tests/test_self_narrative.py::test_tick_is_noop has no qualifying Genius rows; the reviewed Metacognition tests do not inject a SelfNarrative instance with qualifying rows and the OFF flag set. No test proves the bypass on a qualifying data set.
+
+**Disposition:** source-confirmed flag-coverage defect; runtime occurrence/host writes unobserved. Future bounded repair should put the guard in the shared helper/decision boundary and add positive/negative tests for both SelfNarrative and Metacognition invocation paths. No code or flag changes; Phase 0/Gate 0 unchanged.
