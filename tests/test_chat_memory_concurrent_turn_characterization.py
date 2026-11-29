@@ -119,11 +119,18 @@ class TestConcurrentChatHistory(_ChatMemBase):
         self.assertEqual(responses["B"].status_code, 200, responses["B"].get_data(as_text=True))
 
         def user_prompt_for(prompt):
+            # Match the current utterance, not an earlier utterance repeated in
+            # a later request's conversation-history block.
+            current_marker = f'Someone has just said to you: "{prompt}"'
             matches = [
                 message["content"]
                 for payload in captured
                 for message in payload.get("messages", [])
-                if message.get("role") == "user" and prompt in message.get("content", "")
+                if message.get("role") == "user"
+                and (
+                    current_marker in message.get("content", "")
+                    or message.get("content", "").rstrip().endswith(prompt)
+                )
             ]
             self.assertEqual(len(matches), 1, (prompt, len(matches)))
             return matches[0]
