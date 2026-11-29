@@ -204,3 +204,6 @@ The shared-state ownership and remediation-option study is recorded in research/
 
 
 Mind-map metadata follow-up: PR #470 merged as fa9cf508b21c48824fbf585ec9c77606caf2b743; the source-kind legend now includes inferred and its policy test passes. Current map check still reports the two doctrine references VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt as missing from the repository tree and p13_finitude's UNBLOCK 2026-11-21 marker as past due. These remain NOT LOCATED / UNKNOWN and not authorization; no documents were reconstructed and no flag was rearmed.
+
+
+Term distinction: the user has separately referred to a “Sentience Code” in the `kron777/Sentience_5.5` repository. Its prototype Cognitive_Reasoning_Node and Action_Execution_Node are distinct from a verified NEX Sentence Code representation. The NEX translation map is dated 2026-05-09 and historically marks those two nodes out of scope. Preserve both terms until the exact existing NEX artifact is located; do not silently reinterpret “Sentence Code” as “Sentience Code”.
