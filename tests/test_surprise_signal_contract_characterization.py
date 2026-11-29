@@ -10,9 +10,11 @@ PredictiveSubstrate writes `surprise_events`. Two production consumers read it:
   `surprise_flag = 1`.
 
 Pinned here on isolated temporary databases with both real readers:
-1. A single high-score row with surprise_flag = 0 raises confidence_for_fire()
-   above its 0.70 base, but leaves AffectState arousal at the no-surprise level.
-2. Positive control: the same row with surprise_flag = 1 raises both.
+1. A producer-consistent moderate score (0.3, surprise_flag=0) raises
+   confidence_for_fire() above its 0.70 base, but leaves AffectState arousal at
+   the no-surprise level.
+2. Positive control: a producer-consistent high score (0.9, both flags=1)
+   raises both confidence and arousal.
 
 This records that one stored signal carries two different eligibility
 contracts; it does not say which is intended. No runtime code is changed.
@@ -54,11 +56,15 @@ def _run(tmp_path, monkeypatch, *, flag):
     try:
         from theory_x.stage_prediction.surprise_weighting import confidence_for_fire
         if flag is not None:
+            # Match PredictiveSubstrate._verify(): flag thresholds are derived
+            # from score (>0.5 and >0.8), so do not create impossible rows.
+            score = 0.3 if flag == 0 else 0.9
+            big_surprise = int(score > 0.8)
             writers["dynamic"].write(
                 "INSERT INTO surprise_events (triggered_at, prediction_id, "
-                "prediction_type, surprise_score, surprise_flag) "
-                "VALUES (?, 1, 'internal_belief', 0.9, ?)",
-                (time.time(), flag))
+                "prediction_type, surprise_score, surprise_flag, big_surprise) "
+                "VALUES (?, 1, 'internal_belief', ?, ?, ?)",
+                (time.time(), score, flag, big_surprise))
         conf, score = confidence_for_fire(str(paths["dynamic"]))
         return {"conf": conf, "score": score,
                 "arousal": _arousal_after_tick(writers, readers)}
@@ -67,16 +73,18 @@ def _run(tmp_path, monkeypatch, *, flag):
             writer.close()
 
 
-def test_unflagged_surprise_weights_belief_confidence_but_not_arousal(tmp_path, monkeypatch):
+def test_moderate_unflagged_surprise_weights_confidence_but_not_arousal(tmp_path, monkeypatch):
     none = _run(tmp_path / "none", monkeypatch, flag=None)
     unflagged = _run(tmp_path / "unflagged", monkeypatch, flag=0)
     assert (none["conf"], none["score"]) == (0.70, 0.0)
-    assert unflagged["score"] == 0.9 and unflagged["conf"] > none["conf"]
+    assert unflagged["score"] == 0.3
+    assert abs(unflagged["conf"] - (0.70 + 0.22 * 0.3)) < 1e-9
     assert unflagged["arousal"] == none["arousal"]
 
 
-def test_positive_control_flagged_surprise_raises_both(tmp_path, monkeypatch):
+def test_large_flagged_surprise_raises_confidence_and_arousal(tmp_path, monkeypatch):
     none = _run(tmp_path / "none", monkeypatch, flag=None)
     flagged = _run(tmp_path / "flagged", monkeypatch, flag=1)
-    assert flagged["conf"] > none["conf"]
+    assert flagged["score"] == 0.9
+    assert abs(flagged["conf"] - (0.70 + 0.22 * 0.9)) < 1e-9
     assert flagged["arousal"] > none["arousal"]
