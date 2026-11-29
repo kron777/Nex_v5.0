@@ -83,3 +83,14 @@ For this particular test, the relevant detail is that it calls `pytest.xfail()` 
 **Disposition:** this is a deliberate known-gap detector, not a currently enforced failing CI gate. It gives visible test reporting but the baseline allows the documented gap. If future review wants each property to have independent reporting, that is a test-design proposal for a separately authorised phase—not a reason to change it now.
 
 The source-level test harness is protected by the repository's sandbox: the workflow runs Docker with no network, read-only root, dropped capabilities, no-new-privileges and a temporary data directory. This does not make the wrapper test a full-route or live-model test; its current test scope remains the direct `build_tool_prompt()` function.
+
+## 7. Follow-up route-level characterization — PR #477
+
+A separate test-only Phase 0 branch adds `tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_boundary` and is submitted as draft PR #477. It uses the existing Flask test client with a deterministic fake registry; no external HTTP is called. It captures the actual VoiceClient request and checks:
+- hostile-looking external output appears in the user-role message, not the system message;
+- the tool selector is called once and the registry executes once;
+- the isolated tool-result block, rather than the original human sentence, carries source provenance and an explicit `UNTRUSTED` boundary.
+
+The two desired trust properties are guarded by an imperative XFAIL while either remains absent. The test therefore characterizes the missing boundary without turning the Phase 0 baseline red; it will pass once both properties are present. It does not claim model immunity or behaviour change.
+
+Exact-head workflow `46254585988` for commit `1f5413d5e1274f89759019da80d7d66ae1ad66e8` was still `in_progress` at the time of this update. No pass/fail result is asserted. PR #477 is separate from docs PR #476 and remains draft. Inspect the completed run and test report before any further change or merge.
