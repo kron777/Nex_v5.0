@@ -91,3 +91,8 @@ A follow-up test, `tests/test_chat_auto_register_fallback_characterization.py`, 
 The first exact-head run with the new AUTO route control, workflow `46301172232`, failed its precondition that the real BeliefRetriever returned zero rows. The query was `Tell me about quuxion zorbital fluminal?`; although three tokens were synthetic, the ordinary words `tell` and `about` matched seeded baseline beliefs, and the retriever returned six rows. This was not an API/register behaviour failure; the route precondition was false.
 
 The fixture is corrected to `Quuxion zorbital fluminal?`, containing only the synthetic lexical tokens. The test still explicitly asserts the real retriever result is empty before the POST. This follows the earlier #495 and the first attempt on this test: the initializer seeds beliefs, so “we did not add any fixture beliefs” is not equivalent to zero retrieval. Corrected head exact CI is pending; no pass is claimed yet.
+
+
+### AUTO-test route realism refinement — real Membrane (29 November 2026)
+
+The corrected zero-retrieval test is now wired through the real `MembraneState`, `QueryRouter`, `SelfModel` and `BeliefRetriever`, rather than only the route's fallback-retriever path. The unique query `Quuxion zorbital fluminal?` is asserted OUTSIDE by the production classifier. The router's OUTSIDE result carries `register_hint=None`, so the API's initial Philosophical fallback remains unchanged. This follows the exact production chain more closely; the existing explicit no-register/default-helper assertions and deterministic VoiceClient capture remain. New test commit `cd39e9a0bd61200e5821becee18f316380583b77`; exact-head CI is pending.
