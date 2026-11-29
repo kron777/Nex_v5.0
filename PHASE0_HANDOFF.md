@@ -698,4 +698,8 @@ This is a provenance-granularity question, not a defect verdict. The current app
 
 ## Current PR #486 validation checkpoint — 29 November 2026
 
-PR #486 remains draft on `phase0/stage2-e-f-prune-characterization`, candidate head `d3ae36037ad5e6e2babdc992a1a8347c58b6402e`, based on main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Exact-head workflow `46269790195` is still in progress at this checkpoint. Do not claim a pass or merge the test characterization until the exact-head run completes and the resulting evidence is reviewed.
+PR #486 remains draft on `phase0/stage2-e-f-prune-characterization`, based on main `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+The prior exact-head run `46269790195` on `d3ae36037ad5e6e2babdc992a1a8347c58b6402e` completed with 3,085 passed, 7 skipped, 5 xfailed, 86 subtests and one failed assertion. The failure was in the replay test's instrumentation: its row-ID tracking wrapper ended before the second `_sense_poll_loop()`, so the callback recorder retained the final first-pass ID. It was not a runtime-code failure.
+
+Test-only correction commit: `998e32f123d74ef5a61d7f20ec19e42cbd452a29`. The wrapper now remains active during replay so the row ID is refreshed for every processed row. Corrected exact-head workflow `46270473917` is currently in progress. Do not claim a pass or merge the test characterization until that run completes and the evidence is reviewed. No runtime source changed.
