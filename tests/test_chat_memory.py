@@ -195,7 +195,7 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
                     query=query, branch_hints=["systems"], limit=5,
                     side_filter="INSIDE",
                 )
-                belief_text = "\\n".join(
+                belief_text = "\n".join(
                     f"- [Tier {row['tier']}] {row['content']}" for row in rows
                 )
                 return {
@@ -227,19 +227,19 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
                 10.0 if row.get("source") == "web_scrape" else 1.0
             ),
         )
-        with patch.object(gui_server, "_focal_set", focal), \\
-             patch.object(gui_server, "_working_memory_by_session", {
-                 session_id: WorkingMemory()
-             }), \\
-             patch.dict(os.environ, {"NEX5_TRACE_OVERLAY": "0"}):
-            response = c.post(
-                "/api/chat",
-                json={
-                    "prompt": "how are you feeling?",
-                    # Explicit register takes precedence over the INSIDE route hint.
-                    "register": "Conversational",
-                },
-            )
+        with patch.object(gui_server, "_focal_set", focal):
+            with patch.object(gui_server, "_working_memory_by_session", {
+                session_id: WorkingMemory()
+            }):
+                with patch.dict(os.environ, {"NEX5_TRACE_OVERLAY": "0"}):
+                    response = c.post(
+                        "/api/chat",
+                        json={
+                            "prompt": "how are you feeling?",
+                            # Explicit register takes precedence over the INSIDE route hint.
+                            "register": "Conversational",
+                        },
+                    )
 
         self.assertEqual(response.status_code, 200, response.get_json())
         self.assertEqual(
