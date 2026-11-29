@@ -782,3 +782,8 @@ The source chain is closed: run.py assigns SelfMindView to Metacognition; the GU
 ## Phase-40 repeated drift-write question — 29 November 2026
 
 Metacognition.tick() runs from the chat route and calls _detect_drift(); Phase-40 findings are inserted on each tick without an evident per-event cooldown/deduplication. Draft test-only PR #489 characterizes unchanged qualifying uncertainty history across two real ticks using temporary persistence. Exact-head workflow 46276903485 is queued. Intended per-tick vs transition/cooldown semantics remain UNKNOWN; no defect verdict or runtime change. See INDEX §124 and manual Supplement 49.
+
+
+## G-77 production-factory evidence update — 29 November 2026
+
+PR #496 is now OPEN/non-draft at exact head `b2be201aad9b0f696b8dda5b48119ff3062fa892`. The pushed test file contains 12 tests, including a real `build_world_model()` factory composition with the production `TaggingBeliefWriter`, exact wrapper injection into `BeliefPromoter`, the registered PipelineHooks callback, and a driven event. The six factory-created worker threads use controlled no-op loop bodies, are joined in cleanup, and are asserted stopped. Seven targeted mutations were caught. Exact-head workflow `46289206034` completed successfully: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. This supersedes the earlier handoff/manual statement that the pushed PR contained 11 tests and lacked factory coverage. G-77's missing `transaction()` remains un-repaired and requires founder decision; tier-8 retirement/demotion semantics remain separate and UNKNOWN. See INDEX §125, portable manual Supplement 50 and `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md`. No runtime change; Phase 0 / Gate 0 only.
