@@ -3368,3 +3368,65 @@ Method rule: when a stronger trace supersedes a negative search, label the old c
 The 28 November chat faculty map at `3d7205536588e34a887939784d436ec70e8c6777` was compared with current main `b0b1171dce7757daa20ce1f417de2530b789b6cc` (135 commits later). The changed-file set includes lifecycle changes in affect-state, self-binding, self-mind-view and persona-responder, a ToolCaller signature change in `gui/server.py`, and mind-map YAML updates. The named chat faculty modules were not changed paths in this compare. A direct two-snapshot fetch confirms `self_binding._cluster_reads()` is byte-for-byte identical. The GUI diff does not alter the ordered faculty blocks or prompt-assembly path recorded in the map.
 
 Conclusion: the prior source-level faculty map remains useful for the inspected chat path at current main. This is not full combination testing, live-host flag verification or behavioural measurement; activation remains UNKNOWN. Current main contains the mind-map source files, but presence does not imply behavioural activation. Preserve the distinction: Mind Aspects interpret and shape prompt framing; the Tibetan mind map is descriptive only and cannot gate, score, block or veto actions based on map position. See manual Supplement 56 and research note §7. No runtime or specification change.
+
+
+## §132 — Chat gap-gate rendered-text boundary: multiple producers (29 November 2026)
+
+PR #497 extends the existing ProblemMemory/FocusLoop characterization with a second real producer, ToolCaller → ToolRegistry `web_fetch`. Both append non-belief text to the same assembled `belief_text` before `api_chat()` counts literal `- [Tier` occurrences. The FocusLoop test uses the real `focus_tick()`, ProblemMemory matcher/formatter, BeliefRetriever, MembraneState/QueryRouter and chat route. The web-fetch test uses the real ToolCaller/Registry and route with only the HTTP response and model transport controlled. Exact-head workflow `46299851328` on `0c5b1dcb8fe865c744423e06e9bfe4437953085a` passed: **3,083 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
+
+Disposition: one shared rendered-text/control-boundary issue with multiple context producers. Whether the gate is intended to count only actual belief records or broader grounded evidence remains UNKNOWN. No threshold, prompt, runtime or policy change is selected. See manual Supplement 56 and research audit `research/NEX_CHAT_GAP_GATE_TEXT_COUNT_AUDIT_2026-11-29.md`.
+
+## §133 — PEW continuous score with both surprise flags unset (29 November 2026)
+
+PR #498 adds a producer-consistent test through real `PredictiveSubstrate._verify()` → `surprise_events` → `FountainCrystallizer.crystallize()`. A generated surprise score of 0.3 yields `surprise_flag=0` and `big_surprise=0`, but the current continuous PEW formula still raises persisted belief confidence from 0.70 to 0.766. The first test attempt incorrectly assumed plain cosine distance; the fixture was corrected to match NEX's actual `(cosine+1)/2` normalization before distance. Corrected exact-head workflow `46300229982` on `8c220a33411646b6479d49dce71aa20f5b049d58` passed: **3,085 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
+
+This is an unresolved signal-contract question, not a defect verdict: whether unflagged positive scores should affect PEW confidence remains UNKNOWN. No formula, threshold, flag filter or runtime change is selected. See manual Supplement 56 and `research/NEX_SURPRISE_TOPIC_COUPLING_AUDIT_2026-11-29.md`.
+
+
+## §134 — Chat AUTO register fallback and thin-belief exemption (29 November 2026)
+
+The browser's first chat-register option is `AUTO` with empty value. `gui/static/app.js::sendChat()` sends an omitted `register` field when that value is empty. `gui.server.api_chat()` then explicitly defaults to Philosophical; it does not call `voice.registers.default_register()` (Conversational) or the current `classify()` stub (also Conversational). The source comment dates the override to 29 May 2026 and says it was for “probe-quality richness”.
+
+This was deliberate: commit `b4883ed7d85d` replaced the previous `_executive.select()` branch with a fixed Philosophical fallback and recorded Philosophical depth as a quality lever in the 29 May simplification plan. Later, the 3 June Fountain Synthesis-Emit experiment (`1151e439093d`) reported that the Philosophical register narrowed Fountain fire output toward self-nature/existence phrasing, while a separately gated Conversational/outward synthesis path produced cross-domain outputs across eight observed fires. That later evidence belongs to the Fountain path, not a chat-route A/B; it demonstrates task-sensitive register direction, not that the chat default itself is wrong.
+
+Philosophical is also in `_ALLOW_THIN_REGISTERS`, so AUTO takes the thin-belief gate exemption. The older PR #495 full-suite run `46283372998` failed one gap-gate negative-control test because its generic query matched a seeded baseline belief; do not cite that run as green evidence for the AUTO path. PR #497 adds `tests/test_chat_auto_register_fallback_characterization.py`: synthetic-token query, production classifier OUTSIDE assertion, zero-row real BeliefRetriever assertion, real `MembraneState` / `QueryRouter` / `SelfModel`, omitted-register `POST /api/chat`, and assertions for Philosophical response/default helper/classifier difference plus model invocation under the exemption. Expanded exact-head workflow `46302088104` on `961f317201396716a491984605e1669f6aefaf36` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and full baseline passed. The OUTSIDE router returns no hint; the INSIDE hint is source-inspected and is also Philosophical.
+
+Disposition: source-confirmed UI/API contract mismatch, originally intentional for probe-quality richness, but the intended meaning of AUTO remains unresolved. Founder decision: keep fixed Philosophical (and label it accordingly), implement real automatic classification with explicit fallback semantics, or use Conversational. No option is selected; no UI, route, classifier or gap-gate change is proposed.
+
+See manual Supplement 57 and `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`.
+
+
+Router cross-check: `QueryRouter._outside_route()` returns `register_hint=None`; `_inside_route()` returns `register_hint="philosophical"`. `api_chat()` applies the hint only when the user omitted a register. Therefore both Membrane sides preserve the initial Philosophical fallback; the router does not convert AUTO into a different register. The new PR #497 test exercises the OUTSIDE case; the INSIDE path is source-confirmed. No change selected.
+
+ 
+## §135 — Bounded arithmetic sentence-to-operation positive control (29 November 2026)
+
+PR #500's corrected exact-head run 46301998078 on bed818966091c1b336750de6546b7816962ef0cd passed: **3,093 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and full baseline passed. The test exercises the real Flask POST /api/chat, ToolCaller, ToolRegistry, bounded AST interpreter and deterministic VoiceClient request capture. "calculate 15 * 37" becomes "print(15 * 37)", computes 555, and reaches the actual chat prompt. Production source reachability is also confirmed: gui.server.main() calls build_state(); its default with_tools=True builds the registry/caller pair and assigns them to AppState; api_chat() calls them before prompt assembly. Live-host activation is UNKNOWN.
+
+This is a narrow, real sentence-to-capability positive control, not the missing general Sentence Code. The selector uses regex/prefix rules and passes a string-valued argument, not a durable typed operation identity. The restricted AST interpreter rejects arbitrary imports, file access, assignment/loops, excessive exponents and natural-language input passed directly as code. The model does not select a structured tool call in this path; the API selects and executes first, then gives the result to the model for composition.
+
+PR #459's separate exact-head test 46186063413 passed (3,078 passed, 7 skipped, 86 subtests) and shows successful arithmetic execution can precede the Technical chat graph-gap refusal: output result 391, but early refusal returns/stores tool_used=NULL and never calls the VoiceClient. The INFO tool log is not persisted by the WARNING+ disk sink; optional trace is default-off. This demonstrates an execution/delivery/attribution split, not a selected defect or fix. Whether a validated capability result should count as enough evidence for a reply remains a policy decision.
+
+The single-digit date-shaped probe is also bounded: "what is 2/11/2026?" is selected as division by the current one-digit selector, while the initially assumed multi-digit form "what is 29/11/2026?" is not selected. This is a syntactic/semantic ambiguity observation, not a policy change.
+
+See manual Supplement 58 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); Sentence Code remains NOT LOCATED. No runtime or authority change.
+
+
+## §136 — Two different sentence transformations: user arithmetic vs NEX commitments (29 November 2026)
+
+PR #500 adds a real scanner characterization to the existing commitments suite: the same time-bound "I will reflect on the threshold problem by tomorrow" sentence is ignored when authored by a user, but stored as a typed commitment when authored by NEX. The test exercises the real commitments.scan() over isolated temporary stores. Its exact-head CI is pending in workflow 46303048229; no pass is claimed yet.
+
+Source shows SelfPredictionLoop invokes commitments.scan() under NEX5_COMMITMENTS; run.py starts the loop under NEX5_SELF_PRED; the tracked launcher sets both plus NEX5_RECONCILER and NEX5_COMMITMENT_VALENCE. The scanner parses Fountain and role='nex' messages. User/admin text can only release a named counterparty commitment through narrow phrases; it is not parsed as an obligation. The parser derives an explicit deadline and a typed think/speak/uncheckable discharge, freezes the record, and the reconciler later evaluates positive evidence. Commitment rows do not write to belief confidence; _learn() skips them.
+
+This is distinct from arithmetic ToolCaller: user sentence → bounded capability argument → immediate execution, versus NEX-authored sentence → typed obligation → later independent verification. The first is not a typed general operation object; the second is not a user command compiler. Do not conflate these paths or invent a common schema. See manual Supplement 58 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); canonical Sentence Code remains NOT LOCATED.
+
+
+## §137 — NEX-authored commitment claims versus user commands; downstream influence boundary (29 November 2026)
+
+NEX has a second sentence-to-typed-record pathway, but its direction differs from user arithmetic. The real `commitments.scan()` parses only `role='nex'` utterances. PR #500 adds a test sending the identical time-bound sentence as user/admin and then as NEX: user yields zero commitment rows; NEX yields one frozen typed commitment row. The test is on PR #500's latest exact-head workflow `46303253791`, which passed: **3,094 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
+
+The parser requires a bounded unhedged first-person form and explicit deadline for a checkable commitment, derives discharge/deadline/counterparty and freezes provenance. `SelfPredictionLoop` calls it under `NEX5_COMMITMENTS`; `run.py` starts that loop under `NEX5_SELF_PRED`; tracked `nex_keepalive.sh` sets both plus `NEX5_RECONCILER` and `NEX5_COMMITMENT_VALENCE`. This is source-reachable and launcher-armed, not live-host activation.
+
+PR #491's independent commitment-outcome consumer test passed workflow `46299607541`: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. A breached commitment creates negative `event_valence` and `affect_nudges`, but AffectState does not apply the nudge while `NEX5_EXPECT_MOOD` is unset. The tracked launcher sets the different flag `NEX5_MOOD=1`, not `NEX5_EXPECT_MOOD=1`. The later chat and Fountain prompts omit the commitment/verdict text. Positive control: a confirmed owned-belief expectation raises confidence and changes the next chat belief ordering. Source also makes `expectations._learn()` return zero for producer `commitments`; commitment outcomes do not directly alter belief confidence.
+
+This preserves the distinction: user sentence → bounded arithmetic capability/execution versus NEX-authored sentence → frozen claim → later evidence adjudication. The latter is not a user command compiler; the former is not a typed claim/approval system. No common schema or policy change is selected. See manual Supplement 59 and `research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md`. Sentence-to-machine remains 20% (1/5); Sentence Code remains NOT LOCATED.
