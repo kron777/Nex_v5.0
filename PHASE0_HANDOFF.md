@@ -479,3 +479,11 @@ No source or tests changed; current host flags/runtime unobserved. Phase 0/Gate 
 PREDICTION_PROTOCOL §5 explicitly defines an empty comparison window as score=1.0 (nothing happened where activity was expected), and predictor tests verify it. Do not call producer scoring a defect. The question is consumer eligibility/representation. Current consumers differ: AffectState uses surprise_flag=1; Global Workspace uses score>0.3 and accepts empty unless NEX5_GW_SURPRISE_NONEMPTY=1; surprise_weighting uses newest raw score and gives empty=1 a confidence .92; life.surprise_loop rejects empty actual/predicted (no run.py startup found).
 
 G-107 OPEN: producer flag threshold is >.5, while GWT threshold is >.3 and confidence weighting is continuous. A real .40 event (flag=0) can reach GWT and set confidence .788, but not AffectState or promotion. Decide consumer-specific intended semantics and test score bands; do not harmonise by assumption.
+
+### Genius → AffectState → chat path (29 November 2026)
+
+AffectState is an active run.py loop (300s), registered and stored in AppState; chat injects its mood_label + valence. Its `_compute_valence_delta()` requires at least one eligible tier≥5/confidence>0 belief, then reads Genius tags by tagged_at over 90m and, at ≥5 rows, computes STRIKING rate around 20% baseline with 0.30 blend into belief polarity. Because backfill stamps current scoring time, 14-day historical fires can affect this “recent” valence nudge; multiple weights versions can multiply-count the same event. This extends G-98/G-99 to ordinary chat affect context.
+
+AffectState also receives flagged surprise scores into arousal (mean ×0.2); empty-window rows are flagged too. Its ordinary chat formatter omits arousal. Fountain `NEX5_VALENCE_DRIVE` (default OFF) is the separate arousal×valence novelty modulation; `NEX5_MOOD` (default OFF) gates composed-emotion prompt text. Do not claim default prompt/selection effect from arousal without those flags.
+
+Correction: SocialPresence is NOT active in current run.py. The code explicitly records it was cut and assigns `_social_presence=None`; GUI injection is conditional on AppState non-None. Its class can read arousal, but that is not an active boot consumer. No test/runtime/flag changes.
