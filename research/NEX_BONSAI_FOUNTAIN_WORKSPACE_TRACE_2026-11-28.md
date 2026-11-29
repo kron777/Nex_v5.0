@@ -1,7 +1,7 @@
 # NEX Bonsai-to-Fountain and Global Workspace trace
 
 **Date:** 29 November 2026  
-**Base:** `kron777/Nex_v5.0` main at `fa9cf508b21c48824fbf585ec9c77606caf2b743` (post-PR #466 and fourth Stage-2 race probe)  
+**Base:** `kron777/Nex_v5.0` main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6` (post-PR #466 and fourth Stage-2 race probe)  
 **Status:** fixture-level Bonsai-to-Fountain/Global Workspace wiring trace, extended with Stage-2 accumulator flush and F-step semantics. No runtime changes.
 
 ## 1. Source path
@@ -50,3 +50,12 @@ The `Membrane` module docstring claims the accumulator “on flush” synthesise
 `step_F()` calls `tree.attend()` but ignores the return value; it then adds the branch/provenance/magnitude to the accumulator, logs an F event and increments its count. The function docstring says it returns the count logged, and the `pipeline_events` table has no attendance-success field. An F row therefore records F-stage pipeline logging, not verified successful Bonsai mutation. A prune between E and F can leave an accumulator entry for a branch that no longer exists. Whether this is intentional retention of incoming sensory material or an orphaned reference remains unknown.
 
 **Disposition:** a source/documentation contract mismatch, not a verified behavioural defect. The module docstring may be aspirational/stale, or the feedback wire may be missing. The controlling frozen specification/roadmap authority has not been located in this pass. Do not implement feedback, remove the claim, add a second event store or change F-step semantics until the intended contract and all consumers are traced.
+
+
+## 5. Cross-stage consumers of DynamicState and F events
+
+Stage 3 World Model registers PipelineHooks.on_pipeline_event on DynamicState. run_pipeline invokes it after step_F; the hook uses sensation_source and branch_id tokens to corroborate matching beliefs when magnitude >= 0.6 and overlap >= 0.7. It does not require a successful tree.attend return. This confirms F as a processed sensory event, not an attendance-success record.
+
+Stage 4 Membrane is a separate MembraneState object from DynamicState.membrane. It receives DynamicState as a separate dependency. Its SelfModel.snapshot() calls dynamic_state.status() twice for meta-awareness and attention; its QueryRouter._outside_route() calls status again for outside-query context. Stage 6 Fountain obtains status once for readiness and again for generation/prompt framing. These are cross-stage readers of the composite status; snapshot coherence requirements remain unknown.
+
+The Stage-2 Membrane accumulator flush remains unconsumed: _accumulator_loop() logs the returned count and discards the entries. Neither the Stage 3 hook nor Stage 4 Membrane consumes flushed batches. The module docstring's feedback claim remains a contract gap, not an implemented path.
