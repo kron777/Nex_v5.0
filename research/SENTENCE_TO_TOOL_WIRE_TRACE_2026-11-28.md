@@ -220,3 +220,21 @@ Mind-map metadata follow-up: PR #470 merged as fa9cf508b21c48824fbf585ec9c77606c
 
 
 Term distinction: the user has separately referred to a “Sentience Code” in the `kron777/Sentience_5.5` repository. Its prototype Cognitive_Reasoning_Node and Action_Execution_Node are distinct from a verified NEX Sentence Code representation. The NEX translation map is dated 2026-05-09 and historically marks those two nodes out of scope. Preserve both terms until the exact existing NEX artifact is located; do not silently reinterpret “Sentence Code” as “Sentience Code”.
+
+## 13. Historical NEX v4 and Sentience 5.5 source checks — 29 November 2026
+
+### NEX v4.0
+
+Snapshot: `kron777/Nex_v4.0` `main` tree `f5c4bac0ca12d1099993937926dbf4dee2ae83ea` (1,395 entries; last pushed 9 May 2026). The normal terminal route in `run.py` calls `NexKernel.process()`, which strips the injected state prefix and tries `SoulLoop.respond()`, then VoiceWrapper, then `ask_llm_free`; the result is conversational prose. `SoulLoop`'s five passes are response-oriented: `orient` categorises the query, `consult` reads NEX state, `reason` retrieves and weighs beliefs/opinions/tensions, `intend` selects a stored NEX intention to shape the reply, and `express` creates text. The `intend` result is not an action command.
+
+`eunoia.py` maps query concepts to belief topics and matching beliefs, but no use was found in the inspected primary kernel/API/SoulLoop path. `nex/nexscript.py` encodes peer-to-peer belief offers/requests and is used in selected Moltbook replies, not as user-command code. `nex_intent_guard.py` is an isolated regex capability-refusal helper; no callsite was found in the inspected active entrypoints.
+
+`AgentBrain` has a secondary `<tool_call>` JSON loop that the terminal reaches only if the kernel path raises. Its parser extracts `tool`/`args`; the dispatcher checks only that the tool name is registered before passing kwargs. The registry includes `run_command` using `subprocess.check_output(..., shell=True)` and external social-mutation tools. This is an untyped, weakly guarded historical fallback, not Sentence Code or a safe execution boundary. The standalone ReAct `Action`/`Input` loop and the deferred `task_type`/payload queue were not found to be the primary human-chat path.
+
+### Sentience 5.5
+
+Snapshot: `kron777/Sentience_5.5` `main` tree `1767acf1fdb321d046261eb3c3059084c85fc0c8` (127 entries; last pushed 14 November 2026). A deeper check found that `Cognitive_Reasoning_Node` stores `/user_instructions` under a `directive` placeholder but its reasoning prompt does not include the field, the scheduled result is not used, and its publisher is not called. `Cognitive_Control_Node.evaluate()` is standalone. `Action_Execution_Node._perform_action()` returns simulated random success, not hardware execution. `Behavior_Execution_Node` accepts manually supplied dictionaries and logs action records without invoking an actuator. `Interaction_Interface_Node` maps labels to canned feedback. The launch file includes reasoning/control/behaviour nodes but omits `Action_Execution_Node`.
+
+### Consequence
+
+The historical repositories contain useful pieces—query-to-belief translation, response intent, peer exchange, model-proposed tool calls, capability refusals and simulated action prototypes—but no verified canonical Sentence Code producer/schema/consumer chain. The owner-authored PR #369 review explicitly cautioned against saying Sentence Code was implemented in the NEX v5 tree without a concrete external or differently named source pointer: https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334. Preserve the user-confirmed reuse constraint; keep the artifact NOT LOCATED in the inspected sources. Do not assemble a substitute from these fragments.
