@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`  
+**Evidence snapshot:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
@@ -293,7 +293,7 @@ Every `warrant_validate` verdict from before PR #271 was computed on history-fre
 
 ## 29 November 2026 — Stage-2 continuity, concurrency and sentence-to-tool evidence
 
-**Current repository snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`. Gate 0 remains **PENDING — founder review required**. Phase 1 remains unauthorized.
+**Current repository snapshot:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`. Gate 0 remains **PENDING — founder review required**. Phase 1 remains unauthorized.
 
 ### Stage-2 continuity and concurrency
 
@@ -335,7 +335,7 @@ Continue locating the existing representation through its source references, sch
 
 The current `mind_map/MIND_MAP.yaml` has 30 actual nodes (plus four structural placeholders): 18 composite source mappings, 7 direct-file mappings, 3 explicitly absent and 2 inferred. Evidence classes: 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve are `dark` (tested code exists but is not invoked by the live loop); two are `blocked` (absent by principled refusal). Do not infer that all map entries are operational or active.
 
-G-94 records a documentation mismatch: `meta.policy.source` lists `file | absent | composite`, but `mind_map/mind_map.py` accepts `file | absent | composite | inferred`; `p7_valence` and `p12_selfreport` use inferred. The validator accepts these values. This is a stale prose legend, not an action-authority or runtime defect; no map change was made in this pass.
+G-94 is RESOLVED by PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743`: the map policy now lists `inferred`, and a test keeps it aligned with the validator. Exact-head workflow `46230924363` passed 3,079 tests, 7 skipped, 4 xfailed and 86 subtests; baseline passed. The map check still warns that VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt are not present in the current repo tree and that p13_finitude's UNBLOCK 2026-11-21 marker is past due. Do not reconstruct the missing documents or treat the marker as authorization.
 
 
 ### G-95 research note — Stage-2 Membrane flush feedback contract
@@ -348,3 +348,8 @@ The Stage-2 Membrane module docstring claims flushed entries are synthesised int
 ### Stage-2 remediation study pointer
 
 `research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md` records the shared worker ownership map, four supported invariants, unresolved snapshot/F-step/flush contracts, and compares per-object locks, single-owner actor, optimistic versioning and immutable snapshots. No option is selected or authorized. The next mode is STUDY; do not implement a lock or feedback loop before the contracts and governance boundary are resolved.
+
+
+### G-96 — unresolved MIND_MAP doctrine references and past-due marker
+
+The current map check (PR #470 workflow 46230924363) reports missing doctrine references to VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, plus p13_finitude's UNBLOCK 2026-11-21 marker as past due. Both files are not present in the current repository tree and a Library title-only search did not locate them. This is NOT proof they do not exist elsewhere. Preserve NOT LOCATED / UNKNOWN; do not reconstruct the documents. The p13_finitude node remains descriptive metadata: its own notes say the marker is not authorization to rearm, and live process state remains UNKNOWN. No flag or host state changed.
