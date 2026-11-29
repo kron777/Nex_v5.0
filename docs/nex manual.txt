@@ -206,6 +206,8 @@ For every proposed connection or fix:
 
 A local method can participate in a global invariant. A single write can invalidate a snapshot held by another consumer. A field can be populated yet never consumed. A consumer can exist but be gated off at runtime. A class can be instantiated without its result being used.
 
+For field-level paths, trace the complete contract: producer output → persisted column → reader/query projection → consumer field access. Compare the exact fields selected by the reader with the fields the consumer reads. A value can be written correctly and then omitted by a SELECT; a consumer using `.get(..., default)` can silently turn the missing field into an empty signal. Test the real producer → storage → projection → consumer chain with deterministic data. A producer write test and an isolated consumer test do not, by themselves, prove the wire.
+
 Do not infer semantics from names. Read implementations, callers, tests and runtime evidence.
 
 ======================================================================
@@ -236,6 +238,8 @@ Distinguish:
 - runtime state held only in memory.
 
 These are not interchangeable. Persistence alone does not prove useful continuity. Continuity requires a demonstrated chain of capture, retention, retrieval, interpretation and appropriate downstream use.
+
+Also distinguish temporal read paths. A method named `current_summary()` may recompute from live tables while `aspect_history()` reads periodic snapshots. Do not assume they share freshness, field coverage or failure behaviour; inspect the exact method each consumer calls.
 
 ======================================================================
 7. TESTING AND EVIDENCE DISCIPLINE
@@ -2350,3 +2354,54 @@ threshold, flag, production database, host state, Mind Map, action
 authority, frozen specification, roadmap, Phase 0 or Gate 0 boundary
 changed. Mind Aspects remain interpretive; the Tibetan Mind Map remains
 descriptive only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 44 — 29 NOVEMBER 2026
+PROBLEMMEMORY IS LEXICAL CONTEXT RETRIEVAL, NOT SENTENCE CODE
+======================================================================
+
+The chat route has another human-sentence path that must be kept distinct
+from both SelfMindView and ToolCaller.
+
+`gui/server.py` calls `state.problem_memory.find_matching(prompt)`.
+`ProblemMemory.find_matching()` tokenizes the raw sentence, strips
+punctuation/stopwords, and returns open problems whose title plus
+description share at least two content words with the query. The route
+takes `matching[0]` and calls `format_for_prompt()`, which injects the
+problem title, description, plan and observations into `belief_text`.
+
+The list of open problems is ordered by `last_touched_at DESC`, and
+`find_matching()` preserves that order rather than ranking matches by
+overlap score. Thus the route's first match is the most recently touched
+qualifying problem, not necessarily the strongest lexical match. This is
+source behaviour, not a defect verdict.
+
+`tests/test_problem_memory.py` covers the two-content-word threshold,
+single-word rejection, empty query, closed-problem exclusion and
+punctuation handling. The inspected `tests/test_gui.py` contains no
+ProblemMemory route-injection assertion; the module-level matcher and
+formatter are tested, while this specific route consumer is source-traced.
+
+The ToolCaller remains separate: it receives the original `prompt` for
+tool selection and argument construction. It does not receive the
+ProblemMemory match, formatted problem block, faculty outputs or the
+assembled `belief_text`. The three paths are therefore:
+
+1. Mind/faculty blocks: cognitive interpretation and context.
+2. ProblemMemory: lexical retrieval of an existing open-problem record.
+3. ToolCaller: bounded capability selection from the raw sentence.
+
+SelfMindView adds internal current-state context and historical
+metacognitive observations through its separate paths. These streams
+converge in the response context; none is a verified shared typed
+operation representation. ProblemMemory is a useful near-match to
+sentence understanding, but it is not the canonical Sentence Code.
+
+The canonical Sentence Code artifact remains NOT LOCATED in the bounded
+source/document/issue searches recorded so far. This is not proof that it
+does not exist elsewhere; do not reconstruct it or substitute
+ProblemMemory, ThoughtPacket, faculty blocks or the Tibetan Mind Map.
+
+No runtime, schema, flag, host, action authority, frozen specification,
+roadmap, Phase 0 or Gate 0 boundary changed.
