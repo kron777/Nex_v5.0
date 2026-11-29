@@ -3454,3 +3454,45 @@ Current main's test-only trust probe `b0b1171d` shows that `ToolCaller.build_too
 PR #491 already proves that different URLs returning identical bodies yield identical tool-result blocks and durable tool-event metadata, while the original user rows retain the URLs; input-level causal parentage remains present. Draft PR #505 adds a real-route test with a mocked HTTP opener and hostile instruction-like page text. It asserts that the page text reaches the model request's user-role message, not the system-role message, and that the tool-result block has no source URL or explicit UNTRUSTED delimiter. Exact-head workflow `46306658766` on `997d8dac1a2272ba2a8219f2a966a1bda84abba8` is in progress; no pass is claimed.
 
 This demonstrates controlled prompt transport and missing formatting, not model uptake, instruction-following, exploitability, behavioural effect or live-host exposure. No mitigation, prompt/schema change or trace redesign is selected. See manual Supplement 62. Phase 0 / Gate 0 only.
+
+
+## §140 — Independent verification of PRs #503–#505 and G-77 mutation recheck (29 November 2026)
+
+**Exact-head results:**
+- #504 `8c4fb605`: workflow 46306417067, 3,096 passed.
+- #505 `997d8dac`: workflow 46306658766, 3,097 passed.
+- Both: 7 skipped, 5 xfailed, baseline OK.
+- Local focused runs at #503, #504 and #505 pass.
+
+**Commitment reconciler:**
+- negative controls confirm the lexical contract: none → `unresolved`, one token → `breached`, two nouns → `confirmed`, `made_at` excluded;
+- `result["violated"] == 0` is vacuous for commitments, because a breach is counted as `breached`;
+- verbs are stop-words, so a topical thought is treated as the act, which leaves "explicit denial confirmed" contract-ambiguous (UNKNOWN).
+
+**ToolCaller (EXP):** a math keyword without an extractable expression suppresses URL selection (`Evaluate this article: <url>` → no tool). Nothing verifies the reply against the result.
+
+**Trust boundary (EXP):** fetched text sits inside `"Your interior right now:"`. #505's fixture catches four placement and format mutations.
+
+**G-77:**
+- M12/M13 (boot stops wrapping) survived on `b2be201a`; a boot-order pin (`821d0be5`) closes this;
+- #496 now carries tests and its note only (`8c026da4`, CI pending), and merges cleanly with #502;
+- adversarial experiments on a candidate delegating `transaction()` show Writer parity, a tagging bypass inside callbacks (no current caller), and tier-8 un-retirement.
+
+See manual Supplement 63 and `research/NEX_PHASE0_INDEPENDENT_VERIFICATION_2026-11-29.md`. Phase 0 / Gate 0 only.
+
+## §141 — Development method and multi-agent verification protocol (29 November 2026)
+
+**Rules validated in the §140 work:**
+- substitution-point surface pins;
+- production-factory tests;
+- premise pins;
+- absent-edge versus insufficient-edge discrimination;
+- wiring mutations to tell helper tests from path tests;
+- a shared-reader census before local changes;
+- kill matrices with independent killers and survive-controls;
+- same-environment paired baselines against untouched main;
+- trial merges of stacked docs.
+
+**Roles:** author, independent verifier and docs steward rotate per PR. Consensus is not proof.
+
+A proposed Claude development environment covers `CLAUDE.md`, skills, subagents, hooks, evidence capture and continuity. It is recorded as a founder-approval proposal, not installed: manual Supplement 64 and `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.md`.

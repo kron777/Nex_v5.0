@@ -3344,3 +3344,105 @@ This proves controlled prompt transport and missing source/delimiter formatting.
 A helper-level formatter test can expose a missing field or delimiter, but it cannot establish which model-request role receives the text. Follow the value through the real route into the deterministic `VoiceClient` request, while mocking only the external network boundary. Keep source identity, fetched-content identity, trust classification, prompt placement and model behaviour as separate evidence questions.
 
 No runtime or authority change. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 63 — Independent verification of PRs #503–#505 and the G-77 recheck (29 November 2026)
+
+Independent re-run and adversarial checks, by Claude, at the exact heads:
+- #503 `be856bc6`;
+- #504 `8c4fb605`;
+- #505 `997d8dac`;
+- #496 `b2be201a` → `8c026da4`.
+
+Full record: `research/NEX_PHASE0_INDEPENDENT_VERIFICATION_2026-11-29.md`.
+
+### Status updates to Supplements 61–62
+
+- **#504:** workflow 46306417067 completed green, 3,096 passed, 7 skipped, 5 xfailed, baseline OK.
+- **#505:** workflow 46306658766 completed green, 3,097 passed.
+- **Local focused runs at those heads:** #503 23 passed, #504 22 passed, #505 30 passed.
+
+### Commitment reconciler (#504)
+
+- Negative controls on the real code all behave as the source predicts:
+  - no later thought → `unresolved`;
+  - one topic token → `breached`;
+  - two topic nouns with no act → `confirmed`;
+  - a thought at exactly `made_at` is excluded.
+- Four of five code mutations are caught; the fifth is a control that must survive.
+- The fixture result does not depend on other test state.
+- **Correction:** the assertion `result["violated"] == 0` cannot fail for commitments, because a breach is counted as `breached`. The discriminating evidence is `confirmed == 1` and the persisted state.
+- **Refinement:** action verbs are stop-words, so the evidence model treats a topical Fountain thought as the act of thinking. Under that model, the denial sentence is itself topical thought. This is contract ambiguity, not obviously a false confirmation; the meaning remains founder-owned and UNKNOWN.
+
+### Sentence → operation (#503)
+
+**New characterization, real ToolCaller (EXP):**
+- a math keyword without an extractable expression returns `None` before the URL branch;
+- so `Evaluate this article: <url>` and `What is the result of <url>` select no tool, while `Summarize this source: <url>` selects `web_fetch`;
+- the precedence contract is UNKNOWN.
+
+**Result verification is absent:**
+- nothing compares the reply with the tool output;
+- the test's `555` reply is the stub.
+
+### Trust boundary (#505)
+
+**Placement (EXP, real route):** the fetched page text is placed inside `"Your interior right now:"`, so external text is framed as NEX's interior. This is placement, not uptake.
+
+**Mutations of the #505 fixture, all caught:**
+- an `UNTRUSTED` delimiter added;
+- the source URL carried;
+- the tool text sent to the system prompt;
+- the tool output not injected.
+
+### G-77 (#496)
+
+**Mutation recheck:** 13 mutations on `b2be201a`, 11 caught. M12/M13 (boot stops installing the wrapper) survived all 12 cases. A static boot-order pin (`821d0be5`) now catches both.
+
+**Adversarial experiments with a scratch delegating `transaction()`:**
+- Writer parity 18/18;
+- atomicity suite 8/8 through the wrapper;
+- tagging bypassed for a beliefs `INSERT` inside a callback (none in the current callers);
+- tier-8 not preserved.
+
+**Tier-8 history:** the interaction dates from `aa0e4d56` (23 April). The docstring's "discard at Tier 7" is not implemented.
+
+**Docs channel:** #496's own INDEX/backlog hunk conflicted with #502 and was removed (`8c026da4`). #496 is now tests plus research note, and it merges cleanly with #502. #502's "12-test" count refers to `b2be201a`; the current head has 14 cases, with exact-head CI pending.
+
+**Wrapper census:** one production proxy; contract history `write_many` → `write_many_with_counts` → `close`/`start` → `transaction` missing; the recorder's `write_many` fallback comment has been false since May.
+
+No runtime, prompt, schema, flag, threshold, authority or host change. Phase 0 / Gate 0 only.
+
+---
+
+## Supplement 64 — Development method: missing wires, mutation evidence and multi-agent verification (29 November 2026)
+
+Full record: `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.md`. Part B of that note is a proposal and is not installed.
+
+### Method rules validated today
+
+1. **Pin substitution points.** Where production fills a slot with a different object from the one tests use, pin the surface difference and test through the real factory.
+2. **Pin the premise.** If a characterization depends on boot wiring, pin the wiring. Otherwise a wiring change leaves the tests green while they describe nothing.
+3. **Separate absent edges from insufficient edges.** Feed distinguishable inputs, then compare the downstream state.
+4. **Discriminate helper tests from path tests.** Use wiring mutations. Match fixture conventions to the real caller, such as the `Row` row factory.
+5. **Enumerate shared readers before a local change.** Follow one boundary further; for G-77, the tier-8 readers. Run the candidate in a scratch worktree against the readers' tests.
+6. **Run mutations as a kill matrix.**
+   - Apply mutations singly.
+   - Require an independent killer per test.
+   - Include control mutations that must survive.
+   - Treat unkillable assertions as suspect.
+   - Never run a baseline concurrently in the same worktree.
+7. **Compare baselines in the same environment.** Use a paired run of untouched `origin/main` versus the branch, compared node by node. Run the mind map in a separate environment so that `PYTEST_ADDOPTS` cannot overwrite the JUnit file.
+8. **Check stacked documentation.** Trial-merge stacked PRs before integration. Keep one docs channel. Never push to another author's branch.
+
+### Multi-agent verification roles (rotating, not identities)
+
+- **Author:** drafts the characterization and its note.
+- **Independent verifier:** re-runs at the exact head; adds controls and the kill matrix; checks fixture independence and shared readers.
+- **Docs steward:** keeps the single docs channel, with INDEX and the mirror byte-identical.
+
+AI consensus is not proof (§12). Disagreements go to the founder with evidence.
+
+No runtime or authority change.

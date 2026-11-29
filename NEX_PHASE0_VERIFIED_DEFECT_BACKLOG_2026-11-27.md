@@ -363,6 +363,13 @@ The former “no boot invocation” conclusion from main `99ae476` is superseded
 
 **Production-wrapper correction (29 November 2026; PR #496):** the PR #270 raw-Writer atomicity closure does not cover the production `TaggingBeliefWriter` wrapper, which lacks `transaction()`. Three production consumers fail/no-op on that wrapper: corroboration, decisive contradiction and prose-statistics rebuild. PR #496's 12-case test-only characterization, including the real production World Model factory composition, passed exact-head workflow `46289206034` (3,091 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox/baseline green). Forwarding the method alone also exposes tier 8→7 after Harmonizer retirement. **Status:** raw-Writer race closed; production-wrapper contract gap OPEN, no fix authorised, host effect UNKNOWN. See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md`.
 
+**G-77 mutation recheck (29 November 2026):**
+- On `b2be201a`, removing the wrapper install from `run.py::main` or `gui/server.py::build_state` left all 12 cases green.
+- PR #496 `821d0be5` adds a static boot-order pin that catches both.
+- `8c026da4` removes #496's own INDEX/backlog hunk; this documentation channel carries G-77.
+- The tier-8 interaction dates from `aa0e4d56` (23 April).
+- The repair remains founder-gated.
+
 ### G-78 — Warrant survival parser did not decode stored promotion-log strings (CLOSED by PR #271)
 
 - **Sources:** `theory_x/stage_warrant/warrant.py::_promotion_events()`, `_survival()`; `tests/test_warrant_promotion_log_format.py`.
@@ -576,3 +583,10 @@ The existing history tests cover beliefs and uncertainty but not the attention f
 ### Unclassified Phase-40 cadence question — 29 Nov 2026
 
 Metacognition.tick() is called from the chat route; each tick invokes _detect_drift(), and Phase-40 findings are inserted by _write_event() without an evident per-event deduplication/cooldown. PR #489 test-only head ab01cf6efce874159852b08ae400dc2bc93eab57 characterizes unchanged qualifying uncertainty history across two real ticks; workflow 46276903485 is queued. Intended event semantics (per tick, transition-only, or cooldown reminder) remain UNKNOWN. No defect ID assigned; no runtime remediation. Phase 0 / Gate 0 only.
+
+
+### Unclassified ToolCaller selection-precedence question — 29 Nov 2026
+
+**Behaviour (EXP, real `ToolCaller`):** `ToolCaller.should_use_tool()` returns `None` when a math keyword (`evaluate`, `result of`, `math`) matches but no arithmetic expression is extractable. The URL branch is never reached, so `Evaluate this article: <url>` selects no tool.
+
+**Status:** characterization only. The intended precedence contract is UNKNOWN. No change is proposed. See INDEX §140.

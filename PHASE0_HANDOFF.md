@@ -877,3 +877,25 @@ Draft PR #504 extends the explicit-denial commitment probe through the real expe
 Draft PR #505 extends web-fetch trust research through the real chat route and VoiceClient request. Hostile page text reaches the model's user-role message, not its system-role message, without a source URL or explicit UNTRUSTED delimiter in the tool-result block. Exact-head workflow 46306658766 on 997d8dac1a2272ba2a8219f2a966a1bda84abba8 is in progress; no pass claimed. This proves prompt transport in a controlled fixture, not model uptake or exploitability.
 
 The manual now records these as Supplements 61–62; INDEX §§138–139. No runtime, schema, prompt, flag, threshold, host state, authority or cognition changes. Phase 0 / Gate 0 remains. Preserve Mind Aspect interpretation versus descriptive-only Tibetan Mind Map; neither may gate, score, block or veto action.
+
+
+## Independent verification and method record — 29 November 2026 (Claude)
+
+**Exact heads verified locally and in CI:**
+- #503 `be856bc6`;
+- #504 `8c4fb605` (3,096 passed);
+- #505 `997d8dac` (3,097 passed).
+
+**New characterizations (scratch experiments on real code, not committed tests):**
+- ToolCaller math-keyword shadowing of URL selection;
+- fetched text framed under "Your interior right now";
+- commitment negative controls;
+- the vacuous `violated` count in #504.
+
+**G-77 (#496):**
+- the boot-order pin `821d0be5` closes the M12/M13 mutation gap;
+- `8c026da4` moves G-77 docs to #502 (the conflict was removed); exact-head CI pending.
+
+**Records:** manual Supplements 63–64; INDEX §§140–141; `research/NEX_PHASE0_INDEPENDENT_VERIFICATION_2026-11-29.md`; `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.md` (environment proposal, not installed).
+
+No runtime change. Phase 0 / Gate 0.
