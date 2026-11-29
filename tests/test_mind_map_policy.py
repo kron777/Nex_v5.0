@@ -1,5 +1,5 @@
 """CI policy tests: the descriptive mind map cannot become a runtime action authority."""
-from mind_map.mind_map import ROOT, check_descriptive_only, load
+from mind_map.mind_map import ROOT, SOURCE_KINDS, check_descriptive_only, load
 
 
 _VALID_CONSTRAINT = (
@@ -76,3 +76,9 @@ def test_boot_imported_runtime_roots_are_included_in_policy_scan(tmp_path):
 
     assert any("strikes/protocols.py" in error for error in errors)
     assert any("influence_trace.py" in error for error in errors)
+
+
+
+def test_source_kind_policy_matches_validator():
+    source_policy = load()["meta"]["policy"]["source"]
+    assert all(kind in source_policy for kind in SOURCE_KINDS)

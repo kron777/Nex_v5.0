@@ -25,7 +25,7 @@ meta:
     only place a price is recorded; this map only says who writes it.
   policy:
     last_verified: "required on every node; YYYY-MM-DD or 'unverified'"
-    source: "required on every node; kind must be file | absent | composite"
+    source: "required on every node; kind must be file | absent | composite | inferred"
     ratchet: "unverified -> dated is allowed; dated -> unverified fails CI"
     drift: "file-typed source changed after last_verified => node renders STALE"
   evidence_classes:
