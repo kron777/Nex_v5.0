@@ -1054,3 +1054,12 @@ The route-level reply-fidelity characterization passed historically at exact com
 Draft PR #510 restores the eight-test module on current main as a single test-only file. Commit `b097915f9f328f6868d955066a2e78de9cff46cc`; exact-head workflow `46323124617` was in progress at this snapshot. Recheck this workflow before stating CI is green. Keep #510 separate from production remediation and keep it draft pending owner review.
 
 The test-local verifier/fidelity observer runs after `/api/chat` returns. It is a post-hoc characterization aid, not a production verifier or in-request gate. The exact reply grammar applies only to the deterministic arithmetic fixture. No runtime, prompt, schema, authority, frozen-specification or host change; Gate 0 remains pending.
+
+
+## 30 November 2026 — expanded Sentence Code locator / PR #510 CI
+
+Expanded the locator to the full 147-entry `Nex_v5.0_research` tree, 1,090-entry current NEX tree, 127-entry `Sentience_5.5` tree and the small `nex-development-relay` tree. Found `A5_sentence_skeletons.txt` (238 fountain-output skeletons) and `nex5_opcode_verification.txt` (historical contextual correlations between output templates and labels such as OBSERVE, INTROSPECT, TRANSLATE, HOLD_CONTRADICTION and UNRESOLVE). These are corpus analyses, not evidence of a typed operation schema or executable sentence compiler. NEX `decryption/README.md` explicitly says the probe/analysis tools characterize behavior from outside and do not drive the live fire loop; `probe_runner.py` would alter live mode and seed synthetic beliefs, so it was not run.
+
+The NEX Sentence Code path remains NOT LOCATED (not absent). The next search is source-reference/producers/consumers and serialization, not another filename guess and not a recreated envelope. Keep user-defined Mind Aspect and Tibetan map boundaries intact. No runtime/host/database/policy change; Gate 0 remains pending.
+
+PR #510 exact-head workflow `46323124617` is green: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox probe passed. This does not alter production retry/verifier behavior.
