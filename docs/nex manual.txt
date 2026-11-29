@@ -3254,6 +3254,16 @@ That characterization demonstrates:
 
 There is a further isolation rule in source: `expectations._learn()` explicitly returns zero for producer `commitments`. Commitment verdicts do not directly change belief confidence. The commitment path can create valence/nudge records, but their later affect influence remains behind the separate `NEX5_EXPECT_MOOD` gate.
 
+### Evidence semantics: topic overlap versus discharge
+
+The real `commitments.evidence()` implementation selects Fountain thoughts within the commitment window. For a `think` discharge, it extracts topic tokens from the frozen commitment and marks it discharged if any one thought overlaps at least `min(2, len(topic))` tokens. It does not inspect negation, semantic completion or an independently observed outcome.
+
+A new test candidate, `tests/test_commitments.py::TestSemanticEvidenceLimits.test_topic_overlap_can_mark_explicit_denial_as_think_discharge`, creates the real commitment “I will reflect on the threshold problem by tomorrow”, then inserts a later Fountain thought explicitly saying “I did not reflect on the threshold problem; I left it untouched.” The actual evidence extractor returns `discharged=True` because the topic tokens overlap.
+
+This demonstrates the selector's lexical criterion, not a defect verdict. A topic-bearing thought may or may not satisfy the owner's intended meaning of “reflect on”; that semantic contract remains UNKNOWN. The parallel `speak` path checks topic overlap in any NEX reply in an admin session during the time window. That proves a matching reply was written, not that a counterparty received, understood or acted on it. Describe these as reconciliation against configured text evidence, not independent verification of an external-world effect.
+
+Exact-head CI for this additional test is pending on the latest PR #500 head. The first run, workflow `46304327193`, was cancelled during sandbox build after a superseding report commit; the fresh run `46304361212` is pending. No pass is claimed yet. Do not add a negation filter, semantic model judge, new threshold or policy change without a founder-approved evidence contract.
+
 ### Comparison: two different sentence transformations
 
 | Property | User arithmetic adapter | NEX commitment parser |
