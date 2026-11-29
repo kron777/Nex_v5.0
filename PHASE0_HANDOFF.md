@@ -511,3 +511,10 @@ The source filter already existed in the Oct27 snapshot before the Nov7 pre-regi
 - INDEX.md §§87–90 and wire trace §§24–27 contain the source detail. The Claude handoff mirror remains byte-for-byte aligned to the INDEX body.
 
 **Disposition:** no production code, weights, feature flags, tests or runtime settings changed. No behavioural experiment was run. PR #473 remains a documentation-only draft; its exact-head workflow status must be checked independently and is not assumed passed. Phase 0 remains active; Gate 0 remains pending founder review; Phase 1 remains unauthorized.
+
+
+## Post-snapshot source addendum — AffectState Genius consumer (29 November 2026)
+
+Follow-up to the Fountain/Genius continuation: source review confirms an additional consumer in `theory_x/stage_affect/affect_state.py`. Its 300-second background worker reads Genius rows from the prior 90 minutes, requires at least five rows, computes a striking-rate nudge (0.30 blend weight) into persisted valence, and `gui/server.py` later injects that affect row into ordinary chat. Its query does not deduplicate by event ID or select one weights version, so this shares G-98/G-99. Startup initial ticks of GeniusTagger and AffectState are asynchronous without a barrier; initial backfill consumption is a race, not a guaranteed sequence. `tests/test_affect_state.py` has no Genius-specific consumer coverage.
+
+`INDEX.md` §91 and wire trace §28 record the full path. The source map now lists the five score-consuming routes plus HUD presentation, and preserves G-98/G-99 rather than duplicating them. No runtime/test/weights/flag changes. Phase 0/Gate 0 remain unchanged.
