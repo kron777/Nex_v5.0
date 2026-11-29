@@ -3329,3 +3329,12 @@ PR #494 is a five-test Phase 0 characterization. Four downstream tests show that
 Exact-head workflow `46296302237` on `efb20378d7f40ac95899f6761e3e6160b6df2c71` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and full baseline passed. PR #494 remains open/unmerged.
 
 The observed contract is still UNKNOWN by design: crystallizer confidence weighting uses the latest surprise row in 60 seconds without filtering topic, prediction type or `surprise_flag`; AffectState filters the same table for `surprise_flag=1`. No policy change is proposed. The next ranked Phase 0 probe is PR #497's chat gap-gate text-marker characterization. See manual Supplement 51 and `research/NEX_ARCHITECTURE_CHALLENGE_SECOND_PASS_2026-11-29.md` §5.
+
+
+## §127 — Chat gap-gate text-count characterization (29 November 2026)
+
+PR #497 is a three-condition real-route characterization. With exactly one actual retrieved belief, no ProblemMemory observation and a benign ProblemMemory observation both retain the gap refusal. A ProblemMemory observation beginning `[Tier 6 | 0.99]` is formatted as `- [Tier 6 | 0.99]`; because the route counts the literal `- [Tier` marker in the combined belief/ProblemMemory text, the observation supplies the second count and the model is called despite there still being one stored and retrieved belief.
+
+The final fixture asserts the real `BeliefRetriever` returns exactly one fixture belief, using unique query tokens; this avoids confusing the 76 baseline rows installed by `init_all()` with the actual retrieval set. Exact-head workflow `46297574738` on `7170f3c864d2b08b1f2be5c49b7887cbbf2d3f55` passed: **3,082 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
+
+This is a source-contract ambiguity: `CHAT_GAP_MIN_BELIEFS` counts rendered tier-marker strings, including non-belief ProblemMemory observations. Whether the intended unit is belief rows or evidence blocks is UNKNOWN and requires design/Founder decision. No threshold, prompt or runtime change. The sentence-to-machine milestone bar remains 20% (1/5); this supporting characterization does not locate Sentence Code or complete the operation path. See manual Supplement 52 and PR #497.
