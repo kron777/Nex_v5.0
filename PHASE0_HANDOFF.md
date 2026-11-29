@@ -461,3 +461,17 @@ Next: verify PR #482 CI. Keep this as cross-consumer coupling, not a defect verd
 ## Startup-order nuance for resumption timestamp consumers — 29 November 2026
 
 Exact main source order (see INDEX §92 and research note): WorldModel starts around run.py line 301 and its decay loop waits 3600s before first pass; DriveEmergence starts around lines 478–483 before ResumptionSeeder around line 732, and its first background tick runs immediately with no boot barrier (so it may race resumption); the seeder runs around lines 729–746; DiversityLoop starts around lines 827–830 after resumption and its first dormancy scan happens immediately before its first 60s wait. Therefore different consumers can see different timestamp snapshots. Keep the first DriveEmergence tick classified as RACE/UNKNOWN relative to resumption, not as guaranteed before or after.
+
+
+## Self-downtime prompt lifecycle boundary — 29 November 2026
+
+Research: `research/NEX_DOWNTIME_PROMPT_LIFECYCLE_FILTER_GAP_2026-11-29.md`.
+INDEX §93 and portable manual supplement 19 contain the source trace.
+
+- `record_boot()` inserts self_downtime as Tier 6, unlocked, with last_referenced_at NULL.
+- Tracked launcher enables NEX5_TIER_CLIMB=1; the hourly Stage-3 decay worker can move an unreferenced row Tier6→Tier7 after 30 days and Tier7→Tier8 after the further 48-hour idle window, across separate passes.
+- Fountain's direct downtime prompt query filters only source and sorts by created_at. It ignores tier, paused, age and retirement status and does not update last_referenced_at. A Tier-8/paused record can persist into prompts while newest.
+- Intent is UNKNOWN because the source comment calls this a standing self-description across the gap.
+- Draft PR #483 characterizes this with real recorder, decay and prompt components in a temporary fixture; latest head `3cafcd2f7914b7b163b35f66dd55591b7edc7a83`, CI pending.
+
+No expiry or lifecycle change selected. Preserve Phase 0/Gate 0.
