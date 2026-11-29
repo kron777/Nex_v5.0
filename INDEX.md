@@ -2417,25 +2417,25 @@ The detector's CI semantics were checked against `.github/workflows/tests.yml`, 
 
 **Boundaries:** no runtime code, prompt wrapper, tool schema, flag, database, host state, frozen register, roadmap or Gate 0 authority changed.
 
-### Follow-up route-level characterization — PR #477 (29 November 2026)
+### Route-level characterization — consolidated PR #474 (29 November 2026)
 
-A separate test-only Phase 0 branch has been submitted as draft PR #477:
-https://github.com/kron777/Nex_v5.0/pull/477
+The initial independent attempt was PR #477; it was closed as a duplicate after its two useful additional assertions were consolidated into the fuller test on PR #474. The current single route-level characterization lives in `tests/test_gui.py::test_chat_web_fetch_output_reaches_voice_prompt_with_untrusted_boundary` on draft PR #474:
+https://github.com/kron777/Nex_v5.0/pull/474
 
-The new `tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_boundary` uses the existing Flask test client and a deterministic fake registry. It does not call the network. It captures the actual VoiceClient payload and checks that:
-- the external result appears in the user-role message, not the system message;
-- the selector is called once and the registry executes once, so fetched content is not re-selected as another same-turn tool request;
-- the isolated tool-result block itself contains source provenance and an explicit `UNTRUSTED` marker.
+The test patches only the web-fetch function inside a real `ToolRegistry`, uses a deterministic result and no external HTTP, captures the actual VoiceClient payload and checks:
+- external body is present in the user-role message but not the system message;
+- the selector is called once, the fake fetch once, and the model request once;
+- the tool-result block itself retains the source URL and an explicit `UNTRUSTED` marker.
 
-The final two assertions use an imperative XFAIL while either property is missing. The test therefore records the known gap without making the Phase 0 baseline fail; a full boundary implementation will pass the assertions. The existing baseline and sandbox policy are unchanged.
+The source and marker properties remain imperative expected-failure checks while absent. This is a characterization test, not a runtime fix or model-immunity proof.
 
-**CI status at documentation time:** exact-head workflow run `46254585988` for commit `1f5413d5e1274f89759019da80d7d66ae1ad66e8` was `in_progress`; no pass/fail result is claimed. PR #477 is open/draft and separate from the documentation-only PR #476. Do not merge or claim completion until the actual run result and exact test report are inspected.
+The augmented exact head `cf3e31eb858f864ff2f6e442bebafd50d03f1af6` passed workflow `46254862894`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**. The job log confirms the disposable sandbox probe and baseline check passed. PR #474 remains open/draft and unmerged. No runtime trust-boundary fix has been applied.
 
 ### Consolidation correction — PR #474 supersedes duplicate PR #477 (29 November 2026)
 
 A comparison with the parallel Phase 0 branch found that PR #474 already carried the fuller route-level characterization using the actual `ToolRegistry` with only `_tools["web_fetch"]["fn"]` replaced by a deterministic fixture. The duplicate PR #477 was closed. Its two useful extra assertions—external text must be in the user-role rather than system-role message, and `ToolCaller.should_use_tool()` is invoked exactly once—were consolidated into #474's existing test. The #474 fixture also asserts one registry fetch and one model request.
 
-The prior #474 head `c35fcf1543566d4b4fcfe072a44e0b297d9e9150` has verified workflow `46235017162`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**; the job log also confirms the sandbox probe and baseline passed. The augmented exact head is `cf3e31eb858f864ff2f6e442bebafd50d03f1af6`; workflow `46254862894` is **in progress**, so its result is not yet established. PR #474 remains open/draft. Do not count the previous head's green CI as validation of the augmented test.
+The earlier PR #474 head `c35fcf1543566d4b4fcfe072a44e0b297d9e9150` passed workflow `46235017162`; the augmented exact head `cf3e31eb858f864ff2f6e442bebafd50d03f1af6` independently passed workflow `46254862894`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**. The latter job log confirms the disposable sandbox probe and baseline check passed. PR #474 remains open/draft and unmerged.
 
 ---
 
