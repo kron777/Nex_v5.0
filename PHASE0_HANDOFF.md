@@ -830,3 +830,10 @@ PR #495's full-suite run was red because its plain negative-control query matche
 
 
 Membrane cross-check: QueryRouter OUTSIDE returns no register hint, INSIDE returns `philosophical`; the API applies the hint only when no register was explicit. Thus the initial Philosophical AUTO fallback remains Philosophical on both sides. The new PR #497 test exercises the real OUTSIDE route; the INSIDE behavior is source-inspected. No route change selected.
+
+ 
+## Bounded arithmetic sentence-to-operation positive control — 29 November 2026
+
+PR #500 exact-head workflow 46301998078 at bed818966 passed: 3,093 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. Real chat route test confirms "calculate 15 * 37" → python_exec → print(15 * 37) → 555 → actual model request. build_state(with_tools=True) constructs ToolRegistry/ToolCaller on the normal server path; live-host activation remains UNKNOWN. This is one bounded regex-selected arithmetic family, not general Sentence Code or a typed operation/approval framework. Existing tool AST tests reject arbitrary imports/file access/loops etc.
+
+Existing PR #459 shows the same type of arithmetic operation can execute successfully and then be suppressed by the Technical graph-gap gate; early refusal returns/stores tool_used=NULL and does not call the model. Therefore execution, delivery and durable attribution are distinct. No policy fix selected. See INDEX §133, manual Supplement 57 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); canonical Sentence Code NOT LOCATED.
