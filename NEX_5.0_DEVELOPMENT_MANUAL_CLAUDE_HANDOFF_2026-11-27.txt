@@ -2922,3 +2922,18 @@ A bounded caller scan covered `run.py`, `gui/server.py`, Fountain builder/genera
 **Continuity model:** Identity Block floor, optional identity_loop extras, identity_log prompt reader and self_downtime witness are distinct. The Identity Block can use existing source='identity' or source='self_location' floor rows even if the scheduled identity_log writer is not running.
 
 **Boundaries:** source research/documentation only; no runtime, flags, data, host, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §97 — identity_log is lazy-created; the Fountain reader silently tolerates its absence (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_IDENTITY_LOG_LAZY_SCHEMA_AND_SILENT_READER_2026-11-29.md`.
+
+The tracked `substrate/schema/dynamic.sql` does not create the `identity_log` table. It is created lazily by `identity_loop._ensure_identity_log()`. As recorded in §96, the bounded scan found no normal-boot caller of `identity_loop()` or `identity_tick()` from run.py, GUI, Fountain or other tracked `theory_x/life/` modules; no separate tracked service/entrypoint was located.
+
+Fountain's `identity_log` reader runs inside a broad `try/except`; missing-table/query errors are swallowed, and the optional block is omitted. A fresh database with no prior manual/external identity-loop invocation may therefore have no table and no identity_log prompt text. An existing table/row from previous or external invocation remains readable. Actual host database state is UNKNOWN.
+
+**Refined classification:** identity-loop writer implementation present; lazy table creator present; normal-boot writer caller NOT LOCATED; Fountain reader present but conditional on table existence and row content. Do not describe identity_log as an established active normal-boot continuity contribution.
+
+**Boundaries:** source research only; no runtime, schema, flags, database or host state changed. Phase 0 / Gate 0 remains.
