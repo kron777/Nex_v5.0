@@ -58,3 +58,12 @@ The next synthesis milestone should not be described as "add code execution". NE
 The current arithmetic path collapses several of those into a regex-selected tool name, string-valued kwargs, and a success/result object. This is a useful seed example, not the missing canonical Sentence Code and not permission to invent a replacement schema.
 
 **Status:** Phase 0 test/research only; exact-head CI pending. Sentence-to-machine progress remains 20% (1 of 5) until the canonical owner artifact, full traceable operation contract, authority path, execution verification and end-to-end criterion are established.
+
+
+## Ambiguous natural-language surface — date-shaped expression
+
+The same bounded route exposes a semantic disambiguation limit. `ToolCaller`'s math candidate pattern recognises "what is [digit…]"; `_MATH_PREFIX` strips "what is"; and `_MATH_CHARS` permits both slash and hyphen. Consequently `what is 29/11/2026?` is selected as `python_exec`, transformed into `print(29/11/2026)`, and evaluated as sequential division.
+
+A second characterization in `tests/test_chat_sentence_arithmetic_operation_characterization.py::test_date_shaped_question_is_currently_accepted_as_arithmetic` pins this route through the real ToolCaller and ToolRegistry. It is deliberately labelled an ambiguous surface, not a defect verdict: the same string could be intended as a date or as an arithmetic expression, and the current lexical/AST contract has no semantic date disambiguation.
+
+**Design lesson:** syntactic validity is not semantic intent. The AST allowlist prevents arbitrary Python execution once a numeric expression has been selected; it cannot determine whether the user's sentence intended arithmetic in the first place. A future general sentence-to-operation contract will need an explicit intent/type boundary and a conservative ambiguity policy, separate from capability-level expression safety. No date recognition, routing change or confirmation prompt is introduced in Phase 0.
