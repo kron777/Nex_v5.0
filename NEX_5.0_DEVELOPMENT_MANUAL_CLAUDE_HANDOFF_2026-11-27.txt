@@ -2796,7 +2796,7 @@ The generator still calls `bump_activation()` for every retrieved context belief
 
 The unconditional `self_downtime` prompt block (§89) is different: it reads the latest downtime row directly into the prompt. The resumed prior-belief path first warms the recency candidate list, and requires the separate render flag for natural-language text. Report snapshot selection, lifecycle eligibility, activation bump and actual prompt inclusion as four distinct facts.
 
-**Characterization:** draft PR #481 adds a fixture that resumes a paused tier-6 `fountain_insight`, checks it remains paused while being returned by the own-content retrieval query, and checks text absence with render OFF versus inclusion with render ON. Latest head `15c63eeacafb4ac6144bf26618be12609fd381c3`; exact-head CI pending.
+**Characterization:** draft PR #481 adds a fixture that resumes a paused tier-6 `fountain_insight`, checks it remains paused while being returned by the own-content retrieval query, and checks text absence with render OFF versus inclusion with render ON. Latest head `15c63eeacafb4ac6144bf26618be12609fd381c3`; Exact-head workflow 46261700858 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline gate and disposable sandbox probe passed. Mind Map check: 30 nodes, 0 unverified, 12 dark, 2 blocked.
 
 **Next:** verify PR #481 CI; locate actual readers of `belief_activation`; revalidate PR #103 against current main before considering any fix; establish whether restart memory is intended as candidate warming, text rendering, or both.
 
