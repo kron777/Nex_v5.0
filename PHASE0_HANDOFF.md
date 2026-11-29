@@ -397,7 +397,7 @@ INDEX §88 and portable manual supplement 14 contain the same findings.
 - Boot ordering is intentional: `downtime.record_boot()` must read the shared `state_snapshot.json` before `ResumptionSeeder.run()` moves it to `.consumed`. The run.py comment cites a live 31 October 2026 R1 drill confirming that reversing the order breaks the unclean-downtime mtime fallback.
 - Resumption is atomic within each Writer/database, but not across beliefs and probes. Both helper methods swallow their own failures; run() then consumes the JSON and reports `executed=True`. Partial replay can therefore lose the failed side's original snapshot opportunity.
 - `probes_reissued` counts UPDATE statements, not rows changed. An answered probe can contribute to the result count without being reissued.
-- PR #479 adds two deterministic test-only characterizations for these boundaries. Exact-head CI is pending. No retry/at-most-once policy or fix is selected.
+- PR #479 adds two deterministic test-only characterizations for these boundaries. Exact-head workflow 46260664203 passed: 3,081 passed, 7 skipped, 5 xfailed, 86 subtests; baseline and sandbox probes passed. No retry/at-most-once policy or fix is selected.
 
 Next: confirm PR #479 CI; preserve boot order; determine the intended replay policy before any persistence redesign. Keep Phase 0 / Gate 0 in force.
 
