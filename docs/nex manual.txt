@@ -1809,3 +1809,34 @@ Do not add attribution tables, source fields or event IDs without
 authority. First establish the intended unit of corroboration from
 current approved documents; if not located, preserve UNKNOWN.
 Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 32 — 29 NOVEMBER 2026
+TIER-6 CLIMB IS ARMED ALONGSIDE WORLD CONSOLIDATION
+======================================================================
+
+See INDEX.md §106 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §11
+
+The tracked nex_keepalive.sh launch command sets both
+NEX5_WORLD_CONSOLIDATE=1 and NEX5_TIER_CLIMB=1.
+
+NEX5_TIER_CLIMB changes two Stage-3 behaviors:
+1. PipelineHooks supplements its ordinary 50-newest belief query with
+   up to 500 Tier-6 beliefs (paused=0, locked=0), so sensory metadata
+   callbacks can corroborate Tier-6 candidates.
+2. BeliefPromoter.decay_pass() gives Tier-6 beliefs a 720-hour / 30-day
+   idle window; Tier-5 and Tier-7 keep 48 hours. Promotion thresholds
+   themselves remain unchanged (Tier 7: 3, Tier 6: 5, etc.).
+
+WorldConsolidator still selects Tier-7 only. PipelineHooks can address the
+additional Tier-6 pool. Both sources share the same BeliefPromoter and
+corroboration_count. The tracked launcher therefore requests three linked
+behaviors: sensory metadata corroboration, scheduled Tier-7 semantic
+cluster corroboration, and a longer Tier-6 opportunity window.
+
+This is tracked launch configuration, not proof of current live-process
+environment, selected candidates or completed promotions. The shared
+counter still lacks source/pathway/case attribution (Supplement 31).
+Do not change flags, candidate pools, thresholds or decay windows without
+the current approved contract. Phase 0 / Gate 0.
