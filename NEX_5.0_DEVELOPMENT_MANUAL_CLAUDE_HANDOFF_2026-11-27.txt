@@ -3215,3 +3215,12 @@ Next bounded step: a route-level test with a deterministic unresolved event and 
 The source call chain is now closed: `run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain worker calls `write_snapshot()` after each `generator.generate()` attempt unless shutdown is observed first. `FountainGenerator._generate()` returns `None` below readiness threshold, but the worker still reaches the snapshot call. Thus the source cadence is after each active Fountain generation attempt/tick, not only after successful fires as the writer's module/class docstrings say. See research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md §2A and portable manual supplement 40.
 
 The writer also registers SIGTERM and atexit handlers. `write_snapshot()` returns `False` and logs on failure; the Fountain loop ignores that return. The `.tmp` then replace write avoids partial target replacement, but does not provide caller-level failure handling. No live host writes/freshness were observed. Next bounded test: fake generator returning `None` plus a recording snapshot writer, and a failed-write return case. No runtime or snapshot policy changed. Phase 0 / Gate 0 remains.
+
+
+---
+
+## §115 — Fountain snapshot writer no-thought tick characterization (29 November 2026)
+
+PR #487 adds a test-only probe at commit b85d5f24e767c73d336f5389b578ba34f17b2805. A fake FountainGenerator returns `None` on each generation attempt; the loop interval is shortened and a recording snapshot writer returns `False` each time. The test expects two snapshot attempts, characterizing that the writer is called after a no-thought tick and that the Fountain loop ignores the boolean return for loop control.
+
+The fixture uses in-memory fakes and does not write a real snapshot, call a model, touch production databases or start host services. PR #487 is draft; exact-head CI is not yet visible and no pass is claimed. This is characterization only, not authorization to change cadence, retry policy or snapshot lifecycle. See research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md §2A and portable manual supplement 41. Phase 0 / Gate 0 remains.
