@@ -2425,6 +2425,12 @@ If the first four cannot be answered for a consequential change, study first. If
 
 Scale study intensity to the uncertainty: a light refresh of changed code and its callers; a neighbourhood trace across direct consumers; a subsystem study of ownership, state transitions and failure recovery; or a system study only when evidence points to boot, persistence, global configuration or cross-subsystem authority. Do not expand the scope merely because more files exist.
 
+
+
+### Control-flag coverage is a caller-graph property
+
+A registered flag is not necessarily an enforced control. A central registry proves that a name and value type are recognised; it does not prove that every path to the controlled effect checks it. For any OFF/suppress flag, locate the effect-producing helper, enumerate every direct and indirect caller, and compare the location of the guard with the effect boundary. Prefer a guard in the shared decision/effect boundary when multiple callers can reach it. Characterize both the enabled positive path and every materially distinct entry path with qualifying input. An empty-data test cannot prove an OFF switch works: it may pass because the effect's threshold was never reached. Record registration, guard coverage, and runtime activation as three separate evidence questions.
+
 ### The recurring “How could this be better?” review
 
 At each substantive checkpoint, review both NEX and the development method:
@@ -3404,3 +3410,34 @@ A bounded cross-repository check of `kron777/Sentience_5.5` clarifies one histor
 - `The_Central_Column.py` defines `Signal(origin, content, context)` and a broadcast protocol for nodes implementing `assess_relevance()` and `process()`. The inspected action/execution classes do not implement that interface. The console `Orchestrator.py` runs a different path and does not import the CentralColumn or ActionExecutionNode.
 
 **Result:** Sentience 5.5 contains useful separate prototypes for directive, action proposal, approval, and execution-shaped records, but no evidenced end-to-end wire joins them, and no canonical typed sentence/opcode schema was found. Do not transplant the dict shapes into NEX or assume this is the artifact the user referred to. Keep Sentience_5.5 separate from active NEX and from the inaccessible/unlocated Sentience_5.0 predecessor. Canonical Sentence Code in the active project remains NOT LOCATED.
+
+
+## 101. Rut-mirror OFF flag must govern every caller (29 November 2026)
+
+**Source snapshot:** current main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Test characterization is added on the open Phase 0 evidence branch in commit `159c86067c7aa687ba92d0424cc019e5e4df250f`; exact-head validation is still pending at this documentation checkpoint.
+
+### The shared effect and its callers
+
+- `theory_x/stage_self_narrative/self_narrative.py::SelfNarrative.tick()` checks `NEX5_RUT_MIRROR_OFF == "1"` before calling `_maybe_notice_rut()`.
+- `theory_x/stage9_metacognition/metacognition.py::Metacognition.tick()` independently obtains that helper from the injected narrative object and calls it directly. It does not check the flag.
+- `run.py` injects the same persistent SelfNarrative object into Metacognition. The active `gui/server.py::api_chat` calls `state.metacognition.tick()`, so the live chat entry path reaches the unguarded call.
+- `_maybe_notice_rut()` itself has no OFF-flag guard. It can write `narrative_log(trigger='rut_notice')` when at least four recent Genius tags exist, the STRIKING fraction is at most 5%, and the two-hour notice throttle has elapsed. The helper reads the preceding 90 minutes of `tagged_at` values.
+- The flag is present in `nex_config.KNOWN_FLAGS` as a string. The registry therefore establishes name/type recognition, not coverage of every caller.
+
+This is a concrete example of a control being attached to one wrapper rather than the shared effect boundary. The neighbouring `Metacognition._detect_digest()` and `_detect_self_pattern()` methods check their own feature flags inside the respective detector, before reading or producing findings. The rut path does not follow that caller-independent pattern.
+
+### Bounded characterization
+
+`tests/test_metacognition.py::TestRutMirrorGateCharacterization` adds three isolated-database probes:
+
+1. A positive control seeds four recent ordinary score rows and checks that the Metacognition path writes one rut notice when the flag is `0`.
+2. A direct `SelfNarrative.tick()` probe seeds the same qualifying input and checks that flag `1` suppresses the note.
+3. An active `Metacognition.tick()` probe uses the same qualifying input and checks that flag `1` suppresses the note; it dynamically xfails when the current caller bypasses the flag.
+
+The positive control prevents an empty or below-threshold fixture from disguising a broken negative test. The dynamic xfail is a defect detector, not an accepted specification. It is a component-level characterization combined with the existing source trace of the `api_chat` caller; it is not a full GUI-route test, a current-host observation, or evidence of any model-level effect.
+
+### Disposition and limits
+
+**G-109 remains OPEN.** The repository source establishes the caller/guard mismatch; the test makes the conditional write reproducible in an isolated fixture. Whether the threshold and throttle have been met on the user's host remains UNKNOWN. No production helper, flag, database, launch configuration, cognitive behaviour or action authority was changed. Phase 0 / Gate 0 remains in force; no repair is authorised by this characterization.
+
+A future repair, after the required authority, should enforce the guard at the shared helper/decision boundary and retain both positive and negative tests. Re-scan all callers after that change. Do not merely add another check to one wrapper and assume the bypass is closed.
