@@ -3740,3 +3740,19 @@ This is a research proposal only, not a specification amendment. Mind Aspects re
 ### 4. Evidence and boundaries
 
 Evidence level: source-inspected candidate interaction; test coverage inspected; no new reproducer executed against a checkout, no host observation, no runtime behaviour measured. The current exact-head documentation workflow passed. No production code, tests, schema, flags, prompt, threshold, authority, frozen specification, host state or roadmap phase changed. No defect classification, merge or Gate 0 advancement. Phase 0 remains active.
+
+
+
+## §150 — Commitment vocabulary, runtime placement and adjacent semantic-conflict primitive (30 November 2026)
+
+This pass distinguishes three things that share vocabulary but are not the same mechanism.
+
+1. The stage_world commitments ledger parses NEX-authored utterances into deadline-bearing commitments or learning-only intentions. It has a separate scan() and expectations.reconcile() path.
+2. The chat Apramada stance producer does not read that ledger in the inspected source. theory_x/stage_affect/apramada.py defines held threads as dynamic momentum plus open ProblemMemory entries; gui.server.api_chat calls apramada.stance_for(prompt). It can therefore cue attention to those sources without proving that a row in stage_world/commitments.py is visible to it.
+3. run.py's inspected boot references to “commitment” are the stage5 SelfLocationCommitment, not the stage_world commitments ledger. The inspected run.py, gui/server.py and stage_world/world_loop.py contain no caller of stage_world.commitments.scan() or expectations.reconcile(). No repository-wide absence or host-level inactivity is claimed: an external service/script or another uninspected caller could exist. Next step is a targeted full-tree/host-unit census before describing the ledger as active, dormant or unconnected.
+
+Adjacent primitive: stage3_world_model/harmonizer.py already has a dark semantic-conflict path. When NEX5_SEMANTIC_CONFLICT=1, it uses embedding cosine to establish likely same-topic belief pairs and compares a negation signal; it is tried only when the token path scores zero. This is a belief-to-belief contradiction detector, not a general sentence speech-act interpreter and not a commitment parser. It demonstrates an existing, narrowly scoped semantic/polarity technique, not a ready-made universal solution.
+
+The architectural implication is a vocabulary/connection audit before designing new machinery: identify which “commitment” each component means, where its source records live, who writes/reads them, and whether the same utterance identity is preserved. Do not create another event store. If a shared semantic event contract is later justified, first test whether the existing message row ID and default-off InfluenceRecord trace can provide the source anchor and observational ancestry; the trace must remain observational and must not become a decision authority.
+
+Evidence: source-inspected in the named primary entry points; no full-tree runtime caller census or host service inspection yet. No assertion that the ledger is definitely inactive. No code, tests, schema, runtime, frozen-specification or roadmap changes. No Gate 0 advancement.

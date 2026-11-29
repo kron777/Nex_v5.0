@@ -3812,3 +3812,15 @@ A second question concerns the event boundary for affect state. The chat route w
 Research direction: consider a typed semantic event contract with utterance identity, speaker/authority, polarity, target, temporal scope, ambiguity/confidence, interpretation provenance and explicit state-change eligibility. Do not collapse all faculty into one parser. Keep cognitive interpretation, typed operation representation, capability validation, approval authority, execution and verification distinct. Mind Aspects interpret; the Tibetan map describes; neither becomes an action gate.
 
 No runtime change, specification amendment, defect classification, merge or Gate 0 advancement.
+
+
+
+# Supplement 73 — Commitment vocabulary and existing semantic primitives (30 November 2026)
+
+The word “commitment” refers to multiple distinct mechanisms. The stage_world commitments ledger parses NEX-authored utterances into time-bound commitments and intentions. The chat Apramada faculty instead reads two sources in its inspected implementation: dynamic momentum and open ProblemMemory entries. It does not read the stage_world commitments table. Therefore, an Apramada cue about a held thread does not prove the separate commitments ledger has been consulted.
+
+The primary boot and chat entry points inspected so far (run.py, gui/server.py and stage_world/world_loop.py) did not expose a caller of commitments.scan() or expectations.reconcile(). This is not proof of repository-wide absence or host-level inactivity; external services/scripts and other callers remain to be checked. Do not describe the ledger as active or dormant until that census is complete.
+
+NEX also has a dark semantic-conflict path in stage3_world_model/harmonizer.py: with NEX5_SEMANTIC_CONFLICT enabled, embeddings can establish same-topic belief pairs and a negation signal can distinguish polarity. That is a belief conflict detector, not a sentence speech-act parser. It may be an adjacent design reference, but it should not be generalized without evidence.
+
+Before proposing new machinery, map each use of “commitment”: source record, writer, reader, invocation path, and whether utterance identity is preserved. Do not add a second event store. Keep InfluenceRecord observational only; it must not become a decision authority.

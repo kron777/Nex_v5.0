@@ -993,3 +993,13 @@ New source-inspected candidate interaction: commitments.py recognises “I will 
 Second question: api_chat stores the user message, then enabled compassion and affect-carry stance producers persist state during prompt composition. This may intentionally mean “state advances on receipt of a user turn”. The inspected route entry has no observed idempotency key; duplicate POSTs could be counted as multiple turns. Test duplicate requests and model-failure paths before proposing a state-boundary change.
 
 Research extrapolation: explore a typed semantic event contract (utterance identity, speaker/authority, polarity, target, time scope, ambiguity/confidence, interpretation provenance, state-change eligibility) while preserving faculty-specific interpretations and the separation of interpretation, operation representation, capability validation, approval, execution and verification. No frozen-spec amendment, runtime change, defect classification, merge or Gate 0 advancement. See INDEX §149 and manual Supplement 72.
+
+
+
+## 30 November — §150 vocabulary and wiring census
+
+Separate “commitment” mechanisms: stage_world/commitments.py parses NEX-authored utterances into deadline-bearing commitments/intentions. Apramada does not read that ledger in the inspected source; its held threads come from dynamic momentum and open ProblemMemory entries. run.py's inspected commitment references are to stage5 SelfLocationCommitment. No caller of commitments.scan() or expectations.reconcile() was found in the inspected primary entry points run.py, gui/server.py and stage_world/world_loop.py. This is not proof of repo-wide absence or host inactivity; inspect external service/script paths before declaring the ledger active/dormant/unconnected.
+
+Adjacent primitive: harmonizer.py has a dark semantic-conflict path using embeddings for same-topic matching plus negation disagreement, only when token conflict score is zero. It compares beliefs, not speech acts, and is not a universal parser.
+
+Next: census exact writers/readers/invocation and event identity for each “commitment” meaning. Do not create a second event store; InfluenceRecord remains observational, not authority. See INDEX §150 and manual Supplement 73.

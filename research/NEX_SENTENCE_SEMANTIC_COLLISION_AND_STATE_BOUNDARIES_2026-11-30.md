@@ -67,3 +67,16 @@ Mind Aspects remain cognitive interpretation. The Tibetan mind map remains descr
 ## Evidence limits and governance
 
 Evidence level: source-inspected candidate; test coverage inspected; no new runtime reproducer, host observation or behavioural experiment. No code, test, schema, prompt, flag, threshold, authority, frozen specification or roadmap change. No defect classification, merge or Gate 0 advancement. Phase 0 remains active.
+
+
+## Finding C — commitment vocabulary and runtime placement
+
+The inspected chat Apramada module reads dynamic momentum and open ProblemMemory entries; it does not read the stage_world commitments table. gui.server.api_chat calls Apramada stance_for(prompt). The separate stage_world commitments ledger parses NEX-authored utterances into deadline-bearing commitments/intentions. These are distinct mechanisms sharing a word. A prompt cue from Apramada does not prove that the separate ledger has been consulted.
+
+The inspected run.py boot references to “commitment” are to stage5 SelfLocationCommitment. The inspected primary entry points run.py, gui/server.py and stage_world/world_loop.py did not expose a caller of stage_world.commitments.scan() or expectations.reconcile(). This is not proof of repository-wide absence or host-level inactivity: another caller, external script or host service could exist. A full-tree and host-unit census is required before calling the ledger active, dormant or unconnected.
+
+Adjacent primitive: stage3_world_model/harmonizer.py has a dark semantic-conflict path that uses embedding cosine to establish same-topic belief pairs and a negation signal to distinguish polarity, only when token conflict score is zero. This is a belief-to-belief contradiction detector, not a sentence speech-act interpreter or commitment parser. It is a bounded existing design reference, not a universal solution.
+
+Architectural implication: audit the vocabulary, source records, writers/readers, invocation paths and utterance identity for each commitment mechanism before adding anything. Do not create a second event store; InfluenceRecord remains observational only and must not become decision authority.
+
+Evidence: source-inspected in the named primary entry points; full-tree caller census and host service inspection remain outstanding. No code/runtime/spec/roadmap change; no Gate 0 advancement.
