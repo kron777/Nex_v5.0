@@ -2476,3 +2476,23 @@ The smallest process improvement is to add two explicit lines to every wiring cl
 `EFFECT LEVEL: unmeasured / controlled / observed / replicated.`
 
 **Next mode:** continue the Mind Aspect producer-to-consumer census. Record each faculty's exact invocation, output, prompt destination and guards; do not run ablations or change flags under Phase 0/Gate 0. No runtime, test, host, prompt, database, map, cognitive authority or action permission changed in this source study.
+
+---
+
+## 79. Faculty relationships: shared helpers are not output-to-output wires (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_FACULTY_DEPENDENCY_SEMANTICS_2026-11-29.md`.
+
+A fresh trace of Compassion, Compass, Upekkha, Virya and Prasrabdhi shows why faculty-map arrows need explicit coupling semantics:
+
+- **Compassion ↔ Compass:** Compassion's prompt composer computes distress and persists its own level. Compass independently calls the shared private `compassion._distress_read(message)` helper for a non-persisting care read. It does not consume Compassion's persisted level or formatted stance. Its own tests include `test_does_not_mutate_compassion_level`; care-only input leaves Compass silent unless a non-care dimension (moral weight, clarity or distortion) is also live. The two route blocks have separate flags/admin gates.
+- **Upekkha:** independently reads internal rāga/dveṣa and checks the current sentence via `compassion.distress_salience(message)`. It suppresses its own steadying cue when the karuṇā guard is live; it does not consume Compassion's stored state or prompt block.
+- **Virya ↔ Upekkha:** `virya_read()` independently calls `equanimity_read("")` when no grade is supplied. The empty message means this yield check uses the internal rāga/dveṣa grade without the current-message compassion guard. It yields only at grade `full`, not `light`. This differs from the separate GUI Upekkha block, which is called with the actual prompt.
+- **Virya ↔ Prasrabdhi:** Prasrabdhi imports Virya's shared `_hard_thread` and `_drift_fraction` helpers. It does not call `virya_read()` or consume Virya's formatted prompt stance. They are separate readers of common focus/drift measures.
+
+Use explicit edge labels: **OUTPUT HANDOFF**, **SHARED HELPER**, **SHARED SUBSTRATE**, **GUARD DEPENDENCY**, or **PROMPT CO-PRESENCE**. A generic arrow can otherwise imply a data transfer or control hierarchy that does not exist.
+
+The recursive test-tree inventory found dedicated Compassion, Compass and detector suites, but no dedicated filenames `test_upekkha.py`, `test_virya.py` or `test_prasrabdhi.py`. This is not proof of zero incidental coverage; no pairwise route test was run in this source-only pass.
+
+**Next bounded study:** continue the faculty census with exact imported symbols, arguments (including empty/default arguments), source-state reads/writes, separate route gates and final prompt destination. This is a tracing method, not authority for new wires or an experiment. No tests were run; no runtime, prompt, flags, host state or action authority changed. Mind Aspects remain interpretive; no faculty gains action approval or execution authority.
