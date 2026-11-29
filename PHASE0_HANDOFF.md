@@ -426,3 +426,18 @@ When no clean-shutdown marker exists, `record_boot()` uses the mtime of
 `state_snapshot.json`. That mtime reflects the last successful snapshot replacement by an eligible Fountain loop pass, not a process-wide heartbeat. The loop may skip snapshot writing when DynamicState is absent, Fountain is mode-disabled, an earlier operation fails, shutdown is observed, or snapshot writing itself fails. Consequently an unclean downtime estimate can include online-staleness between the last successful snapshot and actual process exit. Its magnitude is not established by source; a valid clean marker uses a separate timestamp.
 
 No host record was judged inaccurate and no runtime change is proposed. Retain the fallback but describe it as a snapshot-mtime proxy.
+
+
+## Restart-resumed belief prompt boundary — 29 November 2026
+
+Research: `research/NEX_RESTART_BELIEF_CANDIDATES_VS_PROMPT_RENDER_2026-11-29.md`.
+INDEX §91 and portable manual supplement 17 contain the full source trace.
+
+- Snapshot selection takes up to five recent `fountain_insight`, `synergized` and `auto_probe` IDs without paused/tier/retired filtering; ResumptionSeeder changes only created_at.
+- Fountain's current own-content candidate query includes those sources and filters tier < 8, but not paused or the independent retired marker. A paused non-Tier-8 row can enter the candidate pool.
+- The own-sense prompt block is separate and does not cover those sources. Distilled own content is text-rendered only when `NEX5_OWN_CONTENT_RENDER=1`; code default is OFF, tracked launcher does not explicitly set it, live inherited env remains UNKNOWN.
+- `bump_activation()` runs before the text-render gate. This is an activation write, not proof of prompt text or semantic uptake.
+- Older draft PR #103 contains a broader filter proposal but is based on a different branch, not current main. Do not transplant.
+- Draft PR #481 characterizes a paused tier-6 resumed belief across recency promotion, Fountain candidate selection and OFF/ON text rendering. Exact-head CI pending.
+
+Next: verify PR #481 CI and identify actual readers of `belief_activation`; clarify intended candidate-warming versus text-rendering policy before any change.
