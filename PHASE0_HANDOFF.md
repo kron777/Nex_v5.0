@@ -483,3 +483,16 @@ Research: `research/NEX_DOWNTIME_MARKER_CONSUMPTION_WRITE_FAILURE_2026-11-29.md`
 INDEX §94 and portable manual supplement 20 record the boundary.
 
 `record_boot()` reads and then unlinks/fsyncs the clean shutdown marker before it attempts the `self_downtime` belief INSERT. If the beliefs Writer fails, the marker is not restored; no belief is written. A later boot without a new marker uses the state-snapshot mtime as the unclean fallback, which may be older than the exact clean timestamp. This is a file/SQLite two-resource workflow; no atomic transaction spans both. The current fail-safe behavior keeps boot alive. Draft PR #484 characterizes the path; latest head `4c0e1f826657db0783b8fc110f655bde4c72e65e`; exact-head workflow 46263365709 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline passed; Mind Map 30 nodes, 0 unverified, 12 dark, 2 blocked. No fix selected.
+
+
+## Three distinct Fountain continuity layers — 29 November 2026
+
+Research: `research/NEX_IDENTITY_BLOCK_VS_DOWNTIME_WITNESS_CONTINUITY_2026-11-29.md`.
+INDEX §95 and portable manual supplement 21 contain the source trace.
+
+- Identity Block is default-OFF if unset but the tracked keepalive launcher explicitly sets `NEX5_IDENTITY_BLOCK=1`; live inherited overrides remain UNKNOWN.
+- Its floor is an authored `identity` claim or, if absent, the boot-written `self_location` commitment. Up to two affinity-selected extras come from identity/identity_loop/self_location. It does not select self_downtime.
+- A separate latest `identity_log` statement is read from dynamic.db through its own experiment adapter.
+- A separate latest `self_downtime` belief is added under “Before now, there was a gap:”. Affinity provenance maps it to witnessed, not authored.
+- Keep standing identity, composed identity statement and observed downtime as separate sources and meanings. No runtime change selected.
+
