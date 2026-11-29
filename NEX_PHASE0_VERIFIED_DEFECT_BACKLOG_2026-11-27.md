@@ -690,3 +690,15 @@ Because AffectState uses `tagged_at >= now-5400`, the 14-day backfill rows stamp
 ### G-98/G-99 test-coverage addendum — AffectState
 
 `tests/test_affect_state.py` has no Genius-tag valence coverage: it contains no `genius_tags`, `_GENIUS_VALENCE_WEIGHT` or `genius_nudge` test. The flagged-surprise tests use a mocked dynamic reader and prove generic flagged-row → arousal integration, but no actual_content=NULL production DB row is exercised there. run.py starts GeniusTagger thread before AffectState thread, but both perform immediate ticks and there is no join/barrier; initial backfill consumption by AffectState is a race, not a deterministic startup fact. Later 300s ticks can consume the rows after backfill. Characterize score/event timestamp, weights-version denominator and startup timing separately.
+
+### G-108 — NEX5_EXPECT_MOOD changes source population before the pre-registered gate opens (OPEN / measurement-design blocker)
+
+**Source snapshot/history:** `AffectState._compute_valence_delta()` already conditionally adds `source_kind IN ('authored','self','seeded')` when `mood_on()` returns true in the Oct 27 source snapshot `a21831b24f9b59d483a031864d289e12c6d82159`. The `expectMood_PREREGISTRATION.md` was committed Nov 7 (`a242716ca33bf8716af70e8caf26bb67c06d78ee`).
+
+**Two effects of the same flag:** (a) `_compute_valence_delta()` changes its base belief-polarity population immediately: OFF = all tier>=5/confidence>0; ON = only authored/self/seeded. (b) `_background_tick()` additionally applies `expectations.mood_nudge()` only when the flag is on and `mood_eligible()` is true.
+
+**Mismatch:** pre-registration §3 asserts ON/OFF are behaviourally identical from arming until the first negative admitted event opens `mood_eligible()`. But effect (a) is not behind that gate. If external/read high-tier beliefs in the top-20 confidence sample have polarity different from own-source beliefs, valence can diverge before the first negative admitted event. Actual host sample/effect is unknown; the claim of equivalence is not source-guaranteed.
+
+**Coverage:** `tests/test_affect_state.py` contains no `NEX5_EXPECT_MOOD`, `source_kind` or own-only filter test. Tests do not characterize the two flag effects together.
+
+**Disposition:** OPEN / arming blocker. Before any owner's explicit arming decision, decide whether own-only filtering is intended as part of this treatment. Either pre-register both effects and a source-mix baseline, or seek authority to separate controls. Preserve the existing pre-registration record; do not silently edit or arm it. No code/flag changes. Phase 0/Gate 0 unchanged.
