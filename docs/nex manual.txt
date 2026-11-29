@@ -981,34 +981,41 @@ authority changes. Phase 0/Gate 0 remains.
 
 ======================================================================
 RESEARCH SUPPLEMENT 13 — 29 NOVEMBER 2026
-TWO SNAPSHOT SYSTEMS, SHUTDOWN OWNERSHIP AND INTEROCEPTION FRESHNESS
+SNAPSHOT COVERAGE, SHUTDOWN OWNERSHIP AND INTEROCEPTION FRESHNESS
 ======================================================================
 
 See INDEX.md §87 and:
 research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md
 
-IMPORTANT: NEX has TWO distinct snapshot systems.
+NEX HAS TWO DISTINCT SNAPSHOT SYSTEMS.
 
 1. PER-FIRE TEMPORAL WITNESS
-   FountainGenerator._capture_fire_snapshot() calls
-   theory_x.snapshots.snapshots.capture_snapshot() after both the main
-   LLM fire and a substrate-voice fire. It inserts a row keyed by
-   fountain_event_id into dynamic.db.substrate_snapshots through the
-   Dynamic Writer. Capture is partial: several values are currently
-   NULL or empty, and retention_tier begins NULL. The snapshots CLI
-   provides scoring, backfill, pinning and pruning. No automatic
-   scoring scheduler was identified in the inspected boot/Fountain path.
+   FountainGenerator._capture_fire_snapshot() is called after the main
+   successful LLM-generation path. It is also called after the
+   substrate-voice replay method, but the caller only reaches that method
+   when NEX5_RECONCILE != "1". The tracked nex_keepalive.sh launch line
+   sets NEX5_RECONCILE=1, so that launcher configuration bypasses the
+   substrate-voice path. Live host environment values remain UNKNOWN.
+
+   Quiescent/tick and voice-fallback branches write fountain_events rows
+   and return before the main capture call. Thus substrate_snapshots is
+   NOT a 1:1 record of every fountain_events row. Its recent_fires_ids
+   values are approximated by nearby auto-increment IDs, not queried and
+   verified as the last 30 eligible fires.
+
+   The CLI exposes scoring and coherence backfill. No automatic scorer
+   invocation was found in the inspected run.py/Fountain/snapshots/CLI
+   path; this is a bounded call-site finding, not a repo-wide absence proof.
 
 2. RESTART-STATE JSON
-   run.py constructs StateSnapshotWriter and passes it into the Fountain
+   run.py constructs StateSnapshotWriter and passes it to the Fountain
    builder. The loop writes state_snapshot.json after eligible generation
-   attempts, even if no thought is returned. ResumptionSeeder reads this
+   attempts, even when no thought is returned. ResumptionSeeder reads this
    JSON on the next boot to promote selected existing belief IDs and
    reissue pending probes.
 
 These stores have different schemas, cadence and consumers. The old
-SUBSTRATE_SNAPSHOTS.md describes the per-fire table, not the restart JSON.
-Do not describe them as one continuity mechanism.
+SUBSTRATE_SNAPSHOTS.md describes the per-fire table, not restart JSON.
 
 RESTART SNAPSHOT SHUTDOWN
 - StateSnapshotWriter.__init__ replaces run.py's already-installed boot
@@ -1041,9 +1048,11 @@ INTEROCEPTION
   qualifier. No stale host sample has been observed.
 
 NEXT STUDY
-Add isolated characterization for restart snapshot signal ownership and
-final-write semantics, plus a controlled old-sample SelfModel test.
-Separately establish whether per-fire temporal-witness scoring is
-intentionally manual or has another scheduler/caller. Do not implement
-a shutdown redesign or invent a freshness threshold before the contract
-is tested and authority is clear. Keep Phase 0 / Gate 0 in force.
+The draft PR #478 test asserts the main LLM-fire capture edge at the exact
+fountain_event ID. CI is pending. Add tests for restart snapshot signal
+ownership/final-write semantics and a controlled old-sample SelfModel
+fixture. Characterize missing per-fire snapshots for quiescent and
+voice-fallback events only if their inclusion is required by governing
+intent. Do not implement a shutdown redesign or invent a freshness
+threshold before the contract is tested and authority is clear.
+Keep Phase 0 / Gate 0 in force.
