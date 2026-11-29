@@ -718,3 +718,8 @@ The earlier post-tick uncertainty is closed at source level. gui/server.py calls
 ## StateSnapshotWriter cadence — 29 November 2026
 
 The source call chain is closed: run.py constructs and passes StateSnapshotWriter to build_fountain(); the Fountain worker calls write_snapshot() after each generator.generate() attempt, including a readiness-below-threshold None result, unless shutdown is observed first. This differs from the writer docstring's “after each fire” wording. SIGTERM and atexit handlers also attempt final writes. write_snapshot() returns False on failure, but the Fountain loop ignores it. The .tmp-and-replace write protects against partial target replacement; live host write success/freshness remains UNKNOWN. Next: deterministic test of no-fire tick and failed-write return. See INDEX §114 / manual supplement 40. No runtime change.
+
+
+## Fountain snapshot writer test probe — 29 November 2026
+
+PR #487 adds a test-only no-thought tick characterization at b85d5f24e767c73d336f5389b578ba34f17b2805. Fake FountainGenerator returns None; fake writer returns False; the test expects repeated snapshot attempts. No real model, file, production DB or host service. Draft PR; exact-head CI not yet visible. See INDEX §115 and manual supplement 41. No runtime changes.
