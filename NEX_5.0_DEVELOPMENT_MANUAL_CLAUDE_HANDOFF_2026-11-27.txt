@@ -3958,7 +3958,7 @@ Evidence: source-inspected in run.py and gui/server.py; real-route characterizat
 
 ## §162 — Existing message-row identity can bound history by persisted insert order (30 November 2026)
 
-Follow-up to §157: the chat-history helper does not need a new turn column merely to exclude later-arriving messages from an earlier request. The current route already captures the inserted user-message row ID, but does not pass it into history assembly.
+Follow-up to §157: the chat-history helper does not need a new turn column merely to exclude later-persisted messages from an earlier request's history. The current route already captures the inserted user-message row ID, but does not pass it into history assembly.
 
 **Source trace:**
 - `substrate/schema/conversations.sql` defines `messages.id INTEGER PRIMARY KEY AUTOINCREMENT`.
@@ -3974,9 +3974,12 @@ Follow-up to §157: the chat-history helper does not need a new turn column mere
 
 **Test-only candidate prototype:** PR #509 commit `241fba6ee5e9b70716b195a89a917d04fedb104c` adds a SQLite-level test that inserts prior user/NEX rows, current A, a row from another session, then current B. It checks that the cutoff for A includes only rows persisted before A; the cutoff for B includes A but excludes B and the foreign-session row. Exact-head workflow `46325020526` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox probe and baseline passed. This validates the ID/session-filter mechanics only. It does not call the production history helper, implement the candidate, decide the no-ID fallback, or establish an approved concurrent-turn contract.
 
+
+**Test-name precision follow-up:** commit `0f1b12d36bf147a1bfdce000b1a0d05ed577d80e` renames the prototype test to `test_message_id_cutoff_snapshots_history_at_persisted_insert_order`; behavior is unchanged. Its exact-head workflow `46325547753` is in progress. The previous method-name head `241fba6ee5e9b70716b195a89a917d04fedb104c` passed the full baseline, including the prototype.
+
 **Failure-mode guard:** `_user_message_id` is assigned only when a writer exists and the insert succeeds; it is not initialized before that branch. A future change must initialize it to `None` and specify safe no-ID behavior rather than referencing an unbound local after a failed insert or absent writer.
 
-**Semantics still open:** an ID cutoff represents history at request arrival. A reply to an earlier concurrent request that is inserted after the later request's user row will also be excluded, even if that reply completes before the later request assembles its prompt. This is internally consistent with an arrival-order snapshot, but the intended concurrent-turn contract has not been approved. The cutoff does not create an explicit user/assistant turn pair or decide response-completion ordering.
+**Semantics still open:** an ID cutoff represents history at the current user row's successful persistence boundary, ordered by the shared Writer queue. A reply to an earlier concurrent request that is inserted after the later request's user row will also be excluded, even if that reply completes before the later request assembles its prompt. This is internally consistent with a persisted-row-order snapshot, but the intended concurrent-turn contract has not been approved. The cutoff does not create an explicit user/assistant turn pair or decide response-completion ordering.
 
 **PR #509 evidence levels:** the compassion and affect-carry tests are direct concurrent faculty-function characterizations: they force both invocations to read the same baseline and order a high-signal write before a neutral write. They are not HTTP route tests. Source inspection confirms `api_chat` calls both faculties when their flags are enabled. The chat-history test is separate: it uses two Flask test clients and a controlled barrier inside history assembly.
 
