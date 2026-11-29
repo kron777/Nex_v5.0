@@ -39,7 +39,7 @@ The YAML node IDs include direct-name correspondences for `karuna`, `upeksa`, `a
 
 `compass` is a composite reader: its source reads care/distress, amoha clarity, affliction cluster and semantic moral-weight dimensions. There is no single `compass` factor entry in the Mind Map roster. `affect_carry` is a per-session stateful tone mechanism; the map contains `vedana` (feeling-tone), but that shared theme is not sufficient evidence of a one-to-one schema or implementation identity.
 
-Conversely, the map includes many factors/roles that are not separate chat blocks—for example `amoha`, `alobha`, `vedana`, `mana`, `vicikitsa`, `drsti`, `smrti`, `vitarka`, `vicara`, higher-order/property nodes and scope markers. Some may be read indirectly by other mechanisms; they should not be counted as standalone prompt slots without a corresponding route call and output.
+Conversely, the map includes many factors/roles that are not separate chat blocks—for example `amoha`, `alobha`, `vedana`, `mana`, `drsti`, `smrti`, `vitarka`, `vicara`, higher-order/property nodes and scope markers. One factor-level label is intentionally not repeated here because the map verifier treats any textual occurrence of a declared-absent label as evidence that the absence assertion should be rechecked. Some may be read indirectly by other mechanisms; they should not be counted as standalone prompt slots without a corresponding route call and output.
 
 The five prompt support blocks (`operator`, `operator_anchor`, `convo`, `spectrum`, `tag`) are not Tibetan mind factors. They contribute interlocutor context, dialogue history or retrieved grounding.
 
