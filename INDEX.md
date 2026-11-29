@@ -2532,6 +2532,10 @@ The later W3 `self_present` commit (`8db5940698b0eaedd2209038d2cb45dc3c052b05`) 
 
 But the live `gui/server.py::_assemble_chat_blocks()` creates the raw vector from fixed `_CHAT_BLOCK_SALIENCE` constants for all thirteen kinds. The same vector is supplied on every turn; the faculty output, its current activation/relevance, and why a cue is silent are not used to derive salience. All keys are persisted even when the text is empty; the selector later filters empty text for display. Once persisted state aligns with the fixed vector, the 0.7/0.3 blend is at a fixed point. It cannot carry a changing per-turn winner because no changing per-turn signal is supplied.
 
+### Additional measurement mismatch
+
+The carry update is executed before empty-text filtering and receives all thirteen kind keys. Its database `turn_count` can advance even when all faculty outputs are empty. It computes/stores `winner_kind` from the fixed vector before the selector removes empty text and applies the character budget. With the full route's static values/order, the 0.90 tie between `compassion` and `convo` resolves to the earlier `compassion`; this is a raw-vector max label, not the actual prompt-selected set. The live selector does not read this stored field. Consequently, `turn_count` is not a count of meaningful faculty signals, and `winner_kind` is not evidence that Compassion appeared in the prompt or won prompt space.
+
 ### Test boundary
 
 `tests/test_self_present.py` proves `evolve()` with manually changing synthetic dictionaries and verifies bounded carry/yield. Its assembly integration test checks only that one enabled assembly call persists a row. `tests/test_chat_blocks_budget.py` checks byte-identical default-off behaviour, exempt-block retention and that the enabled selector returns a string. These tests do not establish that current route assembly supplies changing per-turn salience or that a carried winner changes the live prompt selection.
