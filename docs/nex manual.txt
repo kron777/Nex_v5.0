@@ -479,3 +479,33 @@ Let engineering unfold without surrendering governance, safety or evidence.
 NEX should earn every claimed capability through demonstrated behaviour, not declarations about what it has become.
 
 END OF NEX MANUAL
+
+======================================================================
+RESEARCH SUPPLEMENT — 29 NOVEMBER 2026
+STAGE-4 SELF-MODEL CACHE VERSUS LIVE QUERY SNAPSHOT
+======================================================================
+
+This is a source-derived distinction recorded in INDEX.md §75. Revalidate the current source before acting.
+
+There are two different read paths:
+
+1. SelfModel.tick() refreshes _snapshot_cache only when empty or older than _SNAPSHOT_TTL (30 seconds). It returns state(), which reads the cached summary under the model lock.
+2. SelfModel.snapshot() assembles a fresh live snapshot. It does not read the TTL cache.
+
+The Stage-4 INSIDE query router calls self_model.snapshot() directly, formats that live snapshot into the prompt and returns the same snapshot as self_model_snap. gui/server.py uses that returned object for the observability log. Therefore the 30-second cache is not the source of the INSIDE prompt injection.
+
+MembraneState.snapshot() also delegates directly to self_model.snapshot().
+
+The live SelfModel snapshot calls DynamicState.status() twice when a DynamicState is attached: once for meta-awareness and once for attention. Each status is itself a composite best-effort observation. This creates a possibility of temporal mismatch, but no incorrect user-facing behaviour has been demonstrated.
+
+gui/server.py registers SelfModel as a process-lifetime SentienceNode. In the inspected GUI route, the explicit per-turn tick is for BehaviouralSelfModel, not SelfModel. The Theory X protocol says tick is called once per chat turn, but registration alone does not prove a scheduler invokes it. Locate the actual registry/tick caller before making claims.
+
+tests/test_self_model.py checks SelfModel protocol conformance, cache population and TTL behaviour, and direct snapshot shape. Its header explicitly says it does not test GUI wiring. These tests do not establish that the cache supplies prompt context or that the route snapshot is temporally coherent.
+
+Next research:
+- locate all SelfModel.tick(), SelfModel.state() and registry lifecycle callers;
+- establish the intended consumer contract for the TTL cache;
+- determine whether the live INSIDE prompt needs coherent DynamicState state or best-effort observation;
+- if required, create a deterministic consumer-boundary probe before proposing a synchronization or API change.
+
+Do not change cache behaviour, add locks or reroute prompt injection based on this source trace alone.
