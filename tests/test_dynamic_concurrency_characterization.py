@@ -427,3 +427,67 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
         "through distinct qualifying branch callbacks"
     )
     assert all("event_id" not in event for event in high_callbacks)
+
+def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
+    """A repeated scheduled pass reuses the same Tier-7 cases without new input."""
+    from unittest.mock import patch
+
+    from theory_x.stage3_world_model.world_consolidation import WorldConsolidator
+
+    rows = [
+        {
+            "id": 101,
+            "content": "Neural learning research shows a pattern across many papers and experiments.",
+        },
+        {
+            "id": 102,
+            "content": "Research papers describe neural learning patterns across several experiments.",
+        },
+        {
+            "id": 103,
+            "content": "Many experiments document recurring neural learning research patterns.",
+        },
+    ]
+
+    class FixedReader:
+        def __init__(self):
+            self.queries = []
+
+        def read(self, sql, params=()):
+            self.queries.append(sql)
+            if "SELECT id, content FROM beliefs" in sql:
+                return list(rows)
+            if "SELECT 1 FROM beliefs WHERE content = ?" in sql:
+                return []
+            raise AssertionError(f"unexpected WorldConsolidator query: {sql}")
+
+    class RecordingPromoter:
+        def __init__(self):
+            self.calls = []
+
+        def corroborate(self, belief_id):
+            self.calls.append(belief_id)
+            return False  # no successful promotion; exercise the full candidate pass
+
+    reader = FixedReader()
+    promoter = RecordingPromoter()
+    consolidator = WorldConsolidator(reader, promoter)
+
+    with (
+        patch("theory_x.diversity.embeddings.embed", side_effect=lambda text: [1.0]),
+        patch("theory_x.diversity.embeddings.cosine", return_value=1.0),
+    ):
+        first = consolidator._run(armed=True)
+        second = consolidator._run(armed=True)
+
+    assert first["clusters_found"] == second["clusters_found"] == 1
+    assert first["promoted"] == second["promoted"] == 0
+    assert promoter.calls == [101, 102, 103, 101, 102, 103]
+    candidate_queries = [
+        sql for sql in reader.queries
+        if "SELECT id, content FROM beliefs" in sql
+    ]
+    assert len(candidate_queries) == 2
+    assert candidate_queries[0] == candidate_queries[1]
+    assert all("created_at >" not in sql for sql in candidate_queries)
+    assert all("last_corroborated" not in sql for sql in candidate_queries)
