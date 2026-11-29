@@ -244,6 +244,11 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
     from unittest.mock import patch
 
     from theory_x.stage2_dynamic import pipeline
+    from theory_x.stage2_dynamic.consolidation import consolidation_pass
+
+    class QuietSenseReader:
+        def read_one(self, sql, params=()):
+            return {"payload": '{"seconds_since_last_user_message": 301}'}
 
     tree = BonsaiTree()
     tree.init_tree()
@@ -303,8 +308,9 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
         worker = threading.Thread(target=run, name="pipeline-e-f-probe")
         worker.start()
         assert step_e_done.wait(2), "pipeline did not complete Step E"
-        removed = tree.prune_pass()
-        assert "ai_research" in removed, "probe did not prune the E-selected branch"
+        consolidation_ran = consolidation_pass(tree, QuietSenseReader())
+        assert consolidation_ran, "probe did not enter the quiet consolidation path"
+        assert tree.get("ai_research") is None, "quiet consolidation did not prune the E-selected branch"
         resume_step_f.set()
         _join(worker)
 
