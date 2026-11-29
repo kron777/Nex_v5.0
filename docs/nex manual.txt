@@ -3059,3 +3059,24 @@ These two investigations add four reusable checks to the research–develop–ob
 When several paths converge on one consumer, deduplicate the finding at that consumer boundary. Keep the producer identities and their distinct trust contracts visible, but avoid opening a new defect for every upstream writer.
 
 The Sentence-to-machine progress bar remains **20% (1 of 5)**. Neither finding locates the canonical Sentence Code or completes the typed-operation, approval, execution, verification and end-to-end milestones. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 56 — Chat AUTO register selection and thin-belief exemption (29 November 2026)
+
+A source audit of the actual UI → route path found that the chat register labelled **AUTO** does not currently invoke automatic intent classification.
+
+- `gui/templates/index.html` places `<option value="">AUTO</option>` first in the register dropdown.
+- `gui/static/app.js::sendChat()` serializes the selected register as `register: reg || undefined`; the empty AUTO value therefore omits the field from the request.
+- `gui/server.py::api_chat()` then selects `Philosophical` explicitly when no register is supplied. Its comment records the 29 May 2026 edit: default chat to Philosophical for “probe-quality richness”.
+- `voice/registers.py::default_register()` returns `Conversational`, and `classify()` is a stub that also returns Conversational. Neither is called by this no-register API branch.
+- The chat gap gate separately exempts `Philosophical` from the minimum-belief refusal. Thus AUTO → omitted field → Philosophical also takes the Philosophical thin-belief exemption.
+
+The route-level default-register control already characterized in PR #495 demonstrates that a no-register request resolves to Philosophical and reaches the model with zero beliefs because of the exemption. PR #491's route-lineage fixture also omits the register and exercises the no-register path.
+
+**Disposition:** source-confirmed UI/server semantic mismatch; intended policy remains UNKNOWN. The server comment indicates the override was intentional, so this is not classified as a defect. The remaining founder decision is whether AUTO should remain fixed Philosophical (and be labelled accordingly), become a real intent classifier with explicit fallback semantics, or use the documented Conversational default. Those options change prompt posture and gap-gate behaviour. No option is selected and no runtime/UI change is authorized.
+
+**Method lesson:** follow an empty UI value through client serialization into the API fallback. Do not infer that AUTO means classification, or that a shared helper's default is used by every caller.
+
+See `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`. Phase 0 / Gate 0 only.
