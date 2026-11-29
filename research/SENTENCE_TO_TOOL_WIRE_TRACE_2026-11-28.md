@@ -447,3 +447,11 @@ Correction to §24's broad “log-only / no downstream chat input” wording. ru
 Two distinct modules define a class named SelfNarrative. The persistent stage_self_narrative class is the chat-route narrative_log path. The separate stage_tom class is optionally constructed inside FountainGenerator under NEX5_SELF_NARRATIVE=1 and builds a living prompt from recent fires/T6/branches/HOT/aggregate/momentum; its private write list is not read by get_narrative(). Do not collapse the two implementations or infer shared persistence.
 
 The earlier finding remains valid in narrower form: tag_retrieval.py reads manual coincidence labels, not genius_tags. Genius does have other readers: rut detector and GUI score displays. Source inspection only; no tests executed, no code/flags/runtime changed. Phase 0/Gate 0 unchanged.
+
+## 26. Registry and SelfNarrative spec drift (29 November 2026)
+
+NEX5_RUT_MIRROR_OFF is in nex_config.KNOWN_FLAGS as str; NEX5_SELF_NARRATIVE is registered as bool. tests/test_nex_config_flag_registry.py checks that literal NEX5_ reads in NEX source are registered. G-97 is therefore a call-path/guard inconsistency, not an unregistered flag.
+
+theory_x/SELF_NARRATIVE_SPEC.md remains DRAFT — awaiting Phase 26-build. Its §5 says persistent SelfNarrative.tick() is a no-op and §3 lists only goal-complete and groove triggers. Current source tick() can invoke rut checking; current wiring and tests also show problem opened/closed, gate-accept/problem and novel-association narrative writes. The old draft has not been elevated to authority; retain it as historical design, do not silently rewrite it.
+
+tests/test_self_narrative.py::test_tick_is_noop uses a fixture without eligible Genius rows. It confirms no row is created in that setup; it does not test the rut condition, flag-off semantics or the Metacognition private-method caller. No runtime/test execution in this audit. Phase 0/Gate 0 unchanged.
