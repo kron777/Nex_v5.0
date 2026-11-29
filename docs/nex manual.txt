@@ -3278,3 +3278,69 @@ The additional test is now on restacked PR #503 branch `phase0/sentence-operatio
 **Disposition:** NEX already has a bounded user-sentence-to-arithmetic path and a separate NEX-authored-sentence-to-commitment-verification path. Neither is the missing general human Sentence Code. The two must not be unified by copying a record shape or conflating claim with command. Preserve author/source identity, typed claim versus typed operation, capability validation, approval authority, execution, independent outcome verification and downstream interpretation as distinct contracts.
 
 Sentence-to-machine remains **20% (1 of 5)**. Canonical owner-authored Sentence Code remains **NOT LOCATED**. No schema, affect setting, learning behaviour or runtime policy is changed. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 61 — explicit denial through the full commitment reconciler (29 November 2026)
+
+The direct evidence-extractor probe in PR #503 showed that a later Fountain thought explicitly denying a promised reflection can still produce `discharged=True` when it repeats the frozen topic tokens. This supplement records the next boundary: the real expectations reconciler.
+
+### Source path
+
+- `commitments.scan()` creates the frozen NEX-authored commitment row.
+- `expectations.ingest()` copies that frozen row into the expectations ledger when it is not already present.
+- When the deadline is due, `expectations.reconcile()` calls the real `commitments.evidence()` selector.
+- For a `think` discharge, the selector reads Fountain thoughts in the interval `(made_at, resolve_at]`, tokenizes each thought, and accepts a hit when any thought overlaps at least `min(2, len(topic))` frozen topic tokens.
+- `adjudicate()` treats `deadline` as a label basis: discrepancy zero maps to `confirmed`; nonzero maps to `violated`, which the reconciler converts to `breached` for commitments.
+- `_resolve()` writes the verdict and evidence into both the expectation row and the producer commitment's `state/observed_state`.
+
+The token function keeps alphabetic words of at least five characters, minus a stop list. For “reflect on the threshold problem”, the frozen topic is `problem` and `threshold`; the action/negation wording is not part of the required match.
+
+### Full-reconciler characterization
+
+Draft PR #504 adds `tests/test_commitments.py::TestSemanticEvidenceLimits.test_topic_overlap_denial_reaches_confirmed_state_through_reconciler`. It creates the real commitment, inserts a later thought explicitly saying the reflection did not happen while retaining both topic tokens, and calls the real `expectations.reconcile()` after the frozen deadline. The test asserts:
+
+- the reconciler reports one confirmed expectation and no violated expectation;
+- the commitment row is persisted as `confirmed`;
+- its observed evidence says `discharged=True` with one thought examined;
+- commitment valence remains zero because `NEX5_COMMITMENT_VALENCE` is off in the fixture.
+
+Exact-head workflow `46306417067` on head `8c4fb6053e14a91c95e0db47a46eb31148e41733` is in progress at this update. No pass is claimed until the full suite, sandbox and baseline complete.
+
+### Interpretation and boundary
+
+This upgrades the denial-to-confirmed path from source-traced to a full-reconciler test characterization for this controlled fixture. It does **not** decide whether the intended meaning of “reflect on” is satisfied by topic contact, nor prove that an external-world act occurred. The semantic evidence contract remains founder-owned and UNKNOWN. This is not yet a defect verdict. Do not add a semantic judge, negation filter, threshold change or runtime remediation without an approved evidence contract.
+
+No runtime source, schema, prompt, flag, threshold, database, host state, action authority or cognition changed. Phase 0 / Gate 0 only. Sentence-to-machine remains 20% (1/5); canonical Sentence Code remains NOT LOCATED.
+
+---
+
+## Supplement 62 — external web-fetch text and the model-request trust boundary (29 November 2026)
+
+The current-main test-only commit `b0b1171dce7757daa20ce1f417de2530b789b6cc` adds `tests/test_tool_prompt_trust.py`, an expected-failure characterization of missing source provenance and missing untrusted-data marking in the `ToolCaller` result formatter.
+
+### Source-to-model path
+
+- `ToolRegistry._web_fetch()` validates the target URL against its HTTP(S), credential and domain constraints, disables redirects, fetches a bounded response body, strips tags/normalizes whitespace, and returns `ToolResult(input=target_url, output=page_text)`.
+- The URL and page text are therefore paired transiently in the in-memory `ToolResult`.
+- `ToolCaller.build_tool_prompt()` currently emits only the tool name and output text plus a generic instruction. It omits `ToolResult.input` and does not delimit the fetched text as untrusted.
+- `gui.server.api_chat()` appends this formatted block to the assembled interior/voice prompt.
+- `VoiceClient.speak()` sends `VoiceRequest.prompt` as a `user`-role message, alongside a separate `system`-role message. The fetched page text is not inserted into the system-role message in this inspected path.
+- The `build_tool_prompt()` docstring says “voice system prompt”; that wording does not match the actual request-role assembly and should be treated as a documentation discrepancy, not as evidence that the system message is replaced.
+
+### Existing and new characterization
+
+PR #491's real-route source-identity test runs two allowlisted web fetches with different Reuters URLs and identical returned bodies. It proves the original user-message rows retain their distinct URLs, while the formatted tool-result blocks and durable tool-execution/injection metadata are identical and do not explicitly bind the fetched body to its source. Input-level causal lineage still exists: input arrival parents both the user-row write and tool execution, and injection is a child of execution. The missing link is argument/result-level source binding, not total loss of the original sentence.
+
+Draft PR #505 adds a real `/api/chat` route test with only the HTTP opener mocked. A hostile instruction-like page body is verified inside the model request's user-role message, outside the system-role message, without an explicit `UNTRUSTED` delimiter in the tool-result block. The original URL remains separately present in the user's sentence. Exact-head workflow `46306658766` on head `997d8dac1a2272ba2a8219f2a966a1bda84abba8` is in progress at this update; no pass is claimed.
+
+### Interpretation and limits
+
+This proves controlled prompt transport and missing source/delimiter formatting. It does not prove model uptake, instruction-following, behavioural effect, exploitability or a live-host exposure. The allowlist and redirect checks are separate capability/network boundaries; they do not provide a content-trust boundary for the fetched page once it is placed in the model context. No mitigation, prompt change, schema change, second event store or trace redesign is selected here.
+
+### Development-method lesson
+
+A helper-level formatter test can expose a missing field or delimiter, but it cannot establish which model-request role receives the text. Follow the value through the real route into the deterministic `VoiceClient` request, while mocking only the external network boundary. Keep source identity, fetched-content identity, trust classification, prompt placement and model behaviour as separate evidence questions.
+
+No runtime or authority change. Phase 0 / Gate 0 only.
