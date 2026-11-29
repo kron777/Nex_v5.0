@@ -1928,3 +1928,45 @@ This is a checkpoint durability weakness in the current best-effort
 cursor contract, not authorization to add retry/backoff, per-row
 acknowledgements, transactions or change cadence. Establish intended
 delivery semantics first. Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 35 — 29 NOVEMBER 2026
+IDENTICAL STAGE-1 FEED POLLS CREATE DISTINCT SENSE ROWS
+======================================================================
+
+See INDEX.md §109 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §14
+
+The sense_events schema uses an auto-increment ID and has no uniqueness
+constraint over feed GUID, URL, content hash or event contents.
+parse_rss() retains title/link/summary/published/authors/tags but does not
+save the RSS/Atom entry GUID as a separate identity field.
+Adapter.submit() inserts every returned SenseEvent; it performs no
+dedupe or upsert.
+
+The normal ArxivAI adapter polls every 3,600 seconds for the newest 20
+submitted items, sorted newest-first. An article may remain in successive
+responses. The Stage-1 scheduler submits every poll result and then waits
+the adapter interval.
+
+PR #486 adds a deterministic test through the real ArxivAI.poll(),
+parse_rss() and Adapter.submit() paths. An injected fetch function returns
+the exact same Atom response twice, and the parser timestamp is frozen.
+The two SenseEvents are byte-identical. Submitting both creates two
+sense_events rows with different auto-increment IDs but identical stream,
+payload, provenance and timestamp. The test uses an isolated in-memory
+database and no external network or production NEX database.
+
+Stage 2 selects by sense_events.id, not by feed-item identity. Both rows
+are processed separately; the link in payload does not act as a dedupe key.
+Since the post-F hook also lacks an origin sense-row/article ID, the same
+provider item can repeat its source/branch corroboration path on an
+ordinary later poll, without any cursor crash/replay.
+
+This proves that identical repeated poll results are inserted twice by
+the current source. It does not measure how frequently real providers
+repeat items in a live polling window, or whether that behavior violates
+the approved intent. Do not add GUID/URL dedupe, content hashing, schema
+constraints or poll watermarks without the governing contract.
+This is distinct from cursor replay and WorldConsolidator repeat passes.
+Phase 0 / Gate 0.
