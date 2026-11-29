@@ -2564,3 +2564,45 @@ This distinguishes **constructed/registered** from **invoked on the chat path**.
 **Development lesson:** a source trace must reconcile current call sites against dated architecture/doctrine notes and distinguish node construction, registry membership, invocation, output consumption and runtime-observed effect. “Registered” is not “wired”; “historically wired” is not “currently invoked.”
 
 **Governance:** documentation/research only. No runtime, tests, feature flags, schema, database, tool allowlist, register policy or cognitive behaviour changed. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain intact.
+
+
+## 82. Cognitive-node lifecycle versus causal influence — cross-node wiring audit (29 November 2026)
+
+**Current-main snapshot:** `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Source inspected: `theory_x/__init__.py`, `theory_x/focal_set.py`, `theory_x/working_memory.py`, `theory_x/conversation_memory.py`, `theory_x/executive_control.py`, and the active `gui/server.py` chat route.
+
+### Pattern discovered: lifecycle presence is not causal participation
+
+The Theory X registry in `theory_x/__init__.py` checks structural conformance to `SentienceNode` and stores process-lifetime objects. Its own docstring describes registration as process-level monitoring. It does not schedule `tick()`, call `decay()`, or connect a node's output to a consumer. The Protocol's lifecycle language must not be mistaken for an implemented orchestrator.
+
+The active chat path shows several distinct states:
+
+| Component | Constructed / registered | Per-turn invocation | Output consumed by chat | Current source finding |
+|---|---|---|---|---|
+| FocalSet | Constructed and process-registered | `update()` called directly in `api_chat` when retrieved beliefs exist; not called through registry `tick()` | Its selected IDs feed WorkingMemory; the main retrieved belief set is not visibly replaced by the focal subset in this block | Active attention measurement and an indirect input to WM, not proof of general retrieval arbitration |
+| WorkingMemory | Created per session on demand; not process-registered | Decay/add/get_active called directly after FocalSet update | Active items are conditionally appended to `belief_text` for Conversational register when belief count meets the gap threshold | A real but narrowly conditional cross-turn context path; the comment “log-only” does not describe the later injection path in full |
+| ExecutiveControl | Constructed and process-registered | No `_executive.select()` call found in current `gui/server.py` | No current chat output from its classifier is consumed | Present and monitored as an object, but bypassed by current chat register selection |
+| ConversationMemory | Constructed as a module-level object | No `_conversation_memory.tick()` or `.state()` call found in current `gui/server.py` | No output from this object is appended in the inspected route | Construction alone does not establish participation; the route's separate recent-dialogue mechanism must be traced independently |
+
+This is not a judgement that any component is useless or should be removed. It is a correction to the evidence vocabulary. The registry's existence, a node's own unit tests, and a log line are not evidence that the node's state reaches the generated sentence.
+
+### Causal chain to prove for every cognitive component
+
+1. **Defined:** source and contract exist.
+2. **Instantiated:** the active process creates the object.
+3. **Registered/scheduled:** a registry or scheduler knows about it; specify which, because registration alone may only enable inspection.
+4. **Invoked:** the active request path actually calls its mechanism.
+5. **Output captured:** the return/state is retained, not merely logged or discarded.
+6. **Consumed:** a named downstream input uses that output (retrieval candidates, prompt context, operation representation, etc.).
+7. **Decision-relevant:** controlled comparison shows the output can change the intended downstream choice, without crossing an unauthorized boundary.
+8. **Behaviourally observed:** the resulting response/action changes on a real host under a recorded test condition.
+9. **Replicated:** the effect survives independent repetitions and relevant counter-cases.
+
+Evidence must stop at the highest proven link. In particular, do not call a node “wired” without naming the consumer and showing the data path. Distinguish log-only observation from prompt injection and from action authority. A node that contributes interpretive context does not thereby gain capability validation, approval or execution authority; Mind Aspects remain interpretive and the Tibetan Mind Map descriptive only.
+
+### Research consequence / next probe
+
+Build a compact node-to-consumer matrix from current `main`: identify every instantiated Theory X node, direct call sites, registry/scheduler callers, output consumer, feature flag, log, and tests. Start with the four nodes above, then expand only where a call-site search finds a real integration edge. Use controlled tests to prove output consumption, not just object existence. For ConversationMemory, compare its own output against the route's separate recent-dialogue source before deciding whether it is unused, superseded, or duplicated. For WorkingMemory, characterize the exact register/gap-gate conditions and whether its “log-only” label is stale. Do not reactivate ExecutiveControl or alter register policy as part of this audit.
+
+**Development-method improvement:** add a mandatory *causal participation check* to the research–develop–observe loop: for every claimed integration, record producer → invocation site → output value → consumer → observable consequence. This is the next refinement to “one wire is never local.” It catches dormant integrations, monitoring-only registrations, stale documentation and misleading “wired” status claims before they become assumptions in later work.
+
+**Evidence level:** current-main source/call-graph inspection. No host runtime, logs, output counterfactuals, or behavioural frequencies were inspected. No test was added or executed. No runtime, test, feature flag, schema, prompt, map, register policy, tool allowlist or authority changed. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
