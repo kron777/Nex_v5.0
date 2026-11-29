@@ -245,6 +245,7 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
 
     from theory_x.stage2_dynamic import pipeline
     from theory_x.stage2_dynamic.consolidation import consolidation_pass
+    from theory_x.stage3_world_model.pipeline_hooks import PipelineHooks
 
     class QuietSenseReader:
         def read_one(self, sql, params=()):
@@ -263,6 +264,26 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
     pipeline_result = {}
     attendance_results = []
     hook_events = []
+    stage3_reads = []
+
+    class FixedBeliefsReader:
+        def read(self, sql, params=()):
+            stage3_reads.append(sql)
+            return [{"id": 73, "content": "test prune research"}]
+
+    class RecordingPromoter:
+        def __init__(self):
+            self.corroborated = []
+
+        def corroborate(self, belief_id):
+            self.corroborated.append(belief_id)
+
+    promoter = RecordingPromoter()
+    stage3_hook = PipelineHooks(promoter, FixedBeliefsReader())
+
+    def deliver_to_stage3(event):
+        hook_events.append(event)
+        stage3_hook.on_pipeline_event(event)
 
     class RecordingWriter:
         def __init__(self):
@@ -292,13 +313,13 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
     row = {
         "id": 1,
         "stream": "ai_research.arxiv",
-        "payload": '{"title":"arxiv"}',
+        "payload": '{"title":"neural model research"}',
         "provenance": "test://e-f-prune",
     }
 
     def run():
         pipeline_result["hits"] = pipeline.run_pipeline(
-            row, tree, membrane, writer, hook=hook_events.append
+            row, tree, membrane, writer, hook=deliver_to_stage3
         )
 
     with patch(
@@ -328,4 +349,10 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
 
     assert len(hook_events) == 1
     assert hook_events[0]["branch_id"] == "ai_research"
+    assert hook_events[0]["magnitude"] >= 0.6
     assert "attendance_succeeded" not in hook_events[0]
+    assert stage3_reads, "the real Stage-3 hook did not receive the F event"
+    assert promoter.corroborated == [73], (
+        "the downstream Stage-3 hook should consume the processed F event "
+        "even though Bonsai attendance returned None"
+    )
