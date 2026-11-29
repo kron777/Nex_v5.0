@@ -491,3 +491,17 @@ In the main voice-generated Fountain path, generator calls capture_momentum() fi
 Existing shutdown tests cover stops during voice generation/prompt assembly before momentum, not the post-momentum/pre-event seam. Momentum unit tests cover the singleton row's persistence, cap, expiry/resolution mechanics, not atomicity with event commit. G-101 is OPEN as a narrow source-level race pending deterministic characterization; no runtime reproduction or fix.
 
 The durable momentum row has no fountain_event_id; optional influence trace can link its write to the pending candidate when enabled, but the normal row does not carry a direct committed-event foreign key. This bounds post-hoc provenance. No code or test changes; Phase 0/Gate 0 unchanged.
+
+## 31. Direct Genius → Fountain prompt feedback and optional continuity layer (29 November 2026)
+
+FountainGenerator._build_prompt() calls _build_recent_striking_block() unless NEX5_GENIUS_PROMPT_OFF == "1" (registered as str; default path is enabled). The helper queries STRIKING genius_tags in the last 24h by tagged_at, excludes last five minutes, ranks up to 200, loads fountain text, 5-gram-deduplicates to ten, optionally topic-filters, samples up to two, applies groove exclusions, and appends the surviving texts under `Recent voice of yours that landed as itself:`. This is a direct model prompt feedback path, intended as anti-template counterweight.
+
+Because it filters tagged_at, G-99's first-backfill timestamp transformation can bring fountain events from the 14-day source window into this 24-hour selection window. Because the query lacks version/event de-dup before LIMIT 200, G-98's multiple-version rows can consume candidate slots before later text-level dedup.
+
+A second, separate prompt layer reads global highest-score Genius rows when NEX5_CONTINUITY_N > 0. It has no visible class/time/version restriction; constructor default is 0. The persistent SelfNarrative rut path is another distinct reader. Tests inspected have no direct test of _build_recent_striking_block prompt injection/window semantics. Source only; no model or runtime effect proven.
+
+## 32. HOT observer selected versus HOT textually injected (29 November 2026)
+
+The dedicated `_retrieve_context_beliefs()` HOT slot chooses one `source='hot_observer'` row from a 72h pool, random-orders, near-deduplicates, then appends it to the context result. The caller bumps activation and writes retrieval diagnostic history for every result. But `_build_prompt()` only renders sources in `_OWN_CONTENT_SOURCES` and `_SEED_SOURCES`; `hot_observer` is in neither. Default `own_sense` renders only precipitated_from_sense; optional own-content render covers only distilled own-content, not HOT. No dedicated HOT text prompt block or HOT retrieval_manifest entry was found.
+
+A separate route does render HOT: when NEX5_SELF_NARRATIVE=1, `stage_tom.self_narrative._recent_hot()` selects latest source=hot_observer with tier<8 and `build_narrative()` writes it into the SelfNarrative prompt. Thus the selected retrieval slot itself is activation/usage, while textual HOT inclusion is through a separate optional narrative lookup. G-102 records the comment/observability mismatch pending intended contract. No tests assert the HOT slot text seam; no changes made.
