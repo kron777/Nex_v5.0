@@ -487,3 +487,9 @@ AffectState is an active run.py loop (300s), registered and stored in AppState; 
 AffectState also receives flagged surprise scores into arousal (mean ×0.2); empty-window rows are flagged too. Its ordinary chat formatter omits arousal. Fountain `NEX5_VALENCE_DRIVE` (default OFF) is the separate arousal×valence novelty modulation; `NEX5_MOOD` (default OFF) gates composed-emotion prompt text. Do not claim default prompt/selection effect from arousal without those flags.
 
 Correction: SocialPresence is NOT active in current run.py. The code explicitly records it was cut and assigns `_social_presence=None`; GUI injection is conditional on AppState non-None. Its class can read arousal, but that is not an active boot consumer. No test/runtime/flag changes.
+
+### AffectState tests and boot sequencing — evidence boundary (29 November 2026)
+
+`tests/test_affect_state.py` proves mocked flagged surprise rows raise arousal and no row/no reader does not; it has no `actual_content=NULL` database case. It contains no Genius valence (`genius_tags` / `genius_nudge`) test. `format_for_prompt` tests prove only mood+valence, not arousal.
+
+run.py starts GeniusTagger before AffectState, both with immediate background first ticks, but there is no join/barrier that guarantees backfill completes before AffectState's first query. First-tick consumption is therefore a race; later 300s ticks may see the backfill. Tests don't exercise startup scheduling. No tests run or source changed.
