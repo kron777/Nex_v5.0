@@ -2895,3 +2895,57 @@ model-facing result block bind a source URL. The five-milestone
 Sentence-to-machine progress bar remains 20% (1 of 5): this test does not
 locate the canonical Sentence Code or establish the end-to-end operation
 path. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 53 — 29 NOVEMBER 2026
+SENTENCE CODE: CROSS-REPOSITORY LOCATOR EXHAUSTION
+======================================================================
+
+See the expanded evidence note:
+research/NEX_SENTENCE_CODE_CROSS_REPO_LOCATOR_SUPPLEMENT_2026-11-29.md
+
+The extended locator checked the accessible NEX v5.0 history, the
+Sentience_5.5 repository, the NEX v4 predecessor, the NEX research
+archive, Cent v1.3 and the RDO contract. It did not locate the user's
+canonical Sentence Code.
+
+Key boundaries:
+
+- NEX v5.0 history: 533 branches, 6,710 commits, 0 tags. Exact
+  Sentence Code path/name/symbol searches did not locate a canonical
+  artifact. The one `classify_opcode` hit is a classifier helper.
+- Sentience_5.5: the voice node passes raw text to an LLM; the
+  cognitive node accepts structured directives but no natural-language
+  producer was found; action/behaviour nodes remain disconnected
+  prototypes. No shared sentence-to-typed-operation path was located.
+- NEX v4: conversation classification and a narrow tool-call JSON
+  fallback exist, but not a connected validated operation pipeline.
+- The 147-item NEX research archive contains sentence skeletons and
+  opcode mappings, not an executable parser/compiler.
+- Cent v1.3's intent encoder consumes an existing commitment object;
+  RDO is a development-obligation intake contract, not runtime Sentence
+  Code. Lex_v1.0 remains private/inaccessible and therefore UNKNOWN.
+
+Do not substitute a generic JSON directive, capability-specific kwargs,
+an obligation record, a prompt block, an opcode taxonomy or an LLM
+action dictionary for the user's canonical Sentence Code. The user's
+assertion that the artifact exists is retained; the result is
+**NOT LOCATED**, not “does not exist”.
+
+The remaining owner pointer is precise: repository and path, or archive
+name, where the original artifact lives. Ideally include one example
+human sentence and its corresponding code. Once found, trace its exact
+version, producer, consumer, validation and authority boundaries before
+wiring anything. No reconstruction.
+
+The expanded locator branch PR #473 passed exact-head workflow
+46251616355 on commit 775a9f31e67f45973c97e58f6ef5e2643d96711f:
+3,082 passed, 7 skipped, 8 xfailed, 86 subtests; sandbox and baseline
+passed.
+
+The Sentence-to-machine progress bar remains **20% (1 of 5)**. The
+cross-repository search and the rank-1/rank-2 supporting experiments
+do not locate the canonical artifact or complete the typed-operation,
+approval, execution, verification and end-to-end milestones. Phase 0 /
+Gate 0 remains unchanged.
