@@ -576,3 +576,15 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Evidence boundary:** source-level temporal behavior verified. No live database, startup run, backfill output or rut notice observed. The intended clock is UNKNOWN: this may be intended as a recent-scoring-quality measure, but the resulting text describes recent thinking. No test executed.
 
 **Disposition:** OPEN characterization / contract question. Establish whether the rut threshold is about source-event time or score-evaluation time. Build fixtures spanning old fountain ts values but one common tagged_at, then compare expected windows. Do not change timestamps or query semantics until the intended time basis is approved. Phase 0/Gate 0 unchanged.
+
+### G-100 — Fountain branch summary can classify producer paths as attention branches (OPEN / source-verified semantic risk)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py alternate event writers; theory_x/stage_tom/self_narrative.py::_active_branches() and build_narrative().
+
+**Observed source:** the ordinary LLM fire records a branch selected from dynamic-state branch focus. Alternate writers store literal values in the same hot_branch column: substrate_voice, quiescent, and voice_fallback. The duplicate-retrieval stillness marker uses NULL hot_branch and does not participate in this particular query.
+
+**Mismatch:** _active_branches() groups every non-empty hot_branch across fountain_events for the previous two hours, with no producer/path/mode filter. The top-three values are formatted as "My attention in the last few hours has been on...". A high-frequency producer-path label can therefore be rendered as a topical attention branch.
+
+**Evidence boundary:** source-level data-contract mismatch verified. Whether these labels reach the top three in real data is UNKNOWN; no live DB or generated prompt inspected. No test run.
+
+**Disposition:** OPEN characterization. Measure event counts by producer/path and confirm the intended meaning of hot_branch before proposing a filter, separate provenance field or wording change. Do not alter schema or prompt before Gate 0.
