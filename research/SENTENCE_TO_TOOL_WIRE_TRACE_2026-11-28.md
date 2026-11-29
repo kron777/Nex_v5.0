@@ -465,3 +465,13 @@ The persistent SelfNarrative rut detector queries genius_tags WHERE tagged_at >=
 Consumer aggregation also differs: theory_x/genius/panel.py lists versioned score rows and computes totals/rate with COUNT(*) GROUP BY class across all rows, while /api/decoder/recent chooses the newest score row per fountain_event_id. The rut detector also counts raw rows in its time window without grouping by event or selecting a version. Keep score-row statistics and unique-event statistics distinct until the intended measure is specified.
 
 G-99 records the backfill timestamp/source-event timestamp risk. G-98 records multiple-version duplicate sampling. Both are characterization items, not live reproduced failures. No fixes, tests, flags or runtime changes. Phase 0/Gate 0 unchanged.
+
+## 28. Fountain-side SelfNarrative prompt dataflow (29 November 2026)
+
+FountainGenerator constructs theory_x.stage_tom.self_narrative.SelfNarrative only when NEX5_SELF_NARRATIVE=1; _build_prompt() checks the same flag and appends get_narrative() output to prompt_parts before static spectrum standing-points. This class builds a new narrative from live substrate reads and does not read the persistent conversations.db narrative_log.
+
+Inputs have mixed clocks: up to six recent substantive fires after length/content de-duplication, top three branch counts within two hours, up to three recent T6 belief contents with no explicit age cutoff, the latest HOT belief with tier<8 and no explicit age cutoff, aggregate self-model, and current momentum. They are not a single timestamped snapshot.
+
+tests/test_fountain.py::test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt sets the feature and momentum flags, generates a fire on a forced selected branch, verifies branch persistence and momentum, then confirms both appear in the next assembled Fountain prompt. This proves fixture prompt assembly and next-fire continuity, not real model conditioning or host flag state.
+
+The generator's own comment says a prior use of this narrative inside EmphasisEngine was dropped after it was diagnosed as a self_relevance contamination source. The current prompt insertion remains a distinct, flag-gated Fountain path; do not reconnect it to EmphasisEngine on the strength of shared class name. Source/test inspection only; no tests executed. Phase 0/Gate 0 unchanged.
