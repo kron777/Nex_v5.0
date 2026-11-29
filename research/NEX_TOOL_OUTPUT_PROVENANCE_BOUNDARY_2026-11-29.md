@@ -70,3 +70,16 @@ A future Phase 0 characterization should exercise the actual chat route with a m
 It should assert message role, source retention, delimiter placement, and that the fetched body cannot cause another same-turn capability selection. A test can establish correct data boundaries; it cannot by itself prove model immunity to prompt injection.
 
 No prompt wrapper change, execution policy, tool schema, live service, external fetch, flag or host state is changed or authorized by this note. Preserve the Phase 0/Gate 0 boundary.
+
+## 6. CI semantics of the current expected-failure detector
+
+Current NEX CI workflow `.github/workflows/tests.yml` runs `scripts/check_test_baseline.py` inside the disposable sandbox. The baseline runner invokes pytest with `-q --tb=short -p no:cacheprovider -o addopts=`, and only adds `--deselect` entries from `tests/known_failures.txt`. It does not pass `--strict-xfail` or set `xfail_strict=true`. The repository tree at the reviewed main snapshot contains no `pytest.ini`, `pyproject.toml` or `setup.cfg` pytest configuration; root and test `conftest.py` files do not set xfail strictness. Pytest's default is therefore in effect.
+
+For this particular test, the relevant detail is that it calls `pytest.xfail()` imperatively inside the test body when either required boundary is missing; it is not marked with a declarative `@pytest.mark.xfail`. Thus:
+- While either condition is missing, it is reported as XFAIL and does not make the ordinary baseline exit nonzero.
+- Once both conditions are present, the imperative xfail is not called and the two assertions run; the test passes.
+- The strict-XFAIL setting is not needed for this branch of the test to transition from XFAIL to PASS. The combined predicate is all-or-nothing: a partial fix remains XFAIL and does not separately expose which of the two conditions has been repaired.
+
+**Disposition:** this is a deliberate known-gap detector, not a currently enforced failing CI gate. It gives visible test reporting but the baseline allows the documented gap. If future review wants each property to have independent reporting, that is a test-design proposal for a separately authorised phase—not a reason to change it now.
+
+The source-level test harness is protected by the repository's sandbox: the workflow runs Docker with no network, read-only root, dropped capabilities, no-new-privileges and a temporary data directory. This does not make the wrapper test a full-route or live-model test; its current test scope remains the direct `build_tool_prompt()` function.
