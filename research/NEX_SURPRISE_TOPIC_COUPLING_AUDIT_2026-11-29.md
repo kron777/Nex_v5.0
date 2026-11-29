@@ -51,3 +51,15 @@ The same path has a second, distinct confidence boundary:
 The new real-gate characterization uses the production `TaggingBeliefWriter` wrapper, a real `CoherenceGate`, the real crystallizer and isolated temporary DBs. It observes `gate_decisions.confidence=0.70` in both the no-surprise and high-surprise conditions, while the persisted belief changes from 0.70 to 0.898 in the high-surprise condition.
 
 **Disposition:** this is a source/test-confirmed distinction between provisional gate-packet confidence and final persisted confidence, not yet a defect. Current Gate evaluation uses the packet's 0.70, with its sole confidence threshold at 0.60; the final adjusted belief confidence is assigned after Gate acceptance. Whether that separation is the intended contract is UNKNOWN. Do not move surprise weighting before the Gate or change its packet confidence on this evidence. No runtime policy change is proposed.
+
+## Downstream retrieval consequence — same signal, actual ranked consumer
+
+The confidence write is not only stored metadata. `BeliefRetriever.retrieve()` scores keyword matches as `(overlap / query_token_count) * confidence` (`theory_x/stage3_world_model/retrieval.py:218`). The existing isolated `tests/test_belief_confidence_retrieval_pathway.py::test_confidence_multiplies_relevance_ordering` already verifies that otherwise matched beliefs rank by confidence.
+
+A third characterization now links the surprise event to that consumer through the real components:
+- Insert a fixed competing belief at confidence 0.80 with the same two query-token overlap as the topic-Y Fountain thought.
+- Without a surprise row, topic Y is persisted at 0.70 and the competitor ranks above it.
+- With the unrelated topic-X surprise row, topic Y is persisted at 0.898 and ranks above the same competitor in the real `BeliefRetriever`.
+- The test clears `belief_edges` only inside the disposable test database so the comparison isolates the documented keyword-overlap × confidence path; it does not touch any live database.
+
+**What this adds:** source + isolated test evidence that the global latest-surprise signal can change retrieval ordering for a belief about an unrelated topic. It demonstrates a real downstream substrate-ranking effect under the controlled fixture; it does not demonstrate that the changed ranking reaches a live chat/Fountain prompt or changes model output, and it does not establish production frequency or intended policy.
