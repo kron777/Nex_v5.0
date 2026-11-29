@@ -504,3 +504,11 @@ Research: `research/NEX_IDENTITY_LOOP_BOOT_CALLER_GAP_2026-11-29.md`.
 INDEX §96 and portable manual supplement 22 contain the finding.
 
 `identity_loop.py` implements a 300-second worker and an identity_tick() writer, while Fountain reads the latest identity_log row. However, a bounded scan of run.py, GUI server, Fountain, all tracked theory_x/life modules, keepalive launcher and tracked systemd services/timers found no production invocation outside the module itself. The tracked launcher starts run.py, which has no identity-loop start site. Classification: producer present; normal-boot caller NOT LOCATED; manual/external invocation and live process state UNKNOWN. Do not wire by analogy.
+
+
+## identity_log schema/reader qualification — 29 November 2026
+
+Research: `research/NEX_IDENTITY_LOG_LAZY_SCHEMA_AND_SILENT_READER_2026-11-29.md`.
+INDEX §97 and portable manual supplement 23 record the evidence.
+
+The dynamic.sql schema does not create identity_log. identity_loop._ensure_identity_log() creates it lazily, but no normal-boot caller was found in the bounded run.py/GUI/Fountain/life scan. Fountain queries the table inside a broad try/except, so a missing table/query error silently omits the optional block. Fresh DBs without prior manual/external invocation may have no identity_log prompt text; host DB state remains UNKNOWN.
