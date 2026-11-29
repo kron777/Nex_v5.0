@@ -336,3 +336,10 @@ Continue locating the existing representation through its source references, sch
 The current `mind_map/MIND_MAP.yaml` has 30 actual nodes (plus four structural placeholders): 18 composite source mappings, 7 direct-file mappings, 3 explicitly absent and 2 inferred. Evidence classes: 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve are `dark` (tested code exists but is not invoked by the live loop); two are `blocked` (absent by principled refusal). Do not infer that all map entries are operational or active.
 
 G-94 records a documentation mismatch: `meta.policy.source` lists `file | absent | composite`, but `mind_map/mind_map.py` accepts `file | absent | composite | inferred`; `p7_valence` and `p12_selfreport` use inferred. The validator accepts these values. This is a stale prose legend, not an action-authority or runtime defect; no map change was made in this pass.
+
+
+### G-95 research note — Stage-2 Membrane flush feedback contract
+
+The Stage-2 Membrane module docstring claims flushed entries are synthesised into pattern-sensations and fed back through the A–F pipeline. Current `_accumulator_loop()` only logs `len(flushed)`; the returned entries are discarded. The inspected GUI, Fountain generator and crystallizer have no accumulator consumer. This is a source/documentation mismatch, not yet a verified defect: the intended contract may be stale or the feedback wire may be missing. Do not implement it until the governing spec/roadmap and expected recursion semantics are located.
+
+`step_F()` ignores `tree.attend()`'s return and logs/counts F events regardless. Its docstring says count logged, and the DB event schema has no success field; an F row is not proof of successful tree attendance. A prune between E/F can therefore leave a branch ID in the accumulator; whether this is intentional sensory retention remains unknown.
