@@ -3878,3 +3878,30 @@ To preserve the executable evidence, draft PR #510 (`phase0/reply-fidelity-regre
 The tests use the real Flask route, ToolCaller and ToolRegistry with isolated fixtures. The operation/reply observers are test-local and appended after the HTTP response: they are post-hoc characterization, not a production verifier, not an in-request gate, and not proof that NEX checked correctness before replying. The arithmetic reply grammar is fixture-specific; natural-language paraphrase and nondeterministic web results remain unverified.
 
 No production source, prompt, schema, flag, threshold, host state, approval authority or frozen specification changed. PR #510 remains draft; no merge, Gate 0 advancement or Phase 1 authorization. See the test file and PR #510 for the restored artifact and current CI status.
+
+
+## §159 — Distinguish the Sentence Code locator from the historical sentence/opcode research (30 November 2026)
+
+A broader, directory-level search now includes the connected sister repository `kron777/Nex_v5.0_research` (147 tracked tree entries), as well as the current NEX source tree (1,090 entries), `kron777/Sentience_5.5` (127 entries) and the small `nex-development-relay` repository. The new lead is useful but does **not** yet identify the canonical Sentence Code representation.
+
+### What the sister research repository actually contains
+
+- `A5_sentence_skeletons.txt` (blob `e50b0e71f094296abaf7ff6ad4630c49647f980a`) is titled “fountain_insight stripped to function words” and enumerates 238 observed sentence skeletons. It is a corpus-derived surface-form catalogue, not a typed operation schema, compiler or executor.
+- `nex5_opcode_verification.txt` (blob `da7386c349f4875bc43b65406701384ed82d7791`) explicitly frames its claim as a hypothesis: metaphor templates may be signatures for contextual cognitive operations. Its reported associations include SENSE_OBS→OBSERVE (100/100), ABSTRACT_NOMINAL→INTROSPECT (37/61), SIMILE→TRANSLATE (19/22), DIALECTICAL→HOLD_CONTRADICTION (19/19) and QUESTION→UNRESOLVE (14/16). Those are historical corpus prediction results; they are not evidence that these labels are executable machine instructions or a general parser of human commands. Here “TRANSLATE” describes the SIMILE/source-to-target mapping analysis, not translation into programming code.
+- The repository README describes the material as corpus extracts, structural analyses, diagnostic tests and Phase 1 decryption. Its journal records the opcode/sub-opcode analysis. No file in its complete 147-entry tree establishes a canonical typed Sentence Code producer, schema, version or NEX runtime consumer.
+
+### What NEX's `decryption/` directory actually does
+
+- `decryption/README.md` (blob `7fbb2b0e0a31a006a97a9160810e8444d2aca1d8`) describes a probe/analysis subsystem that examines NEX from outside, characterizes behavior, and does not drive the live fire loop.
+- `decryption/classifier.py` (blob `5b849ad46be80ff3158fca8340956fac7663fe43`) classifies already-generated fountain text into eight template categories and maps those categories to observer/action/question/unknown registers.
+- `decryption/atlas_builder.py` (blob `065a27fa55d948a1224ea7b0b423d6b6ed5d9f75`) compiles probe outcomes into condition × output-template distributions. `decryption/probe_runner.py` (blob `e15680e0deee755d0d7365de2b55ce7d542626c8`) is not a passive sentence parser: it sets a live mode through the API, seeds synthetic prior beliefs, waits for a fountain fire, then classifies the output. It was inspected, not run; it would alter live NEX state.
+
+The direction of this system is primarily **experimental conditions → NEX-generated text → observed template classification/prediction**. It does not form the required inverse/runtime path **human sentence → existing Sentence Code → typed machine operation**. The historical research is still valuable as a source of learned semantic distinctions and candidate interpretation primitives, but it must not be silently promoted to an execution contract.
+
+### Locator status and next tracing rule
+
+The canonical NEX Sentence Code remains **NOT LOCATED**, not absent. The new repository and decryption evidence narrow a false lead: sentence skeletons and opcodes are not, on the inspected evidence, the typed machine-operation representation. Preserve the user's explicit instruction that the actual representation already exists and must be wired, not recreated. Continue by tracing source references from the actual Mind Aspect producer/consumer and any code that names or serializes the representation; use exact definitions and callers rather than filename guesses. Keep the Mind Aspects interpretive, the Tibetan map descriptive only, ToolCaller’s current raw-sentence route distinct, and RDO's development extrapolator outside the runtime path. No live probe was run, no source/runtime/schema/flag/authority was changed, and Gate 0 remains pending.
+
+### CI follow-up for PR #510
+
+The restored characterization module's exact-head workflow `46323124617` completed successfully: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**; the isolated test sandbox probe passed. This is evidence for commit `b097915f9f328f6868d955066a2e78de9cff46cc` and PR #510 only. It does not turn the post-response test observer into a production verifier, does not change retry behavior and does not advance Gate 0.
