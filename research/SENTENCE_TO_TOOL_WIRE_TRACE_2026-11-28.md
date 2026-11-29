@@ -4,7 +4,7 @@
 **Repository:** `kron777/Nex_v5.0`  
 **Method:** source trace plus isolated tests; no live service or database access.
 
-**Implementation status at main snapshot `5ba30077`:** the bounded correction described below is a candidate in PR #369, not yet merged. Current main still contains the legacy query-to-code fallback, regex import blacklist and subprocess execution. The pre-rebase PR head `786c5743` passed full-suite run `46118580628` on the earlier base `bbce6317`; the candidate must be rebased onto this main snapshot and revalidated before it can be called implemented.
+**Historical status note (28 November snapshot):** this wire trace originated at main snapshot `5ba30077`, before PR #369 merged. The legacy query-to-code fallback/subprocess path described in the historical defect section was removed by PR #369. PR #369 merged as `194c75c313e695b60f61d1f02b16f99434e2847d` on 28 November 2026. Its exact head `f9bd490eebab6c82f1a3704f7527291ff5489869` passed full-suite workflow `46119302748` (run #2294). Current main `b0b1171dce7757daa20ce1f417de2530b789b6cc` contains the bounded AST interpreter. Earlier snapshot statements below remain historical defect context, not descriptions of current behavior.
 
 ## 0. Governing objective and architectural boundary
 
@@ -16,11 +16,11 @@ This increment does not recreate, replace or claim to wire the Sentence Code or 
 
 ## 1. Existing wire
 
-The inspected path in `gui/server.py` is:
+The current inspected path in `gui/server.py` is:
 
 ```text
 /api/chat human sentence
-  -> AppState.tool_caller.should_use_tool(prompt, [])
+  -> AppState.tool_caller.should_use_tool(prompt)
   -> ToolCaller.build_tool_kwargs(prompt, tool_name)
   -> AppState.tool_registry.execute(tool_name, **kwargs)
   -> ToolResult
@@ -29,11 +29,11 @@ The inspected path in `gui/server.py` is:
   -> voice response
 ```
 
-This is an actual language-triggered capability route. It is not a general sentence compiler and does not synthesize arbitrary machine instructions. The current ToolCaller uses keyword patterns to select among web fetch, arithmetic and belief retrieval.
+This is a real language-triggered capability route, but it remains narrow and heuristic. The selector receives the raw user prompt only; it does not receive Mind Aspect/faculty outputs or a Sentence Code object. The cognitive interpretation path and capability-selection path converge later in the final voice prompt but are not yet joined through a shared structured operation representation.
 
-A second connection detail remains open: the inspected chat call invokes \`should_use_tool(prompt, [])\` with an empty belief list, even after the membrane route has assembled \`belief_text\`. Therefore the ToolCaller cannot distinguish a query already supported by retrieved beliefs from one with no belief support; its no-beliefs factual fallback is effectively given an empty list on this path. This is recorded as a separate context-propagation edge, not changed in this increment.
 
-## 2. Defect found at the execution boundary
+
+## 2. Pre-PR #369 execution-boundary defect (historical)
 
 Before this increment:
 
@@ -44,9 +44,9 @@ Before this increment:
 
 The sentence was therefore being treated as source code rather than being translated into a bounded operation.
 
-## 3. Bounded correction candidate — PR #369 (not yet on main)
+## 3. Bounded correction — PR #369 (merged 28 November 2026)
 
-The PR #369 candidate changes the arithmetic route to:
+PR #369 changed the arithmetic route to:
 
 1. Selects the tool only when a recognised sentence prefix contains a numeric expression.
 2. Extracts the expression using a strict character allowlist and syntax parse.
@@ -59,17 +59,19 @@ The PR #369 candidate changes the arithmetic route to:
 
 The output still follows the existing ToolResult → response-context path. No new node or execution authority was introduced.
 
-## 4. Tests in PR #369 candidate branch
+## 4. PR #369 test coverage and exact-head validation
 
 - Safe arithmetic returns the expected numeric result.
-- `math.pi` and bounded `math.sqrt` work.
+- `math.pi` and bounded `math.sqrt` work at the registry boundary.
 - OS/sys imports, dynamic imports, file access, assignments, loops and excessive exponents are rejected.
 - Query-only input is rejected by the registry.
-- A natural-language calculation sentence is traced through ToolCaller, ToolRegistry and response-context formatting, then through the Flask `/api/chat` route into the actual voice request prompt.
+- A natural-language calculation sentence is traced through ToolCaller, ToolRegistry and response-context formatting, then through the Flask `/api/chat` route into the captured voice request prompt.
 - A sentence containing a dynamic-import payload is not selected as a calculation operation.
 - Oversized expressions are rejected before AST parsing, parser recursion failures become non-selection, and the sentence-level AST node budget is enforced.
 
-The previous PR head passed full-suite CI run `46118580628`; that run predates the rebase and the added parser-boundary tests. Exact-head CI must be rerun.
+Exact rebased PR head `f9bd490eebab6c82f1a3704f7527291ff5489869` passed full-suite workflow `46119302748` (run #2294). This validates the bounded arithmetic implementation and tests at the merged PR head; it does not establish model-level behavioural benefit or wider Sentence Code integration.
+
+
 
 ## 5. Adjacent RDO path — related, but not yet connected
 
@@ -89,7 +91,7 @@ Do not connect it blindly: RDO objective obligations describe development work, 
 
 ## 6. Limits and next wire
 
-This is a narrow safety and dataflow correction, not completion of the human-sentence-to-machine-code objective. It covers simple arithmetic only. The next step is to locate and trace the user's already-existing Sentence Code representation before proposing any representation change. Once its producer, schema/version and consumers are pinned, compare its actual contract with the existing capability interface. Only an evidence-backed missing field or contract may justify a bounded extension proposal; do not design a replacement. Provenance, preconditions, capability validation, approval where required and post-execution verification remain distinct concerns.
+This is a narrow safety and dataflow correction, not completion of the human-sentence-to-machine-code objective. It covers simple arithmetic only. The next step is to locate and trace the user's already-existing Sentence Code representation, then follow its producer, schema/version, consumer and relation to the Recursive Extrapolator. Compare its actual contract with the capability interface only after the existing artifact is pinned. Do not design a replacement or assume the RDO development extrapolator is the runtime extrapolator. Provenance, preconditions, capability validation, approval where required, execution and post-execution verification remain distinct concerns.
 
 ## 7. Sentience 5.5 comparison — useful sketch, not a working execution bridge
 
