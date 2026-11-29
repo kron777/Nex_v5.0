@@ -689,8 +689,8 @@ Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §16.
 INDEX §111 and portable NEX manual supplement 37 contain the result.
 
 - The feed directory contains 28 external modules, but `build_scheduler()` imports 24 external adapters: 15 primary, seven diversification and two AGI/consciousness feeds. Reuters, AP News, PhilPapers and PapersWithCode remain present but are not in the boot list. Four internal sensors bring the total to 28.
-- All 24 boot-wired external adapters declare class-level provenance. Shared RSS/Atom and JSON helpers copy that descriptor into every emitted SenseEvent; item-specific content stays in payload.
-- The Stage-3 hook receives provenance (or stream fallback) plus branch ID, and tokenizes those fields. It does not receive the item payload, link/GUID, title or summary. Different items from one adapter/branch therefore present the same token set.
+- All 24 boot-wired external adapters declare class-level provenance configuration. Six multi-source adapters (LabBlogs, MLConferences, TechNews, CryptoNews, ArxivMath and ExchangePrices) pass the current endpoint URL into each emitted event; their class-level provenance is a joined aggregate, but each SenseEvent stores its individual endpoint URL. Single-source adapters pass their fixed descriptor. Item-specific content stays in payload.
+- The Stage-3 hook receives provenance (or stream fallback) plus branch ID, and tokenizes those fields. It does not receive the item payload, link/GUID, title or summary. Different items from the same source endpoint/branch therefore present the same token set; different endpoints in a multi-source adapter can produce different sets.
 - ArxivAI's endpoint plus `ai_research` yields seven tokens; the controlled belief `arxiv export api query research` overlaps five of seven (0.714), above the 0.7 threshold. This is a source calculation consistent with PR #486's fixture, not a two-distinct-item test.
 - Next probe: two different Atom items from one adapter, with a source/branch-only matching belief and an item-content-only negative control, through real A-F/PipelineHooks with isolated storage.
 
