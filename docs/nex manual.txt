@@ -3016,3 +3016,46 @@ The Sentence-to-machine progress bar remains **20% (1 of 5)**. These
 supporting probes do not locate the canonical Sentence Code or complete
 the typed-operation, approval, execution, verification and end-to-end
 milestones. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 55 — Rendered chat gate and continuous surprise-score contracts (29 November 2026)
+
+This supplement records two new Phase 0 producer/consumer characterizations. They are test and source evidence, not authorization to change runtime behaviour.
+
+### A. Chat graph-gap gate: multiple context producers feed one rendered-string count
+
+The production route assembles `belief_text` from retrieved belief formatting, then appends other context before it computes `belief_count = belief_text.count("- [Tier")`. The minimum is two. The count therefore describes occurrences of a presentation marker in the complete assembled string, not a typed count returned by the belief retriever.
+
+PR #497 now covers two distinct non-belief producer paths at this shared consumer boundary:
+
+1. **FocusLoop → ProblemMemory.** The real `focus_tick(state)` reads a recent Fountain thought, applies the existing length/relatedness guards, writes it as a ProblemMemory observation, and the real formatter later renders it as a bullet. A marker-bearing observation can supply the second counted `- [Tier` occurrence while the actual retrieval fixture still contains exactly one belief.
+2. **ToolCaller → web_fetch.** The real ToolCaller selects the allowlisted URL fetcher; the real ToolRegistry fetch adapter formats its returned body and the result is appended to the same `belief_text`. A paired ordinary-body control preserves the graph-gap refusal; two marker strings in the external result cause the same zero-retrieval Technical-register route to reach the deterministic model client.
+
+The combined exact-head test branch `0c5b1dcb8fe865c744423e06e9bfe4437953085a`, workflow `46299851328`, passed **3,083 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe and full baseline passed.
+
+**Disposition:** one shared rendered-text/control-boundary issue with multiple producer paths, not separate defects for each producer. Whether the gate is intended to count only actual belief rows or a broader class of explicitly grounded evidence remains UNKNOWN. The tests do not select a new threshold, a parser, a structured count or another policy. Do not change the runtime gate until that semantic contract is established.
+
+### B. PEW: continuous score versus binary surprise flags
+
+The producer writes a continuous distance score and derives two binary classifications: `surprise_flag = 1` above 0.5 and `big_surprise = 1` above 0.8. The PEW consumer `confidence_for_fire()` selects the latest event in the preceding 60 seconds and applies the continuous score formula without filtering on `surprise_flag`.
+
+PR #498 adds a producer-consistent test that uses the real `PredictiveSubstrate._verify()` and real `FountainCrystallizer.crystallize()` on isolated temporary databases. A score of 0.3 produces both flags as 0, but the persisted Fountain belief confidence rises from 0.70 to 0.766. The test retains the real normalization contract: NEX maps raw cosine to `(cosine + 1) / 2`, then defines distance as one minus that mapped value. Its first test attempt assumed plain `1 - raw cosine` and correctly failed at 0.15; the fixture vector was corrected to raw cosine 0.4 for a distance of 0.3. This was a fixture error, not a production-code defect.
+
+Corrected exact-head commit `8c220a33411646b6479d49dce71aa20f5b049d58`, workflow `46300229982`, passed **3,085 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe and full baseline passed.
+
+**Disposition:** source and test confirm the current continuous-score behaviour. The policy boundary remains UNKNOWN: the PEW origin says routine confirmation stays at baseline, but it does not state whether every unflagged positive score is routine. Do not add a flag filter, floor or formula change without the governing signal contract and founder decision.
+
+### C. Method lessons
+
+These two investigations add four reusable checks to the research–develop–observe method:
+
+- **Audit every writer to a shared rendered object.** When a later gate reads formatted text, enumerate all producers that append before the decision; do not inspect only the nearest formatter.
+- **Compare semantic units with presentation markers.** A belief row, a ProblemMemory observation and external fetched text are different evidence classes even if their strings can contain the same display prefix.
+- **Generate producer-consistent fixtures.** Prefer the real producer. Where a synthetic embedding is needed, derive it from the actual normalization function; do not assume a familiar formula.
+- **Trace the final consequence.** Assert the real route's model-call/prompt result, not only an intermediate count or helper return.
+
+When several paths converge on one consumer, deduplicate the finding at that consumer boundary. Keep the producer identities and their distinct trust contracts visible, but avoid opening a new defect for every upstream writer.
+
+The Sentence-to-machine progress bar remains **20% (1 of 5)**. Neither finding locates the canonical Sentence Code or completes the typed-operation, approval, execution, verification and end-to-end milestones. Phase 0 / Gate 0 only.
