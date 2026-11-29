@@ -772,3 +772,8 @@ THEORY_OF_SELF_PROTOCOL.md calls aspect_history() a numerical-metrics API, but i
 ## G-97 historical origin — 29 November 2026
 
 The mismatch provenance is now traced through file history: SelfMindView's 12 May implementation predates Phase 40 and had no attention projection contract test in its listed test plan. The later Phase-40 commit added attention_groove reading current_themes_json and tested it using a MagicMock with fabricated rows, leaving the real projection omission undetected. This is the exact seam where integration coverage was missing. The older protocol does not specify the field-level contract, so no reader/consumer fix is selected. See INDEX §122, manual Supplement 47 and the updated research audit. Phase 0 / Gate 0 only.
+
+
+## G-97 chat-route reachability — 29 November 2026
+
+The source chain is closed: run.py assigns SelfMindView to Metacognition; the GUI chat route calls Metacognition.tick(); tick calls _detect_drift(); its attention branch reads aspect_history("attention"). The same route later adds current_summary(), but that is a separate live read and does not fix the historical projection. Source-reachable in an initialized chat route; live host activation, row frequency and behavioural effect remain UNKNOWN. See INDEX §123, manual Supplement 48 and the updated audit. No runtime changes.
