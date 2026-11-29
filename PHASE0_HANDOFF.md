@@ -1027,3 +1027,9 @@ PR #508 adds six test-only characterization tests. Exact head 2b1622d555860169fc
 ## 30 November — §154 interface boundary map
 
 ThoughtPacket/CoherenceGate is internal thought admission; ToolCaller/ToolRegistry is bounded capability selection/execution; StrikeProtocol uses explicit StrikeType values for manually fired observation instruments. They are not interchangeable. CoherenceGate documents ACCEPT as its fail-open fallback on evaluation errors, so it is not an external action authorization boundary. Never treat ACCEPT, Mind Aspect position, map position, confidence or coherence score as approval. Preserve interpret → propose typed operation → validate capability → obtain required approval → execute → verify effect → report. See INDEX §154 and manual Supplement 77.
+
+
+
+## 30 November — §155 concurrent affect-state candidate
+
+sendChat() posts once per submission but has no in-flight guard; Flask runs threaded=True. No automatic browser retry loop was found, but another user submission can occur while a prior POST is pending. api_chat stores each POST as a user message. compassion and affect_carry both read prior state, calculate, then write/upsert separately through the shared Writer; the read-calculate-write is not one atomic transaction. Concurrent requests may both read the same baseline, allowing a later neutral write to overwrite a high-distress update. Test-only PR #509 adds deterministic characterization; CI pending. Not a live runtime observation. See INDEX §155 and manual Supplement 78.

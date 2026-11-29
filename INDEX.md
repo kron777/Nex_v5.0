@@ -3819,3 +3819,21 @@ Three existing interfaces can look superficially similar because each accepts a 
 Do not route a future human sentence into CoherenceGate and treat ACCEPT as permission to execute. Do not treat a Mind Aspect, map position, thought confidence or coherence score as approval authority. For a future external operation, preserve the separate sequence: interpret sentence → propose typed operation → validate capability/schema/constraints → obtain approval where required → execute → verify actual effect → report. Each stage must have its own evidence and explicit authority.
 
 This is an architectural boundary map, not a proposal to add another gate or event store. No runtime or frozen-specification change.
+
+
+
+## §155 — Concurrent chat turns may race on affect read–calculate–write state (30 November 2026)
+
+The UI and server make concurrency possible:
+- gui/static/app.js sendChat() clears the input and issues one fetch("/api/chat", {method:"POST", ...}) per submission. It does not disable the send control or guard against an in-flight request. No automatic retry loop was found; a user can submit another prompt while an earlier request is still pending.
+- run.py starts Flask with threaded=True.
+- api_chat inserts a user message per POST.
+- compassion._advance_level() reads compassion_state through a separate read-only connection, computes decay/rise, then writes through the shared conversations Writer.
+- affect_carry.update_and_carry() reads the session weight through Reader, computes decay/integration, then upserts through Writer.
+- Neither read–calculate–write sequence is enclosed in one atomic transaction or protected by a per-session/per-state lock in the inspected functions.
+
+**Candidate race:** two concurrent requests can both read the same previous state, compute independently, and then serialize writes through the Writer. If a high-distress update writes first and a neutral update computed from the stale baseline writes second, the neutral value can overwrite the high-distress value. This is a lost update, not merely the intended decay on a later sequential turn.
+
+This is not yet a confirmed runtime occurrence. A separate test-only PR #509 now contains two deterministic concurrency characterization tests that force the read overlap and write order; exact-head CI is pending. The tests do not change production code. Also note the UI has no automatic retry loop, so the claim is not “the browser retries”; it is that concurrent submissions are possible and no in-flight guard was observed.
+
+Next: validate the fixture tests; if reproduced, determine intended ordering semantics and whether the Writer queue can support a short transaction/CAS or per-session serialization without blocking unrelated chat. Preserve the distinction between user-turn receipt and successful model reply. Do not add a new state store or modify runtime before evidence and authority review.

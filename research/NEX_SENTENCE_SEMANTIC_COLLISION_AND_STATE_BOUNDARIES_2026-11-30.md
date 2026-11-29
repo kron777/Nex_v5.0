@@ -108,3 +108,12 @@ This elevates the evidence from source-inspected candidate to test-verified in i
 CoherenceGate consumes ThoughtPacket and makes ACCEPT/REJECT/HOLD/RESHAPE decisions about admission of internal thoughts to the belief substrate. Its documented evaluation-error fallback is ACCEPT, explicitly fail-open, so it is not an external action authorization boundary. ToolCaller/ToolRegistry selects and executes three bounded capabilities. StrikeProtocol uses explicit StrikeType enum values through a manually fired GUI endpoint; it is an observation instrument, not a natural-language action parser.
 
 These should not be merged. For future external operations, keep interpretation, typed operation proposal, capability/schema validation, approval authority, execution, effect verification and user reporting as separate stages. Mind Aspects and the descriptive mind map do not become gates or approval authorities.
+
+
+## Finding G — concurrent affect-state update candidate
+
+The browser sendChat() handler issues one POST per submission but does not disable the send control or maintain an in-flight guard. Flask is started with threaded=True. No automatic retry loop was found, but another submission can occur while an earlier request is pending. api_chat inserts a user message per POST.
+
+compassion._advance_level() and affect_carry.update_and_carry() each read prior state, calculate decay/integration, then write/upsert through the shared conversations Writer. In the inspected functions the read-calculate-write is not one atomic transaction or protected by a per-state lock. Two concurrent requests can read the same previous state and serialize writes; a neutral value computed from stale baseline can overwrite a higher distress value written first. This is a candidate race, not a live runtime observation.
+
+Test-only PR #509 adds two deterministic concurrency characterization tests that force overlapping reads and high-then-neutral write order. CI is pending. No production changes. The UI does not automatically retry; the concern is possible concurrent submissions.

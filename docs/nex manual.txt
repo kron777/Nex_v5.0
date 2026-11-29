@@ -3864,3 +3864,15 @@ NEX has a typed ThoughtPacket for internal thought admission through CoherenceGa
 CoherenceGate evaluates whether an internal thought enters the belief substrate (ACCEPT/REJECT/HOLD/RESHAPE). Its documented error fallback is ACCEPT, a fail-open availability policy, not an action authorization boundary. ToolRegistry validates and executes a small allowlist of capabilities. StrikeProtocol records manually selected probes; it is not a natural-language command interpreter.
 
 Do not use CoherenceGate ACCEPT as permission to execute an external action. Do not let Mind Aspects, map position, thought confidence or coherence scores become approval authority. Preserve the sequence for any future external operation: interpret → propose typed operation → validate capability/schema/constraints → obtain required approval → execute → verify effect → report. This is an architecture distinction, not a runtime change or new gate.
+
+
+
+# Supplement 78 — Concurrent affect-state update candidate (30 November 2026)
+
+The browser sendChat() handler issues one POST per submission but does not disable the send control or maintain an in-flight guard. The Flask app is started with threaded=True. There is no automatic retry loop in the inspected browser function, but a second submission can occur while an earlier request is pending. The route inserts one user-message row per POST.
+
+The enabled compassion and affect-carry paths both use read–calculate–write updates: read previous state through a read-only connection/Reader, calculate decay and current-turn signal, then write/upsert through the shared conversations Writer. The read and write are not one atomic transaction in the inspected functions. Concurrent turns can therefore read the same prior value and overwrite one another when their writes serialize. A high-distress value could be overwritten by a neutral value calculated from the same stale baseline.
+
+This is a candidate race, not yet a confirmed runtime occurrence. Test-only PR #509 adds deterministic tests that force overlapping reads and a high-then-neutral write order; exact-head CI is pending. No production code changed. The browser does not automatically retry; the concern is concurrent submissions, not retry behavior.
+
+If tests reproduce, decide whether updates are ordered by user-turn receipt and whether a transaction/CAS or per-session serialization is appropriate. Do not create a second store or change runtime before evidence and authority review.
