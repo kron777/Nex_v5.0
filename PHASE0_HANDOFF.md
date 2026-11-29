@@ -456,3 +456,8 @@ INDEX §92 and portable manual supplement 18 record the evidence.
 - Draft PR #482 runs the actual DriveEmergence._background_tick() twice with a fixed four-member candidate list and deterministic embeddings. One naturally recent member produces repetition 0.25 and no drive row; promoting one more created_at produces repetition 0.50 and the same worker writes a drive row, with convergence unchanged. This validates a controlled worker scoring/qualification path only; candidate SQL filtering and live cluster frequency are not established. CI pending.
 
 Next: verify PR #482 CI. Keep this as cross-consumer coupling, not a defect verdict or permission to separate temporal fields. No runtime change; Phase 0/Gate 0 remains.
+
+
+## Startup-order nuance for resumption timestamp consumers — 29 November 2026
+
+Exact main source order (see INDEX §92 and research note): WorldModel starts around run.py line 301 and its decay loop waits 3600s before first pass; DriveEmergence starts around lines 478–483 before ResumptionSeeder around line 732, and its first background tick runs immediately with no boot barrier (so it may race resumption); the seeder runs around lines 729–746; DiversityLoop starts around lines 827–830 after resumption and its first dormancy scan happens immediately before its first 60s wait. Therefore different consumers can see different timestamp snapshots. Keep the first DriveEmergence tick classified as RACE/UNKNOWN relative to resumption, not as guaranteed before or after.
