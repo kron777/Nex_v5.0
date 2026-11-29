@@ -1370,3 +1370,45 @@ baseline passed; Mind Map 30 nodes, 0 unverified, 12 dark, 2 blocked.
 
 No production failure or incorrect live downtime record is claimed.
 Phase 0 / Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 21 — 29 NOVEMBER 2026
+IDENTITY BLOCK ≠ IDENTITY LOG ≠ DOWNTIME WITNESS
+======================================================================
+
+See INDEX.md §95 and:
+research/NEX_IDENTITY_BLOCK_VS_DOWNTIME_WITNESS_CONTINUITY_2026-11-29.md
+
+The Identity Block is default-OFF if NEX5_IDENTITY_BLOCK is absent.
+However, the tracked nex_keepalive.sh command explicitly sets it to 1.
+The effective live host environment remains UNKNOWN.
+
+When enabled, the block guarantees a floor from:
+1. an authored source='identity' claim; or
+2. the boot-written source='self_location' commitment when no authored
+   claim is present.
+
+Up to two extras from identity, identity_loop and self_location are
+selected by affinity >= 0.40. Affinity controls extras, not floor presence.
+The floor does NOT select self_downtime.
+
+Fountain assembles two other separate continuity contributions:
+- the latest identity_log statement from the dynamic store, with its own
+  identity-ablation experiment gate;
+- the latest self_downtime belief, appended beneath
+  "Before now, there was a gap:".
+
+These are different semantic layers:
+- Identity Block: standing authored/self-location claim (who NEX says she is);
+- identity_log: latest composed identity statement;
+- self_downtime: witnessed fact that NEX was OFF and for how long.
+
+affinity_loop.PROVENANCE_BASE explicitly classifies self_downtime as
+_WITNESSED (0.45), not authored. Do not conflate a witnessed event with
+an identity claim or merge it into the Identity Block.
+
+Existing tests/test_identity_block.py covers OFF/ON prompt construction,
+floor presence, affinity extras, self_location fallback and identity
+ablation deferral in fixtures. This does not prove live host flag values,
+model uptake or behavioral benefit. Phase 0 / Gate 0 remains.
