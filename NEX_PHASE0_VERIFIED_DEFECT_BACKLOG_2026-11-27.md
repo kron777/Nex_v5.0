@@ -568,3 +568,8 @@ The existing history tests cover beliefs and uncertainty but not the attention f
 
 
 **Chat-route reachability (29 Nov 2026):** run.py assigns SelfMindView to Metacognition; gui/server.py calls Metacognition.tick() in the chat route; tick invokes _detect_drift(), which calls the attention history projection. current_summary() is appended separately later in the route and does not repair the historical read. The path is source-reachable from an initialized chat request. Live host activation, row availability, event frequency and model effect remain UNKNOWN. See manual Supplement 48 and the updated research audit. No runtime change.
+
+
+### Unclassified Phase-40 cadence question — 29 Nov 2026
+
+Metacognition.tick() is called from the chat route; each tick invokes _detect_drift(), and Phase-40 findings are inserted by _write_event() without an evident per-event deduplication/cooldown. PR #489 test-only head ab01cf6efce874159852b08ae400dc2bc93eab57 characterizes unchanged qualifying uncertainty history across two real ticks; workflow 46276903485 is queued. Intended event semantics (per tick, transition-only, or cooldown reminder) remain UNKNOWN. No defect ID assigned; no runtime remediation. Phase 0 / Gate 0 only.
