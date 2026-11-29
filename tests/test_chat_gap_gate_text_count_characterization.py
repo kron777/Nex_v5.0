@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import datetime
 import os
+import time
 import types
 
 _QUERY = "Tell me about lattice photonic resonance."
@@ -67,7 +68,7 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
     from theory_x.stage4_membrane.router import QueryRouter
     from theory_x.stage4_membrane.self_model import SelfModel
     from theory_x.stage7_sustained.problem_memory import ProblemMemory
-    from theory_x.sustained.focus_loop import _append_observation, _related_to_focus
+    from theory_x.sustained.focus_loop import focus_tick
 
     now = 1_700_000_000.0
     init_all()
@@ -103,14 +104,7 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
                     now,
                 ),
             )
-            # Reproduce the real FocusLoop observation producer contract:
-            # only >=300-char Fountain thoughts related to the focus title are appended.
-            assert len(observation.strip()) >= 300
-            assert _related_to_focus(observation, "Lattice photonic research")
-            assert _append_observation(
-                readers["conversations"], writers["conversations"],
-                problem_id, observation,
-            ) == 1
+
 
         retriever = BeliefRetriever(readers["beliefs"])
         membrane = MembraneState(
@@ -137,6 +131,21 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
             get_disturbance=lambda: None,
         )
         state.problem_memory = problem_memory
+
+        # Exercise the complete production FocusLoop tick. It reads the latest
+        # Fountain event, selects the matched open problem, applies its 300-char
+        # and focus-relatedness guards, then persists the thought as an observation.
+        if observation is not None:
+            assert len(observation.strip()) >= 300
+            writers["dynamic"].write(
+                "INSERT INTO fountain_events (ts, thought, readiness) VALUES (?, ?, ?)",
+                (time.time(), observation, 0.70),
+            )
+        from theory_x.sustained.focus_loop import focus_tick
+        focus_result = focus_tick(state)
+        assert focus_result["focus"] == problem_id if problem_id is not None else focus_result["focus"] is None
+        assert focus_result["obs_added"] == (1 if observation is not None else 0)
+
         writers["conversations"].write(
             "INSERT INTO sessions (id, started_at, admin) VALUES (?, ?, 0)",
             ("chat-gap-text-count-session", now),
