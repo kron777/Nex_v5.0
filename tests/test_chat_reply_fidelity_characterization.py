@@ -408,3 +408,38 @@ def test_fidelity_tracks_both_accepted_retries_in_sequence(
     assert verification["metadata"]["decision"] == "confirmed"
     assert fidelity["metadata"]["decision"] == "inconsistent"
     assert fidelity["metadata"]["reason_code"] == "reported_value_differs_from_expected"
+
+
+def test_sentence_to_operation_grammar_is_explicit_and_bounded():
+    from theory_x.stage_capability.tool_caller import ToolCaller
+    from theory_x.stage_capability.tools import ToolRegistry
+
+    registry = ToolRegistry()
+    caller = ToolCaller(registry)
+    supported = [
+        "calculate 15 * 37",
+        "compute 15 * 37",
+        "evaluate 15 * 37",
+        "what is 15 * 37",
+        "what's 15 * 37",
+        "result of 15 * 37",
+    ]
+    for query in supported:
+        tool_name = caller.should_use_tool(query)
+        assert tool_name == "python_exec", query
+        kwargs = caller.build_tool_kwargs(query, tool_name)
+        assert kwargs == {"code": "print(15 * 37)"}, (query, kwargs)
+        result = registry.execute(tool_name, **kwargs)
+        assert result.success, (query, result.error)
+        assert result.output == "555", query
+
+    unsupported = [
+        "15 * 37",
+        "calculate 15 times 37",
+        "calculate fifteen times thirty-seven",
+        "math 15 * 37",
+        "formula 15 * 37",
+        "what is the result of 15 * 37",
+    ]
+    for query in unsupported:
+        assert caller.should_use_tool(query) is None, query
