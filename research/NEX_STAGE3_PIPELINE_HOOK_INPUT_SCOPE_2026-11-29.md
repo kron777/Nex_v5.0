@@ -78,3 +78,15 @@ When armed, the worker selects a recent Tier-7 window, filters world-content can
 This is different from PipelineHooks' per-branch callback path: WorldConsolidator operates on distinct existing Tier-7 belief records grouped into semantic clusters, while PipelineHooks matches event provenance/branch metadata against a bounded belief pool. Both share the same promoter counter. This means counter increments can come from more than one evidence pathway with different granularities. Whether the shared scalar count should combine these pathways, and how "across many cases" should be defined, remains UNKNOWN.
 
 Do not call the mechanism live-active solely from the launcher source, but do record the launcher setting as affirmative boot-configuration evidence. The exact effective process environment and completed work remain runtime-observation questions.
+
+## 8. Scheduled WorldConsolidator reuses an unchanged Tier-7 candidate pool
+
+The armed pass's candidate query selects recent Tier-7 records by `ORDER BY created_at DESC LIMIT 120`, then keeps up to 60 world-content beliefs. It has no created-at lower bound, source-event cursor, per-pass watermark, last-corroborated timestamp or query predicate on corroboration progress. Every 30-minute pass can therefore select the same Tier-7 candidates again while they remain Tier 7 and within the recent window.
+
+For each run, the pass rebuilds similarity clusters from those existing records and calls `corroborate()` for each eligible cluster member. The `_MAX_PROMOTE_PER_RUN=3` counter increments only when a call returns True, so it does not cap non-promoting calls. A pass may call the promoter on multiple members; a later pass can call it again on the unchanged members.
+
+Draft PR #486 adds a deterministic test using three fixed Tier-7 world-content rows, a deterministic embedding/cosine seam, a recording reader and a promoter that always returns False. Two consecutive armed passes over the same unmodified pool produce one cluster each and the call sequence `101, 102, 103, 101, 102, 103`. The candidate SQL is identical in both passes and has no last-corroborated/new-case watermark. Embedding and persistence are controlled; this proves repeat selection/call structure, not a production DB update or actual host cluster.
+
+Combined with the existing World Model test showing three real promoter calls can promote Tier 7 → Tier 6, the source/test combination exposes a conditional possibility: repeated unchanged scheduled passes could contribute multiple counter increments to the same belief without a new sensory row entering the cluster. Whether the repeated semantic clustering itself is intended to count as renewed convergence, or whether only genuinely new independent cases should count, remains UNKNOWN.
+
+This is a source/fixture result. The tracked launcher requests armed mode, and the loop's first wait is 30 minutes, but actual live process state and how often stable clusters persist on the user's host remain unknown. Do not add a watermark, cursor, deduplication or reset rule without the governing evidence contract.
