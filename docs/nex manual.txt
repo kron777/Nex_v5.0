@@ -1239,6 +1239,13 @@ research/NEX_RESTART_CREATED_AT_CROSS_CONSUMER_FANOUT_2026-11-29.md
 ResumptionSeeder rewrites beliefs.created_at for up to five selected IDs.
 This shared field is consumed by more than Fountain.
 
+STARTUP ORDER MATTERS
+- WorldModel starts first (run.py around line 301); its decay worker waits one hour before its first pass.
+- DriveEmergence starts around lines 478–483, before ResumptionSeeder around line 732. Its first background tick runs immediately and can race the seeder; later ticks normally occur after the timestamp rewrite.
+- ResumptionSeeder runs around lines 729–746.
+- DiversityLoop starts around lines 827–830, after resumption. Its first dormancy scan runs immediately before its first 60-second wait.
+Do not assume all readers see one consistent post-resume snapshot.
+
 1. DRIVE EMERGENCE
    run.py constructs and starts the 600-second DriveEmergence worker.
    Its candidate query selects up to 200 unpaused beliefs in a 14-day
