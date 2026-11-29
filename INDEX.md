@@ -3338,3 +3338,10 @@ PR #497 is a three-condition real-route characterization. With exactly one actua
 The final fixture asserts the real `BeliefRetriever` returns exactly one fixture belief, using unique query tokens; this avoids confusing the 76 baseline rows installed by `init_all()` with the actual retrieval set. Exact-head workflow `46297574738` on `7170f3c864d2b08b1f2be5c49b7887cbbf2d3f55` passed: **3,082 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
 
 This is a source-contract ambiguity: `CHAT_GAP_MIN_BELIEFS` counts rendered tier-marker strings, including non-belief ProblemMemory observations. Whether the intended unit is belief rows or evidence blocks is UNKNOWN and requires design/Founder decision. No threshold, prompt or runtime change. The sentence-to-machine milestone bar remains 20% (1/5); this supporting characterization does not locate Sentence Code or complete the operation path. See manual Supplement 52 and PR #497.
+
+
+## §128 — Sentence Code cross-repository locator (29 November 2026)
+
+The expanded locator in `research/NEX_SENTENCE_CODE_CROSS_REPO_LOCATOR_SUPPLEMENT_2026-11-29.md` records the accessible-source search. NEX v5.0 history (533 branches, 6,710 commits, 0 tags), Sentience_5.5, NEX v4, the 147-item NEX research archive, Cent v1.3 and RDO did not surface the user's canonical Sentence Code. Their near-matches are not substitutes: raw-text LLM prompting, JSON directives, capability kwargs, commitment objects, opcode taxonomies and action-shaped dictionaries are different representations. Lex_v1.0 remains private/inaccessible and UNKNOWN.
+
+Conclusion remains **NOT LOCATED**, not “does not exist”. Do not reconstruct. The remaining owner pointer is the repository/path or archive name, ideally with one example sentence and its corresponding code. The Sentence-to-machine progress bar remains **20% (1/5)** because the canonical artifact and the typed-operation/approval/execution/verification chain are not yet established. PR #473's expanded locator exact-head CI `46251616355` passed: 3,082 passed, 7 skipped, 8 xfailed, 86 subtests. See manual Supplement 53.
