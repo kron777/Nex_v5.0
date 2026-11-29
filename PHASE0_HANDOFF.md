@@ -762,3 +762,8 @@ ProblemMemory is a shared open-problem ledger. The GUI chat route uses its lexic
 ## SelfMindView history projection contract audit — 29 November 2026
 
 The G-97 investigation now includes a bounded comparison of all SelfMindView aspect-history consumers in Phase-40 Metacognition drift detection. Attention requires current_themes_json but the real attention projection omits it; uncertainty requires open_problem_count and the uncertainty projection includes it. The attention fallback silently turns the absent field into empty theme sets. This is one exact projection/consumer mismatch, not evidence that all SelfMindView history is broken. The intended ownership of the contract remains UNKNOWN. See INDEX §120, manual Supplement 45 and research/NEX_SELFMINDVIEW_ASPECT_HISTORY_CONSUMER_CONTRACT_AUDIT_2026-11-29.md. PR #488 test-only exact-head CI passed; no runtime fix selected.
+
+
+## G-97 documentary intent and test-gap provenance — 29 November 2026
+
+THEORY_OF_SELF_PROTOCOL.md calls aspect_history() a numerical-metrics API, but its schema contains current_themes_json and its future-work section mentions attention narrowing; it does not resolve whether that field belongs in the reader contract. The document is not Founder Sign-Off or Frozen V2.1 authority. Existing SelfMindView tests omit the attention projection, while the Metacognition attention-groove test uses a MagicMock with hand-built JSON theme rows, bypassing the real SQL projection. PR #488 characterizes the missing real-reader edge. See INDEX §121, manual Supplement 46 and the updated consumer-contract audit. No runtime fix selected.
