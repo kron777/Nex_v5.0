@@ -2789,3 +2789,23 @@ The genius_tags schema uniquely keys rows by (fountain_event_id, weights_version
 The comments in substrate/init_db.py and theory_x/genius/tagger.py calling Genius “log-only” or describing consumers as future-only are incomplete against these current readers. The GUI also exposes Genius rows in /api/decoder/recent and /api/genius/recent; these are presentation consumers, distinct from narrative influence. The rut path needs an integration test for the kill-switch across both direct and Metacognition callers, and a fixture test with multiple weights versions for one fountain_event_id. Do not change source or weights before Gate 0.
 
 **Evidence boundary:** current-main source inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; existing tests inspected but not executed. This proves source wiring, not current host flag state, running process, database row distribution, rut activation, prompt receipt by the model or behavioural effect. No runtime/code/DB/flag changes. Phase 0/Gate 0 unchanged.
+
+## 89. Rut flag registry and SelfNarrative specification drift (29 November 2026)
+
+### Flag registry status
+
+NEX5_RUT_MIRROR_OFF is present in nex_config.KNOWN_FLAGS as a string flag. NEX5_SELF_NARRATIVE is registered as a boolean flag. tests/test_nex_config_flag_registry.py scans literal NEX5_ environment reads in NEX source and requires every read flag to be registered. Therefore G-97 is not a missing-registry typo: the flag exists in the central registry, but its guard is bypassed by one active caller.
+
+The type distinction matters: the code compares NEX5_RUT_MIRROR_OFF exactly against the string "1"; it is not using a boolean parser. Do not infer the effective value on the user's host from registration or repository source.
+
+### Specification status versus implementation
+
+theory_x/SELF_NARRATIVE_SPEC.md still labels itself **DRAFT — awaiting Phase 26-build**. Its §5 table says SelfNarrative.tick() is a no-op and §3 v1 lists only goal completion and groove as write triggers. The current persistent implementation has evolved: tick() conditionally calls the rut detector; source call sites also write narrative entries for problem open/close, qualifying Gate acceptance, and qualifying NovelAssociation events. Current tests include several of those later trigger paths.
+
+This is a source/specification drift, not authority to rewrite the old design document. The spec is explicitly draft and its status has not been elevated in the inspected repository. Keep it as historical design evidence; do not infer that the newer implementation additions were approved by that file.
+
+The existing test named test_tick_is_noop passes on a fixture with no eligible Genius-tag rows; it proves no row is written in that empty-data case. It does not prove tick() is universally side-effect-free or test the active rut condition. That test name/description can be misleading when read without its fixture state.
+
+### Development consequence
+
+For each evolving faculty, compare its spec's status and claimed lifecycle against current source, callers and fixtures. A test called 'no-op' must state the data/flag conditions under which no-op was established. Preserve DRAFT, UNKNOWN and historical status rather than silently normalising the spec to match implementation. No source/spec mutation or tests executed; Phase 0/Gate 0 unchanged.
