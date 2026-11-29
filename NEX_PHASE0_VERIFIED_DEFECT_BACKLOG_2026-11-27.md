@@ -515,3 +515,10 @@ PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Tests only; no run
 **Disposition:** OPEN. Preserve the three xfail probes. Continue source/consumer/ownership and contract study before proposing locks, immutable snapshots or worker serialization. Do not change runtime synchronization before Gate 0/governance review. A lock is not justified merely by the absence of one.
 
 **Boundaries:** Phase 0 characterization only. No frozen S-01–S-25/M1.8, Master Roadmap, Gate 0, cognitive/action-authority separation or host state changed.
+
+
+### G-94 — Mind-map source-kind legend omits supported `inferred` kind (OPEN / documentation discrepancy)
+
+**Source snapshot:** main at `3dc434439de7423db639b22d547bc103353c29c5`. `mind_map/MIND_MAP.yaml` `meta.policy.source` says the source kind must be `file | absent | composite`. The validator in `mind_map/mind_map.py` defines `SOURCE_KINDS = ("file", "absent", "composite", "inferred")` and accepts `inferred`; current nodes `p7_valence` and `p12_selfreport` use that kind. The mismatch is in the descriptive policy prose, not the validator or runtime.
+
+**Disposition:** OPEN, low-risk documentation discrepancy. No source or generated diagram changed. Correct the metadata legend only after confirming it remains consistent with the map's intended schema; do not treat this as a mind-map action-authority issue. The map remains descriptive only.
