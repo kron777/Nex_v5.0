@@ -2240,7 +2240,7 @@ The Stage-2 state is consumed across later stages; do not confuse the two Membra
 - **Stage 4 Membrane:** this is a separate `MembraneState` with its own classifier, self-model and query router. It receives DynamicState as a separate dependency. `SelfModel.snapshot()` calls `dynamic_state.status()` twice (meta-awareness and attention); `QueryRouter._outside_route()` calls it again for outside-query context. The GUI calls this Stage-4 router. These reads consume the composite Stage-2 status, not the Stage-2 accumulator.
 - **Stage 6 Fountain:** readiness calls `dynamic_state.status()`, then generation obtains a second status for prompt framing and branch attribution. The latter is shared with Global Workspace framing and post-generation attribution.
 
-The Stage-2 Membrane accumulator remains separate. Its flush result is still only counted in a log and discarded by `_accumulator_loop()`; neither the Stage-3 hook nor the Stage-4 Membrane consumes flushed batches. See `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md`.
+The Stage-2 Membrane accumulator remains separate. Its flush result is still only counted in a log and discarded by `_accumulator_loop()`; neither the Stage-3 hook nor the Stage-4 Membrane consumes flushed batches. See `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md`. See `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md` for the full source path and object-identity distinction.
 
 ### What this does and does not establish
 
