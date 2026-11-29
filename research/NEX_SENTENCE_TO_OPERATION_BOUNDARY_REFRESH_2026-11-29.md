@@ -100,3 +100,18 @@ The module tests cover the threshold, empty/single-word queries, closed-problem 
 ToolCaller independently receives the original raw prompt for both tool selection and argument construction. It does not receive the ProblemMemory match, formatted problem block, faculty outputs or assembled `belief_text`. ProblemMemory, Mind Aspects and ToolCaller are distinct paths that converge in response context. None is a verified common Sentence Code.
 
 The canonical Sentence Code remains NOT LOCATED in the bounded repository/document/issue search. Do not reconstruct it or promote ProblemMemory, ThoughtPacket, faculty blocks or the descriptive Mind Map into a substitute.
+
+
+## ProblemMemory consumer census — wider than the chat matcher
+
+ProblemMemory is a persistent open-problem ledger constructed in `run.py`, not a single-purpose chat parser. Its distinct current source paths are:
+
+1. GUI chat: raw prompt → `find_matching()` → first recency-ordered qualifying problem → `format_for_prompt()` → `belief_text`.
+2. Throw-Net: topic → `TimeFetch.run()` → `fetch_from_problems()` → `find_matching()` → `source="gap"` candidate → RefinementEngine → `ThoughtPacket` → CoherenceGate. This is candidate-belief admission, not command execution.
+3. VoiceEngine: its own TimeFetch calls `run(query)`, so ProblemMemory can contribute to its candidate pool.
+4. Fountain: `select_for_injection()` can place a self-posed problem into the internal Fountain prompt; the later `observe()` writeback records a generated observation under `source="problem_injection"` when that output was not produced by another fallback.
+5. CounterfactualNode: it receives a TimeFetch object that holds ProblemMemory, but the inspected `_process_one()` calls only `fetch_from_beliefs()`; it does not currently exercise `fetch_from_problems()` on that path.
+
+The `ThoughtPacket` in Throw-Net/CounterfactualNode is a typed candidate belief with content, source node, confidence, branch and metadata. It is not a typed operation for an external capability. The ProblemMemory ledger, Mind Aspect prompt blocks, SelfMindView state summary and ToolCaller are separate systems; their outputs do not form a verified common operation object.
+
+This reinforces the current boundary: human sentence → several retrieval/interpretation/context paths; raw sentence → separate narrow ToolCaller path; no located shared Sentence Code join. Do not create one.
