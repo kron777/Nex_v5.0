@@ -62,6 +62,16 @@ class TestMetacognitionGrooveSourceReplay(unittest.TestCase):
         )
         self.assertIsNone(source_after["acknowledged_at"])
 
+        # The database retains the specific description, but the public
+        # observation formatter intentionally maps all "groove" rows to one
+        # generic sentence; it does not surface this source pattern verbatim.
+        prompt_text = self.mc.format_for_prompt()
+        self.assertEqual(
+            prompt_text,
+            "Self-observation: I notice repeated patterns in my recent thinking.",
+        )
+        self.assertNotIn("same repeated phrase", prompt_text)
+
 
 if __name__ == "__main__":
     unittest.main()
