@@ -50,3 +50,15 @@ This is best labelled **adapter/input-contract mismatch or incomplete integratio
 5. Do not arm flags, perform an ablation, change salience weights, or alter the prompt selector under this source-only review.
 
 **Boundary:** no runtime, DB, test, flag, prompt, map or action-authority change. Phase 0 / Gate 0 remains in force.
+
+## 6. Design-history cross-check — what the live input was supposed to mean
+
+The source contract is now cross-checked against the original design history:
+
+- `SENTIENCE_PROGRAM.md`, Phase A (“A single bounded attention arbiter for the chat path”), says to collect candidate blocks “with a salience each”, run competitive arbitration and apply a token budget. Its falsifier is explicit: arbitration must not “never prefer[] a relevant block over a recent one”. This identifies relevance as a meaningful comparison, not only a permanent ordering of block kinds.
+- `DESIGN_MINDEDNESS.md` §2.3 describes the same live-composition goal: “the strongest few win”, and gates it on improved coherence/genius score without dropping task-relevant content.
+- W3's originating commit `8db5940698b0eaedd2209038d2cb45dc3c052b05` (10 October 2026) describes `self_present` as carrying the candidate salience vector so “a block that led last turn keeps momentum”. Its falsifier says the winner must change when the vector changes and reach the prompt; a turn counter advancing while the winner never changes would be decorative.
+- The shipped adapter in the same originating diff constructs `sal` from `_CHAT_BLOCK_SALIENCE` for every `(kind, text)` pair. The later live code retains this static construction. No faculty activation, per-turn relevance, current candidate score or output-strength field feeds that dictionary. The complete set of thirteen keys is passed even when a block's text is empty; the selector later ignores empty text for display.
+- `tests/test_self_present.py` proves the pure carry algorithm using deliberately changing synthetic dictionaries. Its assembly integration test proves only that one route-assembly call persists a row; it does not prove that the live adapter supplies different raw vectors or that a carried winner changes the actual prompt selection.
+
+**Revised disposition:** the source evidence supports a real **design-to-adapter contract gap**. The primitive behaves as designed for varying raw vectors, but the shipped adapter supplies fixed per-kind constants. Once stored state converges to those constants, the blend is a fixed point; the mechanism no longer carries a turn-varying winner. With the workspace armed, selection is fixed kind priority among non-empty text blocks plus exempt rules and budget, not relevance-sensitive attention. However, the intended raw signal still needs a concrete owner/contract. The design does not authorise inventing a new metric or deriving salience from arbitrary text length. Keep the gap open; do not fix or arm it in Phase 0.
