@@ -672,3 +672,80 @@ def test_sense_poll_replays_uncheckpointed_rows_after_abrupt_exit():
     assert cursor["value"] == 49
     assert state._pipeline_runs == 98
     assert all("event_id" not in event for _, event in callbacks)
+
+def test_sense_poll_advances_cursor_after_pipeline_returns_zero_on_writer_failure():
+    """A row-level pipeline failure is acknowledged by the cursor and not retried."""
+    from theory_x.stage2_dynamic import _sense_poll_loop
+
+    cursor = {"value": 0}
+    failed_pipeline_writes = []
+
+    class DynamicReader:
+        def read_one(self, sql, params=()):
+            return {"value": cursor["value"]}
+
+    class SenseReader:
+        def __init__(self):
+            self.calls = 0
+
+        def read(self, sql, params=()):
+            self.calls += 1
+            if params[0] < 1:
+                return [{
+                    "id": 1,
+                    "stream": "ai_research.arxiv",
+                    "payload": '{"title":"neural model research"}',
+                    "provenance": "test://cursor-failure",
+                    "timestamp": 1_800_000_001,
+                }]
+            return []
+
+    class Writer:
+        def write(self, sql, params=()):
+            if "INSERT INTO pipeline_events" in sql:
+                failed_pipeline_writes.append((sql, params))
+                raise RuntimeError("injected pipeline event Writer failure")
+            if "INSERT OR REPLACE INTO dynamic_cursor" in sql:
+                cursor["value"] = params[1]
+            return 1
+
+    class StopAfterPoll:
+        def __init__(self):
+            self.stopped = False
+
+        def is_set(self):
+            return self.stopped
+
+        def wait(self, timeout=None):
+            self.stopped = True
+            return True
+
+    tree = BonsaiTree()
+    tree.init_tree()
+    membrane = Membrane()
+    sense_reader = SenseReader()
+    writer = Writer()
+
+    def make_state():
+        state = type("State", (), {})()
+        state.readers = {"sense": sense_reader, "dynamic": DynamicReader()}
+        state.writers = {"dynamic": writer}
+        state.tree = tree
+        state.membrane = membrane
+        state._pipeline_runs = 0
+        return state
+
+    first_state = make_state()
+    _sense_poll_loop(first_state, StopAfterPoll())
+
+    assert len(failed_pipeline_writes) == 1
+    assert first_state._pipeline_runs == 1
+    assert cursor["value"] == 1, (
+        "the caller advances last_id even though run_pipeline caught the Writer error and returned 0"
+    )
+
+    second_state = make_state()
+    _sense_poll_loop(second_state, StopAfterPoll())
+    assert sense_reader.calls == 2
+    assert second_state._pipeline_runs == 0
+    assert len(failed_pipeline_writes) == 1, "the failed row is not retried after cursor advancement"
