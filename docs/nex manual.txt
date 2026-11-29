@@ -1840,3 +1840,53 @@ environment, selected candidates or completed promotions. The shared
 counter still lacks source/pathway/case attribution (Supplement 31).
 Do not change flags, candidate pools, thresholds or decay windows without
 the current approved contract. Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 33 — 29 NOVEMBER 2026
+SENSE-POLL REPLAY BEFORE CHECKPOINT, SKIP AFTER CAUGHT FAILURE
+======================================================================
+
+See INDEX.md §107 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §12
+
+_sense_poll_loop() loads last_sense_id, reads up to 100 sense rows, runs
+A-F sequentially, advances the in-memory last_id after each call and saves
+the cursor after every 50 rows. It also saves on orderly shutdown. Pipeline
+event writes and cursor writes are separate operations, not one transaction.
+
+PR #486 adds two deterministic fixtures around the real A-F pipeline:
+
+1. A 49-row run is interrupted via SystemExit before the orderly shutdown
+   save. The persisted cursor remains 0. A second worker run reads IDs 1–49
+   again, creates a second set of F event writes and calls the hook again.
+   The fixture observes 49 F rows/callbacks before interruption and 98
+   after replay, then the orderly second run saves cursor 49. Reader/Writer
+   are test doubles; the real pipeline, tree and Membrane are used.
+
+2. A Writer failure is injected into the real pipeline's first
+   pipeline_events write. run_pipeline() catches the exception and returns
+   0. _sense_poll_loop() ignores that return value, advances last_id and
+   saves cursor 1 on orderly shutdown. A restarted worker queries id > 1
+   and does not retry the failed row.
+
+Current delivery semantics are therefore mixed:
+- abrupt exit before a successful checkpoint can replay already-processed
+  rows (normally up to 49 since the last successful checkpoint);
+- a caught row-level processing failure can be acknowledged by cursor
+  advancement and skipped instead of retried.
+
+There is another source caveat: _save_cursor() catches a failed checkpoint
+write, while its caller still resets reads_since_save to zero. Repeated
+checkpoint write failures can therefore defeat the nominal 49-row replay
+bound. Actual host frequency and occurrence remain UNKNOWN.
+
+The pipeline_events table has no originating sense_events.id, and the
+post-F hook has no source-event ID. Thus replayed rows produce new F rows
+and callbacks without a direct origin key. This compounds the shared
+corroboration counter's inability to distinguish a distinct case from
+replay of a prior case.
+
+This is Phase 0 delivery/idempotency characterization, not a defect
+verdict. The intended guarantee (at-least-once, best-effort or another
+policy) remains UNKNOWN. Do not add event IDs, per-row acknowledgements,
+deduplication, outbox or cursor changes without authority. Phase 0 / Gate 0.
