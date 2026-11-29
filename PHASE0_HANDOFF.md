@@ -534,3 +534,16 @@ INDEX §99 and portable NEX manual supplement 25 contain the trace.
 - F means processed/logged sensory event, not attendance success. Whether retaining the pruned branch ID as sensory provenance is intended remains UNKNOWN. Live overlap frequency remains UNKNOWN.
 
 Keep PR #486 draft. No runtime, schema, feature flag, worker topology, host state or cognition changes. Do not add locks, change Step F, introduce an attendance-success field or implement accumulator feedback until the contract is located/reviewed. Phase 0/Gate 0 remains; Phase 1 is not authorized.
+
+## Stage-3 pipeline-hook evidence boundary — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md`.
+INDEX §100 and portable NEX manual supplement 26 contain the trace.
+
+- Stage 1 stores stream, payload, provenance and timestamp separately. Step F's callback receives only `sensation_source = provenance or stream`, branch ID, magnitude and valence. It does not receive payload, separate stream, timestamp or attendance result.
+- Adapter provenance is generally a stable URL/descriptor; ArxivAI uses a fixed API endpoint while article text remains in payload. PipelineHooks compares provenance/branch tokens with candidate belief text, not the original article contents.
+- The real Stage-3 promoter increments corroboration_count, refreshes last_referenced_at and can promote a belief at source-tier thresholds. Existing tests verify Tier 7 → 6 after three corroborations.
+- Draft PR #486 latest candidate `41d7a1c2f8be09abaece63efaef78f3bb10da522` asserts the callback field boundary and invokes the real hook against controlled reader/promoter doubles. Exact-head CI pending; no production belief update or host effect is claimed.
+- No event-level deduplication/cooldown is present in the hook. Whether stable source/branch metadata is intended to count as corroborating evidence repeatedly remains UNKNOWN.
+
+Next: inventory actual adapter provenance values and assess repeated metadata matching before proposing any semantic change. Do not add payload/stream fields, cooldown, deduplication or alter thresholds without a located contract. No runtime, schema, flags, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
