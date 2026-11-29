@@ -3074,3 +3074,18 @@ The Stage-2 pipeline event log is separate and has no reference carried into the
 Latest draft PR #486's real-promoter in-memory SQLite fixture now asserts that three Tier-7 promotions produce only the generic four-field promotion entry, with no source/pathway/case attribution. It uses a test-local database and makes no claim about production history.
 
 **Consequence:** the persisted belief record cannot explain whether the threshold was reached via distinct sensory events, multiple branches from one event, repeated processing of an unchanged semantic cluster, or a mixture. This is a provenance/observability limitation, not a defect verdict; the approved contract may intentionally specify a scalar corroboration signal. Do not add an attribution table, source fields or event IDs without authority. Determine the intended unit of corroboration from the current approved documents; if absent, preserve UNKNOWN. No runtime, schema, flags, host state, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §106 — The tracked launcher arms Tier-6 climb alongside WorldConsolidator (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §11.
+
+The same tracked `nex_keepalive.sh` launch command sets both `NEX5_WORLD_CONSOLIDATE=1` and `NEX5_TIER_CLIMB=1`. The latter has two Stage-3 effects:
+- PipelineHooks supplements its 50-newest belief query with up to 500 Tier-6 candidates (`paused=0`, `locked=0`) so they can receive sensory-path corroboration.
+- BeliefPromoter's decay pass gives Tier-6 beliefs a 720-hour (30-day) idle cutoff; Tier-5 and Tier-7 keep the ordinary 48-hour cutoff. Promotion thresholds remain unchanged (T7=3, T6=5, etc.).
+
+WorldConsolidator itself selects Tier-7 records only; PipelineHooks is the path that can supply corroboration to the extra Tier-6 pool. Thus the tracked launch requests sensory metadata corroboration, Tier-7 semantic-cluster corroboration, and an extended Tier-6 opportunity window together. All feed the same `corroboration_count` through the same promoter.
+
+This is affirmative tracked-launch configuration evidence, not proof of current live process environment, candidate selection or completed promotions. It further reinforces the need to define the corroboration unit and source attribution. Do not change flags, candidate pools, thresholds or decay windows without the current approved contract. No runtime, schema, host, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
