@@ -2861,3 +2861,27 @@ tests/test_fountain.py::test_selected_bonsai_branch_is_carried_into_next_self_na
 The Fountain-side narrative is a separate prompt input from the persistent chat SelfNarrative. It is generated from substrate reads and affects the next Fountain prompt only when enabled; the persistent chat class accumulates trigger-based narrative_log rows and conditionally renders them into api_chat belief_text. Keep both paths separate in future tracing. The Fountain generator comments also record that a previous EmphasisEngine use of get_narrative() was removed after it was diagnosed as a self_relevance contamination source; this is a historical reason not to reconnect the two mechanisms casually.
 
 **Evidence boundary:** current-main source/test inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; no tests executed in this audit. Prompt-assembly test evidence is fixture-scoped, not model or runtime behaviour. No flags, code, DB or host state changed; Phase 0/Gate 0 unchanged.
+
+## 92. Fountain branch narrative mixes attention domains and execution-path labels (29 November 2026)
+
+Fountain-side SelfNarrative._active_branches() aggregates every non-empty hot_branch value in fountain_events from the previous two hours, counts each value and returns the top three. The query does not constrain event producer/path, thought length, stillness_reason or mode.
+
+Current FountainGenerator writers use the hot_branch column for both actual dynamic branches and special execution-path labels:
+
+- Main LLM-generated fire writes the branch selected from dynamic_state.status().branches (focus_num weighted pick).
+- Substrate-voice fire writes the literal "substrate_voice".
+- Quiescent fire writes the literal "quiescent".
+- Voice-fallback fire writes the literal "voice_fallback".
+- Duplicate-retrieval stillness marker writes an empty thought and NULL hot_branch, so this known stillness marker does not contribute to this specific aggregation.
+
+The generator's trace metadata explicitly labels the substrate-voice, quiescent and voice-fallback records as producer paths. The same values are then treated by _active_branches() as peer group keys alongside actual subject branches. If one of these path labels is frequent enough within the two-hour window, it can appear in the narrative sentence "My attention in the last few hours has been on..." as if it were a topical branch.
+
+**G-100 — OPEN / source-verified semantic aggregation risk:** one field serves both branch identity and producer-path identity, and the narrative aggregation does not distinguish those domains. Whether a path label reaches the top three on a real host is UNKNOWN. No live data or model output was inspected. Characterize event volume by producer/path and confirm the intended `hot_branch` contract before deciding whether to add a filter, use a separate source column or change the narrative wording. Do not alter persisted schema or prompt behaviour before Gate 0.
+
+### Snapshot and eligibility nuance
+
+build_narrative() assembles fires, T6 beliefs, active branches, HOT, aggregate self-model and momentum through separate helpers/connections and sequential reads, not one shared DB transaction or cross-database snapshot. This is an intentionally live/multi-window composition, but it is not a point-in-time atomic state. Its sources use different windows: recent event count (no fixed age limit), branch counts over two hours, aggregate HOT statistics over 24 hours, latest T6/HOT rows without explicit time cutoffs, and momentum stale after 30 minutes.
+
+The T6/HOT narrative readers also do not filter paused=1, unlike the main WorldModel BeliefRetriever, which does. However, the inspected Harmonizer path uses paused as an intermediate resolution state: resolve() pauses the two beliefs, and the held-tension path explicitly unpauses them; the ordinary path retires/synthesizes and resets paused=0. This does not establish a broad persistent pause-policy violation. Treat paused-row visibility as an edge/interruption question until all pause producers and transaction failure semantics are traced.
+
+**Evidence boundary:** current-main source inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; no tests run and no host DB inspected. No code/schema/runtime/flag changes. Phase 0/Gate 0 unchanged.
