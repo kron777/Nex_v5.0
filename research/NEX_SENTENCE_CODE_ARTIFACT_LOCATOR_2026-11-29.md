@@ -125,3 +125,41 @@ Another near-neighbour is RDO's `rdo.objective.v1` intake (`rdo/OBJECTIVE_INTAKE
 **Search-index limitation:** GitHub reports code search as not indexed for `Nex_v5.0`, `Sentience_5.5` and `Nex_v5.0_research`. Therefore prior zero-result GitHub code searches cannot support any absence claim. Direct tree and file inspection can establish what was inspected, but not prove the founder-identified artifact does not exist elsewhere or under a different name.
 
 **Disposition:** preserve the canonical Sentence Code as user-confirmed but **NOT LOCATED** in the inspected sources. Next, inspect source references in the original authoring/governing documents when they become available; do not reverse-engineer a substitute from this opcode taxonomy.
+## 8. Historical NEX v4 and Sentience 5.5 cross-check — 29 November 2026
+
+### NEX v4.0 — separate predecessors, not one Sentence Code
+
+**Snapshot:** `kron777/Nex_v4.0` `main`, tree `f5c4bac0ca12d1099993937926dbf4dee2ae83ea` (1,395 entries; pushed 9 May 2026). The following source checks identify related mechanisms, but do not establish a canonical Sentence Code implementation:
+
+- `nex/nex_kernel.py` (`3f00728b…`) is the primary terminal-chat route in `run.py`: it strips the injected internal-state prefix, calls `SoulLoop.respond()`, then a voice wrapper, then `ask_llm_free`; it returns prose and does not call a capability executor.
+- `nex/nex_soul_loop.py` (`c95acc1e…`) performs `orient → consult → reason → intend → express`. `orient()` classifies response purpose (position, self-inquiry, challenge, exploration, etc.); `reason()` retrieves beliefs/opinions/tensions; `intend()` chooses one of NEX's own stored intentions and voice mode; `express()` returns text. The `intend` result is reply-purpose context, not a machine operation or authority.
+- `eunoia.py` (`0f494dc7…`) calls itself a Human-Machine Translation Layer. Its `expand_query()` maps human concepts/keywords to NEX belief topics and retrieves matching beliefs; `compress_beliefs()` and `bridge()` translate belief content for human reading. The module says it should connect to NRP/SoulLoop/NBRE, but no import/callsite was found in the inspected `run.py`, `nex_api.py`, kernel or SoulLoop sources. It is a proposed belief-query translation path, not an action compiler.
+- `nex/nexscript.py` (`e4352aa2…`) encodes peer-to-peer belief offers, requests and shared signals. `run.py` calls `encode()` when adding a block to selected high-karma Moltbook replies. This is an external knowledge-exchange protocol, not a user command representation; no user-chat decode-to-executor chain was found.
+- `nex_intent_guard.py` (`ae8dc12c…`) provides regex classification of conversation/action/capability requests and refusal text. Its usage comment describes a possible interception point, but no callsite was found in the inspected active `run.py`, `nex_api.py` or `AgentBrain` route. It is a capability-honesty/refusal helper, not a typed operation producer.
+- `nex/agent_brain.py` (`24025128…`) contains a secondary model-generated `<tool_call>` JSON loop: `_needs_tools()` heuristically enters `_agent_loop()`, `_parse_tool_calls()` parses `tool` and `args`, then `dispatch()` invokes a named registry function. `run.py` reaches this `AgentBrain` path only as a fallback if `NexKernel.process()` raises; the kernel is the normal terminal path. This fallback has no stable operation schema, schema validation, precondition check or approval boundary.
+- `nex/agent_tools.py` (`6bf92904…`) registers `run_command`, whose implementation calls `subprocess.check_output(cmd, shell=True)`, alongside external social mutation tools. `dispatch()` checks only that the tool name exists, then passes kwargs directly; the stored `params` are descriptions, not enforced schemas. This historical fallback is not a safe executor or template to transplant.
+- `nex_execution_loop.py` (`f367812c…`) is a separate ReAct-style text `Action`/`Input` parser and dispatcher; it was not found in the inspected primary run/API route. `nex_execution_engine.py` (`86ddb7a2…`) is a deferred `task_type`/JSON-payload queue for specific internal research/thrownet work, not a parser for human requests.
+
+Adjacent reverse-direction mechanisms must also remain distinct: `nex_traversal_compiler.py` compiles belief traversal into utterances (internal → human language), and the word-tag schema concerns lexical memory. Neither performs human sentence → typed operation.
+
+**Historical conclusion:** v4 has conversation classifiers, belief-query translation, internal intention selection, peer exchange and more than one tool-dispatch prototype. These are different contracts and are not connected into one verified producer → Sentence Code → operation consumer → executor path. The existence of several fragments does not justify fusing them.
+
+### Sentience 5.5 — disconnected reasoning/control/action prototypes
+
+**Snapshot:** `kron777/Sentience_5.5` `main`, tree `1767acf1fdb321d046261eb3c3059084c85fc0c8` (127 entries; pushed 14 November 2026). The prior selected-path trace is useful, but a closer source check found these additional breaks:
+
+- `Cognitive_Reasoning_Node.py` (`1679717d…`) receives `/user_instructions` and stores a sensory placeholder under `latest_states['directive']`. The LLM reasoning prompt does not include that directive field; `perform_reasoning()` schedules the coroutine without using its returned result; the published reasoning-state publisher is constructed but no publish call was found.
+- `Cognitive_Control_Node.py` (`70e77063…`) exposes a standalone `evaluate(directive) -> bool` heuristic. The inspected file contains no ROS publisher/subscriber or callback wiring to the action/behaviour nodes.
+- `Action_Execution_Node.py` (`a75c5d5b…`) accepts a pre-built dictionary and runs simple checks/advice, but `_perform_action()` returns a simulated random success result rather than invoking a hardware actuator.
+- `Behavior_Execution_Node.py` (`003fa450…`) accepts a dictionary through a manually callable `receive_state()`; the inspected node has no subscriber/HTTP intake. Its loop logs action records but does not invoke an actuator. The status word `executed` in that record is not physical execution evidence.
+- `Interaction_Interface_Node.py` (`e14f0079…`) maps selected action labels to canned response strings and versioned interaction frames; it does not execute the underlying task.
+- The inspected `sentience.xml` (`8d20d5f9…`) launches Cognitive Reasoning, Cognitive Control and Behaviour Execution, but does not launch `Action_Execution_Node.py`.
+- `Conversational_Intelligence_Node.py` (`d390a0d8…`) handles chat and a few literal command prefixes. Its injected reasoning object is not called in the inspected chat path.
+
+These components offer useful design fragments, but the inspected graph does not demonstrate a shared validated sentence-derived operation, a connected control-to-action edge, or verified physical execution. The existing NEX Sentence Code must not be silently equated with any Sentience 5.5 node or reconstructed from these prototypes.
+
+### Owner-authored historical locator warning
+
+PR #369's owner-authored review explicitly said that a `Sentence Code`, `SentenceCode` or `sentence_code` implementation had not been located in the NEX v5 tree/code search at that time, and asked that it be treated as a target/design reference unless a concrete external or differently named source path could be identified: [PR #369 owner review comment](https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334). This historical statement is not proof that no artifact exists outside that inspected v5 source. It reinforces the present distinction: the user-confirmed artifact remains a binding reuse constraint, while its canonical source, schema, producer and consumer are still **NOT LOCATED** in the source snapshots inspected here.
+
+**Next locator route:** request/locate the original authoring document or repository/source reference named by the governing project material, then follow its exact symbols and consumers. Do not combine the v4 `intend`, Eunoia, NexScript, AgentBrain tool calls, RDO objectives or Sentience 5.5 prototypes into a new substitute.
