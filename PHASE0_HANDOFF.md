@@ -391,3 +391,11 @@ NEX5_RUT_MIRROR_OFF is correctly registered in nex_config.KNOWN_FLAGS as str; NE
 theory_x/SELF_NARRATIVE_SPEC.md remains explicitly DRAFT — awaiting Phase 26-build. It describes tick() as no-op and only two v1 write triggers, whereas current source includes rut checking and more trigger call sites. Its status has not been elevated; do not rewrite or treat it as authority. The test named test_tick_is_noop uses a fixture without eligible Genius rows and does not prove universal no-op behaviour.
 
 No spec or code changes. No tests executed. Preserve G-97/G-98 as above; continue with fixture design for the kill-switch and versioned scoring denominator. Phase 0/Gate 0 unchanged.
+
+### Genius timestamp-window correction — G-99 (29 November 2026)
+
+GeniusTagger backfills a default 14-day event window on its immediate first tick. It selects fires by original fountain_events.ts but writes every score row with current ts_now as genius_tags.tagged_at. The rut detector takes its previous-90-minute sample by tagged_at, so the first rut check after backfill can include source events spread across 14 days that were scored in one recent batch. This is a source-level time-basis mismatch; intended clock (event time versus evaluation time) is UNKNOWN, and no live rut event is claimed.
+
+Also refine G-98: the Genius panel lists versioned score rows and computes all-time class totals by raw row count, while /api/decoder/recent collapses to newest score per fountain event. Rut-rate also counts raw recent score rows. Treat row/version and unique-event measures separately until the design specifies which population each metric represents.
+
+Next fixture characterization: (1) old fountain ts values backfilled at one tagged_at; (2) same fountain_event_id under two weights versions; (3) NEX5_RUT_MIRROR_OFF through both tick callers. No code/DB/flag changes; Phase 0/Gate 0 unchanged.
