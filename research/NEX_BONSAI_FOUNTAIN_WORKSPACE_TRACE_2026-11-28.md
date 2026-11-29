@@ -1,7 +1,7 @@
 # NEX Bonsai-to-Fountain and Global Workspace trace
 
 **Date:** 29 November 2026  
-**Base:** `kron777/Nex_v5.0` main at `52b93ddddf3e06e7701d291442f4e1992c07a862` (post-PR #466 and fourth Stage-2 race probe)  
+**Base:** `kron777/Nex_v5.0` main at `fa9cf508b21c48824fbf585ec9c77606caf2b743` (post-PR #466 and fourth Stage-2 race probe)  
 **Status:** fixture-level Bonsai-to-Fountain/Global Workspace wiring trace, extended with Stage-2 accumulator flush and F-step semantics. No runtime changes.
 
 ## 1. Source path
