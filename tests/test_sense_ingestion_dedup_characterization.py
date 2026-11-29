@@ -219,7 +219,6 @@ def test_distinct_arxiv_articles_share_provenance_match_not_payload_match():
     assert len(events) == 2
     assert events[0].provenance == events[1].provenance
     assert events[0].payload != events[1].payload
-    assert events[0].payload != events[1].payload
 
     assert adapter.submit(events) == 2
     rows = writer.conn.execute(
