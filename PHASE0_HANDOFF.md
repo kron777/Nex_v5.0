@@ -407,3 +407,13 @@ The optional stage_tom SelfNarrative is built inside FountainGenerator only when
 tests/test_fountain.py::test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt verifies a forced branch and momentum appear in the next assembled Fountain prompt. It is fixture prompt-assembly evidence, not model-behaviour evidence. This class does not read the persistent chat narrative_log and is not the same class instance as run.py wires into Metacognition and the chat route.
 
 Keep the two prompt routes distinct. A previous EmphasisEngine integration of the Fountain narrative was removed after a self_relevance contamination finding; do not rejoin them without tracing the original contamination and proving the intended contract. No test run or runtime flag change in this audit.
+
+### Fountain path-label / branch-label collision — G-100 (29 November 2026)
+
+Fountain writes actual dynamic branch IDs to fountain_events.hot_branch on the main LLM path, but writes the literal path labels substrate_voice, quiescent and voice_fallback to the same column for alternate paths. stage_tom.self_narrative._active_branches() groups all non-empty hot_branch values from the last two hours without producer/path filtering. A sufficiently frequent path label can thus be represented in the generated line as a subject/attention branch. Duplicate-retrieval stillness rows use NULL hot_branch and do not enter this aggregate.
+
+G-100 is OPEN as a source-verified semantic aggregation risk; actual top-three frequency and prompt effect are unknown. Measure event volumes and settle the hot_branch contract before changing a filter/schema/prompt.
+
+build_narrative uses separate helper reads/connections, not an atomic multi-source snapshot: event recency, 2h branch count, 24h HOT aggregate, latest T6/HOT and a 30-minute momentum expiry. Paused-belief nuance remains an open edge case: Harmonizer appears to use pause transiently during resolution, then unpauses held tensions or resets pause during retirement/synthesis; do not label missing paused=0 in the narrative reads a defect yet.
+
+No source/schema/test/runtime/flag changes. Phase 0/Gate 0 unchanged.
