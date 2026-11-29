@@ -610,3 +610,15 @@ INDEX §105 and portable NEX manual supplement 31 record the finding.
 - Latest PR #486 in-memory SQLite test uses the real BeliefPromoter and asserts that promotion_log has only the generic four-field event. No production history was inspected or changed.
 
 The persisted record cannot retrospectively explain which evidence pathway contributed to the counter. This is an observability/provenance limitation, not a defect verdict; scalar aggregation may be intentional. Do not add an attribution table/fields or event IDs without authority. Determine approved meaning of a distinct corroborating case; if not located, preserve UNKNOWN.
+
+## Launcher-armed Tier-6 climb interaction — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §11.
+INDEX §106 and portable NEX manual supplement 32 contain the trace.
+
+- The tracked keepalive launch sets both `NEX5_WORLD_CONSOLIDATE=1` and `NEX5_TIER_CLIMB=1`.
+- Tier climb extends PipelineHooks' candidate search with up to 500 Tier-6 beliefs; the ordinary query remains the 50-newest eligible set.
+- Tier climb also gives Tier-6 beliefs a 720-hour / 30-day idle-decay cutoff; Tier-5 and Tier-7 retain the ordinary 48-hour cutoff. Promotion thresholds are unchanged.
+- WorldConsolidator remains Tier-7-only, while PipelineHooks can corroborate the additional Tier-6 candidates. Both feed the same scalar counter/promoter.
+- This is tracked launcher evidence, not live process observation. Actual active environment, selected rows and promotions remain UNKNOWN.
+- Do not alter the flags, candidate pool or decay windows without the governing contract. No runtime, schema or host change.
