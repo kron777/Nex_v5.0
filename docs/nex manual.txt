@@ -1607,3 +1607,41 @@ payload text, add stream fields, add deduplication/cooldowns or change
 thresholds by assumption. First inventory active adapter provenance
 values and determine whether stable metadata can repeatedly match the
 same candidate beliefs. Phase 0 / Gate 0; Phase 1 remains unauthorized.
+
+======================================================================
+RESEARCH SUPPLEMENT 27 — 29 NOVEMBER 2026
+ONE SENSE ROW CAN FAN OUT INTO MULTIPLE BELIEF CORROBORATIONS
+======================================================================
+
+See INDEX.md §101 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md
+
+run_pipeline() invokes its optional post-F hook once per valenced branch
+with magnitude >= 0.001. Each callback contains the same provenance/source
+descriptor plus one branch ID, but no source-event ID. PipelineHooks then
+applies its own magnitude >= 0.6 threshold. The same belief can therefore
+be selected again on another branch callback from the same source row.
+The inspected hook has no per-event/per-belief deduplication or cooldown.
+
+Draft PR #486 now contains a second deterministic fixture. One synthetic
+sense row runs through the real A-F pipeline with controlled aperture and
+payload tokens that produce at least three high-magnitude branch callbacks.
+The same controlled belief ID meets the provenance/branch overlap threshold
+on three distinct branches, so a recording promoter receives three calls
+from that one source row.
+
+The Writer, belief Reader and promoter are test doubles. This does not
+commit a real DB update or reproduce a production promotion. Existing
+tests/test_world_model.py independently verifies that three real
+BeliefPromoter.corroborate() calls can promote a Tier-7 belief to Tier 6.
+Together, the evidence establishes a conditional possibility: a single
+multi-branch source row could cross that threshold when the same real
+belief qualifies on three branches. Live occurrence and intended semantics
+remain UNKNOWN.
+
+The intended granularity is unresolved: different branch matches may
+intentionally count as distinct aspects of one event, or the system may
+need one corroboration per belief per source event. Do not add event IDs,
+deduplication, cooldowns or threshold changes without an approved contract.
+PR #486 latest candidate head b6cbb133805578ada8787c757e16b2054c96b39a;
+exact-head CI pending at this update. Phase 0 / Gate 0 only.
