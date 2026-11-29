@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; merged PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743` corrected the mind-map source-kind legend
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (PR #471 merged as a test-only provenance/trust-boundary characterization); PR #471 exact-head workflow `46231394283` passed; post-merge main workflow `46232939895` remained in progress at this update. Runtime source snapshots in §§73–74 remain at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; the latest cross-stage/Sentence Code documentation snapshot is `b3789989e69e63605b2b219567a30db5fb3d3198`.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2307,6 +2307,18 @@ Likewise, the RDO Recursive Extrapolator consumes structured development obligat
 
 The 30-node map is not a claim that all aspects are live: the current inventory records 18 composite, 7 direct-file, 3 absent and 2 inferred source kinds; evidence classes are 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve nodes are marked `dark` (tested code not invoked by the live loop), and two are `blocked` (absent by principled refusal). See `research/NEX_SENTENCE_CODE_ARTIFACT_LOCATOR_2026-11-29.md` for the bounded inventory and source paths. The source-kind legend mismatch (G-94) was corrected by PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743`: the map now lists `inferred`, and a test keeps the legend aligned with the validator. Its exact-head workflow `46230924363` passed **3,079 passed, 7 skipped, 4 xfailed, 86 subtests**; the baseline passed. The same map check still warns that `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt` are not present in the current repository tree, and that p13_finitude's `UNBLOCK 2026-11-21` marker is past due. Neither missing reference is reconstructed, and the past-due marker is not authority to rearm anything. Preserve this as G-96 / NOT LOCATED / UNKNOWN.
 
+### External tool-output provenance and trust-boundary characterization — PR #471 (29 November 2026)
+
+PR #471 merged as `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Its test-only addition, `tests/test_tool_prompt_trust.py`, constructs a successful `web_fetch` `ToolResult` containing both a known source URL and hostile-looking external text. It inspects `ToolCaller.build_tool_prompt()` for preservation of the source and an explicit untrusted-data marker.
+
+**Current finding:** the source URL is retained in `ToolResult.input`, but the current prompt wrapper emits the tool name and raw output without carrying that source through or explicitly marking the retrieved text as untrusted. The test records these missing conditions as expected failures. Therefore, a green workflow means the characterization test ran as designed; it does not mean the trust boundary has been repaired.
+
+**Validation:** exact-head workflow [46231394283](https://github.com/kron777/Nex_v5.0/actions/runs/46231394283) completed successfully, including pytest, disposable sandbox and baseline checks. The probe makes no live web request and invokes no LLM. It is not an exploit demonstration and does not establish that hostile content has altered a model response.
+
+**Research implication:** external tool output must be treated as untrusted input once it is reintroduced into a model context. OWASP's LLM01:2026 guidance notes that instructions and data share the same model token stream; provenance labels and structural separation can reduce risk but are not a hard security boundary. Enforcement belongs in trusted application code: constrain tool capabilities, validate structured outputs and arguments deterministically, and keep approval for privileged or irreversible effects outside model-generated interpretation. Reference: [OWASP GenAI Security Project — LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/).
+
+**Disposition:** preserve this as a test-backed Phase 0 boundary finding. Do not widen the tool allowlist, add state-changing tools, or treat a prompt marker as an authorization mechanism. Any runtime remediation must be separately scoped, traced through the full caller/consumer chain, validated against the governing specification and remain inside the applicable Gate 0 authority.
+
 ### What this means for the target
 
 There is already a small, hardened bridge from a human sentence to a selected capability and bounded arguments, followed by result-to-response-context injection. That is a useful foundation for the broader goal, not the goal itself. The current code does not demonstrate the full sequence: human sentence → Mind Aspect interpretation → existing Sentence Code → typed operation → capability validation → explicit approval where required → execution → independent verification → grounded natural-language report.
@@ -2319,5 +2331,6 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 4. Compare the existing representation with ToolCaller/ToolRegistry and record the precise mismatch. Only if an existing contract truly lacks a required field should a bounded extension be proposed for review; do not replace or recreate the representation.
 5. Keep interpretation, operation representation, capability validation, approval, execution and verification as separate interfaces. A Mind Aspect or map position must never become an action veto.
 6. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
+7. Carry PR #471 into a bounded trust-boundary study: trace source metadata from `ToolResult` through prompt construction and later consumers; distinguish provenance display from enforced policy; design tests for source retention, untrusted-input isolation and deterministic downstream authorization. A textual marker alone is not a security boundary, and no runtime change is authorized by this characterization.
 
 **Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
