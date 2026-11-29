@@ -362,3 +362,6 @@ Stage 3 World Model registers `PipelineHooks.on_pipeline_event` on DynamicState;
 Stage 4 Membrane is a separate MembraneState object from Stage-2 DynamicState.membrane. Its SelfModel reads DynamicState.status() twice (meta-awareness and attention); its QueryRouter reads it for outside-query context. Stage 6 Fountain reads status for readiness and again for generation. This broadens the snapshot-consumer set; whether these consumers need a coherent shared snapshot remains UNKNOWN.
 
 The Stage-2 Membrane flush still logs the number of entries and discards the returned batch. Neither the Stage-3 hook nor Stage-4 Membrane consumes the flushed accumulator. The module docstring's feedback claim remains unresolved; no runtime change made.
+
+
+Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md` distinguishes Stage-2 DynamicState.membrane from Stage-4 MembraneState, traces Stage-3 PipelineHooks as the immediate F-event consumer, and identifies Stage-4 SelfModel/QueryRouter and Stage-6 Fountain as DynamicState.status() readers. The status snapshot is also passed into Global Workspace salience arbitration. No snapshot-coherence failure is yet reproduced.
