@@ -2597,3 +2597,18 @@ These are useful ancestors and adjacent representations, but they answer differe
 The canonical user-confirmed Sentence Code remains **NOT YET LOCATED**, not proven absent. No source in this pass changes the frozen specification, roadmap or action authority.
 
 **Next bounded work:** keep tracing exact symbols and source pointers from the original Sentence Code owner document; once found, record schema/version, producer, serializer, consumers and tests before comparing it with ToolCaller. Do not invent a replacement. No runtime, tests, flags, host state or behaviour changed; Phase 0 / Gate 0 remains in force.
+
+---
+
+## 84. ReF v1.1.1 is a bounded response pipeline, not Sentence Code (29 November 2026)
+
+**Source snapshot:** kron777/ReF-v1.1.1 main at `0afd8c2b79011138094f1dbc04759c73a4ae97e7`.  
+**Research artifact:** `research/NEX_REF_V1_1_1_NEAR_MATCH_COMPARISON_2026-11-29.md`.
+
+ReF v1.1.1 describes itself as a bounded, non-agentic conversational interface. Its live path is raw user text → normalization → conversational-role classification → salience/confidence assessment → response constraints → identity enforcement → local LLM → output meta-boundary.
+
+Its structured response-control dictionary (role, confidence, semantic budget, speculation permission) determines how the conversational answer should be shaped. The LLM bridge builds a system/user chat payload; the governor/meta-boundary check response admissibility. The inspected repository has no typed operation request, capability registry, approval receipt, executor or independent operation verifier.
+
+ReF is useful comparative evidence for separating input interpretation, response constraints and output boundaries. It does not represent a machine operation requested by the human sentence. Do not transplant its response-control dictionary as NEX's operation schema.
+
+**Disposition:** another adjacent representation ruled out; canonical user-confirmed Sentence Code remains NOT YET LOCATED. No runtime, flags, tests, host state or action authority changed. Phase 0 / Gate 0 remains.
