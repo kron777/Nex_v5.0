@@ -420,3 +420,17 @@ Correction to the previous continuity census:
 - `_recent_dialogue` reads user/nex rows ordered by message id, drops the current prompt if trailing, and retains up to `limit*2` rows. ConversationMemory reads the last `n_turns` rows ordered by timestamp, then reverses. The windows are not equivalent.
 
 Thus neither dialogue replay nor tagged-thought retrieval should be described as default-active continuity. Every continuity map must include activation predicate, source ordering, role filter, sanitizer, current-turn exclusion and actual prompt consumer. No flags or runtime/tests changed; source/test inspection only; Phase 0/Gate 0 unchanged.
+
+
+## 24. Fountain tagging lineage — two independent label branches (29 November 2026)
+
+The upstream trace distinguishes two systems that share `fountain_event_id` but not storage, trigger or current consumer:
+
+1. **Coincidence:** explicit `POST /api/coincidence/tag` accepts `coin|maybe|non`, updates `dynamic.db.fountain_events.tag` and `word_contexts.fountain_tag`, captures a linked `coincidence_context` snapshot, then attempts hypothesis auto-score. Snapshot capture is caught separately after label writes; endpoint `ok: true` does not guarantee snapshot persistence. `tag_retrieval.py` reads this human-applied tag column.
+2. **Genius:** `run.py` starts `GeniusTagger` at boot, immediately ticks, then repeats every 60 seconds; default backfill is 14 days. It scores fountain events against T6/context and writes versioned `STRIKING|ordinary` rows to `conversations.db.genius_tags`. Module docs call this log-only. The inspected chat tag retriever does not read this table.
+
+The coincidence snapshot contains more context than its prompt formatter surfaces: rich retrieval currently renders aperture, hot_branch and belief_delta_1h only. The prompt assembly combines per-class recent examples (up to three each) and query matches (up to four) without visible event-ID de-duplication. Duplicate inclusion is possible, not measured.
+
+Both `GeniusTagger._load_fires_window` and the coincidence tag endpoint lack a non-empty-thought guard. Fountain generation can create empty-thought stillness marker rows. This is a domain-boundary characterization target, not a proven misclassification or user-visible defect. No new filtering should be introduced without fixture evidence and authority.
+
+Keep the conceptual paths separate: fountain row → (explicit coincidence label → context snapshot → gated tag retrieval) versus fountain row → periodic Genius score → versioned log record. The latter is not established as a chat-memory input. Runtime state, current environment flags and actual host process status remain unobserved. Phase 0/Gate 0 unchanged.
