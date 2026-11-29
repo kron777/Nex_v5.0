@@ -193,6 +193,23 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertEqual(len(rows2), 1)
         self.assertEqual(rows2[0]["thought"], "solitude is a form of attention")
 
+        # The real LLM-fire path must attach its temporal-witness snapshot to
+        # the exact fountain_event row, not merely exercise capture_snapshot()
+        # as an isolated helper.
+        snapshot = self.readers["dynamic"].read_one(
+            "SELECT fountain_event_id, walk_state, retention_tier "
+            "FROM substrate_snapshots WHERE fountain_event_id = ?",
+            (rows2[0]["id"],),
+        )
+        self.assertIsNotNone(snapshot)
+        self.assertEqual(snapshot["fountain_event_id"], rows2[0]["id"])
+        self.assertEqual(snapshot["walk_state"], "systems")
+        self.assertIsNone(snapshot["retention_tier"])
+        snapshot_count = self.readers["dynamic"].read_one(
+            "SELECT COUNT(*) AS n FROM substrate_snapshots"
+        )
+        self.assertEqual(snapshot_count["n"], 1)
+
     def test_generate_updates_last_thought(self):
         gen = self._make_generator("the loop is closed")
         for i in range(21):
