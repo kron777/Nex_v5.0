@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
@@ -144,6 +145,57 @@ class TestAffectStateConcurrentUpdates(unittest.TestCase):
         )
         self.assertAlmostEqual(row["weight"], results["low"])
         self.assertLess(row["weight"], results["high"])
+
+
+    def test_openbeat_previous_message_can_become_current_turn(self):
+        from theory_x.stage_affect import affect_carry as ac
+
+        session_id = "same-session-openbeat-race"
+        self.writer.write(
+            "INSERT INTO sessions (id, started_at, admin) VALUES (?, ?, 1)",
+            (session_id, time.time()),
+        )
+
+        def insert_user_message(content):
+            return self.writer.write(
+                "INSERT INTO messages "
+                "(session_id, role, content, register, timestamp) "
+                "VALUES (?, 'user', ?, 'Philosophical', ?)",
+                (session_id, content, time.time()),
+            )
+
+        insert_user_message("prior unanswered user message")
+        insert_user_message("request A")
+        self.assertEqual(
+            ac._openbeat_prev_message(session_id, conversations_reader=self.reader),
+            "prior unanswered user message",
+        )
+
+        # Request B is persisted while request A is still in flight. When A
+        # later asks for its previous user message, the latest two rows are B,A;
+        # the helper assumes B is current and therefore returns A itself.
+        insert_user_message("request B")
+        ac._openbeat_ensure_table(self.writer)
+        self.writer.write(
+            "INSERT INTO affect_carry_openbeat "
+            "(session_id, last_turn_was_spike, updated_at) VALUES (?, 1, ?)",
+            (session_id, time.time()),
+        )
+
+        with patch.dict(os.environ, {
+            "NEX5_AFFECT_CARRY": "1",
+            "NEX5_AFFECT_CARRY_OPENBEAT": "1",
+        }), patch.object(ac, "_load", return_value=0.6), \
+             patch.object(ac, "_this_turn_weight", return_value=0.0):
+            stance = ac.stance_for(
+                session_id,
+                "request A",
+                conversations_writer=self.writer,
+                conversations_reader=self.reader,
+            )
+
+        self.assertIn("“request A”", stance)
+        self.assertNotIn("prior unanswered user message", stance)
 
 
 if __name__ == "__main__":
