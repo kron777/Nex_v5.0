@@ -361,3 +361,50 @@ def test_reply_outside_fixture_grammar_is_unverified_not_guessed(
     assert verification["metadata"]["decision"] == "confirmed"
     assert fidelity["metadata"]["decision"] == "unverified"
     assert fidelity["metadata"]["reason_code"] == "reply_outside_fixture_grammar"
+
+
+def test_fidelity_tracks_both_accepted_retries_in_sequence(
+        tmp_path, monkeypatch):
+    import theory_x.stage_provenance as provenance_module
+
+    def snapshot_stub(*_args, **_kwargs):
+        return {}
+
+    def provenance_stub(*_args, log=True, **_kwargs):
+        if log:
+            return {"mirror": 0.7, "cue": "\n\ncontrolled retry cue"}
+        return {"mirror": 0.1, "cue": ""}
+
+    monkeypatch.setattr(provenance_module, "provenance_snapshot", snapshot_stub)
+    monkeypatch.setattr(provenance_module, "read_provenance", provenance_stub)
+
+    run = _run_turn(
+        tmp_path,
+        monkeypatch,
+        replies=["RESULT: 555", "RESULT: 554", "RESULT: 553"],
+        admin=True,
+        chat_memory=True,
+        prior_reply="RESULT: 555",
+        provenance=True,
+    )
+    verification, fidelity, _ = _record_test_local_verdicts(run)
+    events = list(run["trace"].events)
+    anti_repeat = _one(
+        events, stage="candidate_generation", event="anti_repeat_retry_candidate",
+    )
+    provenance = _one(
+        events, stage="candidate_generation", event="provenance_retry_candidate",
+    )
+    sanitised = _one(
+        events, stage="output_filter", event="chat_reply_sanitized",
+    )
+
+    assert anti_repeat["metadata"]["selected_as_final"] is True
+    assert provenance["metadata"]["selected_as_final"] is True
+    assert anti_repeat["seq"] < provenance["seq"]
+    assert anti_repeat["event_id"] in provenance["parent_ids"]
+    assert provenance["event_id"] in sanitised["parent_ids"]
+    assert run["payload"]["text"] == "RESULT: 553"
+    assert verification["metadata"]["decision"] == "confirmed"
+    assert fidelity["metadata"]["decision"] == "inconsistent"
+    assert fidelity["metadata"]["reason_code"] == "reported_value_differs_from_expected"
