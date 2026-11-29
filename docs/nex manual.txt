@@ -2544,3 +2544,41 @@ turn missing data into valid-looking empty values.
 
 No runtime change, schema change, threshold change or remediation
 selection. G-97 remains OPEN / source-confirmed. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 47 — 29 NOVEMBER 2026
+SELFMINDVIEW: HISTORICAL ORIGIN OF THE PROJECTION MISMATCH
+======================================================================
+
+See INDEX.md §122 and the updated aspect-history consumer audit.
+
+The file history identifies the introduction sequence:
+
+- SelfMindView implementation commit
+  7418358c2a184cc8528e51e70305c8db3b35d81d (12 May 2026, 13:49 UTC)
+  implemented snapshot persistence and the aspect_history projections
+  from THEORY_OF_SELF_PROTOCOL. Its listed test plan included
+  aspect_history("beliefs"), but no attention projection contract test.
+- Phase-40 Metacognition commit
+  fc8a8b2fe457ef6d17c8eb390a9c27fc5a767e89 (12 May 2026, 15:14 UTC)
+  introduced attention_groove and read current_themes_json from
+  aspect_history("attention"). The same commit added the attention test
+  using _attention_rows() and a MagicMock SelfMindView. The detector
+  test therefore passed against a fabricated row shape while the real
+  reader continued to omit the field.
+- The original protocol commit
+  6eedd34e7ee598fab950db6a38a7b9b47aa4f798 predates both. It documents
+  the broad self-view and snapshot design but does not define the
+  field-level attention-history contract.
+
+This is now a provenance-backed account of how the wire was missed:
+the consumer was added after the reader, and its new test mocked away
+the projection boundary. The test validated the detector's algorithm,
+not the integrated contract. This is stronger than merely observing
+that current tests lack coverage.
+
+It still does not decide which component should change. Do not infer
+that the current implementation or the older protocol text alone
+represents the user's intended final contract. G-97 remains OPEN.
+No runtime change or fix selection. Phase 0 / Gate 0 only.
