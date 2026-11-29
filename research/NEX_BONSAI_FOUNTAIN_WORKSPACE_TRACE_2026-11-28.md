@@ -59,3 +59,6 @@ Stage 3 World Model registers PipelineHooks.on_pipeline_event on DynamicState. r
 Stage 4 Membrane is a separate MembraneState object from DynamicState.membrane. It receives DynamicState as a separate dependency. Its SelfModel.snapshot() calls dynamic_state.status() twice for meta-awareness and attention; its QueryRouter._outside_route() calls status again for outside-query context. Stage 6 Fountain obtains status once for readiness and again for generation/prompt framing. These are cross-stage readers of the composite status; snapshot coherence requirements remain unknown.
 
 The Stage-2 Membrane accumulator flush remains unconsumed: _accumulator_loop() logs the returned count and discards the entries. Neither the Stage 3 hook nor Stage 4 Membrane consumes flushed batches. The module docstring's feedback claim remains a contract gap, not an implemented path.
+
+
+The status snapshot used for Fountain generation is also supplied to Global Workspace salience arbitration; this is an indirect consumer of the same snapshot, not a separate DynamicState.status() call. See `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md` for the full Stage-3/4/6 source map.
