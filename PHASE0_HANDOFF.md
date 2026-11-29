@@ -465,3 +465,11 @@ DriveEmergence is passed into PredictiveSubstrate. Internal prediction centroid 
 **G-106 (OPEN): empty windows can masquerade as maximum surprise.** No observations → score=1.0, actual_content=NULL, flags surprise/big_surprise=1. `NEX5_GW_SURPRISE_NONEMPTY` is default off, so Global Workspace can select it at W=1 and frame an empty quote as surprise; `confidence_for_fire()` also admits it and may give next belief .92. Existing test explicitly asserts empty candidate wins when flag off and is skipped when on. Surprise-loop promotion helper rejects NULL actual/predicted rows, but no startup wiring found in run.py, so not established active.
 
 Define absence-of-evidence separately from observed expectation violation for each consumer. Do not change code/flags before Gate 0. Existing helper test is not end-to-end proof; live flags/data unknown.
+
+### DriveEmergence same-instance fan-out — 29 November 2026
+
+One DriveEmergence instance is passed from run.py to VoiceEngine (drive alignment +0.10 in retrieval scoring), PredictiveSubstrate (drive embedding +0.10 in internal-belief centroid), SelfMindView (live current_drive_theme, summary and persisted snapshot), Fountain (Global Workspace candidate plus a separately appended direct focus line), and chat AppState (direct drive text plus SelfMindView current-summary block). These are distinct consumer contracts, not one action authority.
+
+Fountain DRIFT can repeat the same drive topic if it wins Global Workspace and is appended again as a direct line; wide-mode `_wide_fac` intentionally excludes both. Chat can also describe the topic both directly and through SelfMindView. Source-level duplication opportunity, not measured influence. Test full prompt capture separately for DRIFT, wide and chat. Predictor uses latest ten beliefs without tier/paused filter; don't equate with WorldModel retrieval filter.
+
+No source or tests changed; current host flags/runtime unobserved. Phase 0/Gate 0 unchanged.
