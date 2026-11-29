@@ -779,14 +779,6 @@ Therefore the Expectations reconcile/learning path is **launcher-armed and boot-
 - **Validation:** PR #270 merged as `d2a5c107019d79276879f3ade6ebefd348686e36`; run `46032636987` passed **2,624 tests, 7 skipped, 45 subtests** with baseline OK.
 - **Scope:** atomicity and stale-write protection only; corroboration thresholds, promotion/demotion policy and cadence are unchanged.
 - **Disposition:** CLOSED on current main.
-- **Correction (29 November 2026, `main` `b0b1171d`):** the race fix holds on a raw `Writer`, but production boot wraps the beliefs Writer in `TaggingBeliefWriter` (`run.py:163-164`; `gui/server.py:975-976`). That wrapper has no `transaction()`.
-  - On the production object, `corroborate()` raises `AttributeError`, and the callers (PipelineHooks, WorldConsolidator) catch it.
-  - `decisive_contradiction()` returns `False` without demoting.
-  - `prose_stats.build()` writes nothing.
-  - Corroboration increments, corroboration promotions, provenance-erosion reinforcement, contradiction demotion and prose-stats rebuilds therefore do not commit in that wiring. Whether the host runs this revision is UNKNOWN.
-  - The wrapper failure also masks an older behaviour: after `Harmonizer._apply_synthesis()` retires a belief to tier 8, a committed demotion moves it back to tier 7.
-  - Evidence: `tests/test_tagging_writer_transaction_contract.py`; `research/NEX_TAGGING_WRITER_TRANSACTION_GAP_2026-11-29.md`.
-  - No runtime change has been made. The fix and the tier-8 semantics are founder decisions.
 
 ### G-78 — Warrant survival ignored the stored promotion-history representation (CLOSED by PR #271)
 
@@ -2244,7 +2236,7 @@ The A–F F-step has a related semantic nuance. `step_F()` calls `tree.attend()`
 
 The Stage-2 state is consumed across later stages; do not confuse the two Membranes.
 
-- **Stage 3 World Model:** `build_world_model()` registers `PipelineHooks.on_pipeline_event` on `dynamic_state._pipeline_hook`. Stage-2 `run_pipeline()` calls it after F. The hook filters at magnitude 0.6, tokenizes the sensation source and branch ID, and calls `corroborate()` on a belief when overlap reaches 0.7. On the production-wrapped beliefs Writer that call does not commit (see the G-77 correction). It does not require `tree.attend()` to have returned a node. This makes F a processed sensory event, not an attendance-success record.
+- **Stage 3 World Model:** `build_world_model()` registers `PipelineHooks.on_pipeline_event` on `dynamic_state._pipeline_hook`. Stage-2 `run_pipeline()` calls it after F. The hook filters at magnitude 0.6, tokenizes the sensation source and branch ID, and corroborates a belief when overlap reaches 0.7. It does not require `tree.attend()` to have returned a node. This makes F a processed sensory event, not an attendance-success record.
 - **Stage 4 Membrane:** this is a separate `MembraneState` with its own classifier, self-model and query router. It receives DynamicState as a separate dependency. `SelfModel.snapshot()` calls `dynamic_state.status()` twice (meta-awareness and attention); `QueryRouter._outside_route()` calls it again for outside-query context. The GUI calls this Stage-4 router. These reads consume the composite Stage-2 status, not the Stage-2 accumulator.
 - **Stage 6 Fountain:** readiness calls `dynamic_state.status()`, then generation obtains a second status for prompt framing and branch attribution. The latter is shared with Global Workspace framing and post-generation attribution.
 

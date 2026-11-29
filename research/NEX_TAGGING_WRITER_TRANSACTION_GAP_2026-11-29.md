@@ -6,6 +6,8 @@
 
 **Scope:** Phase 0 investigation; test and documentation only. No runtime, flag, schema or live-state change.
 
+**Where the documentation lives:** the G-77 status correction for `INDEX.md`, its Claude mirror, the backlog and the portable manual is carried by the docs channel (PR #502, stacked on #476), which keeps INDEX and the mirror byte-identical. This PR carries only the tests and this note, so the two channels do not conflict.
+
 **Evidence labels:**
 - SRC: source inspection at the snapshot.
 - TEST: the new characterization file, run locally.
@@ -86,23 +88,82 @@ At a high failure rate these records can push other errors out of the log rotati
 
 ## 6. Tests and mutations
 
-**File:** `tests/test_tagging_writer_transaction_contract.py`, 11 tests.
-- Real `Writer` and `Reader` on fresh temporary stores, one per condition, with `NEX5_INTAKE_RESONANCE_OFF=1` (the launcher's value).
-- The real wrapper, constructed as `run.py` does.
-- The real `BeliefPromoter`, `ProvenanceErosion`, `PipelineHooks`, `Harmonizer` and `prose_stats`. No mocks.
-- Each behaviour has a raw-Writer positive control and a wrapped arm.
+**File:** `tests/test_tagging_writer_transaction_contract.py`, 14 test cases at PR head `821d0be5`:
+- the 11 original cases;
+- the founder's factory test (`b2be201a`): the real `build_world_model()`, its hook registered on `dynamic_state`, bounded worker shutdown;
+- a static boot-order pin, two cases: `run.py::main` and `gui/server.py::build_state` install the wrapper before `build_world_model()`.
 
-| Mutation (temporary, reverted) | Caught by |
+All cases use the real `Writer`, `Reader`, wrapper, `BeliefPromoter`, `ProvenanceErosion`, `PipelineHooks`, `Harmonizer` and `prose_stats` on fresh temporary stores. Each behaviour has a raw-Writer positive control and a wrapped arm.
+
+Mutation matrix: 13 temporary mutations, each applied alone, the file run, and the mutation reverted.
+
+| Mutation | Killed |
 |---|---|
-| M1: the wrapper forwards `transaction()` | 6 failures: the surface census and all five wrapped arms |
-| M2: the wrapper gains a `__getattr__` fallback | the same 6 |
-| M3: `corroborate()` adds 0 instead of 1 | the raw arms of the corroborate and PipelineHooks tests |
-| M4: PipelineHooks stops catching corroborate errors | the wrapped hook arm |
-| M5: `decisive_contradiction()` demotes by 1 | its raw arm |
-| M6: `prose_stats.build()` upserts via `write_many` | its wrapped arm |
-| M7: demotion never raises a tier above its current value | the raw synthesis arm only |
+| M1 wrapper forwards `transaction()` | the census, all five wrapped arms and the factory test |
+| M2 wrapper gains `__getattr__` | the same 7 |
+| M3 `corroborate()` adds 0 | the raw corroborate arm and the raw hook arm |
+| M4 hook stops catching | the wrapped hook arm and the factory test |
+| M5 contradiction demotes by 1 | the raw contradiction arm |
+| M6 prose stats upserts via `write_many` | the wrapped prose arm |
+| M7 demotion never raises a tier | the raw synthesis arm |
+| M8 prose cap/lower counts swapped | the raw prose arm |
+| M9 `corroborate()` swallows its error | the wrapped corroborate arm |
+| M10 contradiction re-raises | the wrapped contradiction and wrapped synthesis arms |
+| M11 factory hands the promoter the raw inner Writer | the factory test |
+| M12 `run.py` stops installing the wrapper | the boot pin `[run.py-main]` |
+| M13 `build_state()` stops installing the wrapper | the boot pin `[gui/server.py-build_state]` |
 
-The full-baseline and exact-head CI results are recorded in the PR.
+**Reading the matrix.**
+- Every test case is killed by at least one mutation.
+- Every wrapped arm has an independent killer (M4, M6, M9 or M10), not only the fix mutations M1/M2.
+- The census is deliberately killed only by M1/M2: it is a surface pin.
+- On `b2be201a`, M12 and M13 survived all 12 cases. Removing the wrapper from boot would have left the file green while it no longer described production. The boot pin closes that gap.
+
+**Local same-environment baseline** (container without the cached embedding model):
+- **`821d0be5`:** 3,064 passed, 29 failed, 7 skipped, 5 xfailed; mind map OK.
+- **Untouched `origin/main` `b0b1171d`:** 3,050 passed and the same 29 failures by node id. Those 29 are the embedding-dependent semantic tests.
+- **Difference:** only the 14 G-77 cases.
+
+CI on `2568ea82` and `b2be201a` passed: 3,090 and 3,091 passed respectively.
+
+## 6a. Adversarial review of the candidate fix (experiment only; nothing committed)
+
+Experiments were run against a scratch worktree carrying an uncommitted delegating `transaction()`.
+
+1. **Writer parity:** identical behaviour raw versus wrapped (18/18 experiments) for:
+   - commit and return value;
+   - rollback with identical propagation of `RuntimeError`, `sqlite3.IntegrityError` and a `BaseException` subclass;
+   - the inner error-channel record;
+   - `TypeError` for a non-callable;
+   - `RuntimeError` on a closed Writer.
+2. **Tagging and intake probe:** a beliefs `INSERT` inside a transaction callback bypasses tag injection and the intake probe; the same row via `write()` is tagged. A trace of every statement inside the three production callbacks found no beliefs `INSERT`, only `SELECT`, `UPDATE` and `INSERT INTO token_prose_stats`. So the current callers are unaffected. The bypass is a contract property for future callers; `write_many`/`write_many_with_counts` already have it.
+3. **Instrumentation:** yes. A callback receives the raw `sqlite3` connection, and the wrapper cannot observe statements inside it.
+4. **Tier-8:** not preserved. With the candidate, synthesis moves the retired belief b from tier 8 to tier 7, still prefixed `[RETIRED] ` (§3).
+5. **Rollback through a production caller:** a trigger aborting the corroboration `UPDATE` propagates `IntegrityError` from `corroborate()` and leaves the count unchanged; PipelineHooks catches it. This is an experiment, not a committed test. A repair PR should commit rollback and propagation tests through the wrapper.
+6. **Concurrency and nesting:**
+   - the existing raw-Writer atomicity suite passes 8/8 through the delegating wrapper, versus 5 of 8 failing through today's wrapper;
+   - a nested same-Writer call deadlocks identically raw and wrapped;
+   - a nested `BEGIN` raises and rolls back identically;
+   - no current caller nests.
+
+## 6b. Tier-8 interaction: independent history
+
+- The retire-then-contradict sequence is in the first Phase-4 commit `aa0e4d56` (23 April 2026), together with `min(7, current + 2)`.
+- The `decisive_contradiction()` docstring says "or discard if already at Tier 7"; no discard is implemented.
+- Between April and #270 (27 November) the un-retirement would have committed through the wrapper's `write()`. Since #270 it is masked.
+- This is a separate, older interaction. It is recorded here only because it decides what fixing G-77 would do.
+
+## 6c. Related observations (separate from G-77)
+
+- **The wrapper's surface grew reactively:**
+  - `write_many` at creation (`da7ee763`, May);
+  - `write_many_with_counts` on 27 Nov (`84431e7b`);
+  - `close`/`start` on 28 Nov (#370, `88df7413`);
+  - `transaction` still missing.
+- The wrapper docstring says "All other Writer API methods are delegated unchanged"; that is not true.
+- `theory_x/stage_warrant/recorder.py:69-79` says the wrapper lacks `write_many` and falls back to sequential writes. The wrapper has had `write_many` since `da7ee763`, so that fallback is dead in production.
+- `gui/server.py:806` and `run.py:132` reach through the private `_inner` attribute during shutdown.
+- No other production proxy or `__getattr__` delegator exists. Boot installs `TaggingBeliefWriter` at two sites. No consumer outside `substrate` reads Writer private attributes.
 
 ## 7. Not established
 
