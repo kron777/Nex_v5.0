@@ -32,6 +32,9 @@ wrapper and the real consumers. Each condition gets its own store.
    corpus check answers; through the wrapper it returns 0, the table stays
    empty and prose_cap_count() returns None, so the check is skipped.
 
+7. Boot premise: run.py::main and gui/server.py::build_state install the
+   wrapper before calling build_world_model() (static order pin).
+
 This records current behaviour only. No runtime code is changed; whether and
 how the wrapper should forward transaction() is a founder decision.
 """
@@ -104,6 +107,38 @@ def _promoter(writers, readers):
 def _public_methods(cls):
     return {name for name, member in inspect.getmembers(cls, callable)
             if not name.startswith("_")}
+
+
+def _boot_order(path, func_name):
+    """Line numbers of the beliefs-wrapper install and the world-model build in one function."""
+    import ast
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    tree = ast.parse((root / path).read_text(encoding="utf-8"))
+    fn = next(n for n in ast.walk(tree)
+              if isinstance(n, ast.FunctionDef) and n.name == func_name)
+    wrap = build = None
+    for node in ast.walk(fn):
+        if (isinstance(node, ast.Assign) and isinstance(node.value, ast.Call)
+                and ast.unparse(node.value.func) == "_TBW"
+                and [ast.unparse(t) for t in node.targets] == ["writers['beliefs']"]):
+            wrap = node.lineno
+        if (isinstance(node, ast.Call) and ast.unparse(node.func) == "build_world_model"
+                and node.args and ast.unparse(node.args[0]) == "writers"):
+            build = node.lineno
+    return wrap, build
+
+
+@pytest.mark.parametrize("path,func", [("run.py", "main"), ("gui/server.py", "build_state")])
+def test_production_boot_wraps_the_beliefs_writer_before_building_the_world_model(path, func):
+    """The premise of this file: both boot paths install the wrapper, then build Stage 3.
+
+    Without this pin, removing the wrapper from boot would leave every other
+    test here green while they no longer describe production.
+    """
+    wrap, build = _boot_order(path, func)
+    assert wrap is not None and build is not None
+    assert wrap < build
 
 
 def test_wrapper_surface_lacks_exactly_submit_and_transaction():
