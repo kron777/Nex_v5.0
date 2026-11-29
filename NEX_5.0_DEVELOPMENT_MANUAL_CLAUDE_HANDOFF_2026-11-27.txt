@@ -3354,3 +3354,16 @@ PR #491 adds a real-route test that calls the real `ToolCaller` and `ToolRegistr
 Exact-head workflow `46298845968` on test-code commit `7143aa69aea7237771dbe37dc8f04196bef1499a` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The test-only source change adds no runtime, prompt, trace-schema, allowlist or policy change.
 
 This completes the third of the three ranked Phase 0 probes (PR #494 surprise coupling; PR #497 gap-gate text count; PR #491 web-fetch source identity). The related design decisions remain open. The Sentence-to-machine progress bar remains **20% (1/5)** because the canonical Sentence Code and the complete typed-operation/approval/execution/verification path remain unlocated/unestablished. See manual Supplement 54 and PR #491.
+
+
+## §130 — Chat gap-gate rendered-text boundary: multiple producers (29 November 2026)
+
+PR #497 extends the existing ProblemMemory/FocusLoop characterization with a second real producer, ToolCaller → ToolRegistry `web_fetch`. Both append non-belief text to the same assembled `belief_text` before `api_chat()` counts literal `- [Tier` occurrences. The FocusLoop test uses the real `focus_tick()`, ProblemMemory matcher/formatter, BeliefRetriever, MembraneState/QueryRouter and chat route. The web-fetch test uses the real ToolCaller/Registry and route with only the HTTP response and model transport controlled. Exact-head workflow `46299851328` on `0c5b1dcb8fe865c744423e06e9bfe4437953085a` passed: **3,083 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
+
+Disposition: one shared rendered-text/control-boundary issue with multiple context producers. Whether the gate is intended to count only actual belief records or broader grounded evidence remains UNKNOWN. No threshold, prompt, runtime or policy change is selected. See manual Supplement 55 and research audit `research/NEX_CHAT_GAP_GATE_TEXT_COUNT_AUDIT_2026-11-29.md`.
+
+## §131 — PEW continuous score with both surprise flags unset (29 November 2026)
+
+PR #498 adds a producer-consistent test through real `PredictiveSubstrate._verify()` → `surprise_events` → `FountainCrystallizer.crystallize()`. A generated surprise score of 0.3 yields `surprise_flag=0` and `big_surprise=0`, but the current continuous PEW formula still raises persisted belief confidence from 0.70 to 0.766. The first test attempt incorrectly assumed plain cosine distance; the fixture was corrected to match NEX's actual `(cosine+1)/2` normalization before distance. Corrected exact-head workflow `46300229982` on `8c220a33411646b6479d49dce71aa20f5b049d58` passed: **3,085 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
+
+This is an unresolved signal-contract question, not a defect verdict: whether unflagged positive scores should affect PEW confidence remains UNKNOWN. No formula, threshold, flag filter or runtime change is selected. See manual Supplement 55 and `research/NEX_SURPRISE_TOPIC_COUPLING_AUDIT_2026-11-29.md`.
