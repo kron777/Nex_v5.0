@@ -85,3 +85,8 @@ The current bounded arithmetic/retrieval tools remain a small useful bridge, not
 ## Additional near-match found in the chat route: ProblemMemory
 
 `ProblemMemory` is another candidate that can look like a sentence interpreter. It matches the raw user query against open-problem titles/descriptions using a two-content-word overlap rule and injects the selected record as prompt context. The route selects the first match in recency order, not a semantic best-score result. It returns human-readable context (title, description, plan, observations); it does not emit typed operations, capability IDs, approval requests or execution records. Classify it as lexical retrieval/context, not Sentence Code.
+
+
+## ProblemMemory consumer distinction
+
+ProblemMemory is a persistent open-problem ledger. Its chat-facing `find_matching()` method is lexical retrieval, but the component also supplies candidates through TimeFetch to Throw-Net and VoiceEngine, and supports a separate Fountain self-question injection/observation path. CounterfactualNode is passed TimeFetch but currently calls only its belief-retrieval method. These distinct uses do not turn the ledger into Sentence Code; the ThoughtPacket downstream of Throw-Net is a candidate-belief packet, not an external action operation.
