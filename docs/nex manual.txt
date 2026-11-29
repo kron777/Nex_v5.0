@@ -639,3 +639,9 @@ Exact-head workflow 46254585988 for commit
 this manual update. No pass/fail result is claimed. It is separate from
 documentation PR #476. Inspect the completed workflow and exact test report
 before claiming validation. No runtime code or tool policy changed.
+
+### Consolidation correction — PR #474 is the single route-level test branch
+
+The duplicate PR #477 was closed after its extra role-separation and single-selector assertions were moved into the fuller PR #474 test. That probe uses the real ToolRegistry with only its web-fetch function replaced by a deterministic mock. It checks one selector call, one fetch call, one model request, and that hostile-looking external text appears in the user-role message but not the system message, before checking provenance and UNTRUSTED framing in the isolated result block.
+
+Earlier #474 head c35fcf1543566d4b4fcfe072a44e0b297d9e9150 passed exact-head workflow 46235017162: 3,079 passed, 7 skipped, 6 xfailed, 86 subtests. Augmented exact head cf3e31eb858f864ff2f6e442bebafd50d03f1af6 is under workflow 46254862894, still in progress when this was written. Do not transfer the earlier pass to the newer head. PR #474 remains open/draft; no runtime fix has been applied.
