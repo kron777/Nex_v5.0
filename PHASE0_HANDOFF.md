@@ -451,3 +451,9 @@ Fountain own-content query filters tier<8, but its dedicated HOT query does not.
 DriveEmergence's 14d candidate query filters confidence>=0.15 and paused=0 but no tier/source. Its design spec mirrors that broader domain. Its repetition score uses use_count and 7d created_at fraction; qualifying clusters require ≥4, embedding similarity, rep/convergence thresholds and ≥2 branches. run.py starts it immediately then every 600s and passes it to VoiceEngine; drive topic enters chat prompt, and drive_alignment contributes 0.10 to VoiceEngine score on use_substrate. Thus retired beliefs can conditionally shape drive/chat retrieval. No live event proved.
 
 Fountain docstring claims DriveEmergence bounds tier≤5/6/7, but code/spec do not. G-104 OPEN scope contract, not automatic defect. Tests use mock candidates without tier and do not assert SQL domain. Resolve intended DriveEmergence retired-tier scope before adding a filter. No changes; Phase 0/Gate 0 unchanged.
+
+### Retrieval selection versus model exposure — G-105 (29 November 2026)
+
+`_retrieve_context_beliefs()` calls `record_use()` on every selected candidate BEFORE `_build_prompt()` partitions for text rendering. `_build_prompt()` also bumps activation for every candidate. The HOT observer row gets both counters but is not in `_OWN_CONTENT_SOURCES` or `_SEED_SOURCES`, and the dedicated path has no HOT text renderer. Thus use_count means retrieval selection in this implementation, not guaranteed model prompt exposure.
+
+DriveEmergence uses use_count for repetition scoring, so it measures repeated candidate selection. `ProvenanceErosion._erosion_check()` uses reinforce_count, not use_count, to advance stage. Tests separately prove counter increments and drive scoring, not actual exposure. G-105 OPEN metric-contract question. Do not infer model consumption from counters or add a second event store.
