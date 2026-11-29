@@ -621,3 +621,21 @@ output and inspect the VoiceClient payload, roles, source, delimiter and
 same-turn selector behaviour. This remains Phase 0 evidence work. No
 runtime, prompt, tool schema, flag, database, host state or authority was
 changed.
+
+### Full-route follow-up test (separate draft PR #477)
+
+A separate test-only Phase 0 branch adds
+`tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_boundary`.
+It uses the actual Flask chat route with a deterministic fake registry (no
+external HTTP), captures the VoiceClient payload and checks role separation,
+single selector/registry invocation, source provenance in the isolated
+tool-result block and an explicit UNTRUSTED marker. While either of the last
+two properties is missing, the test records an imperative XFAIL; once both
+are present, its assertions pass.
+
+Draft PR #477: https://github.com/kron777/Nex_v5.0/pull/477
+Exact-head workflow 46254585988 for commit
+1f5413d5e1274f89759019da80d7d66ae1ad66e8 was IN PROGRESS at the time of
+this manual update. No pass/fail result is claimed. It is separate from
+documentation PR #476. Inspect the completed workflow and exact test report
+before claiming validation. No runtime code or tool policy changed.
