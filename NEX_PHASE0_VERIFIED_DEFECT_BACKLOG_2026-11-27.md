@@ -497,7 +497,7 @@ The one-pen census of 112 sites is a pre-merge snapshot at `a6d08405`; rerun `py
 
 ### G-93 — Stage-2 Bonsai/Membrane concurrent mutation lost updates (OPEN / Phase 0 characterization)
 
-**Current source snapshot:** main at `3dc434439de7423db639b22d547bc103353c29c5`. Relevant paths: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/membrane.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, and `tests/test_dynamic_concurrency_characterization.py`.
+**Current source snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862`. Relevant paths: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/membrane.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, and `tests/test_dynamic_concurrency_characterization.py`.
 
 **Ownership path:** the Stage-2 sense-poll worker runs the A–F pipeline and mutates Bonsai through `attend()`; the accumulator worker calls Bonsai `decay_pass()` and Membrane `decay_accumulator()`/`flush_accumulator()`; the consolidation worker can call both `decay_pass()` and `prune_pass()`. These operations share in-memory objects without explicit synchronization in the inspected source.
 
@@ -506,9 +506,9 @@ The one-pen census of 112 sites is a pre-merge snapshot at `a6d08405`; rerun `py
 2. `decay_accumulator()` replaces its list/total using a stale iteration view and drops an append that completed concurrently;
 3. `flush_accumulator()` resets the accumulator/total after copying the old list and drops a concurrent append without returning it.
 
-PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Tests only; no runtime method, lock, feature flag, database, service or host state changed. The xfails are active defect detectors, not accepted behaviour.
+Main follow-up commit `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth deterministic probe to the existing `tests/test_dynamic_concurrency_characterization.py`: `decay_pass()` pauses at the focus assignment after reading the old value, a concurrent `attend()` completes, and the stale decay write overwrites the increment. The commit message records **3,078 passed, 7 skipped, 4 xfailed, 86 subtests**, sandbox and baseline passed. GitHub currently exposes no workflow run attached directly to this commit.
 
-**Further candidate, not yet verified:** PR #467 (draft, head `784c896334b40c89ecb715e21b944c463d584ee5`) adds a deterministic `decay_pass()`-versus-`attend()` stale-write probe. Workflow `46230370327` is in progress. Do not count this as a fourth reproduced race until exact-head CI passes and the test demonstrates the condition.
+The equivalent standalone probe in draft PR #467 passed exact-head workflow `46230370327`: **3,078 passed, 7 skipped, 4 xfailed, 86 subtests**; sandbox, baseline and mind-map checks passed. PR #467 was closed as superseded because the integrated equivalent test is already on main. No runtime method, lock, feature flag, database, service or host state changed. The four xfails are active defect detectors, not accepted behaviour.
 
 **Adjacent unresolved questions:** the E-to-F interval can allow pruning after `step_E()` reads a node but before `step_F()` calls `attend()`; `step_F()` currently ignores the `None` return and still adds to Membrane/logs an F event. No deterministic reproduction or agreed event semantic (attempted vs successful attendance) is recorded. `DynamicState.status()` combines Bonsai snapshot fields with independently read Membrane/worker fields; readiness and Fountain prompt framing also make separate status calls. Whether consumers require a coherent transaction-like snapshot remains unresolved.
 
@@ -519,6 +519,6 @@ PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Tests only; no run
 
 ### G-94 — Mind-map source-kind legend omits supported `inferred` kind (OPEN / documentation discrepancy)
 
-**Source snapshot:** main at `3dc434439de7423db639b22d547bc103353c29c5`. `mind_map/MIND_MAP.yaml` `meta.policy.source` says the source kind must be `file | absent | composite`. The validator in `mind_map/mind_map.py` defines `SOURCE_KINDS = ("file", "absent", "composite", "inferred")` and accepts `inferred`; current nodes `p7_valence` and `p12_selfreport` use that kind. The mismatch is in the descriptive policy prose, not the validator or runtime.
+**Source snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862`. `mind_map/MIND_MAP.yaml` `meta.policy.source` says the source kind must be `file | absent | composite`. The validator in `mind_map/mind_map.py` defines `SOURCE_KINDS = ("file", "absent", "composite", "inferred")` and accepts `inferred`; current nodes `p7_valence` and `p12_selfreport` use that kind. The mismatch is in the descriptive policy prose, not the validator or runtime.
 
 **Disposition:** OPEN, low-risk documentation discrepancy. No source or generated diagram changed. Correct the metadata legend only after confirming it remains consistent with the map's intended schema; do not treat this as a mind-map action-authority issue. The map remains descriptive only.
