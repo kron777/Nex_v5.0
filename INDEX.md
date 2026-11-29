@@ -3380,3 +3380,6 @@ Philosophical is also in `_ALLOW_THIN_REGISTERS`, so AUTO takes the thin-belief 
 Disposition: source-confirmed UI/API contract mismatch, originally intentional for probe-quality richness, but the intended meaning of AUTO remains unresolved. Founder decision: keep fixed Philosophical (and label it accordingly), implement real automatic classification with explicit fallback semantics, or use Conversational. No option is selected; no UI, route, classifier or gap-gate change is proposed.
 
 See manual Supplement 56 and `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`.
+
+
+Router cross-check: `QueryRouter._outside_route()` returns `register_hint=None`; `_inside_route()` returns `register_hint="philosophical"`. `api_chat()` applies the hint only when the user omitted a register. Therefore both Membrane sides preserve the initial Philosophical fallback; the router does not convert AUTO into a different register. The new PR #497 test exercises the OUTSIDE case; the INSIDE path is source-confirmed. No change selected.
