@@ -2059,3 +2059,54 @@ specification defines the unit of corroboration.
 Do not infer deduplication or count-everything policy. Do not add event IDs,
 counter redesign, source-attribution tables, schema, resets or thresholds
 without authority. Phase 0 / Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 37 — 29 NOVEMBER 2026
+ACTIVE FEED PROVENANCE IS A SHARED SOURCE DESCRIPTOR
+======================================================================
+
+See INDEX.md §111 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §16
+
+The Stage-1 source inventory distinguishes 28 external feed modules in
+the directory from 24 external adapters actually imported into
+build_scheduler(). Four classes remain present but are deliberately not
+wired into the boot list: Reuters, AP News, PhilPapers and PapersWithCode.
+The 24 wired external adapters comprise 15 primary feeds, seven
+diversification feeds and two AGI/consciousness feeds. Four internal
+sensors bring the scheduler total to 28 adapters. The scheduler
+constructor starts worker threads and calls start_all(); this is source
+boot wiring, not proof of current host liveness or successful polling.
+
+All 24 wired external adapter classes declare class-level provenance.
+The shared RSS/Atom and JSON helpers copy the passed provenance descriptor
+into each SenseEvent. Item-specific title, link, summary and other content
+remain in payload. Some adapters use one endpoint; others join several
+configured endpoints into a stable descriptor.
+
+Stage 2 sends provenance (or stream fallback) plus branch ID to
+PipelineHooks. The hook tokenizes those metadata fields, not the original
+payload, item URL/GUID, title or summary. Different items from the same
+adapter and branch therefore present the same token set to this hook.
+It is source/branch metadata matching, not direct article-content matching.
+
+For ArxivAI, the URL plus ai_research branch produces seven tokens under
+the current tokenizer: https, export, arxiv, org, api, query, research.
+The belief text "arxiv export api query research" overlaps five of seven
+(about 0.714), exceeding the current 0.7 threshold. This is a deterministic
+source calculation consistent with the PR #486 fixture's controlled
+belief. The current fixture repeats one article; it does not yet test two
+different articles from the same adapter.
+
+Next bounded probe: use two distinct Atom items from the same adapter,
+with different GUID/link/title/summary, and route both through real A-F
+and PipelineHooks using isolated storage. A belief matching only the
+fixed source/branch tokens should be compared with a negative-control
+belief matching only item-specific payload words. No production DB or
+network is needed.
+
+This is a provenance-granularity question, not a defect verdict. The
+current approved meaning of corroboration remains UNKNOWN. Do not pass
+payload, change provenance, add item IDs, deduplicate, alter thresholds
+or change promoter policy without authority. Phase 0 / Gate 0.
