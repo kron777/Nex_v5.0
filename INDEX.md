@@ -3068,3 +3068,25 @@ Prediction Protocol's binary surprise flag uses `_SURPRISE_THRESHOLD=0.5`. Globa
 **G-107 — OPEN / consumer-threshold contract question:** these differences may be intentional sensitivities, not a defect. They are not interchangeable semantics: candidate salience (>0.3), binary prediction surprise (>0.5), mood reaction (flag=1), continuous confidence weighting (any score), and promotion eligibility (flag+non-empty). No common threshold should be imposed by guesswork. Decide and document each consumer's intended population, and add matrix tests for scores 0.30, 0.40, 0.50, 0.51, empty 1.0 and valid high-surprise content. Preserve prediction_type distinctions where relevant.
 
 **Evidence boundary:** PREDICTION_PROTOCOL, source and focused tests inspected at current-main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`; tests not executed. No live surprises, host flags or loop state observed. No source, DB or runtime changes; Phase 0/Gate 0 unchanged.
+
+## 103. Genius backfill also feeds active AffectState valence; SocialPresence is not active (29 November 2026)
+
+### Genius → AffectState → chat
+
+`run.py` constructs AffectState, starts its 300-second background loop, registers it, and assigns it to `AppState`. `gui/server.py::api_chat` then appends `state.affect_state.format_for_prompt()` to `belief_text` when the object exists. The formatter returns only `Affective state: <mood_label> (valence <x>)`; it does not expose arousal in that block.
+
+`AffectState._compute_valence_delta()` first requires at least one eligible tier>=5, confidence>0 belief (and if `NEX5_EXPECT_MOOD` is enabled, it additionally limits to authored/self/seeded sources). After calculating confidence-weighted belief polarity, it reads every `genius_tags` row with `tagged_at` in the last 90 minutes. At least five rows are required. It computes the STRIKING rate, maps it around a 20% baseline to a bounded [-1,1] nudge, scales that by 0.30, blends it with belief polarity and updates valence/mood.
+
+Therefore the 14-day Genius first-backfill timestamp behaviour in G-99 can also make historical fires count as the current 90-minute self-evaluation used by AffectState. And G-98's multiple weights-version rows can multiply-count the same fountain event in that valence denominator. This makes both risks affect more than the rut detector and Fountain prompt sample: the resulting valence and mood are then injected into ordinary chat prompt context through AffectState. Conditions include the eligible-belief precondition and at least five recent-tag rows; host occurrence remains UNKNOWN.
+
+### Surprise → AffectState arousal — downstream gating nuance
+
+AffectState separately reads surprise_events since its last tick where `surprise_flag=1`; it adds mean surprise score × 0.2 to arousal after baseline decay. This includes protocol-defined empty comparison windows, because those rows carry surprise_flag=1. However, its ordinary chat formatter omits arousal and prints only mood/valence. The separate Fountain novelty modulation `_valence_reach()` is gated by `NEX5_VALENCE_DRIVE=1` (source says default OFF), and the composed-emotion Fountain prompt line is gated by `NEX5_MOOD=1` (default OFF). Do not claim that surprise arousal directly changes default chat wording or default Fountain candidate selection. When those flags are enabled, arousal can participate in those separate consumers.
+
+`SocialPresence` must not be treated as an active arousal consumer in the current boot graph. Although its class can read affect_state.arousal and render a “Recent voice: tone arousal...” summary, current `run.py` explicitly says the node was cut in 2026, sets `_social_presence=None`, and passes None into Metacognition/AppState. Its prompt injection block in `gui/server.py` is conditional on a non-None AppState value. The class and tests remain in source, but current run.py wiring does not activate it.
+
+### Evidence consequence for G-98/G-99
+
+Extend G-98's duplicate-version denominator risk to AffectState's 90-minute Genius valence rate. Extend G-99's backfill clock mismatch to the same AffectState window. The affect path is currently a live source-wired consumer (unlike SocialPresence), but this audit does not establish current host run, flag values, recent row counts, or whether enough events exist to cross its five-row threshold.
+
+**Evidence boundary:** current-main source inspection at `b0b1171dce7757daa20ce1f417de2530b789b6cc`; no tests executed. No host DB/flags/process status observed. No code/runtime/flag changes. Phase 0/Gate 0 unchanged.
