@@ -939,3 +939,17 @@ No runtime change. Phase 0 / Gate 0.
 **Gaps (from the file alone):** validation, approval, failure kind and reply fidelity cannot be answered.
 
 **Records:** manual Supplement 68; INDEX §145; research note and artifact. No runtime change.
+
+
+## Final chat reply fidelity characterization — 30 November 2026
+
+**Test-only exact-head evidence:** commit 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78, workflow 46316372661, passed with 3,085 passed, 7 skipped, 5 xfailed, 86 subtests and zero known-intentional deselections.
+
+The six route-level cases show:
+- the sanitised final reply, assistant message row and route output digest correspond to the same text;
+- accepted anti-repeat and provenance retries may replace a correct first candidate with an incorrect final candidate;
+- failed tool execution and replies outside the fixture grammar remain unverified.
+
+The test-local verification and reply-fidelity records are appended after the route returns, through the same trace object. They are post-hoc evidence only, not a production verifier or gate. The fixture is exact numeric output only; general natural-language and non-deterministic tools remain open research.
+
+The mind-map check exited successfully but emitted the warnings listed in INDEX §146. No runtime or frozen-specification change. No defect classification. Phase 0 / Gate 0.

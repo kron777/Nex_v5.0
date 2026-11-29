@@ -1,7 +1,9 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); manual and research record now extends through §125 on this documentation branch. Prior documentation head `19b253551f71906abf28498321dd5e51a2b131e6`, workflow `46275005312`, passed **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. The subsequent manual head `832e2bb5bfa93f5be12d8f50813571a9e47a181b`, workflow `46276563724`, was cancelled; §§120–125 and the current additions require a fresh exact-head run. Separately, PR #496 test-only head `2568ea82ebf7b5b727117920b65e0f7c6bc6386d`, workflow `46285794876`, passed **3,090 passed, 7 skipped, 5 xfailed, 86 subtests**; this does not validate the documentation branch.
-**Evidence date:** 29 November 2026  
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
+**Record extends through:** §146 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Latest verified code/test commit:** 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78, workflow 46316372661: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections. Sandbox and mind-map checks exited successfully; warnings are recorded in §146.
+**Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
@@ -3575,3 +3577,20 @@ See manual Supplement 67, `research/NEX_SENTENCE_OPERATION_VERIFICATION_ARCHITEC
 **Next:** a reply-fidelity probe.
 
 See manual Supplement 68, `research/NEX_TRACE_ONLY_OPERATION_VERIFICATION_PROBE_2026-11-29.md` and `research/experiments/exp_trace_verification_probe_2026_11_29.py`. Phase 0 only.
+
+
+## §146 — Final chat reply fidelity and retry-chain characterization (30 November 2026)
+
+Six route-level tests were added in tests/test_chat_reply_fidelity_characterization.py and passed at exact commit 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78 (workflow 46316372661): 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections.
+
+Established:
+- the API response, stored assistant row and sanitised output digest refer to the same final text;
+- anti-repeat and provenance retries can replace a first candidate, and their acceptance criteria do not check tool-result correctness;
+- a test-local exact-label observer distinguishes matching, wrong, failed and out-of-grammar cases;
+- the final selected candidate, not the first draft, is the required measurement point.
+
+**Critical limitation:** the test-only verification/fidelity records are appended after the route returns, through the same in-process trace object. They are post-hoc characterization, not production verification, an in-request gate, or evidence that the model was constrained by the result. The grammar covers only the deterministic 15 * 37 → 555 fixture; arbitrary natural-language and non-deterministic tool replies remain unverified.
+
+The sandbox and mind-map checks exited successfully. The mind-map output reported 30 nodes, 0 unverified, 12 dark and 2 blocked, with warnings for the missing doctrine references VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, and the past-due p13_finitude unblock dated 21 November 2026.
+
+No runtime, schema, prompt, flag, threshold, authority, host state or frozen-specification change. No defect classification or Phase 1 authorization. See research/NEX_CHAT_REPLY_FIDELITY_CHARACTERIZATION_2026-11-30.md and docs/nex manual.txt Supplement 69. Phase 0 / Gate 0.

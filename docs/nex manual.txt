@@ -3685,3 +3685,34 @@ The trace is sufficient as a research and audit representation for read-only det
 **Next experiment:** reply fidelity from in-process evidence, with a wrong-answer model stub as the control.
 
 No runtime or authority change. Phase 0 / Gate 0.
+
+
+---
+
+## Supplement 69 — Final chat reply fidelity and retry-chain characterization (30 November 2026)
+
+Full record: research/NEX_CHAT_REPLY_FIDELITY_CHARACTERIZATION_2026-11-30.md.
+
+Test artifact: tests/test_chat_reply_fidelity_characterization.py (six route-level tests).
+
+### Exact-head CI
+
+Commit 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78, workflow 46316372661: **3,085 passed, 7 skipped, 5 xfailed, 86 subtests**, zero known-intentional deselections. Sandbox and mind-map commands exited successfully.
+
+Mind-map output: 30 nodes, 0 unverified, 12 dark, 2 blocked. Warnings: missing cited doctrine files VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt; p13_finitude unblock dated 21 November 2026 is past due.
+
+### What the route does
+
+/api/chat selects and executes a read-oriented tool, inserts the successful tool result into the model prompt, and generates a reply candidate. The anti-repeat retry may accept a changed candidate if it no longer repeats recent replies. The provenance retry may accept a candidate with a lower mirror score. Neither checks whether the candidate reports the tool result correctly.
+
+The selected text is sanitised, stored as the assistant message, represented by a digest in the route output trace event and returned to the client. The same final text is used at storage and response.
+
+### What the tests establish
+
+The real route, ToolCaller and ToolRegistry are exercised with an isolated database and deterministic model responses. A test-local observer uses the independently supplied 555 fixture and a narrow RESULT: <integer> grammar. It records a test-only tool_verification event parented to the route execution and a test-only reply_fidelity event parented to that verification and the route output.
+
+Positive control, wrong model answer, failed tool, accepted anti-repeat retry, accepted provenance retry, and a natural-language answer outside the fixture grammar are all covered.
+
+**Post-hoc qualification:** the observer runs after the HTTP response has returned. It demonstrates trace representation and testability, not production verification, an in-request gate, or causal influence on the model. It is not a semantic verifier for arbitrary language or non-deterministic tools.
+
+No runtime or authority change. Phase 0 / Gate 0 remains.
