@@ -522,3 +522,12 @@ The equivalent standalone probe in draft PR #467 passed exact-head workflow `462
 **Source snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862`. `mind_map/MIND_MAP.yaml` `meta.policy.source` says the source kind must be `file | absent | composite`. The validator in `mind_map/mind_map.py` defines `SOURCE_KINDS = ("file", "absent", "composite", "inferred")` and accepts `inferred`; current nodes `p7_valence` and `p12_selfreport` use that kind. The mismatch is in the descriptive policy prose, not the validator or runtime.
 
 **Disposition:** OPEN, low-risk documentation discrepancy. No source or generated diagram changed. Correct the metadata legend only after confirming it remains consistent with the map's intended schema; do not treat this as a mind-map action-authority issue. The map remains descriptive only.
+
+
+### G-95 — Stage-2 Membrane flush feedback contract not present in current worker (OPEN / contract unknown; not a verified defect)
+
+**Source snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862`. `theory_x/stage2_dynamic/membrane.py` module docstring claims flush synthesises pattern-sensations and feeds them back through the A–F pipeline. In the current `theory_x/stage2_dynamic/__init__.py::_accumulator_loop`, the returned `flushed` entries are used only for an INFO log containing `len(flushed)`; the list is then discarded. The Stage-2 README describes patterns of engagement but does not specify the feedback mechanism. The inspected GUI, Fountain generator and crystallizer have no Stage-2 accumulator consumer.
+
+Related nuance: `pipeline.py::step_F` ignores the return from `tree.attend()`, then appends to Membrane, logs an F event and increments the count. Its docstring defines the return as count logged, and the pipeline event schema has no attendance-success field. An F row therefore does not prove successful Bonsai mutation.
+
+**Disposition:** OPEN / intended contract UNKNOWN. This may be a stale/aspirational module docstring or a missing feedback wire. It is not yet a verified defect because the controlling specification and expected feedback semantics have not been located. Do not implement feedback, silently rewrite the docstring, add a second event store, or change F-step semantics until the contract and consumers are traced. Phase 0 only; no runtime code changed.
