@@ -3115,3 +3115,42 @@ The own-only filter is not a recent accidental edit: it was already present in t
 **G-108 — OPEN / pre-registration confound, arming blocker.** Before the flag is armed, the owner must decide whether the own-only polarity restriction is intended to be part of the treatment. Either the pre-registration must explicitly include both effects and add a baseline/source-mix measure, or the implementation must separate the controls under approved authority. Do not toggle the flag, silently edit the pre-registration, or treat its stated pre-gate equivalence as established. The pre-registration itself says arming requires the owner's explicit call; no arming was performed.
 
 **Evidence boundary:** source at current main and historical Oct 27 snapshot; pre-registration commit metadata; focused test source inspected, not executed. No host belief distribution inspected, so actual baseline divergence is UNKNOWN. No code, flag, spec or pre-registration changes. Phase 0/Gate 0 unchanged.
+
+## 87. Fountain tag lineage and Genius-score feedback consumers (29 November 2026)
+
+**Correction to the preceding continuity account:** the coin/maybe/non label stream and the Genius score stream are separate, but the GeniusTagger is not system-wide log-only. Its module and the `run.py` startup note call it log-only and say downstream consumers do not exist; current Stage 6 source directly reads `genius_tags` and uses those rows in prompt construction and selection. The scoring daemon is a writer; the system around it has consumers. Treat the older log-only statements as stale.
+
+### Operator-assigned coincidence labels
+
+1. Stage 6 writes Fountain outputs to `dynamic.db.fountain_events` through several output paths (ordinary, substrate-voice, quiescent and voice-fallback paths were inspected).
+2. The GUI client (`gui/static/app.js`) sends `POST /api/coincidence/tag` when the operator chooses `coin`, `maybe` or `non`. The route validates the event ID and label, reads the thought, then writes `fountain_events.tag` and updates any existing `word_contexts.fountain_tag` rows in one `write_many` operation.
+3. It then attempts a tag-time snapshot in `coincidence_context` and hypothesis auto-scoring. Both are best-effort: exceptions are logged and swallowed after the primary label updates, so an `ok` tag response does not prove that the context snapshot or hypothesis scoring succeeded.
+4. The decoder loop reads new non-empty Fountain events by monotonically increasing event ID, tokenizes them, and inserts per-word `word_contexts` rows carrying the event's current `tag`. The tag route also updates rows already decoded. This covers both orderings: tag-before-decode is inherited from `fountain_events`; decode-before-tag is updated by the API.
+5. `context_capture.capture()` records a broader substrate snapshot at tag time: aperture/branch state, recent Fountain events, surprises, daemon firings, belief-fire count, and latest identity/pattern/witness records. Snapshot persistence is an upsert keyed by `fountain_event_id`.
+
+### Retrieval of operator-assigned labels
+
+- `tag_retrieval` reads `fountain_events.tag` directly; it does not read the Genius table or use `word_contexts` as its prompt source.
+- Its kill switch is `NEX_TAG_FEEDBACK_ON`, default `0`. When enabled, the summary reports counts and up to three recent examples per label; the query-matched path takes up to four recent rows whose thought contains the entire lower-cased prompt as a SQL `LIKE` substring. This is literal substring matching, not semantic retrieval.
+- The rich rendering joins only three context fields into the prompt example: aperture, hot branch and one-hour Fountain-event count. The larger stored snapshot is not itself injected by this formatter.
+- The summary and query-matched paths are concatenated independently; the same event can qualify for both. Duplicate prompt examples are therefore possible in principle; prevalence is not measured.
+
+### Automated Genius-score lineage and actual consumers
+
+- Training labels live in `conversations.db.genius_training` (`fountain_event_id`, `striking`). The scorer reads that table to fit the v2 weights. This binary striking/ordinary training signal is distinct from later `coin/maybe/non` operator tags; the live tagger's fire query does not select `fountain_events.tag`.
+- `run.py` instantiates and starts `GeniusTagger` at a 60-second loop interval. The tagger reads Fountain events plus recent T6 beliefs, computes the five-feature score, and writes `conversations.db.genius_tags` rows keyed by `(fountain_event_id, weights_version)`. Runtime weight-file availability and successful host operation remain unverified here.
+- **Consumer A — recent-striking prompt block:** `FountainGenerator._build_recent_striking_block()` reads STRIKING rows from the previous 24 hours, excludes the latest five minutes, ranks by score, examines up to 200 candidates, removes near-duplicate first-sentence 5-gram sets (Jaccard threshold 0.5), keeps up to ten and samples up to two. It filters active groove phrases and has an optional topic gate. The resulting lines are appended to the Fountain generation prompt unless `NEX5_GENIUS_PROMPT_OFF=1`. The source default is therefore enabled when data/readers exist.
+- **Consumer B — adaptive reanimation governor:** `_retrieve_context_beliefs()` reads Genius classes from the previous 90 minutes unless `NEX5_GOVERNOR_OFF=1`. With at least four rows and striking rate at or below 5%, it changes dormant-belief reanimation cadence from every 20th Fountain fire to every fifth. In the same trough branch it can write a `tier=6`, confidence `0.6` belief from source `self_rut_notice`, throttled to once per two hours. The selected reanimated belief is added to the method's Fountain-context result, which is then used by prompt construction. This is a source-level influence path; no claim is made that the threshold fired on the user's host.
+- **Consumer C — optional continuity layer:** `NEX5_CONTINUITY_N` defaults to `0`. When positive, the generator retrieves high-score fire IDs and appends their thought text to the Fountain prompt. That query orders by score but does not filter class, age or weights version. This is a separate, opt-in path from the recent-striking block.
+- **Presentation consumers:** the decoder ticker and `/api/genius/recent` expose Genius scores/classes for HUD display. Presentation is not itself a cognitive effect.
+
+### Evidence and unresolved issues
+
+- The two streams must stay distinct: operator-applied coincidence labels are not equivalent to the supervised binary Genius training labels or the machine's later score/class.
+- There is an implemented source path from Genius score to future Fountain prompts and belief selection. This establishes prompt/selection participation, not model attention, output change, task benefit or replicated behavioural influence.
+- The tagger's own module/class documentation and `run.py` startup message are stale at system level. They should describe the writer/producer role and name the existing Fountain consumers; no production code or runtime behaviour was changed in this audit.
+- `tests/test_genius_tagger.py` covers scoring, tag writes, backfill/window and protocol behaviour. The inspected adjacent Fountain tests (`test_fountain.py`, `test_fountain_arc_awareness.py`, `test_fountain_crystallizer.py`) contain no direct Genius/striking/governor/reanimation assertions. Consumer-specific regression coverage was not located in this test set.
+- The consumer queries do not consistently scope to a single `weights_version` or unique event. Re-fits preserve old versions by design. In particular the governor's 90-minute class count is row-based, and the optional continuity query is score-only. Whether multiple versions/events materially distort a decision requires a dedicated fixture/source study; do not call it a runtime defect yet.
+- `self_rut_notice` is written at tier 6, but it is not among the inspected generator's `_OWN_CONTENT_SOURCES`. Its later readers and any route back into context remain to be traced; do not assume the ordinary own-content slot consumes it.
+
+**Next trace:** enumerate all `genius_tags` readers and their exact predicates, establish version/event dedup semantics, trace `self_rut_notice` beyond its write, and inspect consumer-specific test opportunities. No experiments, flags, code or host runtime state were changed. Phase 0/Gate 0 remains in force.
