@@ -2965,3 +2965,29 @@ The caller then supplies the returned prompt to `VoiceRequest` and separately em
 **G-103 — OPEN / audit-manifest ordering mismatch:** move manifest capture after the final transformation or record distinct pre/post hashes with explicit labels, but only after the intended evidence contract is established. Do not change source before Gate 0. The prompt sent to the model is not altered by the manifest; this is an observability accuracy issue.
 
 **Evidence boundary:** source-level order verified in current-main `theory_x/stage6_fountain/generator.py`; test file inspected, not executed. No host flag state or actual manifest rows inspected. No code/runtime/flag changes. Phase 0/Gate 0 unchanged.
+
+## 98. HOT retrieval, retired beliefs and DriveEmergence candidate scope (29 November 2026)
+
+### The HOT retrieval exception to the tier-8 exclusion
+
+`theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs()` has an explicit docstring promise: tier=8 retired beliefs are excluded from Fountain context; it further claims `drive_emergence.py` is among the other paths that bound tier <=5/6/7. The ordinary own-content query does apply `tier < 8`, and seed selection is separately constrained. However, the dedicated HOT query is appended afterwards and reads `source='hot_observer' AND created_at > ?` without any tier, paused or confidence predicate.
+
+`hot_observer.observe()` initially writes tier=3, confidence=0.6, paused=0, retaining the originating `hot_branch` in `branch_id`. Harmonizer `_apply_synthesis()` can later retire a belief by setting `tier=8`, `locked=0`, `paused=0`, prefixing content with `[RETIRED]`, and leaving source/branch/confidence intact. Therefore a recently retired HOT record remains eligible for the dedicated 72-hour HOT query. It can be appended to the retrieved result and has `record_use()` called on it.
+
+The selected HOT record is not directly rendered by the dedicated prompt block (G-102); it is therefore inaccurate to say this selection alone places the retired text in the next model prompt. But the use counter is durable: `ProvenanceErosion.record_use()` increments `use_count`, and DriveEmergence's repetition score reads that field.
+
+### DriveEmergence does not currently enforce the claimed tier bound
+
+`run.py` constructs DriveEmergence, starts its background loop (first tick immediately, then every 600 seconds), registers the node and passes the same object to VoiceEngine. Current `_background_tick()` candidate query selects `id, content, confidence, branch_id, use_count, created_at` for all beliefs where `confidence >= 0.15 AND paused=0 AND created_at >= now-14days`, with no tier or source predicate. `DRIVE_EMERGENCE_SPEC.md` states the same candidate predicate; thus current implementation and its dedicated design note agree, while the Fountain retrieval docstring's statement that DriveEmergence bounds tier <=5/6/7 is stale/inaccurate.
+
+DriveEmergence's repetition score uses `(sum(use_count)/cluster_size) * recent_created_at_fraction`, where recent means created within seven days. A tier-8 record can contribute if it remains unpaused, sufficiently confident, in the 14-day candidate window, embedded into a qualifying cluster of at least four, and has a branch contributing to the required multi-branch convergence. If a selected HOT belief is re-read, its use_count can further increase the repetition score. This is not a guarantee that it will determine the winning drive; the embedding/cluster/threshold predicates still apply.
+
+The resulting persisted drive topic is rendered as `Drawn lately to: ...` in `gui/server.py` chat `belief_text`. The same DriveEmergence object is passed to VoiceEngine; its `drive_alignment` axis contributes weight 0.10 to candidate ranking whenever the use-substrate VoiceEngine route is active. Therefore retired beliefs can, conditionally, influence a synthesized drive topic and downstream chat/VoiceEngine retrieval even though the dedicated HOT text slot is not rendered.
+
+### Contract and test boundary — G-104
+
+**G-104 — OPEN / source-comment and candidate-scope contract mismatch.** There are three different policies in play: ordinary Fountain own-content excludes tier 8; dedicated HOT retrieval has no tier filter; DriveEmergence candidate selection has no tier filter and its spec explicitly mirrors that broad scope. The Fountain docstring claims the latter is tier-bounded, but current source/spec disagree with that claim. Tests/test_drive_emergence.py supplies mocked candidate lists; its `_belief` fixture does not include a tier field, and the tests do not assert the SQL candidate-domain predicate. No fixture test covers a recently retired HOT belief moving through HOT retrieval/use_count into DriveEmergence.
+
+Do not automatically add a tier filter: the DriveEmergence design note currently defines candidates by confidence, pause state and age, not tier. First settle whether DriveEmergence is intended to measure recurrence across the whole active/non-paused substrate or only live/non-retired beliefs, and whether retired HOT records should refresh use_count. If the former, correct the Fountain comment and document the exception; if the latter, the intended contract needs approval plus a targeted test before any fix.
+
+**Evidence boundary:** source/test inspection at main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. The run.py loop is configured in source; this does not establish it is currently running on the user's host. No live belief rows, drive topics, feature flags or VoiceEngine use were observed. No code, DB, flags or tests changed. Phase 0/Gate 0 unchanged.
