@@ -532,3 +532,10 @@ This interpreter is not the missing general Sentence Code, nor a typed operation
 The sentence-to-tool wire trace has been reconciled with repository history: PR #369 merged as `194c75c313e695b60f61d1f02b16f99434e2847d`; exact head `f9bd490eebab6c82f1a3704f7527291ff5489869` passed workflow `46119302748` / run #2294. The obsolete `should_use_tool(prompt, [])` route depiction was corrected to the current `should_use_tool(prompt)` call, and the no-longer-applicable empty-belief-list context claim was removed. The selector still receives raw user text rather than cognitive-faculty blocks or a located Sentence Code object.
 
 The existing arithmetic route is a narrow verified terminal capability, not a general operation compiler. It does not locate or replace the user's Sentence Code. The next trace must identify that existing artifact and its actual extrapolator/consumer path.
+
+
+## Post-snapshot source addendum — decryption classifier lead resolved (29 November 2026)
+
+`decryption/classifier.py` is an analysis classifier only. `decryption/README.md` says this package does not drive the live fire loop; `probe_runner.py` classifies a Fountain output after the live probe has generated it. The classifier emits eight regex-derived template strings and a broad register bucket, not an operation object. Current-main `run.py`, `gui/server.py`, Stage6 generator and ToolCaller do not import or call it. The sister `NEX_v5.0_research` repository is a text-only decipherment corpus, not an executable Sentence Code implementation. INDEX §93, wire trace §30 and the locator §7 record this evidence.
+
+This candidate is ruled out as the canonical runtime Sentence Code, but the user's statement that Sentence Code exists remains the search constraint. Canonical path/schema/producer/consumer remain NOT LOCATED, not absent. No runtime change or experiment. Phase 0/Gate 0 unchanged.
