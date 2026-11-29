@@ -45,15 +45,35 @@ belief substrate
 
 This is a live internal-state description, not a recalled conversation and not a representation of what the user is asking NEX to do. It is read from the latest recorded sensor event; therefore its timestamp/freshness depends on the upstream feed. Do not call it instantaneous without checking the producer cadence and payload timestamp.
 
-## 4. Metacognition: invocation and effect must remain separate
+## 4. Metacognition: the prompt wire is now source-closed; model effect is not
 
-The active GUI chat route calls `state.metacognition.tick()` on the per-chat path. The Metacognition class has its own state and observer methods, and its tests check its mechanism/state behaviour. The presence of this per-turn tick proves invocation on the inspected route; it does not on its own prove:
-- that every metacognitive output is retained;
-- that a named field is inserted into the voice prompt;
-- that the model uses that information;
-- that it changes the response in a beneficial or repeatable way.
+The active GUI chat route calls `state.metacognition.tick()`, then immediately calls `format_for_prompt()`. When that method returns non-empty text, the route appends it to `belief_text`. The later INSIDE voice-prompt builder includes `belief_text` under “Your interior right now”, and sends the assembled `voice_prompt` through the normal VoiceClient request path.
 
-The next trace must close the post-`tick()` call path: does the route read `format_for_prompt()`, `state()`, or another output; where is that string placed; what conditions suppress it; and which test exercises the complete GUI-to-VoiceClient boundary? Until then classify the metacognition route as **invoked; downstream consumption/effect not fully established by this bounded trace**. Do not overstate it as a prompt wire.
+The source-level chain is therefore established:
+
+```text
+api_chat
+  -> Metacognition.tick()
+  -> refresh/read recent unresolved event cache
+  -> format_for_prompt()
+  -> append non-empty self-observation to belief_text
+  -> INSIDE voice_prompt
+  -> VoiceClient request
+```
+
+The output is conditional. `format_for_prompt()` returns empty when there is no recent unresolved event. The observer also contains separately flagged/dark detectors; their source existence does not mean they are active. The GUI route itself checks only whether the resulting string is non-empty before injection.
+
+Tests cover mechanism behaviour, event persistence, formatting after a detected event, and a same-tick goal-drift event becoming available to `format_for_prompt()`. The inspected `tests/test_gui.py` contains no metacognition-specific assertion, so the full route-to-VoiceClient injection is source-traced but not directly characterized at the GUI boundary.
+
+Evidence classification:
+- **Invoked:** established on the inspected chat route.
+- **Output retained:** recent event cache is refreshed/read; formatter returns a bounded text cue when an unresolved event exists.
+- **Consumed:** established; non-empty cue is appended to `belief_text` and included in the INSIDE prompt.
+- **Conditionally eligible:** only when the metacognition object exists and formatter returns non-empty text; individual detector flags further constrain which event types can be produced.
+- **Model conditioning / behavioural benefit:** not established. Prompt inclusion is not proof that the model attends to the cue or that it improves responses.
+- **Replicated behavioural effect:** not measured.
+
+The next bounded step is a route-level test with a deterministic metacognition event and captured VoiceClient payload, asserting exact role/location and one injection. It should not claim model uptake. No runtime change is needed to close the source trace.
 
 ## 5. Practical continuity distinction
 
