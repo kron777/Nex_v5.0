@@ -1951,11 +1951,13 @@ the adapter interval.
 
 PR #486 adds a deterministic test through the real ArxivAI.poll(),
 parse_rss() and Adapter.submit() paths. An injected fetch function returns
-the exact same Atom response twice, and the parser timestamp is frozen.
-The two SenseEvents are byte-identical. Submitting both creates two
-sense_events rows with different auto-increment IDs but identical stream,
-payload, provenance and timestamp. The test uses an isolated in-memory
-database and no external network or production NEX database.
+the same Atom response twice, while the parser clock advances by 3,600
+seconds between polls to model the adapter's hourly cadence. The two
+SenseEvents have the same stream, article payload and provenance but
+different ingestion timestamps. Submitting both creates two sense_events
+rows with different auto-increment IDs and the same stream/payload/
+provenance. The test uses an isolated in-memory database and no external
+network or production NEX database.
 
 Stage 2 selects by sense_events.id, not by feed-item identity. Both rows
 are processed separately; the link in payload does not act as a dedupe key.
