@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §117 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. PR #476 exact-head workflow `46273545507` passed; the latest documentation update awaits its own exact-head rerun.
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §119 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. Latest documentation head `19b253551f71906abf28498321dd5e51a2b131e6`, workflow `46275005312`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. Further documentation updates await exact-head rerun.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -3240,6 +3240,8 @@ The documentation PR's first workflow `46272769048` failed after the full baseli
 
 ## §117 — SelfMindView historical attention projection drops a field required by Metacognition — 29 November 2026
 
+**Backlog:** G-97 (OPEN; source-confirmed projection-contract mismatch).
+
 Research: `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`; continuity crosswalk §7.
 
 - `run.py` starts SelfMindView's 300-second snapshot loop and assigns the same object to `metacognition._smv`.
@@ -3247,7 +3249,7 @@ Research: `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.m
 - SelfMindView's `_aspect_intentions()` reads the latest open problem and active drive; it does not parse the current human sentence. It is not Sentence Code.
 - Snapshot writes include `current_themes_json`. Metacognition's attention-groove detector reads `current_themes_json` from `aspect_history("attention")`, but the real reader's SELECT list omits that column. The detector defaults the missing value to an empty list, making the overlap threshold unreachable through this reader even when stored snapshots contain recurring themes.
 - The uncertainty history projection includes the field its consumer reads, so the observed mismatch is specific to attention.
-- Existing tests cover beliefs/uncertainty history but not the attention field contract. Draft test-only PR #488 characterizes the real reader omission and detector behavior; exact-head workflow is pending. No runtime fix selected.
+- Existing tests cover beliefs/uncertainty history but not the attention field contract. Draft test-only PR #488 characterizes the real reader omission and detector behavior. Latest head `5d545085603f6607a5e2b33bce25803ca683e879`, workflow `46274342458`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. This is a source/contract characterization, not a runtime fix.
 
 This extends the causal-participation method: verify the required fields at the actual consumer boundary, not only in the producer or persisted record. No runtime, schema, cadence, flag, host, action-authority, frozen-specification, roadmap or Gate 0 change.
 
@@ -3256,8 +3258,23 @@ This extends the causal-participation method: verify the required fields at the 
 
 Source trace: `theory_x/stage7_sustained/problem_memory.py`, `gui/server.py`, `tests/test_problem_memory.py`, and the current `ToolCaller` route.
 
-The chat route calls `ProblemMemory.find_matching(prompt)`. It strips stopwords/punctuation and matches open problems with at least two shared content words across title and description. It preserves `list_open()` order (most recently touched first); the route injects only `matching[0]` via `format_for_prompt()`, which supplies title, description, plan and observations. This is lexical context retrieval, not a typed operation compiler. The module tests cover its overlap threshold and formatting; the inspected GUI tests do not assert the route injection.
+The chat route calls `ProblemMemory.find_matching(prompt)`. It strips stopwords/punctuation and matches open problems with at least two shared content words across title and description. It preserves `list_open()` order (most recently touched first); the route injects only `matching[0]` via `format_for_prompt()`, which supplies title, description, plan and observations. This is the chat-facing lexical retrieval method of a broader persistent open-problem ledger, not a typed operation compiler.
+
+The ledger has several other consumers: TimeFetch calls `find_matching()` to emit `source="gap"` candidates; ThrowNetEngine and VoiceEngine call `TimeFetch.run()`; Fountain separately uses `select_for_injection()` and observation writeback. CounterfactualNode receives TimeFetch but its inspected `_process_one()` calls only `fetch_from_beliefs()`, not the ProblemMemory branch. Throw-Net's `ThoughtPacket` is a typed candidate-belief packet for CoherenceGate, not an external command operation. The module tests cover the lexical overlap threshold and formatting; the inspected GUI tests do not assert route injection.
 
 ToolCaller independently receives the original raw prompt for selection and argument construction. It does not receive ProblemMemory output, faculty blocks or assembled `belief_text`. Thus the sentence currently enters separate interpretation/context and capability-selection paths that converge in the response prompt, not in a verified common machine-operation representation. The canonical Sentence Code remains NOT LOCATED in the bounded source/document/issue searches; do not reconstruct it or substitute ProblemMemory, ThoughtPacket or the Mind Map.
 
 See `docs/nex manual.txt` Supplement 44 and `research/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md`. No runtime change or action-authority change.
+
+
+## §119 — Sentence-to-machine synthesis readiness: evidence milestones — 29 November 2026
+
+`[██░░░░░░░░] 20% — 1 of 5 source-evidence milestones complete.`
+
+1. Current interpretation, context-retrieval and narrow capability paths mapped at source level — complete for the bounded route inspected.
+2. Canonical existing Sentence Code path/schema/producer/consumer located — NOT LOCATED.
+3. Join from that representation to a typed operation and capability validation — not established.
+4. Approval, execution and independent verification chain — not established as one complete path.
+5. End-to-end human-sentence-to-machine-operation test — not run.
+
+This is a transparent count of research milestones, not implementation completion or a consciousness/sentience measure. The user has stated the Sentence Code already exists; preserve that as a project constraint while its canonical repository location remains UNKNOWN. Do not create a replacement. The 13 chat slots, ProblemMemory, SelfMindView, Metacognition, ThoughtPacket and ToolCaller are not interchangeable.
