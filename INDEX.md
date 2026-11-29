@@ -2705,3 +2705,27 @@ Continuity is not one scalar or one store. Raw turn history, sanitized dialogue 
 Map the exact source rows and retention windows for each path; compare their overlap and ordering; identify whether the same event can enter the prompt through more than one path; inspect admin/flag gates and sanitization; then use fixture-only prompt assembly tests to characterize duplication without running model behaviour experiments. Do not consolidate or remove stores based on naming similarity. No data migration or runtime change is authorized.
 
 **Evidence:** source and call-site inspection only. No host DB, logs or runtime configuration inspected. No tests executed. Phase 0/Gate 0 unchanged.
+
+
+## 86. Continuity gate correction — active dialogue and tagged memory are opt-in (29 November 2026)
+
+**Correction to §85:** the mechanisms were correctly distinguished, but their activation conditions need sharper wording. Current-main source and tests establish:
+
+- `_recent_dialogue()` is called only when `_chat_memory_active(session)` is true. That helper requires both `NEX5_CHAT_MEMORY=1` and an admin session. `tests/test_chat_memory.py` exercises prompt inclusion for admin and exclusion for non-admin. The same flag also enables a one-retry anti-repeat check against recent NEX replies. This is not unconditional/default chat continuity.
+- `tag_retrieval` is guarded internally by `NEX_TAG_FEEDBACK_ON`; its default is `0`. `recent_tags`, `tags_matching`, `tag_summary` and `format_prompt_block` return empty/disabled results unless the flag is exactly `1`. `gui/server.py` attempts to construct `_tag_block`, but the feature module's kill switch makes it empty by default. Thus tagged-thought summary and prompt matches are **potential conditional pathways**, not always-in-prompt context.
+- `ConversationMemory` is instantiated at module import with `n_turns=8`, but its own module docstring says it is not registered in the process-lifetime registry. No `state()`/`tick()` invocation was found in the inspected `api_chat` path. Its tests prove isolated DB retrieval and protocol conformance, not chat-route integration.
+- `_recent_dialogue` and `ConversationMemory.state()` read the same `messages` table but use different SQL ordering and selection: recent dialogue orders by integer `id`, selects `user`/`nex`, requests `limit*2+1`, drops the current user prompt if it is the final row, then retains up to `limit*2`; ConversationMemory orders by `timestamp`, selects the last `n_turns` rows regardless of role at query level, then reverses to chronological order. These are not equivalent windows.
+
+### Revised continuity classification
+
+| Path | Constructed / available | Active chat consumer | Default status established by source |
+|---|---|---|---|
+| `_recent_dialogue` | Helper exists | `convo` faculty block | Off unless admin + `NEX5_CHAT_MEMORY=1` |
+| ConversationMemory object | Module-level instance, if construction succeeds | No call found in active route | No route consumer found; tests are component-only |
+| Tagged thought retrieval | Helpers imported/called while building `_tag_block` | `tag` faculty block when non-empty | Off unless `NEX_TAG_FEEDBACK_ON=1` |
+| WorkingMemory | Per-session in-memory buffer | Conditional `belief_text` append | Only when active items exist, Conversational register and belief threshold satisfied |
+| SelfNarrative | Separate formatter path | Conditional `belief_text` append | Depends on topic match and component state |
+
+The earlier phrase “tagged thought retrieval supplies an always-in-prompt summary” was too broad: it is only potentially present when its kill switch is enabled and matching tagged data exists. Likewise, recent dialogue is not a general default continuity path; it is explicitly admin/flag gated. Correcting the evidence matters more than preserving a neat narrative.
+
+**Research consequence:** future continuity maps must show the activation predicate alongside producer and consumer. “In source path” must never be reported as “active by default.” Compare query windows only after capturing their exact predicates, ordering columns, role filters, sanitizers and current-turn exclusion rules. No flags changed; no runtime/test changes; no behavioural study. Phase 0/Gate 0 unchanged.
