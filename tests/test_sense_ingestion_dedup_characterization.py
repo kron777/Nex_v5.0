@@ -55,16 +55,20 @@ def test_repeated_identical_arxiv_poll_creates_distinct_sense_rows():
         request_fn=lambda url, params: _ATOM,
     )
 
-    # Freeze the feed-parser timestamp so both SenseEvents are byte-identical.
+    # Model two hourly polls that return the same article at different ingest times.
     with patch(
         "theory_x.stage1_sense.feeds._helpers.time.time",
-        return_value=1_800_000_000,
+        side_effect=[1_800_000_000, 1_800_003_600],
     ):
         first_poll = adapter.poll()
         second_poll = adapter.poll()
 
-    assert first_poll == second_poll
     assert len(first_poll) == len(second_poll) == 1
+    assert first_poll[0].stream == second_poll[0].stream
+    assert first_poll[0].payload == second_poll[0].payload
+    assert first_poll[0].provenance == second_poll[0].provenance
+    assert first_poll[0].timestamp != second_poll[0].timestamp
+    assert adapter.poll_interval_seconds == 3600
 
     first_inserted = adapter.submit(first_poll)
     second_inserted = adapter.submit(second_poll)
@@ -77,8 +81,9 @@ def test_repeated_identical_arxiv_poll_creates_distinct_sense_rows():
 
     assert len(rows) == 2
     assert rows[0][0] != rows[1][0]
-    assert rows[0][1:] == rows[1][1:]
+    assert rows[0][1:4] == rows[1][1:4]
     assert rows[0][1] == "ai_research.arxiv"
     assert rows[0][2].find("2611.12345v1") >= 0
     assert rows[0][3] == "https://export.arxiv.org/api/query"
     assert rows[0][4] == 1_800_000_000
+    assert rows[1][4] == 1_800_003_600
