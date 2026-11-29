@@ -1689,3 +1689,44 @@ without locating the governing contract.
 
 This is source and tracked-launch evidence, not a live process observation.
 No runtime, schema, host or feature-flag change was made. Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 29 — 29 NOVEMBER 2026
+UNCHANGED WORLDCONSOLIDATOR CANDIDATES CAN BE RECORROBORATED
+======================================================================
+
+See INDEX.md §103 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §8
+
+WorldConsolidator's candidate query selects recent Tier-7 beliefs ordered
+by created_at DESC (LIMIT 120), filters up to 60 world-content candidates,
+then rebuilds similarity clusters. There is no new-case lower bound,
+source-event cursor, per-pass watermark, last-corroborated timestamp or
+corroboration-progress predicate in this query.
+
+An armed pass calls BeliefPromoter.corroborate() for eligible members of
+each cluster. The _MAX_PROMOTE_PER_RUN=3 counter increments only when
+corroborate() returns True, so it caps successful promotions rather than
+the number of calls. A pass may make multiple non-promoting calls; the
+next 30-minute pass can select and call the same still-Tier-7 members.
+
+Draft PR #486 adds a deterministic fixture with three fixed candidate
+rows and controlled embeddings/similarity. Two consecutive armed passes
+over the unchanged rows form one cluster each and call the recording
+promoter in order 101, 102, 103 twice. The candidate SQL is identical
+and has no last-corroborated/new-case watermark. This uses test doubles:
+it does not update production DB records or prove any live cluster.
+
+Existing tests establish that three real Tier-7 corroboration calls can
+promote a belief to Tier 6. Combined evidence exposes a conditional
+possibility: a stable cluster repeatedly processed by the scheduled worker
+could contribute multiple increments without a new sensory row entering
+the cluster. Whether repeated semantic re-clustering is intentionally
+renewed evidence or whether distinct new cases are required remains
+UNKNOWN. It is not yet a defect verdict.
+
+The tracked keepalive launcher sets NEX5_WORLD_CONSOLIDATE=1 (Supplement
+28), while the worker waits 30 minutes before its first pass. Live process
+state and actual stable-cluster frequency remain UNKNOWN. Do not add a
+watermark, deduplication, counter reset or activation change by assumption.
+Phase 0 / Gate 0.
