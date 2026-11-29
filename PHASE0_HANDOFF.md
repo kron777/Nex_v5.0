@@ -320,3 +320,12 @@ Preserve the distinctions: Mind Aspects provide cognitive interpretation; the Ti
 ### Evidence boundary
 
 All evidence above is repository source and isolated CI/test evidence. It does not establish current host process liveness, effective feature flags, live database state, deployed prompt receipt or behavioural improvement. No host/runtime state, feature flag, database, service, frozen specification, roadmap or gate was changed.
+
+
+### Sentence Code and Mind Aspect artifact locator — 29 November 2026
+
+The current source review confirms the existing descriptive map at `mind_map/MIND_MAP.yaml` and the thirteen chat-faculty source/prompt connections in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`. The map describes; the actual faculty modules interpret. Neither map placement nor an aspect is an action-control authority.
+
+The user's existing Sentence Code is not yet pinned to a canonical source path/schema in the current trace. This remains a locator gap, not a declaration that it is absent. `SENTIENCE_PROGRAM.md` is a phased functional-analogue programme; `SENTIENCE_SYNTHESIS.md` is a draft conceptual memo with no code change; `theory_x/SENTIENCE_TRANSLATION_MAP.md` is a historical May 2026 Sentience 5.5-to-NEX port crosswalk. None is to be silently substituted for the existing Sentence Code. The RDO Recursive Extrapolator is development-work decomposition, not the runtime sentence-to-tool executor.
+
+Continue locating the existing representation through its source references, schema and consumers. Do not recreate it, invent a new name or infer its authority from a similarly named document. The current ToolCaller receives raw sentence text and chooses bounded arithmetic/belief/web retrieval; the chat faculty blocks enter the voice prompt separately. The verified bridge between those paths remains open.
