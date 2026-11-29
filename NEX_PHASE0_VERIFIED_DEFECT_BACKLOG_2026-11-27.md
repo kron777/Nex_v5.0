@@ -565,3 +565,6 @@ The existing history tests cover beliefs and uncertainty but not the attention f
 
 
 **Historical provenance (29 Nov 2026):** SelfMindView's implementation commit 7418358c2a184cc8528e51e70305c8db3b35d81d predates the Phase-40 consumer. The later Phase-40 commit fc8a8b2fe457ef6d17c8eb390a9c27fc5a767e89 introduced attention_groove's current_themes_json read and added a MagicMock-based test with fabricated attention rows; the real SQL projection was not exercised. The older protocol predates both and does not define the field-level contract. This explains the seam and test escape, but does not determine which side should be changed. See manual Supplement 47 and the updated research audit. G-97 remains open; no runtime fix selected.
+
+
+**Chat-route reachability (29 Nov 2026):** run.py assigns SelfMindView to Metacognition; gui/server.py calls Metacognition.tick() in the chat route; tick invokes _detect_drift(), which calls the attention history projection. current_summary() is appended separately later in the route and does not repair the historical read. The path is source-reachable from an initialized chat request. Live host activation, row availability, event frequency and model effect remain UNKNOWN. See manual Supplement 48 and the updated research audit. No runtime change.
