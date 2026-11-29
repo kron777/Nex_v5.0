@@ -377,7 +377,7 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
         def read(self, sql, params=()):
             return [{
                 "id": 73,
-                "content": "test multi event research emerging tech",
+                "content": "test multi event research emerging tech cognition science",
             }]
 
     class RecordingPromoter:
@@ -403,8 +403,9 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
         "id": 991,
         "stream": "ai_research.arxiv",
         "payload": (
-            '{"title":"neural model research robotics hardware chip hacker '
-            'ieee breakthrough emerging tech"}'
+            '{"title":"neural model research robotics hardware chip hacker ieee '
+            'breakthrough emerging tech neuroscience brain mind philosophy '
+            'cognition perception awareness"}'
         ),
         "provenance": "test://multi-event",
     }
@@ -418,10 +419,10 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
     high_branches = {event["branch_id"] for event in high_callbacks}
 
     assert hits >= 2
-    assert {"ai_research", "emerging_tech"}.issubset(high_branches)
+    assert {"ai_research", "emerging_tech", "cognition_science"}.issubset(high_branches)
     assert all(event["sensation_source"] == row["provenance"] for event in high_callbacks)
     assert promoter.corroborated == [73] * len(high_callbacks)
-    assert len(promoter.corroborated) >= 2, (
+    assert len(promoter.corroborated) >= 3, (
         "one source row can invoke corroborate() multiple times for the same belief "
         "through distinct qualifying branch callbacks"
     )
