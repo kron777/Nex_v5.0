@@ -3255,3 +3255,21 @@ The historical scope note `observation_reports/fire_path_tools_SCOPE.md` correct
 The existing bridge remains a lexical selector → tool-specific kwargs → registry dispatch → `ToolResult` → prompt formatter. It does not yet demonstrate a canonical Sentence Code object, a general typed operation envelope, approval object or execution receipt contract. The constrained arithmetic AST is an internal parser/evaluator for one capability, not the missing general Sentence Code artifact. Keep the canonical artifact status NOT LOCATED.
 
 Backlog cross-reference: D-05 records the scope-report implementation drift. No tool, parser, registry, prompt or autonomy behavior was modified. Phase 0/Gate 0 unchanged.
+
+
+## 93. Decryption classifier is a probe-side labeler, not the Sentence Code (29 November 2026)
+
+The `decryption/classifier.py` lead has been checked end-to-end and must not be promoted into the runtime operation chain.
+
+- `decryption/README.md` explicitly defines the package as a probe and analysis subsystem that characterizes NEX from outside and **does not drive the live fire loop**. It labels `classifier.py` an analysis classifier.
+- `decryption/probe_runner.py` is the caller located for `classify_text()` and `register_from_template()`. After a live probe returns a new Fountain belief, the runner classifies that already-produced text and stores `output_template` and `output_register` in the probe result. This is post-generation measurement, not generation-time interpretation or action selection.
+- `classify_text()` uses regex priority to return one of eight strings: `ABSTRACT_NOMINAL`, `DIALECTICAL`, `SENSE_OBS`, `SIMILE`, `QUESTION`, `ACTION`, `RECEPTIVITY`, `UNCATEGORIZED`. `register_from_template()` reduces that string to `observer`, `action`, `question` or `unknown`. Neither returns a typed operation object, arguments, provenance, preconditions, side-effect classification, approval request or execution result.
+- Exact import scan of current-main `run.py`, `gui/server.py`, `theory_x/stage6_fountain/generator.py` and `theory_x/stage_capability/tool_caller.py` found no `decryption` import or `classify_text()` call. The classifier-specific test inventory under `tests/` is also empty; the classifier is covered as a probe-analysis utility, not as a runtime contract.
+- The companion research repository `kron777/Nex_v5.0_research` is a separate, 147-file text corpus/analysis log. Its README says the work is decipherment research and says not to engineer on NEX runtime until the protocol is mapped in NEX-native grammar. `nex5_opcode_verification.txt`, `Phase2_SYNTHESIS.txt`, the Phase 1/2 opcode files and sentence-skeleton inventory document hypotheses and structural analyses of observed output; they do not define a machine-readable operation schema or runtime compiler.
+- The research note `Phase2_TRANSLATE_note.txt` states that TRANSLATE was not independently classified in the Fountain corpus and is represented through the SIMILE class in that analysis. This is a taxonomy decision about the sample corpus, not proof that a runtime operation called TRANSLATE exists or does not exist.
+
+**Disposition:** this lead is resolved as a useful *analysis/interpretation artifact* but not the requested canonical Sentence Code. It should remain available as empirical vocabulary and hypothesis evidence; do not connect it directly to `ToolCaller`, use its `ACTION` class as execution authority, or infer a replacement schema from it. The user's statement that a Sentence Code exists remains a project constraint; its exact canonical source/type/producer/consumer are still **NOT LOCATED**. No source/runtime/feature flags changed; Phase 0/Gate 0 remains in force.
+
+### Research implication for the next scan
+
+Search the original user-authored source references and any handoff/design docs that mention Sentence Code, rather than continuing to search for a guessed filename. Inspect the actual fields and object creation sites, then trace the first consumer and any Recursive Extrapolator interface. Keep RDO development obligations, the decryption opcode taxonomy, Mind Aspects and the runtime capability layer as distinct systems until a direct reference proves a join.
