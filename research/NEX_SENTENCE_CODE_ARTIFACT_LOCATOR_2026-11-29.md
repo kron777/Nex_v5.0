@@ -24,6 +24,14 @@ However, this source pass has not yet pinned its canonical path, schema/type, ve
 
 The next search must identify the artifact by its actual source references, schema and consumers, not by inventing a plausible new class or filename. Search the current source and prior authority documents for its producer, representation fields, versioning, persistence (if any), and the code that consumes it.
 
+## 2A. Earlier continuity-branch cross-check
+
+The remote `claude/nex-continuity-wire` branch was checked at `aaa11df02d744c51c1521efc13eee24008d9bbed` (782 tree entries) and compared with main at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (1,090 entries). The branch-only Phase 0 artefacts include `CONTINUITY_WIRE.md`, Chat composition/route audits, a producer-consumer trace tranche, self-continuity semantics, open-problem/goal lifecycle, speech-queue producer/consumer census, dynamic-loop/boot wiring, Membrane provenance, prediction/surprise cross-faculty, and Stage 9/10 cognitive trace audits.
+
+The selected branch documents were checked for Sentence Code / Sentience Code / opcode / machine-operation references. They describe important existing continuity and runtime wiring, but do not identify the canonical Sentence Code source path, representation type/schema, producer or consumer. The producer-consumer tranche explicitly says its inventory remains partial, does not complete the full `theory_x` inventory and cannot adjudicate unresolved Frozen V2.1/Founder approval questions.
+
+**Limit:** this was a bounded review of the branch tree and its relevant Phase 0 documents, not exhaustive content inspection of every historical branch blob. It adds search coverage only; the correct status remains NOT LOCATED, not absent.
+
 ## 3. Similar names that are not the Sentence Code
 
 | Artifact | Verified role | Why it is not a substitute |
