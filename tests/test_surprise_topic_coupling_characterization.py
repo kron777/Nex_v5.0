@@ -11,7 +11,7 @@ _PREDICTED_X = "The harbour water will remain clear through noon."
 _ACTUAL_X = "A volcanic ash plume darkens the mountain horizon."
 
 
-def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool):
+def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool, with_gate: bool = False):
     data_dir = tmp_path / "data"
     data_dir.mkdir(parents=True)
     for key in list(os.environ):
@@ -26,11 +26,13 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool):
     from substrate.init_db import init_all
     from substrate import Reader, Writer, db_paths
     from theory_x.stage6_fountain.crystallizer import FountainCrystallizer
+    from theory_x.tag_protocol.writer_wrapper import TaggingBeliefWriter
 
     init_all()
     paths = db_paths()
     writers = {name: Writer(path, name=name) for name, path in paths.items()}
     readers = {name: Reader(path) for name, path in paths.items()}
+    writers["beliefs"] = TaggingBeliefWriter(writers["beliefs"])
     try:
         if insert_surprise:
             writers["dynamic"].write(
@@ -41,9 +43,18 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool):
                 (time.time(), _PREDICTED_X, _ACTUAL_X),
             )
 
+        gate = None
+        if with_gate:
+            from theory_x.stage_gate.coherence_gate import CoherenceGate
+            gate = CoherenceGate(
+                beliefs_reader=readers["beliefs"],
+                beliefs_writer=writers["beliefs"],
+                conversations_reader=readers["conversations"],
+            )
         crystallizer = FountainCrystallizer(
             beliefs_writer=writers["beliefs"],
             beliefs_reader=readers["beliefs"],
+            coherence_gate=gate,
         )
         belief_id = crystallizer.crystallize(
             thought=_THOUGHT_Y,
@@ -56,7 +67,15 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool):
             (belief_id,),
         )
         assert row is not None
-        return dict(row)
+        result = dict(row)
+        if with_gate:
+            gate_row = readers["beliefs"].read_one(
+                "SELECT confidence FROM gate_decisions "
+                "WHERE source_node = 'fountain' ORDER BY id DESC LIMIT 1"
+            )
+            assert gate_row is not None
+            result["gate_confidence"] = float(gate_row["confidence"])
+        return result
     finally:
         for writer in writers.values():
             writer.close()
@@ -79,3 +98,23 @@ def test_recent_surprise_about_topic_x_boosts_unrelated_topic_y_crystallization(
     assert baseline["confidence"] == 0.70
     assert unrelated["confidence"] > baseline["confidence"]
     assert abs(unrelated["confidence"] - (0.70 + 0.22 * 0.9)) < 1e-9
+
+
+
+def test_coherence_gate_records_pre_weight_confidence_before_final_belief_write(
+        tmp_path, monkeypatch):
+    baseline = _crystallize(
+        tmp_path / "baseline", monkeypatch,
+        insert_surprise=False, with_gate=True,
+    )
+    weighted = _crystallize(
+        tmp_path / "weighted", monkeypatch,
+        insert_surprise=True, with_gate=True,
+    )
+
+    # The Gate receives and records the current provisional 0.70 packet
+    # confidence; surprise weighting is applied afterwards at the belief write.
+    assert baseline["gate_confidence"] == 0.70
+    assert weighted["gate_confidence"] == 0.70
+    assert baseline["confidence"] == 0.70
+    assert abs(weighted["confidence"] - (0.70 + 0.22 * 0.9)) < 1e-9
