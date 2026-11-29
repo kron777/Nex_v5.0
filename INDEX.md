@@ -3956,7 +3956,7 @@ Scope remains narrow: three capabilities; regex/character grammar; arithmetic st
 Evidence: source-inspected in run.py and gui/server.py; real-route characterization exists in PR #503/#510. Live host activation and behavioural effect remain UNKNOWN. No code, runtime, schema, flag, prompt, authority or frozen-specification change.
 
 
-## §162 — Existing message-row identity can bound chat history at request arrival (30 November 2026)
+## §162 — Existing message-row identity can bound history by persisted insert order (30 November 2026)
 
 Follow-up to §157: the chat-history helper does not need a new turn column merely to exclude later-arriving messages from an earlier request. The current route already captures the inserted user-message row ID, but does not pass it into history assembly.
 
@@ -3967,7 +3967,12 @@ Follow-up to §157: the chat-history helper does not need a new turn column mere
 - `_recent_dialogue()` (around line 541) filters by `session_id` and role, orders by `id DESC`, then drops the final user row only when its content matches `current_prompt`. Its signature has no current-row-ID argument.
 - The production call site (around line 2344) calls `_recent_dialogue(state.readers, session_id, prompt)`; it does not pass `_user_message_id`.
 
-**Candidate, not implementation:** pass the inserted message ID into the helper and bound prior history with the existing `session_id`/role filters plus `id < current_user_message_id`, retaining descending limit and oldest-first rendering. This snapshots history at request-arrival order and prevents an earlier request from seeing a later request's row as prior dialogue. It reuses the existing primary key; no `turn_id`, `reply_to_message_id`, new table or second store is justified for this narrow boundary. Query-plan/performance effects have not been measured.
+**Candidate, not implementation:** pass the inserted message ID into the helper and bound prior history with the existing `session_id`/role filters plus `id < current_user_message_id`, retaining descending limit and oldest-first rendering. This snapshots history at the current user's successful message-row insertion boundary and prevents rows persisted later by the shared Writer from entering that request's prior dialogue. The ID represents database persistence order, not a guaranteed raw network-arrival timestamp. It reuses the existing primary key; no `turn_id`, `reply_to_message_id`, new table or second store is justified for this narrow boundary. Query-plan/performance effects have not been measured.
+
+
+**Ordering precision from `substrate/writer.py`:** each Writer owns one worker thread and a FIFO `queue.Queue`. `submit()` enqueues a `WriteRequest`; the worker consumes queued requests serially and `_execute()` commits the insert before `write()` returns its `lastrowid`. Therefore the message ID is a reliable persisted-row ordering boundary for inserts processed by that Writer. It is not guaranteed to equal network arrival order if two Flask threads are scheduled differently before they enqueue their writes. Describe the candidate as a persisted-insert-order cutoff, not as a raw HTTP-arrival clock.
+
+**Test-only candidate prototype:** PR #509 commit `241fba6ee5e9b70716b195a89a917d04fedb104c` adds a SQLite-level test that inserts prior user/NEX rows, current A, a row from another session, then current B. It checks that the cutoff for A includes only rows persisted before A; the cutoff for B includes A but excludes B and the foreign-session row. Exact-head workflow `46325020526` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox probe and baseline passed. This validates the ID/session-filter mechanics only. It does not call the production history helper, implement the candidate, decide the no-ID fallback, or establish an approved concurrent-turn contract.
 
 **Failure-mode guard:** `_user_message_id` is assigned only when a writer exists and the insert succeeds; it is not initialized before that branch. A future change must initialize it to `None` and specify safe no-ID behavior rather than referencing an unbound local after a failed insert or absent writer.
 
