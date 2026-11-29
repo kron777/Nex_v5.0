@@ -2654,37 +2654,42 @@ These mechanisms are not interchangeable with dialogue history, WorkingMemory, S
 
 ---
 
-## §87 — Two snapshot systems, shutdown ownership and continuity freshness (29 November 2026)
+## §87 — Snapshot coverage, shutdown ownership and continuity freshness (29 November 2026)
 
 **Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md`.
 
 ### Two different snapshot systems
 
-Do not conflate the per-fire temporal-witness table with the restart-state JSON file.
+Do not conflate the per-fire temporal-witness table with restart-state JSON.
 
-- **Per-fire temporal witness:** `FountainGenerator._capture_fire_snapshot()` calls `theory_x.snapshots.snapshots.capture_snapshot()` after the main LLM fire and after a substrate-voice fire. It inserts a row keyed by `fountain_event_id` into `dynamic.db.substrate_snapshots` through the Dynamic Writer. The current capture is deliberately partial (several fields remain NULL/empty); retention tier starts NULL. Scoring, coherence backfill, pinning and pruning are exposed through `tools/snapshots.py`. No automatic scoring scheduler was identified in the inspected boot/Fountain path.
-- **Restart-state JSON:** `run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain loop writes `state_snapshot.json` after each eligible generation attempt; the call is not conditional on a non-empty thought. `ResumptionSeeder` reads this JSON on the next boot to promote selected existing belief IDs and reissue listed pending probes.
+- **Per-fire temporal witness:** `FountainGenerator._capture_fire_snapshot()` calls `theory_x.snapshots.snapshots.capture_snapshot()` for the main LLM generation path. It also exists in the substrate-voice replay method, but that call is reachable only when `NEX5_RECONCILE != "1"`. The tracked `nex_keepalive.sh` launch line sets `NEX5_RECONCILE=1`, so that launcher configuration bypasses substrate-voice replay. The live host environment remains UNKNOWN.
+- **Restart-state JSON:** `run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain loop writes `state_snapshot.json` after each eligible generation attempt, even when the attempt returns no thought. `ResumptionSeeder` reads this JSON at next boot to promote selected existing belief IDs and reissue listed pending probes.
 
-The old `SUBSTRATE_SNAPSHOTS.md` describes the per-fire temporal-witness table, not the restart-state JSON file. The table is not what ResumptionSeeder reads, and the JSON file is not the retention-tiered per-fire store.
+The per-fire table is not a 1:1 record of every `fountain_events` row. The main LLM path captures; the substrate-voice path is conditional; the quiescent and voice-fallback branches write event rows then return before the main capture call. The table is keyed uniquely by captured event ID. The capture helper's `recent_fires_ids` values are approximated by subtracting nearby IDs; they are not queried and verified as the last 30 eligible fire rows.
+
+Scoring and coherence backfill are exposed through `tools/snapshots.py`. No automatic scorer invocation was found in the inspected `run.py`, Fountain package, snapshots package and CLI path. This is a bounded call-site result, not a repository-wide absence proof. The older `SUBSTRATE_SNAPSHOTS.md` describes the per-fire table, not the restart JSON.
 
 ### Restart-state writer shutdown ownership
 
-The class docstring says the JSON writer captures after each Fountain fire and on graceful shutdown; the actual loop call occurs after each eligible generation attempt, including one that returns no thought.
+The JSON writer's class docstring says it captures after each Fountain fire and on graceful shutdown; the actual loop call occurs after each eligible generation attempt, including one returning no thought.
 
-A more important ownership interaction is visible in source: `run.py` first installs its boot SIGTERM handler, then `StateSnapshotWriter.__init__()` replaces it with a handler that writes a snapshot, resets SIGTERM to default and re-raises. The final `_graceful_standby` handler is only installed after the Flask app is built. A SIGTERM during that intervening boot window can bypass the intended boot-shutdown request/rollback path.
+`run.py` first installs its boot SIGTERM handler, then `StateSnapshotWriter.__init__()` replaces it with a handler that writes a snapshot, resets SIGTERM to default and re-raises. The final `_graceful_standby` handler is installed only after the Flask app is built. A SIGTERM during that intervening boot window can bypass the intended boot-shutdown request/rollback path.
 
-During normal standby, `_graceful_standby` drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the JSON snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish a final restart-state snapshot on normal graceful standby. No host shutdown was induced.
+Normal standby drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the JSON snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish a final restart-state snapshot on normal graceful standby. No host shutdown was induced.
 
 ### Metacognition post-tick consumer
 
-The active chat route calls `metacognition.tick()`, then `format_for_prompt()`, appends non-empty text to `belief_text`, records an injection log and later sends the accumulated context through the VoiceRequest path. `_write_event()` invalidates the recent-event cache after its synchronous Writer call; `tick()` refreshes the cache before returning. A newly committed event can therefore be selected for same-turn formatting rather than waiting for the 60-second cache TTL. PR #450 supplies route-level fixture evidence for metacognitive text reaching the mocked voice transport. This proves a prompt/transport edge, not model uptake or behavioural benefit.
+The active chat route calls `metacognition.tick()`, then `format_for_prompt()`, appends non-empty text to `belief_text`, records an injection log and later sends the accumulated context through the VoiceRequest path. `_write_event()` invalidates the recent-event cache after its synchronous Writer call; `tick()` refreshes the cache before returning. A newly committed event can be selected for same-turn formatting rather than waiting for the 60-second cache TTL. PR #450 supplies route-level fixture evidence for metacognitive text reaching the mocked voice transport. This proves a prompt/transport edge, not model uptake or behavioural benefit.
 
 ### Interoception freshness boundary
 
 Stage-1 Interoception polls every 30 seconds and persists both a SenseEvent timestamp and a payload containing `last_created_at`. Stage-4 SelfModel reads only the payload, drops the SenseEvent timestamp, `last_created_at` and `beliefs_since_last_poll`, and formats belief counts without sample age. The SelfModel consumer does not consult scheduler freshness/error status. A stale last-known sample could therefore be presented without a freshness qualifier; no stale host sample was observed.
 
-**Disposition:** source-level continuity and lifecycle findings. No runtime fix or defect verdict is selected. The exact shutdown and stale-sample behaviours need isolated characterization before backlog classification.
+### Characterization follow-up
 
-**Next:** add focused tests for JSON snapshot signal ownership/final-write semantics and SelfModel sample-age visibility. Separately establish whether the per-fire temporal-witness scoring pass is intentionally manual or has another scheduler/caller. Preserve centralized shutdown ownership; do not choose a freshness threshold without evidence.
+Draft PR #478 adds a consumer-boundary assertion to the existing mocked-LLM Fountain integration test: the exact `fountain_events.id` must have one corresponding temporal-witness row, with the expected hot branch and a NULL retention tier. CI is pending; no pass is claimed. Characterize quiescent/voice-fallback no-snapshot behavior only if the governing contract requires those event classes to be captured. Do not broaden the policy by assumption.
+
+**Disposition:** source-level continuity and lifecycle findings. No runtime fix or defect verdict is selected. Continue with the exact capture-path characterization, snapshot signal/final-write tests and a controlled old-sample SelfModel test. Preserve centralized shutdown ownership; do not invent a freshness threshold.
 
 **Boundaries:** documentation/research only; no runtime, schema, flags, database, host state, frozen specification, roadmap or action authority changed. Phase 0 / Gate 0 remains.
+
