@@ -3250,3 +3250,14 @@ Research: `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.m
 - Existing tests cover beliefs/uncertainty history but not the attention field contract. Draft test-only PR #488 characterizes the real reader omission and detector behavior; exact-head workflow is pending. No runtime fix selected.
 
 This extends the causal-participation method: verify the required fields at the actual consumer boundary, not only in the producer or persisted record. No runtime, schema, cadence, flag, host, action-authority, frozen-specification, roadmap or Gate 0 change.
+
+
+## §118 — ProblemMemory is a raw-sentence lexical context retriever, not Sentence Code — 29 November 2026
+
+Source trace: `theory_x/stage7_sustained/problem_memory.py`, `gui/server.py`, `tests/test_problem_memory.py`, and the current `ToolCaller` route.
+
+The chat route calls `ProblemMemory.find_matching(prompt)`. It strips stopwords/punctuation and matches open problems with at least two shared content words across title and description. It preserves `list_open()` order (most recently touched first); the route injects only `matching[0]` via `format_for_prompt()`, which supplies title, description, plan and observations. This is lexical context retrieval, not a typed operation compiler. The module tests cover its overlap threshold and formatting; the inspected GUI tests do not assert the route injection.
+
+ToolCaller independently receives the original raw prompt for selection and argument construction. It does not receive ProblemMemory output, faculty blocks or assembled `belief_text`. Thus the sentence currently enters separate interpretation/context and capability-selection paths that converge in the response prompt, not in a verified common machine-operation representation. The canonical Sentence Code remains NOT LOCATED in the bounded source/document/issue searches; do not reconstruct it or substitute ProblemMemory, ThoughtPacket or the Mind Map.
+
+See `docs/nex manual.txt` Supplement 44 and `research/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md`. No runtime change or action-authority change.
