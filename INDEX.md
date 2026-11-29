@@ -3345,3 +3345,12 @@ This is a source-contract ambiguity: `CHAT_GAP_MIN_BELIEFS` counts rendered tier
 The expanded locator in `research/NEX_SENTENCE_CODE_CROSS_REPO_LOCATOR_SUPPLEMENT_2026-11-29.md` records the accessible-source search. NEX v5.0 history (533 branches, 6,710 commits, 0 tags), Sentience_5.5, NEX v4, the 147-item NEX research archive, Cent v1.3 and RDO did not surface the user's canonical Sentence Code. Their near-matches are not substitutes: raw-text LLM prompting, JSON directives, capability kwargs, commitment objects, opcode taxonomies and action-shaped dictionaries are different representations. Lex_v1.0 remains private/inaccessible and UNKNOWN.
 
 Conclusion remains **NOT LOCATED**, not “does not exist”. Do not reconstruct. The remaining owner pointer is the repository/path or archive name, ideally with one example sentence and its corresponding code. The Sentence-to-machine progress bar remains **20% (1/5)** because the canonical artifact and the typed-operation/approval/execution/verification chain are not yet established. PR #473's expanded locator exact-head CI `46251616355` passed: 3,082 passed, 7 skipped, 8 xfailed, 86 subtests. See manual Supplement 53.
+
+
+## §129 — Web-fetch source identity characterization (29 November 2026)
+
+PR #491 adds a real-route test that calls the real `ToolCaller` and `ToolRegistry._web_fetch`, with only the HTTP opener mocked. Two different allowlisted Reuters URLs return identical body text. The original user-message rows preserve their distinct URLs, but the model-facing tool-result blocks and durable `tool_execution` / `tool_prompt_injected` metadata are identical and contain no source URL or explicit argument/result binding. This is a source-to-result provenance gap, not complete erasure of the original sentence.
+
+Exact-head workflow `46298845968` on test-code commit `7143aa69aea7237771dbe37dc8f04196bef1499a` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The test-only source change adds no runtime, prompt, trace-schema, allowlist or policy change.
+
+This completes the third of the three ranked Phase 0 probes (PR #494 surprise coupling; PR #497 gap-gate text count; PR #491 web-fetch source identity). The related design decisions remain open. The Sentence-to-machine progress bar remains **20% (1/5)** because the canonical Sentence Code and the complete typed-operation/approval/execution/verification path remain unlocated/unestablished. See manual Supplement 54 and PR #491.
