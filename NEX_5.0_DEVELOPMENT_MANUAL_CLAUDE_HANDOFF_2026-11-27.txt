@@ -3026,20 +3026,22 @@ No runtime, schema, flag, database, host state, frozen S-01–S-25/M1.8, Master 
 
 ---
 
-## §103 — Scheduled WorldConsolidator can re-corroborate an unchanged candidate pool (29 November 2026)
+## §103 — Scheduled WorldConsolidator can re-corroborate and promote an unchanged candidate pool (29 November 2026)
 
 **Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §8.
 
-The armed WorldConsolidator candidate query selects recent Tier-7 beliefs by `created_at DESC LIMIT 120`, filters up to 60 world-content candidates, then rebuilds semantic clusters. The query has no created-at lower bound, source-event cursor, last-corroborated timestamp, per-pass watermark or corroboration-progress predicate. Each 30-minute run can therefore select the same records again while they remain Tier 7 and in the selected window.
+The armed WorldConsolidator query selects recent Tier-7 beliefs by `created_at DESC LIMIT 120`, filters up to 60 world-content candidates, then rebuilds semantic clusters. It has no created-at lower bound, source-event cursor, per-pass watermark, last-corroborated timestamp or corroboration-progress predicate. Every 30-minute run can therefore select the same Tier-7 records again while they remain in the candidate window.
 
-The code calls `BeliefPromoter.corroborate()` for eligible members of each qualifying cluster. `_MAX_PROMOTE_PER_RUN=3` increments only after a successful promotion, so it is a successful-promotion cap, not a cap on corroboration calls.
+The code calls `BeliefPromoter.corroborate()` for eligible members of each cluster. `_MAX_PROMOTE_PER_RUN=3` increments only after a successful promotion, so it is a successful-promotion cap, not a cap on corroboration calls.
 
-Draft PR #486 adds a deterministic fixture with three fixed Tier-7 candidates and deterministic embedding/cosine seams. Two consecutive armed passes over the same unchanged candidate pool each form one cluster and call the recording promoter in the order `101, 102, 103`; total calls are `101, 102, 103, 101, 102, 103`. The candidate query is identical across passes and contains no new-case/last-corroborated watermark. The fixture does not use or update a production DB. Exact-head CI for the latest PR #486 head was pending at the time of this update.
+Draft PR #486's latest fixture uses five fixed Tier-7 records, deterministic embedding/similarity seams, the real `WorldConsolidator` and the real `BeliefPromoter` over an isolated in-memory SQLite database. Across three armed passes over the exact same five records:
+- pass 1 calls the promoter for all five; all counters become 1;
+- pass 2 reselects the same five and calls again; all counters become 2;
+- pass 3 reselects the same five; three reach the Tier-7 threshold of 3 and promote to Tier 6, then processing stops at three successful promotions. The remaining two stay Tier 7 with count 2.
 
-Existing World Model tests independently establish that three real Tier-7 corroboration calls can promote a belief to Tier 6. In combination, this shows a conditional possibility: repeated unchanged scheduled cluster passes could contribute multiple counter increments to a belief without a new sensory row entering the cluster. Whether the semantic re-clustering of persistent members is itself intended as renewed convergence, or whether only genuinely new independent cases should count, remains UNKNOWN.
+The fixture observes 13 real promoter calls (5 + 5 + 3) and verifies the candidate SQL is identical across passes, with no new-case/last-corroborated watermark. It uses a deterministic embedding seam and test-local database wrappers; it does not access or update production NEX data, nor does it establish that this exact cluster exists live. Exact-head CI for the latest PR #486 commit was pending at this documentation update.
 
-**Disposition:** evidence-contract ambiguity, not yet a defect verdict. The tracked keepalive launcher sets `NEX5_WORLD_CONSOLIDATE=1` (§102), but current live-process activation and stable-cluster frequency remain UNKNOWN. Do not add a cursor, watermark, deduplication, counter reset or activation change without locating the governing contract. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
-
+**Interpretation:** the scheduled code can conditionally promote beliefs through repeated processing of an unchanged semantic cluster, without a new sense row entering that cluster. Whether semantic re-clustering is intended to count as renewed convergence every 30 minutes, or whether only genuinely new independent cases should count, remains UNKNOWN. Do not add a cursor, watermark, deduplication, counter reset or other policy change without locating the governing contract. The tracked launcher requests armed mode (§102), but current live process state and stable-cluster frequency remain UNKNOWN. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
 
 ---
 
