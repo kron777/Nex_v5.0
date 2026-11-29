@@ -1,0 +1,39 @@
+# Surprise-to-belief topic coupling — Phase 0 characterization
+
+**Source snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026).  
+**Purpose:** test whether a recent prediction error about one topic can alter the confidence assigned to a new belief about an unrelated topic.  
+**Scope:** isolated test and source note only. No runtime code, flags, thresholds, prompts, schemas, live DB, host state or authority changed.
+
+## Source path
+
+1. `PredictiveSubstrate` persists prediction outcomes to `dynamic.db:surprise_events`, including the prediction type, score, flag, predicted content and actual content (`theory_x/stage_prediction/predictive_substrate.py:518-543`; table created in `substrate/init_db.py:455-468`).
+2. `FountainCrystallizer.crystallize(thought, ...)` passes its quality and optional coherence gates, then—when `NEX5_SURPRISE_WEIGHT` is `1` (default)—calls `confidence_for_fire()` without passing the thought, topic or prediction identity (`theory_x/stage6_fountain/crystallizer.py:490-495)).
+3. `confidence_for_fire()` selects the latest surprise row from the preceding 60 seconds, ordered by `triggered_at DESC LIMIT 1` (`theory_x/stage_prediction/surprise_weighting.py:37-55`). The inspected query has no predicate for `surprise_flag`, `prediction_type`, or topical correspondence.
+4. The selected score is converted to `0.70 + 0.22 * clamp(score, 0, 1)`, capped at 0.92, and that confidence is written on the new tier-6 belief (`surprise_weighting.py:59-65`; `crystallizer.py:519-543`).
+
+The call boundary therefore receives no source/target topic data for matching. This is more than a temporal coincidence in a prose description: the live crystallizer calls a global latest-row helper that cannot distinguish the new thought's subject.
+
+## Characterization
+
+`tests/test_surprise_topic_coupling_characterization.py` uses two isolated temporary data directories:
+
+- **Baseline:** no `surprise_events` row; crystallize the same valid thought Y through the real `FountainCrystallizer.crystallize()`.
+- **Unrelated surprise:** insert a recent unflagged row whose predicted/actual content concern harbour water and a volcanic ash plume (topic X), then crystallize the identical thought Y through the same real crystallizer.
+
+The test reads the persisted belief rows and asserts that:
+- both crystallizations store the same topic-Y text as `source='fountain_insight'`;
+- no-surprise confidence is 0.70;
+- the recent topic-X surprise raises topic-Y confidence to 0.70 + 0.22 × 0.9 = 0.898.
+
+This test demonstrates the observed global latest-row coupling for the pinned source snapshot. It does not establish whether the behaviour is intended, whether prediction metadata is sufficiently reliable for semantic matching, whether the same event is used in production at a material frequency, or whether the confidence change alters behaviour. The earlier #491 test separately characterizes how `surprise_flag` affects crystallizer confidence and AffectState arousal; this test isolates topic relevance at the real belief-write boundary.
+
+## Contract questions
+
+- Is the surprise score intended as a global novelty/intensity signal, deliberately independent of topic?
+- Or should the confidence effect require a stable relationship between the prediction target and the new thought?
+- If a relationship is required, what is the authoritative identity/topic representation—prediction ID, belief ID, branch, tags, embedding, or another existing contract?
+- Should unflagged surprise rows influence crystallization, as the current source query permits?
+
+Do not implement topical filtering, change the lookback, alter the score curve, or introduce correlation IDs on this evidence alone. First locate the governing signal contract and confirm it against the frozen authority.
+
+**Evidence classification:** source-confirmed call path + isolated real-crystallizer test, exact-head CI pending. Host activation, production occurrence, intended policy and behavioural effect remain UNKNOWN. Phase 0 / Gate 0 only.
