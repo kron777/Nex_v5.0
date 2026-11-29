@@ -1311,7 +1311,7 @@ COALESCE(last_referenced_at, created_at): Tier 6 gets a 30-day window,
 Tier 7 keeps the 48-hour window. Both windows measure from the same
 created_at fallback; demotion does not reset the age clock. Once a row is
 older than 30 days it already exceeds the Tier-7 48-hour cutoff, so two
-successive hourly passes can move it Tier 6 → Tier 7 → Tier 8 without
+successive hourly passes can move it Tier 6 → Tier 7 without
 waiting another 48 hours after the first demotion.
 
 Fountain's direct downtime prompt query filters only source='self_downtime'
@@ -1326,9 +1326,9 @@ ordinary eligibility may be intentional. The governing lifetime and
 eligibility contract has not been located.
 
 PR #483 adds a temporary-fixture test that creates a real Tier-6 downtime
-belief, runs two real decay passes to Tier 8 with NEX5_TIER_CLIMB=1, pauses
+belief, runs one real decay pass to Tier 7 with NEX5_TIER_CLIMB=1, pauses
 the row, then asserts the real Fountain prompt still includes it.
-Latest head 3cafcd2f7914b7b163b35f66dd55591b7edc7a83; CI pending.
+Latest head 874de1564abb458e0491274b13eae6e329f8b73b; exact-head CI pending.
 No live stale prompt has been observed.
 
 Next: verify PR #483 CI and look for an approved exemption contract.
