@@ -1771,3 +1771,41 @@ not a defect verdict. Runtime thresholds are source truth, not evidence of
 current approved intent. Do not change counter semantics or substitute an
 event-flag model without the controlling document/explicit authority.
 Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 31 — 29 NOVEMBER 2026
+CORROBORATION HISTORY DOES NOT RETAIN SOURCE/CASE ATTRIBUTION
+======================================================================
+
+See INDEX.md §105 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §10
+
+The beliefs schema stores corroboration_count, last_referenced_at and
+promotion_log. A non-promoting BeliefPromoter.corroborate() call only
+increments the scalar and refreshes last_referenced_at. It does not store
+the caller/pathway, source, branch, sense-event ID, WorldConsolidator pass
+ID or case identity.
+
+On promotion, the promotion_log entry stores only:
+event='corroboration', from, to and ts.
+It does not record which calls/pathways contributed to the threshold.
+The Stage-2 pipeline event log is separate and no event reference is
+passed to the promoter. WorldConsolidator calls are not tied to a
+sense-event row. A supports edge links peer beliefs; it does not audit
+each corroboration call.
+
+The latest PR #486 fixture uses the real BeliefPromoter over an isolated
+in-memory SQLite DB and asserts that three Tier-7 promotions produce only
+the generic four-field promotion_log event, without source/pathway/case
+attribution. No production history was read or changed.
+
+Consequence: the persisted belief cannot explain whether its counter
+came from distinct sensory cases, multiple branches of one event,
+repeated processing of an unchanged semantic cluster, or a mixture.
+This is a provenance/observability limitation, not yet a defect verdict;
+the approved contract may intentionally use a scalar signal.
+
+Do not add attribution tables, source fields or event IDs without
+authority. First establish the intended unit of corroboration from
+current approved documents; if not located, preserve UNKNOWN.
+Phase 0 / Gate 0.
