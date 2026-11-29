@@ -564,3 +564,15 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Risk:** following a weight-version change/re-backfill, multiple recent score rows for a single source event could count multiple times in the rut denominator. This could bias the <=5% test. Current runtime contents were not inspected; no evidence that a duplicate exists or has caused a false rut notice. The /api/decoder/recent display path explicitly retains the newest row per fountain event, unlike the rut query.
 
 **Disposition:** OPEN characterization question. Use fixtures with two weight versions for one event and compare per-row versus per-event rates; decide the intended denominator before changing query semantics. No database or scoring changes; Phase 0/Gate 0 unchanged.
+
+### G-99 — Rut window uses scoring timestamp for backfilled historical fountain events (OPEN / temporal-attribution risk)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/genius/tagger.py::_DEFAULT_BACKFILL_HOURS, start_loop(), tick(), _backfill(), _write_tag(); theory_x/stage_self_narrative/self_narrative.py::_maybe_notice_rut().
+
+**Observed source path:** default first backfill covers 14 days. start_loop() performs an immediate first tick; tick() calls _backfill() once. _backfill() selects fountain events using their original ts but invokes _write_tag(..., ts_now) for each selected event. The stored tagged_at is therefore the current scoring timestamp for every row in that batch.
+
+**Consumer mismatch:** _maybe_notice_rut() reads rows from the last 5,400 seconds using tagged_at, not the original fountain_events.ts. A recent backfill can therefore make historical events from a much wider source-time window appear in the rut detector's 90-minute sample. This may cause a rate to represent newly scored historical data rather than recent thought production.
+
+**Evidence boundary:** source-level temporal behavior verified. No live database, startup run, backfill output or rut notice observed. The intended clock is UNKNOWN: this may be intended as a recent-scoring-quality measure, but the resulting text describes recent thinking. No test executed.
+
+**Disposition:** OPEN characterization / contract question. Establish whether the rut threshold is about source-event time or score-evaluation time. Build fixtures spanning old fountain ts values but one common tagged_at, then compare expected windows. Do not change timestamps or query semantics until the intended time basis is approved. Phase 0/Gate 0 unchanged.
