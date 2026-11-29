@@ -888,3 +888,29 @@ record its schema/version, producer, serializer, consumers and tests before
 evaluating any connection to ToolCaller. No runtime changes, test changes,
 flag changes, host observations or action-authority changes; Phase 0/Gate 0
 remains in force.
+
+======================================================================
+RESEARCH SUPPLEMENT 10 — 29 NOVEMBER 2026
+REF V1.1.1 IS NOT SENTENCE CODE
+======================================================================
+
+See INDEX.md §84 and:
+research/NEX_REF_V1_1_1_NEAR_MATCH_COMPARISON_2026-11-29.md
+
+ReF v1.1.1 is a bounded, non-agentic conversational pipeline:
+raw text -> normalization -> conversational-role classification ->
+salience/confidence -> response constraints -> identity enforcement ->
+local LLM -> output meta-boundary.
+
+Its response-control dictionary (role, confidence, semantic budget,
+speculation permission) shapes the answer. The LLM bridge creates a
+system/user payload, and the governor/meta-boundary checks response
+admissibility. The inspected repository has no typed operation request,
+capability registry, approval receipt, executor or independent verifier.
+
+This is useful comparative design, but the dictionary answers how to
+compose a conversational response, not what machine operation a human
+sentence requests. Do not repurpose it as NEX Sentence Code.
+
+Canonical Sentence Code remains NOT YET LOCATED. No runtime, tests, flags,
+host or action authority changed; Phase 0/Gate 0 remains.
