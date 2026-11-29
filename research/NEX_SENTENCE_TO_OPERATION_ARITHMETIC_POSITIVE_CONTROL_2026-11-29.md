@@ -87,3 +87,18 @@ The new #500 positive control, by contrast, omits the register; the current rout
 **Combined interpretation:** the sentence-to-capability operation can execute independently of whether the chat route later delivers its result. The gate runs after capability execution and evaluates the rendered belief-context string, not a typed "successful tool evidence" field. A successful pure operation can therefore be carried into the prompt on the default Philosophical path, yet suppressed from the response on an explicit Technical path with insufficient graph matches. The original capability execution is still observable in the registry during the latter case, even though the HTTP response returns tool_used=null.
 
 This is a demonstrated execution/delivery split under controlled tests. Whether a successful capability result should count as sufficient evidence for the response gate is a policy decision; no fix is selected. Do not silently increase the belief count, weaken the gate, re-run the operation or add a generic trust rule. An approved design would need to distinguish actual graph beliefs from validated capability results as different evidence classes, with their own provenance and trust semantics.
+
+
+## Execution can precede delivery and durable chat attribution
+
+The current chat route executes a selected capability before applying the graph-gap gate. PR #459's isolated route test, `tests/test_gui.py::test_successful_tool_result_does_not_satisfy_technical_chat_gap_gate`, exercises a Technical-register arithmetic request with no matching beliefs:
+
+- `ToolRegistry.execute("python_exec")` runs once and successfully returns `391` for `17 * 23`.
+- The formatted result is appended to `belief_text`, but it contains no `- [Tier` marker; the later gate refuses the response before the VoiceClient is called.
+- The early refusal path persists the assistant refusal with `tool_used=NULL` and returns JSON with `tool_used: null`, despite the successful registry execution.
+
+Exact-head workflow `46186063413` on `db4a22d0078844992829613dbb9a4a90eb4a51e9` passed: 3,078 passed, 7 skipped, 86 subtests; the disposable sandbox and baseline passed.
+
+The source explains the attribution loss on this early path. The normal end-of-turn storage path assigns `messages.tool_used` from a successful `tool_result`, but the earlier gap-refusal branch explicitly inserts `tool_used=None` and returns before that normal storage path. `ToolRegistry.execute()` emits an `errors.record(..., level="INFO")` message containing a truncated argument, not the result/success contract; `errors.py::_to_disk()` accepts only WARNING/ERROR/CRITICAL, so INFO is not part of the rotating durable log. The optional influence trace could record a tool execution when enabled, but `NEX5_TRACE_OVERLAY` is default-off. Do not claim there is absolutely no trace in every environment; under the inspected default path, the route's conversation record does not identify the successful tool attempt.
+
+**Combined interpretation:** NEX can translate and execute a narrow arithmetic sentence, but execution, delivery and durable attribution are separate boundaries. The default Philosophical route can carry the result to the model prompt because it bypasses the gap gate; an explicit Technical route can execute the same kind of pure operation and then suppress its delivery and ordinary chat-level tool attribution. This is a route/evidence policy mismatch candidate, not a selected defect: whether a successful capability result should satisfy the response grounding condition remains a founder-level contract question. Do not weaken the graph gate, inflate belief counts, replay operations or create a second execution ledger based on this observation.
