@@ -1294,3 +1294,40 @@ This is cross-consumer coupling, not automatically a defect. Do not add
 a new timestamp column or change resumption policy without full fan-out
 audit, migration/recovery design and explicit authority. Phase 0/Gate 0
 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 19 — 29 NOVEMBER 2026
+DOWNTIME PROMPT CAN OUTLIVE ORDINARY BELIEF ELIGIBILITY
+======================================================================
+
+See INDEX.md §93 and:
+research/NEX_DOWNTIME_PROMPT_LIFECYCLE_FILTER_GAP_2026-11-29.md
+
+The boot recorder inserts self_downtime as Tier 6, confidence 0.35,
+unlocked, with last_referenced_at left NULL. The tracked launcher sets
+NEX5_TIER_CLIMB=1. Stage-3's hourly decay path uses
+COALESCE(last_referenced_at, created_at): Tier 6 gets a 30-day window,
+Tier 7 keeps the 48-hour window. If unreferenced, separate passes can
+move the row Tier 6 → Tier 7 → Tier 8.
+
+Fountain's direct downtime prompt query filters only source='self_downtime'
+and orders by created_at DESC. It has no age, tier<8, paused=0, retired
+marker or last-reference predicate. The prompt consumer does not mark the
+row used or update last_referenced_at. A Tier-8 or paused record can
+therefore remain in the prompt while it is still the newest downtime row.
+
+This is not yet a defect verdict. The source comment calls the block a
+standing self-description continuous across the gap, so exemption from
+ordinary eligibility may be intentional. The governing lifetime and
+eligibility contract has not been located.
+
+PR #483 adds a temporary-fixture test that creates a real Tier-6 downtime
+belief, runs two real decay passes to Tier 8 with NEX5_TIER_CLIMB=1, pauses
+the row, then asserts the real Fountain prompt still includes it.
+Latest head 3cafcd2f7914b7b163b35f66dd55591b7edc7a83; CI pending.
+No live stale prompt has been observed.
+
+Next: verify PR #483 CI and look for an approved exemption contract.
+Do not add expiry, acknowledgement, unpause or tier restoration without
+authority. Phase 0 / Gate 0 remains.
