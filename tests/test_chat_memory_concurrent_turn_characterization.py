@@ -68,24 +68,21 @@ class TestConcurrentChatHistory(_ChatMemBase):
                 session["chat_session_id"] = "S-HTTP-CONCURRENT"
 
         a_waiting_for_history = threading.Event()
-        b_user_row_committed = threading.Event()
+        b_history_has_been_read = threading.Event()
         original_history = server_module._recent_dialogue
-        conversation_writer = self.writers["conversations"]
-        original_write = conversation_writer.write
 
-        def hold_a_until_b_is_persisted(readers, session_id, current_prompt="", limit=3):
+        def order_history_reads(readers, session_id, current_prompt="", limit=3):
             if current_prompt == "request A":
                 a_waiting_for_history.set()
-                if not b_user_row_committed.wait(timeout=10):
-                    raise AssertionError("request B user row was not committed")
-            return original_history(readers, session_id, current_prompt, limit)
+                if not b_history_has_been_read.wait(timeout=10):
+                    raise AssertionError("request B did not finish its history read")
+                return original_history(readers, session_id, current_prompt, limit)
 
-        def observe_user_insert(sql, params=()):
-            result = original_write(sql, params)
-            if ("INSERT INTO messages" in sql
-                    and len(params) > 1
-                    and params[1] == "request B"):
-                b_user_row_committed.set()
+            result = original_history(readers, session_id, current_prompt, limit)
+            if current_prompt == "request B":
+                # B has read history while its own user row is the tail, so B
+                # correctly drops its current prompt before A resumes.
+                b_history_has_been_read.set()
             return result
 
         responses = {}
@@ -104,8 +101,7 @@ class TestConcurrentChatHistory(_ChatMemBase):
             target=post_turn, args=("B", client_b, "request B"), daemon=True,
         )
 
-        with patch.object(conversation_writer, "write", side_effect=observe_user_insert), \
-             patch.object(server_module, "_recent_dialogue", side_effect=hold_a_until_b_is_persisted):
+        with patch.object(server_module, "_recent_dialogue", side_effect=order_history_reads):
             thread_a.start()
             self.assertTrue(
                 a_waiting_for_history.wait(timeout=10),
@@ -134,12 +130,12 @@ class TestConcurrentChatHistory(_ChatMemBase):
         a_prompt = user_prompt_for("request A")
         b_prompt = user_prompt_for("request B")
 
-        # Once B is committed, A's current row is no longer the final row.
-        # The helper therefore treats both A and later B as prior conversation.
+        # A is still the current request but is no longer the final database row.
+        # The current helper therefore places A and later request B into A's history.
         self.assertIn("Jon: request A", a_prompt)
         self.assertIn("Jon: request B", a_prompt)
 
-        # B is the final row during its own history read and is removed correctly.
+        # B assembled its own history before A resumed and correctly excluded B.
         self.assertIn("Jon: request A", b_prompt)
         self.assertNotIn("Jon: request B", b_prompt)
 
