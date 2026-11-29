@@ -52,3 +52,8 @@ This is a deterministic failure-path property, not a claim of an observed produc
 **Next:** verify PR #484 exact-head CI; if the test passes, document the fallback boundary. No runtime remediation is selected.
 
 **Boundaries:** source study and test-only characterization; no runtime, schema, flags, data, host state, frozen specification, Master Roadmap, Gate 0 or Phase 1 authority changed.
+
+
+## Exact-head fixture result — PR #484 (29 November 2026)
+
+Workflow `46263365709` passed at head `4c0e1f826657db0783b8fc110f655bde4c72e65e`: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests. Baseline gate passed. Mind Map check: 30 nodes, 0 unverified, 12 dark, 2 blocked. The result validates the injected Writer-failure/marker-consumption fixture only; it does not establish that a live host has encountered this failure.
