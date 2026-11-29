@@ -539,3 +539,16 @@ Fountain Global Workspace is default-on (`NEX5_GLOBAL_WORKSPACE` default `1`), r
 Empty case: if there are no observations in a verified prediction window, PredictiveSubstrate writes score 1.0 with actual_content NULL; flags derive surprise=1 and big_surprise=1. Global Workspace excludes this only under NEX5_GW_SURPRISE_NONEMPTY=1 (default OFF); otherwise the empty candidate can win at salience 1.0 and render an empty quote. `tests/test_gw_surprise_nonempty.py` explicitly asserts wins when OFF and is skipped when ON. `confidence_for_fire()` likewise admits the empty event, while `life.surprise_loop.surprise_tick()` explicitly rejects rows with NULL/empty actual or predicted content. The life helper was not found in run.py startup wiring, so activation is not established.
 
 G-106 records a default eligibility mismatch among surprise consumers. Source/test-code inspection only; no tests run or runtime flag/event state observed. Phase 0/Gate 0 unchanged.
+
+## 38. DriveEmergence shared-instance consumer fan-out (29 November 2026)
+
+run.py constructs one DriveEmergence object and passes it to VoiceEngine, PredictiveSubstrate, SelfMindView and FountainGenerator; gui/server AppState receives it for direct chat prompt rendering.
+
+Consumer contracts:
+- VoiceEngine adds cosine similarity against `drive_topic_embedding()` at weight 0.10 during candidate ranking.
+- PredictiveSubstrate adds drive embedding at weight 0.10 to internal prediction centroid (belief 0.60; problem 0.30 if present), using latest ten beliefs without tier/paused predicates.
+- Fountain passes drive text to Global Workspace arbitration (default enabled) and separately appends a direct drive line to normal focus_block. If Drive wins, it may be represented in both workspace framing and direct line in DRIFT mode; wide-mode rendering excludes both lines from `_wide_fac`.
+- Chat directly appends drive format text to belief_text. SelfMindView.current_summary() is a second, live read of drive state and can describe the same topic in the current cognitive state block.
+- SelfMindView snapshot content also includes the current drive theme before tag generation/persistence.
+
+This is multi-consumer state propagation, not a single common gate. It can reinforce a topic across ranking, prediction, prompt framing and descriptive self-state; source wiring proves the opportunities, not actual model attention or behavioural effect. Each consumer must retain its own evidence and gating. No code/test/runtime changes.
