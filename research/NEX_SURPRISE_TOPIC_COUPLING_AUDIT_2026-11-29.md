@@ -72,3 +72,14 @@ The retrieval result has a source-reachable user-facing consumer:
 - The INSIDE voice-prompt builder places `belief_text` under “Your interior right now” in the `voice_prompt` sent to `state.voice.speak(VoiceRequest(...))`.
 
 Thus the source path is: surprise event → confidence assignment at T6 belief insertion → confidence-weighted retrieval ranking → membrane formatting → chat prompt assembly. The new test verifies the first three stages in temporary DBs; this source trace verifies the subsequent production call chain. There is **not yet one integrated test** that injects a surprise, makes an actual `/api/chat` request and asserts the selected belief in the captured `VoiceRequest`. No claim is made about a live host turn or LLM uptake.
+
+## Evidence identity at the surprise → belief boundary
+
+The producer preserves a richer evidence identity than the weighting consumer carries forward:
+
+- `surprise_events` stores `id`, `prediction_id`, `prediction_type`, `surprise_score`, `surprise_flag`, `big_surprise`, `predicted_content`, `actual_content` and `tags` (`substrate/init_db.py`, Phase-35 schema).
+- `confidence_for_fire()` selects only `surprise_score`, `surprise_flag` and `big_surprise`; it does not select the event ID, prediction ID/type or content. It returns only `(confidence, surprise_score)`.
+- `FountainCrystallizer.crystallize()` assigns the returned score to `_surp`, but a full-file source scan finds no subsequent read of `_surp`. The final `beliefs` INSERT persists `_conf` only. Its trace writer-delta metadata records tier, confidence and source; the trace parents are the preceding quality/coherence-gate records, not a reference to the surprise row.
+- `fountain_crystallizations` links `fountain_event_id` to `belief_id` and records `ts`/`content`; its current schema has no `surprise_event_id` or `prediction_id` field.
+
+**Disposition:** the explicit prediction/surprise identity is not carried through this inspected confidence-weighting edge into the new belief/crystallization record. A temporal reconstruction may be possible from timestamps and the 60-second window, but it is not a stable event-to-belief join, and same-tick timestamp ties further weaken that reconstruction. This is a source-confirmed lineage gap, not evidence of an incorrect confidence value or a live behavioural defect. The current task does not select a repair, add columns, or create another store. Before proposing any lineage extension, inspect whether the existing Fountain event/influence-trace substrate can carry a causal reference under the approved contract.
