@@ -773,3 +773,35 @@ faculty interpretation and prompt composition as separate layers.
 The thirteen slots are not the canonical Sentence Code and do not form
 a typed operation representation. No runtime, prompt budget, flags or map
 changed; no behavioural experiment was performed.
+
+======================================================================
+RESEARCH SUPPLEMENT 7 — 29 NOVEMBER 2026
+SELF-PRESENT W3 INPUT-CONTRACT GAP
+======================================================================
+
+See INDEX.md §81 and:
+research/NEX_SELF_PRESENT_ADAPTER_SALIENCE_CONTRACT_2026-11-29.md
+
+The original SENTIENCE_PROGRAM.md Phase A asks for candidate blocks with
+salience and says the arbiter must prefer a relevant block over a merely
+recent one. W3's originating commit 8db5940698b0eaedd2209038d2cb45dc3c052b05
+describes carrying the candidate salience vector across turns; its
+falsifier requires the winner to change when the vector changes.
+
+The pure self_present.evolve() algorithm is tested with deliberately
+changing synthetic dictionaries. But gui/server.py::_assemble_chat_blocks()
+builds the raw vector from fixed _CHAT_BLOCK_SALIENCE constants for all
+thirteen kinds on every turn. It does not use actual faculty activation,
+current relevance, output strength or why a block is silent. The vector
+is persisted even for empty-text kinds; the selector later filters empty
+text for display. Once the stored vector matches the constants, the blend
+has a fixed point. No changing winner can be carried when no changing
+per-turn input is supplied.
+
+This is a design-to-adapter input-contract gap, not a demonstrated live
+behavioural defect. Both flags are default-off in source; live host values
+are UNKNOWN. Do not arm flags, alter priority weights or invent a raw
+salience metric. First establish whether W3 intended fixed priority or a
+dynamic current-turn signal. If fixed, correct the capability description;
+if dynamic, locate/define the authoritative producer before wiring.
+No runtime or test changes; Phase 0/Gate 0 remains.
