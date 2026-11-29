@@ -613,5 +613,64 @@ class TestValueDriftFormatForPrompt(unittest.TestCase):
         self.assertIn("deepest beliefs", result)
 
 
+# ── 11. unchanged qualifying history is written again on the next tick ───────
+
+class TestRepeatedUncertaintyDriftWrites(unittest.TestCase):
+    """Characterize Phase-40 event cadence when the source history is unchanged."""
+
+    def setUp(self):
+        self.writers, self.readers, self.tmp = _make_env()
+        smv = MagicMock()
+        # The same qualifying uncertainty history is returned on every tick.
+        smv.aspect_history.return_value = _uncertainty_rows([3, 3, 3, 3, 3])
+        self.mc = _make_mc(self.writers, self.readers, smv=smv)
+
+    def tearDown(self):
+        _cleanup(self.writers, self.tmp)
+
+    def test_unchanged_history_writes_same_drift_again_on_each_tick(self):
+        with unittest.mock.patch.dict(os.environ, {
+            "NEX5_METACOG_DIGEST": "0",
+            "NEX5_METACOG_PATTERN": "0",
+        }):
+            self.mc.tick()
+            self.mc.tick()
+
+        rows = self.readers["conversations"].read(
+            "SELECT event_type, description FROM meta_cognition_events "
+            "WHERE event_type='uncertainty_stagnation' "
+            "ORDER BY created_at ASC"
+        )
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["description"], rows[1]["description"])
+
+    def test_repeated_drift_rows_fill_recent_three_and_displace_older_type(self):
+        # A distinct unresolved observation is older than the repeated condition.
+        self.mc._write_event({
+            "event_type": "topic_diversity_collapse",
+            "description": "Older distinct observation",
+            "severity": 0.4,
+            "source": "fixture",
+        }, time.time() - 60)
+
+        with unittest.mock.patch.dict(os.environ, {
+            "NEX5_METACOG_DIGEST": "0",
+            "NEX5_METACOG_PATTERN": "0",
+        }):
+            for _ in range(4):
+                self.mc.tick()
+
+        recent = self.mc.get_recent(limit=3)
+        self.assertEqual(len(recent), 3)
+        self.assertEqual(
+            [row["event_type"] for row in recent],
+            ["uncertainty_stagnation"] * 3,
+        )
+        self.assertEqual(
+            self.mc.format_for_prompt(),
+            "Self-observation: open problems are holding or growing — no resolution lately.",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
