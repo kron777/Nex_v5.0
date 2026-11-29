@@ -3349,7 +3349,7 @@ Conclusion remains **NOT LOCATED**, not “does not exist”. Do not reconstruct
 
 ## §129 — Web-fetch source identity characterization (29 November 2026)
 
-PR #491 adds a real-route test that calls the real `ToolCaller` and `ToolRegistry._web_fetch`, with only the HTTP opener mocked. Two different allowlisted Reuters URLs return identical body text. The original user-message rows preserve their distinct URLs, but the model-facing tool-result blocks and durable `tool_execution` / `tool_prompt_injected` metadata are identical and contain no source URL or explicit argument/result binding. This is a source-to-result provenance gap, not complete erasure of the original sentence.
+PR #491 adds a real-route test that calls the real `ToolCaller` and `ToolRegistry._web_fetch`, with only the HTTP opener mocked. Two different allowlisted Reuters URLs return identical body text. The input-level causal graph exists: `input_arrival` stores a digest/length for the full prompt; both the user-message writer-delta and `tool_execution` point to that event; `tool_prompt_injected` points to execution. The original user rows preserve the URLs. The narrower gap is argument-level: the exact extracted URL and fetched body are not separately bound by argument/result digests or source metadata. Different URLs returning the same body produce identical result blocks and tool-event metadata. This is not absence of input-to-execution lineage.
 
 Exact-head workflow `46298845968` on test-code commit `7143aa69aea7237771dbe37dc8f04196bef1499a` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The test-only source change adds no runtime, prompt, trace-schema, allowlist or policy change.
 
