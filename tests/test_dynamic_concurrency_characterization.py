@@ -354,7 +354,7 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
     assert set(hook_events[0]) == {
         "sensation_source", "branch_id", "magnitude", "valence"
     }, "the callback carries source/branch metadata, not payload or stream"
-    assert "neural" not in " ".join(hook_events[0].keys())
+    assert "neural" not in repr(hook_events[0]), "original payload content must not leak into this hook event"
     assert "attendance_succeeded" not in hook_events[0]
     assert stage3_reads, "the real Stage-3 hook did not receive the F event"
     assert promoter.corroborated == [73], (
