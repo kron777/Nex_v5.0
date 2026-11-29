@@ -2238,3 +2238,50 @@ This is a source-derived concurrency/consistency question, not a reproduced defe
 Do not interpret the absence of a lock as permission to add one. This is a research obligation discovered by tracing the actual shared object across worker owners and downstream consumers.
 
 **Boundaries:** no runtime code, thread model, feature flag, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 or host state changed.
+
+
+---
+
+## 74. Current chat sentence-to-tool path and the operation-authority gap (29 November 2026)
+
+**Source snapshot:** main at `85388b87f671f384c8afeafdad2f726efeea9ebb`. Paths inspected: `gui/server.py`, `theory_x/stage_capability/tool_caller.py`, `theory_x/stage_capability/tools.py`, `tests/test_tools.py`, `tests/test_gui.py`, and `theory_x/stage_gate/coherence_gate.py`.
+
+### The existing live source path
+
+1. `create_default_state(with_tools=True)` is the default; it instantiates `ToolRegistry` and `ToolCaller` when tools are enabled.
+2. The public `POST /api/chat` route receives the human sentence. After the chat context is assembled, the route calls `ToolCaller.should_use_tool(prompt)`.
+3. If a supported pattern matches, `build_tool_kwargs()` creates the tool-specific arguments and the route calls `ToolRegistry.execute()` directly, without a separate user-confirmation or action-approval step.
+4. On success, `build_tool_prompt()` formats the result and appends it to `belief_text`; the later voice prompt includes that context. The route also records tool-execution and prompt-injection trace events when the trace overlay is enabled.
+5. `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` exercises this route with `calculate 15 * 37`, checks `tool_used == "python_exec"`, and verifies `Result: 555` appears in the captured voice request. `tests/test_tools.py` covers the selector, registry and rejection boundaries.
+
+This is a real sentence-triggered capability path through a GUI route into a tool result and then into the model's response context. It is stronger than a disconnected helper function. It is still a narrow, heuristic selector, not a general sentence compiler.
+
+### What the current capabilities actually do
+
+- `python_exec` is a historical tool name, not arbitrary Python execution. The sentence extractor accepts a narrow numeric expression after recognised prefixes, enforces character and AST-node limits, and emits an explicit arithmetic expression. The registry interprets an AST allowlist in-process; it does not use `exec`, `eval`, `compile` or a subprocess. Natural-language input is not a fallback source-code argument.
+- `beliefs_query` performs a bounded retrieval from NEX's own belief store; it does not mutate beliefs.
+- `web_fetch` requires an explicit URL or supported CoinGecko symbol/price pattern. The registry restricts HTTP(S), rejects embedded credentials and unapproved domains, disables redirects, applies a timeout and limits fetched text. This is retrieval, not a general web search or an arbitrary network-action interface.
+- The selector uses explicit regular-expression/prefix patterns. It does not consume the existing Mind Aspect outputs or a typed Sentence Code representation in this call path.
+
+### Boundaries that must not be conflated
+
+- The chat route performs the supported tool call automatically when a heuristic matches. That is currently bounded to arithmetic and retrieval capabilities; it is not evidence that arbitrary actions are safe to auto-execute.
+- There is no general typed operation envelope with a stable operation ID, schema/version, provenance chain, preconditions, side-effect class, idempotency contract or result-verification contract.
+- No separate approval authority is consulted by this tool path. The Stage Gate's `ThoughtPacket` ACCEPT/REJECT/HOLD/RESHAPE logic governs thought/substrate handling; it is not a capability or action-approval gate. Its documented fail-open ACCEPT-on-error behaviour makes it especially inappropriate to repurpose as an execution authorization boundary.
+- The current tool result reports success/failure and is injected into the next voice prompt. That is not independent verification that a real-world state change occurred; the current tools are calculation/read operations rather than general state-changing commands.
+- The RDO objective/extrapolator path is a separate development-work intake and decomposition system. It is not called by this chat route and must not be treated as the runtime Sentence Code executor.
+- The Tibetan mind map remains descriptive. It does not gate, score, block or veto capability use.
+
+### What this means for the target
+
+There is already a small, hardened bridge from a human sentence to a selected capability and bounded arguments, followed by result-to-response-context injection. That is a useful foundation for the broader goal, not the goal itself. The current code does not demonstrate the full sequence: human sentence → Mind Aspect interpretation → existing Sentence Code → typed operation → capability validation → explicit approval where required → execution → independent verification → grounded natural-language report.
+
+### Next bounded research step — representation before expansion
+
+1. Inspect the existing Sentence Code/Mind Aspect source and authority documents directly; do not recreate or rename them from assumptions.
+2. Map their current outputs to the existing ToolCaller/ToolRegistry interface and identify the exact representation mismatch.
+3. Specify a versioned, typed operation envelope that can represent intent, arguments, provenance, preconditions, side-effect class and verification requirements without granting authority by itself.
+4. Keep interpretation, operation representation, capability validation, approval, execution and verification as separate interfaces. A Mind Aspect or map position must never become an action veto.
+5. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
+
+**Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
