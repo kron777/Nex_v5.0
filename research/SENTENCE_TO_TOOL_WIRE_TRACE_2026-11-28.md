@@ -203,6 +203,10 @@ The record is later examined by the expectation reconciler against NEX's subsequ
 
 Keep this mechanism separate from the target edge: a statement that NEX will perform something is not a command already authorized for execution. The existing Sentence Code path remains to be located by its real producer, schema and consumer.
 
+### Remote continuity-branch comparison
+
+The remote `claude/nex-continuity-wire` branch at `aaa11df02d744c51c1521efc13eee24008d9bbed` was compared with current main. Its branch-only Phase 0 material includes the older Chat composition/route, continuity, producer-consumer, speech-queue, goal/problem and Stage 9/10 audits. The selected documents did not identify the existing Sentence Code producer, typed representation or consumer. The broad producer-consumer tranche explicitly remains partial and does not complete its full `theory_x` inventory. This check does not establish absence; it simply did not close the locator gap.
+
 ### Stage-2 Membrane flush and F-step semantics
 
 The Stage-2 Membrane module docstring claims that flushed entries are synthesised into pattern-sensations and fed back through the A–F pipeline. The current _accumulator_loop() only logs the number of returned entries and discards the list. The inspected GUI, Fountain generator and crystallizer have no Stage-2 accumulator consumer. This is a source/documentation contract mismatch, not yet a verified defect; the docstring may be stale or the feedback wire may be missing.
