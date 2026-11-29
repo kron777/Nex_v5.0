@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
+**Evidence snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
@@ -293,14 +293,14 @@ Every `warrant_validate` verdict from before PR #271 was computed on history-fre
 
 ## 29 November 2026 — Stage-2 continuity, concurrency and sentence-to-tool evidence
 
-**Current repository snapshot:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`. Gate 0 remains **PENDING — founder review required**. Phase 1 remains unauthorized.
+**Current repository snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`. Gate 0 remains **PENDING — founder review required**. Phase 1 remains unauthorized.
 
 ### Stage-2 continuity and concurrency
 
 - PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. Exact-head workflow `46228917398` passed 3,078 tests, 7 skipped and 86 subtests. Its isolated full-generation fixture verifies that a selected Bonsai branch is persisted in Fountain events and momentum, then carried into the next self-narrative prompt. This is fixture-level continuity, not live host activation, model uptake or beneficial behaviour.
 - PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Exact-head workflow `46229804041` passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests; sandbox and baseline checks passed. The three xfails reproduce Bonsai prune-after-attend and Membrane decay/flush dropping concurrent appends. These are now confirmed test-reproduced lost-update defects. Runtime source was not changed.
 - PR #467 is a draft test-only probe for a fourth possible race: Bonsai `decay_pass()` overwriting a concurrent `attend()`. Head `784c896334b40c89ecb715e21b944c463d584ee5`; workflow `46230370327` is in progress. Do not count this as reproduced until exact-head CI completes.
-- Still unverified: prune between pipeline E and F (and whether an F record means attempted or successful attendance); coherent snapshot requirements for DynamicState/Fountain; concurrent decay/attendance beyond PR #467's pending probe.
+- Still unverified: prune between pipeline E and F (and whether an F record means attempted or successful attendance); coherent snapshot requirements for DynamicState/Fountain. The four shared-object lost-update interleavings are now test-reproduced.
 - Do not add locks or change worker ownership solely because the source currently lacks synchronization. Establish the required consistency contract, all shared readers/writers, lock ordering, cadence and downstream costs first.
 
 ### Human sentence to bounded capability
@@ -311,10 +311,10 @@ Preserve the distinctions: Mind Aspects provide cognitive interpretation; the Ti
 
 ### Next bounded actions
 
-1. Review PR #467 exact-head CI when it completes; retain the test as characterization only.
+1. Preserve the four test-reproduced Stage-2 lost-update probes; do not implement locks before defining the consistency contract and all readers/writers.
 2. Continue the E/F semantic trace and determine whether an F log denotes an attempted or successful tree mutation before designing a test.
 3. Define the consistency contract for Bonsai snapshots and DynamicState status consumers; measure actual consumer requirements before selecting synchronization.
-4. Inspect existing Sentence Code and Mind Aspect source and authoritative documents directly; map their actual outputs to ToolCaller/ToolRegistry without recreating either structure.
+4. Continue locating the existing Sentence Code source/schema and map actual Mind Aspect outputs to ToolCaller/ToolRegistry without recreating either structure.
 5. Keep INDEX, its plain-text Claude mirror, this handoff and the verified defect backlog synchronized.
 
 ### Evidence boundary
