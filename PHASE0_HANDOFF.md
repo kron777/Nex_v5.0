@@ -649,3 +649,16 @@ INDEX §108 and portable NEX manual supplement 34 contain the result.
 - Latest test candidate head: `973806db973fe8f49d32b21bc8f07b552f7ff476`; exact-head CI is pending. Keep PR #486 draft.
 
 This is a checkpoint durability weakness in the current best-effort cursor contract, not authorization to implement retries/backoff, acknowledgements, transactions or cadence changes. Intended delivery semantics remain UNKNOWN. No runtime, schema, host or governance changes. Gate 0 remains.
+
+## Repeated Stage-1 feed results are inserted as new sense rows — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §14.
+INDEX §109 and portable NEX manual supplement 35 contain the result.
+
+- `sense_events` has an auto-increment ID but no unique constraint on feed entry GUID, URL, content hash or event content. `parse_rss()` does not retain the Atom/RSS GUID as a separate identity field; `Adapter.submit()` performs a normal INSERT for every event.
+- `ArxivAI` polls every 3,600 seconds for the newest 20 submitted items, sorted descending. The scheduler submits each result and waits for the adapter interval.
+- PR #486 adds a deterministic test through real `ArxivAI.poll()`, `parse_rss()` and `Adapter.submit()`: identical Atom responses at a fixed parser timestamp produce byte-identical SenseEvents, but two separate in-memory `sense_events` rows with different auto-increment IDs.
+- Stage 2 processes by row ID rather than feed-item URL/content identity. The same article remaining in successive feed windows can therefore repeat the source/branch corroboration path during normal polling, without a cursor crash or WorldConsolidator pass.
+- Test uses injected response and isolated memory DB; it proves source insertion semantics, not live-provider repetition frequency. No production DB or network used.
+
+This is distinct from cursor replay (§§107–108) and WorldConsolidator reprocessing (§103). Do not add GUID/URL dedupe, content hashing, schema uniqueness or poll watermarks without the current approved contract. The intended unit of corroboration remains UNKNOWN. Phase 0/Gate 0 only; no runtime or schema changes.
