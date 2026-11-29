@@ -1,5 +1,14 @@
 # NEX Architecture Challenge Report — sentence ↔ machine-code synthesis (issue #490)
 
+> **Second-pass corrections:** `research/NEX_ARCHITECTURE_CHALLENGE_SECOND_PASS_2026-11-29.md` §2 corrects claims made below:
+> - the unconditional reader count;
+> - "only one structured hand-off";
+> - "tool outcomes are never verified";
+> - the nature of the second feedback path;
+> - the commitment consumer.
+>
+> Its census (`research/NEX_IDENTITY_HANDOFF_CENSUS_2026-11-29.md`) replaces the single C2 invariant with one invariant, one presentation family and four unrelated contracts. Read those corrections before citing this report.
+
 **Date:** 29 November 2026.
 
 **Source snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
