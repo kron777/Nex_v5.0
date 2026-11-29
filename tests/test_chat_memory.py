@@ -230,7 +230,7 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
         )
         with patch.object(gui_server, "_focal_set", focal):
             with patch.object(gui_server, "_working_memory_by_session", {
-                session_id: WorkingMemory()
+                session_id: working_memory
             }):
                 with patch.dict(os.environ, {"NEX5_TRACE_OVERLAY": "0"}):
                     response = c.post(
