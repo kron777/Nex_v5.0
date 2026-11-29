@@ -3005,3 +3005,20 @@ Draft PR #486 adds a deterministic second fixture: one synthetic sense row is pr
 Existing World Model tests establish that three real `BeliefPromoter.corroborate()` calls can promote a Tier-7 belief to Tier 6. In combination, the controlled fixture and existing promoter test show a conditional possibility: one multi-branch sense row could generate enough callback-level corroborations to cross the Tier-7 threshold if the same real belief qualifies on three branches. No production promotion or live occurrence is claimed.
 
 **Disposition:** event-granularity contract remains UNKNOWN. Multiple branch matches may intentionally count as distinct aspects of one sensory event, or the intended contract may require one corroboration per belief per source event. Do not introduce event-ID plumbing, deduplication, cooldowns or threshold changes by assumption. Locate the intended evidence policy first. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §102 — The second Stage-3 corroboration producer is armed by the tracked launcher (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §7.
+
+The source default of `_world_consolidation_loop()` is OFF when `NEX5_WORLD_CONSOLIDATE` is absent. But tracked `nex_keepalive.sh` explicitly sets `NEX5_WORLD_CONSOLIDATE=1` in the environment launching `run.py`. Therefore the normal tracked keepalive launch requests armed mode; this is not merely a dark/default-off module. Live process state and completed work remain UNKNOWN pending read-only host inspection.
+
+When the Stage-3 worker sees a non-empty setting it constructs `WorldConsolidator`, then waits 1,800 seconds before its first pass and repeats every 30 minutes. Value `1` maps to armed mode. An armed pass selects a recent Tier-7 window, filters world-content candidates, forms semantic-similarity clusters and invokes the shared `BeliefPromoter.corroborate()` for eligible cluster members.
+
+Important limit: `_MAX_PROMOTE_PER_RUN=3` caps successful promotions, not the number of `corroborate()` calls. The counter increments only when the promoter returns True, so non-promoting corroboration calls can continue until the pass has exhausted eligible candidates or reached three successful promotions.
+
+**Combined-path interpretation:** PipelineHooks uses per-branch source/branch metadata callbacks. WorldConsolidator uses distinct existing Tier-7 belief records grouped by semantic similarity. Both feed the same scalar `corroboration_count` and promotion thresholds through the same promoter. These are different evidence pathways and different notions of a "case." Whether the shared counter should combine them, or how "across many cases" is intended to be defined, remains UNKNOWN. Do not change thresholds, counter semantics, worker activation or event granularity by assumption.
+
+No runtime, schema, flag, database, host state, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed. This finding is source/launcher evidence, not proof of effective live-process state or completed consolidation work.
