@@ -717,3 +717,14 @@ This is a real cross-fire continuity wire corresponding to MIND_MAP's vitarka (t
 `nex_keepalive.sh` sets `NEX5_WIDE_MODES=1` **and** `NEX5_ASSOC_RECALL=1`. Wide mode chooses the concrete item and records `_last_focal_item`; associative recall uses that prior focal item during a later Fountain retrieval when `own_n>1`. Both the setter and reader are enabled by the repository launch configuration.
 
 `mind_map/MIND_MAP.yaml` records 2,821 historical `[WIDE MODE] item=...` hits from the 15-Nov soak log. This is past runtime evidence in the source artifact, not a current host process observation. The path remains limited to wide-mode fires; the 8 associative-recall tests cover retrieval mechanics. No evidence says it translates a human chat sentence into an operation.
+
+
+## 36. Genius consumer launch-gate matrix and backfill impact correction
+
+Current `nex_keepalive.sh` sets `NEX5_GOVERNOR_OFF=1`, so the Stage-6 adaptive reanimation governor (20→5 cadence and its tier-6 `self_rut_notice` writer) is explicitly disabled in the repository launcher, despite existing source code. The optional `NEX5_CONTINUITY_N` defaults to 0 and is unset, so its score-ranked continuity prompt block is also off.
+
+The recent-striking Fountain prompt block is enabled by source predicate unless `NEX5_GENIUS_PROMPT_OFF=1`; that OFF variable is absent from the launcher. The chat SelfNarrative rut path is reached through `Metacognition.tick()` and has no guard inside `_maybe_notice_rut()`; `NEX5_RUT_MIRROR_OFF` is also absent from the launcher. AffectState is started unconditionally by `run.py`; its Genius valence nudge is computed from score rows in the last 90 minutes, with a five-row minimum.
+
+Accordingly, a completed V2 14-day backfill can feed old fires into the recent-striking prompt selector, chat SelfNarrative rut detector, and AffectState valence query. Do **not** list Fountain's governor or optional continuity block as configured active effects under this launcher. `NEX5_GOVERNOR_OFF=1` makes the former explicitly OFF; the latter is default 0. HUD is presentation only. Current process flags, backfill completion, worker state and downstream threshold outcomes remain UNKNOWN.
+
+G-109 remains independently relevant: it concerns the active chat caller bypassing `NEX5_RUT_MIRROR_OFF` if set; it is not evidence that the governor is on. No flag or code changed.
