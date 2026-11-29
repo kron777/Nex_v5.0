@@ -2756,3 +2756,36 @@ The two tag families discussed in §86 are separate systems. They share fountain
 The fountain generator can write empty-thought stillness marker rows into `fountain_events`. The Genius tagger's `_load_fires_window` query has no non-empty-thought predicate, so those rows enter the scoring loop. The coincidence tagging endpoint also validates the event ID and label but does not itself reject an empty thought; the retriever's tag queries filter only on non-NULL tag, not non-empty thought. This establishes a possible marker-row path through both label families, not a demonstrated bad label or live prompt injection. Characterize it with fixture tests before changing any filter or schema.
 
 **Causal boundary:** fountain event production → (A) explicit label endpoint → context snapshot + coincidence retrieval, or (B) periodic Genius scoring → versioned log row. These branches must remain distinct until an authoritative design explicitly connects them. No code, DB, runtime or flag changes; no behavioural experiment. Phase 0/Gate 0 unchanged.
+
+
+## 88. Genius-score downstream effects, rut mirror gate and narrative identity (29 November 2026)
+
+**Correction to §87:** the Genius tagger is not merely an isolated log with only prospective consumers. That description is too broad. It remains non-actuating with respect to tools/physical capabilities, but current source has downstream readers and one narrative-generation path:
+
+### Verified source chain
+
+1. run.py constructs the persistent theory_x.stage_self_narrative.self_narrative.SelfNarrative, registers it and passes the same object to Metacognition; it later assigns that object to state.self_narrative.
+2. gui/server.py::api_chat calls state.metacognition.tick() whenever the Metacognition instance is present. The Metacognition instance's tick() invokes self._narrative._maybe_notice_rut() through getattr.
+3. _maybe_notice_rut() reads conversations.db.genius_tags rows with tagged_at in the last 5,400 seconds (90 minutes). It requires at least four rows. It writes a fixed rut_notice to narrative_log when the STRIKING fraction is at most 0.05 (5%), with a 7,200-second (2-hour) throttle between notices.
+4. Later in the same api_chat path, state.self_narrative.format_for_prompt() is called and any returned text is appended to belief_text. Its query uses case-insensitive SQL LIKE with the full prompt[:100] as a contiguous substring of narrative content. This is a strict lexical match, not semantic topic matching. The rut note can therefore enter chat context only when this narrow predicate matches; actual frequency and user-visible effect are not established.
+
+This means Genius classifications have a real **conditional narrative/observability consumer**. The chain is not a tool/action authority and no Mind Aspect or Tibetan map position gates it. The earlier statement that the Genius branch was not established as any chat-memory input must be narrowed: it is not read by tag_retrieval.py, but it can indirectly feed the persistent SelfNarrative path through the rut detector.
+
+### Gate inconsistency — G-97
+
+SelfNarrative.tick() checks NEX5_RUT_MIRROR_OFF != "1" before calling _maybe_notice_rut(). But the active chat caller does not call SelfNarrative.tick(); it calls Metacognition.tick(), whose private-method call invokes _maybe_notice_rut() directly and does not check that flag. NEX5_RUT_MIRROR_OFF=1 therefore does not suppress this invocation path in source. This is a source-verified caller/kill-switch inconsistency; whether the condition fires on the user's host is UNKNOWN. The inspected tests/test_self_narrative.py and tests/test_metacognition.py contain no rut-mirror flag or cross-caller regression case.
+
+### Versioned sample denominator — G-98 characterization risk
+
+The genius_tags schema uniquely keys rows by (fountain_event_id, weights_version), intentionally allowing multiple versions for the same fountain event. The tagger's version-scoped existing-ID query and backfill can therefore create multiple rows for one source event across versions. The rut detector's query selects only class by recent tagged_at; it does not constrain weights_version, group by event ID or de-duplicate. A re-tagged event can count more than once in the 90-minute striking-rate denominator. This is a supported source-level possibility, not proof that a live window contains duplicates or that a rut notice was mis-triggered. Notably, /api/decoder/recent explicitly selects the newest score row per fountain event for display, whereas the rut query does not apply that per-event collapse.
+
+### Two classes named SelfNarrative — distinct prompt routes
+
+- theory_x.stage_self_narrative.self_narrative.SelfNarrative is the persistent conversations-DB narrative_log writer/reader used by run.py and the GUI chat route.
+- theory_x.stage_tom.self_narrative.SelfNarrative is a separate Fountain-generator helper, constructed only when NEX5_SELF_NARRATIVE=1. It builds a fresh narrative from recent substantive fountain fires, recent T6 beliefs, active branches, HOT self-observation, aggregate self-model and momentum, then injects it into the Fountain LLM prompt. It does not read the persistent narrative_log. Its write_narrative() only appends to a private in-memory list; get_narrative() calls build_narrative() and does not consume that list. The inspected current run.py wiring supplies the other SelfNarrative class to CoherenceGate/Metacognition/ProblemMemory/GoalManager/NovelAssociation. Do not treat the two class names as one store or one interface.
+
+### Documentation/test consequences
+
+The comments in substrate/init_db.py and theory_x/genius/tagger.py calling Genius “log-only” or describing consumers as future-only are incomplete against these current readers. The GUI also exposes Genius rows in /api/decoder/recent and /api/genius/recent; these are presentation consumers, distinct from narrative influence. The rut path needs an integration test for the kill-switch across both direct and Metacognition callers, and a fixture test with multiple weights versions for one fountain_event_id. Do not change source or weights before Gate 0.
+
+**Evidence boundary:** current-main source inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; existing tests inspected but not executed. This proves source wiring, not current host flag state, running process, database row distribution, rut activation, prompt receipt by the model or behavioural effect. No runtime/code/DB/flag changes. Phase 0/Gate 0 unchanged.
