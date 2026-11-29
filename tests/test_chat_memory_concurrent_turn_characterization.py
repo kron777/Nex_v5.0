@@ -148,7 +148,7 @@ class TestConcurrentChatHistory(_ChatMemBase):
         self.assertNotIn("Jon: request B", b_prompt)
 
 
-    def test_message_id_cutoff_snapshots_history_at_request_arrival(self):
+    def test_message_id_cutoff_snapshots_history_at_persisted_insert_order(self):
         self._build(lambda url, payload: {
             "choices": [{"message": {"content": "unused reply"}}]
         })
