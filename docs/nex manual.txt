@@ -2288,3 +2288,65 @@ for an absent factor found the factor's name in the new explanatory INDEX
 prose. The crosswalk now refers to that factor descriptively, avoiding a
 documentation-only false positive without changing the map or validator.
 The updated documentation head still requires a fresh exact-head CI run.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 43 — 29 NOVEMBER 2026
+SELFMINDVIEW: LIVE SUMMARY, SNAPSHOT HISTORY AND A DROPPED FIELD
+======================================================================
+
+See INDEX.md §117 and:
+research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md
+
+A source trace found that the same SelfMindView object serves two
+different continuity paths:
+
+1. The chat route calls current_summary() and appends its deterministic
+   text to belief_text. current_summary() calls current_state(), which
+   reads the underlying databases live. It does not read the periodic
+   self_mind_snapshots table.
+2. run.py assigns the same object to metacognition._smv. Metacognition
+   uses aspect_history() over persisted snapshots to detect historical
+   drift. Its events can later be rendered by format_for_prompt().
+
+SelfMindView's "intentions" are the latest open problem and active drive
+read from the conversations database. This does not parse the current
+human sentence and is not the canonical Sentence Code. The chat summary
+is narrower than the full snapshot: it reports a problem ID (not title),
+drive theme and summary counts, not the complete intention sample.
+
+A concrete field mismatch exists in the historical path:
+- The snapshot writer stores current_themes_json.
+- Metacognition's attention-groove detector parses current_themes_json
+  from aspect_history("attention").
+- The real attention reader's SELECT list omits current_themes_json.
+- The detector uses .get(..., "[]"), so no exception occurs; every row
+  becomes an empty theme set and the overlap threshold cannot be reached,
+  even when stored snapshots contain repeated themes.
+- The uncertainty reader does include open_problem_count, which its
+  consumer uses correctly.
+
+The attention detector needs at least four rows in its one-hour history
+window. The SelfMindView loop is logged as 300-second cadence; the
+metacognition tick evaluates the detector when called from the chat
+route. No model uptake or behavioural consequence was measured.
+
+Existing tests cover SelfMindView beliefs and uncertainty history, but
+not the attention projection. Existing Metacognition tests do not
+directly test this Phase-40 attention-groove consumer against the real
+reader. Draft test-only PR #488 now characterizes the real-reader
+omission and demonstrates that the detector can fire when its required
+field is supplied. Exact-head CI is pending; no pass is claimed.
+
+**Development-method lesson:** trace producer → persisted field →
+projection API → actual consumer. A field can be correctly written and
+then silently dropped by an intermediate reader; a consumer's default
+value can conceal the broken wire. Test the required field set at the
+consumer boundary. This is a source/contract mismatch, not permission
+to add another store or make a runtime change.
+
+No runtime code, snapshot schema, writer cadence, metacognition
+threshold, flag, production database, host state, Mind Map, action
+authority, frozen specification, roadmap, Phase 0 or Gate 0 boundary
+changed. Mind Aspects remain interpretive; the Tibetan Mind Map remains
+descriptive only.
