@@ -2635,3 +2635,18 @@ Those are NEX's own open-focus/drive indicators, not a parse of the human's curr
 The existing SelfMindView tests check protocol, interval, state shape, persistence and summary; the bounded suite does not establish the full GUI prompt injection by route-level test. Source shows the route edge, but not model uptake.
 
 **Disposition:** retain as an internal-state representation, not a Sentence Code substitute. Canonical user-confirmed Sentence Code remains NOT YET LOCATED. No runtime, test, flag, database, host or action authority changed; Phase 0 / Gate 0 remains.
+
+---
+
+## 86. Continuity is three different temporal mechanisms, not one memory wire (29 November 2026)
+
+**Source snapshot:** NEX `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md`.
+
+- **Restart resumption:** `run.py` constructs `ResumptionSeeder` and calls its one-shot `run()` during startup. The seeder reads the previous state snapshot, promotes selected existing belief rows into the current recency window, returns listed pending hypothesis probes to pending with refreshed ask timing, then marks the snapshot consumed. Tests in `tests/test_resumption_one_pen.py` cover the narrow replay/one-shot behaviour. This reissues references to existing records; it is not fabricated history. `run.py` also constructs/injects a snapshot-writer component, but this bounded trace did not close the exact production write trigger/cadence. Do not infer the snapshot is refreshed after every fire simply from construction/injection.
+- **Interoception:** Stage-1 `internal.interoception` samples internal belief-substrate measures, including total/tier counts and locked count. Stage-4 `SelfModel.snapshot()` reads the latest recorded sense payload and `format_self_state()` places a short belief-graph line in INSIDE-route context. This is sampled internal-state telemetry, not dialogue recall or user-intent decoding; freshness depends on the upstream producer cadence.
+- **Metacognition:** the active GUI chat route calls `state.metacognition.tick()`. That proves per-chat invocation. It does not, by itself, prove a metacognitive output is retained, inserted into the voice prompt, used by the model or beneficial. The post-tick consumer and full chat-route test still need to be traced; classify it as **invoked, downstream effect not yet fully established** until then.
+
+These mechanisms are not interchangeable with dialogue history, WorkingMemory, SelfMindView or affective carry. Use the exact temporal contract and consumer when describing continuity.
+
+**Next bounded research:** close the snapshot-writer trigger/consumer chain; close metacognition's post-tick output destination and its route-test boundary; verify interoception cadence and timestamp freshness at prompt assembly. No runtime, test, flag, database, host, map, frozen spec, roadmap or action authority changed. Phase 0 / Gate 0 remains.
