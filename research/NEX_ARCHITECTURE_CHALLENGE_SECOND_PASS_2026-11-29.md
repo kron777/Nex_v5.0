@@ -139,3 +139,17 @@ These are policy/design decisions, not automatic fixes. Phase 0/Gate 0 remains i
 ### Sentence Code remains the hard integration blocker
 
 The canonical owner-authored Sentence Code remains NOT LOCATED across the bounded NEX/Sentience/research sources. Do not reconstruct it. The missing owner pointer remains the repository/path or archive name, ideally with one example human sentence and its corresponding code. The Sentence-to-machine progress bar remains 20% (1/5); the three supporting probes do not complete the canonical artifact, typed-operation, approval/execution/verification or end-to-end milestones.
+
+
+### Rank-3 provenance precision correction — 29 November 2026
+
+A deeper read of `influence_trace.py` and the chat route corrected the earlier shorthand “no source-to-result link”. The input-level graph does contain an explicit relationship:
+
+- `input_arrival` stores a SHA-256 digest and length for the full prompt.
+- The user-message `sqlite_writer_delta` event has `input_arrival` as parent and stores the database row ID.
+- `tool_execution` also has `input_arrival` as parent.
+- `tool_prompt_injected` has `tool_execution` as parent.
+
+The remaining gap is narrower and more important: the graph does not separately record/bind the exact extracted URL argument to the fetched result, nor does it record argument/result digests. If a prompt contains multiple candidate sources, the current event metadata cannot identify which exact argument produced which body. The test now asserts both the existing input-level lineage and the missing argument/result binding, so it protects the distinction against future overstatement.
+
+No runtime or trace-schema change; test/report only.
