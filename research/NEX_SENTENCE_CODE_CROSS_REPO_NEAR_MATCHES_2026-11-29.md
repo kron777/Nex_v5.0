@@ -80,3 +80,8 @@ The current bounded arithmetic/retrieval tools remain a small useful bridge, not
 - Do not adapt Eunoia, NRP intent labels, the v4 guard, Sentience ACTION labels, ThoughtPacket or Cent IntentEncoder into a substitute.
 
 **Boundaries:** no runtime code, schema, feature flag, database, test, host state, action policy or governing document changed. No behavioural experiment or Phase 1 work performed. Phase 0 / Gate 0 remains in force.
+
+
+## Additional near-match found in the chat route: ProblemMemory
+
+`ProblemMemory` is another candidate that can look like a sentence interpreter. It matches the raw user query against open-problem titles/descriptions using a two-content-word overlap rule and injects the selected record as prompt context. The route selects the first match in recency order, not a semantic best-score result. It returns human-readable context (title, description, plan, observations); it does not emit typed operations, capability IDs, approval requests or execution records. Classify it as lexical retrieval/context, not Sentence Code.
