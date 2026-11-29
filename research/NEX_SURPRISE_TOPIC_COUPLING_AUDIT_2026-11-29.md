@@ -20,6 +20,8 @@ The call boundary therefore receives no source/target topic data for matching. T
 - **Baseline:** no `surprise_events` row; crystallize the same valid thought Y through the real `FountainCrystallizer.crystallize()`.
 - **Unrelated surprise:** insert a recent producer-consistent flagged row whose predicted/actual content concern harbour water and a volcanic ash plume (topic X), then crystallize the identical thought Y through the same real crystallizer. The inserted event is producer-consistent: score 0.9 implies `surprise_flag=1` (>0.5) and `big_surprise=1` (>0.8) under `PredictiveSubstrate._verify()`.
 
+The fixture disables the unrelated `IntakeResonance` embedding probe (`NEX5_INTAKE_RESONANCE_OFF=1`), matching the tracked launcher and keeping this test focused on the surprise-to-confidence wire. Speech output is also disabled.
+
 The test reads the persisted belief rows and asserts that:
 - both crystallizations store the same topic-Y text as `source='fountain_insight'`;
 - no-surprise confidence is 0.70;
