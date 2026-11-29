@@ -2990,3 +2990,18 @@ This is not a purely observational consumer: the real `BeliefPromoter.corroborat
 Draft PR #486 now asserts the callback's exact field set and uses a payload title that does not overlap the synthetic belief, while a controlled provenance/branch match still invokes the real PipelineHooks implementation. The callback writer, belief reader and promoter are test doubles; no production database update is claimed. Exact-head CI for the latest PR #486 test head was pending at this documentation update.
 
 **Interpretation:** source/branch-level corroboration may be intentional, but the intended evidence semantics and repeated-event policy remain UNKNOWN. Do not add payload/stream fields, cooldowns, deduplication or threshold changes by assumption. Next trace the active adapter provenance values and assess whether stable metadata can repeatedly corroborate the same candidate beliefs. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §101 — One sense row can fan out into multiple Stage-3 corroboration calls (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §§3–6.
+
+After Step F, `run_pipeline()` invokes the optional hook once for each valenced branch whose magnitude is at least 0.001. Each callback has the same source/provenance descriptor and one branch ID, but no source-event ID. PipelineHooks applies its own magnitude threshold of 0.6 and can corroborate the same belief again on a different branch callback. No per-event/per-belief deduplication is present in the inspected hook path.
+
+Draft PR #486 adds a deterministic second fixture: one synthetic sense row is processed through the real A-F pipeline with controlled aperture and payload tokens that produce at least three high-magnitude branch callbacks. The same controlled belief ID matches the provenance/branch token set on three branches, and the recording promoter receives three corroboration calls from that one source row. Writer, belief reader and promoter are test doubles; this is not a production DB update. Exact-head CI for candidate head `b6cbb133805578ada8787c757e16b2054c96b39a` was pending at this documentation update.
+
+Existing World Model tests establish that three real `BeliefPromoter.corroborate()` calls can promote a Tier-7 belief to Tier 6. In combination, the controlled fixture and existing promoter test show a conditional possibility: one multi-branch sense row could generate enough callback-level corroborations to cross the Tier-7 threshold if the same real belief qualifies on three branches. No production promotion or live occurrence is claimed.
+
+**Disposition:** event-granularity contract remains UNKNOWN. Multiple branch matches may intentionally count as distinct aspects of one sensory event, or the intended contract may require one corroboration per belief per source event. Do not introduce event-ID plumbing, deduplication, cooldowns or threshold changes by assumption. Locate the intended evidence policy first. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
