@@ -2675,7 +2675,7 @@ The JSON writer's class docstring says it captures after each Fountain fire and 
 
 `run.py` first installs its boot SIGTERM handler, then `StateSnapshotWriter.__init__()` replaces it with a handler that writes a snapshot, resets SIGTERM to default and re-raises. The final `_graceful_standby` handler is installed only after the Flask app is built. A SIGTERM during that intervening boot window can bypass the intended boot-shutdown request/rollback path.
 
-Normal standby drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the JSON snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish a final restart-state snapshot on normal graceful standby. No host shutdown was induced.
+Normal standby drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the JSON snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish a final restart-state snapshot on normal graceful standby. On ordinary interpreter-exit paths, `state.close` was registered with `atexit` before the snapshot writer registered `_on_atexit`; because callbacks run in reverse registration order, the snapshot callback runs before `state.close`, not after producer quiescence. No host shutdown was induced.
 
 ### Metacognition post-tick consumer
 
@@ -2693,3 +2693,36 @@ Draft PR #478 adds a consumer-boundary assertion to the existing mocked-LLM Foun
 
 **Boundaries:** documentation/research only; no runtime, schema, flags, database, host state, frozen specification, roadmap or action authority changed. Phase 0 / Gate 0 remains.
 
+
+
+---
+
+## §88 — Restart replay, boot ordering and partial-consumption boundary (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_RESTART_RESUMPTION_FAILURE_AND_ORDERING_2026-11-29.md`.
+
+### The shared snapshot has two boot-time readers
+
+`run.py` deliberately calls `downtime.record_boot()` before `ResumptionSeeder.run()`, passing the same `state_snapshot.json` path to both. The downtime recorder first reads the clean-shutdown marker; when no marker exists, it uses the JSON snapshot's modification time as a best-effort unclean-downtime fallback. The resumption seeder later moves that JSON file to `.consumed`.
+
+The source comment records why this order is required and cites a live R1 drill on 31 October 2026: reversing the order caused the seeder to move the file before the downtime recorder could read its mtime, leaving the unclean branch to fall through to `first_boot`. Preserve `record_boot()` before `ResumptionSeeder.run()` as a causal boot-order invariant.
+
+### Replay is atomic per database, not across the two stores
+
+The seeder promotes selected belief IDs through `beliefs_writer.write_many_with_counts()` and reissues probes through `probes_writer.write_many()`. Each Writer batch is atomic inside its own database transaction; the two databases do not share a global transaction.
+
+Both helper methods catch their own failures and return zero. The outer `run()` then calls `_consume_snapshot()` and sets `executed=True`. A deterministic injected failure in one store can therefore coexist with a successful write in the other, while the original JSON is moved to `.consumed` and the top-level `error` remains NULL. The current implementation is best-effort, but the intended retry/at-most-once contract is UNKNOWN.
+
+`_consume_snapshot()` also catches move failures without propagating them. If the source file remains, a later boot may process it again; probe reissue appends a note suffix, so repeated attempts may not be idempotent. This is a conditional source risk, not yet reproduced.
+
+### Probe-count semantics
+
+`_reissue_probes()` returns the number of UPDATE statements generated, not the sum of rows affected. An already-answered or missing probe ID contributes to the reported `probes_reissued` count even when its UPDATE matches zero rows. The existing fixture already contains one pending and one answered probe but reports two; PR #479 adds explicit characterization for that distinction.
+
+### Evidence and disposition
+
+PR #479 adds two test-only fixtures: one injected beliefs-writer failure with successful probe reissue, and one statement-count versus rowcount comparison. Exact-head CI is pending. These tests characterize behavior; they do not select a fix or decide whether replay should be best-effort, at-most-once or retryable.
+
+**Next:** verify PR #479 exact-head CI; keep the downtime-before-seeder order; determine the intended replay contract before considering a progress/idempotency design; clarify whether `probes_reissued` means attempted statements or rows changed. No runtime remediation is selected.
+
+**Boundaries:** test-only characterization and documentation. No runtime code, schema, flags, database, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
