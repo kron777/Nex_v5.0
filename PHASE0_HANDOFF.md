@@ -681,3 +681,21 @@ The identities/meaning of these differ. Yet PipelineHooks and WorldConsolidator 
 Current runtime corroboration_count therefore counts accepted promoter updates, not demonstrably independent external cases. Do not assume every repeat is invalid (a repeated observation may legitimately add evidence) or that every repeat is independent (cursor replay may not be new evidence). The current approved definition of a "case" remains UNKNOWN.
 
 No event-ID plumbing, source-attribution schema, deduplication, reset or counter redesign is authorized. First retrieve the governing specification/approval. If absent, preserve UNKNOWN and keep Phase 0/Gate 0.
+
+
+## Active Stage-1 feed provenance is shared adapter metadata — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §16.
+INDEX §111 and portable NEX manual supplement 37 contain the result.
+
+- The feed directory contains 28 external modules, but `build_scheduler()` imports 24 external adapters: 15 primary, seven diversification and two AGI/consciousness feeds. Reuters, AP News, PhilPapers and PapersWithCode remain present but are not in the boot list. Four internal sensors bring the total to 28.
+- All 24 boot-wired external adapters declare class-level provenance. Shared RSS/Atom and JSON helpers copy that descriptor into every emitted SenseEvent; item-specific content stays in payload.
+- The Stage-3 hook receives provenance (or stream fallback) plus branch ID, and tokenizes those fields. It does not receive the item payload, link/GUID, title or summary. Different items from one adapter/branch therefore present the same token set.
+- ArxivAI's endpoint plus `ai_research` yields seven tokens; the controlled belief `arxiv export api query research` overlaps five of seven (0.714), above the 0.7 threshold. This is a source calculation consistent with PR #486's fixture, not a two-distinct-item test.
+- Next probe: two different Atom items from one adapter, with a source/branch-only matching belief and an item-content-only negative control, through real A-F/PipelineHooks with isolated storage.
+
+This is a provenance-granularity question, not a defect verdict. The current approved unit of corroboration remains UNKNOWN. No runtime, schema, host or policy changes. Phase 0/Gate 0.
+
+## Current PR #486 validation checkpoint — 29 November 2026
+
+PR #486 remains draft on `phase0/stage2-e-f-prune-characterization`, candidate head `d3ae36037ad5e6e2babdc992a1a8347c58b6402e`, based on main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Exact-head workflow `46269790195` is still in progress at this checkpoint. Do not claim a pass or merge the test characterization until the exact-head run completes and the resulting evidence is reviewed.
