@@ -205,3 +205,12 @@ The sister `kron777/Nex_v5.0_research` repository is a 147-file, text-only decip
 ### Active Stage-4 Membrane classifier is not the Sentence Code
 
 The live `theory_x/stage4_membrane/classifier.py` classifies a chat query only as `INSIDE` or `OUTSIDE`. `QueryRouter` uses that side to choose self-model/inside-belief retrieval or ordinary world-belief retrieval. It does participate in active interpretation/routing, but does not create typed operations or executable instructions. Distinguish it from the decryption probe classifier (post-generation form labels) and Stage-B ToolCaller (raw-prompt capability selection). None is a verified canonical Sentence Code.
+
+
+## 8. MIND_MAP candidate resolved — descriptive aspect/ledger index, not Sentence Code (29 November 2026)
+
+Current remote `main` contains `mind_map/MIND_MAP.yaml`, metadata schema `mind_map/v1`, source-of-truth status with generated Mermaid/SVG, and an explicit descriptive-only constraint. It contains 30 substantive aspect/phenomenological entries plus four structural/summary entries, grouped into Prices, Writes, Readers, Consumers and Scope markers around the Cost-and-Trace Ledger.
+
+`mind_map/mind_map.py::check_descriptive_only()` enforces the constraint by rejecting authority keys and scanning runtime roots for imports or loads of the map. Eight policy tests cover this contract; CI invokes `mind_map/mind_map.py --check --verify`. The RDO can read the map as external evidence. No operation grammar or executable typed instruction contract appears in this map.
+
+**Result:** this is the user's descriptive Mind Aspect/Tibetan-mind-map neighbourhood, and it must remain interpretive, not an action authority. It is not the missing canonical Sentence Code. A previous local snapshot reported the directory absent; current remote main has it, so these snapshots must remain separate. Sentence Code source/schema/producer/consumer remains NOT LOCATED.
