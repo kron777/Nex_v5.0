@@ -408,3 +408,15 @@ Current api_chat has multiple distinct continuity pathways:
 These are not interchangeable. The live conditional transcript is _recent_dialogue; the ConversationMemory object is not invoked by this route; tagged thought retrieval is a separate active context representation. WorkingMemory and SelfNarrative add still other continuity forms. The overlap may create reinforcement, duplication or competing context, but that remains a hypothesis pending source-row overlap and fixture assembly checks.
 
 Next: map row sources, retention/selection windows, overlap, order, sanitization and gates; characterize duplicate insertion with fixture-only tests. Do not consolidate stores or run behavioural experiments under Phase 0. No runtime changes/tests executed.
+
+
+## 23. Continuity gate correction — source defaults and activation predicates (29 November 2026)
+
+Correction to the previous continuity census:
+
+- `_recent_dialogue` enters the `convo` block only when `_chat_memory_active(session)` returns true, requiring `NEX5_CHAT_MEMORY=1` **and** admin session. Tests cover admin inclusion and non-admin exclusion. The flag also gates a one-retry anti-repeat check.
+- `tag_retrieval` has a kill switch `NEX_TAG_FEEDBACK_ON`, default `0`. All retrieval helpers return empty/disabled results unless exactly enabled. The chat route's tag block is therefore conditional and not always present.
+- `ConversationMemory` is instantiated at module import with `n_turns=8`, but its own docstring says it is not process-registry registered; no `state()`/`tick()` call was found in active `api_chat`. Tests prove isolated component retrieval/protocol conformance, not route integration.
+- `_recent_dialogue` reads user/nex rows ordered by message id, drops the current prompt if trailing, and retains up to `limit*2` rows. ConversationMemory reads the last `n_turns` rows ordered by timestamp, then reverses. The windows are not equivalent.
+
+Thus neither dialogue replay nor tagged-thought retrieval should be described as default-active continuity. Every continuity map must include activation predicate, source ordering, role filter, sanitizer, current-turn exclusion and actual prompt consumer. No flags or runtime/tests changed; source/test inspection only; Phase 0/Gate 0 unchanged.
