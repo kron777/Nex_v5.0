@@ -666,3 +666,15 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Different consumer rule:** life/surprise_loop.py::surprise_tick() requires nonempty predicted and actual content before promoting the row. No import/startup reference to surprise_loop was found in run.py, so this promotion helper is not established in the main startup graph.
 
 **Disposition:** OPEN. Decide whether empty observation windows are meaningful prediction failures or absence of evidence. Explicitly specify eligibility separately for workspace framing, confidence weighting and belief promotion. The right correction may differ by consumer; do not blindly apply one global filter. No code/flag/test changes; Phase 0/Gate 0 unchanged.
+
+**G-106 clarification (29 November 2026):** PREDICTION_PROTOCOL §5 explicitly requires empty comparison sets to produce score 1.0; tests/test_predictive_substrate.py verifies score 1.0 and big_surprise=1. The producer behavior is therefore specification-consistent. Keep G-106 focused on downstream representation/eligibility (e.g. empty quote in GWT, confidence boost), not as a request to change producer scoring.
+
+### G-107 — Surprise consumers apply different thresholds and eligibility predicates (OPEN / semantic contract question)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage_prediction/predictive_substrate.py::_verify_one; theory_x/stage_tom/global_workspace.py::_surprise_candidate; theory_x/stage_affect/affect_state.py surprise read; theory_x/stage_prediction/surprise_weighting.py::confidence_for_fire; theory_x/life/surprise_loop.py::surprise_tick; theory_x/PREDICTION_PROTOCOL.md.
+
+**Observed predicates:** producer flag threshold is score>0.5. Global Workspace accepts raw score>0.3 and does not inspect surprise_flag; empty actual_content is skipped only when NEX5_GW_SURPRISE_NONEMPTY=1. AffectState reads only surprise_flag=1. confidence_for_fire selects the latest row from the last 60s and uses raw score continuously; it fetches surprise_flag/big_surprise but doesn't use them, so score .40 (flag 0) still boosts confidence to .788 from .70 base. `surprise_loop.surprise_tick` requires flag=1 and nonempty actual and predicted content. No surprise_loop startup call found in run.py.
+
+**Interpretation:** differing thresholds may be intentional consumer sensitivity. No basis to force them to match. Empty score 1.0 is explicitly required by PREDICTION_PROTOCOL §5; the open question concerns how each consumer should represent/use absence-of-activity signals. A .40 real observation can influence GWT and confidence but not mood/promotion.
+
+**Disposition:** OPEN consumer-contract characterization. Define each consumer's intended population and test score bands (.30, .40, .50, .51), empty actual_content and high-surprise content. Keep producer signal, observed content, prediction type and consumer effect distinct. No code/flag/test changes; Phase 0/Gate 0 unchanged.
