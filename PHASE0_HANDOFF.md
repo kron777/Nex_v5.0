@@ -417,3 +417,11 @@ G-100 is OPEN as a source-verified semantic aggregation risk; actual top-three f
 build_narrative uses separate helper reads/connections, not an atomic multi-source snapshot: event recency, 2h branch count, 24h HOT aggregate, latest T6/HOT and a 30-minute momentum expiry. Paused-belief nuance remains an open edge case: Harmonizer appears to use pause transiently during resolution, then unpauses held tensions or resets pause during retirement/synthesis; do not label missing paused=0 in the narrative reads a defect yet.
 
 No source/schema/test/runtime/flag changes. Phase 0/Gate 0 unchanged.
+
+### Momentum/core-event shutdown seam — G-101 (29 November 2026)
+
+Main Fountain generation writes the singleton momentum row through capture_momentum() BEFORE the paired sense_events/fountain_events inserts, then checks _stopping() again. A stop arriving after momentum commit but before that check leaves a carried thread without either core event row. This is a narrow source-level race, not reproduced. It can influence the next fire only through the optional Fountain SelfNarrative path when enabled, fresh (<30 min) and other substantive fires exist.
+
+Current shutdown tests stop during voice generation or prompt assembly; momentum unit tests test the row independently. Neither covers stop immediately after momentum persistence. G-101 OPEN; deterministic seam fixture required before deciding whether to move/rollback momentum. Durable momentum row has no fountain_event_id, though optional trace can link to candidate.
+
+No tests or code run/changed; Phase 0/Gate 0 unchanged.
