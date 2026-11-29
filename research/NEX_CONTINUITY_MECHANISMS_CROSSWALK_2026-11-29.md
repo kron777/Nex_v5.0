@@ -93,3 +93,12 @@ Dialogue history, WorkingMemory, SelfMindView and affective carry remain separat
 5. Do not unify these mechanisms into a new continuity store or change runtime under Phase 0/Gate 0.
 
 **Boundaries:** no frozen register, roadmap, runtime code, tests, flags, DB, host state, Mind Map, action authority or execution path changed.
+
+
+## 2A. Snapshot-writer cadence: the source call chain is closed, and the cadence comment is imprecise
+
+A follow-up trace closes the previously open producer/consumer chain. `run.py` constructs `StateSnapshotWriter`, attaches the mode state, and passes it to `build_fountain()`. `build_fountain()` closes over the writer in the Fountain worker loop. After each call to `generator.generate()`, the loop calls `snapshot_writer.write_snapshot()` when a writer is present, unless shutdown is observed before that point. `FountainGenerator._generate()` returns `None` when readiness is below threshold, but the loop still reaches the snapshot call. Thus the normal source path is **after each active Fountain generation attempt/tick**, not only after a successful Fountain fire as the class/module docstrings state.
+
+The writer also registers a SIGTERM handler and an `atexit` callback at construction. The signal handler writes a final snapshot and restores/re-raises SIGTERM; the atexit callback is a separate best-effort exit path. `write_snapshot()` itself returns `False` on failure and logs a warning; the Fountain loop ignores that boolean. The write uses a `.tmp` file followed by replacement, avoiding a partially written target file, but it does not surface failure to the caller.
+
+This establishes source wiring and call frequency semantics, not successful writes or freshness on the live host. No runtime snapshot file, live process or signal path was inspected. No test in this pass verifies the exact worker cadence or failed-write visibility. The next bounded step is a deterministic test of the Fountain loop with a fake generator returning `None` and a recording snapshot writer, plus a failed-write return case. Keep it test-only; do not alter snapshot policy or lifecycle without authority.
