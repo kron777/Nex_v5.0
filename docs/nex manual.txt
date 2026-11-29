@@ -2654,3 +2654,91 @@ cache. Do not add deduplication, cooldown, new flags or prompt policy
 without the contract and governance authority.
 
 No runtime code or behavior changed. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 50 — 29 NOVEMBER 2026
+G-77: TEST THE WRAPPER AND THE PRODUCTION FACTORY, NOT A MIRROR
+======================================================================
+
+See INDEX.md §125 and:
+research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md
+
+The G-77 investigation extends the method established in Supplement 45.
+Supplement 45 crossed a persistence projection boundary:
+real writer → persisted column → real reader → real consumer.
+G-77 crosses an object-contract and construction boundary:
+real Writer → production wrapper → actual factory injection → real consumer.
+
+The distinction between test levels is important:
+
+- A raw Writer transaction test validates Writer.transaction(), not
+  TaggingBeliefWriter's compatibility with that API.
+- A consumer test using a real promoter and a wrapped Writer validates
+  the wrapper/consumer interaction.
+- A helper that manually constructs the promoter like the factory does
+  is still not a test of the factory itself.
+- A real factory test validates object distribution and construction,
+  but if that factory starts workers, the test must also control their
+  lifecycle and prove they have stopped before it exits.
+- None of these repository tests proves the deployed host runs the same
+  revision or that a behaviour occurred there.
+
+G-77 source review found that run.py and gui/server.py both wrap the
+beliefs Writer before the World Model factory is constructed. The factory
+passes that same handle to the promoter and other consumers. The wrapper
+forwards several named methods but not transaction(); the existing
+transaction callers therefore cannot use the wrapped production object.
+
+The current PR #496 characterization is valuable: it uses the real
+Writer, wrapper and consumers on isolated temporary databases, with raw
+Writer positive controls. Its pushed test file contains 11 tests and
+does not call build_world_model() itself. The later real-factory test and
+expanded mutation suite reported in the Claude session transcript were
+not present in the pushed commit inspected for this supplement. Treat
+them as unverified until they are committed and exact-head CI passes.
+
+A factory-level test must be deliberately lifecycle-safe. The normal
+World Model factory starts six daemon workers behind a start gate. Either
+replace their loop bodies with controlled test functions while retaining
+the real factory construction and dependency injection, or set the
+returned state's stop event and join every worker under a bounded
+deadline. Assert no test worker remains alive. The separate open GUI
+builder rollback concern is tracked in issue #445; do not merge that
+resource-lifecycle question into G-77 without evidence.
+
+**Transaction callbacks have a second boundary.** Writer.transaction()
+runs its callback on the Writer's worker thread and supplies the active
+SQLite connection. The callback must use that connection, not call
+synchronous methods on the same Writer (which would deadlock), and must
+not retain the connection or cursors. The three current G-77 callers
+use the supplied connection for SQL; no same-Writer nested synchronous
+call was found in those callbacks.
+
+TaggingBeliefWriter.write() also performs tag injection and the optional
+intake-resonance probe. Its write_many() delegates directly to the inner
+Writer, and a transaction callback can directly execute SQL on the inner
+connection. The current G-77 callbacks do not insert belief rows, but a
+future transaction callback that does so would bypass the write() tagging
+and probe path unless the contract explicitly handles it. This is a
+forward-compatibility boundary, not a claim that the current three
+callbacks lose tags. Do not solve it with an unreviewed generic
+__getattr__ fallback.
+
+The broader rule is:
+
+**A component test proves the component. An adapter test proves the
+adapter boundary. A factory test proves the production construction.
+A runtime observation proves only what was observed in that environment.**
+
+For each integration claim, document both the exact boundary exercised
+and the boundary bypassed. Use real temporary persistence where
+persistence is the subject, include positive controls and rollback/error
+cases, and use mutation checks to show that tests fail when the claimed
+protection is deliberately removed.
+
+No runtime fix, transaction semantics, tagging behaviour, schema,
+feature flag, host state, cognitive policy or action authority changed.
+G-77 remains a source-confirmed wrapper contract defect with no
+authorised runtime correction. The tier-8 retirement/demotion interaction
+is a separate unresolved semantic question. Phase 0 / Gate 0 only.
