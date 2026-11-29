@@ -640,3 +640,15 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Tests:** test_drive_emergence `_belief` fixture contains no tier field and mock reader bypasses SQL; no tier-8 candidate-domain assertion. No tests run in this audit.
 
 **Disposition:** OPEN scope contract. Decide whether DriveEmergence's candidate pool intentionally spans all non-paused tiers and whether retired HOT observations should be re-selected/used. Because the dedicated DriveEmergence spec agrees with current broad predicate, do not add a tier filter based solely on the Fountain comment. Correct documentation/test contract only after authority is clear. Phase 0/Gate 0 unchanged.
+
+### G-105 — Fountain use_count records retrieval selection, not verified model exposure (OPEN / evidence-semantics contract)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs and _build_prompt; theory_x/stage3_world_model/erosion.py::record_use and _erosion_check; theory_x/stage_drives/drive_emergence.py::_repetition_score; tests/test_erosion.py; tests/test_drive_emergence.py.
+
+**Observed order:** `_retrieve_context_beliefs()` calls record_use() for every selected result before `_build_prompt()` partitions results for rendering. `_build_prompt()` bumps activation for all context_beliefs. The dedicated HOT result is selected, counted and activation-bumped, but is not in `_OWN_CONTENT_SOURCES` or `_SEED_SOURCES`, and no direct HOT renderer appends its content to the prompt.
+
+**Metric consumer:** DriveEmergence uses sum(use_count)/cluster_size, scaled by the fraction created in last seven days, as its repetition score. It therefore consumes selection frequency, not verified model exposure. `ProvenanceErosion._erosion_check()` advances stages using reinforce_count; use_count increment by itself does not meet an erosion threshold.
+
+**Test boundary:** `test_erosion.py` proves record_use increments the counter. `test_drive_emergence.py` proves candidate use_count participates in scoring using fixtures. Neither tests whether selected rows were actually rendered or consumed by the model.
+
+**Disposition:** OPEN evidence-semantics contract. Establish whether use_count intentionally represents retrieval selection or whether “use” is expected to mean prompt/model exposure. Preserve the current counter as selection history; do not retroactively label it as model exposure. No new counter/store or code change proposed; Phase 0/Gate 0 unchanged.
