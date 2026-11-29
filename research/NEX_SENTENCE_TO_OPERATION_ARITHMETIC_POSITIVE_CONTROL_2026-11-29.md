@@ -158,3 +158,18 @@ It establishes:
 Exact-head workflow `46299607541` on PR #491's report head `1085dfbc7412ad86f6de3c9084f81cb396e98953` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. The H3 code characterization itself is in `tests/test_commitment_outcome_consumers_characterization.py` on that PR branch; this is independent evidence used to qualify the commitments comparison, not a new test in this PR.
 
 **Disposition:** the commitments path has a typed, frozen claim and an independent evidence/reconciliation step, but its verdict does not automatically become a future belief or prompt input. The result is stored as a substrate affect signal; the tracked launcher does not enable the consumer that would apply it. Live host environment, actual runtime activation and behavioural effects remain UNKNOWN. Do not turn this into a claim that commitment verification is absent, nor a claim that its outcome influences subsequent cognition. Preserve the stages: claim parsing → frozen typed record → evidence adjudication → valence/nudge recording → optional affect consumption → later prompt influence. No Phase 1 learning or mood change is selected.
+
+
+## Commitment evidence semantics — topic overlap versus discharge (29 November 2026)
+
+A further Phase 0 test, `tests/test_commitments.py::TestSemanticEvidenceLimits.test_topic_overlap_can_mark_explicit_denial_as_think_discharge`, follows the actual `commitments.evidence()` selector for a `think` commitment:
+
+1. Create the real commitment “I will reflect on the threshold problem by tomorrow.” and run the real scanner.
+2. Add a later Fountain thought: “I did not reflect on the threshold problem; I left it untouched.”
+3. Call the real commitment evidence extractor over the actual temporary conversations/dynamic stores.
+
+The extractor reports `discrepancy=0.0`, `discharged=True`, `kind="think"`. Source explains why: it reads every Fountain thought in the commitment's time window, extracts topic tokens from the frozen discharge, and treats any one thought with at least `min(2, len(topic))` overlapping tokens as discharge. It does not check negation, intent, semantic completion or an independently observed outcome.
+
+**Disposition:** source/test demonstrates that the current `think` evidence contract is topic-overlap-based. The explicit-denial fixture shows why topic presence and semantic fulfilment are not equivalent in all readings. It is not yet a defect verdict: the owner-defined meaning of “reflect on” may intentionally accept a topic-bearing thought, and the correct evidence policy has not been established. Do not add an LLM judge, negation filter, new threshold or policy change in Phase 0. The decision is whether topic contact is the intended terminal evidence for `think`, or whether the contract requires a stronger observable. Keep `speak` separate: it uses a NEX reply in an admin session with the same topic-overlap criterion, which does not establish that a counterparty received or acted on it.
+
+Exact-head CI for this additional characterization is pending on the new PR #500 head; the test is not yet counted as green. The previously verified PR #500 head before this test passed workflow `46303253791`: 3,094 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed.
