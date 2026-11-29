@@ -3321,3 +3321,39 @@ This constraint is not merely decorative. `mind_map/mind_map.py::check_descripti
 **Correction to old local snapshot note:** a prior host/local checkout report said the `mind_map/` directory was absent. The currently inspected remote main includes it. These are different snapshots; for current remote repository source, the map is present. No user-host runtime conclusion follows from remote main alone.
 
 Canonical Sentence Code remains NOT LOCATED as an independently identifiable source/schema/producer/consumer. The map's presence and policy now sharpen the candidate boundary but do not close the Sentence Code search.
+
+
+## 96. V2 Genius scorer is in the launch configuration; its first-run backfill refreshes event timestamps (29 November 2026)
+
+### Correct the “not live until approved” note
+
+The checked-in `genius_score_weights_v2.json` note says “Not live until approved.” That sentence is stale relative to the deployment history and current launcher:
+
+- `nex_keepalive.sh` includes `NEX5_SCORE_F2_V2=1` in its `run.py` launch environment.
+- Commit `f9bfbc57cf893f04ea2b21b49c4423d6048df643` explicitly armed the flag in the launcher via graceful swap; commit `f95ae19d28301c3b464218636c27f49c3d7895e5` later records it as “armed live (keepalive)”. This is historical deployment evidence, not a current `/proc` read.
+- `GeniusTagger.__init__` selects `score_v2.WEIGHTS_PATH_V2` whenever `_f2v2_score_active()` sees the flag; `score_v2.compute_features()` switches the paired F2 implementation. `run.py` constructs the tagger without an overriding `weights_path` and starts its worker.
+- Thus the repository's current launch configuration selects `v2-f2v2`, assuming its standard data path and a successful worker start. Actual process environment, loaded file version, and runtime tagger health remain unobserved.
+
+The V2 file retains five computed features with F3/T6-promotion weight 0. Its threshold is 0.569 and training accuracy is 95.15% on the same 103 labelled examples; this is in-sample evidence, not independent validation. Its “not live until approved” comment should be corrected by an authorized docs pass; it is not a trustworthy description of the current launcher.
+
+### Backfill makes event freshness differ from score freshness
+
+- `GeniusTagger.start_loop()` calls `tick()` immediately on its worker thread. On first tick, it loads the selected weights and calls `_backfill()` over the previous 14 days (default `_DEFAULT_BACKFILL_HOURS = 14*24`).
+- `_backfill()` finds existing tags only for the selected `weights_version`. A new V2 version therefore retags events that have V1 rows but no V2 row, writing one new V2 row per event.
+- `_write_tag()` stores `tagged_at=ts_now` for every backfilled event. It does not preserve the original `fountain_events.ts` in that timestamp. Thus an old event from the 14-day backfill receives the same near-current score-write time as a genuinely new event.
+- The 90-minute governor in `_retrieve_context_beliefs()`, the 90-minute SelfNarrative rut detector, and AffectState's 90-minute query use `genius_tags.tagged_at`; the recent-striking Fountain prompt selector uses a 24-hour `tagged_at` window. When the 14-day V2 backfill runs, all backfilled rows can enter those freshness windows even though their underlying Fountain events are up to 14 days old.
+- Because rows are versioned, the new V2 row also coexists with prior V1 rows. Consumer queries do not consistently choose one active version or deduplicate event IDs. Newly backfilled events may therefore be overrepresented where both versions' rows fall inside a consumer window; the dominant distortion is that event age is replaced by scoring time.
+
+**Assessment:** the source path and current launch configuration make this a high-priority G-99 Phase 0 temporal-semantics issue. It is not just a speculative edge case in a dormant optional file: the keepalive config is set to V2, and deployment commits say the swap was armed. However, without host process/log/database evidence we cannot say that the latest host start completed a backfill or that a consumer threshold fired. Do not silently change timestamps, remove versions, or alter consumer semantics before Gate 0. A future repair should preserve event time separately from score-write time and define per-consumer version/dedup policy.
+
+
+## 97. Vitarka/vicara have a real Fountain-to-Fountain memory wire, but not a user-sentence operation compiler (29 November 2026)
+
+The descriptive MIND_MAP can be tied to an actual, narrow source path without granting it authority:
+
+- **Vitarka (applied thought):** in Stage-6 wide mode, the selected focal item is saved as `self._last_focal_item = _kw.get('item')`. The code comment says this recording has no effect on selection, ordering or the current prompt in that fire. It is the recorded object that was taken hold of.
+- **Vicara (sustained thought):** on a later Fountain fire, `_retrieve_context_beliefs()` checks `NEX5_ASSOC_RECALL=1` and `own_n>1`, then `_associative_recall()` reads the previous fire's `_last_focal_item` as a query. It tokenizes the thread and candidate own-content beliefs, ranks by overlap, limits the number of dedicated slots, excludes tier-8 retired content and uses a six-hour per-thread already-shown set. The regular own-content retrieval budget is reduced by the associative slot count so total context is not expanded.
+- `nex_keepalive.sh` currently sets `NEX5_ASSOC_RECALL=1`; `tests/test_associative_recall.py` has eight tests for relevance over recency, no thread/no overlap, ranking/cap, tier-8 exclusion, six-hour dedup, reader failure and lazy state.
+- This gives a concrete one-moment-to-next-moment cognitive continuity mechanism in the Fountain generator. It uses the previous Fountain fire's chosen focal object, not the current human chat sentence. It is not imported by the Stage-B `ToolCaller` and produces selected belief context, not machine instructions.
+
+This is a useful positive example of a Mind Aspect with an implemented source path: the map names a descriptive functional distinction, and the code carries a focal object across successive Fountain fires. The map remains a descriptive index; the live code path is the actual mechanism. Keep this separate from sentence-to-operation translation.
