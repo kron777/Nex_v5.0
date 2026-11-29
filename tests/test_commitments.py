@@ -172,6 +172,29 @@ class TestProducer(_Store):
             finally:
                 cx.close()
 
+    def test_only_nex_authored_utterances_create_commitment_rows(self):
+        statement = "I will reflect on the threshold problem by tomorrow."
+        # The same commitment-shaped sentence from the user is not parsed as
+        # a NEX obligation. Admin/user text can only perform the narrow
+        # counterparty-release action; it is not a commitment producer.
+        self._chat(T0, "user", statement, admin=1)
+        self.assertEqual(
+            C.scan(),
+            {"commitments": 0, "intentions": 0, "releases": 0},
+        )
+        self.assertEqual(self._rows(), [])
+
+        # The identical sentence authored by NEX is admitted by the parser.
+        self._chat(T0 + 1, "nex", statement, admin=1)
+        self.assertEqual(
+            C.scan(),
+            {"commitments": 1, "intentions": 0, "releases": 0},
+        )
+        rows = self._rows()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["kind"], "commitment")
+        self.assertEqual(rows[0]["source"], "chat")
+
     def test_intentions_never_enter_the_ledger(self):
         self._fire(T0, "I will think about patience someday.")
         C.scan()
@@ -307,6 +330,35 @@ class TestPhaseTwoControls(_Store):
         X.reconcile(now=T0 + 40 * DAY)
         self.assertEqual(self._valence()[b]["state"], "breached")
         self.assertEqual(graph(), before)          # zero confidence change, zero new edges
+
+
+class TestSemanticEvidenceLimits(_Store):
+
+    def test_topic_overlap_can_mark_explicit_denial_as_think_discharge(self):
+        self._fire(T0, "I will reflect on the threshold problem by tomorrow.")
+        stats = C.scan()
+        self.assertEqual(stats["commitments"], 1)
+        cid = self._rows()[0]["id"]
+
+        # This later Fountain thought explicitly says the promised reflection
+        # did NOT happen, but it contains both topic tokens extracted from the
+        # original commitment. The current evidence selector is topic overlap.
+        self._fire(
+            T0 + HOUR,
+            "I did not reflect on the threshold problem; I left it untouched.",
+        )
+        cx = connect(self.conv)
+        # The production reconciler sets Row before calling evidence().
+        # Match that caller contract in this direct extractor characterization.
+        cx.row_factory = Row
+        try:
+            discrepancy, evidence = C.evidence(cx, cid, dyn_db=self.dyn)
+        finally:
+            cx.close()
+
+        self.assertEqual(discrepancy, 0.0)
+        self.assertTrue(evidence["discharged"])
+        self.assertEqual(evidence["kind"], "think")
 
 
 class TestCanaries(_Store):
