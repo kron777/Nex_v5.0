@@ -20,6 +20,7 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool):
     monkeypatch.setenv("NEX5_DATA_DIR", str(data_dir))
     monkeypatch.setenv("NEX5_ADMIN_HASH_FILE", str(data_dir / "admin.argon2"))
     monkeypatch.setenv("NEX5_SPEECH_ENABLED", "false")
+    monkeypatch.setenv("NEX5_INTAKE_RESONANCE_OFF", "1")
     monkeypatch.setenv("NEX5_SURPRISE_WEIGHT", "1")
 
     from substrate.init_db import init_all
