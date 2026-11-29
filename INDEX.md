@@ -2523,3 +2523,16 @@ A direct source re-read of `stage4_membrane/classifier.py`, `router.py`, `theory
 **Next mode — STUDY:** a small table-driven characterization of classifier boundary words and their route/register consequences would resolve whether this is a real false-positive class. Do not change the classifier before measuring the exact inputs and downstream effects.
 
 **Governance:** no runtime or policy change. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
+
+
+## 80. Membrane classifier boundary probe — test-coverage finding (29 November 2026)
+
+**Current source snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`. The classifier blob remains `84f68975083266ba1a3fecf5322664392711bf10`; the existing membrane test file blob is `2137d27538ad6e510dca6f94abbd9e5a677c910e`.
+
+The existing `tests/test_membrane.py` covers representative self-inquiry phrases and representative world questions, but it does not cover substring boundaries or near-collision words. The classifier loops over `_SELF_INQUIRY_KEYWORDS` and applies `keyword in query.lower()`. Because `you` is one keyword, `youth` is sufficient to match it. The source therefore predicts that a world-oriented query such as “youth employment trends in South Africa” will be classified INSIDE. The existing world-query fixtures do not falsify this case.
+
+**Evidence level:** source-derived deterministic test hypothesis, not yet executed as a test; no observed runtime frequency and no verified user-facing consequence. The router's INSIDE path would additionally attach self-model state and the philosophical register hint, so the effect is not merely a label change. The exact retrieval result depends on the supplied belief store and must be measured separately.
+
+**Next bounded action:** add table-driven tests for (a) positive self-inquiry phrases, (b) world queries containing keyword substrings such as `youth`, and (c) neutral boundary terms. Capture classifier side and router return fields using controlled fakes. Before calling any mismatch a defect, confirm intended semantics against an authoritative membrane contract; do not infer that all pronouns or substring matches are wrong. If confirmed, propose the smallest token-boundary correction with regression tests, still subject to Phase 0 authority.
+
+**Disposition:** test-coverage gap / candidate false-positive, not a runtime fix. No source, tests, map, flags, schema, database, prompt policy or authority changed. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
