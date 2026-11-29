@@ -2405,3 +2405,16 @@ ProblemMemory, ThoughtPacket, faculty blocks or the Tibetan Mind Map.
 
 No runtime, schema, flag, host, action authority, frozen specification,
 roadmap, Phase 0 or Gate 0 boundary changed.
+
+
+**Sentence-to-machine evidence milestones (research progress, not implementation completion):**
+
+`[██░░░░░░░░] 20% — 1 of 5 source-evidence milestones complete.`
+
+1. Current interpretation, context-retrieval and narrow capability paths mapped at source level — complete for the bounded route inspected.
+2. Canonical existing Sentence Code path/schema/producer/consumer located — NOT LOCATED.
+3. Join from that representation to a typed operation and capability validation — not established.
+4. Approval, execution and independent verification chain — not established as one complete path.
+5. End-to-end human-sentence-to-machine-operation test — not run.
+
+The percentage is only a count of these five research milestones; it is not a claim that NEX is 20% implemented or 20% sentient. Preserve the user's statement that the Sentence Code already exists as a project constraint, while keeping its repository location UNKNOWN until found. Do not create a replacement.
