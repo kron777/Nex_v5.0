@@ -206,6 +206,81 @@ class TestFountainGenerator(unittest.TestCase):
         gen.generate(ds, self.readers["beliefs"])
         self.assertEqual(gen.last_thought(), "the loop is closed")
 
+    def test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt(self):
+        class BranchState:
+            def status(self):
+                return {
+                    "branches": [
+                        # Readiness consumes focus_increment labels; branch
+                        # selection and workspace arbitration consume focus_num.
+                        {"branch_id": "ai_research", "focus_increment": "f", "focus_num": 0.9},
+                        {"branch_id": "systems", "focus_increment": "b", "focus_num": 0.2},
+                    ],
+                    "consolidation_active": True,
+                    "active_branch_count": 2,
+                    "total_branches": 10,
+                    "aggregate_focus": "d",
+                    "aggregate_texture": "b",
+                }
+
+        # Isolated, deterministic generation: branch selection is forced to
+        # the hottest Bonsai branch, momentum persists it, and the next prompt
+        # reads the resulting branch-labelled self-narrative.
+        with mock.patch.dict(os.environ, {
+            "NEX5_SELF_NARRATIVE": "1",
+            "NEX5_MOMENTUM": "1",
+            "NEX5_BRANCH_TEMP": "0",
+            "NEX5_RETRIEVAL_TEETH": "0",
+            "NEX5_HOT_OBSERVER": "0",
+            "NEX5_GLOBAL_WORKSPACE": "1",
+        }):
+            from theory_x.stage6_fountain.generator import FountainGenerator
+            gen = FountainGenerator(
+                sense_writer=self.writers["sense"],
+                dynamic_writer=self.writers["dynamic"],
+                voice_client=_mock_voice_client(
+                    "A fresh research signal changes how I frame this question today"
+                ),
+                dynamic_reader=self.readers["dynamic"],
+                beliefs_writer=self.writers["beliefs"],
+                beliefs_reader=self.readers["beliefs"],
+            )
+            for i in range(21):
+                self.writers["beliefs"].write(
+                    "INSERT INTO beliefs (content, tier, confidence, created_at, source, locked) "
+                    "VALUES (?, ?, ?, ?, ?, 0)",
+                    (f"continuity test belief {i}", 5, 0.5, int(time.time()), "auto_growth"),
+                )
+            time.sleep(0.05)
+
+            result = gen.generate(BranchState(), self.readers["beliefs"])
+            self.assertEqual(
+                result,
+                "A fresh research signal changes how I frame this question today",
+            )
+
+            event = self.readers["dynamic"].read_one(
+                "SELECT hot_branch FROM fountain_events ORDER BY ts DESC LIMIT 1"
+            )
+            self.assertEqual(event["hot_branch"], "ai_research")
+
+            carried = self.readers["dynamic"].read_one(
+                "SELECT branch, thought_fragment FROM momentum WHERE id=1"
+            )
+            self.assertEqual(carried["branch"], "ai_research")
+            self.assertIn("fresh research signal", carried["thought_fragment"])
+
+            next_prompt, _ = gen._build_prompt(BranchState().status(), 21, {"5": 21})
+            self.assertIn(
+                "My attention in the last few hours has been on: ai_research.",
+                next_prompt,
+            )
+            self.assertIn(
+                "Carried forward from my last thought (I was on ai_research)",
+                next_prompt,
+            )
+
+
     def test_build_prompt_contains_drift_anchors(self):
         gen = self._make_generator()
         ds = _mock_dynamic_state(hot_branch="curiosity")
