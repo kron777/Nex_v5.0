@@ -1,8 +1,8 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §146 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Latest verified code/test commit:** 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78, workflow 46316372661: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections. Sandbox and mind-map checks exited successfully; warnings are recorded in §146.
+**Record extends through:** §147 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Latest verified code/test commit:** e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections. Sandbox and mind-map checks exited successfully; warnings are recorded in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -3594,3 +3594,66 @@ Established:
 The sandbox and mind-map checks exited successfully. The mind-map output reported 30 nodes, 0 unverified, 12 dark and 2 blocked, with warnings for the missing doctrine references VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, and the past-due p13_finitude unblock dated 21 November 2026.
 
 No runtime, schema, prompt, flag, threshold, authority, host state or frozen-specification change. No defect classification or Phase 1 authorization. See research/NEX_CHAT_REPLY_FIDELITY_CHARACTERIZATION_2026-11-30.md and docs/nex manual.txt Supplement 69. Phase 0 / Gate 0.
+
+
+## §147 — Sentence-to-operation and final-display chain; trace/redaction boundary (30 November 2026)
+
+**Exact-head validation:** commit e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**, zero known-intentional deselections. Sandbox baseline exited successfully. Mind-map check exited successfully: 30 nodes, 0 unverified, 12 dark, 2 blocked. Warnings: missing cited files VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt; p13_finitude unblock dated 21 November 2026 is past due.
+
+### 1. Bounded sentence to operation wire
+
+The tested route is a narrow intent/prefix parser, not a general natural-language-to-code compiler. ToolCaller recognises a bounded list of intent triggers, extracts only a numeric expression after an accepted prefix, rejects unsupported characters and operator-free strings, and enforces a 990-character expression and 61-AST-node bound before the registry wrapper.
+
+The registry wraps the expression as print(expression) and interprets a restricted numeric AST. It does not execute arbitrary Python. For “calculate 15 * 37”, the route builds typed python_exec input with code print(15 * 37), and the registry returns 555.
+
+The final grammar matrix has six supported forms, all producing the expected typed result:
+- calculate 15 * 37
+- compute 15 * 37
+- evaluate 15 * 37
+- what is 5 * 111
+- what's 5 * 111
+- result of 15 * 37
+
+Eight tested forms remain unselected: a bare expression; “calculate 15 times 37”; word-number arithmetic; “math 15 * 37”; “formula 15 * 37”; multi-digit “what is 15 * 37” and “what's 15 * 37”; and “what is the result of 15 * 37”. The single-digit what-is/what's selector limitation follows from the current one-digit intent pattern. Although the registry's restricted AST evaluator also has math functions/constants, the current sentence parser's character grammar excludes letters, so those function calls are not reachable through this chat sentence path.
+
+This is a demonstrated, bounded operation wire—not general sentence/code synthesis. No parser behavior was widened.
+
+### 2. Operation, prompt, final reply and browser display
+
+The route selects ToolCaller, builds typed kwargs, invokes ToolRegistry.execute and inserts a successful result into belief_text. Prompt assembly places that content into voice_prompt under the phrase “Your interior right now”. The model receives the tool result as prompt context, but the live route has no production operation-verification or final-reply-fidelity verdict.
+
+The initial and retry candidates are not final answers. The accepted anti-repeat retry may replace the first candidate; the accepted provenance retry may replace the prior candidate. The seven route tests now include a stacked case: RESULT: 555 → RESULT: 554 → RESULT: 553. It verifies that the provenance retry is parented to the accepted anti-repeat candidate and that the final sanitised output descends from the provenance candidate. The final answer is RESULT: 553, inconsistent with the independently captured fixture result 555. Neither retry criterion verifies factual agreement.
+
+The route sanitises the selected text, stores the same final text in the assistant row, records an output digest and returns the text as /api/chat JSON. The browser sendChat() consumes d.text and streamIntoDiv() appends characters through textContent. The chat CSS uses white-space: pre-wrap. Source inspection therefore finds no second semantic rewrite in the immediate display path. This was source-inspected, not browser-E2E tested.
+
+The optional read-aloud path obtains the latest visible text using textContent.trim(), posts it to /api/speech/say, validates non-empty text and a 2,000-character maximum, then passes the text to the existing Kokoro synthesis backend. This is a separate audio path; audio pronunciation/playback was not E2E tested.
+
+### 3. Tool prompt trust boundary
+
+The current ToolCaller.build_tool_prompt includes the tool name and output, but it does not retain the fetched source URL or explicitly mark external web_fetch output as UNTRUSTED. The existing tests/test_tool_prompt_trust.py intentionally xfails on this reproduced wrapper gap. The fetched text is appended to belief_text and enters the same “Your interior right now” prompt region.
+
+The fetcher separately restricts URL schemes, credentials, domains and redirects. Those network restrictions do not establish a prompt trust boundary. No adversarial model outcome was demonstrated by this characterization. Keep this as an open prompt-boundary investigation, separate from the arithmetic route; do not classify it as a proven exploit or silently change runtime behavior.
+
+### 4. Trace redaction versus plaintext diagnostic file
+
+The trace overlay is created only when NEX5_TRACE_OVERLAY is explicitly truthy. influence_trace._safe_metadata hashes text-bearing metadata such as prompt, text and reply. tests/test_influence_trace.py::test_text_is_hashed_and_never_persisted verifies that raw prompt/reply strings are absent from the JSONL trace sink and that digest/length metadata remains.
+
+**Separate path:** on each model-generation turn, gui.server.api_chat also best-effort writes the full user prompt and full composed voice prompt to /tmp/nex5_last_chat_prompt.log using open(..., "w"). This includes composed faculty/belief context and can include injected tool output. This write is not controlled by NEX5_TRACE_OVERLAY; it is not the trace JSONL sink. Its actual owner, permissions, retention and host exposure were not inspected here. Do not claim a leak or a permissions mode without a host check. Record it as an explicit host data-handling inspection item before any defect classification or remediation decision.
+
+### 5. Evidence limits and meta-review
+
+The branch changes tests and documentation only. The source paths checked against main at b0b1171d have matching blob SHAs on the tested branch, including gui/server.py, ToolCaller, the registry, influence_trace.py, provenance, browser assets, voice and speech modules. There is no source/runtime change in this investigation.
+
+Evidence is source-inspected and CI-tested at fixture level. It is not a host runtime observation, production verification, browser E2E, live-model semantic validation or audio E2E. The test-local verification and fidelity events are appended after the HTTP request returns; they demonstrate representation and joinability, not an in-request gate or causal influence over the reply.
+
+Meta-review: the current narrow parser is a validated wire, not a pattern to force across all human language. Preserve the separation between cognitive interpretation, typed operation representation, capability validation, approval authority, execution, verification and final communication. Mind Aspects and the descriptive Tibetan mind map do not acquire a gating or veto role from this work.
+
+### 6. Next discriminating research
+
+1. Inspect /tmp/nex5_last_chat_prompt.log ownership, mode, creation/overwrite behavior and retention on the actual host; do not infer exposure from source alone.
+2. Characterise external tool prompt context with source attribution and an explicit untrusted-data boundary, using fixed tests before any live-model experiment.
+3. Extend sentence coverage only through a declared grammar/typed mapping and negative controls; do not broaden regexes by guesswork.
+4. Examine non-deterministic tool results and paraphrased/partial answers; retain unverified when the verifier cannot establish a claim.
+5. Add browser/audio E2E only when the harness can test the actual rendered text and spoken output without changing the runtime path.
+
+No production verifier, second store, prompt rewrite, threshold, flag default, authority, host state, frozen-specification or runtime change. No defect classification, merge or Phase 1 authorization. Phase 0 / Gate 0 remains.

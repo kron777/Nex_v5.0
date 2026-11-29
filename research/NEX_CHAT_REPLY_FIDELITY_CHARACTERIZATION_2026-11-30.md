@@ -8,16 +8,16 @@
 
 ## Scope and evidence
 
-Phase 0 / Gate 0. The artifact tests/test_chat_reply_fidelity_characterization.py adds six route-level tests. No runtime module, schema, prompt, flag default, threshold, host state, authority or frozen specification changed. The existing default-off trace is used in isolated temporary data/sink locations.
+Phase 0 / Gate 0. The initial artifact added six route-level tests. The current test file contains seven route-level reply-fidelity tests plus one ToolCaller grammar matrix (eight tests total). No runtime module, schema, prompt, flag default, threshold, host state, authority or frozen specification changed. The existing default-off trace is used in isolated temporary data/sink locations.
 
 The exact-head sandbox CI result was:
 
-- **3,085 passed**
+- **3,087 passed**
 - 7 skipped
 - 5 xfailed
 - 86 subtests passed
 - 0 known-intentional deselections
-- 171.84 seconds for the pytest baseline
+- 222.34 seconds for the pytest baseline
 
 The sandbox probe passed. The final mind-map check exited successfully and printed: 30 nodes, 0 unverified, 12 dark, 2 blocked. It also emitted warnings for missing cited files VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, plus the past-due p13_finitude unblock dated 21 November 2026. These warnings are reported, not reclassified as clean or as part of this experiment.
 
@@ -83,3 +83,57 @@ The retry cases are the key discriminator: the first candidate is correct, but t
 4. Keep interpretation, typed operation, capability validation, approval, execution, verification and final communication as separate contracts.
 
 Do not introduce a second store, production verifier, threshold, prompt change or authority change based on this characterization alone.
+
+
+## Addendum — sentence grammar, combined retries, display and data-handling boundary (30 November 2026)
+
+**Latest exact-head commit:** e942226a9977e9317e79ce2939d7a2e11165dd04  
+**Workflow:** 46318225403 — **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**, zero known-intentional deselections. Sandbox check passed. Mind-map check passed with 30 nodes, 0 unverified, 12 dark, 2 blocked; warnings remain for missing VIRTUE_SLATE.md, missing mental_factors_inventory_alobha_spec.txt, and past-due p13_finitude unblock dated 21 November 2026.
+
+### Bounded sentence-to-operation grammar
+
+The current ToolCaller route accepts six tested forms:
+- calculate 15 * 37
+- compute 15 * 37
+- evaluate 15 * 37
+- what is 5 * 111
+- what's 5 * 111
+- result of 15 * 37
+
+All become typed python_exec input and return 555 through the restricted AST interpreter. Eight negative controls remain unselected: a bare expression; calculate 15 times 37; calculate fifteen times thirty-seven; math 15 * 37; formula 15 * 37; what is 15 * 37; what's 15 * 37; what is the result of 15 * 37.
+
+The immediate what-is selector is restricted to a single digit by the current intent regex. The math and formula trigger patterns do not have corresponding accepted extraction prefixes. The registry's safe AST evaluator supports some math functions/constants, but the caller rejects letters, so these are not available through the current sentence path. This is a constrained grammar, not general language-to-code synthesis; no parser widening was made.
+
+### Combined retry test
+
+The seventh route test accepts both retries in one turn: first answer RESULT: 555, anti-repeat candidate RESULT: 554, provenance candidate RESULT: 553. The event sequence and parent edges confirm the provenance retry is descended from the accepted anti-repeat candidate and is the parent of the sanitised output. The final candidate is inconsistent with the actual fixture result 555. Retry criteria remain repetition/mirror criteria, not result correctness.
+
+### Display and speech source trace
+
+/api/chat returns the final sanitised text in JSON; the same text is stored in the assistant row and represented by an output digest. The browser sendChat() consumes d.text, and streamIntoDiv() writes characters through textContent; the CSS uses white-space: pre-wrap. The immediate UI path therefore does not perform another semantic rewrite. This is source-inspected, not browser E2E-tested.
+
+The optional read-aloud control retrieves the latest visible text with .textContent.trim(), posts it to /api/speech/say, and the handler enforces non-empty text and a 2,000-character cap before passing it to the existing Kokoro synthesis backend. This audio path was not E2E tested.
+
+### Prompt trust and data handling
+
+External web_fetch output is inserted into model-facing prompt context without retaining the source URL or an explicit UNTRUSTED delimiter. The existing tests/test_tool_prompt_trust.py intentionally xfails on this wrapper gap. URL allowlisting and redirect restrictions do not replace a prompt trust boundary. No adversarial model outcome was demonstrated.
+
+The trace overlay is default-off unless NEX5_TRACE_OVERLAY is explicitly truthy. _safe_metadata hashes text-bearing metadata; tests/test_influence_trace.py::test_text_is_hashed_and_never_persisted confirms raw prompt/reply strings are absent from the JSONL sidecar.
+
+Separately, gui.server.api_chat best-effort writes the complete user prompt and composed voice prompt to /tmp/nex5_last_chat_prompt.log on model-generation turns. This write is not controlled by NEX5_TRACE_OVERLAY and may include injected tool output and composed internal context. The actual host file owner, permissions, lifecycle and exposure were not inspected. Treat them as UNKNOWN until host verification; do not claim an incident or permissions mode from source alone.
+
+### Source baseline and evidence limits
+
+The relevant inspected source files—gui/server.py, ToolCaller, ToolRegistry, influence_trace.py, provenance, browser JS/template/CSS, voice adapter and speech modules—have matching blob SHAs between main b0b1171dce7757daa20ce1f417de2530b789b6cc and the tested branch. This investigation adds tests and documentation only.
+
+Evidence is source-inspected and CI-tested at fixture level. It is not host runtime observation, browser E2E, live-model semantic validation, or audio E2E. Test-local verification and reply-fidelity events are appended after the HTTP response returns and are post-hoc representation, not a production gate.
+
+### Next research
+
+1. Check host ownership, mode and retention of /tmp/nex5_last_chat_prompt.log.
+2. Test source attribution and explicit untrusted delimiters for external web_fetch text before any live-model experiment.
+3. Extend sentence coverage through declared typed grammar and negative controls, not heuristic widening.
+4. Test non-deterministic tools, paraphrase and partial answers; retain unverified when no bounded verifier exists.
+5. Consider browser/audio E2E only with a harness that measures actual display and speech.
+
+No runtime, second store, prompt, threshold, flag, approval authority or frozen-specification change. No defect classification, merge or Phase 1 authorization. Phase 0 / Gate 0 remains.

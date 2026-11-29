@@ -1,6 +1,6 @@
 NEX MANUAL
 AI DEVELOPER REFERENCE
-Repository companion edition — 29 November 2026
+Repository companion edition — 30 November 2026
 
 PURPOSE
 This is a portable operating reference for any AI or human assisting with NEX research, development, testing, repository work, integration, documentation and handover. It is deliberately a manual, not a governing specification. It does not override Founder Sign-Off, the frozen specification, runtime truth or the roadmap. It is not permission to make changes.
@@ -3716,3 +3716,34 @@ Positive control, wrong model answer, failed tool, accepted anti-repeat retry, a
 **Post-hoc qualification:** the observer runs after the HTTP response has returned. It demonstrates trace representation and testability, not production verification, an in-request gate, or causal influence on the model. It is not a semantic verifier for arbitrary language or non-deterministic tools.
 
 No runtime or authority change. Phase 0 / Gate 0 remains.
+
+
+---
+
+## Supplement 70 — Sentence-to-operation and final-display chain (30 November 2026)
+
+**Latest exact-head validation:** commit e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**, zero known-intentional deselections. Sandbox baseline passed. Mind-map check: 30 nodes, 0 unverified, 12 dark, 2 blocked; warnings for missing VIRTUE_SLATE.md, mental_factors_inventory_alobha_spec.txt and past-due p13_finitude unblock (21 November 2026).
+
+### Current demonstrated path
+
+The current chat route supports a constrained arithmetic sentence path. ToolCaller recognises selected prefixes and extracts a numeric expression, then builds typed python_exec input such as code=print(15 * 37). The registry interprets a bounded numeric AST and returns 555; it does not execute arbitrary Python. This is not a general natural-language compiler.
+
+The grammar test confirms six supported forms and eight unsupported forms. Notable limits: “what is 15 * 37” and “what's 15 * 37” are not selected because the intent regex currently recognises one immediate digit, while “math” and “formula” are not extraction prefixes. The registry's math function vocabulary is broader than the chat sentence parser can reach because the caller rejects letters.
+
+### Reply and display
+
+Seven route-level tests exercise the real Flask route, ToolCaller, ToolRegistry, isolated DB and deterministic model replies. They cover correct/wrong outputs, failed execution, accepted anti-repeat and provenance retries, an out-of-grammar answer, and both retries accepted in one turn (555 → 554 → 553). The final route text, assistant row and output digest align. The retry acceptance criteria do not verify factual agreement.
+
+The immediate browser client reads d.text and streams it with textContent; CSS preserves line breaks. This is source-inspected, not browser-E2E tested. Read-aloud uses the latest visible text after trimming outer whitespace, applies a 2,000-character limit and invokes the existing Kokoro backend. Audio output was not E2E tested.
+
+### Tool trust and data handling
+
+The current external web_fetch wrapper omits the source URL and an explicit UNTRUSTED boundary from the model-facing prompt. tests/test_tool_prompt_trust.py xfails on this wrapper gap. URL allowlisting and redirect restrictions do not replace prompt trust delimiting. No adversarial model outcome was demonstrated; no runtime change is made.
+
+The trace JSONL overlay hashes text-bearing metadata and the existing trace test checks that raw prompts/replies are not persisted there. Separately, gui.server.api_chat writes the full user and voice prompts to /tmp/nex5_last_chat_prompt.log during model generation, independently of the trace-overlay flag. Host owner, permissions and retention are unknown; inspect on the actual host before classifying this as a defect or asserting exposure.
+
+### Boundaries and next work
+
+All source files checked for the route, parser, registry, trace, provenance, browser, voice and speech path match the main snapshot b0b1171d. This branch changes tests/docs only. Test-local verification runs after the API response and is post-hoc—not a production verifier or gate. No browser/audio runtime test, no host runtime observation and no general semantic verifier.
+
+Next: check the diagnostic log's actual host permissions/lifecycle; test source-carrying untrusted web content; extend the sentence grammar only with explicit typed mappings and negative controls; study non-deterministic results and paraphrased claims. Do not give Mind Aspects or the descriptive Tibetan map gate/veto authority. Keep interpretation, operation representation, capability validation, approval, execution, verification and final communication distinct. Phase 0 / Gate 0; no production fix, merge or Phase 1 authorization.

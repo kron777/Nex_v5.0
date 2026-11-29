@@ -1,6 +1,6 @@
 # NEX v5.0 — Phase 0 Mainline Handoff
 
-**Date:** 29 November 2026  
+**Date:** 30 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
@@ -953,3 +953,18 @@ The six route-level cases show:
 The test-local verification and reply-fidelity records are appended after the route returns, through the same trace object. They are post-hoc evidence only, not a production verifier or gate. The fixture is exact numeric output only; general natural-language and non-deterministic tools remain open research.
 
 The mind-map check exited successfully but emitted the warnings listed in INDEX §146. No runtime or frozen-specification change. No defect classification. Phase 0 / Gate 0.
+
+
+## Sentence-to-display and data-handling continuation — 30 November 2026
+
+**Latest exact-head test evidence:** commit e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox baseline passed. Mind-map check: 30 nodes, 0 unverified, 12 dark, 2 blocked. Warnings: missing VIRTUE_SLATE.md, mental_factors_inventory_alobha_spec.txt, and past-due p13_finitude unblock dated 21 November 2026.
+
+The latest test file has seven route-level reply-fidelity tests plus one bounded ToolCaller grammar matrix. The stacked retry case confirms that both anti-repeat and provenance retries can be accepted in sequence, replacing 555 with 554 and then 553; the final reply is inconsistent with the captured arithmetic result. The parser matrix establishes a narrow set of accepted prefixes and explicit unsupported phrasings; no production parser behavior changed.
+
+The immediate browser route displays the same d.text via textContent with line breaks preserved. This is source-inspected, not browser-E2E tested. Optional read-aloud trims outer whitespace, is limited to 2,000 characters and uses the existing Kokoro backend; no audio E2E is claimed.
+
+Two separate data/trust findings:
+- web_fetch output enters the model prompt without source attribution or an explicit UNTRUSTED delimiter; the existing prompt-trust test xfails on this wrapper gap. This is not a reproduced model exploit.
+- Trace JSONL text metadata is hashed, but the route separately writes full user/voice prompts to /tmp/nex5_last_chat_prompt.log for model turns. Actual host permissions/retention are UNKNOWN and need host inspection. Do not infer a breach.
+
+All inspected source modules for this path match main at b0b1171d; this branch remains test/documentation-only. No runtime change, defect classification, merge or Phase 1 authorization. See INDEX §147, manual Supplement 70, and the updated research report.
