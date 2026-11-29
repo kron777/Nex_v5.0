@@ -1736,3 +1736,38 @@ The tracked keepalive launcher sets NEX5_WORLD_CONSOLIDATE=1; the worker
 waits 30 minutes before its first pass and then repeats every 30 minutes.
 Actual live process state and stable-cluster frequency remain UNKNOWN.
 Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 30 — 29 NOVEMBER 2026
+HISTORICAL PROMOTION DESIGN/RUNTIME DIVERGENCE
+======================================================================
+
+See INDEX.md §104 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §9
+
+A same-revision comparison at the 23 April 2026 Phase-4 implementation
+commit aa0e4d5680c4ffa44a8793aad6c416d367b91d16 establishes:
+
+- SPECIFICATION.md says promotion is phenomenon-triggered, not
+  threshold-counter-based, and describes repeated corroboration as a
+  belief continuing to match reality across many cases.
+- The initial stage3_world_model/promotion.py already used a persisted
+  corroboration_count and thresholds 3/5/8/12/20.
+- The Phase-4 implementation commit message itself records those thresholds.
+
+The mismatch therefore existed at the first Stage-4 implementation
+milestone; it is not a recent regression introduced by current work.
+
+Authority qualification: current INDEX authority guidance says the older
+root SPECIFICATION.md must not substitute for the current user-approved
+Master Roadmap or frozen consolidated S-01–S-25 register. The separate
+user-authored Development Proposal V2.1 and its approval record remain
+NOT LOCATED in reviewed repository/library materials. Do not reconstruct
+or infer those documents from the old specification, current code or this
+manual.
+
+This is a historical design/runtime divergence and an authority dependency,
+not a defect verdict. Runtime thresholds are source truth, not evidence of
+current approved intent. Do not change counter semantics or substitute an
+event-flag model without the controlling document/explicit authority.
+Phase 0 / Gate 0.
