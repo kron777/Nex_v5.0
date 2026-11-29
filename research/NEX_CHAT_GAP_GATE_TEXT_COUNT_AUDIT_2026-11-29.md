@@ -70,3 +70,17 @@ This is a distinct **producer path**, not a new underlying defect class: both th
 **Manual-method extension:** the projection-boundary checklist should enumerate *all writers to the shared rendered object* between its initial construction and the decision, not just the nearest preceding adapter. Use one negative control per distinct producer family where that family has a different trust/meaning contract. Then deduplicate the finding at the consumer boundary rather than opening unrelated defects for each writer.
 
 **Follow-up status:** this test was added on the same Phase 0 branch as the FocusLoop/ProblemMemory test, so both producer paths can be reviewed and verified together. Exact-head CI for the combined branch is pending. No runtime code, thresholds, prompt, schema, flag, host or action-authority change.
+
+
+## Register AUTO control — zero-retrieval route confirmation (29 November 2026)
+
+A follow-up test, `tests/test_chat_auto_register_fallback_characterization.py`, joins the source-level UI path to the real route behaviour:
+
+- The HTML dropdown's first option is `AUTO` with value `""`; `app.js` sends `register: reg || undefined`, so AUTO omits the register field.
+- The route's no-register fallback selects Philosophical; `voice.registers.default_register()` and the current `classify()` stub both return Conversational, but neither is called by that API branch.
+- The new test uses a unique-token query and explicitly asserts that the real `BeliefRetriever` returns no rows (the standard DB initializer seeds baseline beliefs).
+- It sends `POST /api/chat` without a register, then asserts that the response register is Philosophical and the deterministic model request is made despite zero actual retrieval matches. This is the register's `_ALLOW_THIN_REGISTERS` exemption, not evidence that the gap counter saw belief rows.
+
+**Fixture history:** the earlier PR #495 attempt failed its full run because its supposed no-belief/plain-text control used a generic query that matched seeded baseline beliefs. The test expected no model call but the route had a real belief hit. Do not use that failed run as evidence. The new fixture uses the same unique-token/retriever assertion discipline as the green #497 tests.
+
+**Disposition:** the route consequence is now characterized with a valid zero-retrieval fixture. The AUTO label / fixed Philosophical fallback remains a UI/API contract ambiguity, not an automatic defect verdict: the server comment says the override was intentionally made for probe-quality richness. No label, register selection, classifier or gate change is selected. See manual Supplement 56, INDEX §132, and `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`.
