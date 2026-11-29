@@ -75,3 +75,12 @@ No frozen S-01–S-25/M1.8 content, accepted C-1 through C-4, revised U-08, Mast
 ### Missing doctrine references and p13_finitude marker
 
 The current map check still warns that meta.doctrine cites VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, neither of which appears in the current repository tree. A Library title-only search for both exact names returned no results. Preserve NOT LOCATED / UNKNOWN; do not reconstruct them. The p13_finitude note carries UNBLOCK 2026-11-21 PAST DUE and explicitly says the marker is not authorization to rearm. Live process state remains UNKNOWN. The map remains descriptive only.
+
+
+### Separate Sentience 5.5 codebase — preserve term and port boundaries
+
+Prior conversation also refers to a separate repository as “sentence 5.5” and to its source as “Sentience Code”, refined through five AI iterations with function-specific nodes. The current repository inspected is `kron777/Sentience_5.5` at `1767acf1fdb321d046261eb3c3059084c85fc0c8`. It contains separate prototypes such as `Cognitive_Reasoning_Node.py` and `Action_Execution_Node.py`; those are not a canonical NEX Sentence Code schema or a verified runtime path into NEX.
+
+The NEX `theory_x/SENTIENCE_TRANSLATION_MAP.md` is explicitly dated 2026-05-09. Its historical summary lists 74 extracted Node classes, ~65 distinct cognitive nodes, 6 ported, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. It specifically marks `CognitiveReasoningNode` out of scope because direct coupling to nine nodes conflicts with the then-current NEX doctrine, and `ActionExecutionNode` out of scope as robotics action approval/execution. This is a historical port map, not current authority; do not silently use it to override the user's statement that the existing Sentence Code is already in NEX.
+
+The terms “Sentence Code” and “Sentience Code” may refer to related but distinct artifacts. This trace preserves the user's current wording and does not assume they are identical. The exact NEX source path/schema, producer and consumer remain NOT LOCATED. The 13 chat-faculty blocks traced in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` are verified prompt inputs, but they are not the ToolCaller operation representation.
