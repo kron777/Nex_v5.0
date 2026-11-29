@@ -708,3 +708,8 @@ Test-only correction commit: `998e32f123d74ef5a61d7f20ec19e42cbd452a29`. The wra
 ## Two-item provenance negative-control probe — 29 November 2026
 
 PR #486 now includes a test-only probe at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c: two distinct Atom articles from one ArxivAI endpoint, different article payloads but shared endpoint provenance, through real A–F and PipelineHooks with isolated storage. It compares a source/branch-only matching belief against a payload-only negative control. Expected: two calls for the metadata match, zero for the payload-only control. Exact-head CI has not yet been observed; do not claim a pass. No runtime change. See INDEX §112 and manual supplement 38. The approved unit of corroboration remains UNKNOWN.
+
+
+## Metacognition prompt-consumer trace — 29 November 2026
+
+The earlier post-tick uncertainty is closed at source level. gui/server.py calls Metacognition.tick(), then format_for_prompt(); a non-empty cue is appended to belief_text and included in the INSIDE voice_prompt sent through VoiceClient. The formatter is empty when there is no recent unresolved event; individual detector families retain their own flags. Mechanism tests include same-tick formatting, but tests/test_gui.py has no metacognition-specific route assertion. Source-level consumption is established; exact GUI payload delivery lacks a dedicated test; model uptake and behavioural benefit remain unmeasured. Next: deterministic route-level capture test only. See INDEX §113 and portable manual supplement 39. No runtime change.
