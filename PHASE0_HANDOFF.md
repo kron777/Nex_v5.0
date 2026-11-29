@@ -577,3 +577,8 @@ Correction to the score note: the optional V2 weight JSON says “Not live until
 Positive mind-aspect trace: MIND_MAP's vitarka/vicara pair corresponds to `_last_focal_item` recorded by wide-mode Fountain generation and used on the following fire by `_associative_recall()` when `NEX5_ASSOC_RECALL=1`. The launcher sets that flag; eight tests cover retrieval mechanics. This is a Fountain cross-fire continuity path, not the user chat Sentence Code or an operation authority. INDEX §97 and wire trace §34 record the boundary.
 
 No runtime changes, feature flags or tests were changed. Phase 0/Gate 0 remains unchanged.
+
+
+## Post-snapshot correction — both vitarka/vicara launch gates (29 November 2026)
+
+`nex_keepalive.sh` sets `NEX5_WIDE_MODES=1` and `NEX5_ASSOC_RECALL=1`, enabling both focal-item recording and next-fire associative retrieval in the repository launch configuration. The MIND_MAP vitarka entry records 2,821 historical `[WIDE MODE] item=...` hits in the 15-Nov soak log; treat this as historical runtime evidence, not current host process state. INDEX §98 and wire trace §35 preserve this distinction. This remains a Fountain cross-fire continuity mechanism, not the user-facing Sentence Code or operation authority.
