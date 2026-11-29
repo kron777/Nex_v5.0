@@ -30,6 +30,13 @@
 - **Discrepancy:** the scope report says `python_exec` runs Python in a subprocess, with a broad standard-library allowlist and module import blocklist. Current source parses a restricted AST and interprets numeric expressions in-process; it does not run arbitrary Python or launch a subprocess. The chat selector is narrower still and only selects numeric expressions behind recognized calculation prefixes.
 - **Qualification:** this is a documentation drift in a historical candidate scope note. The current tool remains chat-path only in the inspected route; no Fountain caller was found in the bounded generator read. This does not establish autonomous code execution or any new fire-path capability.
 - **Disposition:** OPEN documentation correction. A dated addendum has been appended to the scope note; preserve the historical original text. No production code or capability changed; Phase 0/Gate 0 unchanged.
+### D-06 — Successful web-fetch prompt injection drops source provenance and untrusted boundary (29 November 2026)
+
+- **Source:** `theory_x/stage_capability/tools.py::ToolResult/_web_fetch`, `theory_x/stage_capability/tool_caller.py::build_tool_prompt`, `gui/server.py::api_chat`, `tests/test_tool_prompt_trust.py`.
+- **Data path:** successful fetch returns target URL in `ToolResult.input` and page text in `output`. The formatter emits only tool name and result body; `api_chat` appends it to `belief_text`.
+- **Reproduction test:** `tests/test_tool_prompt_trust.py::test_external_tool_output_has_source_and_untrusted_boundary` seeds a source URL plus instruction-like hostile page text, then checks both URL retention and an explicit `UNTRUSTED` boundary. The test deliberately `xfail`s because both properties are currently absent.
+- **Qualification:** source- and test-characterized trust/provenance gap. No successful prompt injection, model obedience or behavioural effect is established. Transport allowlist/redirect/size controls exist but do not substitute for model-boundary provenance/framing.
+- **Disposition:** OPEN for Phase 0 review. A bounded future repair can preserve the existing `ToolResult.input` and explicitly delimit untrusted fetched text. No production code changed; Gate 0 unchanged.
 ### D-03 — MIND_MAP doctrine references absent
 
 - **Evidence:** Current-main CI warns that `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt` are missing. Both paths are absent from the current Git tree; path-specific commit-history searches returned no source-file history. Library searches found references to the filenames in an audit/carry-over text, but did not surface either authoritative source document.
