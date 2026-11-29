@@ -49,12 +49,14 @@ def test_real_subthreshold_prediction_error_still_weights_fountain_belief(
     thought = "I notice a pull toward complexity that I cannot fully name."
     now = time.time()
 
-    # cosine similarity 0.7 against the unit centroid -> distance 0.3.
+    # NEX maps raw cosine similarity to [0,1] as (cos + 1)/2,
+    # then distance = 1 - mapped_cosine. Raw cosine 0.4 therefore
+    # yields the intended producer score 0.3.
     centroid = np.zeros(384, dtype=np.float32)
     centroid[0] = 1.0
     moderate = np.zeros(384, dtype=np.float32)
-    moderate[0] = 0.7
-    moderate[1] = np.sqrt(1.0 - 0.7 ** 2)
+    moderate[0] = 0.4
+    moderate[1] = np.sqrt(1.0 - 0.4 ** 2)
 
     try:
         prediction_id = writers["dynamic"].write(
