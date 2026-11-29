@@ -395,3 +395,16 @@ Inspected NEX5_CHAT_ABLATE, NEX5_CHAT_WORKSPACE, NEX5_SELF_PRESENT and NEX5_TRAC
 Therefore the repository has useful instrumentation for a future approved contribution study, but no current behavioural proof that a given prompt faculty changes answer quality. Keep all flags unchanged. A future approved study must control the base prompt, intervene on one block at a time, preserve safety exemptions, predeclare scoring/counter-cases, capture outputs safely, and replicate. Phase 0/Gate 0 authority remains required before any such experiment.
 
 No tests executed in this session; source/test inspection only. No runtime or flag changes.
+
+
+## 22. Conversation continuity split — distinct stores, readers and gates (29 November 2026)
+
+Current api_chat has multiple distinct continuity pathways:
+
+- _recent_dialogue() reads current-session user/nex messages ordered by message id, sanitizes NEX replies, excludes the just-inserted user turn, and injects up to three pairs only when NEX5_CHAT_MEMORY=1 and the session is admin. NEX5_CHAT_ANTIECHO=1 shortens prior NEX replies to a first-sentence gist while keeping user turns full.
+- ConversationMemory is separately instantiated and reads the same messages table by timestamp with a configurable n_turns (constructed as eight), but no call to its state() or tick() appears in the inspected api_chat route.
+- coincidence.tag_retrieval separately supplies a recent tagged-thought summary and prompt-matched tagged thoughts.
+
+These are not interchangeable. The live conditional transcript is _recent_dialogue; the ConversationMemory object is not invoked by this route; tagged thought retrieval is a separate active context representation. WorkingMemory and SelfNarrative add still other continuity forms. The overlap may create reinforcement, duplication or competing context, but that remains a hypothesis pending source-row overlap and fixture assembly checks.
+
+Next: map row sources, retention/selection windows, overlap, order, sanitization and gates; characterize duplicate insertion with fixture-only tests. Do not consolidate stores or run behavioural experiments under Phase 0. No runtime changes/tests executed.
