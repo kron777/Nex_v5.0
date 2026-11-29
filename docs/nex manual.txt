@@ -2977,9 +2977,12 @@ Observed result:
 - Input-level causal lineage does exist: `input_arrival` stores a digest/length
   for the full prompt; the user-message writer-delta and `tool_execution`
   both point to that event; `tool_prompt_injected` points to execution.
-- The narrower missing link is argument-level: the exact extracted URL
-  and returned body are not separately bound by argument/result digests
-  or source metadata. This is not absence of input-to-execution lineage.
+- The transient `ToolResult` object does contain both `input=target_url` and
+  `output=page_text`, so the pair exists in memory. But
+  `ToolCaller.build_tool_prompt()` includes only tool name and output,
+  omitting the URL, while the durable trace records neither input/output
+  digests nor source metadata. The gap is failure to carry that pairing
+  into the model-facing result and durable provenance record.
 
 The test's first CI run compared the entire system prompt and failed
 because unrelated interior-state context differed. The corrected test
@@ -2994,8 +2997,9 @@ This extends PR #471/#474's earlier finding that fetched external text
 reaches the model-facing prompt without an explicit untrusted-content
 marker. The new test adds source identity: the raw sentence is present,
 but the exact URL argument and returned body are not separately bound.
-The full-prompt digest and causal parent edges already exist; no exact
-argument digest, result digest or trust class was added. No runtime
+The full-prompt digest and causal parent edges already exist. The transient
+`ToolResult` pairs URL and body, but the prompt wrapper drops the URL and the
+trace records neither input nor output digest; no trust class is attached. No runtime
 change, prompt change, trace schema change, allowlist change or policy
 decision is authorised.
 
