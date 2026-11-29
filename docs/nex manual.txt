@@ -1139,3 +1139,42 @@ NEXT
 Verify PR #480 exact-head CI. Establish intended carry lifetime before
 altering the prompt policy. Keep prompt delivery, semantic model uptake and
 beneficial behaviour as separate evidence claims. Phase 0 / Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 16 — 29 NOVEMBER 2026
+UNCLEAN-DOWNTIME SNAPSHOT MTIME IS NOT A PROCESS HEARTBEAT
+======================================================================
+
+See INDEX.md §90 and:
+research/NEX_UNCLEAN_DOWNTIME_SNAPSHOT_MTIME_LIMITATION_2026-11-29.md
+
+When no clean-shutdown marker exists, downtime.record_boot() uses
+state_snapshot.json mtime as the best-effort unclean-downtime start.
+That file is atomically replaced by StateSnapshotWriter, but its normal
+producer is the Fountain loop, not a process-wide heartbeat.
+
+The loop reaches the snapshot call only after:
+- waiting the current Fountain interval;
+- confirming DynamicState exists;
+- passing the fountain_enabled mode gate;
+- completing generator.generate() and the drive-probe opportunity;
+- not observing shutdown before the write.
+
+The write occurs whether or not a thought was returned. If Fountain is
+mode-disabled, a pass fails before the call, or the snapshot write fails,
+the target file's mtime does not advance. The mtime therefore means
+"last successful restart-state snapshot written by an eligible Fountain
+loop pass", not the process termination time.
+
+On an unclean boot, the calculated offline interval can include the
+online-staleness between that last successful snapshot and actual process
+death. The size is not measured or bounded by source alone. A valid clean
+shutdown marker uses a separate timestamp and bypasses this approximation.
+
+This is a source-derived limitation, not evidence that a particular live
+host downtime record was wrong. Do not add a process heartbeat, change the
+Fountain cadence or alter downtime beliefs without an approved contract
+and host evidence. A stronger liveness claim needs a controlled host
+comparison of snapshot time and actual shutdown time. Phase 0 / Gate 0
+remains.
