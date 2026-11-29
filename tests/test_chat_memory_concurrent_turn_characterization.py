@@ -148,6 +148,62 @@ class TestConcurrentChatHistory(_ChatMemBase):
         self.assertNotIn("Jon: request B", b_prompt)
 
 
+    def test_message_id_cutoff_snapshots_history_at_request_arrival(self):
+        self._build(lambda url, payload: {
+            "choices": [{"message": {"content": "unused reply"}}]
+        })
+        session_id = "S-ID-CUTOFF"
+        self._seed(session_id, [
+            ("user", "prior request"),
+            ("nex", "prior answer"),
+        ])
+
+        writer = self.writers["conversations"]
+        current_a_id = writer.write(
+            "INSERT INTO messages (session_id, role, content, register, timestamp) "
+            "VALUES (?, 'user', ?, 'Philosophical', ?)",
+            (session_id, "request A", time.time()),
+        )
+        # An unrelated session may receive rows between turns; the session
+        # predicate must prevent those rows from leaking into either history.
+        self._seed("S-ID-CUTOFF-OTHER", [("user", "foreign session turn")])
+        current_b_id = writer.write(
+            "INSERT INTO messages (session_id, role, content, register, timestamp) "
+            "VALUES (?, 'user', ?, 'Philosophical', ?)",
+            (session_id, "request B", time.time()),
+        )
+        self.assertLess(current_a_id, current_b_id)
+
+        def history_before(message_id):
+            rows = self.readers["conversations"].read(
+                "SELECT role, content FROM messages "
+                "WHERE session_id=? AND role IN ('user','nex') AND id < ? "
+                "ORDER BY id DESC LIMIT ?",
+                (session_id, message_id, 7),
+            )
+            return list(reversed([dict(row) for row in rows]))
+
+        history_a = history_before(current_a_id)
+        history_b = history_before(current_b_id)
+
+        self.assertEqual(
+            [(row["role"], row["content"]) for row in history_a],
+            [("user", "prior request"), ("nex", "prior answer")],
+        )
+        self.assertEqual(
+            [(row["role"], row["content"]) for row in history_b],
+            [
+                ("user", "prior request"),
+                ("nex", "prior answer"),
+                ("user", "request A"),
+            ],
+        )
+        self.assertNotIn("request B", [row["content"] for row in history_b])
+        self.assertNotIn(
+            "foreign session turn", [row["content"] for row in history_a + history_b]
+        )
+
+
 
 if __name__ == "__main__":
     import unittest
