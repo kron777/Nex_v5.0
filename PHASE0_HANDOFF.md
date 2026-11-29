@@ -1063,3 +1063,13 @@ Expanded the locator to the full 147-entry `Nex_v5.0_research` tree, 1,090-entry
 The NEX Sentence Code path remains NOT LOCATED (not absent). The next search is source-reference/producers/consumers and serialization, not another filename guess and not a recreated envelope. Keep user-defined Mind Aspect and Tibetan map boundaries intact. No runtime/host/database/policy change; Gate 0 remains pending.
 
 PR #510 exact-head workflow `46323124617` is green: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox probe passed. This does not alter production retry/verifier behavior.
+
+
+
+## 30 November — §160 correction: commitment ledger invocation
+
+Correction: a literal search missed the aliased call. run.py starts SelfPredictionLoop under NEX5_SELF_PRED=1; SelfPredictionLoop.tick() calls commitments.scan() under NEX5_COMMITMENTS=1 and expectations.reconcile() under NEX5_RECONCILER=1. nex_keepalive.sh arms NEX5_SELF_PRED, NEX5_COMMITMENTS, NEX5_RECONCILER, NEX5_COMMITMENT_VALENCE and NEX5_EXPECT_LEARN. The worker interval defaults to 900s. Tracked launch configuration is wired; live host activation remains UNKNOWN.
+
+The ledger parses NEX-authored messages/Fountain thoughts. User/admin text is only a narrow counterparty-release path; user “I will …” does not create a commitment. It is an in-repo NEX-authored sentence → typed claim → evidence precedent, not a human-command compiler. Apramada still reads momentum + open ProblemMemory, not the ledger. Commitment outcomes are not learned into belief confidence; NEX5_EXPECT_MOOD is not set by the tracked launcher.
+
+PR #503 exact-head workflow 46305554996 passed 3,095 passed / 7 skipped / 5 xfailed / 86 subtests. Its fixture confirms topic overlap counts an explicit denial as discharge. Alongside PR #508 self-release, two polarity/evidence questions require semantic contract decisions before fixes. Live occurrence UNKNOWN. See INDEX §160 and manual Supplement 83.

@@ -3905,3 +3905,34 @@ The canonical NEX Sentence Code remains **NOT LOCATED**, not absent. The new rep
 ### CI follow-up for PR #510
 
 The restored characterization module's exact-head workflow `46323124617` completed successfully: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**; the isolated test sandbox probe passed. This is evidence for commit `b097915f9f328f6868d955066a2e78de9cff46cc` and PR #510 only. It does not turn the post-response test observer into a production verifier, does not change retry behavior and does not advance Gate 0.
+
+
+
+## §160 — Correction: commitments and expectations are indirectly wired through SelfPredictionLoop (30 November 2026)
+
+This corrects the incomplete locator wording in §150. A literal search for commitments.scan() missed the aliased call _cm.scan().
+
+**Source-confirmed call chain:**
+1. run.py starts SelfPredictionLoop when NEX5_SELF_PRED=1, passing the AppState conversations/beliefs Writers and Readers plus the dynamic Reader.
+2. SelfPredictionLoop.tick() imports theory_x.stage_world.commitments as _cm; when _cm.enabled() (NEX5_COMMITMENTS=1), it calls _cm.scan(conversations_writer=..., dynamic_reader=...).
+3. In the same tick, when expectations.reconciler_on() (NEX5_RECONCILER=1), it calls _ex.reconcile(conversations_writer=..., beliefs_writer=...).
+4. SelfPredictionLoop.start_loop() runs tick() and then waits its interval (900 seconds by default; the tracked launcher leaves NEX5_SELF_PRED_INTERVAL unset).
+5. nex_keepalive.sh arms NEX5_SELF_PRED=1, NEX5_COMMITMENTS=1, NEX5_RECONCILER=1, NEX5_COMMITMENT_VALENCE=1 and NEX5_EXPECT_LEARN=1.
+
+Therefore, the commitments ledger and reconciler are wired into the tracked launch configuration. This supersedes any inference that the ledger is merely a standalone library. **Live host activation remains UNKNOWN**; launcher configuration is not runtime observation.
+
+**Scope is crucial:** commitments.scan() creates commitments/intentions from NEX-authored role='nex' messages and Fountain thoughts. User/admin messages are used only for the narrow counterparty-release path. A user saying “I will …” does not create a commitment row. This is NEX-authored sentence → typed claim → later evidence reconciliation, not a human-sentence-to-machine-operation compiler.
+
+The distinction in §150 remains: Apramada's prompt stance reads momentum and open ProblemMemory entries, not the commitments ledger. The two systems use “held commitment” for different representations. Commitment verdicts can create event_valence/affect_nudges under the tracked launcher, but NEX5_EXPECT_MOOD is not set there; the launcher sets NEX5_MOOD, a different flag. expectations._learn() explicitly skips commitment producers. Thus the ledger is reconciled, but the tracked configuration does not establish a prompt-facing commitment-outcome consumer.
+
+### Related semantic evidence boundary
+
+PR #503's test-only characterization also confirms that a Fountain thought explicitly saying “I did not reflect on the threshold problem” is counted as discharging a “reflect on the threshold problem” commitment because the current evidence selector checks topic-token overlap and does not inspect negation or semantic completion. Exact-head workflow 46305554996 passed: **3,095 passed, 7 skipped, 5 xfailed, 86 subtests**. This is test-verified lexical behavior in an isolated fixture, not proof of live occurrence or an approved semantic contract.
+
+Together with PR #508's negative “I will not …” self-release characterization, the commitment subsystem has two distinct polarity/evidence questions:
+- negative intention/refusal can be parsed and then released by the same utterance;
+- explicit denial can be counted as successful discharge when topic words overlap.
+
+Do not patch by removing a phrase or adding a generic negation blacklist. Define speech-act polarity, target, and what counts as positive discharge evidence first.
+
+**Governance:** no runtime code, flags, thresholds, schemas, prompt, authority or frozen specification changed. No merge or Gate 0 advancement. The owner-authored Sentence Code pointer remains NOT LOCATED; this commitment pipeline is only an adjacent in-repo precedent.

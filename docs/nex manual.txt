@@ -3922,3 +3922,17 @@ Thus the direction represented in these artifacts is mostly experimental conditi
 The canonical Sentence Code remains **NOT LOCATED**, not absent. Continue from source references, producer/consumer definitions and serialization contracts; do not reconstruct it from skeletons or opcodes. Keep Mind Aspects interpretive and the Tibetan map descriptive. No runtime, host or database was changed, and Gate 0 remains pending.
 
 PR #510's restored eight-test characterization passed its own exact-head CI workflow `46323124617`: 3,087 passed, 7 skipped, 5 xfailed and 86 subtests; sandbox probe passed. This proves only the retained test module at its commit, not a production reply verifier.
+
+
+
+# Supplement 83 — SelfPredictionLoop wires the commitments ledger (30 November 2026)
+
+Correction to Supplement 73 / INDEX §150: the literal call string commitments.scan() was not found because the worker imports the module as _cm and calls _cm.scan(). The actual source path is run.py (starts SelfPredictionLoop when NEX5_SELF_PRED=1) → SelfPredictionLoop.tick() → commitments.scan() when NEX5_COMMITMENTS=1 → expectations.reconcile() when NEX5_RECONCILER=1. SelfPredictionLoop runs every 900 seconds by default. The tracked nex_keepalive.sh launcher arms NEX5_SELF_PRED, NEX5_COMMITMENTS, NEX5_RECONCILER, NEX5_COMMITMENT_VALENCE and NEX5_EXPECT_LEARN. This means the ledger is wired in the tracked launch configuration; live host activation remains UNKNOWN.
+
+The parser creates commitments/intentions from NEX-authored messages and Fountain thoughts. User/admin messages are only read for a narrow counterparty-release action. A user's “I will …” sentence does not create a commitment. This is a NEX-authored sentence → typed claim → evidence reconciliation precedent, not a general human-command compiler.
+
+Apramada remains a separate prompt faculty reading momentum and open ProblemMemory entries, not the commitments ledger. Commitment outcomes may be recorded as affect signals, but the tracked launcher does not set NEX5_EXPECT_MOOD (it sets NEX5_MOOD, a different flag), and expectations._learn() skips commitment producers.
+
+PR #503's test-only exact-head workflow 46305554996 passed 3,095 passed, 7 skipped, 5 xfailed, 86 subtests. Its fixture shows a thought explicitly denying the promised reflection is still counted as discharge by topic overlap. Alongside PR #508's negative-intention self-release, this establishes two separate test-verified semantic boundaries. Neither is a live-host observation or a decision about intended semantics. Do not patch before defining polarity, release target and positive discharge evidence.
+
+No runtime or frozen-specification change; Gate 0 remains pending.
