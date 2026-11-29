@@ -104,3 +104,39 @@ These are valuable architectural sketches of voice intake, structured action env
 ## 8. Governance
 
 No cognitive node, prompt policy, salience threshold, database schema, feature flag, frozen S-01–S-25 register, M1.8 content, or M0/M1 gate order was changed. The change narrows the existing arithmetic tool boundary and adds isolated tests only.
+
+
+## 9. Current-main follow-up — actual chat execution edge (29 November 2026)
+
+The earlier sections above preserve the historical PR #369 candidate review. The current `main` source snapshot is now `85388b87f671f384c8afeafdad2f726efeea9ebb`; the previously described bounded arithmetic correction is present in the current files inspected below.
+
+### Current source path
+
+```text
+POST /api/chat
+  -> ToolCaller.should_use_tool(prompt)
+  -> ToolCaller.build_tool_kwargs(prompt, tool_name)
+  -> ToolRegistry.execute(tool_name, **kwargs)
+  -> ToolResult
+  -> ToolCaller.build_tool_prompt(prompt, result)
+  -> append to belief_text
+  -> voice prompt / model response
+```
+
+`create_default_state(with_tools=True)` is the default and constructs the registry/caller. The chat route invokes the selected tool automatically when a heuristic matches; it does not ask for separate approval. Current tools remain bounded to arithmetic interpretation, belief retrieval and allowlisted HTTP retrieval. No general state-changing capability is exposed by this registry.
+
+### Current implementation and tests
+
+- `ToolCaller` recognises a narrow set of explicit numeric calculation prefixes, belief-query wording, explicit URLs and supported CoinGecko price queries.
+- The arithmetic extractor checks a strict character allowlist, a 990-character cap and 61 AST-node cap. The registry evaluates a small AST allowlist in-process. It rejects query-only invocation, arbitrary imports, assignments, loops, file access, unsupported AST elements, oversized values and excessive exponents.
+- `web_fetch` restricts scheme and hostname, rejects URL credentials, disables redirects, times out and caps the response read. `beliefs_query` performs a bounded retrieval.
+- `tests/test_tools.py` covers selection, bounded arithmetic, injection rejection, URL/domain boundaries and registry failure cases.
+- `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` sends a calculation through `/api/chat`, asserts `tool_used == "python_exec"`, and checks the result is present in the captured voice request.
+
+### Architectural correction to the historical interpretation
+
+This is a genuine but narrow sentence-to-capability bridge. It does not consume the Mind Aspect outputs or a typed Sentence Code representation in the inspected call path. It does not create a general typed operation envelope, consult a separate action-approval authority, perform arbitrary state-changing execution, or independently verify an external effect. The Stage Gate is a thought/substrate coherence gate, not an execution permission gate; RDO is a separate development-work path, not the runtime chat executor. The Tibetan mind map remains descriptive and has no action-authority role.
+
+The next step is to inspect the existing Sentence Code and Mind Aspect source directly and map their current outputs to the ToolCaller/ToolRegistry interface. Do not replace or recreate those structures, and do not broaden the executor before operation schema, provenance, preconditions, approval and verification are separately defined.
+
+**Scope:** source review and test review only. No runtime or policy change.
