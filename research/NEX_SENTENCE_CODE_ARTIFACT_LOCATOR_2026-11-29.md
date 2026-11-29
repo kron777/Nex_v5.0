@@ -171,4 +171,23 @@ These components offer useful design fragments, but the inspected graph does not
 
 PR #369's owner-authored review explicitly said that a `Sentence Code`, `SentenceCode` or `sentence_code` implementation had not been located in the NEX v5 tree/code search at that time, and asked that it be treated as a target/design reference unless a concrete external or differently named source path could be identified: [PR #369 owner review comment](https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334). This historical statement is not proof that no artifact exists outside that inspected v5 source. It reinforces the present distinction: the user-confirmed artifact remains a binding reuse constraint, while its canonical source, schema, producer and consumer are still **NOT LOCATED** in the source snapshots inspected here.
 
-**Next locator route:** request/locate the original authoring document or repository/source reference named by the governing project material, then follow its exact symbols and consumers. Do not combine the v4 `intend`, Eunoia, NexScript, AgentBrain tool calls, RDO objectives or Sentience 5.5 prototypes into a new substitute.
+**Next locator route:** request/locate the original authoring document or repository/source reference named by the governing project material, then follow its exact symbols and consumers. Do not combine the v4 `intend`, Eunoia, NexScript, AgentBrain tool calls, RDO objectives or Sentience 5.5 prototypes into a new substitute.\n
+
+## 9. Cent v1.3 action-intent candidate — post-decision envelope, not sentence code (29 November 2026)
+
+**Snapshot:** `kron777/Cent_v1.3` `main`, tree `816278af492e03bf0836837cee5bfd2209eaebf2` (92 entries). The repository README describes Cent as a doctrine-grounded, terminal system narrator/inspection interface, explicitly not an agent, not autonomous and not goal-directed.
+
+The candidate `action/intent_encoder.py` (`829825898b0d260ce188803b7c81e958066b917e`) exposes `IntentEncoder.encode(commitment)`. It does not accept or parse a human sentence. It expects an already-created commitment object and copies `commitment["choice"]` into an intent envelope with `committed_at`, `encoded_at`, `duration` and derived constraints. The class docstring says it prepares action readiness but does not execute.
+
+The inspected upstream contracts confirm the direction of travel:
+
+- `decision/collapse_engine.py` (`0f7890c9…`) chooses one candidate from an existing decision-space list and returns a choice dictionary with `collapsed_at`.
+- `decision/commitment_tracker.py` (`189cd62c…`) accepts that collapsed choice in `commit(collapsed_choice)` and creates the commitment object consumed by the encoder.
+- `cognition/thought_stream.py` (`1c1884b8…`) generates internal `thought_N` tokens; `cognition/candidate_generator.py` (`de2d8a77…`) accepts a thought-token dictionary and creates candidate IDs. These are internal token/candidate shapes, not user-sentence parsing.
+- `action/action_scheduler.py` (`e090da59…`) queues an encoded intent for time-based readiness and explicitly does not execute actions. `action/consequence_mapper.py` produces synthetic expected impact and a fixed default risk value, not observed outcome. `integration/embodiment_mapper.py` maps an intent against registered body capabilities but says it does not select or execute actions.
+
+The executable interaction entrypoints do not join this chain to user input. The README's `python3 interaction.py` path accepts a user's text and sends it to the prompt/LLM response renderer with a system snapshot; the inspected `interaction.py` does not import or instantiate the decision/action modules. `interface.py` is an explicit shell with only literal help/status/metrics/exit commands and an unhandled-text fallback. `core/main_loop.py`'s standalone entrypoint creates an empty registry of subsystems; `core/core_loop.py` ticks a caller-supplied dictionary but the inspected interaction paths do not construct one.
+
+**Disposition:** this is a useful neighbouring concept for separating a *committed decision* from a later *intent-readiness envelope*. It is not an input-side sentence parser, and there is no verified live caller connecting its encoder/scheduler to the interactive sentence path. It is not the user-confirmed NEX Sentence Code and must not be substituted for it.
+
+**Next useful check:** if this project is ever revisited as a separate system, inspect the full source/assembly for decision-object provenance and actual caller wiring before treating the action package as live. That is outside the current NEX Phase 0 task.
