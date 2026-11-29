@@ -3399,7 +3399,7 @@ Reconciled against the current `nex_keepalive.sh` launch environment and the act
 **Evidence boundary:** launcher configuration is source-observed; current running process environment, worker health, backfill completion, number/version of rows and threshold outcomes remain UNKNOWN. Do not infer runtime from a shell launch script.
 
 
-## 100. Sentience 5.5 action prototypes are fragmented; no canonical Sentence Code or connected execution chain (29 November 2026)
+## 106. Sentience 5.5 action prototypes are fragmented; no canonical Sentence Code or connected execution chain (29 November 2026)
 
 A bounded cross-repository check of `kron777/Sentience_5.5` clarifies one historical source of action-oriented architecture, but does not locate NEX's canonical Sentence Code.
 
@@ -3412,7 +3412,7 @@ A bounded cross-repository check of `kron777/Sentience_5.5` clarifies one histor
 **Result:** Sentience 5.5 contains useful separate prototypes for directive, action proposal, approval, and execution-shaped records, but no evidenced end-to-end wire joins them, and no canonical typed sentence/opcode schema was found. Do not transplant the dict shapes into NEX or assume this is the artifact the user referred to. Keep Sentience_5.5 separate from active NEX and from the inaccessible/unlocated Sentience_5.0 predecessor. Canonical Sentence Code in the active project remains NOT LOCATED.
 
 
-## 101. Rut-mirror OFF flag must govern every caller (29 November 2026)
+## 107. Rut-mirror OFF flag must govern every caller (29 November 2026)
 
 **Source snapshot:** current main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Test characterization is added on the open Phase 0 evidence branch in commit `159c86067c7aa687ba92d0424cc019e5e4df250f`; exact-head validation is still pending at this documentation checkpoint.
 
@@ -3441,3 +3441,36 @@ The positive control prevents an empty or below-threshold fixture from disguisin
 **G-109 remains OPEN.** The repository source establishes the caller/guard mismatch; the test makes the conditional write reproducible in an isolated fixture. Whether the threshold and throttle have been met on the user's host remains UNKNOWN. No production helper, flag, database, launch configuration, cognitive behaviour or action authority was changed. Phase 0 / Gate 0 remains in force; no repair is authorised by this characterization.
 
 A future repair, after the required authority, should enforce the guard at the shared helper/decision boundary and retain both positive and negative tests. Re-scan all callers after that change. Do not merely add another check to one wrapper and assume the bypass is closed.
+
+
+## 108. WorkingMemory is a real cross-turn prompt path, with shared upstream attention (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full source trace: `research/NEX_WORKING_MEMORY_CROSS_SESSION_TRACE_2026-11-29.md`.
+
+### Correct the log-only description
+
+The comments near the GUI module globals and FocalSet/WorkingMemory update still describe these mechanisms as log-only or refer to injection as future work. The current `api_chat` source does append active WorkingMemory entries to the model-facing `belief_text`; the comments do not match the current consumer.
+
+The actual wire is:
+
+1. The GUI module constructs one process-global `FocalSet(K=4)` and registers it with the process-lifetime registry.
+2. During `api_chat`, the World Model retriever returns up to ten candidates for the current prompt. The route constructs a candidate dictionary keyed by belief ID and updates the shared FocalSet.
+3. The current request's focal IDs are looked up in that same request's candidate dictionary. Matching belief contents (truncated to 200 characters) are added to the WorkingMemory object keyed by the current `session_id`.
+4. WorkingMemory is in-memory, per session, capacity seven, with exponential activation from `last_seen` and a 300-second base half-life. Re-attending an existing ID boosts activation and refresh count; it does not refresh the stored content string.
+5. Later in the route, up to five active items are appended as “Recently attended (cross-turn)” only when the register is `Conversational` and `belief_count >= 2`. The default `get_active()` threshold is 0.1; `decay()` prunes below 0.05 and is called in the focal-update path.
+
+This is attended-belief carryover, not the prior user/NEX dialogue transcript. It is a genuine source-connected path into a later model prompt, though host activation frequency and behavioural benefit are unmeasured.
+
+### Shared attention does not mean shared session buffer
+
+The upstream FocalSet is process-global; the downstream WorkingMemory dictionary is keyed by session. The common focal priorities, last-shift tick and hold window can therefore be influenced by request order across sessions. However, the route adds only focal IDs that also exist in the current request's candidate dictionary. The inspected code does not copy another session's candidate content into the current session's buffer. This is not a demonstrated private-message leak. It is an unresolved ownership contract: should attention selection be global across user sessions, or isolated per session?
+
+### Lifecycle and coverage questions
+
+- The module-global `_working_memory_by_session` dictionary has lazy creation and lookup but no cleanup/removal path was found in the inspected `gui/server.py`. Per-session buffers are bounded to seven items, but the number of retained session objects is not bounded there. Treat this as a retention question, not a measured leak.
+- WorkingMemory is volatile and disappears on restart; the shared FocalSet is also process memory. Neither is a durable dialogue store.
+- Existing unit tests cover decay, capacity, refresh and activation; they do not establish route-level prompt insertion, two-session isolation, or global-FocalSet ordering effects.
+- Because the current-turn FocalSet candidates also originate from prompt retrieval and WorkingMemory is appended separately, duplicate belief text with the current RAG grounding is possible. No deduplication is visible at the append site. Measure through a controlled prompt fixture before calling it a defect.
+- If a belief's content can change under a stable ID, the WorkingMemory refresh branch retains the earlier content. The relevant belief mutation contract has not been established here.
+
+**Disposition:** integration/lifecycle study, not a verified defect. Do not make FocalSet per-session, add cleanup policy, persist buffers, change content-refresh semantics or deduplicate prompt blocks until the intended scope is known and a controlled route test distinguishes the alternatives. No runtime, feature flag, DB, cognitive behaviour or action authority changed. Phase 0 / Gate 0 remains in force.
