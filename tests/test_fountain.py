@@ -193,7 +193,7 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertEqual(len(rows2), 1)
         self.assertEqual(rows2[0]["thought"], "solitude is a form of attention")
 
-    def test_tier8_paused_self_downtime_still_reaches_fountain_prompt(self):
+    def test_tier7_paused_self_downtime_still_reaches_fountain_prompt(self):
         from theory_x.memory import downtime
         from theory_x.stage3_world_model.promotion import BeliefPromoter
         from theory_x.stage6_fountain.generator import FountainGenerator
@@ -223,20 +223,19 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIsNone(row["last_referenced_at"])
 
         # Reproduce the normal tracked-launcher Tier-6 30-day decay policy.
-        # The fixture dates the row 40 days in the past, so two hourly
-        # decay passes move it from Tier 6 -> Tier 7 -> Tier 8.
+        # Stage-3 decay clamps its maximum demotion at Tier 7; it does not
+        # promote a Tier-7 row to Tier 8.
         promoter = BeliefPromoter(self.writers["beliefs"], self.readers["beliefs"])
         with mock.patch.dict(os.environ, {"NEX5_TIER_CLIMB": "1"}):
-            self.assertEqual(promoter.decay_pass(), 1)
             self.assertEqual(promoter.decay_pass(), 1)
 
         decayed = self.readers["beliefs"].read_one(
             "SELECT tier FROM beliefs WHERE id = ?", (row["id"],)
         )
-        self.assertEqual(decayed["tier"], 8)
+        self.assertEqual(decayed["tier"], 7)
 
         # The direct Fountain downtime block currently has no tier or paused
-        # predicate. Marking the row paused must not hide it from this query.
+        # predicate. Marking the naturally demoted row paused must not hide it.
         self.writers["beliefs"].write(
             "UPDATE beliefs SET paused = 1 WHERE id = ?", (row["id"],)
         )
