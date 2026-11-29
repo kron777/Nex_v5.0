@@ -1308,8 +1308,11 @@ The boot recorder inserts self_downtime as Tier 6, confidence 0.35,
 unlocked, with last_referenced_at left NULL. The tracked launcher sets
 NEX5_TIER_CLIMB=1. Stage-3's hourly decay path uses
 COALESCE(last_referenced_at, created_at): Tier 6 gets a 30-day window,
-Tier 7 keeps the 48-hour window. If unreferenced, separate passes can
-move the row Tier 6 → Tier 7 → Tier 8.
+Tier 7 keeps the 48-hour window. Both windows measure from the same
+created_at fallback; demotion does not reset the age clock. Once a row is
+older than 30 days it already exceeds the Tier-7 48-hour cutoff, so two
+successive hourly passes can move it Tier 6 → Tier 7 → Tier 8 without
+waiting another 48 hours after the first demotion.
 
 Fountain's direct downtime prompt query filters only source='self_downtime'
 and orders by created_at DESC. It has no age, tier<8, paused=0, retired
