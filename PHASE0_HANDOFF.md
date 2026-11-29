@@ -777,3 +777,8 @@ The mismatch provenance is now traced through file history: SelfMindView's 12 Ma
 ## G-97 chat-route reachability — 29 November 2026
 
 The source chain is closed: run.py assigns SelfMindView to Metacognition; the GUI chat route calls Metacognition.tick(); tick calls _detect_drift(); its attention branch reads aspect_history("attention"). The same route later adds current_summary(), but that is a separate live read and does not fix the historical projection. Source-reachable in an initialized chat route; live host activation, row frequency and behavioural effect remain UNKNOWN. See INDEX §123, manual Supplement 48 and the updated audit. No runtime changes.
+
+
+## Phase-40 repeated drift-write question — 29 November 2026
+
+Metacognition.tick() runs from the chat route and calls _detect_drift(); Phase-40 findings are inserted on each tick without an evident per-event cooldown/deduplication. Draft test-only PR #489 characterizes unchanged qualifying uncertainty history across two real ticks using temporary persistence. Exact-head workflow 46276903485 is queued. Intended per-tick vs transition/cooldown semantics remain UNKNOWN; no defect verdict or runtime change. See INDEX §124 and manual Supplement 49.
