@@ -286,3 +286,23 @@ The current registry contains read-oriented fetch/retrieval and local arithmetic
 **Design consequence for the eventual Sentence Code trace:** preserve the typed operation representation and its provenance as a distinct contract between interpretation and capability validation. Keep policy/approval authority separate from both the chat grounding gate and the Mind Map. A valid tool result should only count as evidence under an explicitly defined, source-specific evidence contract; it must not be silently converted into a belief or an approval.
 
 **Disposition:** Phase 0 source characterization only. No runtime, test, flag, schema, database, prompt policy, tool allowlist or execution authority changed. Canonical Sentence Code remains NOT LOCATED in the inspected snapshots; no replacement is proposed.
+
+
+## 16. Membrane and ExecutiveControl are presentation/retrieval routes, not operation authority (29 November 2026)
+
+**Snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Relevant source blobs:
+- `theory_x/stage4_membrane/classifier.py` — `84f68975083266ba1a3fecf5322664392711bf10`.
+- `theory_x/stage4_membrane/router.py` — `40bd473b63b2722cb42a4eb99035af4e917c056c`.
+- `theory_x/stage4_membrane/__init__.py` — `cbef80a1e28385596f323754f529a62db55f3c26`.
+- `theory_x/executive_control.py` — `af98135e115d43ab01bdae08b2cde71b3f6eecc1`.
+- `gui/server.py` — `ecaa6982544e883a50dbf85c5de1e10f74180c67`.
+
+`MembraneClassifier.classify_query()` uses a set of self-inquiry keywords and substring matching to return only `INSIDE` or `OUTSIDE`. `QueryRouter.route()` then selects self-model/inside-belief retrieval or ordinary outside-belief retrieval. The INSIDE branch returns the fixed `philosophical` register hint; the OUTSIDE branch returns no register hint. The classifier and router do not read the Tibetan Mind Map, create a typed operation, or validate/approve an action. This is a retrieval and presentation distinction.
+
+A bounded edge-case candidate is visible in the classifier: the keyword `you` is tested as a substring, so a word such as `youth` contains it and can classify an otherwise world-oriented query as INSIDE. This is a source-derived probe hypothesis only, not a defect classification or a claim about host frequency. The smallest useful next probe is a table-driven classifier/route characterization for boundary words and resulting retrieval/register outputs, with no runtime change.
+
+`ExecutiveControl` is a separate heuristic register classifier with session continuity. `gui/server.py` constructs and registers it as a process-lifetime `SentienceNode`, but the inspected `api_chat` route does not call `_executive.select()`. Instead, absent an explicit request register, the route initially chooses Philosophical; the Membrane may also return a Philosophical override for INSIDE queries. The `ExecutiveControl.select()` output is therefore not the current chat route's operative default and, regardless, is a voice-register value—not an action decision.
+
+**Architectural consequence:** preserve at least four separate concepts: self/world retrieval routing, voice-register selection, cognitive interpretation by Mind Aspects, and typed operation/capability authority. Similar language such as “Executive Control” or “Membrane” must not promote a presentation/retrieval component into an executor or approval authority. The Mind Map remains descriptive only.
+
+**Disposition:** Phase 0 source audit. No runtime, test, flag, map, schema, database, tool allowlist or approval policy changed. The broad-substring classifier edge case remains a candidate for isolated characterization, not a verified defect. Canonical Sentence Code remains NOT LOCATED; no substitute is proposed.
