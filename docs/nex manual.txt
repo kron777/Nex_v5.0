@@ -2146,9 +2146,8 @@ single-article repeat-poll probe remains separate and continues to test
 provider re-poll duplication.
 
 The new characterization is committed on the PR #486 branch at
-2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c. It has not yet been validated by
-an exact-head workflow. Do not claim a test pass until CI for this exact
-head completes. No runtime source, production database, feed network,
+2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c. Exact-head workflow 46272255177 is now in progress; no result is yet available.
+Do not claim a test pass until CI for this exact head completes. No runtime source, production database, feed network,
 provenance, payload contract, threshold or promoter policy was changed.
 
 If the expected assertions pass, the result will support a narrower
