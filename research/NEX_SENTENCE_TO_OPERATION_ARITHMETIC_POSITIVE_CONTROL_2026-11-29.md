@@ -176,3 +176,9 @@ Exact-head CI for this additional characterization is pending on the new PR #500
 
 ### Exact limit of the newest test
 The new test calls the real `commitments.evidence()` extractor and asserts its `(discrepancy=0.0, discharged=True)` result; it does **not** invoke the whole expectations reconciler for that specific denial fixture. Source then shows the commitment's frozen `tolerance_basis` is `deadline`, and `expectations.adjudicate()` treats `deadline` as a label basis: zero discrepancy maps to `confirmed`. So the test verifies the lexical evidence result, while the downstream confirmed-state mapping is source-traced, not yet asserted end-to-end by this new test.
+
+## Exact-head test fixture correction — SQLite row factory (29 November 2026)
+
+The first exact-head PR #503 run `46305040624` reported **1 failed, 3,094 passed, 7 skipped, 5 xfailed, 86 subtests**. The failure was in the new direct `commitments.evidence()` probe: it opened `connect(self.conv)` with the default tuple row factory, then the production extractor indexed commitment fields by string key. The real `expectations.reconcile()` caller sets `cx.row_factory = Row` before calling the extractor.
+
+The test fixture is corrected to import/use the already available `Row` contract before invoking the extractor. This is a test-harness correction, not a production failure or a change to the evidence rule. The corrected head requires a fresh exact-head full-suite run; no pass is claimed yet.
