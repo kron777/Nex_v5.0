@@ -1317,8 +1317,9 @@ waiting another 48 hours after the first demotion.
 Fountain's direct downtime prompt query filters only source='self_downtime'
 and orders by created_at DESC. It has no age, tier<8, paused=0, retired
 marker or last-reference predicate. The prompt consumer does not mark the
-row used or update last_referenced_at. A Tier-8 or paused record can
-therefore remain in the prompt while it is still the newest downtime row.
+row used or update last_referenced_at. A paused Tier-7 record can therefore remain in the prompt while it is
+still the newest downtime row. The direct query has no tier filter, but
+the normal Stage-3 decay path does not produce Tier 8.
 
 This is not yet a defect verdict. The source comment calls the block a
 standing self-description continuous across the gap, so exemption from
