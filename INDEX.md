@@ -2516,3 +2516,30 @@ The chat workspace operates on ordered `(kind, text)` pairs, the Python `_CHAT_B
 `MIND_MAP.yaml` explicitly says descriptive-only/no action authority; the map validator scans runtime Python for imports/YAML loads, and `tests/test_mind_map_policy.py` protects the prohibition. No map-to-runtime selection wire is present or permitted by this policy.
 
 **Disposition:** use the term “13 prompt-block slots”, not “13 Mind Aspects”. Keep the descriptive map, interpretive faculties and prompt assembly separate. The slots do not constitute Sentence Code or a typed operation representation. No runtime, prompt budget, flag, map, tests, host state or action authority changed; no behavioural experiment was run.
+
+---
+
+## 81. Self-present carries a fixed vector in the live chat adapter — W3 input-contract gap (29 November 2026)
+
+**Source snapshot:** NEX `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_SELF_PRESENT_ADAPTER_SALIENCE_CONTRACT_2026-11-29.md`.
+
+### Intended design versus live adapter
+
+The original `SENTIENCE_PROGRAM.md` Phase A describes competitive chat attention over candidate blocks with salience; its falsifier asks whether arbitration can prefer a *relevant* block over a merely recent one. `DESIGN_MINDEDNESS.md` §2.3 likewise says the strongest few should win, subject to task relevance and safety exemptions.
+
+The later W3 `self_present` commit (`8db5940698b0eaedd2209038d2cb45dc3c052b05`) describes carrying a salience vector so a block that led last turn can retain momentum, and its falsifier requires the winner to change when the vector changes.
+
+But the live `gui/server.py::_assemble_chat_blocks()` creates the raw vector from fixed `_CHAT_BLOCK_SALIENCE` constants for all thirteen kinds. The same vector is supplied on every turn; the faculty output, its current activation/relevance, and why a cue is silent are not used to derive salience. All keys are persisted even when the text is empty; the selector later filters empty text for display. Once persisted state aligns with the fixed vector, the 0.7/0.3 blend is at a fixed point. It cannot carry a changing per-turn winner because no changing per-turn signal is supplied.
+
+### Test boundary
+
+`tests/test_self_present.py` proves `evolve()` with manually changing synthetic dictionaries and verifies bounded carry/yield. Its assembly integration test checks only that one enabled assembly call persists a row. `tests/test_chat_blocks_budget.py` checks byte-identical default-off behaviour, exempt-block retention and that the enabled selector returns a string. These tests do not establish that current route assembly supplies changing per-turn salience or that a carried winner changes the live prompt selection.
+
+### Disposition
+
+This is a **design-to-adapter input-contract gap**, not a demonstrated host behavioural defect. The core blending algorithm works for changing inputs; the current adapter supplies fixed priorities. Both `NEX5_CHAT_WORKSPACE` and `NEX5_SELF_PRESENT` are default-off in source, and live host flag values remain UNKNOWN. Do not infer this is active on the user's machine.
+
+The missing contract is the authoritative source of per-turn raw salience. Do not invent a metric, infer faculty strength from text length, change salience weights, alter exemptions, or arm either flag. First locate the reviewed W3 input decision and establish whether the intended value is static priority or dynamic relevance/activation. If static is intended, revise the capability description—not runtime—to say the mechanism carries a fixed priority vector. If dynamic is intended, the input producer must be separately specified and validated before wiring.
+
+**Boundary:** source/documentation only; no runtime, tests, flags, database, map, prompt, host state or action authority changed. Phase 0 / Gate 0 remains in force.
