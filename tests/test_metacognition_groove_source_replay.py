@@ -7,7 +7,6 @@ import unittest
 from unittest.mock import patch
 
 from tests.test_metacognition import (
-    _build_mc,
     _cleanup,
     _make_env,
     _seed_groove_alert,
@@ -30,7 +29,22 @@ class TestMetacognitionGrooveSourceReplay(unittest.TestCase):
             "WHERE pattern='same repeated phrase' ORDER BY id DESC LIMIT 1"
         )
         self.source_alert = rows[0]
-        self.mc = _build_mc(self.writers, self.readers)
+
+        # Mirror the normal run.py wiring: Metacognition receives the
+        # SelfNarrative instance, which stores groove_id as narrative_log.source_id.
+        from theory_x.stage9_metacognition.metacognition import Metacognition
+        from theory_x.stage_self_narrative.self_narrative import SelfNarrative
+
+        self.narrative = SelfNarrative(
+            self.writers["conversations"],
+            self.readers["conversations"],
+        )
+        self.mc = Metacognition(
+            self.writers["conversations"],
+            self.readers["conversations"],
+            self.readers["beliefs"],
+            narrative=self.narrative,
+        )
 
     def tearDown(self):
         _cleanup(self.writers, self.tmp)
@@ -54,23 +68,38 @@ class TestMetacognitionGrooveSourceReplay(unittest.TestCase):
         self.assertEqual(rows[0]["description"], rows[1]["description"])
         self.assertNotEqual(rows[0]["created_at"], rows[1]["created_at"])
 
-        # Metacognition is an observer here; this characterization does not
-        # assume that another subsystem cannot acknowledge the row.
+        # Metacognition itself does not acknowledge the source row. This test
+        # does not assume that no external subsystem can acknowledge it.
         source_after = self.readers["beliefs"].read_one(
             "SELECT acknowledged_at FROM groove_alerts WHERE id=?",
             (self.source_alert["id"],),
         )
         self.assertIsNone(source_after["acknowledged_at"])
 
-        # The database retains the specific description, but the public
-        # observation formatter intentionally maps all "groove" rows to one
-        # generic sentence; it does not surface this source pattern verbatim.
-        prompt_text = self.mc.format_for_prompt()
+        # The event-ledger INSERT does not include groove_id. The normal
+        # run.py wiring also writes a parallel narrative row that preserves it.
+        narrative_rows = self.readers["conversations"].read(
+            "SELECT content, trigger, source_id FROM narrative_log "
+            "WHERE trigger='groove' ORDER BY created_at ASC"
+        )
+        self.assertEqual(len(narrative_rows), 2)
         self.assertEqual(
-            prompt_text,
+            [row["source_id"] for row in narrative_rows],
+            [self.source_alert["id"], self.source_alert["id"]],
+        )
+        self.assertTrue(
+            all("same repeated phrase" in row["content"] for row in narrative_rows)
+        )
+
+        # Metacognition's own formatter is generic for event_type='groove',
+        # while SelfNarrative's separate formatter surfaces the specific text.
+        metacognition_text = self.mc.format_for_prompt()
+        self.assertEqual(
+            metacognition_text,
             "Self-observation: I notice repeated patterns in my recent thinking.",
         )
-        self.assertNotIn("same repeated phrase", prompt_text)
+        narrative_text = self.narrative.format_for_prompt()
+        self.assertEqual(narrative_text.count("same repeated phrase"), 2)
 
 
 if __name__ == "__main__":
