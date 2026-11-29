@@ -1,9 +1,8 @@
 # NEX Bonsai-to-Fountain and Global Workspace trace
 
-**Date:** 28 November 2026  
-**Base:** `kron777/Nex_v5.0` main at `3377197` (post-G-84 producer, StrikeProtocol and Flask request-drain integration)  
-**Branch:** `test/affect-faculty-interactions-current-main-2026-11-28`  
-**Status:** test-only characterization ported onto current main; exact-head CI pending.
+**Date:** 29 November 2026  
+**Base:** `kron777/Nex_v5.0` main at `52b93ddddf3e06e7701d291442f4e1992c07a862` (post-PR #466 and fourth Stage-2 race probe)  
+**Status:** fixture-level Bonsai-to-Fountain/Global Workspace wiring trace, extended with Stage-2 accumulator flush and F-step semantics. No runtime changes.
 
 ## 1. Source path
 
@@ -42,3 +41,12 @@ The prior Stage-2 test remains the negative control for internal telemetry: `int
 This is a deterministic fixture characterization, not a live Fountain fire or runtime observation. It demonstrates that the code wires the same attention state into two downstream decisions. It does not establish that either decision improves reasoning, relevance or output quality.
 
 The next experiment should measure winner-kind shifts and downstream output under one-variable perturbations: branch focus, workspace candidate salience and competing-drive weights separately. Do not activate production flags or modify salience weights for this characterization.
+
+
+## 4. Stage-2 Membrane accumulator flush and F-step semantics
+
+The `Membrane` module docstring claims the accumulator “on flush” synthesises pattern-sensations and feeds them back through the pipeline. The current production path does not implement that feedback: `_accumulator_loop()` calls `decay_accumulator()`, calls `flush_accumulator()`, and uses the returned entries only to log their count. The list is then discarded. The inspected Stage-2 worker has no call to `run_pipeline()` with flushed entries; the inspected GUI, Fountain generator and crystallizer contain no Stage-2 accumulator consumer. The Stage-2 README describes patterns of engagement but does not specify a feedback mechanism.
+
+`step_F()` calls `tree.attend()` but ignores the return value; it then adds the branch/provenance/magnitude to the accumulator, logs an F event and increments its count. The function docstring says it returns the count logged, and the `pipeline_events` table has no attendance-success field. An F row therefore records F-stage pipeline logging, not verified successful Bonsai mutation. A prune between E and F can leave an accumulator entry for a branch that no longer exists. Whether this is intentional retention of incoming sensory material or an orphaned reference remains unknown.
+
+**Disposition:** a source/documentation contract mismatch, not a verified behavioural defect. The module docstring may be aspirational/stale, or the feedback wire may be missing. The controlling frozen specification/roadmap authority has not been located in this pass. Do not implement feedback, remove the claim, add a second event store or change F-step semantics until the intended contract and all consumers are traced.
