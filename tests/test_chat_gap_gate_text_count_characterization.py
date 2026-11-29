@@ -5,7 +5,7 @@ counting occurrences of the literal "- [Tier" marker. This test uses the real
 ProblemMemory formatter, real Membrane/QueryRouter/BeliefRetriever, real Flask
 /api/chat route, and a deterministic VoiceClient capture.
 
-Three conditions use isolated temporary databases:
+Three conditions use isolated temporary databases. The standard initializer also seeds baseline beliefs, so the query uses unique tokens and the test directly asserts the real retriever returns exactly the one fixture belief:
 1. One real matching belief, no matching problem -> gap refusal.
 2. One real matching belief plus a benign ProblemMemory observation -> gap refusal.
 3. One real matching belief plus an observation whose text begins "[Tier ..."
@@ -23,17 +23,17 @@ import os
 import time
 import types
 
-_QUERY = "Tell me about lattice photonic resonance."
-_BELIEF = "Lattice photonic resonance appears in one stored substrate belief."
+_QUERY = "What is quuxion zorbital fluminal?"
+_BELIEF = "Quuxion zorbital fluminal is one stored substrate belief."
 _BENIGN_OBSERVATION = (
-    "Lattice photonic research remains open while the experiment is reviewed. "
-    "The observation records that resonance measurements are still being checked. "
+    "Quuxion zorbital fluminal research remains open while the experiment is reviewed. "
+    "The observation records that quuxion measurements are still being checked. "
     "No conclusion is being asserted, and the next experiment is not yet scheduled. "
     "This ordinary note is deliberately long enough to pass the FocusLoop producer guard. "
-    "It contains relevant topic words but no belief-format marker. "
+    "It contains the unique topic words but no belief-format marker. "
 ) * 3
 _MARKER_OBSERVATION = (
-    "[Tier 6 | 0.99] Lattice photonic resonance is still being reviewed as an "
+    "[Tier 6 | 0.99] Quuxion zorbital fluminal is still being reviewed as an "
     "observation, not a belief row. The marker is quoted text from a prior prompt "
     "and does not represent a separately stored belief. "
 ) * 3
@@ -98,14 +98,20 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
                 "(title, description, state, created_at, last_touched_at, plan, observations) "
                 "VALUES (?, ?, 'open', ?, ?, '', '[]')",
                 (
-                    "Lattice photonic research",
-                    "Photonic resonance needs further examination",
+                    "Quuxion zorbital research",
+                    "Fluminal resonance needs further examination",
                     now,
                     now,
                 ),
             )
 
         retriever = BeliefRetriever(readers["beliefs"])
+        # Measure the actual retrieval set, not the database row count. The
+        # query's three rare tokens should match only the fixture belief even
+        # though init_all() has installed its normal baseline beliefs.
+        retrieved = retriever.retrieve(_QUERY, limit=8)
+        assert len(retrieved) == 1, [b.get("content") for b in retrieved]
+        assert retrieved[0]["content"] == _BELIEF
         membrane = MembraneState(
             classifier=CLASSIFIER,
             self_model=SelfModel(readers["sense"], readers["beliefs"]),
@@ -177,6 +183,7 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
             "response": response.get_json(),
             "model_requests": model_requests,
             "belief_count": belief_count,
+            "retrieved_count": len(retrieved),
             "formatted_problem": formatted_problem,
         }
     finally:
@@ -198,6 +205,7 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
 def test_one_belief_without_problem_context_triggers_gap_refusal(tmp_path, monkeypatch):
     result = _run_chat(tmp_path / "no_problem", monkeypatch, observation=None)
     assert result["belief_count"] == 1
+    assert result["retrieved_count"] == 1
     assert result["response"]["text"] == _GAP_REFUSAL
     assert result["model_requests"] == []
 
@@ -208,6 +216,7 @@ def test_benign_problem_observation_does_not_satisfy_belief_count(tmp_path, monk
         observation=_BENIGN_OBSERVATION,
     )
     assert result["belief_count"] == 1
+    assert result["retrieved_count"] == 1
     assert "- " + _BENIGN_OBSERVATION in result["formatted_problem"]
     assert result["response"]["text"] == _GAP_REFUSAL
     assert result["model_requests"] == []
@@ -220,6 +229,7 @@ def test_problem_observation_with_tier_marker_satisfies_gap_gate_without_second_
         observation=_MARKER_OBSERVATION,
     )
     assert result["belief_count"] == 1
+    assert result["retrieved_count"] == 1
     assert "- " + _MARKER_OBSERVATION in result["formatted_problem"]
     assert "- [Tier 6 | 0.99]" in result["formatted_problem"]
     assert len(result["model_requests"]) == 1
