@@ -103,6 +103,26 @@ Before studying, ask:
 
 Do not study endlessly. Return to development when the model is sufficiently precise for one bounded, authorised action. Return to observation after the action. Stop when the next step requires founder authority, missing access, or a decision that the evidence cannot settle.
 
+EVIDENCE IDENTITY CHECK — USE WHENEVER A COUNTER, THRESHOLD OR REPEATED EVENT MATTERS
+
+Before calling something a new "case", map the identity that exists at every boundary:
+1. Origin identity — provider item/GUID, user action, sensor sample or external fact.
+2. Stored identity — database row ID or persisted object key.
+3. Processing identity — cursor position, attempt, replay or run ID.
+4. Fan-out identity — branch, callback, consumer or interpretation produced from one input.
+5. Scheduled-analysis identity — cluster membership and pass/run that reprocesses existing data.
+6. Effect identity — the belief/object whose counter or state is updated.
+
+For each transition, record which identifiers are carried forward and which are discarded. Then classify a repeated effect before interpreting it:
+- a new observation of the same origin at a later time;
+- a replay of the same stored row after interruption;
+- a second insertion of the same provider item on a later poll;
+- another branch/callback derived from one input;
+- another scheduled pass over unchanged existing objects;
+- a genuinely distinct new item/case.
+
+Do not assume these classes are equivalent. A later observation may legitimately add evidence; a replay may not; branch fan-out may represent distinct aspects or duplicate influence; scheduled reprocessing may or may not count as renewed convergence. The current approved contract decides. If a common counter receives updates without retaining origin/pathway identity, describe it as an update count—not as a count of independent cases. Never add deduplication, attribution fields or counter resets by analogy.
+
 Meta-review after each material cycle:
 - How could this investigation have been simpler?
 - Which assumption did I carry too long?
