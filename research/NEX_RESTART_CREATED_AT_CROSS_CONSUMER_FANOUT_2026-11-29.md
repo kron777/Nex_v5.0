@@ -37,7 +37,7 @@ A row moved by resumption can therefore:
 - become one more “recent” member inside an existing candidate cluster;
 - alter the repetition score and whether the cluster clears the 0.30 minimum, without changing content, use_count, confidence or branch identity.
 
-Draft PR #482 adds a deterministic pure-function fixture for a four-member cluster. With one of four members inside the 7-day window and use_count 1 each, the score is 0.25. Rewriting one additional member's `created_at` to `now - 1` changes the score to 0.50; the branch convergence score remains 0.50. This proves the score arithmetic can cross the threshold under those fixture attributes. It does not prove that a qualifying cluster occurs in production or that a drive is formed as a result.
+Draft PR #482 adds a controlled worker-level fixture. It calls the actual `DriveEmergence._background_tick()` twice with a fixed candidate list and deterministic embeddings. With one of four members inside the 7-day window and use_count 1 each, the score is 0.25 and the worker does not write a drive row. Rewriting one additional member's `created_at` to `now - 1` changes the score to 0.50; the branch convergence score remains 0.50, and the worker now writes the drive row. This proves the worker's scoring/qualification path can change under those fixed fixture inputs. The test does not exercise the candidate SQL filter, establish that a qualifying cluster occurs in production or prove a live drive is formed.
 
 ### Own-voice corpus for topic synthesis
 
