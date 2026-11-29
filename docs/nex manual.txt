@@ -2244,3 +2244,47 @@ is draft. Exact-head workflow 46272699358 is in progress; no result is yet avail
 is a characterization of current source behavior, not a recommendation to
 change snapshot cadence, retry policy, lifecycle or error handling. Phase 0
 / Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 42 — 29 NOVEMBER 2026
+EXACT-HEAD CI: STAGE-2/STAGE-3 AND SNAPSHOT CHARACTERIZATIONS
+======================================================================
+
+See INDEX.md §116 and PHASE0_HANDOFF.md.
+
+Two independent test-only Phase 0 PRs have completed exact-head CI:
+
+PR #486 — head 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c,
+workflow 46272255177:
+3,087 passed, 7 skipped, 5 xfailed, 86 subtests passed.
+The workflow completed successfully, including the disposable sandbox
+probe, baseline and mind-map verification. The tests cover the bounded
+Stage-2 E/F and Stage-3 callback path, repeat classes in consolidation and
+feed ingestion, cursor replay/checkpoint behavior, and two distinct feed
+items with shared endpoint provenance plus an item-content-only negative
+control. All storage and provider seams are test-local/in-memory; no
+production belief, database, external feed or host state was changed.
+
+PR #487 — head b85d5f24e767c73d336f5389b578ba34f17b2805,
+workflow 46272699358:
+3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed.
+The workflow completed successfully, including the sandbox probe,
+baseline and mind-map verification. The fake generator returns None and
+the recording writer returns False; repeated calls are observed. This
+characterizes the current Fountain call path, not real snapshot writes,
+retry behavior, final-write guarantees or live freshness.
+
+Both PRs remain draft and unmerged. The green workflows validate these
+test heads and their fixtures; they do not establish the intended policy
+for corroboration independence or snapshot lifecycle. No runtime code,
+schema, flags, production database, host process, frozen specification,
+Master Roadmap, Phase 0 boundary or Gate 0 status changed.
+
+The documentation PR #476's first exact-head workflow 46272769048 failed
+after the baseline itself passed (3,079 passed, 7 skipped, 5 xfailed,
+86 subtests). The final mind-map check reported that its literal search
+for an absent factor found the factor's name in the new explanatory INDEX
+prose. The crosswalk now refers to that factor descriptively, avoiding a
+documentation-only false positive without changing the map or validator.
+The updated documentation head still requires a fresh exact-head CI run.
