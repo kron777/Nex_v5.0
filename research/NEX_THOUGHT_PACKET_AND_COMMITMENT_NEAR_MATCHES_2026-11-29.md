@@ -68,3 +68,16 @@ Canonical Sentence Code path/schema/producer/consumer remains NOT LOCATED; no ab
 Continue following the original user-authored source pointer for Sentence Code. When found, trace its actual producer, type/version, provenance, consumer and any extrapolator relation. Do not create an operation object by copying ThoughtPacket or commitment row shapes.
 
 No runtime, database, test, prompt, tool allowlist, feature flag, mind map, action policy or host state changed. Phase 0 / Gate 0 remains.
+
+
+## 4. Follow-up lifecycle correction — production caller found
+
+The earlier bounded search conclusion that no production caller invoked `commitments.scan()` is superseded by tracing the enclosing background loop and tracked launcher in current NEX main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+- `run.py:646-650` starts `SelfPredictionLoop` when `NEX5_SELF_PRED=1`.
+- `theory_x/stage_world/self_prediction.py:1184-1194` calls `commitments.scan()` from `SelfPredictionLoop.tick()`, guarded by `commitments.enabled()`.
+- `nex_keepalive.sh:218-225` sets both `NEX5_SELF_PRED=1` and `NEX5_COMMITMENTS=1`.
+
+The parser is therefore source-reachable and armed by the tracked launcher. This is not live host observation: current host process, environment and deployed revision remain UNKNOWN. The parser still only parses NEX-authored `role == "nex"` utterances; admin-user messages may release an existing commitment, but are not parsed into a new machine operation. It is not the user Sentence Code. The comment describing commitments as “dark” is stale relative to the tracked launcher.
+
+**Method lesson:** search indirect/background-loop callers, start gates and launcher environment assignments before classifying a function as uncalled. Distinguish source reachability from actual host activation.
