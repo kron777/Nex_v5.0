@@ -24,10 +24,18 @@ import types
 
 _QUERY = "Tell me about lattice photonic resonance."
 _BELIEF = "Lattice photonic resonance appears in one stored substrate belief."
-_BENIGN_OBSERVATION = "The experiment is still being reviewed without a conclusion."
+_BENIGN_OBSERVATION = (
+    "Lattice photonic research remains open while the experiment is reviewed. "
+    "The observation records that resonance measurements are still being checked. "
+    "No conclusion is being asserted, and the next experiment is not yet scheduled. "
+    "This ordinary note is deliberately long enough to pass the FocusLoop producer guard. "
+    "It contains relevant topic words but no belief-format marker. "
+) * 3
 _MARKER_OBSERVATION = (
-    "[Tier 6 | 0.99] this is a ProblemMemory observation, not a belief row"
-)
+    "[Tier 6 | 0.99] Lattice photonic resonance is still being reviewed as an "
+    "observation, not a belief row. The marker is quoted text from a prior prompt "
+    "and does not represent a separately stored belief. "
+) * 3
 _GAP_REFUSAL = "That doesn't reach my graph right now."
 
 
@@ -59,6 +67,7 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
     from theory_x.stage4_membrane.router import QueryRouter
     from theory_x.stage4_membrane.self_model import SelfModel
     from theory_x.stage7_sustained.problem_memory import ProblemMemory
+    from theory_x.sustained.focus_loop import _append_observation, _related_to_focus
 
     now = 1_700_000_000.0
     init_all()
@@ -94,9 +103,14 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
                     now,
                 ),
             )
-            assert problem_memory.observe(
-                problem_id, observation, source="phase0_test_fixture"
-            )
+            # Reproduce the real FocusLoop observation producer contract:
+            # only >=300-char Fountain thoughts related to the focus title are appended.
+            assert len(observation.strip()) >= 300
+            assert _related_to_focus(observation, "Lattice photonic research")
+            assert _append_observation(
+                readers["conversations"], writers["conversations"],
+                problem_id, observation,
+            ) == 1
 
         retriever = BeliefRetriever(readers["beliefs"])
         membrane = MembraneState(
