@@ -214,3 +214,10 @@ Current remote `main` contains `mind_map/MIND_MAP.yaml`, metadata schema `mind_m
 `mind_map/mind_map.py::check_descriptive_only()` enforces the constraint by rejecting authority keys and scanning runtime roots for imports or loads of the map. Eight policy tests cover this contract; CI invokes `mind_map/mind_map.py --check --verify`. The RDO can read the map as external evidence. No operation grammar or executable typed instruction contract appears in this map.
 
 **Result:** this is the user's descriptive Mind Aspect/Tibetan-mind-map neighbourhood, and it must remain interpretive, not an action authority. It is not the missing canonical Sentence Code. A previous local snapshot reported the directory absent; current remote main has it, so these snapshots must remain separate. Sentence Code source/schema/producer/consumer remains NOT LOCATED.
+
+
+## 9. Sentience 5.5 action prototype comparison — not canonical Sentence Code
+
+`Sentience_5.5` includes `Cognitive_Reasoning_Node`, `Behavior_Execution_Node`, `Cognitive_Control_Node`, `Action_Execution_Node` and `The_Central_Column`, but the inspected files form separate strands, not an end-to-end path. Reasoning captures user instructions into directive state but omits that state from its LLM input; behavior generation requests action_type/target/parameters/confidence and logs the response; approval is a separate `evaluate(dict)` call with no observed join; ActionExecutionNode is standalone and its `_perform_action()` is a random placeholder. The action classes do not implement the CentralColumn `assess_relevance/process` interface.
+
+This is historical prototype lineage, not the user's canonical Sentence Code. Do not reuse its dictionary fields or infer an executable schema for NEX. Active NEX Sentence Code still NOT LOCATED.
