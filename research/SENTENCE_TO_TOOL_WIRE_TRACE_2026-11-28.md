@@ -646,3 +646,14 @@ The default file's 97.1% accuracy is on its 103 training examples, not independe
 `gui/server.py::api_chat` calls `state.affect_state.format_for_prompt()`, which reads the persisted row and appends “Affective state: <mood> (valence …)” to `belief_text`. This is a conditional, persisted score-to-prompt path. `NEX5_EXPECT_MOOD` separately changes the source-kind population used for the belief-polarity part; do not conflate that with Genius score handling (see G-108).
 
 Consequences: the consumer shares the G-98 multi-version row-denominator risk and G-99 backfill-time issue. The GeniusTagger and AffectState workers both do immediate first ticks and have no startup barrier, so whether the first AffectState tick sees the full backfill is a race; later 300s ticks can consume completed rows. Tests/test_affect_state.py does not test the Genius read path, multi-version duplication, backfill timestamps or assembled chat affect prompt. No runtime rows or behaviour observed; Gate 0 unchanged.
+
+
+## 29. Current `python_exec` is a numeric AST interpreter, not a subprocess sandbox (29 November 2026)
+
+The historical `observation_reports/fire_path_tools_SCOPE.md` states that `python_exec` runs Python in a subprocess with a broad import allowlist and import blocklist. That statement is not the current-main implementation contract.
+
+`ToolRegistry._python_exec()` parses the supplied text with `ast.parse(..., mode='exec')`, enforces a length and AST-node cap, then accepts only expression statements plus a narrow `import math` shape. It interprets numeric constants, unary/binary operators, bounded exponents, `math` constants and a fixed `math` function set; it does not call Python `exec`/`eval`, spawn a process, or import a general module. The chat `ToolCaller` filters user text even earlier to numeric characters/operators and a recognized calculation prefix, then constructs a `print(...)` expression. Therefore chat's arithmetic route is narrower than direct Registry unit-test calls.
+
+`tests/test_tools.py` covers allowlisted arithmetic/math functions and rejects OS/sys imports, dunder import, file access, assignments/loops, excessive exponent, oversized selector expression and natural-language query as code. The fire-path scope report's older broad-sandbox detail should be treated as historical/stale, not the current contract. The tools remain chat-path only in the inspected route; no Fountain ToolCaller call was found in the bounded generator read.
+
+This bounded AST arithmetic route is not a general sentence compiler or the canonical Sentence Code. The selector/kwargs/registry/result/prompt path still lacks a located shared typed operation object and approval/verification contract. Canonical Sentence Code remains NOT LOCATED. No code or runtime behavior changed.
