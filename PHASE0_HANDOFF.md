@@ -518,3 +518,10 @@ The source filter already existed in the Oct27 snapshot before the Nov7 pre-regi
 Follow-up to the Fountain/Genius continuation: source review confirms an additional consumer in `theory_x/stage_affect/affect_state.py`. Its 300-second background worker reads Genius rows from the prior 90 minutes, requires at least five rows, computes a striking-rate nudge (0.30 blend weight) into persisted valence, and `gui/server.py` later injects that affect row into ordinary chat. Its query does not deduplicate by event ID or select one weights version, so this shares G-98/G-99. Startup initial ticks of GeniusTagger and AffectState are asynchronous without a barrier; initial backfill consumption is a race, not a guaranteed sequence. `tests/test_affect_state.py` has no Genius-specific consumer coverage.
 
 `INDEX.md` §91 and wire trace §28 record the full path. The source map now lists the five score-consuming routes plus HUD presentation, and preserves G-98/G-99 rather than duplicating them. No runtime/test/weights/flag changes. Phase 0/Gate 0 remain unchanged.
+
+
+## Post-snapshot source addendum — arithmetic capability boundary (29 November 2026)
+
+Rechecked the historical `observation_reports/fire_path_tools_SCOPE.md` against current-main `tool_caller.py`, `tools.py` and `tests/test_tools.py`. Its claim that `python_exec` is a subprocess sandbox with a broad import allowlist is stale. Current source is a bounded, in-process AST numeric-expression interpreter; the human chat selector accepts only numeric expressions behind recognized calculation prefixes and constructs `print(...)`. It does not expose general Python execution, subprocess, filesystem or network use. No Fountain caller was found in the bounded `generator.py` read. A dated addendum preserves the original report; D-05 records the discrepancy; INDEX §92 / wire trace §29 map the current boundary.
+
+This interpreter is not the missing general Sentence Code, nor a typed operation/approval/verification contract. Canonical Sentence Code remains NOT LOCATED. No production code, flags or runtime changed; Gate 0 remains pending.
