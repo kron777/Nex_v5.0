@@ -509,3 +509,9 @@ A separate route does render HOT: when NEX5_SELF_NARRATIVE=1, `stage_tom.self_na
 ## 33. Genius design note versus current source consumer (29 November 2026)
 
 GENIUS_SCORE_v2.md §7 describes the tagger as a signal-only writer and says prompt consumers of genius_tags (including Fountain context) are future builds. Current source has already implemented a recent-STRIKING Fountain prompt consumer behind NEX5_GENIUS_PROMPT_OFF (default enabled), alongside the separate optional NEX5_CONTINUITY_N layer and persistent rut/narrative path. This is historical design/source drift, not permission to edit that design note or proof the consumer was Founder-approved. Preserve the dated note; report the actual current caller separately. No code/doc mutation to GENIUS_SCORE_v2.md and no tests executed.
+
+## 34. Fountain prompt manifest is captured before optional final rotation (29 November 2026)
+
+_build_prompt() builds _prompt_text, records `_last_prompt_blocks = _prompt_block_manifest(_prompt_text)` and emits the belief-manifest trace, then optionally applies `_rotate_item_referent()` when NEX5_PHRASING_ROTATE=1, then returns the modified prompt. The caller sends the returned prompt to VoiceRequest and emits a later `fountain_voice_prompt_ready` trace. Therefore the model-facing prompt trace sees post-rotation content, but the persisted `fountain_prompt_blocks` rows (written from `_last_prompt_blocks` after the fire) describe the pre-rotation prompt if the flag is on.
+
+The table stores per-block first-line name, hash, character count and bounded prefix, not the full content. tests/test_phrasing_rotate.py covers the transformation helper, not the relationship between final returned prompt and persisted block manifest. G-103 OPEN as instrumentation mismatch conditional on NEX5_PHRASING_ROTATE=1 (source comment calls it default OFF). No prompt behavior change; no code/test changes.
