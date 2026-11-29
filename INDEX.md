@@ -3469,3 +3469,34 @@ The upstream FocalSet is process-global; the downstream WorkingMemory dictionary
 - If a belief's content can change under a stable ID, the WorkingMemory refresh branch retains the earlier content. The relevant belief mutation contract has not been established here.
 
 **Disposition:** integration/lifecycle study, not a verified defect. Do not make FocalSet per-session, add cleanup policy, persist buffers, change content-refresh semantics or deduplicate prompt blocks until the intended scope is known and a controlled route test distinguishes the alternatives. No runtime, feature flag, DB, cognitive behaviour or action authority changed. Phase 0 / Gate 0 remains in force.
+
+
+## 109. WorkingMemory side boundary, session scope and causal/concurrency seams (29 November 2026)
+
+Full trace: research/NEX_WORKING_MEMORY_CROSS_SESSION_TRACE_2026-11-29.md (Phase 0 addendum). Source snapshot: main at b0b1171dce7757daa20ce1f417de2530b789b6cc.
+
+### Secondary retrieval can cross the INSIDE path
+
+The Stage-4 INSIDE route explicitly calls the World Model retriever with side_filter="INSIDE". Later in the same chat request, the global FocalSet performs a second retrieval of up to ten beliefs with no side_filter, selects IDs, and feeds their text into per-session WorkingMemory. The later WorkingMemory append has no Membrane-side check. Therefore an INSIDE-routed request can receive OUTSIDE-source belief text through this separate path if the secondary candidates are selected and the other injection gates are met.
+
+The actual gates are narrow: the initial belief_text must already have at least two "- [Tier ...]" lines; the effective register must be Conversational; a session ID and active buffer must exist. The default register and INSIDE hint are Philosophical, but an explicit Conversational register can take precedence. The FocalSet/WorkingMemory insertion occurs before the injection point within the same api_chat request, so selected items can be injected into the current prompt as well as persist for later turns. The prompt label "cross-turn" is not the full timing contract.
+
+tests/test_chat_memory.py::TestWorkingMemoryMembraneBoundary characterizes the real Flask handler with a controlled INSIDE route/retriever, real FocalSet and WorkingMemory objects, and prompt capture. The test xfails if OUTSIDE-source content selected by the secondary path appears in the INSIDE prompt. Its first exact-head full workflow (46249745610 at f46463ac) passed 3,081 tests, 7 skipped, 7 xfailed and 86 subtests. The test assertion was subsequently made forward-compatible with a future filtering or equivalent exclusion at commit 951e63f44ef1b8010dec3082a9b7c1f44bd0d15a; that revised head must receive its own exact-head CI result. The fake Membrane route means the probe tests the real API handler and prompt path, but not the production classifier/router in the same fixture.
+
+Disposition: source-wired potential side-boundary crossover, not a host observation or yet a verified specification defect. Do not change runtime retrieval until the intended meaning of INSIDE/OUTSIDE for attended context is located or clarified.
+
+### Session scope after admin logout
+
+The logout handler removes admin and admin_since, but retains chat_session_id. The WorkingMemory dictionary is keyed by that ID, and its prompt injection has no admin-session predicate. By contrast, recent dialogue replay and anti-repeat require both NEX5_CHAT_MEMORY=1 and an admin session. Attended belief text can therefore survive an admin-to-public transition in the same browser session, subject to the normal Conversational/belief-count gates. This is not prior user-message replay: WorkingMemory stores belief content. Whether that continuity across logout is intended remains UNKNOWN; no dedicated route probe or host observation exists.
+
+### Thread safety and source ownership
+
+run.py starts the GUI with threaded=True. The process-global FocalSet is mutated by each chat request using separate next_tick(), update() and get_focal_ids() calls. FocalSet contains no internal lock, and the route does not make that sequence atomic. Two requests may interleave shared focus state before either filters the returned focal IDs against its request-local candidates. This is a deterministic-probe candidate, not a reproduced production race.
+
+WorkingMemory item operations are internally locked, and tests/test_working_memory.py::TestThreadSafetySmoke covers concurrent adds/decay on one existing object. But _get_or_create_wm() checks and assigns the module-global per-session dictionary without a map-level lock. The object lock does not cover buffer creation/ownership. The same route block broadly swallows exceptions, further weakening visibility if a race does occur.
+
+### Prompt-trace lineage
+
+With InfluenceTrace enabled, QueryRouter records the initial route candidate event, and final prompt assembly records the complete prompt. The FocalSet/WorkingMemory path emits no explicit candidate, selection, add or injection event and contributes no dedicated parent to chat_prompt_ready. The final prompt is captured, but its lineage graph omits this intermediate source edge. This is an observability gap when the optional overlay is enabled, not proof of an incorrect prompt or a current-host event.
+
+Next mode: STUDY. Add deterministic two-session interleaving coverage for the FocalSet request transaction and same-session first-buffer creation. Clarify the intended Membrane side and admin-logout context contracts. Compare the final prompt with its explicit causal parents. No production code, feature flag, database, runtime state, behaviour, tool authority or approval policy changed. Phase 0 / Gate 0 remains in force.
