@@ -2695,22 +2695,32 @@ passes that same handle to the promoter and other consumers. The wrapper
 forwards several named methods but not transaction(); the existing
 transaction callers therefore cannot use the wrapped production object.
 
-The current PR #496 characterization is valuable: it uses the real
-Writer, wrapper and consumers on isolated temporary databases, with raw
-Writer positive controls. Its pushed test file contains 11 tests and
-does not call build_world_model() itself. The later real-factory test and
-expanded mutation suite reported in the Claude session transcript were
-not present in the pushed commit inspected for this supplement. Treat
-them as unverified until they are committed and exact-head CI passes.
+The current PR #496 is now pushed with 12 tests, including the
+real production factory composition. The test file uses the real Writer,
+TaggingBeliefWriter wrapper, consumers and isolated temporary databases,
+with raw-Writer positive controls. Its factory test calls the actual
+build_world_model(), verifies that the exact wrapped Writer reaches
+BeliefPromoter, confirms that the real PipelineHooks callback is
+registered on the supplied DynamicState, and drives an event through
+that callback. The six real factory worker threads are created behind
+the actual start gate; their loop bodies are replaced with no-ops and
+the test joins every thread during cleanup, asserting that none survives.
 
-A factory-level test must be deliberately lifecycle-safe. The normal
-World Model factory starts six daemon workers behind a start gate. Either
-replace their loop bodies with controlled test functions while retaining
-the real factory construction and dependency injection, or set the
-returned state's stop event and join every worker under a bounded
-deadline. Assert no test worker remains alive. The separate open GUI
-builder rollback concern is tracked in issue #445; do not merge that
-resource-lifecycle question into G-77 without evidence.
+Exact-head CI for commit b2be201aad9b0f696b8dda5b48119ff3062fa892,
+workflow 46289206034, completed successfully: 3,091 passed, 7 skipped,
+5 xfailed and 86 subtests. The sandbox probe and full baseline passed.
+Seven targeted mutations were all caught: forwarding transaction(),
+adding generic __getattr__, suppressing corroboration, removing the
+hook's exception handling, changing demotion arithmetic, replacing the
+prose-statistics transaction with write_many(), and preventing tier
+escalation in the raw synthesis path.
+
+This closes the earlier evidence gap about the pushed PR's production
+factory composition. It does not repair the missing transaction()
+method or establish host activation/frequency. PR #496 is OPEN and
+not merged. The separate open GUI builder rollback concern remains
+tracked in issue #445; do not merge that resource-lifecycle question
+into G-77 without evidence.
 
 **Transaction callbacks have a second boundary.** Writer.transaction()
 runs its callback on the Writer's worker thread and supplies the active
