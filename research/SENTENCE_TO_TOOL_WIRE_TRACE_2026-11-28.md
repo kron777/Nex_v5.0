@@ -248,3 +248,41 @@ The owner-accessible `kron777/Cent_v1.3` repository contains `action/intent_enco
 Its downstream action modules also stop before execution: `ActionScheduler` queues readiness, `ConsequenceMapper` creates synthetic expected estimates, and `EmbodimentMapper` maps intent to registered capabilities without selecting or executing actions. The README's live interaction path is a separate response-only terminal interface; it passes typed user text into an LLM response renderer and does not import or instantiate the decision/action chain. The interface shell itself handles a few literal inspection commands and otherwise labels text unhandled. The generic main loop registers no subsystems in its standalone path.
 
 Therefore Cent's `IntentEncoder` is a useful *post-decision envelope* design reference, not a verified human-sentence parser, not a tool/capability executor, and not the existing NEX Sentence Code. Keep it as an adjacent project and do not port it into NEX.
+
+
+## 15. Current-main ToolCaller route ordering — independent source recheck (29 November 2026)
+
+**Snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Relevant source blobs:
+- `theory_x/stage_capability/tool_caller.py` — `07ef6c7f044b0c26c3e8ba78f51e5cf285890402`.
+- `theory_x/stage_capability/tools.py` — `b00052d6286d23b58599bfc463ebf051b0c08668`.
+- `gui/server.py` — `ecaa6982544e883a50dbf85c5de1e10f74180c67`.
+
+### Actual source sequence
+
+`ToolCaller.should_use_tool(query)` is a bounded lexical selector. Its current branches recognise a constrained numeric expression, a small set of belief-query phrases, an explicit URL, or supported CoinGecko symbols paired with price wording. It returns a tool-name string or `None`. It does not emit a general operation object, intent schema, precondition set, approval request or typed capability envelope.
+
+`build_tool_kwargs(query, tool_name)` then creates one of three tool-specific dictionaries. For arithmetic it extracts only a numeric expression and wraps it in `print(...)`; the registry's AST interpreter evaluates a narrow numeric allowlist and does not execute arbitrary Python. The registry currently exposes only `web_fetch` `python_exec` and `beliefs_query`.
+
+`ToolRegistry.execute()` dispatches the named function and returns `ToolResult(tool_name, input, output, success, error)`. This is a real narrow sentence-triggered capability path, but its result is not the missing canonical Sentence Code.
+
+In `gui/server.py::api_chat`, tool selection and execution occur before the later chat thin-belief gate. A successful result is formatted by `ToolCaller.build_tool_prompt()` and appended to `belief_text`. The wrapper currently includes the tool name and raw output, but not `ToolResult.input`; for `web_fetch` this drops the source URL, and it adds no explicit untrusted-data framing. PR #471's passing expected-failure test and PR #474's passing route-level expected-failure test characterize this same boundary; neither repairs it.
+
+After tool execution, the route calculates `belief_count` by counting `- [Tier` entries. A tool-result block is not such an entry. Consequently, a successful arithmetic operation can occur and still be followed by the chat gap refusal, with no voice request and `tool_used: null` in the response. Draft PR #459's exact-head test (workflow `46186063413`) characterizes that route consequence. This is a source/fixture finding, not evidence of live-host frequency.
+
+### Architectural interpretation
+
+Keep these contracts separate:
+
+- **Sentence recognition:** a small heuristic over the raw prompt.
+- **Capability selection:** a tool-name choice.
+- **Argument construction:** a tool-specific dictionary.
+- **Capability execution:** a registry call returning `ToolResult`.
+- **Evidence composition:** successful tool output appended to prompt context.
+- **Chat grounding:** a separate tier-labelled belief-count threshold.
+- **Response delivery:** a later voice/model request, which the gap gate may prevent.
+
+The current registry contains read-oriented fetch/retrieval and local arithmetic capabilities; this trace does not establish a mutating action executor. Do not inflate the finding into a claim of arbitrary action execution or a live security exploit. Equally, do not treat the current narrowness as a general operation-authorization architecture.
+
+**Design consequence for the eventual Sentence Code trace:** preserve the typed operation representation and its provenance as a distinct contract between interpretation and capability validation. Keep policy/approval authority separate from both the chat grounding gate and the Mind Map. A valid tool result should only count as evidence under an explicitly defined, source-specific evidence contract; it must not be silently converted into a belief or an approval.
+
+**Disposition:** Phase 0 source characterization only. No runtime, test, flag, schema, database, prompt policy, tool allowlist or execution authority changed. Canonical Sentence Code remains NOT LOCATED in the inspected snapshots; no replacement is proposed.
