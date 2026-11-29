@@ -877,6 +877,18 @@ Do not substitute either record for Sentence Code, and never reuse
 CoherenceGate ACCEPT as machine-action approval. Canonical Sentence Code
 remains NOT LOCATED. No runtime changes; Phase 0/Gate 0 remains.
 
+FOLLOW-UP CORRECTION — 29 NOVEMBER 2026
+
+The earlier statement above that no production caller was found is superseded by a deeper call-chain trace. In current main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`:
+
+- `run.py:646-650` starts `SelfPredictionLoop` when `NEX5_SELF_PRED=1`.
+- `theory_x/stage_world/self_prediction.py:1184-1194` calls `commitments.scan()` from `SelfPredictionLoop.tick()`, guarded by `commitments.enabled()`.
+- `nex_keepalive.sh:218-225` sets both `NEX5_SELF_PRED=1` and `NEX5_COMMITMENTS=1`.
+
+Therefore the parser is source-reachable and armed by the tracked launcher. Live host activation remains UNKNOWN; a tracked launcher is not proof that the user's host is currently running it. The parser's scope remains narrow: it compiles NEX-authored `role == "nex"` statements into obligation/intention records. User messages can release existing commitments under the admin condition, but are not parsed into new operations. It is not the user's Sentence Code or a general user-sentence interpreter. The source comment describing the feature as “dark” is stale relative to the tracked launcher.
+
+**Method correction:** do not conclude “no production caller” from top-level entrypoint searches alone. Trace background-loop constructors, their `start()`/tick lifecycle, environment gates, and the tracked launcher that sets those gates. Keep source reachability distinct from host/runtime observation.
+
 ======================================================================
 RESEARCH SUPPLEMENT 9 — 29 NOVEMBER 2026
 CROSS-REPOSITORY SENTENCE-CODE NEAR-MATCHES
