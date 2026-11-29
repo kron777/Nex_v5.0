@@ -2157,3 +2157,38 @@ shared endpoint/branch metadata rather than item-specific article text.
 It will not establish whether that is intended, nor whether repeated
 observations should count as independent corroboration. The approved
 corroboration unit remains UNKNOWN. Phase 0 / Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 39 — 29 NOVEMBER 2026
+METACOGNITION: SOURCE-LEVEL PROMPT WIRE CLOSED
+======================================================================
+
+See INDEX.md §113 and:
+research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md §4
+
+A fresh read of the current gui/server.py and Metacognition implementation
+closes a previously open source-trace question. The chat route calls
+state.metacognition.tick(), immediately calls format_for_prompt(), and
+appends the non-empty returned string to belief_text. The INSIDE prompt
+builder later places belief_text under "Your interior right now" in the
+voice_prompt sent through VoiceClient.
+
+The chain is therefore source-traced from per-chat invocation through
+formatting, conditional insertion and model-request construction. The
+formatter returns empty when there is no recent unresolved event. Some
+metacognition detectors remain behind their own default-off flags; object
+construction and tick invocation do not prove every detector is active.
+
+Existing tests cover event detection, persistence, formatting and a
+same-tick goal-drift event becoming visible to format_for_prompt(). The
+inspected tests/test_gui.py has no metacognition-specific route assertion.
+Thus the route-to-VoiceClient path is source-verified, but no dedicated
+GUI-boundary test proves exact payload placement. No evidence shows that
+the model attends to the cue or that it improves behaviour.
+
+Next bounded test: seed a deterministic unresolved event, exercise the
+real chat route with the VoiceClient captured, and assert the cue appears
+once in the expected prompt section and role. This tests route delivery,
+not model uptake. No runtime code, detector flag, prompt policy or host
+state changed. Phase 0 / Gate 0.
