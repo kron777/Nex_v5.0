@@ -744,3 +744,10 @@ A source trace found a mismatch in the real historical continuity path. SelfMind
 The same SelfMindView object has two distinct consumers: the chat route calls `current_summary()` for a live database projection, while Metacognition reads periodic persisted snapshots. SelfMindView's “intentions” are internal open-problem/drive state, not user-sentence parsing or Sentence Code.
 
 Draft test-only PR #488 (head `8eec7b7fb9ce23bc100c8095bb41b6886bf87623`) characterizes the reader/consumer mismatch and demonstrates the detector condition when the required field is supplied. Exact-head workflow `46273829269` is still running; no pass is claimed. No runtime change or remediation selected. See INDEX §117 and manual supplement 43.
+
+
+## Sentence-input paths — 29 November 2026
+
+A further route trace identifies `ProblemMemory` as a lexical context retriever, not Sentence Code. The chat route matches the raw prompt against open-problem title/description using at least two content words, then injects the first recency-ordered match's title, description, plan and observations. ToolCaller independently receives the raw prompt and does not receive that formatted context or faculty outputs. These paths converge in prompt context, not in a shared typed operation representation. See INDEX §118 and manual Supplement 44.
+
+The canonical Sentence Code remains NOT LOCATED in the bounded repository/document/issue searches. Do not substitute ProblemMemory, ThoughtPacket, faculty prompt blocks or the descriptive Mind Map, and do not invent a new operation schema.
