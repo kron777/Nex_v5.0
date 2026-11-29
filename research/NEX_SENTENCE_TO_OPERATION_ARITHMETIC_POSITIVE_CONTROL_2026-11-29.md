@@ -163,3 +163,10 @@ Exact-head workflow `46299607541` on PR #491's report head `1085dfbc7412ad86f6de
 ## Latest exact-head confirmation — author-role scanner (29 November 2026)
 
 The expanded PR #500 head `21cdda1c8458efd03894efb7ad1c95f5b14348d7`, workflow `46303253791`, passed: **3,094 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe passed and the full baseline reported OK. This includes `tests/test_commitments.py::TestProducer.test_only_nex_authored_utterances_create_commitment_rows`, which sends the same commitment-shaped sentence as user/admin and NEX, then verifies zero rows for the user message and one frozen commitment row for the NEX utterance. This exact-head run supersedes the earlier cancelled workflow `46303048229`; no pass is claimed for that cancelled run.
+
+
+## Evidence semantics caveat — topic overlap is not semantic outcome verification
+
+The source path for `think` uses Fountain text in the time window and checks whether any one thought overlaps the frozen topic token set by at least two tokens. It does not inspect negation or whether the promised reflection was completed. The new test candidate gives the actual extractor a text explicitly denying completion but containing the same topic tokens; the extractor returns `discharged=True`. The `speak` path similarly checks any NEX reply in an admin session for topic overlap, not whether the counterparty received or acted on it.
+
+Interpretation remains UNKNOWN: topic-bearing thought may itself be the intended discharge for a `think` obligation, but this is not evidence of a separately observed external-world effect. The latest test's CI run `46304327193` was cancelled during sandbox build after a superseding report update; new exact-head workflow `46304361212` is pending. No fix is selected.
