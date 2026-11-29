@@ -2344,6 +2344,19 @@ A further check covered the remote `claude/nex-continuity-wire` snapshot `aaa11d
 
 **Locator consequence:** the existing Sentence Code remains user-confirmed but **NOT LOCATED** in the inspected sources. GitHub reports code search as not indexed for NEX v5, Sentience 5.5 and the research repository, so zero-result search is not evidence of absence. Continue through actual source references, original authoring documents, schema and consumers; do not reconstruct the missing artifact from historical opcode studies.
 
+### Historical v4 and Sentience 5.5 near-matches — source-checked, not substitutes
+
+A bounded historical source check covered `kron777/Nex_v4.0` `main` at tree `f5c4bac0ca12d1099993937926dbf4dee2ae83ea` (1,395 entries) and `kron777/Sentience_5.5` `main` at tree `1767acf1fdb321d046261eb3c3059084c85fc0c8` (127 entries). It adds context but does not locate the canonical Sentence Code:
+
+- NEX v4's normal terminal route is `NexKernel.process()` → `SoulLoop.respond()` → voice wrapper / symbolic fallback. SoulLoop's `orient()` classifies conversational response intent; its `intend()` selects one of NEX's persistent intentions to shape response purpose; `express()` returns prose. It does not emit an executable operation.
+- v4 `eunoia.py` maps a human query to belief topics/keywords/matching beliefs. It is a proposed belief-retrieval translation; no callsite was found in the inspected kernel/API/SoulLoop path. v4 `nex/nexscript.py` is peer-to-peer belief offer/request encoding and is called when preparing selected Moltbook replies, not user commands.
+- v4 `nex_intent_guard.py` is a regex action/capability refusal helper; no callsite was found in the inspected active entrypoints. `AgentBrain` contains a secondary LLM-generated `<tool_call>` JSON loop reached only if the normal kernel path raises. It has no stable schema/approval boundary; its registry dispatcher checks the tool name then passes kwargs directly. A registered `run_command` calls `subprocess.check_output(..., shell=True)`. Treat this as historical unsafe fallback, not a pattern to reuse. The separate ReAct loop and deferred execution queue also do not identify the existing Sentence Code.
+- Sentience 5.5's `Cognitive_Reasoning_Node` stores `/user_instructions` as a `directive`, but the reasoning prompt omits that field and its result is not published in the inspected path. `Cognitive_Control_Node.evaluate()` is standalone. `Action_Execution_Node._perform_action()` simulates success; `Behavior_Execution_Node` accepts manual state dictionaries and logs actions without an actuator call; `Interaction_Interface_Node` emits canned feedback. The checked launch file omits `Action_Execution_Node`.
+
+These are several distinct historical mechanisms, not an integrated sentence → typed operation → approved capability → verified execution chain. Keep them as source-history and design comparison only.
+
+PR #369 also contains an owner-authored warning that a Sentence Code implementation had not been located in the NEX v5 tree at that time and must not be described as implemented there without a concrete external/differently named source reference: [owner review](https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334). This does not negate the user's present instruction that the existing artifact is to be reused; it makes locating the original source/document the next necessary step.
+
 ### External tool-output provenance and trust-boundary characterization — PR #471 (29 November 2026)
 
 PR #471 merged as `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Its test-only addition, `tests/test_tool_prompt_trust.py`, constructs a successful `web_fetch` `ToolResult` containing both a known source URL and hostile-looking external text. It inspects `ToolCaller.build_tool_prompt()` for preservation of the source and an explicit untrusted-data marker.
