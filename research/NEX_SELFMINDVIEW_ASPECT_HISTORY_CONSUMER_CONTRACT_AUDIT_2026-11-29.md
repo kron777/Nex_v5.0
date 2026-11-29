@@ -37,3 +37,14 @@ A producer-only test can pass while a projection silently drops a field. A consu
 G-97 remains OPEN / source-confirmed projection-contract mismatch. PR #488 is draft, test-only, and exact-head CI passed at 5d545085603f6607a5e2b33bce25803ca683e879 (workflow 46274342458): 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed.
 
 Next: locate any authoritative Phase-40 interface contract or design note that decides whether historical attention is numerical-only or includes themes. Until then, do not select a runtime fix, alter snapshot schema/cadence, change thresholds, or infer live impact. Phase 0 / Gate 0 only.
+
+## Documentary intent and test-harness gap
+
+The tracked THEORY_OF_SELF_PROTOCOL.md describes aspect_history() as a time-series of an aspect's numerical metrics. Its §6 schema also defines current_themes_json as an attention-aspect JSON column, and its §10 future-work text names attention narrowing as a Metacognition use case. It does not specify whether the historical attention consumer is allowed to read that JSON field. The protocol document is design documentation, not Founder Sign-Off or the Frozen V2.1 authority. It therefore narrows the documentary ambiguity but does not resolve the controlling interface contract.
+
+The existing tests explain how the mismatch escaped:
+- tests/test_self_mind_view.py covers aspect_history("beliefs") and aspect_history("uncertainty"), but has no attention projection assertion.
+- tests/test_metacognition_drift.py tests attention_groove using a MagicMock SelfMindView whose aspect_history() returns hand-built rows containing current_themes_json. That proves the detector algorithm works for the expected input shape, but bypasses the real SelfMindView SQL projection.
+- PR #488 closes this specific gap by using the real reader over persisted temporary rows and comparing its result with a provider that supplies the expected field.
+
+This is a concrete test-design lesson: unit tests at producer and consumer endpoints can both pass while their connecting adapter/projection drops the contract field. Add at least one integration-level seam test for every typed or semi-structured reader-consumer boundary, especially where consumer defaults convert missing fields into plausible empty values.
