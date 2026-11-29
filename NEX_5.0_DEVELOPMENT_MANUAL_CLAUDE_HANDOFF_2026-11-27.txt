@@ -2664,3 +2664,26 @@ The chat route calls GoalManager.get_active() and logs the active goal, but deli
 5. Keep all claims at source/call-path level until an approved, controlled behavioural study supplies output comparisons.
 
 **Disposition:** source-level active-route census; no runtime or test changes. No flags changed, no ablation run, no behavioural claim made. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive; no prompt faculty gains operation approval or execution authority. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
+
+
+## 84. Chat contribution instrumentation — what existing tests prove and do not prove (29 November 2026)
+
+**Current-main snapshot:** b0b1171dce7757daa20ce1f417de2530b789b6cc. Files inspected: gui/server.py, tests/test_chat_ablation.py, tests/test_influence_trace.py, tests/test_influence_trace_integration.py, tests/test_self_present.py, influence_trace.py, theory_x/stage_tom/global_workspace.py.
+
+### Three distinct instruments exist
+
+1. **NEX5_CHAT_ABLATE:** named faculty blocks can be omitted before assembly; compassion and compass are exempt. tests/test_chat_ablation.py proves default-off full concatenation, named-block omission, exemption and unknown-name no-op. It tests the assembly function only. It does not call the language model, score replies, or prove a block changes behaviour.
+2. **NEX5_CHAT_WORKSPACE / NEX5_SELF_PRESENT:** the workspace selector keeps exempt blocks then admits other non-empty blocks by salience within a character budget, preserving original order. With self-present enabled, salience can carry across turns. tests/test_self_present.py exercises salience momentum, eventual yielding to sustained signal, fail-safe fallback and persistence through the assembly helper. It does not establish improved conversational quality or reduced repetition in a live host.
+3. **NEX5_TRACE_OVERLAY:** influence_trace.py documents default OFF. When enabled it records parent-linked JSONL events, hashes text-bearing values and avoids persisting raw prompt/reply content. Tests cover default-off behaviour, hashing, fail-safe sink rejection, fixture/runtime evidence labelling and output-identical tracing. The integration test verifies that tracing does not change chat block assembly and that trace selection metadata reflects the actual selected set.
+
+### Important evidence boundary
+
+The tests establish that the instruments are implemented and that their local mechanics behave as specified in fixtures. They do not constitute an authorised behavioural experiment, do not establish live-host configuration, and do not demonstrate that prompt-block removal or workspace selection changes answer quality. A unit test that proves a block was removed is not a test that proves the block mattered to the model.
+
+The source's own comments describe workspace as provisional and default-off. The trace overlay is also default-off and explicitly read-only. Keep these states unchanged during this audit. Do not infer that the trace overlay has been enabled on the user's host, or that any runtime L4 evidence exists because tests can construct a runtime-context fixture.
+
+### New method rule
+
+For a future approved contribution study, separate the experiment into: (a) verify identical base prompt and controlled single-block intervention; (b) capture actual model inputs/outputs without leaking private text into trace artifacts; (c) predeclare task-specific scoring and counter-cases; (d) repeat across representative sessions; (e) inspect safety-relevant blocks and preserve exemptions; (f) report uncertainty and unintended side effects. The intervention should not begin until the governing Phase 0/Gate 0 authority explicitly permits it.
+
+**Disposition:** test/source evidence only. No flags enabled, no model calls or behavioural trials performed, no tests executed in this session, no runtime changes. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
