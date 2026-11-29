@@ -2536,3 +2536,26 @@ The existing `tests/test_membrane.py` covers representative self-inquiry phrases
 **Next bounded action:** add table-driven tests for (a) positive self-inquiry phrases, (b) world queries containing keyword substrings such as `youth`, and (c) neutral boundary terms. Capture classifier side and router return fields using controlled fakes. Before calling any mismatch a defect, confirm intended semantics against an authoritative membrane contract; do not infer that all pronouns or substring matches are wrong. If confirmed, propose the smallest token-boundary correction with regression tests, still subject to Phase 0 authority.
 
 **Disposition:** test-coverage gap / candidate false-positive, not a runtime fix. No source, tests, map, flags, schema, database, prompt policy or authority changed. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
+
+
+## 81. Membrane intent semantics and ExecutiveControl source/documentation reconciliation (29 November 2026)
+
+**Current-main snapshot:** `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+### Membrane intent contract
+
+The current `theory_x/stage4_membrane/classifier.py` source blob `84f68975083266ba1a3fecf5322664392711bf10` lowercases the entire query and returns INSIDE if any configured self-inquiry keyword is a substring. The set includes `you`. This makes “youth employment trends” a deterministic candidate for INSIDE even though the architecture and classifier docstring describe the split as self-inquiry versus world-inquiry. `ARCHITECTURE.md` documents that same semantic distinction and identifies the INSIDE route's self-state/Philosophical effects. `theory_x/DOCTRINE.md` supplies positive INSIDE and OUTSIDE smoke examples, but does not define token-boundary semantics or a complete query grammar.
+
+**Disposition:** the implementation/source mismatch is a well-grounded characterization candidate, but a token-boundary fix is not yet approved. Preserve a probe set that distinguishes explicit self-reference (“how are you feeling?”), philosophical/world inquiry (“tell me about consciousness”), ordinary world queries containing incidental substrings (“youth employment trends”), and mixed/ambiguous queries. Do not assume every use of “you” is incidental; test full sentence intent and route consequence.
+
+### ExecutiveControl correction and documentation drift
+
+The earlier §79 conclusion that current `api_chat` does not call `_executive.select()` is confirmed by a broader source scan, with an important historical-document conflict. `theory_x/DOCTRINE.md` §5 row 3 says Executive Control is wired at `gui/server.py:426` and cites EC-A results; that is a historical May 2026 status entry. Current `gui/server.py` source blob `ecaa6982544e883a50dbf85c5de1e10f74180c67` constructs and registers `_executive` at module import, but the active `api_chat` route contains an explicit 2026-05-29 comment saying to revert to the ExecutiveControl selection branch, and instead defaults to Philosophical unless the user supplied a register. The route later applies the Membrane's Philosophical hint only when no explicit register was supplied. No `_executive.select()` call appears in the inspected active route.
+
+This distinguishes **constructed/registered** from **invoked on the chat path**. The Doctrine's historical “wired” status cannot be carried forward as current live route use without a fresh output trace. Nor does the present default Philosophical register prove ExecutiveControl is active; it is explicitly selected in the route's default expression.
+
+**Evidence limit:** source inspection only; no live HUD traffic, runtime call counters, or host logs were read. The source says what the route calls, not how frequently a particular deployed host runs it. Do not remove the node or rewrite doctrine as part of this characterization.
+
+**Development lesson:** a source trace must reconcile current call sites against dated architecture/doctrine notes and distinguish node construction, registry membership, invocation, output consumption and runtime-observed effect. “Registered” is not “wired”; “historically wired” is not “currently invoked.”
+
+**Governance:** documentation/research only. No runtime, tests, feature flags, schema, database, tool allowlist, register policy or cognitive behaviour changed. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain intact.
