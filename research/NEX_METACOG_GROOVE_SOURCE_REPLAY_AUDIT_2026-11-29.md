@@ -11,6 +11,7 @@
 3. `Metacognition.tick()` invokes this detector on every call, and writes every returned item (`metacognition.py:242-248`).
 4. `_write_event()` inserts only `event_type`, `description`, `severity`, `source` and `created_at` into `meta_cognition_events` (`metacognition.py:1016-1034`). The `groove_id` carried by the detector result is not part of that insert, so this adapter does not preserve the source-row identity.
 5. The GUI chat route calls `state.metacognition.tick()` on the request path before asking `format_for_prompt()` for the one-line observation (`gui/server.py:1794-1799`).
+6. `format_for_prompt()` maps `event_type == 'groove'` to a fixed generic sentence and does not include the stored event description or its pattern (`metacognition.py:369-408`). The source pattern is therefore present in the source alert and persisted downstream description, but is not passed verbatim through this model-facing observation formatter. Whether that abstraction is intentional remains UNKNOWN.
 
 A bounded read of the relevant producer/consumer paths found no acknowledgement write in Metacognition, GrooveSpotter, GrooveBreaker, `gui/server.py` or `run.py`. This is not a universal repository-wide absence claim; the tested point is narrower: successive Metacognition ticks alone do not acknowledge the source row.
 
@@ -20,7 +21,7 @@ A bounded read of the relevant producer/consumer paths found no acknowledgement 
 - the same alert is still unacknowledged after both calls;
 - two `meta_cognition_events` rows are written with the same event type and description, but distinct timestamps.
 
-This verifies repeat materialization at the consumer/persistence seam. The fixture does not run the full GrooveSpotter producer loop, the GUI server process, or any live host. It does not establish how frequently this occurs in production.
+This verifies repeat materialization at the consumer/persistence seam. It also asserts the formatter emits the current generic groove sentence rather than the seeded pattern text. The fixture does not run the full GrooveSpotter producer loop, the GUI server process, or any live host. It does not establish how frequently this occurs in production.
 
 ## Contract questions, not selected fixes
 
