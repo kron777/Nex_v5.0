@@ -678,3 +678,11 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Interpretation:** differing thresholds may be intentional consumer sensitivity. No basis to force them to match. Empty score 1.0 is explicitly required by PREDICTION_PROTOCOL §5; the open question concerns how each consumer should represent/use absence-of-activity signals. A .40 real observation can influence GWT and confidence but not mood/promotion.
 
 **Disposition:** OPEN consumer-contract characterization. Define each consumer's intended population and test score bands (.30, .40, .50, .51), empty actual_content and high-surprise content. Keep producer signal, observed content, prediction type and consumer effect distinct. No code/flag/test changes; Phase 0/Gate 0 unchanged.
+
+### G-98 addendum — AffectState valence denominator
+
+The same unfiltered 90-minute `genius_tags` row query is used by `AffectState._compute_valence_delta()`. Once at least one eligible high-tier belief exists, it requires at least five recent tag rows and calculates STRIKING rate over raw rows without grouping by fountain_event_id or selecting a weights_version. Multiple version rows for one fire can therefore also multiply-count in the affective valence nudge (factor 0.30 blended with belief polarity). This extends the original rut denominator risk to the valence calculation that is injected into chat. Still a source-level possibility, not a live-observed duplicate.
+
+### G-99 addendum — AffectState shares the backfill scoring clock
+
+Because AffectState uses `tagged_at >= now-5400`, the 14-day backfill rows stamped with current `ts_now` can also populate its nominal 90-minute Genius self-evaluation. With at least five tag rows and at least one eligible high-tier belief, historical fires may influence the Genius component of valence/mood, which `gui/server.py` injects into ordinary chat through AffectState.format_for_prompt(). No host row distribution or mood shift has been observed. G-99 therefore spans the 90m rut, 24h Fountain-striking prompt selector and 90m AffectState valence path.
