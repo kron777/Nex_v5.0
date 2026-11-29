@@ -359,6 +359,11 @@ The former “no boot invocation” conclusion from main `99ae476` is superseded
 - **Sources:** `theory_x/stage3_world_model/promotion.py`; `tests/test_promotion_atomicity.py`.
 - Corroboration's read/decision/write is serialized in the canonical beliefs Writer transaction. Decay writes are conditional on the snapshot tier, unlocked state and unchanged idle cutoff; decisive contradiction performs its read/decision/write transactionally.
 - PR #270 merged as `d2a5c107019d79276879f3ade6ebefd348686e36`; run `46032636987` passed 2,624 tests, 7 skipped and 45 subtests with baseline OK. Thresholds and promotion/demotion policy are unchanged.
+- **Correction (29 November 2026):** CLOSED only for a raw `Writer`. In production wiring the beliefs Writer is a `TaggingBeliefWriter`, which lacks `transaction()`.
+  - `corroborate()` and `decisive_contradiction()` (and `prose_stats.build()`) therefore fail, the failure is caught, and nothing commits.
+  - Forwarding `transaction()` alone would also bring back an older un-retirement: tier 8 → 7 after harmonizer synthesis.
+  - See `research/NEX_TAGGING_WRITER_TRANSACTION_GAP_2026-11-29.md` and `tests/test_tagging_writer_transaction_contract.py`.
+  - Host effect UNKNOWN; fix not authorised.
 
 ### G-78 — Warrant survival parser did not decode stored promotion-log strings (CLOSED by PR #271)
 
