@@ -3095,3 +3095,13 @@ AffectState separately reads surprise_events since its last tick where `surprise
 Extend G-98's duplicate-version denominator risk to AffectState's 90-minute Genius valence rate. Extend G-99's backfill clock mismatch to the same AffectState window. The affect path is currently a live source-wired consumer (unlike SocialPresence), but this audit does not establish current host run, flag values, recent row counts, or whether enough events exist to cross its five-row threshold.
 
 **Evidence boundary:** current-main source inspection at `b0b1171dce7757daa20ce1f417de2530b789b6cc`; no tests executed. No host DB/flags/process status observed. No code/runtime/flag changes. Phase 0/Gate 0 unchanged.
+
+## 104. AffectState validation boundary and boot-order race (29 November 2026)
+
+`tests/test_affect_state.py` covers surprise→arousal through `test_flagged_surprise_raises_arousal`, `test_unflagged_surprise_no_arousal_bump` and `test_no_dynamic_reader_no_surprise_delta`. These tests use a mocked dynamic reader and zeroed component deltas; they establish the background-tick integration behavior for flagged versus absent rows. They do not test an actual PredictiveSubstrate empty-window row (`actual_content=NULL`) flowing through the real database query.
+
+The same test file contains **no** `genius_tags`, `_GENIUS_VALENCE_WEIGHT` or `genius_nudge` reference. So the Genius-score→AffectState valence formula is source-inspected but has no focused unit coverage in this file. Its ordinary prompt formatter is tested and explicitly returns mood + valence without arousal.
+
+`run.py` starts the GeniusTagger thread before it constructs/starts AffectState. GeniusTagger's thread performs an immediate initial tick/backfill; AffectState's thread also starts with an immediate tick. There is no startup join/barrier forcing the backfill to complete before the first AffectState read. Therefore first-tick exposure is a race/ordering possibility, not deterministic. Later AffectState ticks run every 300 seconds; whether the backfill is still in progress or complete at that point depends on row volume and thread timing.
+
+Test interpretation: existing unit tests establish isolated methods/consumer behavior, not the full startup sequence or event-time/tagged-time effects. Recommended bounded fixtures (after Gate 0 authority): (a) old source event timestamps stamped with one current tagged_at; (b) same source event under multiple weights versions; (c) five eligible tags + one eligible T6 belief, assert Genius valence denominator according to the agreed event/score-time contract; (d) flagged empty actual_content row and verify AffectState arousal path. No code or tests changed/executed.
