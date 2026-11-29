@@ -289,6 +289,46 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIn("idle, drifting", prompt)
         self.assertIn("Beliefs held: 5", prompt)
 
+    def test_downtime_record_reaches_next_fountain_prompt(self):
+        # Exercise the persisted boot observation through its actual Fountain
+        # prompt consumer, not only through a direct database read.
+        from theory_x.memory import downtime
+
+        snapshot_path = Path(self.tmp) / "state_snapshot.json"
+        snapshot_path.write_text("{}")
+        offline_from = time.time() - 3600
+        os.utime(snapshot_path, (offline_from, offline_from))
+        result = downtime.record_boot(
+            beliefs_writer=self.writers["beliefs"],
+            data_dir=self.tmp,
+            snapshot_path=str(snapshot_path),
+            now=offline_from + 3600,
+        )
+        self.assertTrue(result["recorded"])
+
+        from theory_x.stage6_fountain.generator import FountainGenerator
+        gen = FountainGenerator(
+            sense_writer=self.writers["sense"],
+            dynamic_writer=self.writers["dynamic"],
+            voice_client=_mock_voice_client(),
+            dynamic_reader=self.readers["dynamic"],
+            beliefs_reader=self.readers["beliefs"],
+        )
+        prompt, _ = gen._build_prompt(
+            _mock_dynamic_state(hot_branch="systems").status(), 0, {}
+        )
+        self.assertIn("Before now, there was a gap:", prompt)
+        self.assertIn(result["content"], prompt)
+
+        # The prompt reader does not consume or age-limit the latest
+        # self_downtime belief. A later Fountain prompt build receives it
+        # again unless a newer downtime record supersedes it.
+        next_prompt, _ = gen._build_prompt(
+            _mock_dynamic_state(hot_branch="systems").status(), 0, {}
+        )
+        self.assertIn("Before now, there was a gap:", next_prompt)
+        self.assertIn(result["content"], next_prompt)
+
 
 # ---- FountainState ------------------------------------------------------------
 
