@@ -193,6 +193,67 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertEqual(len(rows2), 1)
         self.assertEqual(rows2[0]["thought"], "solitude is a form of attention")
 
+    def test_tier8_paused_self_downtime_still_reaches_fountain_prompt(self):
+        from theory_x.memory import downtime
+        from theory_x.stage3_world_model.promotion import BeliefPromoter
+        from theory_x.stage6_fountain.generator import FountainGenerator
+
+        now = time.time()
+        offline_to = now - 40 * 86400
+        offline_from = offline_to - 3600
+        snapshot_path = Path(self.tmp) / "state_snapshot.json"
+        snapshot_path.write_text("{}")
+        os.utime(snapshot_path, (offline_from, offline_from))
+
+        # The real boot recorder creates a Tier-6, unlocked self_downtime row.
+        recorded = downtime.record_boot(
+            beliefs_writer=self.writers["beliefs"],
+            data_dir=self.tmp,
+            snapshot_path=str(snapshot_path),
+            now=offline_to,
+        )
+        self.assertTrue(recorded["recorded"])
+        row = self.readers["beliefs"].read_one(
+            "SELECT id, tier, paused, last_referenced_at, created_at "
+            "FROM beliefs WHERE source='self_downtime' ORDER BY id DESC LIMIT 1"
+        )
+        self.assertIsNotNone(row)
+        self.assertEqual(row["tier"], 6)
+        self.assertEqual(row["paused"], 0)
+        self.assertIsNone(row["last_referenced_at"])
+
+        # Reproduce the normal tracked-launcher Tier-6 30-day decay policy.
+        # The fixture dates the row 40 days in the past, so two hourly
+        # decay passes move it from Tier 6 -> Tier 7 -> Tier 8.
+        promoter = BeliefPromoter(self.writers["beliefs"], self.readers["beliefs"])
+        with mock.patch.dict(os.environ, {"NEX5_TIER_CLIMB": "1"}):
+            self.assertEqual(promoter.decay_pass(), 1)
+            self.assertEqual(promoter.decay_pass(), 1)
+
+        decayed = self.readers["beliefs"].read_one(
+            "SELECT tier FROM beliefs WHERE id = ?", (row["id"],)
+        )
+        self.assertEqual(decayed["tier"], 8)
+
+        # The direct Fountain downtime block currently has no tier or paused
+        # predicate. Marking the row paused must not hide it from this query.
+        self.writers["beliefs"].write(
+            "UPDATE beliefs SET paused = 1 WHERE id = ?", (row["id"],)
+        )
+        gen = FountainGenerator(
+            sense_writer=self.writers["sense"],
+            dynamic_writer=self.writers["dynamic"],
+            voice_client=_mock_voice_client(),
+            dynamic_reader=self.readers["dynamic"],
+            beliefs_reader=self.readers["beliefs"],
+        )
+        prompt, _ = gen._build_prompt(
+            _mock_dynamic_state(hot_branch="systems").status(), 0, {}
+        )
+        self.assertIn("Before now, there was a gap:", prompt)
+        self.assertIn(recorded["content"], prompt)
+
+
     def test_generate_updates_last_thought(self):
         gen = self._make_generator("the loop is closed")
         for i in range(21):
