@@ -2079,17 +2079,23 @@ sensors bring the scheduler total to 28 adapters. The scheduler
 constructor starts worker threads and calls start_all(); this is source
 boot wiring, not proof of current host liveness or successful polling.
 
-All 24 wired external adapter classes declare class-level provenance.
-The shared RSS/Atom and JSON helpers copy the passed provenance descriptor
-into each SenseEvent. Item-specific title, link, summary and other content
-remain in payload. Some adapters use one endpoint; others join several
-configured endpoints into a stable descriptor.
+All 24 wired external adapter classes declare class-level provenance
+configuration. Single-source adapters pass that descriptor into the shared
+parser or SenseEvent. Six multi-source adapters (LabBlogs, MLConferences,
+TechNews, CryptoNews, ArxivMath and ExchangePrices) pass the current
+endpoint URL for each emitted event; their class-level provenance field is
+a joined aggregate, but each SenseEvent stores the individual endpoint URL.
+Thus emitted provenance is source-endpoint metadata, not item identity.
+The shared RSS/Atom and JSON helpers copy the argument they receive.
+Item-specific title, link, summary and related content remain in payload.
 
 Stage 2 sends provenance (or stream fallback) plus branch ID to
 PipelineHooks. The hook tokenizes those metadata fields, not the original
 payload, item URL/GUID, title or summary. Different items from the same
-adapter and branch therefore present the same token set to this hook.
-It is source/branch metadata matching, not direct article-content matching.
+source endpoint and branch therefore present the same token set. A
+multi-source adapter may use different tokens for each configured endpoint,
+but items from one endpoint still share its token set. This is
+source/branch metadata matching, not direct article-content matching.
 
 For ArxivAI, the URL plus ai_research branch produces seven tokens under
 the current tokenizer: https, export, arxiv, org, api, query, research.
