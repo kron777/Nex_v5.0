@@ -1364,7 +1364,9 @@ The current fail-safe design keeps optional self-observation failure from
 aborting boot. Whether to retry exact marker persistence is a contract
 question, not a local fix. Draft PR #484 injects a Writer failure and
 tests the later fallback. Latest head:
-4c0e1f826657db0783b8fc110f655bde4c72e65e; CI pending.
+4c0e1f826657db0783b8fc110f655bde4c72e65e. Exact-head workflow
+46263365709 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests;
+baseline passed; Mind Map 30 nodes, 0 unverified, 12 dark, 2 blocked.
 
 No production failure or incorrect live downtime record is claimed.
 Phase 0 / Gate 0 remains.
