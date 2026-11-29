@@ -2757,3 +2757,67 @@ feature flag, host state, cognitive policy or action authority changed.
 G-77 remains a source-confirmed wrapper contract defect with no
 authorised runtime correction. The tier-8 retirement/demotion interaction
 is a separate unresolved semantic question. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 51 — 29 NOVEMBER 2026
+SURPRISE-TO-BELIEF: CROSS THE REAL PRODUCER/CONSUMER EDGE
+======================================================================
+
+See PR #494:
+https://github.com/kron777/Nex_v5.0/pull/494
+
+This experiment follows the highest-ranked unresolved question in
+research/NEX_ARCHITECTURE_CHALLENGE_SECOND_PASS_2026-11-29.md §5:
+does a prediction surprise about one topic influence an unrelated
+belief that crystallizes shortly afterward?
+
+The four downstream characterizations use producer-consistent
+surprise rows and the real Fountain consumer chain. They establish
+that an unrelated topic-X surprise can raise a topic-Y Fountain
+belief's confidence from 0.70 to 0.898; the CoherenceGate sees 0.70
+before weighting; the real retriever can reverse competing-belief
+ranking; and the real chat route can pass the newly ranked belief
+first to the model request.
+
+The fifth test closes the prior synthetic-row gap. It seeds a
+controlled pending external-input prediction and a sense event in an
+isolated temporary store, then calls the real
+PredictiveSubstrate._verify(). Only the embedding vector is controlled:
+the production distance calculation, surprise-event persistence,
+prediction/event identity and real FountainCrystallizer remain active.
+The same producer-written event is then consumed by the real
+crystallizer, which persists the expected confidence of 0.898.
+
+This is stronger than inserting a row that merely resembles producer
+output. It proves the verification-to-crystallization boundary in one
+test. It does NOT call the real prediction-generation method, use the
+live embedding model, or establish host behaviour. The prediction
+record and sense event remain controlled fixtures.
+
+Exact-head CI on commit
+efb20378d7f40ac95899f6761e3e6160b6df2c71, workflow 46296302237,
+passed: 3,084 passed, 7 skipped, 5 xfailed and 86 subtests. The
+disposable sandbox and full baseline passed.
+
+The source contract remains unresolved: crystallizer weighting uses
+the latest surprise row in a 60-second window without filtering
+prediction type, surprise_flag or topic. AffectState reads the same
+table but filters for surprise_flag=1. The experiment proves the
+difference in consumer behaviour; it does not decide whether the
+contracts should be unified or changed. No runtime fix or policy
+change is authorised.
+
+**Method lesson:** when the hypothesis concerns a producer-consumer
+wire, make the real producer write the event and the real consumer
+read that same persisted event. Control only the external source of
+nondeterminism. Keep the schema, distance calculation, persistence
+and consumer real. State exactly which upstream step remains a
+fixture. A green downstream test with a synthetic row is useful, but
+it is not evidence that the producer emits the row being tested.
+
+This closes the rank-1 Phase 0 characterization from the second-pass
+architecture challenge. The next ranked question is the chat gap
+gate's dependence on a rendered text marker; PR #497 is testing that
+separately. No runtime, prompt, flag, schema, host state, threshold,
+or action-authority change. Phase 0 / Gate 0 only.
