@@ -2254,7 +2254,7 @@ This is a real sentence-triggered capability path through a GUI route into a too
 - `python_exec` is a historical tool name, not arbitrary Python execution. The sentence extractor accepts a narrow numeric expression after recognised prefixes, enforces character and AST-node limits, and emits an explicit arithmetic expression. The registry interprets an AST allowlist in-process; it does not use `exec`, `eval`, `compile` or a subprocess. Natural-language input is not a fallback source-code argument.
 - `beliefs_query` performs a bounded retrieval from NEX's own belief store; it does not mutate beliefs.
 - `web_fetch` requires an explicit URL or supported CoinGecko symbol/price pattern. The registry restricts HTTP(S), rejects embedded credentials and unapproved domains, disables redirects, applies a timeout and limits fetched text. This is retrieval, not a general web search or an arbitrary network-action interface.
-- The selector uses explicit regular-expression/prefix patterns. It does not consume the existing Mind Aspect outputs or a typed Sentence Code representation in this call path.
+- The selector uses explicit regular-expression/prefix patterns. It does not consume the existing Mind Aspect outputs or a typed Sentence Code representation in this call path. The map's source of truth is `mind_map/MIND_MAP.yaml`; its `.mmd`/SVG outputs are generated. Its `meta.constraint` states that the map is descriptive only, and `tests/test_mind_map_policy.py` enforces both that constraint and the prohibition on runtime imports/loads of the map. This is a repository-level guard for the interpretation/action-authority separation.
 
 ### Boundaries that must not be conflated
 
@@ -2271,8 +2271,8 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 
 ### Next bounded research step — representation before expansion
 
-1. Inspect the existing Sentence Code/Mind Aspect source and authority documents directly; do not recreate or rename them from assumptions.
-2. Map their current outputs to the existing ToolCaller/ToolRegistry interface and identify the exact representation mismatch.
+1. Inspect the existing Sentence Code/Mind Aspect source and authority documents directly; do not recreate or rename them from assumptions. The mind map is already present and policy-guarded; identify the actual cognitive interpretation outputs separately from the descriptive map.
+2. Map the existing interpretation outputs and Sentence Code representation to the existing ToolCaller/ToolRegistry interface and identify the exact representation mismatch.
 3. Specify a versioned, typed operation envelope that can represent intent, arguments, provenance, preconditions, side-effect class and verification requirements without granting authority by itself.
 4. Keep interpretation, operation representation, capability validation, approval, execution and verification as separate interfaces. A Mind Aspect or map position must never become an action veto.
 5. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
