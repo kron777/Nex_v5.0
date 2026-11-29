@@ -1447,3 +1447,34 @@ Identity Block, identity_log reader, identity_loop writer and self_downtime
 witness remain separate. Existing identity or self_location floor rows
 can still feed the Identity Block without proving the scheduled identity
 writer is active. Phase 0 / Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 23 — 29 NOVEMBER 2026
+IDENTITY_LOG IS LAZY-CREATED; FOUNTAIN SILENTLY TOLERATES ABSENCE
+======================================================================
+
+See INDEX.md §97 and:
+research/NEX_IDENTITY_LOG_LAZY_SCHEMA_AND_SILENT_READER_2026-11-29.md
+
+The tracked substrate/schema/dynamic.sql does not create identity_log.
+The table is created lazily by identity_loop._ensure_identity_log().
+The bounded caller scan found no normal-boot identity_loop()/identity_tick()
+invocation in run.py, GUI, Fountain or other tracked theory_x/life modules;
+no separate tracked service or entrypoint was located.
+
+Fountain's identity_log prompt reader is inside a broad try/except.
+If the table is missing or the query fails, the optional prompt block is
+silently omitted. A fresh DB without a prior manual/external identity-loop
+invocation may therefore have no identity_log table and no identity-log
+prompt text. An existing table/row can still be read. Live host DB state
+remains UNKNOWN.
+
+Refined evidence:
+- Identity Loop producer implementation present.
+- Lazy table creator present.
+- Normal-boot producer caller NOT LOCATED.
+- Fountain reader present, but conditional on table and row existence.
+
+Do not call identity_log an established active normal-boot continuity
+contribution, and do not wire the producer by analogy. Phase 0/Gate 0.
