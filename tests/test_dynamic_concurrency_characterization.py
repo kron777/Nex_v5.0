@@ -259,6 +259,7 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
     node.prune_counter = 5
 
     membrane = Membrane()
+    membrane._aperture = 1.0  # isolate Stage-3's 0.6 magnitude threshold from the default Step-D half-scale
     step_e_done = threading.Event()
     resume_step_f = threading.Event()
     pipeline_result = {}
@@ -370,6 +371,7 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
     tree = BonsaiTree()
     tree.init_tree()
     membrane = Membrane()
+    membrane._aperture = 1.0  # allow the two designed branch hits through Step D
 
     class FixedBeliefsReader:
         def read(self, sql, params=()):
