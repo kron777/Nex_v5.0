@@ -3206,3 +3206,12 @@ The earlier continuity note left the post-tick consumer open. A fresh source tra
 The cue is conditional on a recent unresolved event. Some detector families remain separately flag-gated; the route does not prove all detectors are active. Existing tests cover mechanism detection, persistence, formatting and same-tick availability. The inspected `tests/test_gui.py` has no metacognition-specific route assertion. Thus invocation, output formatting and source-level prompt consumption are established; exact GUI payload delivery lacks a dedicated route test; model conditioning, behavioural benefit and replication remain unmeasured.
 
 Next bounded step: a route-level test with a deterministic unresolved event and captured VoiceClient payload, asserting one cue in the expected prompt section and role. This does not test model uptake. No runtime, prompt, detector flag or host state changed. Phase 0 / Gate 0 remains.
+
+
+---
+
+## §114 — StateSnapshotWriter call chain and cadence (29 November 2026)
+
+The source call chain is now closed: `run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain worker calls `write_snapshot()` after each `generator.generate()` attempt unless shutdown is observed first. `FountainGenerator._generate()` returns `None` below readiness threshold, but the worker still reaches the snapshot call. Thus the source cadence is after each active Fountain generation attempt/tick, not only after successful fires as the writer's module/class docstrings say. See research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md §2A and portable manual supplement 40.
+
+The writer also registers SIGTERM and atexit handlers. `write_snapshot()` returns `False` and logs on failure; the Fountain loop ignores that return. The `.tmp` then replace write avoids partial target replacement, but does not provide caller-level failure handling. No live host writes/freshness were observed. Next bounded test: fake generator returning `None` plus a recording snapshot writer, and a failed-write return case. No runtime or snapshot policy changed. Phase 0 / Gate 0 remains.
