@@ -3357,3 +3357,12 @@ The descriptive MIND_MAP can be tied to an actual, narrow source path without gr
 - This gives a concrete one-moment-to-next-moment cognitive continuity mechanism in the Fountain generator. It uses the previous Fountain fire's chosen focal object, not the current human chat sentence. It is not imported by the Stage-B `ToolCaller` and produces selected belief context, not machine instructions.
 
 This is a useful positive example of a Mind Aspect with an implemented source path: the map names a descriptive functional distinction, and the code carries a focal object across successive Fountain fires. The map remains a descriptive index; the live code path is the actual mechanism. Keep this separate from sentence-to-operation translation.
+
+
+## 98. Vitarka/vicara: both sides are launch-configured; historical firing evidence remains historical (29 November 2026)
+
+Correction and precision for §97: the current `nex_keepalive.sh` launch line sets **both** `NEX5_WIDE_MODES=1` and `NEX5_ASSOC_RECALL=1`. The first enables `_select_wide_mode()` and the focal-item write to `_last_focal_item`; the second enables later `_associative_recall()` retrieval when `own_n>1`. The setter and reader are therefore both configured in the repository launcher, not merely the reader.
+
+The `mind_map/MIND_MAP.yaml` record for vitarka reports 2,821 historical `[WIDE MODE] item=...` hits in the 15-Nov soak log, including examples of concrete feed items. That is a documented historical runtime observation and corroborates that the setter fired in that recorded period. It is **not** a current-process check, and it does not establish that wide mode fires on every Fountain cycle. The map itself scopes the mechanism to wide-mode fires only.
+
+Evidence ladder: source path implemented; eight associative-recall tests characterize retrieval mechanics; launcher config arms both gates; MIND_MAP records historical 2,821-hit observation; current host process/flag/worker state remains UNKNOWN. This is the appropriately bounded positive example of a cognitive continuity wire. It does not turn the map into authority and it does not create a user-sentence-to-operation compiler.
