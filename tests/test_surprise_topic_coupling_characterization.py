@@ -1,4 +1,4 @@
-"""Characterize topic-blind surprise weighting at real crystallization."""
+"""Characterize surprise weighting, confidence propagation, and retrieval impact at real crystallization."""
 
 from __future__ import annotations
 
