@@ -560,3 +560,16 @@ INDEX §101 and portable NEX manual supplement 27 contain the finding.
 - Latest test candidate `b6cbb133805578ada8787c757e16b2054c96b39a`; exact-head CI pending. Keep PR #486 draft.
 
 The intended unit of corroboration remains UNKNOWN: one call per branch/aspect versus one call per source event/belief. Do not add event IDs, deduplication or cooldown until the contract is located. No runtime, schema, flags, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
+
+## Launcher-armed WorldConsolidator and shared corroboration counter — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §7.
+INDEX §102 and portable NEX manual supplement 28 contain the update.
+
+- Although `_world_consolidation_loop()` is off when its flag is absent, tracked `nex_keepalive.sh` explicitly launches run.py with `NEX5_WORLD_CONSOLIDATE=1`.
+- The worker waits 1,800 seconds before its first armed semantic-consolidation pass, then repeats every 30 minutes. Actual current process environment and completed work remain UNKNOWN pending host inspection.
+- An armed pass clusters existing Tier-7 world-beliefs and calls the shared `BeliefPromoter.corroborate()` for eligible members. `_MAX_PROMOTE_PER_RUN=3` limits successful promotions, not total corroboration calls.
+- PipelineHooks and WorldConsolidator feed the same scalar counter through distinct evidence pathways: per-branch sensory metadata matches versus semantic clusters of existing beliefs. Whether these should share a single corroboration counter, and what constitutes a distinct case, remains UNKNOWN.
+- Do not change counter semantics, thresholds, event granularity, environment flags or worker cadence without the governing contract.
+
+This corrects any earlier shorthand that WorldConsolidator is merely dormant because its code default is OFF. The tracked launcher requests armed mode, but source/launcher evidence is not a live-host observation. No runtime, schema, flag, database, host or frozen governance changes. Phase 0/Gate 0 remains.
