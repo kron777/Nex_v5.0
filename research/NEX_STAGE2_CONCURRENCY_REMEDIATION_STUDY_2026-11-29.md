@@ -23,7 +23,7 @@ Four deterministic expected-failure tests now reproduce lost updates across the 
 | Stage 4 `QueryRouter._outside_route()` | reads `DynamicState.status()` | reads status aperture indirectly | on outside/self-world query routing |
 | Stage 6 Fountain readiness + generation | reads `DynamicState.status()` twice across gate and generation | reads status aperture indirectly | per Fountain fire |
 
-The Stage-4 Membrane is a separate object (`MembraneState`) from `DynamicState.membrane` (Stage 2). Stage 4 consumes DynamicState status, not the Stage-2 accumulator. Stage 3 consumes F events through a callback, not flushed accumulator batches. Fountain readiness and generation can observe different status moments.
+The Stage-4 Membrane is a separate object (`MembraneState`) from `DynamicState.membrane` (Stage 2). Stage 4 consumes DynamicState status, not the Stage-2 accumulator. Stage 3 consumes F events through a callback, not flushed accumulator batches. Fountain readiness and generation can observe different status moments; the generation snapshot is also passed to Global Workspace salience arbitration.
 
 ## 3. Invariants already supported by evidence
 
@@ -95,3 +95,6 @@ This note is a comparison of options, not a design approval. No lock, queue, ver
 ## 8. Cross-stage reader and callback clarification
 
 Stage 3 registers a callback on DynamicState and consumes each F-stage event for belief corroboration; it does not consume the Stage-2 accumulator flush. Stage 4 has a separate MembraneState object. Its SelfModel takes two DynamicState.status() reads within one snapshot (meta-awareness and attention), while its QueryRouter takes another for outside-query routing. Stage 6 Fountain has separate readiness and generation status reads. This widens the snapshot-consumer set and makes the required consistency contract a cross-stage question. No failure has been reproduced; a best-effort snapshot may be sufficient if that is the intended contract.
+
+
+Cross-stage source map: see `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md` for the Stage-3 F-event hook, Stage-4 SelfModel/QueryRouter status reads, Stage-6 Fountain status reads, and the distinction between Stage-2 and Stage-4 Membrane objects.
