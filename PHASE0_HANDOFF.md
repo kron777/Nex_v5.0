@@ -343,3 +343,8 @@ G-94 records a documentation mismatch: `meta.policy.source` lists `file | absent
 The Stage-2 Membrane module docstring claims flushed entries are synthesised into pattern-sensations and fed back through the A–F pipeline. Current `_accumulator_loop()` only logs `len(flushed)`; the returned entries are discarded. The inspected GUI, Fountain generator and crystallizer have no accumulator consumer. This is a source/documentation mismatch, not yet a verified defect: the intended contract may be stale or the feedback wire may be missing. Do not implement it until the governing spec/roadmap and expected recursion semantics are located.
 
 `step_F()` ignores `tree.attend()`'s return and logs/counts F events regardless. Its docstring says count logged, and the DB event schema has no success field; an F row is not proof of successful tree attendance. A prune between E/F can therefore leave a branch ID in the accumulator; whether this is intentional sensory retention remains unknown.
+
+
+### Stage-2 remediation study pointer
+
+`research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md` records the shared worker ownership map, four supported invariants, unresolved snapshot/F-step/flush contracts, and compares per-object locks, single-owner actor, optimistic versioning and immutable snapshots. No option is selected or authorized. The next mode is STUDY; do not implement a lock or feedback loop before the contracts and governance boundary are resolved.
