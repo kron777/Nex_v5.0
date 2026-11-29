@@ -20,7 +20,7 @@ The map's `meta.policy.source` text lists only `file | absent | composite`, whil
 
 The user has explicitly said the Sentence Code representation already exists and must be wired rather than recreated. This trace therefore treats its existence as a user-supplied project constraint.
 
-However, this source pass has not yet pinned its canonical path, schema/type, version, producer or consumer. The recursive Git tree for the evidence snapshot contains 1,086 entries, including 311 files under `theory_x/`; none of the inspected paths is named `sentence_code`, `SentenceCode` or a sentence compiler. GitHub code-search requests for the exact phrase and likely identifiers returned zero with `incomplete_results=true`; that is not proof of absence. The correct status is **not yet located**, not **does not exist**.
+However, this source pass has not yet pinned its canonical path, schema/type, version, producer or consumer. The recursive Git tree for the evidence snapshot contains 1,086 entries, including 311 files under `theory_x/`; none of the inspected paths is named `sentence_code`, `SentenceCode` or a sentence compiler. The GitHub repository listing reports `is_code_search_indexed=false` for `kron777/Nex_v5.0`, so zero code-search results are not evidence either way. The correct status remains **not yet located**, not **does not exist**.
 
 The next search must identify the artifact by its actual source references, schema and consumers, not by inventing a plausible new class or filename. Search the current source and prior authority documents for its producer, representation fields, versioning, persistence (if any), and the code that consumes it.
 
@@ -84,3 +84,24 @@ Prior conversation also refers to a separate repository as “sentence 5.5” an
 The NEX `theory_x/SENTIENCE_TRANSLATION_MAP.md` is explicitly dated 2026-05-09. Its historical summary lists 74 extracted Node classes, ~65 distinct cognitive nodes, 6 ported, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. It specifically marks `CognitiveReasoningNode` out of scope because direct coupling to nine nodes conflicts with the then-current NEX doctrine, and `ActionExecutionNode` out of scope as robotics action approval/execution. This is a historical port map, not current authority; do not silently use it to override the user's statement that the existing Sentence Code is already in NEX.
 
 The terms “Sentence Code” and “Sentience Code” may refer to related but distinct artifacts. This trace preserves the user's current wording and does not assume they are identical. The exact NEX source path/schema, producer and consumer remain NOT LOCATED. The 13 chat-faculty blocks traced in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` are verified prompt inputs, but they are not the ToolCaller operation representation.
+
+## 7. Cross-repository check — historical opcode research (29 November 2026)
+
+A separate repository, `kron777/Nex_v5.0_research`, was found in the owner's accessible repository list. Its default branch `main` was last pushed 9 October 2026; its tree contains 147 entries and no executable Python source files. Its README describes it as a corpus/decryption research log and states the discipline: decrypt completely before modifying; no engineering on NEX runtime until the protocol is mapped in NEX-native grammar.
+
+Relevant material includes `A5_sentence_skeletons.txt`, `nex5_opcode_verification.txt`, `Phase2_SYNTHESIS.txt`, `Phase2_CANONICAL_DECLARATION.txt`, `Phase2_COMMITMENT_SINGULAR.txt` and `Phase2_UNRESOLVE_subopcodes.txt`. These are historical structural analyses of Fountain output and chat-response samples, not a runnable compiler or current operation executor:
+
+- `A5_sentence_skeletons.txt` inventories 238 surface skeletons after stripping function words from historical `fountain_insight` text. It is an output-form inventory.
+- `nex5_opcode_verification.txt` proposes mappings from generated text templates to cognitive labels. The reported results are uneven: e.g. SENSE_OBS → OBSERVE 100/100; DIALECTICAL → HOLD_CONTRADICTION 19/19; ABSTRACT_NOMINAL → INTROSPECT 37/61 (60.7%). These are historical corpus-pattern predictions, not tests of human instruction parsing or machine execution.
+- `Phase2_UNRESOLVE_subopcodes.txt` analyses question-shaped generated text. `ACTION_PROPOSAL` examples such as “Why don't I catch that dip today?” are reflective/generated proposals, not typed tool calls.
+- `Phase2_COMMITMENT_SINGULAR.txt` explicitly says its sample has only two fires and the structural verdict is tentative. One is the conversational future-tense promise “I will adhere”; the other merely describes “what actions I take”. It does not show that a sentence was compiled into and executed as a machine operation.
+- `Phase2_CANONICAL_DECLARATION.txt` describes a fixed identity sentence retrieved from a stored belief; its own analysis calls this a belief injection rather than a generation event.
+- `machine_native_candidates.txt` (3 October 2026) labels itself findings/candidates only, says no specification was yet selected and no code was added to NEX. Its machine-native metrics are not a Sentence Code implementation.
+
+These documents may provide useful historical cognitive-language analysis, but there is no verified producer→representation→consumer chain for the user's current Sentence Code in this repository. Do not equate its opcode labels with operation identifiers, schema fields, authorisation, or executable instructions.
+
+Current v5 has a different `SelfLocationCommitment.commit()` path: `run.py` calls it during boot and it writes one fixed, idempotent locked Tier-1 belief (`I am inside`). This is a static self-location assertion, not a parser for user sentences and not the historical `COMMITMENT_SINGULAR` chat pattern.
+
+**Search-index limitation:** GitHub reports code search as not indexed for `Nex_v5.0`, `Sentience_5.5` and `Nex_v5.0_research`. Therefore prior zero-result GitHub code searches cannot support any absence claim. Direct tree and file inspection can establish what was inspected, but not prove the founder-identified artifact does not exist elsewhere or under a different name.
+
+**Disposition:** preserve the canonical Sentence Code as user-confirmed but **NOT LOCATED** in the inspected sources. Next, inspect source references in the original authoring/governing documents when they become available; do not reverse-engineer a substitute from this opcode taxonomy.
