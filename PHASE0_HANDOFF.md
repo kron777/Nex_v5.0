@@ -977,3 +977,6 @@ Source inspection on main b0b1171dce7757daa20ce1f417de2530b789b6cc establishes t
 The current conditional xfail test reproduces the missing provenance/trust marker. It does not demonstrate a live prompt-injection outcome. URL scheme/credential/domain restrictions and redirect blocking are separate network controls, not semantic trust controls.
 
 Next: deterministic builder tests for retained source URL, explicit untrusted-data framing, delimiter-spoofing hostile content, tool-type distinctions and unsuccessful-result non-injection. Only then consider controlled repeated live-model trials. Do not assume delimiters alone create a security boundary. No runtime change, exploit classification or Gate 0 advancement. See INDEX §148 and manual Supplement 71.
+
+
+Trace detail: the tool_execution event records tool name, success and error type; the linked tool_prompt_injected event records tool name and injection length. Neither carries the fetched URL or page text. The parent edge shows event ancestry but cannot identify the external source. Do not add raw page text to trace storage as a shortcut; assess a source identifier or URL digest separately with privacy/retention review.

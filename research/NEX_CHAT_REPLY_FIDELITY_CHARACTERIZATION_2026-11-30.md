@@ -152,3 +152,8 @@ The fetcher separately restricts URL schemes, credentials, hostnames and redirec
 Next discriminating tests: retain source URL; explicit untrusted-data framing; adversarial content that imitates and attempts to close the delimiter; verify tool-type distinctions; ensure failed results are not injected as evidence. A live-model experiment follows only after deterministic representation tests and should use fixed neutral/adversarial pairs with repeated trials. A delimiter alone is not a security guarantee.
 
 No runtime change, exploit classification, breach claim or Gate 0 advancement. Host prompt-log permissions remain a separate unresolved inspection item.
+
+
+### Trace provenance joinability
+
+The api_chat tool_execution trace event stores tool_name, success and error_type; the child tool_prompt_injected event stores tool_name and injection_length. The events are parent-linked, but neither records ToolResult.input (the fetched URL) or output. Thus the trace can establish that a tool injection followed a tool execution without identifying the source URL. This is a traceability limitation, not by itself a defect classification. Do not persist raw page text to solve it; consider a privacy-reviewed source identifier or URL digest only if the audit use case justifies it.
