@@ -159,3 +159,14 @@ A direct source re-read of the relevant Sentience 5.5 files confirms that the se
 - `System_Safety_Node` checks CPU/memory thresholds and can request shutdown; it is not a per-operation capability validator or approval service.
 
 These sources offer useful shapes for separating voice intake, proposed action data, system health and interaction feedback. They do not establish a trusted sentence-to-operation, approval, execution and verification chain. Reuse schemas or ideas only after their actual contracts are mapped; do not import the demo fallback semantics or treat a logged "executed" row as proof of execution.
+
+
+## 11. Tool-output trust and provenance boundary
+
+A current-source inspection of `ToolResult` and `ToolCaller.build_tool_prompt()` found:
+
+- `ToolResult` stores `tool_name`, `input`, `output`, `success` and `error`.
+- `build_tool_prompt()` formats only the tool name and raw output, followed by "Answer the question using this information." It does not include the input/source URL and does not explicitly delimit the fetched output as untrusted data.
+- The GUI appends this wrapper to `belief_text`, which is later included in the voice prompt. The current selector still selects from the user's raw prompt, so fetched content does not directly invoke a second tool in the same route. However, remote text can influence the model's answer, and any future operation-proposal path must prevent retrieved content from becoming instructions or authority.
+
+This is a source-derived prompt-injection/provenance risk, not an exploit reproduced. Next bounded test: inject a controlled hostile-looking web response through the mocked registry and inspect the exact prompt boundary; then specify source provenance and untrusted-data treatment before changing the wrapper. No runtime change is made in this research pass.
