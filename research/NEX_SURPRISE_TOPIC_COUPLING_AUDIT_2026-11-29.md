@@ -157,3 +157,10 @@ This closes a specific missing seam: the earlier test used a manually inserted u
 **Method correction:** distinguish (1) producer-generated/consistent event fields from hand-inserted contradictory fixtures, and (2) a continuous signal's raw value from its binary eligibility flag. Whenever testing a producer→consumer path, generate the event using the real producer where practical; if a hand-built row is necessary, state whether its fields satisfy the producer's own invariants. Add this as a checklist item in the manual when the active manual branch is reconciled.
 
 **Status:** test-only file committed at `96e842294e3f40de019ebf81a51706a6930167ca`; exact-head CI not yet observed. No runtime, flag, schema, prompt, threshold, host, live DB or authority changed. The follow-up branch is based on `phase0/surprise-topic-coupling-2026-11-29`; it is not merged.
+
+
+### Exact-head CI fixture correction — NEX cosine normalization (29 November 2026)
+
+The first follow-up run, workflow `46299429895`, failed only in the new test's expected score assertion. The fixture assumed plain cosine distance `1 - raw_cosine`; NEX's `theory_x/diversity/embeddings.py::cosine()` first maps raw cosine to `(cosine + 1) / 2`, and `distance()` then returns one minus that mapped value. The initial raw dot product 0.7 therefore produced 0.15, not 0.30.
+
+The test vector is corrected to raw cosine 0.4, which yields the intended distance 0.3 under NEX's actual normalization. This is a test-only geometry correction; no production source or finding changed. Corrected test commit: `5a4a145d28fcdf4d47c860e9a8491601f9dc8ce5`. A fresh exact-head CI run is required; no pass is claimed yet.
