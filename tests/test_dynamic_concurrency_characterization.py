@@ -232,3 +232,94 @@ def test_bonsai_decay_does_not_overwrite_concurrent_attend():
     assert node.focus_num >= result.get("focus_after_attend", 0.0), (
         "decay must not overwrite a newer successful attendance"
     )
+
+def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
+    """Characterize the current E/F hand-off; this is not a policy verdict.
+
+    Step E reads the branch. While the pipeline is paused before Step F, a
+    concurrent consolidation-style prune removes it. Step F then receives the
+    stale branch ID: attend() returns None, but the current implementation
+    still appends and logs the processed sensory event and calls the hook.
+    """
+    from unittest.mock import patch
+
+    from theory_x.stage2_dynamic import pipeline
+
+    tree = BonsaiTree()
+    tree.init_tree()
+    node = tree.get("ai_research")
+    node.is_seed = False
+    node.focus_num = 0.0
+    node.prune_counter = 5
+
+    membrane = Membrane()
+    step_e_done = threading.Event()
+    resume_step_f = threading.Event()
+    pipeline_result = {}
+    attendance_results = []
+    hook_events = []
+
+    class RecordingWriter:
+        def __init__(self):
+            self.writes = []
+
+        def write(self, sql, params):
+            self.writes.append((sql, params))
+
+    writer = RecordingWriter()
+    original_step_e = pipeline.step_E
+    original_attend = tree.attend
+
+    def pause_after_step_e(*args, **kwargs):
+        valenced = original_step_e(*args, **kwargs)
+        step_e_done.set()
+        if not resume_step_f.wait(3):
+            raise TimeoutError("test did not resume Step F")
+        return valenced
+
+    def record_attend(branch_id, magnitude):
+        result = original_attend(branch_id, magnitude)
+        attendance_results.append(result)
+        return result
+
+    tree.attend = record_attend
+
+    row = {
+        "id": 1,
+        "stream": "ai_research.arxiv",
+        "payload": '{"title":"arxiv"}',
+        "provenance": "test://e-f-prune",
+    }
+
+    def run():
+        pipeline_result["hits"] = pipeline.run_pipeline(
+            row, tree, membrane, writer, hook=hook_events.append
+        )
+
+    with patch(
+        "theory_x.stage2_dynamic.pipeline.step_E",
+        side_effect=pause_after_step_e,
+    ):
+        worker = threading.Thread(target=run, name="pipeline-e-f-probe")
+        worker.start()
+        assert step_e_done.wait(2), "pipeline did not complete Step E"
+        removed = tree.prune_pass()
+        assert "ai_research" in removed, "probe did not prune the E-selected branch"
+        resume_step_f.set()
+        _join(worker)
+
+    assert attendance_results == [None]
+    assert pipeline_result["hits"] == 1
+    assert tree.get("ai_research") is None
+    assert [entry["branch_id"] for entry in membrane._accumulator] == ["ai_research"]
+
+    f_rows = [
+        params for sql, params in writer.writes
+        if "INSERT INTO pipeline_events" in sql and params[1] == "F"
+    ]
+    assert len(f_rows) == 1
+    assert f_rows[0][3] == "ai_research"
+
+    assert len(hook_events) == 1
+    assert hook_events[0]["branch_id"] == "ai_research"
+    assert "attendance_succeeded" not in hook_events[0]
