@@ -51,7 +51,7 @@ This is a separate consumer from the normal own-content candidate path and is no
 
 ## 4. Characterization in PR #483
 
-Draft PR #483 adds `test_tier8_paused_self_downtime_still_reaches_fountain_prompt`:
+Draft PR #483 adds `test_tier7_paused_self_downtime_still_reaches_fountain_prompt`:
 1. Creates a temporary state snapshot file whose mtime is 40 days old.
 2. Calls the real `downtime.record_boot()` with controlled `now`, creating a Tier-6 source row with NULL `last_referenced_at`.
 3. Calls the real `BeliefPromoter.decay_pass()` twice with `NEX5_TIER_CLIMB=1`, moving the fixture row Tier 6 → Tier 7.
@@ -74,3 +74,8 @@ The design question is narrower than “should memory expire?”: should this sp
 4. Do not add a TTL, unpause the row, restore tier, or change its source query as part of Phase 0 characterization.
 
 **Boundaries:** test-only characterization and documentation; no runtime source, schema, feature flag, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+## Decay ceiling correction (29 November 2026)
+
+Inspection of `BeliefPromoter.decay_pass()` shows `new_tier = min(7, row["tier"] + 1)` and skips the row when the computed tier is unchanged. Ordinary Stage-3 decay therefore stops at Tier 7; it does not move a Tier-7 row to Tier 8. PR #483's corrected fixture tests a paused Tier-7 witness after one actual Tier-6 → Tier-7 pass. The direct downtime prompt query has no tier predicate, but this study does not establish any other producer of Tier-8 `self_downtime` rows.
