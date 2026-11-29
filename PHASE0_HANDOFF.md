@@ -441,3 +441,18 @@ INDEX §91 and portable manual supplement 17 contain the full source trace.
 - Draft PR #481 characterizes a paused tier-6 resumed belief across recency promotion, Fountain candidate selection and OFF/ON text rendering. Exact-head CI pending.
 
 Next: verify PR #481 CI and identify actual readers of `belief_activation`; clarify intended candidate-warming versus text-rendering policy before any change.
+
+
+## Resumption created_at cross-consumer fan-out — 29 November 2026
+
+Research: `research/NEX_RESTART_CREATED_AT_CROSS_CONSUMER_FANOUT_2026-11-29.md`.
+INDEX §92 and portable manual supplement 18 record the evidence.
+
+- ResumptionSeeder rewrites the shared `beliefs.created_at` field for up to five IDs.
+- DriveEmergence is boot-started (600s). Its 14-day candidate query and 7-day repetition weighting use created_at; it is passed into Fountain and its topic line reaches the focus prompt. The tracked launcher sets NEX5_DRIVE_CONTENT=1, so its latest-2,000 own-voice corpus is also ordered by created_at.
+- Stage-3's normal hourly decay loop uses COALESCE(last_referenced_at, created_at); its source comment already records that resumption delays decay for up to five unreferenced beliefs.
+- DormancyScanner is called by both the 60s DiversityLoop and ClockRunner's 20-fire fast path. It uses created_at for oldest-50 order, fallback silence time and a global min/max-derived threshold.
+- Interoception stores MAX(created_at), but SelfModel drops last_created_at.
+- Draft PR #482 tests that the timestamp rewrite alone can move a four-member DriveEmergence cluster from repetition 0.25 to 0.50 while convergence remains unchanged. CI pending. It does not claim a live drive forms.
+
+Next: verify PR #482 CI. Keep this as cross-consumer coupling, not a defect verdict or permission to separate temporal fields. No runtime change; Phase 0/Gate 0 remains.
