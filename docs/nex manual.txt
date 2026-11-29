@@ -1478,3 +1478,34 @@ Refined evidence:
 
 Do not call identity_log an established active normal-boot continuity
 contribution, and do not wire the producer by analogy. Phase 0/Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 24 — 29 NOVEMBER 2026
+IDENTITY BLOCK FLOOR AND EXTRAS IGNORE ORDINARY LIFECYCLE FILTERS
+======================================================================
+
+See INDEX.md §98 and:
+research/NEX_IDENTITY_BLOCK_LIFECYCLE_ELIGIBILITY_2026-11-29.md
+
+When NEX5_IDENTITY_BLOCK=1:
+- Floor: one source='identity' row, or source='self_location' fallback.
+  Source comments call it a guaranteed standing claim independent of
+  affinity.
+- Extras: up to two rows from identity, identity_loop and self_location
+  with affinity >= 0.40.
+
+Neither query filters paused, tier=8, retired erosion_stage or recency.
+A paused/Tier-8/retired row can remain eligible if its source and
+(when an extra) affinity still qualify.
+
+This may be intentional for standing identity; the source does not settle
+whether pause/retirement should suppress the floor or extras. The floor
+and affinity extras have distinct purposes; do not treat their lifecycle
+policy as one contract. This is separate from identity_log (its producer
+normal-boot caller NOT LOCATED) and self_downtime (a witnessed gap).
+
+Draft PR #485 adds a prompt-builder fixture that marks seeded identity
+claims paused, Tier 8 and retired, then checks floor+extras remain present.
+Exact-head CI pending. No live stale identity rows or intended exemption
+are claimed. Phase 0 / Gate 0 remains.
