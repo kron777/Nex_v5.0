@@ -1982,12 +1982,17 @@ rows with different auto-increment IDs and the same stream/payload/
 provenance. The test uses an isolated in-memory database and no external
 network or production NEX database.
 
-The fixture then passes both rows through the real A-F pipeline and real
-Stage-3 PipelineHooks with a controlled matching belief. Each row produces
-a high-magnitude ai_research callback and invokes a recording promoter for
-the same belief, twice from the same repeated feed item. The belief Reader
-and promoter are test doubles: this establishes repeat dispatch, not a
-production corroboration counter write or tier promotion.
+The fixture then passes both rows through the real A-F pipeline and
+real Stage-3 PipelineHooks with a controlled matching belief in the same
+isolated SQLite database. It uses the real BeliefPromoter, wrapped by a
+recording subclass. Each row produces a high-magnitude ai_research
+callback and invokes the real promoter for the same belief, twice from
+the same repeated feed item. The test-local belief finishes Tier 7 with
+corroboration_count=2. This demonstrates two real promoter counter updates
+for one article reappearing on successive hourly polls. The database,
+reader and writer are confined to the test fixture; no production NEX
+belief or database is touched, and no production tier promotion is
+claimed.
 
 Stage 2 selects by sense_events.id, not by feed-item identity. Both rows
 are processed separately; the link in payload does not act as a dedupe key.
