@@ -2854,7 +2854,7 @@ The direct Fountain downtime block does not use the normal own-content retrieval
 
 This is a lifecycle/consumer mismatch worth characterizing, not a decided defect: the source comment explicitly calls the block a standing self-description continuous across the gap. Whether that continuity witness is intentionally exempt from ordinary belief eligibility remains UNKNOWN.
 
-**Characterization:** draft PR #483 ages a fixture-created downtime belief through one real Stage-3 decay pass (Tier 6 → 7), pauses it, and verifies that the real Fountain prompt still includes it. Latest head `874de1564abb458e0491274b13eae6e329f8b73b`; exact-head CI is pending. No live stale prompt has been observed.
+**Characterization:** draft PR #483 ages a fixture-created downtime belief through one real Stage-3 decay pass (Tier 6 → 7), pauses it, and verifies that the real Fountain prompt still includes it. Latest head `874de1564abb458e0491274b13eae6e329f8b73b`; Exact-head workflow 46263571502 passed at head `874de1564abb458e0491274b13eae6e329f8b73b`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**. Baseline gate passed; Mind Map check: 30 nodes, 0 unverified, 12 dark, 2 blocked. No live stale prompt has been observed.
 
 **Next:** verify PR #483 CI; look for an approved exemption contract. Do not add expiry, acknowledgement, unpause or tier restoration without authority.
 
