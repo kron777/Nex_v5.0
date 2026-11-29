@@ -722,4 +722,4 @@ The source call chain is closed: run.py constructs and passes StateSnapshotWrite
 
 ## Fountain snapshot writer test probe — 29 November 2026
 
-PR #487 adds a test-only no-thought tick characterization at b85d5f24e767c73d336f5389b578ba34f17b2805. Fake FountainGenerator returns None; fake writer returns False; the test expects repeated snapshot attempts. No real model, file, production DB or host service. Draft PR; exact-head CI not yet visible. See INDEX §115 and manual supplement 41. No runtime changes.
+PR #487 adds a test-only no-thought tick characterization at b85d5f24e767c73d336f5389b578ba34f17b2805. Fake FountainGenerator returns None; fake writer returns False; the test expects repeated snapshot attempts. No real model, file, production DB or host service. Draft PR; exact-head workflow 46272699358 is in progress. See INDEX §115 and manual supplement 41. No runtime changes.
