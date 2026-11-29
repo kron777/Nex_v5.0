@@ -69,3 +69,21 @@ The single-digit form `what is 2/11/2026?` does match. `_MATH_PREFIX` strips "wh
 The corrected characterization in `tests/test_chat_sentence_arithmetic_operation_characterization.py::test_date_shaped_question_is_currently_accepted_as_arithmetic` pins this exact boundary through the real ToolCaller and ToolRegistry.
 
 **Design lesson:** lexical patterns can create inconsistent semantic coverage at digit-count boundaries. The AST allowlist protects the execution language after selection; it does not identify whether a slash-delimited string is a date or arithmetic. A future general sentence-to-operation contract will need a distinct semantic intent/type boundary and a conservative ambiguity policy, separate from capability-level expression safety. No date recognition, routing change or confirmation prompt is introduced in Phase 0.
+
+
+## Capability execution versus delivery gate — paired route evidence
+
+The arithmetic path has two different route outcomes depending on register/evidence context. PR #459's independent route characterization, tests/test_gui.py::test_successful_tool_result_does_not_satisfy_technical_chat_gap_gate, runs `calculate 17 * 23` in Technical register with no retrieved beliefs. It proves:
+
+- the real ToolRegistry.execute("python_exec") runs once and returns `391`;
+- the result is appended to belief_text, but it contains no `- [Tier` marker;
+- the later chat gap gate returns `That doesn't reach my graph right now.`;
+- the JSON response reports `tool_used: null`, and no VoiceClient request is made.
+
+Exact-head workflow `46186063413` on `db4a22d0078844992829613dbb9a4a90eb4a51e9` passed: 3,078 passed, 7 skipped, 86 subtests; sandbox and baseline passed.
+
+The new #500 positive control, by contrast, omits the register; the current route defaults to Philosophical, which is exempt from the gap gate. The arithmetic operation's result is then inserted into the prompt and the VoiceClient is called.
+
+**Combined interpretation:** the sentence-to-capability operation can execute independently of whether the chat route later delivers its result. The gate runs after capability execution and evaluates the rendered belief-context string, not a typed "successful tool evidence" field. A successful pure operation can therefore be carried into the prompt on the default Philosophical path, yet suppressed from the response on an explicit Technical path with insufficient graph matches. The original capability execution is still observable in the registry during the latter case, even though the HTTP response returns tool_used=null.
+
+This is a demonstrated execution/delivery split under controlled tests. Whether a successful capability result should count as sufficient evidence for the response gate is a policy decision; no fix is selected. Do not silently increase the belief count, weaken the gate, re-run the operation or add a generic trust rule. An approved design would need to distinguish actual graph beliefs from validated capability results as different evidence classes, with their own provenance and trust semantics.
