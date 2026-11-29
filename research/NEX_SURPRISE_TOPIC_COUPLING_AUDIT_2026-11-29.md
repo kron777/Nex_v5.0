@@ -39,3 +39,15 @@ This test demonstrates the observed global latest-row coupling for the pinned so
 Do not implement topical filtering, change the lookback, alter the score curve, or introduce correlation IDs on this evidence alone. First locate the governing signal contract and confirm it against the frozen authority.
 
 **Evidence classification:** source-confirmed call path + isolated real-crystallizer test, exact-head CI pending. Host activation, production occurrence, intended policy and behavioural effect remain UNKNOWN. Phase 0 / Gate 0 only.
+
+## Additional boundary — gate packet confidence versus persisted belief confidence
+
+The same path has a second, distinct confidence boundary:
+
+1. `FountainCrystallizer.crystallize()` runs `CoherenceGate.check()` before calling `confidence_for_fire()`. It constructs the `ThoughtPacket` with a fixed `confidence=0.70`.
+2. `CoherenceGate._log_decision()` persists that packet confidence to `gate_decisions.confidence`. The only inspected behavioural read of `packet.confidence` in `_evaluate()` is the SelfNarrative trigger for problem-linked ACCEPTs, whose threshold is 0.60; the fixed 0.70 is already above it.
+3. After the Gate returns ACCEPT, the crystallizer obtains the latest surprise score and uses the adjusted value (for example 0.898) in the actual T6 belief INSERT.
+
+The new real-gate characterization uses the production `TaggingBeliefWriter` wrapper, a real `CoherenceGate`, the real crystallizer and isolated temporary DBs. It observes `gate_decisions.confidence=0.70` in both the no-surprise and high-surprise conditions, while the persisted belief changes from 0.70 to 0.898 in the high-surprise condition.
+
+**Disposition:** this is a source/test-confirmed distinction between provisional gate-packet confidence and final persisted confidence, not yet a defect. Current Gate evaluation uses the packet's 0.70, with its sole confidence threshold at 0.60; the final adjusted belief confidence is assigned after Gate acceptance. Whether that separation is the intended contract is UNKNOWN. Do not move surprise weighting before the Gate or change its packet confidence on this evidence. No runtime policy change is proposed.
