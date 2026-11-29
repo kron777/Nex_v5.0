@@ -171,7 +171,7 @@ These components offer useful design fragments, but the inspected graph does not
 
 PR #369's owner-authored review explicitly said that a `Sentence Code`, `SentenceCode` or `sentence_code` implementation had not been located in the NEX v5 tree/code search at that time, and asked that it be treated as a target/design reference unless a concrete external or differently named source path could be identified: [PR #369 owner review comment](https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334). This historical statement is not proof that no artifact exists outside that inspected v5 source. It reinforces the present distinction: the user-confirmed artifact remains a binding reuse constraint, while its canonical source, schema, producer and consumer are still **NOT LOCATED** in the source snapshots inspected here.
 
-**Next locator route:** request/locate the original authoring document or repository/source reference named by the governing project material, then follow its exact symbols and consumers. Do not combine the v4 `intend`, Eunoia, NexScript, AgentBrain tool calls, RDO objectives or Sentience 5.5 prototypes into a new substitute.\n
+**Next locator route:** request/locate the original authoring document or repository/source reference named by the governing project material, then follow its exact symbols and consumers. Do not combine the v4 `intend`, Eunoia, NexScript, AgentBrain tool calls, RDO objectives or Sentience 5.5 prototypes into a new substitute.
 
 ## 9. Cent v1.3 action-intent candidate — post-decision envelope, not sentence code (29 November 2026)
 
