@@ -18,7 +18,7 @@ The call boundary therefore receives no source/target topic data for matching. T
 `tests/test_surprise_topic_coupling_characterization.py` uses two isolated temporary data directories:
 
 - **Baseline:** no `surprise_events` row; crystallize the same valid thought Y through the real `FountainCrystallizer.crystallize()`.
-- **Unrelated surprise:** insert a recent unflagged row whose predicted/actual content concern harbour water and a volcanic ash plume (topic X), then crystallize the identical thought Y through the same real crystallizer.
+- **Unrelated surprise:** insert a recent producer-consistent flagged row whose predicted/actual content concern harbour water and a volcanic ash plume (topic X), then crystallize the identical thought Y through the same real crystallizer. The inserted event is producer-consistent: score 0.9 implies `surprise_flag=1` (>0.5) and `big_surprise=1` (>0.8) under `PredictiveSubstrate._verify()`.
 
 The test reads the persisted belief rows and asserts that:
 - both crystallizations store the same topic-Y text as `source='fountain_insight'`;
