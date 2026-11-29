@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`; merged PR #465 at `5d25453457308255ad17c003df0c4ffbe56b7d52`; merged PR #466 at `3dc434439de7423db639b22d547bc103353c29c5`; draft PR #467 at `784c896334b40c89ecb715e21b944c463d584ee5` (exact-head workflow 46230370327 queued)
+**Last verified against:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`; merged PR #465 at `5d25453457308255ad17c003df0c4ffbe56b7d52`; merged PR #466 at `3dc434439de7423db639b22d547bc103353c29c5`; draft PR #467 at `784c896334b40c89ecb715e21b944c463d584ee5` (exact-head workflow 46230370327 in progress)
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
