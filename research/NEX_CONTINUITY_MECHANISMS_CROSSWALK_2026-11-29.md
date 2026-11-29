@@ -118,3 +118,10 @@ A source-level mismatch was found in the historical path. The snapshot writer st
 The existing tests cover beliefs and uncertainty history, but not this attention reader/consumer contract. Draft test-only PR #488 characterizes the omission and demonstrates that the detector condition is reachable when the expected field is supplied; exact-head CI is pending. See `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`.
 
 **Method lesson:** verify producer → stored field → projection → actual consumer. A persisted field can silently disappear at an intermediate reader, especially when the consumer uses a default value rather than raising. No runtime fix or policy change is selected; preserve Phase 0 / Gate 0.
+
+
+## 8. ProblemMemory is a separate raw-sentence context path
+
+The GUI route calls `ProblemMemory.find_matching(prompt)` and injects the first qualifying open problem's title, description, plan and observations. The matcher requires at least two shared content words; because open problems are returned most-recently-touched first and the matcher preserves order, the route selects the first recent qualifying match rather than ranking by overlap score. Module tests cover the lexical matcher; the inspected GUI tests do not cover route injection.
+
+This path is distinct from SelfMindView's internal current problem/drive projection and from ToolCaller. ToolCaller still receives the raw sentence and does not consume ProblemMemory output or assembled faculty context. ProblemMemory supplies retrieval context, not a typed operation. It is not Sentence Code.
