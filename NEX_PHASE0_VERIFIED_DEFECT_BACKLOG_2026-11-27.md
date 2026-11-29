@@ -543,3 +543,24 @@ Related nuance now source-traced: `pipeline.py::step_F` ignores the return from 
 **Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. The CI map check in workflow `46230924363` warns that `meta.doctrine` cites `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, neither present in the current repository tree. A Library title-only search for both exact names returned no results. Preserve status as **NOT LOCATED / UNKNOWN**; this does not prove the files do not exist in another archive or source. Do not reconstruct them.
 
 The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. Its map note explicitly says this is not authorization to rearm; the launch line removal and live process state are separate facts. The Tibetan mind map is descriptive only. No feature flag, process, service or host state changed.
+
+
+### G-97 — Rut-mirror kill switch bypassed by Metacognition chat caller (OPEN / source-verified control-flow inconsistency)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: gui/server.py::api_chat, run.py, theory_x/stage9_metacognition/metacognition.py::tick, theory_x/stage_self_narrative/self_narrative.py::tick and ::_maybe_notice_rut.
+
+**Ownership / call path:** run.py constructs the persistent stage_self_narrative SelfNarrative and passes the same object into Metacognition. The chat route calls state.metacognition.tick(). Metacognition then invokes self._narrative._maybe_notice_rut() directly through getattr. The SelfNarrative object's own tick() is not the call used by this route.
+
+**Mismatch:** SelfNarrative.tick() suppresses rut checking when NEX5_RUT_MIRROR_OFF=1; the direct private-method call from Metacognition.tick() does not inspect the flag. Thus the flag is bypassed on the active chat invocation path in source. The method can write rut_notice into narrative_log when at least four Genius rows exist in the previous 90 minutes and the STRIKING rate is <=5%, throttled to two hours. The route later queries the same narrative object; injection additionally requires its exact substring topic predicate.
+
+**Evidence:** source-level control flow and shared object wiring verified. tests/test_self_narrative.py and tests/test_metacognition.py do not mention NEX5_RUT_MIRROR_OFF, rut_notice or the private call contract. No test executed in this audit; no live environment flag or rut event observed. This is a verified source-level kill-switch bypass, not a claim that the rut condition is currently firing.
+
+**Disposition:** OPEN. Characterize the intended kill-switch contract and add a deterministic integration test covering both SelfNarrative.tick and Metacognition.tick paths before considering a code correction. No runtime fix selected or applied; Phase 0/Gate 0 remains in force.
+
+### G-98 — Rut-rate query can count one fountain event across multiple Genius weight versions (OPEN / characterization risk, not runtime-reproduced)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. substrate/init_db.py permits multiple genius_tags rows per fountain event, uniquely keyed by (fountain_event_id, weights_version). GeniusTagger scopes existing-tag checks by weights version and can backfill the same source-event window under another version. The rut detector queries only class and recent tagged_at; it does not filter version or collapse to one row per fountain_event_id.
+
+**Risk:** following a weight-version change/re-backfill, multiple recent score rows for a single source event could count multiple times in the rut denominator. This could bias the <=5% test. Current runtime contents were not inspected; no evidence that a duplicate exists or has caused a false rut notice. The /api/decoder/recent display path explicitly retains the newest row per fountain event, unlike the rut query.
+
+**Disposition:** OPEN characterization question. Use fixtures with two weight versions for one event and compare per-row versus per-event rates; decide the intended denominator before changing query semantics. No database or scoring changes; Phase 0/Gate 0 unchanged.
