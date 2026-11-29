@@ -94,3 +94,10 @@ These are not interchangeable. A verifier must name its object and claim: source
 ToolCaller selects one of three capabilities and recognises a small arithmetic sentence-prefix grammar. It extracts a numeric expression and builds a string such as print(15 * 37). ToolRegistry parses the string into an AST and interprets an allowlist of numeric operations under explicit bounds; it does not use Python eval/exec and does not accept arbitrary natural-language text as executable source. ToolResult is a dataclass envelope, but input/output are strings, success is boolean and error is text. The final language model receives a plain-text wrapper, not a structured execution receipt.
 
 Therefore the current route is a bounded capability bridge, not a general typed sentence compiler. Preserve that safety boundary. A future experiment could use an ephemeral OperationIntent for one validated family, with typed arguments/units/constraints/source utterance reference and expected result type; keep execution behind the existing capability allowlist, approval separate, and final-answer checking tied to the actual receipt. This is a research concept, not an implementation proposal or new store.
+
+
+## Test verification update — finding A
+
+PR #508 adds six test-only characterization cases for the negative-polarity collision. Exact test head 2b1622d555860169fc2fb299e29a1e587bafa766, workflow 46321194590 passed: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox baseline OK. The fixture confirms the negative “I will not reflect … by tomorrow” sentence is parsed as a deadline-bearing commitment and then releases its own row; a prior same-topic row is also released. Different-topic and no-deadline controls pass, and a second scan is cursor-idempotent.
+
+This elevates the evidence from source-inspected candidate to test-verified in isolated fixtures. It is not runtime-observed, does not establish host activation, and does not define the desired speech-act semantics. The separate PR remains draft/test-only and unmerged. Before any fix, distinguish refusal/negative intention from withdrawal of a prior promise and explicitly identify the release target.

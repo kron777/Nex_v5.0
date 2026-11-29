@@ -3787,3 +3787,21 @@ A further source pass sharpens the description of the arithmetic path:
 Thus “typed” currently means a selected capability plus named argument fields and a ToolResult envelope, not a general typed intermediate representation for arbitrary human sentences. This narrow bridge is a good safety boundary to preserve, not a pattern to inflate into a universal natural-language-to-code compiler.
 
 A future research experiment could define an ephemeral, non-persisted OperationIntent for one or two validated operation families: operation kind, typed arguments, units, constraints, source utterance reference and expected result type. Execution would remain behind the existing capability allowlist; approval authority would remain separate; the result would be an execution receipt; a verifier would compare that receipt with the final answer. This is a conceptual test target, not a runtime change or new store. First establish whether the current ToolResult can support the narrow arithmetic consistency check without changing its contract.
+
+
+
+## §153 — Test verification of the negative-polarity collision (30 November 2026)
+
+The source-level hypothesis in §149 has now been reproduced by a separate test-only branch and exact-head CI. PR #508 adds six tests in tests/test_commitment_negative_polarity_characterization.py; workflow 46321194590 on commit 2b1622d555860169fc2fb299e29a1e587bafa766 passed: **3,085 passed, 7 skipped, 5 xfailed, 86 subtests**, sandbox baseline OK.
+
+The fixture tests establish that:
+- “I will not reflect on the threshold problem by tomorrow” is parsed as a deadline-bearing commitment with a think discharge and topic [problem, threshold].
+- The same utterance then matches the release path and releases the row it just created.
+- When an earlier same-topic commitment exists, the same utterance releases both rows.
+- A different-topic prior commitment is not released by the topic-overlap matcher.
+- Without a deadline, the sentence is recorded as an intention while its release phrase can still release an earlier same-topic commitment.
+- A second scan is cursor-idempotent.
+
+Evidence level is now test-verified in isolated fixtures, not runtime-observed. This is no longer only a source-level possibility, but it remains a characterization of current behavior, not an approved semantic contract or production defect classification. The test branch is separate and draft; no production code changed, and nothing was merged. The ledger's host-level activation remains UNKNOWN.
+
+Next decision is semantic, not regex-only: distinguish a negative intention/refusal from withdrawal of a prior promise, identify the release target explicitly, and ensure a new row cannot release itself unless that behavior is deliberately defined. Do not change implementation until the intended speech-act semantics and governance authority are established.

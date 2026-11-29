@@ -1015,3 +1015,9 @@ Separate source recovery (verifier_probe_stage1.py), belief-to-source fidelity (
 ## 30 November — §152 operation bridge precision
 
 ToolCaller selects one of three capabilities and has a small arithmetic sentence grammar. It builds a string such as print(15 * 37); ToolRegistry parses and interprets a restricted AST allowlist with explicit bounds (no Python eval/exec or arbitrary prose execution). ToolResult is a dataclass but input/output are strings, success is boolean and error is text. The model receives a text wrapper; no structured execution receipt is compared with the final answer. So this is a bounded capability bridge, not a general typed sentence compiler. Preserve the safety boundary. A future ephemeral OperationIntent is a research concept only, not a new store or runtime change. See INDEX §152 and manual Supplement 75.
+
+
+
+## 30 November — §153 fixture reproduction result
+
+PR #508 adds six test-only characterization tests. Exact head 2b1622d555860169fc2fb299e29a1e587bafa766, workflow 46321194590: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox baseline OK. The fixture confirms that “I will not reflect on the threshold problem by tomorrow” is parsed as a commitment and then self-released; with a prior same-topic row, both are released. Different-topic controls and no-deadline behavior are also covered. This is fixture-level test verification, not host runtime observation or intended semantics. PR #508 remains draft/test-only, no merge. Resolve negative-intention versus withdrawal semantics before any implementation change. See INDEX §153 and manual Supplement 76.

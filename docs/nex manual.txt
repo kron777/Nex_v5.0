@@ -3844,3 +3844,13 @@ The current ToolCaller is a bounded capability selector, not a general sentence 
 ToolResult is a dataclass envelope, but input/output are strings, success is boolean and error is text. It does not expose a general structured operation schema, typed numeric result, units, preconditions or source utterance identity to the final language-model prompt. build_tool_prompt() renders the result as text. The final answer is not checked against a structured execution receipt.
 
 Preserve this narrow safety boundary. Do not widen it into a universal sentence-to-code compiler. A possible future experiment is an ephemeral OperationIntent for one validated family, with typed arguments, units/constraints, source utterance reference and expected result type; execution remains behind the capability allowlist, approval remains separate, and final-answer verification compares against the execution receipt. This is a research design only; no new store or runtime change.
+
+
+
+# Supplement 76 — Negative-polarity collision reproduced in isolated tests (30 November 2026)
+
+The candidate interaction recorded in Supplement 72 is now reproduced by six test-only characterization cases in PR #508. Exact-head workflow 46321194590 passed with 3,085 passed, 7 skipped, 5 xfailed and 86 subtests. The tests show that “I will not reflect on the threshold problem by tomorrow” is parsed as a deadline-bearing commitment, then its own utterance matches the release path and releases the new row. With a prior same-topic commitment, both rows are released. A different-topic prior row is not. Without a deadline, an intention is recorded while the phrase can still release a prior same-topic row. A second scan is cursor-idempotent.
+
+This is fixture-level test verification of current behavior, not host runtime observation, not a decision that the behavior is intended, and not a production defect classification. PR #508 is separate, draft and test-only; no runtime code changed or merged. The ledger's actual host activation remains UNKNOWN.
+
+Do not patch only the regex. First define how negative intention/refusal differs from withdrawing a prior promise, give the release an explicit target, and prevent self-release unless deliberately specified. No frozen-spec amendment or Gate 0 advancement.
