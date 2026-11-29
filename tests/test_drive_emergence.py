@@ -111,6 +111,45 @@ def _multi_branch_beliefs(n: int = 5, branches=("alpha", "beta", "gamma")) -> li
     return beliefs
 
 
+def test_resumption_created_at_promotion_can_make_drive_qualify():
+    now = time.time()
+    cluster = [
+        _belief(1, branch_id="systems", use_count=1, created_at=now - 2 * 86400),
+        _belief(2, branch_id="cognition", use_count=1, created_at=now - 10 * 86400),
+        _belief(3, branch_id="systems", use_count=1, created_at=now - 10 * 86400),
+        _belief(4, branch_id="cognition", use_count=1, created_at=now - 10 * 86400),
+    ]
+    node = _make_node(candidate_beliefs=cluster)
+    similar_emb = _emb(482)
+
+    # Keep candidates, content, usage and branch structure fixed. Only the
+    # same created_at rewrite used by ResumptionSeeder changes between ticks.
+    with patch.dict("os.environ", {"NEX5_DRIVE_CONTENT": "0"}), patch(
+        "theory_x.diversity.embeddings.embed_belief",
+        return_value=similar_emb,
+    ), patch(
+        "theory_x.stage_drives.drive_emergence._cosine",
+        return_value=0.80,
+    ):
+        before = _repetition_score(cluster, now)
+        assert before == 0.25
+        assert _convergence_score(cluster) == 0.50
+
+        node._background_tick()
+        before_sql = [str(c.args[0]) for c in node._mock_cw.write.call_args_list]
+        assert not any("INSERT OR REPLACE INTO drives" in sql for sql in before_sql)
+
+        # ResumptionSeeder promotes this selected member's created_at to now-1.
+        cluster[1]["created_at"] = now - 1
+        after = _repetition_score(cluster, now)
+        assert after == 0.50
+        assert _convergence_score(cluster) == 0.50
+
+        node._background_tick()
+        after_sql = [str(c.args[0]) for c in node._mock_cw.write.call_args_list]
+        assert any("INSERT OR REPLACE INTO drives" in sql for sql in after_sql)
+
+
 # ── Test 1 — both signals → drive written ────────────────────────────────────
 
 class TestBothSignalsDriveWritten(unittest.TestCase):
