@@ -72,3 +72,8 @@ The existing happy-path fixture includes one pending and one already-answered pr
 6. Characterize `shutil.move` failure only if the chosen replay policy needs it.
 
 **Boundaries:** source study and test-only characterization. No runtime code, schema, flags, database, host state, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0, Phase 1 or action authority changed.
+
+
+## Exact-head fixture result — PR #479 (29 November 2026)
+
+Workflow `46260664203` passed at head `a3fe2781f4172e008e0ab9d39b58a95820831b3d`: 3,081 passed, 7 skipped, 5 xfailed, 86 subtests. Baseline gate and disposable sandbox probe passed. The test evidence characterizes the injected partial-replay path and statement-count semantics; it does not choose a retry policy.
