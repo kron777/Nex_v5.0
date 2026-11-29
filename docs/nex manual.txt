@@ -2949,3 +2949,70 @@ cross-repository search and the rank-1/rank-2 supporting experiments
 do not locate the canonical artifact or complete the typed-operation,
 approval, execution, verification and end-to-end milestones. Phase 0 /
 Gate 0 remains unchanged.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 54 — 29 NOVEMBER 2026
+WEB-FETCH SOURCE IDENTITY: RESULT IS NOT BOUND TO URL
+======================================================================
+
+See PR #491:
+https://github.com/kron777/Nex_v5.0/pull/491
+
+The fourth test in `tests/test_chat_turn_lineage_characterization.py`
+uses the real `/api/chat` route, real `ToolCaller`, real
+`ToolRegistry._web_fetch`, real tool-prompt builder and opt-in causal
+trace. Only the HTTP opener is mocked. Two distinct allowlisted Reuters
+URLs return identical body text.
+
+Observed result:
+
+- The durable user-message rows retain the different source URLs.
+- The model-facing `web_fetch` result blocks are identical and contain
+  the returned body but not the source URL.
+- The `tool_execution` metadata is identical for both runs:
+  `tool_name`, `success`, `error_type`.
+- The `tool_prompt_injected` metadata is identical:
+  `tool_name`, `injection_length`.
+- Neither tool event explicitly binds the fetched URL or argument digest
+  to the result. The original user sentence remains separately stored;
+  this is missing source-to-result association, not complete erasure.
+
+The test's first CI run compared the entire system prompt and failed
+because unrelated interior-state context differed. The corrected test
+extracts only the injected tool-result block. Exact-head workflow
+46298845968 on test-code commit
+7143aa69aea7237771dbe37dc8f04196bef1499a passed: 3,091 passed,
+7 skipped, 5 xfailed, 86 subtests. Sandbox and baseline passed.
+The report-only follow-up commit in PR #491 records all three ranked
+probes and is undergoing its own exact-head CI.
+
+This extends PR #471/#474's earlier finding that fetched external text
+reaches the model-facing prompt without an explicit untrusted-content
+marker. The new test adds source identity: the raw sentence is present,
+but the result is not explicitly bound to that source. No source URL,
+argument digest, result digest or trust class was added. No runtime
+change, prompt change, trace schema change, allowlist change or policy
+decision is authorised.
+
+**Method lesson:** compare the original input row, tool invocation
+record, tool-result block and model prompt as separate objects. Do not
+claim that a source is erased when the raw sentence remains; do not
+claim provenance is preserved when the tool result has no explicit
+source binding.
+
+This completes rank 3 of the three ranked Phase 0 probes:
+1. Surprise-to-belief producer/consumer coupling — PR #494.
+2. Chat gap gate's literal tier-marker count — PR #497.
+3. Web-fetch source-to-result identity — PR #491.
+
+The three findings are not three approved fixes. The remaining design
+decisions are whether topic-blind surprise weighting is intended,
+whether the gap gate counts belief rows or all evidence blocks, and
+whether tool results need explicit source/argument/result provenance
+and untrusted-content classification. These decisions remain reserved.
+
+The Sentence-to-machine progress bar remains **20% (1 of 5)**. These
+supporting probes do not locate the canonical Sentence Code or complete
+the typed-operation, approval, execution, verification and end-to-end
+milestones. Phase 0 / Gate 0 only.
