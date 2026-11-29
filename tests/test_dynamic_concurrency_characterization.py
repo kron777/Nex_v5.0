@@ -361,3 +361,66 @@ def test_e_to_f_prune_interleaving_is_logged_without_attendance_success():
         "the downstream Stage-3 hook should consume the processed F event "
         "even though Bonsai attendance returned None"
     )
+
+def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
+    """Characterize per-branch Stage-3 callback fan-out for one source row."""
+    from theory_x.stage2_dynamic import pipeline
+    from theory_x.stage3_world_model.pipeline_hooks import PipelineHooks
+
+    tree = BonsaiTree()
+    tree.init_tree()
+    membrane = Membrane()
+
+    class FixedBeliefsReader:
+        def read(self, sql, params=()):
+            return [{
+                "id": 73,
+                "content": "test multi event research emerging tech",
+            }]
+
+    class RecordingPromoter:
+        def __init__(self):
+            self.corroborated = []
+
+        def corroborate(self, belief_id):
+            self.corroborated.append(belief_id)
+
+    class RecordingWriter:
+        def __init__(self):
+            self.writes = []
+
+        def write(self, sql, params):
+            self.writes.append((sql, params))
+
+    promoter = RecordingPromoter()
+    stage3_hook = PipelineHooks(promoter, FixedBeliefsReader())
+    callbacks = []
+    writer = RecordingWriter()
+
+    row = {
+        "id": 991,
+        "stream": "ai_research.arxiv",
+        "payload": (
+            '{"title":"neural model research robotics hardware chip hacker '
+            'ieee breakthrough emerging tech"}'
+        ),
+        "provenance": "test://multi-event",
+    }
+
+    hits = pipeline.run_pipeline(
+        row, tree, membrane, writer,
+        hook=lambda event: (callbacks.append(event), stage3_hook.on_pipeline_event(event)),
+    )
+
+    high_callbacks = [event for event in callbacks if event["magnitude"] >= 0.6]
+    high_branches = {event["branch_id"] for event in high_callbacks}
+
+    assert hits >= 2
+    assert {"ai_research", "emerging_tech"}.issubset(high_branches)
+    assert all(event["sensation_source"] == row["provenance"] for event in high_callbacks)
+    assert promoter.corroborated == [73] * len(high_callbacks)
+    assert len(promoter.corroborated) >= 2, (
+        "one source row can invoke corroborate() multiple times for the same belief "
+        "through distinct qualifying branch callbacks"
+    )
+    assert all("event_id" not in event for event in high_callbacks)
