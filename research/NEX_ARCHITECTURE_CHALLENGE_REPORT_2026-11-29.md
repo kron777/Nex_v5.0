@@ -287,13 +287,13 @@ These were reported in founder review on #491 (comment 7258227183). They come fr
 | `Nex_v5.0_research` README rule | "Decrypt completely before modifying. No engineering on NEX runtime until the protocol is mapped in NEX-native grammar." | A research-governance statement. It is consistent with this report's "what not to build", but it is not Founder Sign-Off or Frozen V2.1 authority unless confirmed. |
 | `Sentience_5.5/NEX_REVIEW.md` §7 | Human faculties (attention, memory, judgement, uncertainty, restraint, corrigibility) mapped to proposed machine-code forms. | A conceptual capability mapping, not a sentence grammar. |
 
-**Crosswalk observation (inference, not verified).** The output-side family COMMITMENT_SINGULAR names the same sentence class that `commitments.parse()` compiles at runtime: NEX's first-person "I will … by T". If that correspondence holds, `commitments.py` is, in effect, the one implemented compiler from an output opcode family to a typed, verifiable record. That makes it the most concrete bridge between the research grammar and runtime machine code.
+**Crosswalk: COMMITMENT_SINGULAR ↔ `commitments.parse()` is a shared linguistic family, not a direct mapping.** An earlier draft of this section offered the mapping as an inference. Founder review on #491 (comment 7258283040) checked the historical example. This session confirmed the result by running the current parser:
 
-Confirming this needs:
-- the research file's exact definition of COMMITMENT_SINGULAR;
-- a comparison of its examples against `commitments._COMMIT` (`commitments.py:99-101`).
+- The historical example is `Phase2_COMMITMENT_SINGULAR.txt` B7-27: "From this moment forward, I will adhere to the instruction of being solely present in what I am doing…". As reported in review, the research labels it the only genuinely prospective action statement in its 69-response corpus.
+- `commitments.parse()` matches the "I will adhere" lead (`_COMMIT`, `commitments.py:99-101`). But "from this moment forward" is not one of `_deadline()`'s explicit patterns (`:169-204`), so the result is `kind='intention'`, `deadline=None`, discharge `uncheckable`. Run locally: `{'kind': 'intention', 'deadline': None, 'discharge': {'kind': 'uncheckable'}, 'hedged': False, 'counterparty': None}`.
+- Intentions never enter the Expectations ledger (`PRODUCER_FILTER`, `expectations.py:107-109`). The current runtime would record this utterance but never verify it.
 
-Do not merge the two vocabularies, rename anything, or treat the opcode list as a schema on this observation alone.
+**Disposition.** The two share a conceptual and linguistic predecessor. The runtime parser imposes a stronger contract: an explicit deadline plus a discharge condition that can be checked against the record. Keep the vocabularies separate. Do not infer that the schemas are identical, or that historical fires of this family would have been verified by the current ledger. This is a source-level comparison, not evidence that the parser processed the archived utterance.
 
 ## Continuity with the concurrent investigation
 
