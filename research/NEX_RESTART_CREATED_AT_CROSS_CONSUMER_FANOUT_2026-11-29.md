@@ -101,4 +101,4 @@ The field is serving several distinct temporal roles: original creation time, re
 
 ## Test pointer — PR #482
 
-Draft PR #482 adds a deterministic test of the 7-day repetition-weight threshold crossing when one additional member's `created_at` is promoted to `now - 1`. Exact-head CI is pending at `f53b98976e6b4e403d311d124a663f622da76316`. The fixture validates the arithmetic possibility only, not a live drive outcome.
+Draft PR #482 at head `6f81f5adc34cb462c7fdd4af19c97bce88ee0bc6` runs the actual `DriveEmergence._background_tick()` twice with a fixed candidate list and deterministic embeddings. The first pass does not write a drive; after the resumption-style timestamp rewrite, the same worker writes a drive row. Exact-head workflow `46262504654` is queued. This is a controlled worker-level fixture, not evidence of a live qualifying cluster or host drive formation.
