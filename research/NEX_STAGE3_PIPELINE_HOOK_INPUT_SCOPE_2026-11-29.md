@@ -85,11 +85,16 @@ The armed pass's candidate query selects recent Tier-7 records by `ORDER BY crea
 
 For each run, the pass rebuilds similarity clusters from those existing records and calls `corroborate()` for each eligible cluster member. The `_MAX_PROMOTE_PER_RUN=3` counter increments only when a call returns True, so it does not cap non-promoting calls. A pass may call the promoter on multiple members; a later pass can call it again on the unchanged members.
 
-Draft PR #486 adds a deterministic test using three fixed Tier-7 world-content rows, a deterministic embedding/cosine seam, a recording reader and a promoter that always returns False. Two consecutive armed passes over the same unmodified pool produce one cluster each and the call sequence `101, 102, 103, 101, 102, 103`. The candidate SQL is identical in both passes and has no last-corroborated/new-case watermark. Embedding and persistence are controlled; this proves repeat selection/call structure, not a production DB update or actual host cluster.
+Draft PR #486's latest fixture uses five fixed Tier-7 world-content rows, deterministic embeddings/cosine, the real `WorldConsolidator`, and the real `BeliefPromoter` operating against an isolated in-memory SQLite database. Reader/Writer wrappers are confined to that test database; no production file or host DB is accessed. Three consecutive armed passes over the unchanged candidate pool yield:
+- pass 1: five corroboration calls; all five counters become 1;
+- pass 2: the same five IDs are selected and called again; all five counters become 2;
+- pass 3: the same five IDs are selected again; three reach the Tier-7 threshold of 3 and promote to Tier 6, then the loop stops after three successful promotions. The other two remain Tier 7 with count 2.
 
-Combined with the existing World Model test showing three real promoter calls can promote Tier 7 → Tier 6, the source/test combination exposes a conditional possibility: repeated unchanged scheduled passes could contribute multiple counter increments to the same belief without a new sensory row entering the cluster. Whether the repeated semantic clustering itself is intended to count as renewed convergence, or whether only genuinely new independent cases should count, remains UNKNOWN.
+The test observes 13 real `BeliefPromoter.corroborate()` calls across the three passes (5 + 5 + 3). It confirms the candidate SQL is identical and has no last-corroborated/new-case watermark. The deterministic embedding seam forces one similarity cluster; it proves the source-controlled behavior for a stable candidate set, not that a stable cluster of this shape exists on the production host.
 
-This is a source/fixture result. The tracked launcher requests armed mode, and the loop's first wait is 30 minutes, but actual live process state and how often stable clusters persist on the user's host remain unknown. Do not add a watermark, cursor, deduplication or reset rule without the governing evidence contract.
+This is stronger than merely demonstrating repeat method calls: the real tier transition occurs in the isolated fixture without inserting a new sense event or changing the candidate set between passes. Whether the semantic cluster itself is intended to represent renewed convergence on every scheduled run, or whether genuinely new independent cases are required, remains UNKNOWN.
+
+This is a source/isolated-fixture result. The tracked launcher requests armed mode, and the loop's first wait is 30 minutes, but actual live process state and how often stable clusters persist on the user's host remain unknown. Do not add a watermark, cursor, deduplication or reset rule without the governing evidence contract.
 
 ## 9. Historical specification/runtime divergence was present at the initial Stage-4 implementation
 
