@@ -594,6 +594,17 @@ an UNTRUSTED boundary is absent. This test checks the wrapper only; it does
 not test the full GUI route or demonstrate model behaviour. No CI/test run
 was performed in this documentation pass.
 
+CI semantics were checked against .github/workflows/tests.yml,
+scripts/check_test_baseline.py, root/test conftest.py and repository config
+paths. The baseline runner does not enable strict xfails, and no pytest config
+setting was found in the inspected tree. This test calls pytest.xfail()
+imperatively when either property is missing. While a property is missing it
+is reported as XFAIL and does not fail the baseline; when both are present the
+xfail call is skipped and the assertions pass. Therefore it is a visible
+known-gap detector, not a red CI gate. Its combined predicate does not report
+partial remediation separately. The CI Docker sandbox is disposable, no-network
+and read-only, but this does not expand the test beyond build_tool_prompt().
+
 Source facts: the URL is dropped from the wrapper and the raw output is
 model-facing without an explicit untrusted delimiter. Inference only:
 retrieved text may influence the answer. No exploit was reproduced. The
