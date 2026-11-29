@@ -622,29 +622,29 @@ same-turn selector behaviour. This remains Phase 0 evidence work. No
 runtime, prompt, tool schema, flag, database, host state or authority was
 changed.
 
-### Full-route follow-up test (separate draft PR #477)
+### Full-route follow-up test — consolidated in draft PR #474
 
-A separate test-only Phase 0 branch adds
-`tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_boundary`.
-It uses the actual Flask chat route with a deterministic fake registry (no
-external HTTP), captures the VoiceClient payload and checks role separation,
-single selector/registry invocation, source provenance in the isolated
-tool-result block and an explicit UNTRUSTED marker. While either of the last
-two properties is missing, the test records an imperative XFAIL; once both
-are present, its assertions pass.
+The initial duplicate PR #477 was closed after its useful extra assertions
+were consolidated into the fuller existing test in PR #474:
+https://github.com/kron777/Nex_v5.0/pull/474
 
-Draft PR #477: https://github.com/kron777/Nex_v5.0/pull/477
-Exact-head workflow 46254585988 for commit
-1f5413d5e1274f89759019da80d7d66ae1ad66e8 was IN PROGRESS at the time of
-this manual update. No pass/fail result is claimed. It is separate from
-documentation PR #476. Inspect the completed workflow and exact test report
-before claiming validation. No runtime code or tool policy changed.
+The single authoritative route probe uses the real ToolRegistry with only
+its web-fetch function replaced by a deterministic fake. It captures the
+VoiceClient payload and checks user/system role separation, one selector
+call, one fetch call, one model request, source provenance in the isolated
+tool-result block and an explicit UNTRUSTED marker. The provenance/marker
+assertions remain XFAIL until both are present. No runtime fix is applied.
+
+Augmented exact head cf3e31eb858f864ff2f6e442bebafd50d03f1af6 passed
+workflow 46254862894: 3,079 passed, 7 skipped, 6 xfailed, 86 subtests.
+Sandbox probe and baseline check passed. PR #474 remains open/draft and
+unmerged; expected failure records the known gap.
 
 ### Consolidation correction — PR #474 is the single route-level test branch
 
 The duplicate PR #477 was closed after its extra role-separation and single-selector assertions were moved into the fuller PR #474 test. That probe uses the real ToolRegistry with only its web-fetch function replaced by a deterministic mock. It checks one selector call, one fetch call, one model request, and that hostile-looking external text appears in the user-role message but not the system message, before checking provenance and UNTRUSTED framing in the isolated result block.
 
-Earlier #474 head c35fcf1543566d4b4fcfe072a44e0b297d9e9150 passed exact-head workflow 46235017162: 3,079 passed, 7 skipped, 6 xfailed, 86 subtests. Augmented exact head cf3e31eb858f864ff2f6e442bebafd50d03f1af6 is under workflow 46254862894, still in progress when this was written. Do not transfer the earlier pass to the newer head. PR #474 remains open/draft; no runtime fix has been applied.
+Earlier #474 head c35fcf1543566d4b4fcfe072a44e0b297d9e9150 passed exact-head workflow 46235017162. Augmented exact head cf3e31eb858f864ff2f6e442bebafd50d03f1af6 independently passed workflow 46254862894: 3,079 passed, 7 skipped, 6 xfailed, 86 subtests; sandbox probe and baseline passed. PR #474 remains open/draft; no runtime fix has been applied.
 
 ======================================================================
 RESEARCH SUPPLEMENT 4 — 29 NOVEMBER 2026
