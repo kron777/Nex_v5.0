@@ -2479,3 +2479,15 @@ The separate `Sentience_5.5` prototypes accept a raw instruction placeholder and
 
 ---
 
+## 77. Cent intent encoder cross-repository trace — not Sentence Code (29 November 2026)
+
+The adjacent owner repository `kron777/Cent_v1.3` was inspected because it contains `action/intent_encoder.py`. It is a distinct doctrine-grounded system narrator, not a NEX runtime source. Its encoder accepts a previously collapsed commitment object—not raw human language—and creates a timestamped intent/readiness envelope from the selected `choice`. The upstream contracts are CollapseEngine → CommitmentTracker → IntentEncoder. Internal thought-token generation feeds candidate shapes; the inspected interactive `interaction.py` path instead sends user text to a response-only LLM renderer. The entrypoint does not import or instantiate the action/decision modules.
+
+Its downstream scheduler queues readiness but does not execute; the consequence mapper uses synthetic estimates; the embodiment mapper only maps a supplied intent to registered capabilities. The project README explicitly disclaims autonomous/goal-directed agent behaviour. This is a useful post-decision design distinction, not a human-sentence parser, executor, or canonical NEX Sentence Code. No Cent code is being ported.
+
+**Disposition:** this lead is recorded as a false positive for the current Sentence Code locator, while preserving its potential value as a separate post-decision intent-envelope reference. The original user-confirmed NEX Sentence Code remains NOT LOCATED in the inspected sources; continue using exact authoring/source references rather than reconstructing from adjacent fragments.
+
+**Boundaries:** documentation-only; no Cent source, NEX runtime, action authority, feature flags, database, mind-map policy, frozen specification, Master Roadmap, Phase 0/Gate 0 or Phase 1 boundary changed.
+
+---
+
