@@ -3121,3 +3121,18 @@ The sense-poll loop resets `reads_since_save=0` immediately after calling `_save
 Draft PR #486 adds a deterministic loop-level fixture with 100 rows and a patched successful pipeline. The cursor Writer fails the save attempts at IDs 50 and 100. The worker processes all 100 rows, then an abrupt-exit seam prevents the final shutdown save. Durable cursor remains 0. A reliable restart processes IDs 1–100 again and then saves cursor100. This fixture isolates the cursor loop with controlled Readers/Writers and a minimal pipeline; it does not re-test A-F behavior or access production data. Exact-head CI for the latest PR #486 commit remains pending.
 
 **Interpretation:** the nominal 49-row replay estimate holds only while cursor writes succeed. Repeated failures can let in-memory progress diverge by multiple polling batches from durable cursor state; there is no fixed source-enforced replay bound in that condition. Live frequency remains UNKNOWN. This is a checkpoint durability/observability weakness in the current best-effort contract, not authorization to add retries, acknowledgements, transactions, outbox or alter cursor cadence. No runtime/schema/host/governance changes; Phase 0/Gate 0 remains.
+
+
+---
+
+## §109 — Identical Stage-1 feed polls create distinct sense rows and can repeat corroboration (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §14.
+
+The `sense_events` schema uses an auto-increment ID and has no unique constraint on upstream item ID, URL, content hash or event contents. Shared `parse_rss()` emits entries with title/link/summary/published/authors/tags but does not retain the Atom/RSS entry GUID as a separate identity field. `Adapter.submit()` performs a normal INSERT for every returned event; it has no duplicate check. The Stage-1 scheduler repeats each adapter's poll at its configured interval. The normal `ArxivAI` adapter polls every 3,600 seconds, requests the newest 20 submitted items and sorts descending; an unchanged item can remain in successive responses.
+
+Draft PR #486 adds a deterministic Stage-1 test using the real `ArxivAI.poll()`, `parse_rss()` and `Adapter.submit()` paths. An injected fetch function returns the same Atom feed twice, with the parser timestamp fixed. Both SenseEvents are byte-identical. Submitting each creates a separate sense_events row with different auto-increment IDs but identical stream, payload, provenance and timestamp. The isolated in-memory DB never touches production data; no external arXiv request is made.
+
+Stage 2 selects by `id > last_sense_id`, not by feed-item URL/content identity, so both rows are processed independently. The article link remains in payload, but Stage-2 callback and pipeline_events lack an origin/article identity for deduplication. Therefore one provider item repeated in a later poll can invoke the same source/branch corroboration path again during normal operation, without crash replay or scheduled WorldConsolidator.
+
+**Interpretation:** another upstream repeat path, distinct from cursor replay (§§107–108) and semantic cluster reprocessing (§103). The fixture proves repeated identical poll results are inserted twice by source; it does not measure live-provider repetition frequency or establish that this behavior is unintended. Do not add GUID/URL dedupe, content hashing, schema constraints or polling watermarks without the approved contract. No runtime, schema, flag, production DB, host, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
