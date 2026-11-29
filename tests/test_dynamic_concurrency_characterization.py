@@ -727,6 +727,7 @@ def test_sense_poll_advances_cursor_after_partial_f_step_writer_failure():
 
     tree = BonsaiTree()
     tree.init_tree()
+    tree.get("ai_research").focus_num = 0.0
     membrane = Membrane()
     membrane._aperture = 1.0
     sense_reader = SenseReader()
@@ -752,7 +753,7 @@ def test_sense_poll_advances_cursor_after_partial_f_step_writer_failure():
         "the caller advances last_id even though run_pipeline caught the Step-F Writer error and returned 0"
     )
     assert len(membrane._accumulator) == 1, "Step F already mutated the Membrane before its Writer failed"
-    assert tree.get("ai_research").last_attended_at > 0, "Bonsai attendance already occurred before F logging"
+    assert tree.get("ai_research").focus_num > 0.0, "Bonsai focus changed before F logging"
     assert hook_calls == [], "the failure prevents the post-F hook from being called"
 
     second_state = make_state()
