@@ -559,3 +559,114 @@ def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
     assert candidate_queries[0] == candidate_queries[1] == candidate_queries[2]
     assert all("created_at >" not in sql for sql in candidate_queries)
     assert all("last_corroborated" not in sql for sql in candidate_queries)
+
+def test_sense_poll_replays_uncheckpointed_rows_after_abrupt_exit():
+    """49 processed rows replay when a worker exits before its 50-row cursor save."""
+    from theory_x.stage2_dynamic import _sense_poll_loop
+    from theory_x.stage2_dynamic.pipeline import run_pipeline as real_run_pipeline
+
+    cursor = {"value": 0}
+    writes = []
+    callbacks = []
+    active_row = {"id": None}
+
+    class DynamicReader:
+        def read_one(self, sql, params=()):
+            assert "SELECT value FROM dynamic_cursor" in sql
+            return {"value": cursor["value"]}
+
+    class SenseReader:
+        def __init__(self, rows):
+            self.rows = rows
+            self.reads = []
+
+        def read(self, sql, params=()):
+            self.reads.append((sql, params))
+            last_id = params[0]
+            return [row for row in self.rows if row["id"] > last_id][:100]
+
+    class DynamicWriter:
+        def write(self, sql, params=()):
+            writes.append((sql, params))
+            if "INSERT OR REPLACE INTO dynamic_cursor" in sql:
+                cursor["value"] = params[1]
+            return 1
+
+    class AbruptExit:
+        def is_set(self):
+            return False
+
+        def wait(self, timeout=None):
+            raise SystemExit("simulated process interruption before cursor checkpoint")
+
+    class GracefulStopAfterPoll:
+        def __init__(self):
+            self.stopped = False
+
+        def is_set(self):
+            return self.stopped
+
+        def wait(self, timeout=None):
+            self.stopped = True
+            return True
+
+    rows = [
+        {
+            "id": index,
+            "stream": "ai_research.arxiv",
+            "payload": '{"title":"neural model research"}',
+            "provenance": "test://cursor-replay",
+            "timestamp": 1_800_000_000 + index,
+        }
+        for index in range(1, 50)
+    ]
+    sense_reader = SenseReader(rows)
+    dynamic_writer = DynamicWriter()
+    tree = BonsaiTree()
+    tree.init_tree()
+    membrane = Membrane()
+    membrane._aperture = 1.0
+
+    state = type("State", (), {})()
+    state.readers = {"sense": sense_reader, "dynamic": DynamicReader()}
+    state.writers = {"dynamic": dynamic_writer}
+    state.tree = tree
+    state.membrane = membrane
+    state._pipeline_runs = 0
+    state._pipeline_hook = lambda event: callbacks.append(
+        (active_row["id"], dict(event))
+    )
+
+    def process(row, process_tree, process_membrane, writer, hook=None):
+        active_row["id"] = row["id"]
+        return real_run_pipeline(
+            row, process_tree, process_membrane, writer, hook=hook
+        )
+
+    with patch("theory_x.stage2_dynamic.run_pipeline", side_effect=process):
+        with pytest.raises(SystemExit, match="simulated process interruption"):
+            _sense_poll_loop(state, AbruptExit())
+
+    assert cursor["value"] == 0, "no 50-row checkpoint was written before abrupt exit"
+    first_pass_callbacks = list(callbacks)
+    first_f_rows = [
+        params for sql, params in writes
+        if "INSERT INTO pipeline_events" in sql and params[1] == "F"
+    ]
+    assert len(first_pass_callbacks) == 49
+    assert len(first_f_rows) == 49
+    assert [row_id for row_id, _ in first_pass_callbacks] == list(range(1, 50))
+
+    _sense_poll_loop(state, GracefulStopAfterPoll())
+
+    replayed_callbacks = callbacks[49:]
+    all_f_rows = [
+        params for sql, params in writes
+        if "INSERT INTO pipeline_events" in sql and params[1] == "F"
+    ]
+    assert len(replayed_callbacks) == 49
+    assert [row_id for row_id, _ in replayed_callbacks] == list(range(1, 50))
+    assert len(all_f_rows) == 98
+    assert cursor["value"] == 49
+    assert state._pipeline_runs == 98
+    assert all("event_id" not in event for _, event in callbacks)
