@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (PR #471 merged as a test-only provenance/trust-boundary characterization); PR #471 exact-head workflow `46231394283` passed; post-merge main workflow `46232939895` remained in progress at this update. Runtime source snapshots in §§73–74 remain at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; the latest cross-stage/Sentence Code documentation snapshot is `b3789989e69e63605b2b219567a30db5fb3d3198`.
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (PR #471 merged as a test-only provenance/trust-boundary characterization); PR #471 exact-head workflow `46231394283` passed; post-merge full main workflow `46232939895` passed on `b0b1171d` (3,078 passed, 7 skipped, 4 xfailed, 86 subtests; pytest, disposable sandbox and baseline checks successful). Runtime source snapshots in §§73–74 remain at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; the latest cross-stage/Sentence Code documentation snapshot is `b3789989e69e63605b2b219567a30db5fb3d3198`.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
