@@ -1,0 +1,60 @@
+# Narrow sentence-to-operation path — bounded arithmetic positive control
+
+**Source snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Question:** what part of NEX's human sentence → machine operation path is already implemented and testable today?  
+**Scope:** one real-route positive-control test and source audit. No runtime code, operation schema, prompt, flag, threshold, action authority, host state or live database changed.
+
+## Actual path — the bounded arithmetic family
+
+1. **Human sentence enters:** Flask `POST /api/chat` receives `payload["prompt"]` in `gui.server.api_chat()`.
+2. **Tool selection:** `ToolCaller.should_use_tool()` applies `_MATH_PATTERNS` and the recognised prefix parser. For `calculate 15 * 37`, it selects the literal capability name `python_exec`.
+3. **Expression extraction:** `_extract_math_expression()` strips the recognised natural-language prefix and accepts only numeric characters/operators. It checks length, a small AST node budget, and parses in expression mode. A free-form sentence is not passed to an interpreter.
+4. **Operation argument construction:** `build_tool_kwargs()` returns a plain mapping `{"code": "print(15 * 37)"}`. This is a bounded string argument, not a typed domain operation object with a durable identity.
+5. **Capability validation/execution:** `ToolRegistry.execute()` dispatches to the registered `python_exec` capability. `_python_exec()` parses the wrapper in exec mode, enforces a maximum length and AST node count, then `_eval_numeric()` interprets a constrained set of numeric AST nodes and functions. It never calls Python `eval()`, `exec()` or `compile()`; imports other than the narrow `math` form, file access, loops, arbitrary calls and other AST nodes are rejected.
+6. **Result:** the actual interpreter returns `ToolResult(output="555", success=True)`.
+7. **Prompt hand-off:** `ToolCaller.build_tool_prompt()` formats tool name + result into text; `gui.server.api_chat()` appends it to `belief_text`, and later places the assembled `voice_prompt` in a `VoiceRequest`. `VoiceClient.speak()` sends that prompt in a user-role model message.
+8. **Durable record:** the assistant message stores `messages.tool_used="python_exec"` on success. With the optional fixture trace, `tool_execution` records tool name, success and error type; `tool_prompt_injected` records tool name and injection length. Neither stores the extracted operation argument or a result digest.
+
+## Test evidence
+
+Existing `tests/test_tools.py::TestToolCaller.test_calculation_sentence_traces_through_registry` is a unit-level positive control for:
+- the sentence being selected as `python_exec`;
+- the argument becoming `print(15 * 37)`;
+- the real `ToolRegistry` returning `555`;
+- the formatted tool prompt carrying that result.
+
+The existing `tests/test_chat_turn_lineage_characterization.py` runs the real chat route with a calculation sentence and links the input, execution, injection and reply in the fixture trace, but its principal assertions focus on event lineage and missing metadata.
+
+New `tests/test_chat_sentence_arithmetic_operation_characterization.py` joins these layers in a single isolated Flask route test:
+- real `POST /api/chat`;
+- real `ToolCaller`, `ToolRegistry.execute()` and bounded arithmetic interpreter;
+- a recording wrapper that captures the actual argument but delegates to the original arithmetic function;
+- deterministic model capture;
+- actual persisted user/reply rows and tool-used marker;
+- fixture trace written to a temporary JSONL file.
+
+The new test asserts: sentence = `calculate 15 * 37`; operation argument = `print(15 * 37)`; result = `555`; model request contains the real tool-result block; durable assistant row says `python_exec`; trace connects the operation/injection path. It does not execute arbitrary Python or invoke a real model.
+
+## What this does and does not demonstrate
+
+**Demonstrated:** NEX has a small, real, inspectable sentence-to-capability path for one arithmetic sentence family. It transforms the natural-language prefix into a constrained numeric expression, invokes a capability with validation, and passes the result into the next chat prompt. This is more than a diagram or proposed component.
+
+**Not demonstrated:** a general human-sentence compiler, the canonical Sentence Code artifact, typed semantic intent or operation identity across components, a multi-step operation graph, user approval/consent semantics, post-execution semantic verification, or a verified effect on the external world. The only available operations are the bounded `web_fetch`, bounded arithmetic `python_exec`, and read-only `beliefs_query` paths; this arithmetic case does not generalize to arbitrary machine control.
+
+The arithmetic registry's internal AST allowlist is a **capability-level input validation boundary**. It is not a separate approval authority, nor is it equivalent to a general operation policy. The route invokes the selected tool immediately; no independent approval step appears in this inspected path. Because the current tools are narrow, that fact alone is not a defect verdict.
+
+## Development conclusion
+
+The next synthesis milestone should not be described as "add code execution". NEX already has a bounded example of sentence-to-tool translation. The research question is how to generalize the *inspectable contract* without losing the distinctions between:
+
+- original user sentence;
+- interpreted intent;
+- typed operation representation;
+- capability selection and input validation;
+- approval authority (where the operation warrants it);
+- execution result;
+- independent verification and resulting state change.
+
+The current arithmetic path collapses several of those into a regex-selected tool name, string-valued kwargs, and a success/result object. This is a useful seed example, not the missing canonical Sentence Code and not permission to invent a replacement schema.
+
+**Status:** Phase 0 test/research only; exact-head CI pending. Sentence-to-machine progress remains 20% (1 of 5) until the canonical owner artifact, full traceable operation contract, authority path, execution verification and end-to-end criterion are established.
