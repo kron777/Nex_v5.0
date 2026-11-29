@@ -542,3 +542,15 @@ This candidate is ruled out as the canonical runtime Sentence Code, but the user
 
 
 Additional candidate check: live Stage-4 Membrane classifier is also not Sentence Code. It returns only INSIDE/OUTSIDE to select retrieval side. This active query-interpretation route is distinct from decryption's post-probe output classifier and the raw-prompt Stage-B capability selector. None forms the missing structured operation join.
+
+
+## Post-snapshot source addendum — classifier candidates distinguished (29 November 2026)
+
+Two classifier candidates have now been explicitly separated from Sentence Code:
+
+- `decryption/classifier.py` is used by `decryption/probe_runner.py` after a live Fountain probe has already produced an output. It records an eight-way regex-derived template label and broad register bucket. The decryption README says the subsystem does not drive the live fire loop; the runtime chat/Fountain/tool paths do not import this classifier.
+- `theory_x/stage4_membrane/classifier.py` is live in chat, but it returns only INSIDE/OUTSIDE to choose self-model/inside-belief retrieval versus ordinary world-belief retrieval. It is not an opcode or operation representation.
+
+The NEX_v5.0_research repository is a text-only protocol-decryption corpus. Its opcode taxonomy, SIMILE/TRANSLATE mapping and sentence skeletons are analytical findings, not executable typed operations. The user-specified Sentence Code remains to be located by tracing original references, source creation and consuming call sites; no replacement schema may be designed from these candidates.
+
+INDEX §93, wire trace §30 and locator §7 carry the evidence. No runtime change or experiment; Phase 0/Gate 0 unchanged.
