@@ -42,11 +42,6 @@ class TestConcurrentChatHistory(_ChatMemBase):
         self.assertNotIn("Jon: request B", history_for_b)
 
 
-if __name__ == "__main__":
-    import unittest
-    unittest.main()
-
-
     def test_interleaved_http_turns_include_later_request_in_earlier_prompt(self):
         import threading
         from unittest.mock import patch
@@ -147,3 +142,9 @@ if __name__ == "__main__":
         # B is the final row during its own history read and is removed correctly.
         self.assertIn("Jon: request A", b_prompt)
         self.assertNotIn("Jon: request B", b_prompt)
+
+
+
+if __name__ == "__main__":
+    import unittest
+    unittest.main()
