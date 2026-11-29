@@ -415,3 +415,14 @@ INDEX §89 and portable manual supplement 15 contain the same trace.
 - Draft PR #480 tests two successive prompt builds using the real recorder and temporary substrate files. Latest head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`; exact-head CI pending. Prompt construction does not prove model uptake or behavioural benefit.
 
 Next: verify PR #480 CI and preserve the no-age/no-consume behavior until the intended carry lifetime is established.
+
+
+## Unclean-downtime timestamp qualification — 29 November 2026
+
+Research: `research/NEX_UNCLEAN_DOWNTIME_SNAPSHOT_MTIME_LIMITATION_2026-11-29.md`.
+INDEX §90 and portable manual supplement 16 record the same evidence.
+
+When no clean-shutdown marker exists, `record_boot()` uses the mtime of
+`state_snapshot.json`. That mtime reflects the last successful snapshot replacement by an eligible Fountain loop pass, not a process-wide heartbeat. The loop may skip snapshot writing when DynamicState is absent, Fountain is mode-disabled, an earlier operation fails, shutdown is observed, or snapshot writing itself fails. Consequently an unclean downtime estimate can include online-staleness between the last successful snapshot and actual process exit. Its magnitude is not established by source; a valid clean marker uses a separate timestamp.
+
+No host record was judged inaccurate and no runtime change is proposed. Retain the fallback but describe it as a snapshot-mtime proxy.
