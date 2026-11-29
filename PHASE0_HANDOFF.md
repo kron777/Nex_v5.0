@@ -820,3 +820,8 @@ PR #491's test-code head `7143aa69aea7237771dbe37dc8f04196bef1499a` passed workf
 - PR #498 tests a producer-generated score 0.3 through real PredictiveSubstrate verification and Fountain crystallization. Both binary surprise flags are 0, while persisted confidence rises to 0.766 under the current continuous PEW formula. Corrected exact-head workflow 46300229982 passed: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The meaning of "routine confirmation stays at baseline" remains insufficiently specified; no fix is selected.
 - Manual Supplement 55 and INDEX §§130–131 record the source paths, limits, exact CI and method lessons. Keep INDEX and Claude mirror byte-for-byte synchronized.
 - Sentence-to-machine remains 20% (1/5). Canonical Sentence Code remains NOT LOCATED; do not reconstruct. No Gate 0 progression, runtime change or Phase 1 behaviour work is authorized by these studies.
+
+
+## Chat AUTO register fallback — 29 November 2026
+
+The browser's AUTO dropdown is an empty value; `app.js` omits `register` when it is empty. `api_chat()` then explicitly chooses Philosophical, although `voice.registers.default_register()` and the current `classify()` stub both return Conversational. Philosophical is also exempt from the chat thin-belief gate. The server comment indicates the override was intentional for probe-quality richness; this is a contract/label ambiguity, not a defect verdict. Founder decision remains reserved: fixed Philosophical default with a matching label, real automatic classification, or Conversational fallback. No code or UI change. See INDEX §132, manual Supplement 56 and the source audit in `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`.
