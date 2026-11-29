@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `fe2103d11473ccd61565744d911b9ac455283bb3`; test-only PR #463 at `3c26932c22c57d069028cde135672eff7516f303` (exact-head CI in progress on its original base; current-main rerun required)
+**Last verified against:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`; merged PR #465 at `5d25453457308255ad17c003df0c4ffbe56b7d52`; merged PR #466 at `3dc434439de7423db639b22d547bc103353c29c5`; draft PR #467 at `784c896334b40c89ecb715e21b944c463d584ee5` (exact-head workflow 46230370327 queued)
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2143,7 +2143,7 @@ One test file only: `tests/test_dynamic.py` (+19 lines). No runtime source, feat
 
 ## 71. Fountain branch selection → carried context → self-narrative trace (29 November 2026)
 
-**Source snapshot:** main at `fe2103d11473ccd61565744d911b9ac455283bb3`. This is a source/configuration trace only; no host environment or running process was inspected.
+**Source snapshot:** main at `85388b87f671f384c8afeafdad2f726efeea9ebb`. This is a source/configuration trace only; no host environment or running process was inspected.
 
 ### Connected source path
 
@@ -2159,13 +2159,13 @@ The tracked `nex_keepalive.sh` launch command sets `NEX5_SELF_NARRATIVE=1`, `NEX
 
 ### Interpretation and evidence boundary
 
-This is a meaningful source-level route from numeric Stage-2 attention through Fountain into persisted, branch-labelled context that can be reintroduced into a later prompt. It is not merely a list of faculties. Timing matters: `_build_prompt()` consumes the status snapshot before the model call, so the Bonsai-derived workspace frame can influence the current fire. `_weighted_branch_pick()` runs only after the thought has been generated; it does not select the sentence that has already been produced. It labels the completed fire and seeds later context. The tracked launcher sets `NEX5_BRANCH_TEMP=0.35`, which affects only the post-generation branch attribution/carry choice. It does not soften or randomise the Bonsai candidate inside current-fire Global Workspace arbitration, which first takes the highest-focus branch and then competes that candidate against surprise, momentum, stakes and drive. Both operations use the same status snapshot. The workspace frame and the carried self-narrative are separate prompt contributions with different producers and timing. Do not mistake the persisted `internal.fountain` sense event for a feedback edge into Bonsai: Stage 2 deliberately assigns zero attention magnitude to `internal.*` telemetry, preventing Fountain's own output from pinning the systems branch or recursively steering the same attention loop. The branch-continuity route described here instead reads the separate `fountain_events` and momentum records. This is an intentional negative edge, not an unconnected wire to repair.
+This is a meaningful source-level route from numeric Stage-2 attention through Fountain into persisted, branch-labelled context that can be reintroduced into a later prompt. It is not merely a list of faculties. The original-base full-generation fixture passed, and its current-main replay passed exact-head workflow 46228917398 in PR #465 (3,078 passed, 7 skipped, 86 subtests); PR #465 was merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. Timing matters: `_build_prompt()` consumes the status snapshot before the model call, so the Bonsai-derived workspace frame can influence the current fire. `_weighted_branch_pick()` runs only after the thought has been generated; it does not select the sentence that has already been produced. It labels the completed fire and seeds later context. The tracked launcher sets `NEX5_BRANCH_TEMP=0.35`, which affects only the post-generation branch attribution/carry choice. It does not soften or randomise the Bonsai candidate inside current-fire Global Workspace arbitration, which first takes the highest-focus branch and then competes that candidate against surprise, momentum, stakes and drive. Both operations use the same status snapshot. The workspace frame and the carried self-narrative are separate prompt contributions with different producers and timing. Do not mistake the persisted `internal.fountain` sense event for a feedback edge into Bonsai: Stage 2 deliberately assigns zero attention magnitude to `internal.*` telemetry, preventing Fountain's own output from pinning the systems branch or recursively steering the same attention loop. The branch-continuity route described here instead reads the separate `fountain_events` and momentum records. This is an intentional negative edge, not an unconnected wire to repair.
 
-It still does not prove that the host is running this launcher, that the flags are active, that the next prompt actually receives the expected narrative in deployment, or that the language model uses it to change subsequent thought selection. A prompt contribution is not a measured behavioural effect. The Tibetan mind map remains descriptive and does not participate as an action authority in this pathway.
+It still does not prove that the host is running this launcher, that the flags are active, that the next prompt actually receives the expected narrative in deployment, or that the language model uses it to change subsequent thought selection. A prompt contribution is not a measured behavioural effect. The Tibetan mind map remains descriptive and does not participate as an action authority in this pathway. Nor is this yet sentence-to-machine-code synthesis: it couples free-form thought with a branch identifier and carries narrative context, but does not derive a typed operation, validate capabilities, route approval, execute code or verify an outcome. Those architectural boundaries remain separate.
 
 ### Next bounded test seam
 
-PR #461 is merged and exact-head CI passed (see §70). The separate full-generation continuity probe is proposed in PR #463: provide a controlled Bonsai status, observe the selected branch in `fountain_events` and momentum persistence, then build the next prompt with `NEX5_SELF_NARRATIVE=1` and verify the branch-labelled carry/narrative is present. Keep it separate from PR #461 so a failure identifies which edge is weak. PR #463 is draft; its current CI runs on the pre-PR-461 base and must be repeated against current main before merge. No live flags, host services, databases or experiment state should be changed.
+PR #461 is merged and exact-head CI passed (see §70). The full-generation continuity test first passed on its original base in PR #463, then was replayed against current main in PR #465. Exact-head workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests; the sandbox probe and baseline check passed. PR #465 was squash-merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. No live flags, host services, databases or experiment state should be changed.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, runtime code, feature defaults, host state or action authority changed by this source study.
 
@@ -2174,7 +2174,7 @@ PR #461 is merged and exact-head CI passed (see §70). The separate full-generat
 
 ## 72. Full Fountain branch-to-self-narrative continuity probe — PR #463 (29 November 2026)
 
-**Test candidate:** draft PR #463, head `3c26932c22c57d069028cde135672eff7516f303`, originally based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Main now includes PR #461 at `fe2103d11473ccd61565744d911b9ac455283bb3`; the in-progress PR #463 CI run is therefore not a current-main validation and must be repeated after rebasing/replaying the test.
+**Original-base candidate:** draft PR #463, corrected head `4014ebce7732cf1a85625c689c91737a7f69f749`, originally based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Its corrected exact-head workflow 46196053517 passed 3,078 tests, 7 skipped and 86 subtests. Because it did not include all current-main changes, the test was replayed in PR #465 against main `85388b87f671f384c8afeafdad2f726efeea9ebb`; current-main workflow 46228917398 also passed 3,078 tests, 7 skipped and 86 subtests, and PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`.
 
 ### Probe design
 
@@ -2189,39 +2189,93 @@ The test passes the beliefs Reader required by the actual SelfNarrative prompt-i
 
 ### Evidence boundary
 
-This is a test proposal, not a validated result. PR #463 is draft; exact-head full baseline CI has not yet reported. If it passes, it will establish a fixture-level, two-fire source path from the selected numeric-attention branch through persistence into the next self-narrative prompt. It will not establish host activation, model uptake, improved behaviour or subjective continuity.
+The first attempt, head `3c26932c22c57d069028cde135672eff7516f303`, failed only in the new test: 3,077 passed, 7 skipped, 86 subtests, 1 failed. `ReadinessEvaluator.score()` consumes categorical `focus_increment`, while branch ranking consumes numeric `focus_num`; the fixture initially supplied only the latter, so readiness correctly returned below threshold and `generate()` returned None. The corrected fixture supplies `focus_increment='f'` for `focus_num=0.9` and `focus_increment='b'` for `focus_num=0.2`. Corrected original-base workflow 46196053517 passed. Current-main replay workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests in 211.00s, with sandbox probe and baseline check OK. PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. The merged test establishes a fixture-level, two-fire source path from selected numeric-attention branch through persistence into the next self-narrative prompt. It does not establish host activation, model uptake, improved behaviour or subjective continuity.
 
-**Next step:** inspect exact-head CI and review any failure at the specific persistence or prompt-injection boundary. Do not merge or promote the claim without a green exact-head result.
+**Next evidence step:** inspect the live deployment/host flag state and verify actual prompt receipt only when a controlled Phase 0/Gate 0-authorised observation permits it. Behavioural uptake still requires a separate preregistered experiment; the fixture test alone does not establish it.
 
 **Boundaries:** tests only; no runtime code, feature defaults, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 authority, host process, live database or experiment state changed.
 
 
 ---
 
-## 73. Bonsai concurrent mutation and status-snapshot consistency — source review (29 November 2026)
+## 73. Bonsai concurrent mutation and status-snapshot consistency — source review and reproduced probes (29 November 2026)
 
-**Source snapshot:** main at `fe2103d11473ccd61565744d911b9ac455283bb3` (Bonsai source unchanged by the intervening test-only merge). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `tests/test_dynamic.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
+**Source snapshot:** main at `3dc434439de7423db639b22d547bc103353c29c5` (PR #465 and PR #466 added tests only; Bonsai/Membrane runtime source unchanged). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `theory_x/stage2_dynamic/membrane.py`, `tests/test_dynamic.py`, `tests/test_dynamic_concurrency_characterization.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
 
 ### Observed ownership and access pattern
 
 - The Dynamic `_sense_poll_loop` calls `run_pipeline()` on the shared BonsaiTree; the pipeline calls `tree.attend()` for matched branches.
 - The separate `_accumulator_loop` calls `tree.decay_pass()` every 30 seconds, mutating focus and texture across the same node objects.
 - The separately started `_consolidation_loop` calls `consolidation_pass()` every 60 seconds. When external input is quiet, that function also calls `tree.decay_pass()` and `tree.prune_pass()`, so it can perform a second decay and delete non-seed branches while the sense-poll worker and other readers are active.
-- `DynamicState.status()` calls `tree.snapshot()`. Fountain obtains this status for the current generation and reuses the resulting status dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`; the aperture loop separately reads `all_nodes()`.
+- `DynamicState.status()` calls `tree.snapshot()`, then separately reads `membrane.aperture`, `_consolidation_active` and `_pipeline_runs`. Those values are maintained by separate worker loops, so the returned status is a composite observation rather than a transactionally captured whole-state snapshot. Fountain obtains a status for its prompt/branch phase and reuses that dictionary for Global Workspace framing and post-generation branch attribution. The periodic `_snapshot_loop` also calls `tree.snapshot()`; the aperture loop separately reads `all_nodes()`.
+- There are at least two status reads in a normal Fountain generation: `ReadinessEvaluator.score()` calls `dynamic_state.status()` to decide eligibility, then `_generate()` calls `dynamic_state.status()` again after the readiness gate for prompt framing and branch attribution. Thus readiness and current-fire framing can observe different moments; the latter two consumers share the second status dictionary.
 - `BonsaiTree` has no explicit lock or other synchronization around `_nodes`, node fields, `attend()`, `decay_pass()` or `snapshot()`. `snapshot()` first obtains a list of node references, then reads their fields and computes aggregate values.
-- The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. The inspected tests do not characterize concurrent `attend()`/`decay_pass()` mutation against `snapshot()`.
+- A further untested read-modify-write candidate exists between `decay_pass()` and `attend()`: decay reads `focus_num`/`texture_num` and later assigns the decayed values, while attendance increments those same fields. If attendance completes between the decay read and write, the stale decay assignment could overwrite the newer increment. This remains source-derived, not yet reproduced.
+- The shared `Membrane` has a parallel ownership issue: pipeline `step_D()` reads `aperture`, `step_F()` calls `add_to_accumulator()`, the aperture worker calls `recalc_aperture()`, and the accumulator worker calls `decay_accumulator()`/`flush_accumulator()`. There is no explicit lock around `_aperture`, `_accumulator` or `_total_weight`. Both candidate interleavings are now reproduced by PR #466: (a) decay captures its iteration view, a concurrent pipeline append completes, then decay replaces the list/total from the earlier view and drops the accepted entry; (b) flush copies the list, a concurrent append completes, then flush resets the accumulator and total without returning that entry. These are test-reproduced lost-update defects. The runtime methods remain unchanged.
+- There is a narrower potential race inside one A–F pipeline pass: `step_E()` calls `tree.get(branch_id)` and reads the node's texture; `step_F()` later calls `tree.attend(branch_id, mag)`. `attend()` returns `None` if the node has been pruned in between, but `step_F()` currently ignores that return and still adds to the membrane accumulator, logs an F-step event and increments its hit count. If a consolidation prune overlaps a newly arriving event, this could record an F-step without a corresponding Bonsai update. No such overlap has been reproduced, and the intended meaning of an F-step record (attempted attendance versus successful tree mutation) must be established before treating this as a defect.
+- `prune_pass()` has a second check-to-delete window: it reads a node's low `focus_num`, increments `prune_counter`, and if the hold threshold is met deletes the branch. PR #466 deterministically reproduced the interleaving: pause immediately before dictionary deletion, let `attend()` complete and return the node (raising focus and resetting `prune_counter`), then resume deletion. The branch is still removed because the prune path does not re-check either value. This is a test-reproduced lost update.
+- The current `tests/test_dynamic.py` covers sequential attention propagation, decay, branch selection, and Dynamic worker startup/shutdown. Merged PR #466 adds `tests/test_dynamic_concurrency_characterization.py`, which deterministically reproduces prune-after-attend and the two Membrane append-loss races. It does not yet characterize concurrent `decay_pass()`/`attend()`, snapshot consistency, or the E/F event-semantic boundary.
 
 ### What this does and does not establish
 
-This is a source-derived concurrency/consistency question, not a reproduced defect. Concurrent updates could make a status read reflect values from slightly different moments, and competing read-modify-write updates deserve examination. No data corruption, lost focus increment, exception or incorrect Fountain decision has been observed from this review. A short best-effort status read may be entirely adequate for the current consumers; the code does not state a formal snapshot-consistency contract.
+Three concrete lost-update interleavings are now reproduced by test-only PR #466: prune-after-successful-attend, Membrane decay dropping a concurrent append, and Membrane flush dropping a concurrent append. Exact-head workflow 46229804041 passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests; the sandbox probe and baseline checker passed. The broader snapshot-consistency question remains source-derived and unproven: concurrent updates could make a status read reflect values from slightly different moments, and readiness/prompt use separate status reads. No claim is made that snapshot inconsistency has itself caused an incorrect Fountain decision.
 
 ### Next research step — do not add a lock yet
 
-1. Establish which consumers require a coherent multi-field snapshot and which only need a best-effort ranking signal.
-2. Check whether focus/texture invariants are relied on across fields, or whether the branch list's focus values are sufficient for Fountain's current selection use.
-3. If coherent snapshots are required, design a deterministic interleaving probe before choosing a lock, immutable-copy or ownership-serialization approach. Include the write path, snapshot path, Dynamic cadence and Fountain read cost.
-4. If eventual/best-effort consistency is the intended contract, document it and test the required weaker invariants rather than introducing synchronization for appearance.
+1. Preserve PR #466's three expected-failure characterization tests as active detectors; do not turn them into accepted behaviour or suppress their xfail reasons.
+2. Draft PR #467 adds the next deterministic `decay_pass()`-versus-`attend()` probe. It pauses the decay multiplication after the old focus value is read, allows attendance to complete, then resumes the stale write. Head `784c896334b40c89ecb715e21b944c463d584ee5`; exact-head workflow `46230370327` is queued. This remains an unvalidated source-derived candidate until CI reports; do not call it a fourth reproduced defect yet.
+3. Characterize the prune-between-E-and-F boundary: `attend()` returns `None` if the branch has already been pruned, while `step_F()` currently ignores that result and still records an F-step. Establish whether F-step means attempted or successful attendance.
+4. Establish which consumers require a coherent multi-field snapshot and which only need a best-effort ranking signal across both BonsaiTree and Membrane.
+5. If coherent snapshots are required, design deterministic snapshot/read probes before choosing locks, immutable copies or ownership serialization. Include the write path, snapshot path, Dynamic cadence and Fountain read cost.
+6. If eventual/best-effort consistency is the intended contract, document it and test the required weaker invariants rather than introducing synchronization for appearance.
 
 Do not interpret the absence of a lock as permission to add one. This is a research obligation discovered by tracing the actual shared object across worker owners and downstream consumers.
 
 **Boundaries:** no runtime code, thread model, feature flag, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 or host state changed.
+
+
+---
+
+## 74. Current chat sentence-to-tool path and the operation-authority gap (29 November 2026)
+
+**Source snapshot:** main at `3dc434439de7423db639b22d547bc103353c29c5` (PR #466 added concurrency tests only). Paths inspected: `gui/server.py`, `theory_x/stage_capability/tool_caller.py`, `theory_x/stage_capability/tools.py`, `tests/test_tools.py`, `tests/test_gui.py`, and `theory_x/stage_gate/coherence_gate.py`.
+
+### The existing live source path
+
+1. `create_default_state(with_tools=True)` is the default; it instantiates `ToolRegistry` and `ToolCaller` when tools are enabled.
+2. The public `POST /api/chat` route receives the human sentence. After the chat context is assembled, the route calls `ToolCaller.should_use_tool(prompt)`.
+3. If a supported pattern matches, `build_tool_kwargs()` creates the tool-specific arguments and the route calls `ToolRegistry.execute()` directly, without a separate user-confirmation or action-approval step.
+4. On success, `build_tool_prompt()` formats the result and appends it to `belief_text`; the later voice prompt includes that context. The route also records tool-execution and prompt-injection trace events when the trace overlay is enabled.
+5. `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` exercises this route with `calculate 15 * 37`, checks `tool_used == "python_exec"`, and verifies `Result: 555` appears in the captured voice request. `tests/test_tools.py` covers the selector, registry and rejection boundaries.
+
+This is a real sentence-triggered capability path through a GUI route into a tool result and then into the model's response context. It is stronger than a disconnected helper function. It is still a narrow, heuristic selector, not a general sentence compiler. The separate chat-faculty path is documented in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`: those faculties contribute prompt/interpretation blocks. In the inspected source order, ToolCaller receives the raw user `prompt`, not the faculty-block outputs. The cognitive interpretation path and capability-selection path therefore converge in the final voice prompt, but are not yet joined through a shared structured operation representation.
+
+### What the current capabilities actually do
+
+- `python_exec` is a historical tool name, not arbitrary Python execution. The sentence extractor accepts a narrow numeric expression after recognised prefixes, enforces character and AST-node limits, and emits an explicit arithmetic expression. The registry interprets an AST allowlist in-process; it does not use `exec`, `eval`, `compile` or a subprocess. Natural-language input is not a fallback source-code argument.
+- `beliefs_query` performs a bounded retrieval from NEX's own belief store; it does not mutate beliefs.
+- `web_fetch` requires an explicit URL or supported CoinGecko symbol/price pattern. The registry restricts HTTP(S), rejects embedded credentials and unapproved domains, disables redirects, applies a timeout and limits fetched text. This is retrieval, not a general web search or an arbitrary network-action interface.
+- The selector uses explicit regular-expression/prefix patterns. It does not consume the existing Mind Aspect outputs or a typed Sentence Code representation in this call path. The map's source of truth is `mind_map/MIND_MAP.yaml`; its `.mmd`/SVG outputs are generated. Its `meta.constraint` states that the map is descriptive only, and `tests/test_mind_map_policy.py` enforces both that constraint and the prohibition on runtime imports/loads of the map. This is a repository-level guard for the interpretation/action-authority separation.
+
+### Boundaries that must not be conflated
+
+- The chat route performs the supported tool call automatically when a heuristic matches. That is currently bounded to arithmetic and retrieval capabilities; it is not evidence that arbitrary actions are safe to auto-execute. `create_app()` also places `api_chat` in the `_PUBLIC_MUTATIONS` allowlist, so the route does not require an admin session at the application auth gate. Current tools are calculation/read/retrieval only; do not attach state-changing capabilities to this public route without a separately designed authentication, approval and authorization boundary. Network exposure of the running host was not inspected.
+- There is no general typed operation envelope with a stable operation ID, schema/version, provenance chain, preconditions, side-effect class, idempotency contract or result-verification contract.
+- No separate approval authority is consulted by this tool path. The Stage Gate's `ThoughtPacket` ACCEPT/REJECT/HOLD/RESHAPE logic governs thought/substrate handling; it is not a capability or action-approval gate. Its documented fail-open ACCEPT-on-error behaviour makes it especially inappropriate to repurpose as an execution authorization boundary.
+- The current tool result reports success/failure and is injected into the next voice prompt. That is not independent verification that a real-world state change occurred; the current tools are calculation/read operations rather than general state-changing commands.
+- The RDO objective/extrapolator path is a separate development-work intake and decomposition system. It is not called by this chat route and must not be treated as the runtime Sentence Code executor. The Sentience 5.5 execution sketches are also not a ready executor to transplant: `Action_Execution_Node._perform_action()` returns a random simulated result; `Behavior_Execution_Node._apply_action()` stores an action record marked `executed` but does not call an actuator; `Interaction_Interface_Node` emits canned response frames. These are architectural sketches, not verified machine execution.
+- The Tibetan mind map remains descriptive. It does not gate, score, block or veto capability use.
+
+### What this means for the target
+
+There is already a small, hardened bridge from a human sentence to a selected capability and bounded arguments, followed by result-to-response-context injection. That is a useful foundation for the broader goal, not the goal itself. The current code does not demonstrate the full sequence: human sentence → Mind Aspect interpretation → existing Sentence Code → typed operation → capability validation → explicit approval where required → execution → independent verification → grounded natural-language report.
+
+### Next bounded research step — representation before expansion
+
+1. Inspect the existing Sentence Code/Mind Aspect source and authority documents directly; do not recreate or rename them from assumptions. The mind map is already present and policy-guarded; identify the actual cognitive interpretation outputs separately from the descriptive map.
+2. Map the existing interpretation outputs and Sentence Code representation to the existing ToolCaller/ToolRegistry interface and identify the exact representation mismatch.
+3. Specify a versioned, typed operation envelope that can represent intent, arguments, provenance, preconditions, side-effect class and verification requirements without granting authority by itself.
+4. Keep interpretation, operation representation, capability validation, approval, execution and verification as separate interfaces. A Mind Aspect or map position must never become an action veto.
+5. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
+
+**Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
