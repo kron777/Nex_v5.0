@@ -475,3 +475,11 @@ INDEX §93 and portable manual supplement 19 contain the source trace.
 - Draft PR #483 characterizes this with real recorder, decay and prompt components in a temporary fixture; latest head `3cafcd2f7914b7b163b35f66dd55591b7edc7a83`, CI pending.
 
 No expiry or lifecycle change selected. Preserve Phase 0/Gate 0.
+
+
+## Clean downtime marker persistence failure — 29 November 2026
+
+Research: `research/NEX_DOWNTIME_MARKER_CONSUMPTION_WRITE_FAILURE_2026-11-29.md`.
+INDEX §94 and portable manual supplement 20 record the boundary.
+
+`record_boot()` reads and then unlinks/fsyncs the clean shutdown marker before it attempts the `self_downtime` belief INSERT. If the beliefs Writer fails, the marker is not restored; no belief is written. A later boot without a new marker uses the state-snapshot mtime as the unclean fallback, which may be older than the exact clean timestamp. This is a file/SQLite two-resource workflow; no atomic transaction spans both. The current fail-safe behavior keeps boot alive. Draft PR #484 characterizes the path; latest head `4c0e1f826657db0783b8fc110f655bde4c72e65e`, CI pending. No fix selected.
