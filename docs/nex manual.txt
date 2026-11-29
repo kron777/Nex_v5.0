@@ -1863,11 +1863,15 @@ PR #486 adds two deterministic fixtures around the real A-F pipeline:
    after replay, then the orderly second run saves cursor 49. Reader/Writer
    are test doubles; the real pipeline, tree and Membrane are used.
 
-2. A Writer failure is injected into the real pipeline's first
-   pipeline_events write. run_pipeline() catches the exception and returns
-   0. _sense_poll_loop() ignores that return value, advances last_id and
-   saves cursor 1 on orderly shutdown. A restarted worker queries id > 1
-   and does not retry the failed row.
+2. B/D/E event writes are allowed to succeed, then the F event Writer
+   is made to fail after tree.attend() has changed Bonsai focus and
+   membrane.add_to_accumulator() has appended the event. run_pipeline()
+   catches the F-write exception and returns 0; the post-F hook is never
+   called. _sense_poll_loop() ignores that return value, advances last_id
+   and saves cursor 1 on orderly shutdown. A restarted worker queries
+   id > 1 and does not retry the row or re-apply the partial effects. The
+   fixture asserts the three successful B/D/E writes, one failed F write,
+   Bonsai/Membrane mutation and absent callback.
 
 Current delivery semantics are therefore mixed:
 - abrupt exit before a successful checkpoint can replay already-processed
