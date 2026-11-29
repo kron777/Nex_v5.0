@@ -3354,3 +3354,10 @@ PR #491 adds a real-route test that calls the real `ToolCaller` and `ToolRegistr
 Exact-head workflow `46298845968` on test-code commit `7143aa69aea7237771dbe37dc8f04196bef1499a` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The test-only source change adds no runtime, prompt, trace-schema, allowlist or policy change.
 
 This completes the third of the three ranked Phase 0 probes (PR #494 surprise coupling; PR #497 gap-gate text count; PR #491 web-fetch source identity). The related design decisions remain open. The Sentence-to-machine progress bar remains **20% (1/5)** because the canonical Sentence Code and the complete typed-operation/approval/execution/verification path remain unlocated/unestablished. See manual Supplement 54 and PR #491.
+
+
+## §130 — Superseded search conclusions and evidence hygiene (29 November 2026)
+
+A supporting research note retained an initial incomplete “no production caller” statement for `commitments.scan()` before its later correction. The first statement is now explicitly labelled superseded, and the follow-up call-chain trace is identified as current. Current evidence: `run.py` starts `SelfPredictionLoop` under `NEX5_SELF_PRED=1`; `SelfPredictionLoop.tick()` calls `commitments.scan()` under `commitments.enabled()`; tracked `nex_keepalive.sh` sets both flags. This establishes source reachability and launcher arming, not live host activation. The parser remains limited to NEX-authored `role == "nex"` statements, not user Sentence Code.
+
+Method rule: when a stronger trace supersedes a negative search, label the old claim as superseded where it appears, explain the omission, and scan the manual/index/handoff/supporting notes for stale formulations. Keep source reachability, launcher arming and live host observation distinct. No runtime or governance change. See manual Supplement 55 and `research/NEX_THOUGHT_PACKET_AND_COMMITMENT_NEAR_MATCHES_2026-11-29.md`.
