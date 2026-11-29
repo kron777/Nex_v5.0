@@ -3039,3 +3039,21 @@ Draft PR #486 adds a deterministic fixture with three fixed Tier-7 candidates an
 Existing World Model tests independently establish that three real Tier-7 corroboration calls can promote a belief to Tier 6. In combination, this shows a conditional possibility: repeated unchanged scheduled cluster passes could contribute multiple counter increments to a belief without a new sensory row entering the cluster. Whether the semantic re-clustering of persistent members is itself intended as renewed convergence, or whether only genuinely new independent cases should count, remains UNKNOWN.
 
 **Disposition:** evidence-contract ambiguity, not yet a defect verdict. The tracked keepalive launcher sets `NEX5_WORLD_CONSOLIDATE=1` (§102), but current live-process activation and stable-cluster frequency remain UNKNOWN. Do not add a cursor, watermark, deduplication, counter reset or activation change without locating the governing contract. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §104 — Promotion threshold counters diverge from the older root specification from the initial Stage-4 milestone (29 November 2026)
+
+**Historical snapshot:** commit `aa0e4d5680c4ffa44a8793aad6c416d367b91d16` (23 April 2026), Phase 4 implementation. Full source comparison: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §9.
+
+At that same historical revision:
+- root `SPECIFICATION.md` says promotion is phenomenon-triggered, not threshold-counter-based, and describes repeated corroboration as a belief continuing to match reality across many cases;
+- the initial `theory_x/stage3_world_model/promotion.py` already used a `corroboration_count` and tier thresholds of 3/5/8/12/20;
+- the Phase-4 commit message itself reports those thresholds.
+
+This is a contemporaneous design/runtime divergence, present at the first World Model implementation milestone, not a recent code regression.
+
+**Authority qualification:** the current INDEX authority section explicitly says not to substitute the older root `SPECIFICATION.md` for the current user-approved Master Roadmap or the frozen consolidated S-01–S-25 register. The separate user-authored Development Proposal V2.1 and its approval record remain NOT LOCATED in the reviewed repository/library materials. Do not reconstruct or infer their contents from the older specification, this manual or runtime behaviour.
+
+**Disposition:** historical mismatch and unresolved authority dependency, not a defect verdict. The current counter thresholds are established runtime truth but not proof of current approved intent. Preserve UNKNOWN; do not replace counter semantics with event-flag semantics or amend the frozen register. No runtime, schema, flags, host state, Master Roadmap, Gate 0 or Phase 1 authority changed.
