@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `${main}`  
+**Evidence snapshot:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
@@ -299,7 +299,7 @@ Every `warrant_validate` verdict from before PR #271 was computed on history-fre
 
 - PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. Exact-head workflow `46228917398` passed 3,078 tests, 7 skipped and 86 subtests. Its isolated full-generation fixture verifies that a selected Bonsai branch is persisted in Fountain events and momentum, then carried into the next self-narrative prompt. This is fixture-level continuity, not live host activation, model uptake or beneficial behaviour.
 - PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Exact-head workflow `46229804041` passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests; sandbox and baseline checks passed. The three xfails reproduce Bonsai prune-after-attend and Membrane decay/flush dropping concurrent appends. These are now confirmed test-reproduced lost-update defects. Runtime source was not changed.
-- PR #467 is a draft test-only probe for a fourth possible race: Bonsai `decay_pass()` overwriting a concurrent `attend()`. Head `784c896334b40c89ecb715e21b944c463d584ee5`; workflow `46230370327` is queued. Do not count this as reproduced until exact-head CI completes.
+- PR #467 is a draft test-only probe for a fourth possible race: Bonsai `decay_pass()` overwriting a concurrent `attend()`. Head `784c896334b40c89ecb715e21b944c463d584ee5`; workflow `46230370327` is in progress. Do not count this as reproduced until exact-head CI completes.
 - Still unverified: prune between pipeline E and F (and whether an F record means attempted or successful attendance); coherent snapshot requirements for DynamicState/Fountain; concurrent decay/attendance beyond PR #467's pending probe.
 - Do not add locks or change worker ownership solely because the source currently lacks synchronization. Establish the required consistency contract, all shared readers/writers, lock ordering, cadence and downstream costs first.
 
