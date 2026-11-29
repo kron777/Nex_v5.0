@@ -3003,3 +3003,29 @@ The dedicated HOT observer row demonstrates the difference: it is appended to `c
 A separate nuance: `ProvenanceErosion.record_use()` increments `use_count` but `_erosion_check()` advances erosion stage based on `reinforce_count`, not `use_count`. Thus the use counter does not itself advance the erosion stage; its known downstream scoring consumer is DriveEmergence.
 
 **G-105 — OPEN / evidence-semantics contract.** Decide and name whether `use_count` intentionally means selected/retrieved, actually rendered into prompt, or consumed by a model call. Current source implements selection counting. Do not silently reinterpret historical counters as prompt exposure. If exposure is required, it needs a separate event/measurement or a precisely defined post-render increment, subject to the event-store constraints and authority; do not add a second store. Tests cover raw counter increment and DriveEmergence scoring separately, but no cross-test asserts candidate-selected versus prompt-rendered semantics. No code/test changes. Phase 0/Gate 0 unchanged.
+
+## 100. Predictive drive feedback and empty-window surprise amplification (29 November 2026)
+
+### DriveEmergence → prediction → surprise → next-fire consumers
+
+run.py passes the same DriveEmergence instance to PredictiveSubstrate. PredictiveSubstrate's `_predict_internal()` computes a centroid from recent belief embeddings (weight 0.6), open-problem embeddings (0.3) and the current drive topic embedding (0.1), normalises it, chooses the nearest belief as representative content, and writes an `internal_belief` prediction. Its lifecycle waits one 300-second interval before the first tick and then verifies prior predictions before writing the next.
+
+`_verify_one()` compares the frozen centroid against beliefs created in the prediction window; the nearest distance becomes `surprise_score`. It writes `surprise_events` and updates the prediction row. Global Workspace's `arbitrate()` is enabled in Fountain source unless `NEX5_GLOBAL_WORKSPACE` is set away from `1`; it selects a surprise event from the last 60 seconds when score >0.3, weights it at 1.0 and may prepend it as the focus frame. The query does not filter prediction_type.
+
+The same surprise score also feeds Fountain crystallization: with `NEX5_SURPRISE_WEIGHT` unset/default `1`, `FountainCrystallizer` calls `confidence_for_fire()`. That helper selects the latest surprise event in the last 60 seconds without checking `actual_content`, prediction_type or surprise_flag, and maps score 1.0 to confidence 0.92 (0.70 + 0.22). The crystallizer uses that confidence for the newly deposited Tier-6 belief.
+
+Thus the source-level feedback path is: DriveEmergence topic → internal prediction centroid → later surprise score → (A) Global Workspace focus framing and (B) confidence assigned to the next crystallized Tier-6 belief. This is a real conditional feedback path in source. It does not establish that the exact same generated fire is changed by the prediction, or how frequently the temporal windows overlap on the host.
+
+### Empty prediction window — G-106
+
+`PredictiveSubstrate._verify_one()` explicitly sets `surprise_score=1.0` and `actual_content=None` when no belief/sense/user-message observations exist in the prediction window. The derived flags are therefore `surprise_flag=1` and `big_surprise=1`.
+
+Global Workspace's `_surprise_candidate()` selects the newest event in the last 60 seconds with score >0.3. Its `NEX5_GW_SURPRISE_NONEMPTY` guard excludes NULL actual_content and near-1.0 empty scores only when the flag equals `1`; source comment and flag registry establish default OFF. `_W_SURPRISE=1.00`, exceeding normal momentum (0.55), bonsai (0.50), drive (0.45) and stakes (0.90) salience. The empty event can therefore win the default workspace competition and be rendered as “something surprised you” with an empty quote. `tests/test_gw_surprise_nonempty.py` explicitly verifies that the empty row wins when the flag is off and is skipped when on.
+
+The confidence consumer is more permissive: `confidence_for_fire()` does not exclude NULL actual_content, so an empty-window score of 1.0 can produce the maximum 0.92 confidence for a subsequently crystallized Tier-6 belief while the surprise-weight flag is enabled (source default `"1").
+
+By contrast, `theory_x/life/surprise_loop.py::surprise_tick()` requires non-empty actual and predicted content before promoting a surprise into a belief. No `surprise_loop` reference/startup call was found in `run.py`; it is therefore not established as part of the current main boot graph. These three consumers have different eligibility semantics: GWT admits empty by default, confidence weighting admits empty, and the promotion helper rejects empty.
+
+**G-106 — OPEN / evidence contract and default-gate mismatch.** Decide whether no-observation windows should count as expectation violations, whether they should affect belief confidence, and whether GWT may present them as meaningful surprises. Do not simply reuse one global filter: each consumer's intended population may differ, but it must be explicit and tested. Preserve the distinction between no evidence / no event and observed-but-unexpected evidence. No fix or flag change made; Phase 0/Gate 0 unchanged.
+
+**Evidence boundary:** source + focused test code inspected at main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; tests not executed. The existing GW test verifies candidate helper behaviour, not end-to-end timing or host impact. Current environment flags, running loops and database event distribution remain UNKNOWN.
