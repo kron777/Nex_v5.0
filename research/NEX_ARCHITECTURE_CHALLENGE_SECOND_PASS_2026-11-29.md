@@ -81,7 +81,7 @@ All pass locally. All run on isolated temporary databases through real productio
 |---|---|---|---|---|
 | 1 | **Surprise coupling is temporal, not topical.** Every new Fountain belief's confidence is set from the latest prediction error in the last 60 s, whatever its topic or flag. | Launcher-armed and on by default. It touches every crystallized belief and feeds retrieval directly. Two consumers of the same table disagree on eligibility. Cheap to test. | Insert a surprise row about topic X; crystallize an unrelated thought about Y through the real crystallizer. If the stored confidence is boosted, the coupling is topic-blind. | Phase 0 test. Any filter or contract change waits for Gate 0. |
 | 2 | **The gap gate counts `"- [Tier"` in rendered text.** | A behaviour gate (the LLM-bypass "honest don't-know") depends on formatter string shape and on whatever else is appended to `belief_text`. It overlaps #459 (tool result vs gap gate) but not on the string-parsing question. | Append a non-belief block that contains `- [Tier` (for example a ProblemMemory observation) under a thin retrieval. If the gate's count rises, the decision is driven by text shape. | Phase 0 test |
-| 3 | **Tool failure and result are invisible to the durable record (E5); the web source is unattributed (E4).** | The boundary any future operation contract must cross; partly characterized (#474, this PR). | Two different `web_fetch` URLs returning the same body. Durable store and prompt can't tell them apart. | Phase 0 test; any contract waits for Gate 0 |
+| 3 | **Tool failure and result are invisible to the durable record (E5); the web source is unattributed (E4).** | The boundary any future operation contract must cross; partly characterized (#474, this PR). | Two distinct allowed `web_fetch` URLs return the same body. Compare the raw user-message rows, the model-facing tool-result block, and the durable tool events separately. The raw user rows retain their different URLs; the tool-result block and `tool_execution` / `tool_prompt_injected` metadata are identical and contain no source URL. This proves there is no explicit source-to-result binding, not that the original URL is completely erased. | Phase 0 test; any contract waits for Gate 0 |
 
 **Single best next bounded action:** the rank-1 test, a real crystallizer with an unrelated-topic surprise row, temporary DBs and a mutation check. It is test-only, deterministic and Phase 0. The authority check passes: no runtime change, and it extends this PR's surprise characterization.
 
@@ -114,3 +114,28 @@ These are proposals. Do not edit the actively edited manual branch until its own
 - the Sentence Code owner pointer;
 - `Lex_v1.0` access;
 - live host observation, which Phase 0 doesn't authorise.
+
+
+## 6. Follow-up execution record — ranked Phase 0 probes (29 November 2026)
+
+All three high-leverage unknowns from §5 now have exact-head test evidence. They remain characterization only; no runtime contract has been changed.
+
+| Rank | Probe | Exact head / workflow | Result | Interpretation |
+|---|---|---|---|---|
+| 1 | Surprise → belief coupling through the real producer and consumer (PR #494) | `efb20378d7f40ac95899f6761e3e6160b6df2c71` / `46296302237` | 3,084 passed, 7 skipped, 5 xfailed, 86 subtests | The fifth test calls real `PredictiveSubstrate._verify()` on controlled prediction/sense fixtures, persists the producer-written event, then passes that same event to the real `FountainCrystallizer`. Topic-blind weighting is confirmed; intended policy remains UNKNOWN. |
+| 2 | Gap gate counts a ProblemMemory tier marker (PR #497) | `7170f3c864d2b08b1f2be5c49b7887cbbf2d3f55` / `46297574738` | 3,082 passed, 7 skipped, 5 xfailed, 86 subtests | With exactly one actual retrieved belief, a non-belief observation beginning `[Tier 6 | 0.99]` is formatted as `- [Tier ...]` and satisfies the literal text count. The intended unit (belief rows vs evidence blocks) remains a design decision. |
+| 3 | Two web sources with identical body (this PR's `test_distinct_web_sources_with_same_body_have_no_tool_result_source_link`) | `7143aa69aea7237771dbe37dc8f04196bef1499a` / `46298845968` | 3,091 passed, 7 skipped, 5 xfailed, 86 subtests | Raw user rows retain the distinct URLs. The tool-result block and durable execution/injection metadata do not bind the URL to the result. The original sentence is preserved separately; explicit source-result provenance is missing. |
+
+All three workflows passed the disposable sandbox and full baseline. The mind-map validator reports 30 nodes, 0 unverified, 12 dark and 2 blocked on the latest PR #491 run; existing warnings remain. The source identity test mocks only the HTTP opener and uses the real chat route, ToolCaller and ToolRegistry. No runtime, prompt, trace schema, allowlist, threshold, host state or action-authority change was made.
+
+### Decisions still reserved
+
+1. Is the 60-second latest-row surprise weighting intentionally topic/type/flag-blind?
+2. Should `CHAT_GAP_MIN_BELIEFS` count belief records or all rendered evidence blocks?
+3. Should a future tool-result contract persist a source/argument digest and bind it to a result digest, with explicit untrusted-content classification?
+
+These are policy/design decisions, not automatic fixes. Phase 0/Gate 0 remains in force.
+
+### Sentence Code remains the hard integration blocker
+
+The canonical owner-authored Sentence Code remains NOT LOCATED across the bounded NEX/Sentience/research sources. Do not reconstruct it. The missing owner pointer remains the repository/path or archive name, ideally with one example human sentence and its corresponding code. The Sentence-to-machine progress bar remains 20% (1/5); the three supporting probes do not complete the canonical artifact, typed-operation, approval/execution/verification or end-to-end milestones.
