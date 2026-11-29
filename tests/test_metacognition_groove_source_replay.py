@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -98,8 +99,24 @@ class TestMetacognitionGrooveSourceReplay(unittest.TestCase):
             metacognition_text,
             "Self-observation: I notice repeated patterns in my recent thinking.",
         )
-        narrative_text = self.narrative.format_for_prompt()
-        self.assertEqual(narrative_text.count("same repeated phrase"), 2)
+        unfiltered_narrative_text = self.narrative.format_for_prompt()
+        self.assertEqual(unfiltered_narrative_text.count("same repeated phrase"), 2)
+
+        # Mirror gui/server.py: current_topic is the raw prompt[:100], and
+        # SelfNarrative filters by literal substring rather than semantic match.
+        route_negative = self.narrative.format_for_prompt(
+            SimpleNamespace(current_topic="What happened this week?")
+        )
+        self.assertEqual(route_negative, "")
+
+        route_positive = self.narrative.format_for_prompt(
+            SimpleNamespace(
+                current_topic=(
+                    "I noticed I am repeatedly returning to same repeated phrase"
+                )
+            )
+        )
+        self.assertEqual(route_positive.count("same repeated phrase"), 2)
 
 
 if __name__ == "__main__":
