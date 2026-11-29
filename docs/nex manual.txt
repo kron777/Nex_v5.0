@@ -3093,3 +3093,35 @@ See `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`. Phase 0 / Ga
 
 
 **Membrane cross-check:** the real QueryRouter does not alter this default. Its OUTSIDE path returns `register_hint=None`; its INSIDE path returns `register_hint="philosophical"`. `api_chat()` applies a route hint only when the user did not explicitly select a register. Both sides therefore preserve the initial Philosophical fallback; AUTO is not being classified into Conversational or Analytical by the Membrane. The new PR #497 test exercises the real OUTSIDE route; the INSIDE return value is source-inspected and is also Philosophical. See the added cross-check in the research audit.
+
+---
+
+## Supplement 57 — Bounded arithmetic sentence-to-operation path (29 November 2026)
+
+NEX already has one narrow, source-reachable sentence-to-capability route. This is a positive control, not the missing general Sentence Code.
+
+### Actual path
+
+A user enters "calculate 15 * 37" through the real chat API. The API-side ToolCaller regex recognises the explicit arithmetic prefix, extracts the bounded numeric expression, checks the permitted character set and parses an AST with a node budget. It turns the sentence into the string-valued argument {"code": "print(15 * 37)"}. The real ToolRegistry interprets only its restricted numeric AST vocabulary (not arbitrary Python); the result is 555. The result is wrapped into a tool-result prompt block and reaches the real chat model request. The assistant row records tool_used="python_exec" on this normal successful path.
+
+This is not only an isolated helper: gui.server.main() calls build_state() with defaults, build_state(with_tools=True) constructs ToolRegistry and ToolCaller, and the real api_chat() handler invokes them before building the final VoiceRequest. Source reachability is established; live-host activation remains UNKNOWN.
+
+Exact-head PR #500 at bed818966091c1b336750de6546b7816962ef0cd, workflow 46301998078: **3,093 passed, 7 skipped, 5 xfailed, 86 subtests passed**; disposable sandbox passed; full baseline OK.
+
+### What is still missing
+
+The selector is regex/prefix-driven and the argument is a string-valued code field, not a durable typed intent/operation object with an identity. The model does not generate a structured tool call here. The API selects and executes the capability before the model receives the result. The current package exposes only three bounded capabilities: web_fetch, restricted arithmetic python_exec, and read-only beliefs_query.
+
+An ambiguous-input probe illustrates the distinction between syntax and intent. "what is 29/11/2026?" is not selected because the selector's alternative is what is followed by a single digit and a word boundary, which requires a one-digit number. "what is 2/11/2026?" does match and is interpreted as sequential division. This is not a policy-defect verdict; it shows that an AST allowlist constrains the expression after selection but does not determine whether a human intended a date or arithmetic.
+
+Existing unit tests also reject arbitrary imports, __import__, file access, assignments/loops, excessive exponents and natural-language input passed directly as code. This establishes a bounded execution language, not a general sentence compiler or approval system.
+
+### Execution, delivery and attribution are separate
+
+The existing PR #459 route test demonstrates that a successful arithmetic operation can execute before the graph-gap gate and still be suppressed on a Technical-register turn with too few belief matches. The registry returns 391, but the route then persists the refusal with tool_used=NULL, returns tool_used=null, and never calls the VoiceClient. The INFO tool log is excluded from the WARNING+ rotating disk sink; the optional influence trace is default-off. Thus ordinary chat attribution may not record that successful execution on this early-return path.
+
+By contrast, the default no-register route selects Philosophical and is exempt from the gap gate, so a pure calculation result can reach the model prompt. The combined tests demonstrate an execution/delivery/attribution split; they do not decide whether a successful capability result should count as sufficient evidence for the reply.
+
+**Disposition:** this is a real narrow sentence-to-capability bridge, but it does not supply the canonical Sentence Code, a general typed operation model, independent approval authority, external-world execution or verification. Do not build a replacement schema or weaken the graph gate on this evidence. Preserve separate contracts for original sentence, interpreted intent, typed operation, capability validation, approval (where warranted), execution, result provenance and independent verification.
+
+See research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains **20% (1 of 5)**; canonical Sentence Code remains NOT LOCATED. Phase 0 / Gate 0 only.
