@@ -20,9 +20,9 @@ The insert does not set `last_referenced_at`, so the schema default is NULL, and
 
 The tracked `nex_keepalive.sh` launcher sets `NEX5_TIER_CLIMB=1`. The active WorldModel starts an hourly decay worker. `BeliefPromoter.decay_pass()` ages unlocked beliefs with `COALESCE(last_referenced_at, created_at)`:
 - Tier 6 uses the 30-day idle window when Tier Climb is ON;
-- Tier 7 uses the ordinary 48-hour idle window.
+- Tier 7 uses the ordinary 48-hour idle window. Both cutoffs use the same `created_at` value; demotion does not reset the clock. Once the row exceeds 30 days, it already exceeds 48 hours, so a later hourly pass can move Tier 7 to Tier 8.
 
-If a `self_downtime` row remains unreferenced, then after the relevant idle windows it can move Tier 6 → Tier 7 → Tier 8 across separate decay passes. This is conditional on no intervening reference/other lifecycle change; no live host row was inspected.
+If a `self_downtime` row remains unreferenced, it can move Tier 6 → Tier 7 after 30 days and then Tier 7 → Tier 8 on the next eligible hourly pass. The Tier-7 48-hour predicate still measures from the original `created_at`; it does not start a new 48-hour clock at demotion. This is conditional on no intervening reference/other lifecycle change; no live host row was inspected.
 
 ## 3. Fountain consumer is a direct source lookup
 
