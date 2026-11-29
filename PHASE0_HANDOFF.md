@@ -597,3 +597,16 @@ INDEX §104 and portable NEX manual supplement 30 contain the source comparison.
 At the original Phase-4 implementation commit on 23 April 2026, root `SPECIFICATION.md` said promotion was phenomenon-triggered, not threshold-counter-based, while the same commit's initial `promotion.py` already stored `corroboration_count` and implemented 3/5/8/12/20 tier thresholds. The implementation commit message itself reports those thresholds. This was a contemporaneous divergence, not a recent regression.
 
 Current authority guidance says the older root `SPECIFICATION.md` is not the governing Master Roadmap or frozen S-01–S-25 register. The separate user-authored Development Proposal V2.1 and approval record remain NOT LOCATED. Do not reconstruct or infer them. Runtime counter behavior is established; whether it matches current approved intent remains UNKNOWN. No threshold/counter/event-flag change is authorized by this finding.
+
+## Corroboration counter provenance/attribution boundary — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §10.
+INDEX §105 and portable NEX manual supplement 31 record the finding.
+
+- beliefs schema stores a scalar `corroboration_count`, `last_referenced_at` and promotion_log.
+- Non-promoting calls update only count/timestamp. A promotion log entry records only event, from-tier, to-tier and timestamp.
+- The promoter API receives only belief_id; it does not receive or persist the caller/pathway, source, branch, sense-event ID, WorldConsolidator pass ID or case identity.
+- Stage-2 pipeline_events remain separate; the F event's ID/source is not passed into the belief counter update. WorldConsolidator calls also have no source-event ID.
+- Latest PR #486 in-memory SQLite test uses the real BeliefPromoter and asserts that promotion_log has only the generic four-field event. No production history was inspected or changed.
+
+The persisted record cannot retrospectively explain which evidence pathway contributed to the counter. This is an observability/provenance limitation, not a defect verdict; scalar aggregation may be intentional. Do not add an attribution table/fields or event IDs without authority. Determine approved meaning of a distinct corroborating case; if not located, preserve UNKNOWN.
