@@ -1561,3 +1561,49 @@ Do not change Step F, add an attendance-success schema field, add locks,
 change worker topology, implement flush feedback or create another event
 store from this finding. Resolve the semantic contract first. Phase 0 /
 Gate 0 only; Phase 1 remains unauthorized.
+
+======================================================================
+RESEARCH SUPPLEMENT 26 — 29 NOVEMBER 2026
+STAGE-3 HOOK USES PROVENANCE/BRANCH METADATA, NOT EVENT CONTENT
+======================================================================
+
+See INDEX.md §100 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md
+
+Stage-1 SenseEvent has separate stream, payload, provenance and timestamp.
+Step F logs sensation_source = provenance or stream and stores the
+explicit stream under the F-row meta. Its post-F callback receives only
+sensation_source, branch_id, magnitude and valence. It receives no raw
+payload, no separate stream, no timestamp and no attendance-success result.
+
+Ordinary adapters use provenance as a stable URL or descriptor. ArxivAI,
+for example, uses the fixed arXiv API endpoint for provenance; each
+article's title, summary, link and authors remain in the separate payload.
+PipelineHooks tokenizes source/provenance plus branch ID. It does not see
+or compare the article's text payload.
+
+The hook applies magnitude >= 0.6, then reads a bounded active-belief
+candidate set and corroborates rows whose token overlap with the event
+metadata reaches 0.7. There is no episode-level deduplication/cooldown in
+this hook.
+
+The downstream effect is load-bearing: real BeliefPromoter.corroborate()
+increments corroboration_count and refreshes last_referenced_at; at its
+source-tier thresholds it can promote a belief. Existing world-model tests
+verify Tier 7 → Tier 6 after three corroborations. Repeated qualifying
+callbacks can therefore affect belief lifecycle based on source/branch
+metadata, including a callback where Bonsai attendance returned None.
+
+PR #486's latest fixture asserts the callback's exact field set and uses a
+payload title with no overlap with the controlled synthetic belief. The
+real PipelineHooks implementation still calls a recording promoter based
+on the provenance/branch tokens. The Writer, belief Reader and promoter
+are test doubles; no production DB event or belief update is claimed.
+Exact-head CI for the latest test head was pending at this update.
+
+This may be intentional source-level corroboration, but the intended
+evidence contract and repeated-event policy remain UNKNOWN. Do not pass
+payload text, add stream fields, add deduplication/cooldowns or change
+thresholds by assumption. First inventory active adapter provenance
+values and determine whether stable metadata can repeatedly match the
+same candidate beliefs. Phase 0 / Gate 0; Phase 1 remains unauthorized.
