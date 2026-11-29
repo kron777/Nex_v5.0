@@ -713,3 +713,8 @@ PR #486 now includes a test-only probe at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d
 ## Metacognition prompt-consumer trace — 29 November 2026
 
 The earlier post-tick uncertainty is closed at source level. gui/server.py calls Metacognition.tick(), then format_for_prompt(); a non-empty cue is appended to belief_text and included in the INSIDE voice_prompt sent through VoiceClient. The formatter is empty when there is no recent unresolved event; individual detector families retain their own flags. Mechanism tests include same-tick formatting, but tests/test_gui.py has no metacognition-specific route assertion. Source-level consumption is established; exact GUI payload delivery lacks a dedicated test; model uptake and behavioural benefit remain unmeasured. Next: deterministic route-level capture test only. See INDEX §113 and portable manual supplement 39. No runtime change.
+
+
+## StateSnapshotWriter cadence — 29 November 2026
+
+The source call chain is closed: run.py constructs and passes StateSnapshotWriter to build_fountain(); the Fountain worker calls write_snapshot() after each generator.generate() attempt, including a readiness-below-threshold None result, unless shutdown is observed first. This differs from the writer docstring's “after each fire” wording. SIGTERM and atexit handlers also attempt final writes. write_snapshot() returns False on failure, but the Fountain loop ignores it. The .tmp-and-replace write protects against partial target replacement; live host write success/freshness remains UNKNOWN. Next: deterministic test of no-fire tick and failed-write return. See INDEX §114 / manual supplement 40. No runtime change.
