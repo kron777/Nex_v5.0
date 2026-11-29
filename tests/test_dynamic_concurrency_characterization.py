@@ -429,56 +429,87 @@ def test_one_sense_event_can_corroborate_same_belief_via_multiple_branches():
     assert all("event_id" not in event for event in high_callbacks)
 
 def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
-    """A repeated scheduled pass reuses the same Tier-7 cases without new input."""
+    """Unchanged scheduled clusters can repeatedly advance real belief counters."""
+    import sqlite3
     from unittest.mock import patch
 
+    from theory_x.stage3_world_model.promotion import BeliefPromoter
     from theory_x.stage3_world_model.world_consolidation import WorldConsolidator
 
-    rows = [
-        {
-            "id": 101,
-            "content": "Neural learning research shows a pattern across many papers and experiments.",
-        },
-        {
-            "id": 102,
-            "content": "Research papers describe neural learning patterns across several experiments.",
-        },
-        {
-            "id": 103,
-            "content": "Many experiments document recurring neural learning research patterns.",
-        },
-        {
-            "id": 104,
-            "content": "Neural research across papers repeatedly describes learning in experiments.",
-        },
-        {
-            "id": 105,
-            "content": "Research experiments repeatedly identify patterns in neural learning papers.",
-        },
-    ]
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.executescript(
+        """
+        CREATE TABLE beliefs (
+            id INTEGER PRIMARY KEY,
+            content TEXT NOT NULL,
+            tier INTEGER NOT NULL,
+            corroboration_count INTEGER NOT NULL DEFAULT 0,
+            locked INTEGER NOT NULL DEFAULT 0,
+            paused INTEGER NOT NULL DEFAULT 0,
+            erosion_stage TEXT NOT NULL,
+            created_at INTEGER NOT NULL,
+            confidence REAL NOT NULL DEFAULT 0.15,
+            last_promoted_at INTEGER,
+            last_referenced_at INTEGER,
+            promotion_log TEXT NOT NULL DEFAULT '[]'
+        );
+        CREATE TABLE belief_edges (
+            source_id INTEGER NOT NULL,
+            target_id INTEGER NOT NULL,
+            edge_type TEXT NOT NULL,
+            weight REAL NOT NULL,
+            created_at REAL NOT NULL,
+            last_traversed_at REAL,
+            UNIQUE(source_id, target_id, edge_type)
+        );
+        """
+    )
 
-    class FixedReader:
+    rows = [
+        (101, "Neural learning research shows a pattern across many papers and experiments."),
+        (102, "Research papers describe neural learning patterns across several experiments."),
+        (103, "Many experiments document recurring neural learning research patterns."),
+        (104, "Neural research across papers repeatedly describes learning in experiments."),
+        (105, "Research experiments repeatedly identify patterns in neural learning papers."),
+    ]
+    for index, (belief_id, content) in enumerate(rows):
+        conn.execute(
+            "INSERT INTO beliefs (id, content, tier, erosion_stage, created_at) "
+            "VALUES (?, ?, 7, 'active', ?)",
+            (belief_id, content, 1000 + index),
+        )
+    conn.commit()
+
+    class SQLiteReader:
         def __init__(self):
             self.queries = []
 
         def read(self, sql, params=()):
             self.queries.append(sql)
-            if "SELECT id, content FROM beliefs" in sql:
-                return list(rows)
-            if "SELECT 1 FROM beliefs WHERE content = ?" in sql:
-                return []
-            raise AssertionError(f"unexpected WorldConsolidator query: {sql}")
+            return conn.execute(sql, params).fetchall()
 
-    class RecordingPromoter:
-        def __init__(self):
-            self.calls = []
+    class SQLiteWriter:
+        def write(self, sql, params=()):
+            cursor = conn.execute(sql, params)
+            conn.commit()
+            return cursor.rowcount
 
+        def transaction(self, operation):
+            result = operation(conn)
+            conn.commit()
+            return result
+
+    reader = SQLiteReader()
+    writer = SQLiteWriter()
+    call_log = []
+
+    class RecordingRealPromoter(BeliefPromoter):
         def corroborate(self, belief_id):
-            self.calls.append(belief_id)
-            return False  # no successful promotion; exercise the full candidate pass
+            call_log.append(belief_id)
+            return super().corroborate(belief_id)
 
-    reader = FixedReader()
-    promoter = RecordingPromoter()
+    promoter = RecordingRealPromoter(writer, reader)
     consolidator = WorldConsolidator(reader, promoter)
 
     with (
@@ -487,15 +518,31 @@ def test_world_consolidator_recorroborates_unchanged_cluster_on_each_pass():
     ):
         first = consolidator._run(armed=True)
         second = consolidator._run(armed=True)
+        third = consolidator._run(armed=True)
 
-    assert first["clusters_found"] == second["clusters_found"] == 1
+    assert first["clusters_found"] == second["clusters_found"] == third["clusters_found"] == 1
     assert first["promoted"] == second["promoted"] == 0
-    assert promoter.calls == [101, 102, 103, 104, 105, 101, 102, 103, 104, 105]
+    assert third["promoted"] == 3
+    assert len(call_log) == 13  # 5 + 5 repeated attempts, then stop after 3 successes
+    assert set(call_log[:5]) == {101, 102, 103, 104, 105}
+    assert set(call_log[5:10]) == {101, 102, 103, 104, 105}
+    assert len(call_log[10:]) == 3
+
+    state = reader.read(
+        "SELECT id, tier, corroboration_count FROM beliefs ORDER BY id"
+    )
+    promoted = [row for row in state if row["tier"] == 6]
+    pending = [row for row in state if row["tier"] == 7]
+    assert len(promoted) == 3
+    assert all(row["corroboration_count"] == 0 for row in promoted)
+    assert len(pending) == 2
+    assert all(row["corroboration_count"] == 2 for row in pending)
+
     candidate_queries = [
         sql for sql in reader.queries
         if "SELECT id, content FROM beliefs" in sql
     ]
-    assert len(candidate_queries) == 2
-    assert candidate_queries[0] == candidate_queries[1]
+    assert len(candidate_queries) == 3
+    assert candidate_queries[0] == candidate_queries[1] == candidate_queries[2]
     assert all("created_at >" not in sql for sql in candidate_queries)
     assert all("last_corroborated" not in sql for sql in candidate_queries)
