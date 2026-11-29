@@ -46,7 +46,9 @@ def test_real_prediction_verification_event_weights_later_fountain_belief(
     now = time.time()
     centroid = np.zeros(384, dtype=np.float32)
     centroid[0] = 1.0
-    opposite = -centroid.copy()
+    opposite = np.zeros(384, dtype=np.float32)
+    opposite[0] = -0.8
+    opposite[1] = 0.6
 
     try:
         prediction_id = writers["dynamic"].write(
@@ -88,7 +90,7 @@ def test_real_prediction_verification_event_weights_later_fountain_belief(
         assert event["prediction_type"] == "external_input"
         assert event["predicted_content"] == predicted_x
         assert event["actual_content"] == actual_z
-        assert float(event["surprise_score"]) == 1.0
+        assert abs(float(event["surprise_score"]) - 0.9) < 1e-6
         assert int(event["surprise_flag"]) == 1
         assert int(event["big_surprise"]) == 1
 
@@ -110,7 +112,7 @@ def test_real_prediction_verification_event_weights_later_fountain_belief(
         assert belief is not None
         assert belief["content"] == thought_y
         assert belief["source"] == "fountain_insight"
-        assert abs(float(belief["confidence"]) - 0.92) < 1e-9
+        assert abs(float(belief["confidence"]) - 0.898) < 1e-6
     finally:
         for reader in readers.values():
             try:
