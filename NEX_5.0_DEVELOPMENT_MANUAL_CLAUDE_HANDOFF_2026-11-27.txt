@@ -2613,3 +2613,25 @@ Its structured response-control dictionary (role, confidence, semantic budget, s
 ReF is useful comparative evidence for separating input interpretation, response constraints and output boundaries. It does not represent a machine operation requested by the human sentence. Do not transplant its response-control dictionary as NEX's operation schema.
 
 **Disposition:** another adjacent representation ruled out; canonical user-confirmed Sentence Code remains NOT YET LOCATED. No runtime, flags, tests, host state or action authority changed. Phase 0 / Gate 0 remains.
+
+---
+
+## 85. SelfMindView intentions are internal NEX state, not decoded user intent (29 November 2026)
+
+**Source snapshot:** NEX `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_SELFMINDVIEW_INTENTIONS_NOT_SENTENCE_CODE_2026-11-29.md`.
+
+This is a real active prompt-context path, not merely a registered protocol type:
+
+- `run.py` constructs SelfMindView with existing dynamic/belief/conversation readers and writer, starts its autonomous loop via `_own_and_start(..., "start_loop", "stop")`, and logs a 300-second cycle.
+- The object is assigned to `AppState.self_mind_view`.
+- `gui/server.py` calls `current_summary()` and appends non-empty output to `belief_text` under “Current cognitive state”.
+- Its `_aspect_intentions()` reads the latest open problem and active drive from NEX's existing conversations store. It builds typed `problem` and `drive` intention samples.
+
+Those are NEX's own open-focus/drive indicators, not a parse of the human's current sentence. They are not user-intent decoding, operation arguments, opcodes or capability requests. The class is a queryable projection of existing state, not a new authoritative store.
+
+**Synthesis-path classification:** producer = NEX open-problem and drive rows; cadence = 300-second loop; consumer = SelfMindView summary added to chat context; purpose = describe NEX's current internal cognitive state. It does not construct or execute a machine operation.
+
+The existing SelfMindView tests check protocol, interval, state shape, persistence and summary; the bounded suite does not establish the full GUI prompt injection by route-level test. Source shows the route edge, but not model uptake.
+
+**Disposition:** retain as an internal-state representation, not a Sentence Code substitute. Canonical user-confirmed Sentence Code remains NOT YET LOCATED. No runtime, test, flag, database, host or action authority changed; Phase 0 / Gate 0 remains.
