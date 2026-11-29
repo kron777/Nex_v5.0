@@ -329,3 +329,10 @@ The current source review confirms the existing descriptive map at `mind_map/MIN
 The user's existing Sentence Code is not yet pinned to a canonical source path/schema in the current trace. This remains a locator gap, not a declaration that it is absent. `SENTIENCE_PROGRAM.md` is a phased functional-analogue programme; `SENTIENCE_SYNTHESIS.md` is a draft conceptual memo with no code change; `theory_x/SENTIENCE_TRANSLATION_MAP.md` is a historical May 2026 Sentience 5.5-to-NEX port crosswalk. None is to be silently substituted for the existing Sentence Code. The RDO Recursive Extrapolator is development-work decomposition, not the runtime sentence-to-tool executor.
 
 Continue locating the existing representation through its source references, schema and consumers. Do not recreate it, invent a new name or infer its authority from a similarly named document. The current ToolCaller receives raw sentence text and chooses bounded arithmetic/belief/web retrieval; the chat faculty blocks enter the voice prompt separately. The verified bridge between those paths remains open.
+
+
+### Mind-map implementation-status nuance and G-94
+
+The current `mind_map/MIND_MAP.yaml` has 30 actual nodes (plus four structural placeholders): 18 composite source mappings, 7 direct-file mappings, 3 explicitly absent and 2 inferred. Evidence classes: 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve are `dark` (tested code exists but is not invoked by the live loop); two are `blocked` (absent by principled refusal). Do not infer that all map entries are operational or active.
+
+G-94 records a documentation mismatch: `meta.policy.source` lists `file | absent | composite`, but `mind_map/mind_map.py` accepts `file | absent | composite | inferred`; `p7_valence` and `p12_selfreport` use inferred. The validator accepts these values. This is a stale prose legend, not an action-authority or runtime defect; no map change was made in this pass.
