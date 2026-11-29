@@ -50,9 +50,9 @@ The uncertainty path is a useful contrast: `aspect_history("uncertainty")` selec
 
 ## 4. Test coverage and characterization
 
-The existing `tests/test_self_mind_view.py::TestAspectHistory` covers beliefs and uncertainty history, but not the attention projection. The inspected `tests/test_metacognition.py` covers existing groove-alert handling and goal drift; it does not directly exercise the Phase-40 attention-groove detector against the real SelfMindView reader.
+The existing `tests/test_self_mind_view.py::TestAspectHistory` covers beliefs and uncertainty history, but not the attention projection. The inspected `tests/test_metacognition.py` covers existing groove-alert handling and goal drift; it did not directly exercise the Phase-40 attention-groove detector against the real SelfMindView reader.
 
-Draft PR #488 adds a deterministic test-only probe. It seeds four temporary snapshot rows with identical theme JSON, demonstrates that the real attention reader omits that stored field and that the detector does not fire through the real reader, then supplies the expected field through a controlled history provider and verifies the detector's condition is reachable. Exact-head CI is pending; do not claim validation until that run completes.
+Draft PR #488 adds a deterministic test-only probe. It seeds four temporary snapshot rows with identical theme JSON, demonstrates that the real attention reader omits that stored field and that the detector does not fire through the real reader, then supplies the expected field through a controlled history provider and verifies the detector's condition is reachable. Latest head `5d545085603f6607a5e2b33bce25803ca683e879`, workflow `46274342458`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. PR remains draft and test-only.
 
 ## 5. Engineering interpretation
 
@@ -74,3 +74,8 @@ No runtime code, snapshot schema, writer cadence, metacognition thresholds, feat
 The GUI route also has a separate `ProblemMemory` block before the ToolCaller path. It calls `find_matching(prompt)` on the raw human sentence and, if any open problem matches, injects the first match's title, description, plan and observations. This can supply a problem title independently of SelfMindView's compact summary, so the summary's ID-only wording is not evidence that the model lacks problem titles globally.
 
 This is still lexical context retrieval (at least two content-word overlaps), not Sentence Code. The current SelfMindView intention projection (latest open problem/drive) and the ProblemMemory match (open problem matching the current prompt) are separate data paths and may refer to different records. ToolCaller does not receive either result; it receives the original prompt.
+
+
+## 8. ProblemMemory may supply separate matching context
+
+The GUI route has a separate ProblemMemory block: it matches the raw prompt against open problems and injects the first match's title, description, plan and observations. This can supply a title independently of SelfMindView's compact current summary, so the summary's ID-only wording is not evidence that problem titles are absent from the complete prompt. The match is lexical and recency-ordered, not Sentence Code. Other ProblemMemory consumers are mapped in the Sentence Code locator and sentence-to-operation boundary note.
