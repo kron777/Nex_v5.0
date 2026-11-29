@@ -2430,3 +2430,9 @@ The new `tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_b
 The final two assertions use an imperative XFAIL while either property is missing. The test therefore records the known gap without making the Phase 0 baseline fail; a full boundary implementation will pass the assertions. The existing baseline and sandbox policy are unchanged.
 
 **CI status at documentation time:** exact-head workflow run `46254585988` for commit `1f5413d5e1274f89759019da80d7d66ae1ad66e8` was `in_progress`; no pass/fail result is claimed. PR #477 is open/draft and separate from the documentation-only PR #476. Do not merge or claim completion until the actual run result and exact test report are inspected.
+
+### Consolidation correction — PR #474 supersedes duplicate PR #477 (29 November 2026)
+
+A comparison with the parallel Phase 0 branch found that PR #474 already carried the fuller route-level characterization using the actual `ToolRegistry` with only `_tools["web_fetch"]["fn"]` replaced by a deterministic fixture. The duplicate PR #477 was closed. Its two useful extra assertions—external text must be in the user-role rather than system-role message, and `ToolCaller.should_use_tool()` is invoked exactly once—were consolidated into #474's existing test. The #474 fixture also asserts one registry fetch and one model request.
+
+The prior #474 head `c35fcf1543566d4b4fcfe072a44e0b297d9e9150` has verified workflow `46235017162`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**; the job log also confirms the sandbox probe and baseline passed. The augmented exact head is `cf3e31eb858f864ff2f6e442bebafd50d03f1af6`; workflow `46254862894` is **in progress**, so its result is not yet established. PR #474 remains open/draft. Do not count the previous head's green CI as validation of the augmented test.
