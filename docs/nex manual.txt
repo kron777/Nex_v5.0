@@ -1692,7 +1692,7 @@ No runtime, schema, host or feature-flag change was made. Phase 0 / Gate 0.
 
 ======================================================================
 RESEARCH SUPPLEMENT 29 — 29 NOVEMBER 2026
-UNCHANGED WORLDCONSOLIDATOR CANDIDATES CAN BE RECORROBORATED
+UNCHANGED WORLDCONSOLIDATOR CANDIDATES CAN BE PROMOTED AGAIN
 ======================================================================
 
 See INDEX.md §103 and:
@@ -1702,66 +1702,37 @@ WorldConsolidator's candidate query selects recent Tier-7 beliefs ordered
 by created_at DESC (LIMIT 120), filters up to 60 world-content candidates,
 then rebuilds similarity clusters. There is no new-case lower bound,
 source-event cursor, per-pass watermark, last-corroborated timestamp or
-corroboration-progress predicate in this query.
+corroboration-progress predicate.
 
-An armed pass calls BeliefPromoter.corroborate() for eligible members of
-each cluster. The _MAX_PROMOTE_PER_RUN=3 counter increments only when
-corroborate() returns True, so it caps successful promotions rather than
-the number of calls. A pass may make multiple non-promoting calls; the
-next 30-minute pass can select and call the same still-Tier-7 members.
+An armed pass calls BeliefPromoter.corroborate() for eligible cluster
+members. _MAX_PROMOTE_PER_RUN=3 counts successful promotions only; it
+does not cap the number of non-promoting corroboration calls.
 
-Draft PR #486 adds a deterministic fixture with three fixed candidate
-rows and controlled embeddings/similarity. Two consecutive armed passes
-over the unchanged rows form one cluster each and call the recording
-promoter in order 101, 102, 103 twice. The candidate SQL is identical
-and has no last-corroborated/new-case watermark. This uses test doubles:
-it does not update production DB records or prove any live cluster.
+Draft PR #486 now uses five fixed Tier-7 world-content rows, deterministic
+embeddings/similarity, the real WorldConsolidator and the real
+BeliefPromoter over an isolated in-memory SQLite database. Three
+consecutive passes over the same unchanged five rows produce:
+- pass 1: five corroboration calls; all five counts become 1;
+- pass 2: the same five calls; all five counts become 2;
+- pass 3: the same five candidates are selected; three reach count 3 and
+  promote Tier 7 -> Tier 6, after which the three-success cap stops work.
+  The other two remain Tier 7 with count 2.
 
-Existing tests establish that three real Tier-7 corroboration calls can
-promote a belief to Tier 6. Combined evidence exposes a conditional
-possibility: a stable cluster repeatedly processed by the scheduled worker
-could contribute multiple increments without a new sensory row entering
-the cluster. Whether repeated semantic re-clustering is intentionally
-renewed evidence or whether distinct new cases are required remains
-UNKNOWN. It is not yet a defect verdict.
+The test observes 13 real corroborate() calls (5 + 5 + 3). Candidate SQL
+is identical across all three passes and has no new-case/last-corroborated
+watermark. Reader/Writer wrappers use only the in-memory test DB; nothing
+is written to production NEX data. A deterministic embedding seam forces
+a cluster; this does not prove the same stable cluster exists on the host.
+Exact-head CI for the latest test commit is pending.
 
-The tracked keepalive launcher sets NEX5_WORLD_CONSOLIDATE=1 (Supplement
-28), while the worker waits 30 minutes before its first pass. Live process
-state and actual stable-cluster frequency remain UNKNOWN. Do not add a
-watermark, deduplication, counter reset or activation change by assumption.
-Phase 0 / Gate 0.
+This proves the scheduled source path can conditionally promote beliefs
+by repeatedly processing an unchanged semantic cluster without a new
+sense row entering it. Whether this repeated convergence is intended as
+fresh evidence every pass, or only new independent cases should count,
+remains UNKNOWN. Do not add a watermark, deduplication or counter reset
+without the governing contract.
 
-======================================================================
-RESEARCH SUPPLEMENT 30 — 29 NOVEMBER 2026
-HISTORICAL PROMOTION DESIGN/RUNTIME DIVERGENCE
-======================================================================
-
-See INDEX.md §104 and:
-research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §9
-
-A same-revision comparison at the 23 April 2026 Phase-4 implementation
-commit aa0e4d5680c4ffa44a8793aad6c416d367b91d16 establishes:
-
-- SPECIFICATION.md says promotion is phenomenon-triggered, not
-  threshold-counter-based, and describes repeated corroboration as a
-  belief continuing to match reality across many cases.
-- The initial stage3_world_model/promotion.py already used a persisted
-  corroboration_count and thresholds 3/5/8/12/20.
-- The Phase-4 implementation commit message itself records those thresholds.
-
-The mismatch therefore existed at the first Stage-4 implementation
-milestone; it is not a recent regression introduced by current work.
-
-Authority qualification: current INDEX authority guidance says the older
-root SPECIFICATION.md must not substitute for the current user-approved
-Master Roadmap or frozen consolidated S-01–S-25 register. The separate
-user-authored Development Proposal V2.1 and its approval record remain
-NOT LOCATED in reviewed repository/library materials. Do not reconstruct
-or infer those documents from the old specification, current code or this
-manual.
-
-This is a historical design/runtime divergence and an authority dependency,
-not a defect verdict. Runtime thresholds are source truth, not evidence of
-current approved intent. Do not change counter semantics or substitute an
-event-flag model without the controlling document/explicit authority.
+The tracked keepalive launcher sets NEX5_WORLD_CONSOLIDATE=1; the worker
+waits 30 minutes before its first pass and then repeats every 30 minutes.
+Actual live process state and stable-cluster frequency remain UNKNOWN.
 Phase 0 / Gate 0.
