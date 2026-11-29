@@ -473,3 +473,9 @@ One DriveEmergence instance is passed from run.py to VoiceEngine (drive alignmen
 Fountain DRIFT can repeat the same drive topic if it wins Global Workspace and is appended again as a direct line; wide-mode `_wide_fac` intentionally excludes both. Chat can also describe the topic both directly and through SelfMindView. Source-level duplication opportunity, not measured influence. Test full prompt capture separately for DRIFT, wide and chat. Predictor uses latest ten beliefs without tier/paused filter; don't equate with WorldModel retrieval filter.
 
 No source or tests changed; current host flags/runtime unobserved. Phase 0/Gate 0 unchanged.
+
+### Surprise consumer contract correction — G-106/G-107 (29 November 2026)
+
+PREDICTION_PROTOCOL §5 explicitly defines an empty comparison window as score=1.0 (nothing happened where activity was expected), and predictor tests verify it. Do not call producer scoring a defect. The question is consumer eligibility/representation. Current consumers differ: AffectState uses surprise_flag=1; Global Workspace uses score>0.3 and accepts empty unless NEX5_GW_SURPRISE_NONEMPTY=1; surprise_weighting uses newest raw score and gives empty=1 a confidence .92; life.surprise_loop rejects empty actual/predicted (no run.py startup found).
+
+G-107 OPEN: producer flag threshold is >.5, while GWT threshold is >.3 and confidence weighting is continuous. A real .40 event (flag=0) can reach GWT and set confidence .788, but not AffectState or promotion. Decide consumer-specific intended semantics and test score bands; do not harmonise by assumption.
