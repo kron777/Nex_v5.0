@@ -3771,3 +3771,19 @@ The source tree contains several mechanisms whose names can suggest “verificat
 Therefore, “verification” must always name its object and claim: source recovery, source fidelity, reply non-mirroring, operation-result consistency, or external truth. Passing one is not evidence for another. In particular, a reply that is less mirrored is not thereby more accurate; a belief that faithfully matches a headline is not thereby true; and a tool result existing is not proof the final answer preserved it.
 
 Architectural consequence: keep separate verifier contracts and evidence levels. The sentence-to-operation pathway needs a narrow result-consistency check tied to the actual typed operation/result and final answer, not a generic score or a reuse of the provenance mirror metric. That is a research direction only; no production verifier is proposed or added here.
+
+
+
+## §152 — The current operation wire is a bounded capability bridge, not a sentence compiler (30 November 2026)
+
+A further source pass sharpens the description of the arithmetic path:
+
+- ToolCaller selects one of three capabilities: web_fetch, python_exec or beliefs_query.
+- For arithmetic, it recognises a small sentence-prefix grammar, extracts a numeric expression, and builds a tool argument containing a string such as print(15 * 37).
+- ToolRegistry parses that string into an AST and interprets a narrow allowlist of numeric nodes/operators/functions with length, node-count, exponent and result bounds. It does not call Python eval/exec and does not accept arbitrary natural-language text as executable source.
+- The resulting ToolResult is a dataclass, but its input and output are strings; success is boolean and error is text. The arithmetic value is not exposed as a structured numeric result with an operation schema, units, preconditions or provenance fields.
+- build_tool_prompt() converts the result to plain text for the language model. The final answer is not checked against a structured operation receipt.
+
+Thus “typed” currently means a selected capability plus named argument fields and a ToolResult envelope, not a general typed intermediate representation for arbitrary human sentences. This narrow bridge is a good safety boundary to preserve, not a pattern to inflate into a universal natural-language-to-code compiler.
+
+A future research experiment could define an ephemeral, non-persisted OperationIntent for one or two validated operation families: operation kind, typed arguments, units, constraints, source utterance reference and expected result type. Execution would remain behind the existing capability allowlist; approval authority would remain separate; the result would be an execution receipt; a verifier would compare that receipt with the final answer. This is a conceptual test target, not a runtime change or new store. First establish whether the current ToolResult can support the narrow arithmetic consistency check without changing its contract.

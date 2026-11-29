@@ -1009,3 +1009,9 @@ Next: census exact writers/readers/invocation and event identity for each “com
 ## 30 November — §151 verification contract distinctions
 
 Separate source recovery (verifier_probe_stage1.py), belief-to-source fidelity (verifier_stage2.py, writes a separate offline verification.db and does not establish world truth), reply non-mirroring (stage_provenance/provenance.py), and final-answer correctness. The provenance path deliberately has no self-grounded verdict; api_chat retries on repetition/mirror metrics, not tool-result factual consistency. A less-mirrored answer is not thereby more accurate. For sentence-to-operation, the missing narrow contract is consistency between typed operation, actual execution result and final user-facing answer. Do not merge these verifier types or add a generic score. See INDEX §151 and manual Supplement 74.
+
+
+
+## 30 November — §152 operation bridge precision
+
+ToolCaller selects one of three capabilities and has a small arithmetic sentence grammar. It builds a string such as print(15 * 37); ToolRegistry parses and interprets a restricted AST allowlist with explicit bounds (no Python eval/exec or arbitrary prose execution). ToolResult is a dataclass but input/output are strings, success is boolean and error is text. The model receives a text wrapper; no structured execution receipt is compared with the final answer. So this is a bounded capability bridge, not a general typed sentence compiler. Preserve the safety boundary. A future ephemeral OperationIntent is a research concept only, not a new store or runtime change. See INDEX §152 and manual Supplement 75.

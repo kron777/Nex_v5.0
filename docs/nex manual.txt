@@ -3834,3 +3834,13 @@ NEX has several distinct verification-adjacent mechanisms. verifier_probe_stage1
 Do not collapse these into one “verifier”. A result must identify its object and claim: source recovery, source fidelity, reply non-mirroring, operation-result consistency, or truth in the world. For sentence-to-operation work, the missing narrow contract is consistency between the typed operation, actual execution result, and final user-facing answer. A less-mirrored answer is not automatically more accurate.
 
 Research only. No new verifier, store, runtime change or Gate 0 advancement.
+
+
+
+# Supplement 75 — What the current sentence-to-operation bridge actually is (30 November 2026)
+
+The current ToolCaller is a bounded capability selector, not a general sentence compiler. It chooses among web_fetch, python_exec and beliefs_query. The arithmetic grammar extracts a numeric expression and creates a string argument such as print(15 * 37). ToolRegistry parses it as an AST and interprets an allowlist of numeric expressions under explicit size/complexity/result bounds; it does not use Python eval/exec and does not accept arbitrary prose as executable source.
+
+ToolResult is a dataclass envelope, but input/output are strings, success is boolean and error is text. It does not expose a general structured operation schema, typed numeric result, units, preconditions or source utterance identity to the final language-model prompt. build_tool_prompt() renders the result as text. The final answer is not checked against a structured execution receipt.
+
+Preserve this narrow safety boundary. Do not widen it into a universal sentence-to-code compiler. A possible future experiment is an ephemeral OperationIntent for one validated family, with typed arguments, units/constraints, source utterance reference and expected result type; execution remains behind the capability allowlist, approval remains separate, and final-answer verification compares against the execution receipt. This is a research design only; no new store or runtime change.
