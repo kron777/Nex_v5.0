@@ -139,3 +139,21 @@ The producer-side tie is stronger than simply sharing a timestamp:
 - The consumer orders only by triggered_at DESC LIMIT 1.
 
 A controlled in-memory SQLite 3.46.1 probe using the same descending timestamp index inserted two events at the same timestamp. The query selected the first inserted event (lowest row ID); EXPLAIN QUERY PLAN showed an index search on idx_surprise_events_triggered_at. This is a local implementation observation, not a SQL guarantee or an assertion about the exact SQLite version on the live host/CI. Since producer batch order itself is unspecified, the effective tied-event priority is not a defined policy. No ID sort, score-max selection or prediction-type priority is chosen.
+
+
+## Follow-up: producer-consistent sub-threshold event reaches PEW (29 November 2026)
+
+A separate test-only follow-up adds `tests/test_surprise_subthreshold_producer_consumer_characterization.py`.
+
+The test creates a real `PredictiveSubstrate` prediction row and an in-window sense event in a fresh temporary database. It keeps `_verify()`, its cosine-distance calculation, the `surprise_events` write, `confidence_for_fire()`, and `FountainCrystallizer.crystallize()` real; only the embedding output is deterministic/offline. The cosine geometry produces a score of 0.3:
+
+- the producer writes `surprise_flag=0` and `big_surprise=0` (the protocol's thresholds are >0.5 and >0.8);
+- the actual Fountain crystallizer nevertheless stores confidence 0.766 (= 0.70 + 0.22 × 0.3), rather than the 0.70 baseline.
+
+This closes a specific missing seam: the earlier test used a manually inserted unflagged score of 0.9, which was not producer-consistent because the producer would flag that score. The new test exercises a genuinely producer-generated sub-threshold event through to the persisted belief.
+
+**Interpretation remains unresolved, not a defect verdict.** The Prediction Protocol defines the continuous score and the >0.5 flag. The PEW origin commit says “routine confirmation stays at 0.70 baseline”, but does not explicitly identify whether “routine” means all unflagged scores or only a zero score. Current source applies a graded boost to every positive score; current documentation and commit rationale leave the policy boundary ambiguous. Do not add a flag filter, minimum score, threshold or formula change without the governing contract and founder decision.
+
+**Method correction:** distinguish (1) producer-generated/consistent event fields from hand-inserted contradictory fixtures, and (2) a continuous signal's raw value from its binary eligibility flag. Whenever testing a producer→consumer path, generate the event using the real producer where practical; if a hand-built row is necessary, state whether its fields satisfy the producer's own invariants. Add this as a checklist item in the manual when the active manual branch is reconciled.
+
+**Status:** test-only file committed at `96e842294e3f40de019ebf81a51706a6930167ca`; exact-head CI not yet observed. No runtime, flag, schema, prompt, threshold, host, live DB or authority changed. The follow-up branch is based on `phase0/surprise-topic-coupling-2026-11-29`; it is not merged.
