@@ -286,6 +286,8 @@ A documentation/source mismatch was recorded: Stage-2 Membrane documentation say
 
 F-step: a logged event proves a processed/logged sensory event, not necessarily successful Bonsai attendance.
 
+The Stage-3 `PipelineHooks` consumer receives the F event after `step_F()`. It tokenizes the event's sensation source together with its branch ID, then may corroborate matching beliefs when magnitude and overlap thresholds are met. It does not check whether `tree.attend()` returned a node. Therefore, a branch pruned between E and F does not automatically invalidate the processed sensory event; the branch ID is contextual event metadata, not a live node reference at this consumer. Whether that metadata should remain in the Stage-2 accumulator is a separate unresolved contract, especially if flush feedback is ever implemented. Do not change F-step semantics or add a feedback wire on this evidence alone.
+
 SENTENCE-TO-TOOL PATH
 A traced chat path:
 human sentence → POST /api/chat → ToolCaller.should_use_tool(prompt) → argument extraction → ToolRegistry.execute() → build_tool_prompt() → belief/voice prompt context.
