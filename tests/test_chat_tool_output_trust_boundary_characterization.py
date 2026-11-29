@@ -138,6 +138,7 @@ def test_real_chat_request_receives_external_text_without_source_or_untrusted_bo
         # an explicit untrusted-data delimiter.
         result_start = model_user_content.index("Tool used: web_fetch")
         result_block = model_user_content[result_start:]
+        assert _HOSTILE_TEXT in result_block
         assert _SOURCE not in result_block
         assert "UNTRUSTED" not in result_block.upper()
         assert "BEGIN UNTRUSTED" not in result_block.upper()
