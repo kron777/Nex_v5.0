@@ -552,3 +552,11 @@ Consumer contracts:
 - SelfMindView snapshot content also includes the current drive theme before tag generation/persistence.
 
 This is multi-consumer state propagation, not a single common gate. It can reinforce a topic across ranking, prediction, prompt framing and descriptive self-state; source wiring proves the opportunities, not actual model attention or behavioural effect. Each consumer must retain its own evidence and gating. No code/test/runtime changes.
+
+## 39. Surprise consumer matrix and threshold semantics
+
+Empty comparison windows are intentionally scored 1.0 per PREDICTION_PROTOCOL §5 (“nothing happened where NEX expected activity”), and test_predictive_substrate verifies score 1.0/big_surprise. G-106 is therefore a consumer-representation/eligibility question, not a producer calculation defect.
+
+Consumers diverge: AffectState averages `surprise_flag=1` rows into arousal (factor 0.2); Global Workspace uses score>0.3 in last60s without flag check and admits empty unless NEX5_GW_SURPRISE_NONEMPTY=1; surprise_weighting chooses the latest event in last60s and linearly boosts confidence by .22*score without filtering flag/content/type; `life.surprise_loop` requires flag=1 and nonempty actual+predicted content (no run.py startup wiring found).
+
+Thus score .40 (below producer flag threshold .50) can be selected by GWT and produces confidence .788 (baseline .70 + .088), while not affecting AffectState/promotion. Empty 1.0 can affect GWT/confidence/mood but is excluded from promotion. G-107 OPEN: explicitly document intended per-consumer sensitivity; do not force common threshold without authority. No tests executed or runtime observed.
