@@ -114,3 +114,19 @@ The inspected code establishes the source-level calls and their prompt assembly.
 6. Separate source availability from live activation and behavioural effect. A module existing in the repository is not proof it is active.
 
 This map is a source-traced baseline for the next integration cycle. It is not a claim that the whole cognitive network is complete or that its emergent behaviour has been fully measured.
+
+
+## 7. Current-main freshness recheck — 29 November 2026
+
+The original map's evidence snapshot was `3d7205536588e34a887939784d436ec70e8c6777`. A GitHub compare against current main `b0b1171dce7757daa20ce1f417de2530b789b6cc` shows 135 intervening commits. The relevant changed-file set includes `gui/server.py`, `theory_x/stage_affect/affect_state.py`, `theory_x/stage_tom/self_binding.py`, `self_mind_view.py`, `persona_responder.py` and the mind-map YAML; the faculty modules for compassion, compass, equanimity, apramada, virya, sraddha, prasrabdhi and affect-carry do not appear as changed paths in that comparison.
+
+Two targeted checks:
+
+1. `theory_x/stage_tom/self_binding.py::_cluster_reads()` was fetched at both the original map snapshot and current main. The complete function body is byte-for-byte identical. The compass's five-detector read therefore retains the previously traced source implementation across this comparison.
+2. The `gui/server.py` diff contains the tool-call signature change from `should_use_tool(prompt, [])` to `should_use_tool(prompt)`, plus shutdown-budget comments/state. It does not alter the ordered faculty block list or the prompt-assembly call graph described in §§1–4.
+
+Other changed files in the compare primarily add cooperative stop-event checks and coherent shutdown/persistence boundaries to affect-state, self-binding, self-mind-view and persona-responder paths. Those changes may affect whether an in-flight background operation completes during shutdown; they do not by themselves establish a new faculty-to-action authority path.
+
+**Freshness conclusion:** the 28 November faculty map remains a useful source-level map for the inspected chat faculty path at current main, with the above lifecycle changes noted. This is not a fresh end-to-end test of every faculty combination, not a live-host flag check, and not a behavioural measurement. The original live-activation UNKNOWN remains. Current main's tree includes `mind_map/MIND_MAP.yaml`, `MIND_MAP.mmd`, `mind_map.py` and `TRIAGE.md`; that establishes repository presence, not that every node is behaviourally active.
+
+No runtime or specification change. The user's interpretive-cognition boundary remains: Mind Aspects may shape interpretation and prompt framing; the Tibetan mind map is descriptive only and cannot gate, score, block or veto actions merely by map position.

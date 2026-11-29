@@ -1,7 +1,7 @@
 # NEX Sentence Code artifact locator — 29 November 2026
 
 **Repository:** `kron777/Nex_v5.0`  
-**Evidence snapshot:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`  
+**Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Purpose:** locate and distinguish the user's existing Sentence Code and Mind Aspect artifacts without recreating or re-specifying them.  
 **Scope:** source tree, selected architecture documents, current chat-faculty wire map and the bounded chat-to-tool path. No runtime, host, database, flag or policy change.
 
@@ -32,6 +32,7 @@ The next search must identify the artifact by its actual source references, sche
 | `SENTIENCE_SYNTHESIS.md` | Draft conceptual memo; explicitly no code change; proposes a Cost-and-Trace Ledger | Proposal, not a shipped representation or executor |
 | `theory_x/SENTIENCE_TRANSLATION_MAP.md` | Historical Sentience 5.5 node-to-NEX port crosswalk; last updated 9 May 2026; its method describes 100 Sentience source files and 74 classes | A cognitive-function port map, not a current sentence compiler or authority over frozen specifications |
 | `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` | Current source trace of thirteen chat faculties and prompt composition | Maps interpretation and prompt effects, not the Sentence Code itself |
+| `ProblemMemory` / `theory_x/stage7_sustained/problem_memory.py` | Persistent open-problem ledger; chat-facing `find_matching()` uses lexical overlap; other consumers use TimeFetch and Fountain injection/writeback | A retrieval/context and internal problem-continuity service, not a typed user-command representation |
 | RDO `rdo.objective.v1` / Recursive Extrapolator | Structured development-objective intake, decomposition, reconciliation and work packages | External development-work path; not runtime user-sentence execution |
 | Stage B `ToolCaller` / `ToolRegistry` | Raw sentence heuristic selects bounded arithmetic, belief retrieval or allowlisted web retrieval | Narrow capability bridge; does not consume the Mind Aspect outputs or a verified Sentence Code |
 
@@ -84,3 +85,16 @@ Prior conversation also refers to a separate repository as “sentence 5.5” an
 The NEX `theory_x/SENTIENCE_TRANSLATION_MAP.md` is explicitly dated 2026-05-09. Its historical summary lists 74 extracted Node classes, ~65 distinct cognitive nodes, 6 ported, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. It specifically marks `CognitiveReasoningNode` out of scope because direct coupling to nine nodes conflicts with the then-current NEX doctrine, and `ActionExecutionNode` out of scope as robotics action approval/execution. This is a historical port map, not current authority; do not silently use it to override the user's statement that the existing Sentence Code is already in NEX.
 
 The terms “Sentence Code” and “Sentience Code” may refer to related but distinct artifacts. This trace preserves the user's current wording and does not assume they are identical. The exact NEX source path/schema, producer and consumer remain NOT LOCATED. The 13 chat-faculty blocks traced in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` are verified prompt inputs, but they are not the ToolCaller operation representation.
+
+
+## 4A. ProblemMemory is a shared open-problem ledger, not a command representation
+
+`run.py` constructs ProblemMemory with the conversations Writer/Reader and SelfNarrative, then passes it to multiple consumers. The methods and consumer paths must be distinguished:
+
+- **GUI chat:** `gui/server.py` calls `find_matching(prompt)` on the raw user sentence, then injects the first match via `format_for_prompt()` (title, description, plan and observations). `list_open()` orders by `last_touched_at DESC`; `find_matching()` preserves that order, and the route does not rank matches by overlap score.
+- **Throw-Net:** `TimeFetch.fetch_from_problems()` calls `ProblemMemory.find_matching(constraint)` and emits `source="gap"` candidates. `ThrowNetEngine` calls `TimeFetch.run(topic)`, then RefinementEngine and CoherenceGate. Its `ThoughtPacket` carries candidate belief content, source node, confidence, branch and provenance/score metadata. This is an internal belief-admission packet, not a user command or external operation.
+- **VoiceEngine:** constructs its own TimeFetch with the shared ProblemMemory and calls `TimeFetch.run(query)`; ProblemMemory is one candidate source in that retrieval pool.
+- **CounterfactualNode:** receives a TimeFetch instance, but the inspected `_process_one()` calls only `fetch_from_beliefs()`. Do not infer that its current processing path consumes the ProblemMemory candidate branch merely because the dependency is injected.
+- **Fountain:** receives ProblemMemory directly. Its no-salient-stream path can call `select_for_injection()`, place a self-posed question into the Fountain prompt, and later write an observation with `observe(..., source="problem_injection")` when the generated thought was not emitted by another fallback. This is an internal problem-continuity path, not parsing of the current user's sentence.
+
+The chat-facing matcher is a small lexical retrieval heuristic (at least two shared content words), not a semantic operation compiler. The broader ProblemMemory component is a shared problem ledger with distinct consumers and lifecycle methods. The typed `ThoughtPacket` used by Throw-Net/CounterfactualNode is for candidate-belief admission through CoherenceGate; it has no tool/action operation, approval or execution contract. None of these is a substitute for the existing Sentence Code.

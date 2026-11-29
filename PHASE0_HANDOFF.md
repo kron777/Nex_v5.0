@@ -2,7 +2,7 @@
 
 **Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`  
+**Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
@@ -10,6 +10,7 @@
 - `NEX_REPOSITORY_REALITY_REPORT.md` — mainline source/CI reality and host/runtime unknowns.
 - `NEX_ARCHITECTURE_CROSSWALK_v2.md` — source boot graph, key producer/consumer paths and partial faculty crosswalk.
 - `NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md` — verified discrepancies and unresolved evidence gaps.
+- `docs/nex manual.txt` — portable NEX development method for AI/human contributors; orientation only, not governing authority.
 - `ADR-001.md` — M0.5 trace mechanism and rollback.
 
 
@@ -370,3 +371,460 @@ Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-1
 ### Sentence Code / Sentience Code distinction
 
 The separate `kron777/Sentience_5.5` repository contains prototype Cognitive_Reasoning_Node and Action_Execution_Node files. The NEX translation map dated 2026-05-09 historically marks those nodes out of scope and records 6 ports, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. Do not treat this historical map or those separate prototypes as the existing NEX Sentence Code. The user's current term “Sentence Code” is preserved separately from “Sentience Code”; the exact NEX path/schema remains NOT LOCATED. Continue source search; do not recreate or substitute.
+
+
+## Continuity checkpoint — 29 November 2026: snapshot coverage and continuity freshness
+
+Source baseline: main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Research note:
+`research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md`.
+INDEX §87 and portable manual supplement 13 record the same findings.
+
+- Two snapshot systems exist: per-fire temporal-witness rows in dynamic.db.substrate_snapshots and restart-state state_snapshot.json consumed by ResumptionSeeder. They are not interchangeable.
+- Per-fire capture covers the main LLM generation path. Substrate-voice capture is conditional on `NEX5_RECONCILE != "1"`; the tracked launcher sets that flag to 1, but live host environment values remain UNKNOWN. Quiescent and voice-fallback event rows return before per-fire capture. The snapshot table is not one row per every fountain_events record.
+- Recent per-fire event IDs are approximated arithmetically, not queried as the true last 30 eligible fires. The CLI exposes scoring; no automatic scoring call was found within the inspected boot/Fountain/snapshot/CLI path.
+- Restart-state writer replaces run.py's boot SIGTERM handler during an interval; normal standby exits through os._exit without explicitly writing a final state JSON snapshot.
+- Metacognition's post-tick consumer is closed: chat route tick → cache refresh → formatter → belief_text → VoiceRequest. PR #450 supplies mocked route-level evidence. Model uptake and behavioural benefit remain UNKNOWN.
+- Interoception stores a sample timestamp, but SelfModel drops it and presents counts without a freshness indication. No stale host sample has been observed.
+
+PR #478 adds a focused test for the main LLM-fire per-fire snapshot link; exact-head CI is pending. Next bounded work: characterize snapshot signal/final-write semantics and SelfModel's stale-sample boundary. Do not broaden event capture or change runtime shutdown policy without contract and authority evidence.
+
+
+## Restart continuity checkpoint — 29 November 2026
+
+Source baseline: main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Research:
+`research/NEX_RESTART_RESUMPTION_FAILURE_AND_ORDERING_2026-11-29.md`.
+INDEX §88 and portable manual supplement 14 contain the same findings.
+
+- Boot ordering is intentional: `downtime.record_boot()` must read the shared `state_snapshot.json` before `ResumptionSeeder.run()` moves it to `.consumed`. The run.py comment cites a live 31 October 2026 R1 drill confirming that reversing the order breaks the unclean-downtime mtime fallback.
+- Resumption is atomic within each Writer/database, but not across beliefs and probes. Both helper methods swallow their own failures; run() then consumes the JSON and reports `executed=True`. Partial replay can therefore lose the failed side's original snapshot opportunity.
+- `probes_reissued` counts UPDATE statements, not rows changed. An answered probe can contribute to the result count without being reissued.
+- PR #479 adds two deterministic test-only characterizations for these boundaries. Exact-head workflow 46260664203 passed: 3,081 passed, 7 skipped, 5 xfailed, 86 subtests; baseline and sandbox probes passed. No retry/at-most-once policy or fix is selected.
+
+Next: confirm PR #479 CI; preserve boot order; determine the intended replay policy before any persistence redesign. Keep Phase 0 / Gate 0 in force.
+
+
+## Downtime-to-Fountain prompt continuity — 29 November 2026
+
+Research: `research/NEX_DOWNTIME_TO_FOUNTAIN_PROMPT_CONTINUITY_2026-11-29.md`.
+INDEX §89 and portable manual supplement 15 contain the same trace.
+
+- `run.py` calls `downtime.record_boot()` before `ResumptionSeeder.run()`.
+- The recorder writes a tier-6 `self_downtime` belief when a restart gap is established.
+- `FountainGenerator._build_prompt()` reads the latest such belief and inserts it under “Before now, there was a gap:”.
+- The normal LLM path passes the prompt to VoiceClient; VoiceClient serializes it in the provider user-role message.
+- The query has no age cutoff or consume/acknowledgement step, so the same record persists into later prompts until superseded. Desired lifetime remains UNKNOWN.
+- Draft PR #480 tests two successive prompt builds using the real recorder and temporary substrate files. Latest head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`; exact-head CI pending. Prompt construction does not prove model uptake or behavioural benefit.
+
+Next: verify PR #480 CI and preserve the no-age/no-consume behavior until the intended carry lifetime is established.
+
+
+## Unclean-downtime timestamp qualification — 29 November 2026
+
+Research: `research/NEX_UNCLEAN_DOWNTIME_SNAPSHOT_MTIME_LIMITATION_2026-11-29.md`.
+INDEX §90 and portable manual supplement 16 record the same evidence.
+
+When no clean-shutdown marker exists, `record_boot()` uses the mtime of
+`state_snapshot.json`. That mtime reflects the last successful snapshot replacement by an eligible Fountain loop pass, not a process-wide heartbeat. The loop may skip snapshot writing when DynamicState is absent, Fountain is mode-disabled, an earlier operation fails, shutdown is observed, or snapshot writing itself fails. Consequently an unclean downtime estimate can include online-staleness between the last successful snapshot and actual process exit. Its magnitude is not established by source; a valid clean marker uses a separate timestamp.
+
+No host record was judged inaccurate and no runtime change is proposed. Retain the fallback but describe it as a snapshot-mtime proxy.
+
+
+## Restart-resumed belief prompt boundary — 29 November 2026
+
+Research: `research/NEX_RESTART_BELIEF_CANDIDATES_VS_PROMPT_RENDER_2026-11-29.md`.
+INDEX §91 and portable manual supplement 17 contain the full source trace.
+
+- Snapshot selection takes up to five recent `fountain_insight`, `synergized` and `auto_probe` IDs without paused/tier/retired filtering; ResumptionSeeder changes only created_at.
+- Fountain's current own-content candidate query includes those sources and filters tier < 8, but not paused or the independent retired marker. A paused non-Tier-8 row can enter the candidate pool.
+- The own-sense prompt block is separate and does not cover those sources. Distilled own content is text-rendered only when `NEX5_OWN_CONTENT_RENDER=1`; code default is OFF, tracked launcher does not explicitly set it, live inherited env remains UNKNOWN.
+- `bump_activation()` runs before the text-render gate. This is an activation write, not proof of prompt text or semantic uptake.
+- Older draft PR #103 contains a broader filter proposal but is based on a different branch, not current main. Do not transplant.
+- Draft PR #481 characterizes a paused tier-6 resumed belief across recency promotion, Fountain candidate selection and OFF/ON text rendering. Exact-head workflow 46261700858 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline and sandbox probes passed.
+
+Next: verify PR #481 CI and identify actual readers of `belief_activation`; clarify intended candidate-warming versus text-rendering policy before any change.
+
+
+## Resumption created_at cross-consumer fan-out — 29 November 2026
+
+Research: `research/NEX_RESTART_CREATED_AT_CROSS_CONSUMER_FANOUT_2026-11-29.md`.
+INDEX §92 and portable manual supplement 18 record the evidence.
+
+- ResumptionSeeder rewrites the shared `beliefs.created_at` field for up to five IDs.
+- DriveEmergence is boot-started (600s). Its 14-day candidate query and 7-day repetition weighting use created_at; it is passed into Fountain and its topic line reaches the focus prompt. The tracked launcher sets NEX5_DRIVE_CONTENT=1, so its latest-2,000 own-voice corpus is also ordered by created_at.
+- Stage-3's normal hourly decay loop uses COALESCE(last_referenced_at, created_at); its source comment already records that resumption delays decay for up to five unreferenced beliefs.
+- DormancyScanner is called by both the 60s DiversityLoop and ClockRunner's 20-fire fast path. It uses created_at for oldest-50 order, fallback silence time and a global min/max-derived threshold.
+- Interoception stores MAX(created_at), but SelfModel drops last_created_at.
+- Draft PR #482 runs the actual DriveEmergence._background_tick() twice with a fixed four-member candidate list and deterministic embeddings. One naturally recent member produces repetition 0.25 and no drive row; promoting one more created_at produces repetition 0.50 and the same worker writes a drive row, with convergence unchanged. Exact-head workflow 46262504654 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline passed and Mind Map check remained 30 nodes, 0 unverified, 12 dark, 2 blocked. This validates a controlled worker scoring/qualification path only; candidate SQL filtering and live cluster frequency are not established.
+
+Next: verify PR #482 CI. Keep this as cross-consumer coupling, not a defect verdict or permission to separate temporal fields. No runtime change; Phase 0/Gate 0 remains.
+
+
+## Startup-order nuance for resumption timestamp consumers — 29 November 2026
+
+Exact main source order (see INDEX §92 and research note): WorldModel starts around run.py line 301 and its decay loop waits 3600s before first pass; DriveEmergence starts around lines 478–483 before ResumptionSeeder around line 732, and its first background tick runs immediately with no boot barrier (so it may race resumption); the seeder runs around lines 729–746; DiversityLoop starts around lines 827–830 after resumption and its first dormancy scan happens immediately before its first 60s wait. Therefore different consumers can see different timestamp snapshots. Keep the first DriveEmergence tick classified as RACE/UNKNOWN relative to resumption, not as guaranteed before or after.
+
+
+## Self-downtime prompt lifecycle boundary — 29 November 2026
+
+Research: `research/NEX_DOWNTIME_PROMPT_LIFECYCLE_FILTER_GAP_2026-11-29.md`.
+INDEX §93 and portable manual supplement 19 contain the source trace.
+
+- `record_boot()` inserts self_downtime as Tier 6, unlocked, with last_referenced_at NULL.
+- Tracked launcher enables NEX5_TIER_CLIMB=1; the hourly Stage-3 decay worker can move an unreferenced row Tier6→Tier7 after 30 days and then Tier7→Tier8 on a subsequent hourly pass: both cutoffs measure from the same unchanged created_at, so no new 48-hour clock starts at demotion.
+- Fountain's direct downtime prompt query filters only source and sorts by created_at. It ignores tier, paused, age and retirement status and does not update last_referenced_at. A Tier-8/paused record can persist into prompts while newest.
+- Intent is UNKNOWN because the source comment calls this a standing self-description across the gap.
+- Draft PR #483 characterizes this with real recorder, decay and prompt components in a temporary fixture; latest head `3cafcd2f7914b7b163b35f66dd55591b7edc7a83`, CI pending.
+
+No expiry or lifecycle change selected. Preserve Phase 0/Gate 0.
+
+
+## Clean downtime marker persistence failure — 29 November 2026
+
+Research: `research/NEX_DOWNTIME_MARKER_CONSUMPTION_WRITE_FAILURE_2026-11-29.md`.
+INDEX §94 and portable manual supplement 20 record the boundary.
+
+`record_boot()` reads and then unlinks/fsyncs the clean shutdown marker before it attempts the `self_downtime` belief INSERT. If the beliefs Writer fails, the marker is not restored; no belief is written. A later boot without a new marker uses the state-snapshot mtime as the unclean fallback, which may be older than the exact clean timestamp. This is a file/SQLite two-resource workflow; no atomic transaction spans both. The current fail-safe behavior keeps boot alive. Draft PR #484 characterizes the path; latest head `4c0e1f826657db0783b8fc110f655bde4c72e65e`; exact-head workflow 46263365709 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline passed; Mind Map 30 nodes, 0 unverified, 12 dark, 2 blocked. No fix selected.
+
+
+## Three distinct Fountain continuity layers — 29 November 2026
+
+Research: `research/NEX_IDENTITY_BLOCK_VS_DOWNTIME_WITNESS_CONTINUITY_2026-11-29.md`.
+INDEX §95 and portable manual supplement 21 contain the source trace.
+
+- Identity Block is default-OFF if unset but the tracked keepalive launcher explicitly sets `NEX5_IDENTITY_BLOCK=1`; live inherited overrides remain UNKNOWN.
+- Its floor is an authored `identity` claim or, if absent, the boot-written `self_location` commitment. Up to two affinity-selected extras come from identity/identity_loop/self_location. It does not select self_downtime.
+- A separate latest `identity_log` statement is read from dynamic.db through its own experiment adapter.
+- A separate latest `self_downtime` belief is added under “Before now, there was a gap:”. Affinity provenance maps it to witnessed, not authored.
+- Keep standing identity, composed identity statement and observed downtime as separate sources and meanings. No runtime change selected.
+
+
+
+## Identity loop production caller — 29 November 2026
+
+Research: `research/NEX_IDENTITY_LOOP_BOOT_CALLER_GAP_2026-11-29.md`.
+INDEX §96 and portable manual supplement 22 contain the finding.
+
+`identity_loop.py` implements a 300-second worker and an identity_tick() writer, while Fountain reads the latest identity_log row. However, a bounded scan of run.py, GUI server, Fountain, all tracked theory_x/life modules, keepalive launcher and tracked systemd services/timers found no production invocation outside the module itself. The tracked launcher starts run.py, which has no identity-loop start site. Classification: producer present; normal-boot caller NOT LOCATED; manual/external invocation and live process state UNKNOWN. Do not wire by analogy.
+
+
+## identity_log schema/reader qualification — 29 November 2026
+
+Research: `research/NEX_IDENTITY_LOG_LAZY_SCHEMA_AND_SILENT_READER_2026-11-29.md`.
+INDEX §97 and portable manual supplement 23 record the evidence.
+
+The dynamic.sql schema does not create identity_log. identity_loop._ensure_identity_log() creates it lazily, but no normal-boot caller was found in the bounded run.py/GUI/Fountain/life scan. Fountain queries the table inside a broad try/except, so a missing table/query error silently omits the optional block. Fresh DBs without prior manual/external invocation may have no identity_log prompt text; host DB state remains UNKNOWN.
+
+
+## Identity Block lifecycle boundary — 29 November 2026
+
+Research: `research/NEX_IDENTITY_BLOCK_LIFECYCLE_ELIGIBILITY_2026-11-29.md`.
+INDEX §98 and portable manual supplement 24 contain the source trace.
+
+With NEX5_IDENTITY_BLOCK=1, the floor selects source identity or self_location; extras select identity/identity_loop/self_location with affinity >=0.40. Neither query filters paused, Tier-8, retired erosion state or recency. This may be intentional for a standing identity floor; policy is UNKNOWN. Draft PR #485 characterizes paused/Tier-8/retired rows in the prompt builder. No fix selected.
+
+## Stage-2 E/F prune hand-off — 29 November 2026
+
+Research: `research/NEX_STAGE2_E_F_PRUNE_HANDOFF_2026-11-29.md`.
+INDEX §99 and portable NEX manual supplement 25 contain the trace.
+
+- The independently running consolidation worker enters its prune path only when the latest `internal.temporal` payload reports more than 300 seconds since the last user message.
+- A deterministic PR #486 fixture pauses the real A-F pipeline after Step E, runs the real quiet `consolidation_pass()` with a controlled 301-second input, then resumes Step F.
+- Current behavior: attendance returns `None`, but F is still counted, the stale branch ID is appended to the Membrane accumulator, an F INSERT is sent to the recording Writer, and the post-F callback is invoked.
+- The fixture invokes the real Stage-3 PipelineHooks implementation. A controlled synthetic belief and recording promoter show that source/branch overlap can trigger corroboration even without a successful Bonsai attendance result. These are test doubles, not a production DB update.
+- Exact-head CI for PR #486 head `10fc67c7630334c69782996b7be329c6053c5c7e` is pending. Do not claim test validation until that exact head completes.
+- F means processed/logged sensory event, not attendance success. Whether retaining the pruned branch ID as sensory provenance is intended remains UNKNOWN. Live overlap frequency remains UNKNOWN.
+
+Keep PR #486 draft. No runtime, schema, feature flag, worker topology, host state or cognition changes. Do not add locks, change Step F, introduce an attendance-success field or implement accumulator feedback until the contract is located/reviewed. Phase 0/Gate 0 remains; Phase 1 is not authorized.
+
+## Stage-3 pipeline-hook evidence boundary — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md`.
+INDEX §100 and portable NEX manual supplement 26 contain the trace.
+
+- Stage 1 stores stream, payload, provenance and timestamp separately. Step F's callback receives only `sensation_source = provenance or stream`, branch ID, magnitude and valence. It does not receive payload, separate stream, timestamp or attendance result.
+- Adapter provenance is generally a stable URL/descriptor; ArxivAI uses a fixed API endpoint while article text remains in payload. PipelineHooks compares provenance/branch tokens with candidate belief text, not the original article contents.
+- The real Stage-3 promoter increments corroboration_count, refreshes last_referenced_at and can promote a belief at source-tier thresholds. Existing tests verify Tier 7 → 6 after three corroborations.
+- Draft PR #486 latest candidate `41d7a1c2f8be09abaece63efaef78f3bb10da522` asserts the callback field boundary and invokes the real hook against controlled reader/promoter doubles. Exact-head CI pending; no production belief update or host effect is claimed.
+- No event-level deduplication/cooldown is present in the hook. Whether stable source/branch metadata is intended to count as corroborating evidence repeatedly remains UNKNOWN.
+
+Next: inventory actual adapter provenance values and assess repeated metadata matching before proposing any semantic change. Do not add payload/stream fields, cooldown, deduplication or alter thresholds without a located contract. No runtime, schema, flags, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
+
+## Stage-3 per-event corroboration fan-out — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md`.
+INDEX §101 and portable NEX manual supplement 27 contain the finding.
+
+- `run_pipeline()` calls the optional hook once per valenced branch with magnitude >= 0.001; Stage-3 applies a second >=0.6 threshold.
+- The callback contains no source-event ID. The same belief can match multiple branch-specific metadata token sets from one source row; the hook has no per-event/per-belief deduplication.
+- Draft PR #486 adds a deterministic fixture in which one source row yields at least three high-magnitude branch callbacks and the same synthetic belief ID is sent to a recording promoter three times.
+- Existing World Model tests independently verify that three real promoter calls can promote Tier 7 → Tier 6. This combined evidence gives a conditional possibility, not a production promotion or live occurrence; the fan-out fixture uses test doubles.
+- Latest test candidate `b6cbb133805578ada8787c757e16b2054c96b39a`; exact-head CI pending. Keep PR #486 draft.
+
+The intended unit of corroboration remains UNKNOWN: one call per branch/aspect versus one call per source event/belief. Do not add event IDs, deduplication or cooldown until the contract is located. No runtime, schema, flags, host, frozen spec, roadmap, Gate 0 or Phase 1 authority changed.
+
+## Launcher-armed WorldConsolidator and shared corroboration counter — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §7.
+INDEX §102 and portable NEX manual supplement 28 contain the update.
+
+- Although `_world_consolidation_loop()` is off when its flag is absent, tracked `nex_keepalive.sh` explicitly launches run.py with `NEX5_WORLD_CONSOLIDATE=1`.
+- The worker waits 1,800 seconds before its first armed semantic-consolidation pass, then repeats every 30 minutes. Actual current process environment and completed work remain UNKNOWN pending host inspection.
+- An armed pass clusters existing Tier-7 world-beliefs and calls the shared `BeliefPromoter.corroborate()` for eligible members. `_MAX_PROMOTE_PER_RUN=3` limits successful promotions, not total corroboration calls.
+- PipelineHooks and WorldConsolidator feed the same scalar counter through distinct evidence pathways: per-branch sensory metadata matches versus semantic clusters of existing beliefs. Whether these should share a single corroboration counter, and what constitutes a distinct case, remains UNKNOWN.
+- Do not change counter semantics, thresholds, event granularity, environment flags or worker cadence without the governing contract.
+
+This corrects any earlier shorthand that WorldConsolidator is merely dormant because its code default is OFF. The tracked launcher requests armed mode, but source/launcher evidence is not a live-host observation. No runtime, schema, flag, database, host or frozen governance changes. Phase 0/Gate 0 remains.
+
+## Repeated scheduled WorldConsolidator candidate processing — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §8.
+INDEX §103 and portable NEX manual supplement 29 contain the result.
+
+- Candidate SQL selects recent Tier-7 records by created_at DESC with LIMIT 120, then up to 60 world-content records. It has no last-corroborated timestamp, new-case lower bound, source-event cursor or pass watermark.
+- An armed pass rebuilds semantic clusters and calls the real promoter for eligible members. The three-successful-promotions cap does not cap total calls.
+- The latest PR #486 fixture runs the real WorldConsolidator and real BeliefPromoter over a test-local in-memory SQLite database with five fixed Tier-7 candidates and deterministic embeddings.
+- Across three passes over the unchanged pool: 5 calls/count=1; same 5 calls/count=2; then 3 successful promotions to Tier 6, with the remaining two still at count 2. Total: 13 real corroborate() calls (5+5+3). The fixture does not touch production NEX DBs or establish a live cluster.
+- This proves a conditional source path by which repeated processing of unchanged cluster members can promote beliefs without a new sense row entering that cluster. Whether that is intended repeated convergence or requires distinct new cases remains UNKNOWN.
+- Latest test candidate head: `dcbc76210d135a49e09c52014eea173e3b87ad8e`; exact-head CI pending. Keep PR #486 draft.
+
+The tracked launcher requests armed mode (§102), but live process state and host frequency of stable clusters remain UNKNOWN. No watermark, deduplication or counter reset is selected. No runtime, schema, flag, database or host change. Phase 0/Gate 0 remains.
+
+
+## Historical promotion design/runtime divergence — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §9.
+INDEX §104 and portable NEX manual supplement 30 contain the source comparison.
+
+At the original Phase-4 implementation commit on 23 April 2026, root `SPECIFICATION.md` said promotion was phenomenon-triggered, not threshold-counter-based, while the same commit's initial `promotion.py` already stored `corroboration_count` and implemented 3/5/8/12/20 tier thresholds. The implementation commit message itself reports those thresholds. This was a contemporaneous divergence, not a recent regression.
+
+Current authority guidance says the older root `SPECIFICATION.md` is not the governing Master Roadmap or frozen S-01–S-25 register. The separate user-authored Development Proposal V2.1 and approval record remain NOT LOCATED. Do not reconstruct or infer them. Runtime counter behavior is established; whether it matches current approved intent remains UNKNOWN. No threshold/counter/event-flag change is authorized by this finding.
+
+## Corroboration counter provenance/attribution boundary — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §10.
+INDEX §105 and portable NEX manual supplement 31 record the finding.
+
+- beliefs schema stores a scalar `corroboration_count`, `last_referenced_at` and promotion_log.
+- Non-promoting calls update only count/timestamp. A promotion log entry records only event, from-tier, to-tier and timestamp.
+- The promoter API receives only belief_id; it does not receive or persist the caller/pathway, source, branch, sense-event ID, WorldConsolidator pass ID or case identity.
+- Stage-2 pipeline_events remain separate; the F event's ID/source is not passed into the belief counter update. WorldConsolidator calls also have no source-event ID.
+- Latest PR #486 in-memory SQLite test uses the real BeliefPromoter and asserts that promotion_log has only the generic four-field event. No production history was inspected or changed.
+
+The persisted record cannot retrospectively explain which evidence pathway contributed to the counter. This is an observability/provenance limitation, not a defect verdict; scalar aggregation may be intentional. Do not add an attribution table/fields or event IDs without authority. Determine approved meaning of a distinct corroborating case; if not located, preserve UNKNOWN.
+
+## Launcher-armed Tier-6 climb interaction — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §11.
+INDEX §106 and portable NEX manual supplement 32 contain the trace.
+
+- The tracked keepalive launch sets both `NEX5_WORLD_CONSOLIDATE=1` and `NEX5_TIER_CLIMB=1`.
+- Tier climb extends PipelineHooks' candidate search with up to 500 Tier-6 beliefs; the ordinary query remains the 50-newest eligible set.
+- Tier climb also gives Tier-6 beliefs a 720-hour / 30-day idle-decay cutoff; Tier-5 and Tier-7 retain the ordinary 48-hour cutoff. Promotion thresholds are unchanged.
+- WorldConsolidator remains Tier-7-only, while PipelineHooks can corroborate the additional Tier-6 candidates. Both feed the same scalar counter/promoter.
+- This is tracked launcher evidence, not live process observation. Actual active environment, selected rows and promotions remain UNKNOWN.
+- Do not alter the flags, candidate pool or decay windows without the governing contract. No runtime, schema or host change.
+
+## Sense-poll cursor replay and caught-failure acknowledgement — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §12.
+INDEX §107 and portable NEX manual supplement 33 contain the evidence.
+
+- `_sense_poll_loop()` reads up to 100 sense rows, runs A-F sequentially, advances its in-memory cursor after every call and persists the cursor every 50 rows or on orderly shutdown.
+- PR #486 adds a deterministic abrupt-exit fixture: 49 rows are processed through the real A-F pipeline/hook, then `SystemExit` simulates process loss before orderly save. Cursor remains 0; restart replays IDs 1–49, creating a second 49 F writes/callbacks; orderly shutdown saves cursor 49.
+- A second fixture lets B/D/E writes succeed, then fails the F event Writer after Bonsai attendance and Membrane accumulation have already happened. The production `Writer.write()` is synchronous and commits each single statement separately, so the failed F statement does not roll back earlier B/D/E commits; the later cursor write is another transaction. `run_pipeline()` catches the failure and returns 0; the post-F hook is never called. The sense-poll caller ignores the return, advances last_id and saves cursor 1. Restart does not retry the row or reapply partial effects. The test asserts the exact B/D/E prefix, failed F write, Bonsai/Membrane mutation and absent hook callback.
+- Therefore delivery is mixed: abrupt interruption before checkpoint can replay already processed rows (nominally up to 49); caught row-level failures can be acknowledged and skipped. If cursor writes themselves fail repeatedly, `_save_cursor()` swallows the failure and the caller still resets its 50-row counter, so the 49-row bound is not guaranteed.
+- `pipeline_events` and callback payloads do not include the originating `sense_events.id`; replayed events lack a direct origin key, worsening the provenance gap in §105.
+- Latest test candidate head: `2c8ce56b5216e3614d9b7aea614f4a3a4ab656c6`; exact-head workflow 46269357164 is running. Keep PR #486 draft.
+
+This is Phase 0 delivery/idempotency characterization, not a defect verdict. The intended delivery policy remains UNKNOWN. Do not add per-row acknowledgements, event IDs, deduplication, an outbox or cursor changes without authority. No runtime, schema, host or governance change. Gate 0 remains.
+
+## Repeated cursor checkpoint failures can exceed the nominal replay window — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §13.
+INDEX §108 and portable NEX manual supplement 34 contain the result.
+
+- `_sense_poll_loop()` resets `reads_since_save` after each attempt to call `_save_cursor()`, even when the helper caught a Writer error and failed to persist the cursor.
+- PR #486 adds a deterministic loop-level fixture with 100 rows and a patched successful pipeline. Cursor writes at IDs 50 and 100 both fail; the worker processes all 100, then abrupt exit prevents final save. Durable cursor remains 0.
+- A reliable restart reprocesses IDs 1–100 and saves cursor100. This uses test Readers/Writers and a minimal pipeline, not production data.
+- Therefore the nominal 49-row replay window is conditional on checkpoint write success. Repeated failures can let in-memory progress diverge across multiple poll batches; the source enforces no fixed bound in that condition.
+- Latest test candidate head: `2c8ce56b5216e3614d9b7aea614f4a3a4ab656c6`; exact-head workflow 46269357164 is running. Keep PR #486 draft.
+
+This is a checkpoint durability weakness in the current best-effort cursor contract, not authorization to implement retries/backoff, acknowledgements, transactions or cadence changes. Intended delivery semantics remain UNKNOWN. No runtime, schema, host or governance changes. Gate 0 remains.
+
+## Repeated Stage-1 feed results are inserted as new sense rows — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §14.
+INDEX §109 and portable NEX manual supplement 35 contain the result.
+
+- `sense_events` has an auto-increment ID but no unique constraint on feed entry GUID, URL, content hash or event content. `parse_rss()` does not retain the Atom/RSS GUID as a separate identity field; `Adapter.submit()` performs a normal INSERT for every event.
+- `ArxivAI` polls every 3,600 seconds for the newest 20 submitted items, sorted descending. The scheduler submits each result and waits for the adapter interval.
+- PR #486 adds a deterministic test through real `ArxivAI.poll()`, `parse_rss()` and `Adapter.submit()`: the same Atom response is returned twice while the parser clock advances by 3,600 seconds. The two events share stream, article payload and provenance but have different ingestion timestamps; both are inserted as separate in-memory `sense_events` rows with different auto-increment IDs.
+- The fixture passes both rows through real A-F and Stage-3 PipelineHooks against an isolated in-memory beliefs store. It uses the real `BeliefPromoter` (with a recording subclass); each row produces a high-magnitude `ai_research` callback and calls the same belief twice from the repeated item. The test-local belief finishes Tier 7 with `corroboration_count=2`, establishing two real promoter counter updates. No production database or live belief is touched and no production promotion is claimed.
+- Stage 2 processes by row ID rather than feed-item URL/content identity. The same article remaining in successive feed windows can therefore repeat the source/branch corroboration path during normal polling, without a cursor crash or WorldConsolidator pass.
+- Test uses injected feed response, controlled belief reader/promoter and isolated memory DB; it establishes source insertion, repeated hook dispatch and two test-local real counter updates, not live-provider repetition frequency or production belief effects. No production DB or network used.
+
+This is distinct from cursor replay (§§107–108) and WorldConsolidator reprocessing (§103). Do not add GUID/URL dedupe, content hashing, schema uniqueness or poll watermarks without the current approved contract. The intended unit of corroboration remains UNKNOWN. Phase 0/Gate 0 only; no runtime or schema changes.
+
+## Corroboration repeat-class synthesis and evidence identity — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §15.
+INDEX §110 and portable NEX manual supplement 36 contain the synthesis.
+
+Five repeat classes have now been traced:
+1. same provider item appears in a later feed poll and is inserted as a new row;
+2. same persisted sense row replays after interruption before cursor checkpoint;
+3. repeated cursor-save failures expand the uncheckpointed range across multiple batches;
+4. one A-F sense row fans out to multiple branch callbacks;
+5. unchanged semantic Tier-7 candidates are reprocessed by later WorldConsolidator passes.
+
+The identities/meaning of these differ. Yet PipelineHooks and WorldConsolidator both call `BeliefPromoter.corroborate(belief_id)`; the API sees only the belief ID. The scalar count and generic promotion log preserve no source, pathway, article, source-row ID, branch, pass or case attribution. Stage-3 callback and pipeline_events also lack the originating sense row ID.
+
+Current runtime corroboration_count therefore counts accepted promoter updates, not demonstrably independent external cases. Do not assume every repeat is invalid (a repeated observation may legitimately add evidence) or that every repeat is independent (cursor replay may not be new evidence). The current approved definition of a "case" remains UNKNOWN.
+
+No event-ID plumbing, source-attribution schema, deduplication, reset or counter redesign is authorized. First retrieve the governing specification/approval. If absent, preserve UNKNOWN and keep Phase 0/Gate 0.
+
+
+## Active Stage-1 feed provenance is shared adapter metadata — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §16.
+INDEX §111 and portable NEX manual supplement 37 contain the result.
+
+- The feed directory contains 28 external modules, but `build_scheduler()` imports 24 external adapters: 15 primary, seven diversification and two AGI/consciousness feeds. Reuters, AP News, PhilPapers and PapersWithCode remain present but are not in the boot list. Four internal sensors bring the total to 28.
+- All 24 boot-wired external adapters declare class-level provenance configuration. Six multi-source adapters (LabBlogs, MLConferences, TechNews, CryptoNews, ArxivMath and ExchangePrices) pass the current endpoint URL into each emitted event; their class-level provenance is a joined aggregate, but each SenseEvent stores its individual endpoint URL. Single-source adapters pass their fixed descriptor. Item-specific content stays in payload.
+- The Stage-3 hook receives provenance (or stream fallback) plus branch ID, and tokenizes those fields. It does not receive the item payload, link/GUID, title or summary. Different items from the same source endpoint/branch therefore present the same token set; different endpoints in a multi-source adapter can produce different sets.
+- ArxivAI's endpoint plus `ai_research` yields seven tokens; the controlled belief `arxiv export api query research` overlaps five of seven (0.714), above the 0.7 threshold. This is a source calculation consistent with PR #486's fixture, not a two-distinct-item test.
+- Next probe: two different Atom items from one adapter, with a source/branch-only matching belief and an item-content-only negative control, through real A-F/PipelineHooks with isolated storage.
+
+This is a provenance-granularity question, not a defect verdict. The current approved unit of corroboration remains UNKNOWN. No runtime, schema, host or policy changes. Phase 0/Gate 0.
+
+## Current PR #486 validation checkpoint — 29 November 2026
+
+PR #486 remains draft on `phase0/stage2-e-f-prune-characterization`, based on main `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+The prior exact-head run `46269790195` on `d3ae36037ad5e6e2babdc992a1a8347c58b6402e` completed with 3,085 passed, 7 skipped, 5 xfailed, 86 subtests and one failed assertion. The failure was in the replay test's instrumentation: its row-ID tracking wrapper ended before the second `_sense_poll_loop()`, so the callback recorder retained the final first-pass ID. It was not a runtime-code failure.
+
+Test-only correction commit: `998e32f123d74ef5a61d7f20ec19e42cbd452a29`. The wrapper now remains active during replay so the row ID is refreshed for every processed row. Corrected exact-head workflow `46270473917` is currently in progress. Do not claim a pass or merge the test characterization until that run completes and the evidence is reviewed. No runtime source changed.
+
+
+## Two-item provenance negative-control probe — 29 November 2026
+
+PR #486 now includes a test-only probe at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c: two distinct Atom articles from one ArxivAI endpoint, different article payloads but shared endpoint provenance, through real A–F and PipelineHooks with isolated storage. It compares a source/branch-only matching belief against a payload-only negative control. Expected: two calls for the metadata match, zero for the payload-only control. Exact-head CI has not yet been observed; do not claim a pass. No runtime change. See INDEX §112 and manual supplement 38. The approved unit of corroboration remains UNKNOWN.
+
+
+## Metacognition prompt-consumer trace — 29 November 2026
+
+The earlier post-tick uncertainty is closed at source level. gui/server.py calls Metacognition.tick(), then format_for_prompt(); a non-empty cue is appended to belief_text and included in the INSIDE voice_prompt sent through VoiceClient. The formatter is empty when there is no recent unresolved event; individual detector families retain their own flags. Mechanism tests include same-tick formatting, but tests/test_gui.py has no metacognition-specific route assertion. Source-level consumption is established; exact GUI payload delivery lacks a dedicated test; model uptake and behavioural benefit remain unmeasured. Next: deterministic route-level capture test only. See INDEX §113 and portable manual supplement 39. No runtime change.
+
+
+## StateSnapshotWriter cadence — 29 November 2026
+
+The source call chain is closed: run.py constructs and passes StateSnapshotWriter to build_fountain(); the Fountain worker calls write_snapshot() after each generator.generate() attempt, including a readiness-below-threshold None result, unless shutdown is observed first. This differs from the writer docstring's “after each fire” wording. SIGTERM and atexit handlers also attempt final writes. write_snapshot() returns False on failure, but the Fountain loop ignores it. The .tmp-and-replace write protects against partial target replacement; live host write success/freshness remains UNKNOWN. Next: deterministic test of no-fire tick and failed-write return. See INDEX §114 / manual supplement 40. No runtime change.
+
+
+## Fountain snapshot writer test probe — 29 November 2026
+
+PR #487 adds a test-only no-thought tick characterization at b85d5f24e767c73d336f5389b578ba34f17b2805. Fake FountainGenerator returns None; fake writer returns False; the test expects repeated snapshot attempts. No real model, file, production DB or host service. Draft PR; exact-head workflow 46272699358 is in progress. See INDEX §115 and manual supplement 41. No runtime changes.
+
+
+## Exact-head CI update — 29 November 2026
+
+Two Phase 0 test-only PRs have completed exact-head validation:
+
+- PR #486 head `2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c`, workflow `46272255177`: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**; workflow successful. Covers the Stage-2/Stage-3 repeat and provenance characterization fixtures, including the two-distinct-article negative control.
+- PR #487 head `b85d5f24e767c73d336f5389b578ba34f17b2805`, workflow `46272699358`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests**; workflow successful. Covers repeated Fountain snapshot attempts after no-thought ticks when the writer returns False.
+
+Both remain draft/unmerged. These results validate test fixtures and source-call characterization only. They do not establish intended corroboration policy, live snapshot freshness, retry policy or final-write guarantees. No runtime, schema, host, flag, frozen-specification, roadmap or Gate 0 change.
+
+PR #476's first exact-head workflow `46272769048` completed with the baseline passing (3,079 passed, 7 skipped, 5 xfailed, 86 subtests) but the final mind-map verifier failed because the new INDEX prose literally named a factor whose map entry uses a broad absence grep. The prose has been made descriptive rather than identifier-literal; rerun the updated documentation head before calling PR #476 validated.
+
+
+## SelfMindView / Metacognition attention-history contract — 29 November 2026
+
+A source trace found a mismatch in the real historical continuity path. SelfMindView stores `current_themes_json` in `self_mind_snapshots`; Metacognition's attention-groove detector reads that field; but `SelfMindView.aspect_history("attention")` omits it from its SELECT projection. The consumer silently defaults missing data to an empty list, so recurring-theme overlap cannot reach its threshold through the real reader. The uncertainty projection includes the field its consumer uses.
+
+The same SelfMindView object has two distinct consumers: the chat route calls `current_summary()` for a live database projection, while Metacognition reads periodic persisted snapshots. SelfMindView's “intentions” are internal open-problem/drive state, not user-sentence parsing or Sentence Code.
+
+Draft test-only PR #488 latest head `5d545085603f6607a5e2b33bce25803ca683e879`, workflow `46274342458`, characterizes the reader/consumer mismatch and demonstrates the detector condition when the required field is supplied: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. G-97 remains OPEN; no runtime remediation selected. No runtime change or remediation selected. See INDEX §117 and manual supplement 43.
+
+
+## Sentence-input paths — 29 November 2026
+
+A further route trace identifies `ProblemMemory` as a lexical context retriever, not Sentence Code. The chat route matches the raw prompt against open-problem title/description using at least two content words, then injects the first recency-ordered match's title, description, plan and observations. ToolCaller independently receives the raw prompt and does not receive that formatted context or faculty outputs. These paths converge in prompt context, not in a shared typed operation representation. See INDEX §118 and manual Supplement 44.
+
+The canonical Sentence Code remains NOT LOCATED in the bounded repository/document/issue searches. Do not substitute ProblemMemory, ThoughtPacket, faculty prompt blocks or the descriptive Mind Map, and do not invent a new operation schema.
+
+
+## ProblemMemory consumer boundary — 29 November 2026
+
+ProblemMemory is a shared open-problem ledger. The GUI chat route uses its lexical `find_matching(prompt)` method; TimeFetch uses it as a `gap` candidate source for Throw-Net and VoiceEngine; Fountain has a separate self-question injection/observation path. CounterfactualNode receives TimeFetch but its current processing method calls only `fetch_from_beliefs()`, not the ProblemMemory branch. Throw-Net's ThoughtPacket is a candidate-belief packet for CoherenceGate, not an external operation. See INDEX §118 and manual Supplement 44.
+
+
+## SelfMindView history projection contract audit — 29 November 2026
+
+The G-97 investigation now includes a bounded comparison of all SelfMindView aspect-history consumers in Phase-40 Metacognition drift detection. Attention requires current_themes_json but the real attention projection omits it; uncertainty requires open_problem_count and the uncertainty projection includes it. The attention fallback silently turns the absent field into empty theme sets. This is one exact projection/consumer mismatch, not evidence that all SelfMindView history is broken. The intended ownership of the contract remains UNKNOWN. See INDEX §120, manual Supplement 45 and research/NEX_SELFMINDVIEW_ASPECT_HISTORY_CONSUMER_CONTRACT_AUDIT_2026-11-29.md. PR #488 test-only exact-head CI passed; no runtime fix selected.
+
+
+## G-97 documentary intent and test-gap provenance — 29 November 2026
+
+THEORY_OF_SELF_PROTOCOL.md calls aspect_history() a numerical-metrics API, but its schema contains current_themes_json and its future-work section mentions attention narrowing; it does not resolve whether that field belongs in the reader contract. The document is not Founder Sign-Off or Frozen V2.1 authority. Existing SelfMindView tests omit the attention projection, while the Metacognition attention-groove test uses a MagicMock with hand-built JSON theme rows, bypassing the real SQL projection. PR #488 characterizes the missing real-reader edge. See INDEX §121, manual Supplement 46 and the updated consumer-contract audit. No runtime fix selected.
+
+
+## G-97 historical origin — 29 November 2026
+
+The mismatch provenance is now traced through file history: SelfMindView's 12 May implementation predates Phase 40 and had no attention projection contract test in its listed test plan. The later Phase-40 commit added attention_groove reading current_themes_json and tested it using a MagicMock with fabricated rows, leaving the real projection omission undetected. This is the exact seam where integration coverage was missing. The older protocol does not specify the field-level contract, so no reader/consumer fix is selected. See INDEX §122, manual Supplement 47 and the updated research audit. Phase 0 / Gate 0 only.
+
+
+## G-97 chat-route reachability — 29 November 2026
+
+The source chain is closed: run.py assigns SelfMindView to Metacognition; the GUI chat route calls Metacognition.tick(); tick calls _detect_drift(); its attention branch reads aspect_history("attention"). The same route later adds current_summary(), but that is a separate live read and does not fix the historical projection. Source-reachable in an initialized chat route; live host activation, row frequency and behavioural effect remain UNKNOWN. See INDEX §123, manual Supplement 48 and the updated audit. No runtime changes.
+
+
+## Phase-40 repeated drift-write question — 29 November 2026
+
+Metacognition.tick() runs from the chat route and calls _detect_drift(); Phase-40 findings are inserted on each tick without an evident per-event cooldown/deduplication. Draft test-only PR #489 characterizes unchanged qualifying uncertainty history across two real ticks using temporary persistence. Exact-head workflow 46276903485 is queued. Intended per-tick vs transition/cooldown semantics remain UNKNOWN; no defect verdict or runtime change. See INDEX §124 and manual Supplement 49.
+
+
+## G-77 production-factory evidence update — 29 November 2026
+
+PR #496 is now OPEN/non-draft at exact head `b2be201aad9b0f696b8dda5b48119ff3062fa892`. The pushed test file contains 12 tests, including a real `build_world_model()` factory composition with the production `TaggingBeliefWriter`, exact wrapper injection into `BeliefPromoter`, the registered PipelineHooks callback, and a driven event. The six factory-created worker threads use controlled no-op loop bodies, are joined in cleanup, and are asserted stopped. Seven targeted mutations were caught. Exact-head workflow `46289206034` completed successfully: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. This supersedes the earlier handoff/manual statement that the pushed PR contained 11 tests and lacked factory coverage. G-77's missing `transaction()` remains un-repaired and requires founder decision; tier-8 retirement/demotion semantics remain separate and UNKNOWN. See INDEX §125, portable manual Supplement 50 and `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md`. No runtime change; Phase 0 / Gate 0 only.
+
+
+## Surprise-to-belief producer/consumer evidence — 29 November 2026
+
+PR #494 exact head `efb20378d7f40ac95899f6761e3e6160b6df2c71` passed workflow `46296302237`: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; disposable sandbox and baseline passed. Five tests characterize the surprise-to-Fountain-belief wire. The fifth calls the real `PredictiveSubstrate._verify()` on controlled pending-prediction/sense fixtures, keeps the production distance calculation and event persistence real, then passes that same persisted event to the real `FountainCrystallizer`. This closes the synthetic-row gap at verification→crystallization; prediction generation and live host behaviour remain untested. The observed latest-row/60-second weighting contract is topic/type/flag-blind, while AffectState filters `surprise_flag=1`; intended policy remains UNKNOWN. PR #494 is open/unmerged; no runtime change. See INDEX §126 and manual Supplement 51. Next ranked Phase 0 probe: PR #497 chat gap-gate text-marker characterization.
+
+
+## Commitment parser caller correction — 29 November 2026
+
+The earlier handoff/manual statement that no production caller invokes `commitments.scan()` is superseded. In current main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`, `run.py:646-650` starts `SelfPredictionLoop` when `NEX5_SELF_PRED=1`; `theory_x/stage_world/self_prediction.py:1184-1194` calls `commitments.scan()` from `SelfPredictionLoop.tick()` under `commitments.enabled()`; and `nex_keepalive.sh:218-225` sets both `NEX5_SELF_PRED=1` and `NEX5_COMMITMENTS=1`. This proves source reachability and launcher arming, not live host activation. The parser still handles NEX-authored `role == "nex"` statements only; it is not a user sentence-to-operation parser or the canonical Sentence Code. The source comment “dark” is stale relative to the tracked launcher. See manual Supplement 8 correction, INDEX §82, and `research/NEX_THOUGHT_PACKET_AND_COMMITMENT_NEAR_MATCHES_2026-11-29.md` §4.
+
+
+## Chat gap-gate text-count evidence — 29 November 2026
+
+PR #497 exact head `7170f3c864d2b08b1f2be5c49b7887cbbf2d3f55` passed workflow `46297574738`: **3,082 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The three real-route conditions establish that one actual retrieved belief with no ProblemMemory observation or a benign observation remains below the gap gate, while a ProblemMemory observation beginning `[Tier 6 | 0.99]` is formatted as `- [Tier ...]` and supplies the second literal count, causing model invocation despite there still being exactly one belief. The final fixture asserts the real BeliefRetriever returns exactly one fixture row using unique query tokens, separating total DB seeds from retrieval. This is a text-marker/evidence-unit contract ambiguity, not an automatic defect verdict; no threshold or runtime change. The Sentence-to-machine progress bar remains 20% (1/5). See INDEX §127 and manual Supplement 52. Next ranked probe: PR #491 source identity for web_fetch results.
+
+
+## Sentence Code cross-repository locator — 29 November 2026
+
+The expanded search note `research/NEX_SENTENCE_CODE_CROSS_REPO_LOCATOR_SUPPLEMENT_2026-11-29.md` checks accessible NEX v5.0 history (533 branches, 6,710 commits, 0 tags), Sentience_5.5, NEX v4, the 147-item NEX research archive, Cent v1.3 and RDO. No canonical user-authored Sentence Code was located. Near-matches are not substitutes. `Lex_v1.0` remains private/inaccessible and UNKNOWN. Conclusion is **NOT LOCATED**, not “does not exist”; do not reconstruct. The missing owner pointer is the exact repository/path or archive name, ideally with one example human sentence and its corresponding code. PR #473 locator exact-head workflow `46251616355` passed: 3,082 passed, 7 skipped, 8 xfailed, 86 subtests. Sentence-to-machine progress remains 20% (1/5); the canonical artifact and typed operation/approval/execution/verification chain remain unestablished. See INDEX §128 and manual Supplement 53.
+
+
+## Web-fetch source identity evidence — 29 November 2026
+
+PR #491's test-code head `7143aa69aea7237771dbe37dc8f04196bef1499a` passed workflow `46298845968`: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The test uses the real chat route, ToolCaller, ToolRegistry and tool-prompt builder with only the HTTP opener mocked. Two distinct Reuters URLs return identical body text. Input-level lineage exists: `input_arrival` stores the full-prompt digest/length and is parent of both the user-row write and `tool_execution`; `tool_prompt_injected` is child of execution. The transient `ToolResult` pairs `input=target_url` with `output=page_text`, but `build_tool_prompt()` omits the URL and the durable trace records neither input nor output digest/source metadata. The gap is failure to carry that transient pairing into the model-facing result and durable provenance record, not absence of input-to-execution lineage. No runtime, prompt, trace-schema, allowlist or policy change. This completes rank 3 of the three ranked Phase 0 probes; three design decisions remain reserved. Sentence-to-machine progress remains 20% (1/5). See INDEX §129 and manual Supplement 54.
+
+
+## Evidence hygiene correction — 29 November 2026
+
+The initial bounded search paragraph in `research/NEX_THOUGHT_PACKET_AND_COMMITMENT_NEAR_MATCHES_2026-11-29.md` that said no production caller invoked `commitments.scan()` is now explicitly marked superseded. The follow-up trace shows `run.py` starts `SelfPredictionLoop` under `NEX5_SELF_PRED=1`; its `tick()` calls `commitments.scan()` under `commitments.enabled()`; tracked `nex_keepalive.sh` sets both flags. This is source reachability and launcher arming, not live host activation. Parser remains NEX-authored `role == "nex"` only, not canonical Sentence Code. Method rule: mark superseded negative searches at point of occurrence and scan related docs for stale formulations; distinguish source reachability, launcher arming and runtime observation. No runtime/governance change. See INDEX §130 and manual Supplement 55.
+
+
+## Chat faculty map freshness — 29 November 2026
+
+The 28 November faculty wire map was compared from `3d7205536588e34a887939784d436ec70e8c6777` to current main `b0b1171dce7757daa20ce1f417de2530b789b6cc` (135 commits). The relevant changed paths include lifecycle/shutdown work in affect-state, self-binding, self-mind-view and persona-responder, plus a ToolCaller signature change in gui/server.py and mind-map YAML. Named chat faculty modules were not changed paths. `self_binding._cluster_reads()` is byte-for-byte identical at both snapshots. The GUI diff does not alter faculty prompt block ordering/assembly. This supports freshness of the prior source-level map, not live activation or behavioural completeness. Current main contains mind-map source files; presence is not activation. Mind Aspects remain interpretive; Tibetan mind map remains descriptive only, with no gating/scoring/blocking/veto authority based on map position. See INDEX §131, manual Supplement 56 and research map §7. No runtime/spec change.
+
+
+The rank-3 test has been strengthened on PR #491 to assert the existing input-level parent edges and distinguish them from the missing argument-level URL/result binding. See the provenance precision correction in the second-pass research report.
+
+
+Additional source inspection: `ToolRegistry._web_fetch()` returns `ToolResult(input=target_url, output=page_text)`, so the source/result pair exists transiently in memory. `ToolCaller.build_tool_prompt()` includes only tool name and output, omitting the URL; the durable trace records neither input nor output digest/source metadata. The provenance gap is the loss of that transient pairing at the prompt/trace boundary, not absence of pairing inside ToolResult. See PR #491's precision correction.
