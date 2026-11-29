@@ -10,6 +10,7 @@
 - `NEX_REPOSITORY_REALITY_REPORT.md` — mainline source/CI reality and host/runtime unknowns.
 - `NEX_ARCHITECTURE_CROSSWALK_v2.md` — source boot graph, key producer/consumer paths and partial faculty crosswalk.
 - `NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md` — verified discrepancies and unresolved evidence gaps.
+- `docs/nex manual.txt` — portable NEX development method for AI/human contributors; orientation only, not governing authority.
 - `ADR-001.md` — M0.5 trace mechanism and rollback.
 
 
@@ -743,7 +744,7 @@ A source trace found a mismatch in the real historical continuity path. SelfMind
 
 The same SelfMindView object has two distinct consumers: the chat route calls `current_summary()` for a live database projection, while Metacognition reads periodic persisted snapshots. SelfMindView's “intentions” are internal open-problem/drive state, not user-sentence parsing or Sentence Code.
 
-Draft test-only PR #488 (head `8eec7b7fb9ce23bc100c8095bb41b6886bf87623`) characterizes the reader/consumer mismatch and demonstrates the detector condition when the required field is supplied. Exact-head workflow `46273829269` is still running; no pass is claimed. No runtime change or remediation selected. See INDEX §117 and manual supplement 43.
+Draft test-only PR #488 latest head `5d545085603f6607a5e2b33bce25803ca683e879`, workflow `46274342458`, characterizes the reader/consumer mismatch and demonstrates the detector condition when the required field is supplied: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. G-97 remains OPEN; no runtime remediation selected. No runtime change or remediation selected. See INDEX §117 and manual supplement 43.
 
 
 ## Sentence-input paths — 29 November 2026
@@ -751,3 +752,8 @@ Draft test-only PR #488 (head `8eec7b7fb9ce23bc100c8095bb41b6886bf87623`) charac
 A further route trace identifies `ProblemMemory` as a lexical context retriever, not Sentence Code. The chat route matches the raw prompt against open-problem title/description using at least two content words, then injects the first recency-ordered match's title, description, plan and observations. ToolCaller independently receives the raw prompt and does not receive that formatted context or faculty outputs. These paths converge in prompt context, not in a shared typed operation representation. See INDEX §118 and manual Supplement 44.
 
 The canonical Sentence Code remains NOT LOCATED in the bounded repository/document/issue searches. Do not substitute ProblemMemory, ThoughtPacket, faculty prompt blocks or the descriptive Mind Map, and do not invent a new operation schema.
+
+
+## ProblemMemory consumer boundary — 29 November 2026
+
+ProblemMemory is a shared open-problem ledger. The GUI chat route uses its lexical `find_matching(prompt)` method; TimeFetch uses it as a `gap` candidate source for Throw-Net and VoiceEngine; Fountain has a separate self-question injection/observation path. CounterfactualNode receives TimeFetch but its current processing method calls only `fetch_from_beliefs()`, not the ProblemMemory branch. Throw-Net's ThoughtPacket is a candidate-belief packet for CoherenceGate, not an external operation. See INDEX §118 and manual Supplement 44.
