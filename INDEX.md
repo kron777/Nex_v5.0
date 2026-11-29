@@ -3320,3 +3320,12 @@ The Writer transaction callback runs on the worker thread and must use the suppl
 Harmonizer's tier-8 retirement followed by `decisive_contradiction()` can map tier 8 back to tier 7. PR #496 characterizes this as a separate pre-existing semantic issue masked by the wrapper failure. The intended retirement/demotion precedence remains UNKNOWN; no fix is selected. GUI `build_state()` partial-start cleanup remains separately recorded in open issue #445.
 
 See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md` and portable manual Supplement 50. Phase 0 / Gate 0 only; no runtime, schema, flag, host state, cognitive policy, frozen specification or roadmap change.
+
+
+## §126 — Surprise-to-belief producer/consumer evidence (29 November 2026)
+
+PR #494 is a five-test Phase 0 characterization. Four downstream tests show that a topic-X surprise can weight an unrelated topic-Y Fountain belief, changing confidence from 0.70 to 0.898 and potentially reversing real retriever/chat ordering. The fifth test seeds a controlled pending external-input prediction and sense event, calls the real `PredictiveSubstrate._verify()`, then passes that persisted producer-written event through the real `FountainCrystallizer`. Only the embedding vector is deterministic; the production distance calculation, event persistence and consumer remain real. This closes the synthetic-row gap at the verification-to-crystallization boundary, but does not call real prediction generation or establish live host behaviour.
+
+Exact-head workflow `46296302237` on `efb20378d7f40ac95899f6761e3e6160b6df2c71` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and full baseline passed. PR #494 remains open/unmerged.
+
+The observed contract is still UNKNOWN by design: crystallizer confidence weighting uses the latest surprise row in 60 seconds without filtering topic, prediction type or `surprise_flag`; AffectState filters the same table for `surprise_flag=1`. No policy change is proposed. The next ranked Phase 0 probe is PR #497's chat gap-gate text-marker characterization. See manual Supplement 51 and `research/NEX_ARCHITECTURE_CHALLENGE_SECOND_PASS_2026-11-29.md` §5.
