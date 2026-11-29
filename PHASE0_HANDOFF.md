@@ -234,7 +234,7 @@ Claude must independently query the repository and CI before acting. Do not trea
 - PR #272 merged as `90ffd57c75b33eff161ea33e29388e0732f0290e`; exact head `67fcf46a84bcfae5b5a309502680fffe8bb347b8`, run `46035516300`: 2,632 passed, 7 skipped and 45 subtests.
 - G-65's former “no boot invocation” statement is superseded: the tracked launcher sets `NEX5_SELF_PRED=1`, `NEX5_RECONCILER=1`, and `NEX5_EXPECT_LEARN=1`; SelfPredictionLoop calls Expectations reconciliation behind the corresponding gate. Host-effective activation remains UNKNOWN.
 - G-76 remains open for founder clarification: ordinary use increments `use_count`, while erosion stage checks use `reinforce_count`; the reviewed runtime reinforcement caller is the corroboration-promotion path.
-- G-77 is closed by #270; G-78 is closed by #271. G-79's compare-and-set fix is merged by #272 and closed on current main.
+- G-77's raw-Writer stale-transition race is closed by #270, but the separate production `TaggingBeliefWriter.transaction()` compatibility gap remains OPEN under PR #496. Exact-head workflow `46289206034` passed 3,091 passed, 7 skipped, 5 xfailed, 86 subtests, including the real production factory composition; no runtime repair is authorised and deployed-host effect remains UNKNOWN. Forwarding `transaction()` alone also exposes the unresolved tier-8→7 retirement/demotion interaction. G-78 is closed by #271. G-79's compare-and-set fix is merged by #272 and closed on current main.
 - PR #259 remains open and Gate 0 HOLD. Gate 0 is pending founder review; Phase 1 remains unauthorized. The frozen S-01–S-25 register and Master Roadmap are unchanged.
 
 The canonical manual is `INDEX.md`; its plain-text mirror is `NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt`. Keep both byte-for-byte synchronized after the four-file content update. No host collection, runtime activation, flag change or live database access was performed.
@@ -828,3 +828,52 @@ The rank-3 test has been strengthened on PR #491 to assert the existing input-le
 
 
 Additional source inspection: `ToolRegistry._web_fetch()` returns `ToolResult(input=target_url, output=page_text)`, so the source/result pair exists transiently in memory. `ToolCaller.build_tool_prompt()` includes only tool name and output, omitting the URL; the durable trace records neither input nor output digest/source metadata. The provenance gap is the loss of that transient pairing at the prompt/trace boundary, not absence of pairing inside ToolResult. See PR #491's precision correction.
+
+
+## Phase 0 follow-through — rendered gate and PEW signal contract (29 November 2026)
+
+- PR #497 combines the real FocusLoop → ProblemMemory producer path and real ToolCaller/ToolRegistry web_fetch producer path into one rendered-text gap-gate consumer characterization. Exact-head workflow 46299851328 passed: 3,083 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The intended semantic count (belief rows only vs broader evidence) remains UNKNOWN.
+- PR #498 tests a producer-generated score 0.3 through real PredictiveSubstrate verification and Fountain crystallization. Both binary surprise flags are 0, while persisted confidence rises to 0.766 under the current continuous PEW formula. Corrected exact-head workflow 46300229982 passed: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The meaning of "routine confirmation stays at baseline" remains insufficiently specified; no fix is selected.
+- Manual Supplement 57 and INDEX §§132–131 record the source paths, limits, exact CI and method lessons. Keep INDEX and Claude mirror byte-for-byte synchronized.
+- Sentence-to-machine remains 20% (1/5). Canonical Sentence Code remains NOT LOCATED; do not reconstruct. No Gate 0 progression, runtime change or Phase 1 behaviour work is authorized by these studies.
+
+
+## Chat AUTO register fallback — 29 November 2026
+
+The browser's AUTO dropdown is an empty value; app.js omits `register` when empty, then api_chat() explicitly defaults to Philosophical. The helper `default_register()` and stub `classify()` both return Conversational; neither is called by this API fallback. The 29 May 2026 commit `b4883ed7d85d` records Philosophical as an intentional probe-quality choice. Later Fountain research (commit `1151e439093d`) found that Philosophical narrowed inward-facing Fountain outputs while a gated Conversational/outward synthesis path produced cross-domain outputs over eight fires; that is Fountain-path evidence, not a chat-default A/B. Philosophical is also exempt from the thin-belief gate.
+
+PR #495's full-suite run was red because its plain negative-control query matched seeded beliefs; do not cite its result as green. PR #497 now has a synthetic-token AUTO route test through real MembraneState/QueryRouter with an explicit zero-row BeliefRetriever assertion. Expanded exact-head workflow `46302088104` on `961f317201396716a491984605e1669f6aefaf36` passed: 3,084 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The AUTO product contract remains unresolved and no register/UI/gate change is selected. See INDEX §134, manual Supplement 58 and `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`.
+
+
+Membrane cross-check: QueryRouter OUTSIDE returns no register hint, INSIDE returns `philosophical`; the API applies the hint only when no register was explicit. Thus the initial Philosophical AUTO fallback remains Philosophical on both sides. The new PR #497 test exercises the real OUTSIDE route; the INSIDE behavior is source-inspected. No route change selected.
+
+ 
+## Bounded arithmetic sentence-to-operation positive control — 29 November 2026
+
+PR #500 exact-head workflow 46301998078 at bed818966 passed: 3,093 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. Real chat route test confirms "calculate 15 * 37" → python_exec → print(15 * 37) → 555 → actual model request. build_state(with_tools=True) constructs ToolRegistry/ToolCaller on the normal server path; live-host activation remains UNKNOWN. This is one bounded regex-selected arithmetic family, not general Sentence Code or a typed operation/approval framework. Existing tool AST tests reject arbitrary imports/file access/loops etc.
+
+Existing PR #459 shows the same type of arithmetic operation can execute successfully and then be suppressed by the Technical graph-gap gate; early refusal returns/stores tool_used=NULL and does not call the model. Therefore execution, delivery and durable attribution are distinct. No policy fix selected. See INDEX §135, manual Supplement 59 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); canonical Sentence Code NOT LOCATED.
+
+
+## NEX-authored commitment parser versus user sentence compiler — 29 November 2026
+
+PR #500 now adds a scanner test showing the same time-bound "I will ..." sentence is ignored as a user message but recorded as a typed commitment when authored by NEX. Earlier workflow 46303048229 was cancelled after a superseding commit; exact-head workflow 46303253791 passed: 3,094 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The source path is run.py → SelfPredictionLoop (NEX5_SELF_PRED) → commitments.scan() (NEX5_COMMITMENTS) → typed obligation/deadline/discharge record → expectations reconciler. The tracked launcher arms the loop, parser, reconciler and commitment valence; live-host activation remains UNKNOWN. User/admin messages are parsed only for narrow release acts, not obligations. The commitment path verifies NEX's own claims; arithmetic ToolCaller transforms user sentences into bounded capability arguments. Keep those opposite-direction paths distinct; neither is general Sentence Code. See INDEX §136, manual Supplements 59–60 and the arithmetic/commitments comparison research note. No runtime/schema change.
+
+
+## NEX-authored commitments versus user commands — 29 November 2026
+
+PR #500 adds a real scanner test: the same time-bound “I will…” sentence is ignored when authored by user/admin, but becomes a frozen typed commitment when authored by NEX. Exact-head workflow 46303253791 passed: 3,094 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. Source chain: run.py → SelfPredictionLoop (NEX5_SELF_PRED) → commitments.scan() (NEX5_COMMITMENTS) → typed claim/deadline/discharge → expectations reconciler. Tracked launcher arms those plus NEX5_RECONCILER and NEX5_COMMITMENT_VALENCE; live host state remains UNKNOWN.
+
+PR #491's downstream consumer characterization passed workflow 46299607541 (3,091 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox/baseline green): breached NEX commitments create event_valence/affect_nudges, but AffectState does not apply them while NEX5_EXPECT_MOOD is unset. Launcher sets NEX5_MOOD=1, which is a different flag. Subsequent chat and Fountain prompts omit the commitment/verdict; positive control shows owned-belief expectation learning does change the chat prompt. expectations._learn() explicitly skips commitments. Preserve the distinction between user arithmetic and NEX-authored claim verification; no common schema or runtime change. See INDEX §137 and manual Supplement 60.
+
+### Commitment evidence semantics — lexical criterion, not external verification
+
+The `think` evidence selector scans Fountain thoughts in the commitment window and checks topic-token overlap (minimum two tokens). A new controlled test provides an explicit denial of the promised reflection that still contains both topic tokens; `commitments.evidence()` returns `discharged=True`. This is evidence of the current lexical rule, not a defect verdict: the meaning of “reflect on” remains founder-owned. The `speak` path similarly checks topic overlap in NEX admin-session replies, not counterparty receipt or effect. The denial test is now on restacked PR #503 branch `phase0/sentence-operation-path-current-2026-11-29`, based on current PR #491 head `536e50a974ddb31f1ee9864044`; exact-head workflow 46305040624 is pending. Earlier attempts 46304327193 and 46304361212 were cancelled during sandbox build. Do not describe this as independent verification of an external-world outcome or add a semantic judge/filter without authority.
+
+## Phase 0 continuation — full commitment reconciliation and external-tool trust boundary (29 November 2026)
+
+Draft PR #504 extends the explicit-denial commitment probe through the real expectations reconciler. For the controlled “I will reflect on the threshold problem by tomorrow” fixture, a later thought explicitly denying the reflection but repeating both topic tokens is recorded as discharged; the reconciler persists the commitment as confirmed. Exact-head workflow 46306417067 on 8c4fb6053e14a91c95e0db47a46eb31148e41733 is in progress; no pass claimed. This characterizes the current lexical rule, not its intended semantic correctness.
+
+Draft PR #505 extends web-fetch trust research through the real chat route and VoiceClient request. Hostile page text reaches the model's user-role message, not its system-role message, without a source URL or explicit UNTRUSTED delimiter in the tool-result block. Exact-head workflow 46306658766 on 997d8dac1a2272ba2a8219f2a966a1bda84abba8 is in progress; no pass claimed. This proves prompt transport in a controlled fixture, not model uptake or exploitability.
+
+The manual now records these as Supplements 61–62; INDEX §§138–139. No runtime, schema, prompt, flag, threshold, host state, authority or cognition changes. Phase 0 / Gate 0 remains. Preserve Mind Aspect interpretation versus descriptive-only Tibetan Mind Map; neither may gate, score, block or veto action.

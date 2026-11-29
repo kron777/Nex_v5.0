@@ -360,6 +360,9 @@ The former “no boot invocation” conclusion from main `99ae476` is superseded
 - Corroboration's read/decision/write is serialized in the canonical beliefs Writer transaction. Decay writes are conditional on the snapshot tier, unlocked state and unchanged idle cutoff; decisive contradiction performs its read/decision/write transactionally.
 - PR #270 merged as `d2a5c107019d79276879f3ade6ebefd348686e36`; run `46032636987` passed 2,624 tests, 7 skipped and 45 subtests with baseline OK. Thresholds and promotion/demotion policy are unchanged.
 
+
+**Production-wrapper correction (29 November 2026; PR #496):** the PR #270 raw-Writer atomicity closure does not cover the production `TaggingBeliefWriter` wrapper, which lacks `transaction()`. Three production consumers fail/no-op on that wrapper: corroboration, decisive contradiction and prose-statistics rebuild. PR #496's 12-case test-only characterization, including the real production World Model factory composition, passed exact-head workflow `46289206034` (3,091 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox/baseline green). Forwarding the method alone also exposes tier 8→7 after Harmonizer retirement. **Status:** raw-Writer race closed; production-wrapper contract gap OPEN, no fix authorised, host effect UNKNOWN. See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md`.
+
 ### G-78 — Warrant survival parser did not decode stored promotion-log strings (CLOSED by PR #271)
 
 - **Sources:** `theory_x/stage_warrant/warrant.py::_promotion_events()`, `_survival()`; `tests/test_warrant_promotion_log_format.py`.

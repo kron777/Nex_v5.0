@@ -3113,3 +3113,234 @@ Research note updated:
 
 No runtime code, feature flag, policy, specification or host state
 changed. Phase 0 / Gate 0 remains unchanged.
+
+
+---
+
+## Supplement 57 — Rendered chat gate and continuous surprise-score contracts (29 November 2026)
+
+This supplement records two new Phase 0 producer/consumer characterizations. They are test and source evidence, not authorization to change runtime behaviour.
+
+### A. Chat graph-gap gate: multiple context producers feed one rendered-string count
+
+The production route assembles `belief_text` from retrieved belief formatting, then appends other context before it computes `belief_count = belief_text.count("- [Tier")`. The minimum is two. The count therefore describes occurrences of a presentation marker in the complete assembled string, not a typed count returned by the belief retriever.
+
+PR #497 now covers two distinct non-belief producer paths at this shared consumer boundary:
+
+1. **FocusLoop → ProblemMemory.** The real `focus_tick(state)` reads a recent Fountain thought, applies the existing length/relatedness guards, writes it as a ProblemMemory observation, and the real formatter later renders it as a bullet. A marker-bearing observation can supply the second counted `- [Tier` occurrence while the actual retrieval fixture still contains exactly one belief.
+2. **ToolCaller → web_fetch.** The real ToolCaller selects the allowlisted URL fetcher; the real ToolRegistry fetch adapter formats its returned body and the result is appended to the same `belief_text`. A paired ordinary-body control preserves the graph-gap refusal; two marker strings in the external result cause the same zero-retrieval Technical-register route to reach the deterministic model client.
+
+The combined exact-head test branch `0c5b1dcb8fe865c744423e06e9bfe4437953085a`, workflow `46299851328`, passed **3,083 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe and full baseline passed.
+
+**Disposition:** one shared rendered-text/control-boundary issue with multiple producer paths, not separate defects for each producer. Whether the gate is intended to count only actual belief rows or a broader class of explicitly grounded evidence remains UNKNOWN. The tests do not select a new threshold, a parser, a structured count or another policy. Do not change the runtime gate until that semantic contract is established.
+
+### B. PEW: continuous score versus binary surprise flags
+
+The producer writes a continuous distance score and derives two binary classifications: `surprise_flag = 1` above 0.5 and `big_surprise = 1` above 0.8. The PEW consumer `confidence_for_fire()` selects the latest event in the preceding 60 seconds and applies the continuous score formula without filtering on `surprise_flag`.
+
+PR #498 adds a producer-consistent test that uses the real `PredictiveSubstrate._verify()` and real `FountainCrystallizer.crystallize()` on isolated temporary databases. A score of 0.3 produces both flags as 0, but the persisted Fountain belief confidence rises from 0.70 to 0.766. The test retains the real normalization contract: NEX maps raw cosine to `(cosine + 1) / 2`, then defines distance as one minus that mapped value. Its first test attempt assumed plain `1 - raw cosine` and correctly failed at 0.15; the fixture vector was corrected to raw cosine 0.4 for a distance of 0.3. This was a fixture error, not a production-code defect.
+
+Corrected exact-head commit `8c220a33411646b6479d49dce71aa20f5b049d58`, workflow `46300229982`, passed **3,085 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe and full baseline passed.
+
+**Disposition:** source and test confirm the current continuous-score behaviour. The policy boundary remains UNKNOWN: the PEW origin says routine confirmation stays at baseline, but it does not state whether every unflagged positive score is routine. Do not add a flag filter, floor or formula change without the governing signal contract and founder decision.
+
+### C. Method lessons
+
+These two investigations add four reusable checks to the research–develop–observe method:
+
+- **Audit every writer to a shared rendered object.** When a later gate reads formatted text, enumerate all producers that append before the decision; do not inspect only the nearest formatter.
+- **Compare semantic units with presentation markers.** A belief row, a ProblemMemory observation and external fetched text are different evidence classes even if their strings can contain the same display prefix.
+- **Generate producer-consistent fixtures.** Prefer the real producer. Where a synthetic embedding is needed, derive it from the actual normalization function; do not assume a familiar formula.
+- **Trace the final consequence.** Assert the real route's model-call/prompt result, not only an intermediate count or helper return.
+
+When several paths converge on one consumer, deduplicate the finding at that consumer boundary. Keep the producer identities and their distinct trust contracts visible, but avoid opening a new defect for every upstream writer.
+
+The Sentence-to-machine progress bar remains **20% (1 of 5)**. Neither finding locates the canonical Sentence Code or completes the typed-operation, approval, execution, verification and end-to-end milestones. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 58 — Chat AUTO register selection and thin-belief exemption (29 November 2026)
+
+A source audit of the actual UI → route path found that the chat register labelled **AUTO** does not currently invoke automatic intent classification.
+
+- `gui/templates/index.html` places `<option value="">AUTO</option>` first in the register dropdown.
+- `gui/static/app.js::sendChat()` serializes the selected register as `register: reg || undefined`; the empty AUTO value therefore omits the field from the request.
+- `gui/server.py::api_chat()` then selects `Philosophical` explicitly when no register is supplied. The source comment dates this edit to 29 May 2026 and says it was for “probe-quality richness”.
+- `voice/registers.py::default_register()` returns `Conversational`, and `classify()` is a stub that also returns Conversational. Neither is called by this no-register API branch.
+- The chat gap gate separately exempts `Philosophical` from the minimum-belief refusal. Thus AUTO → omitted field → Philosophical also takes the Philosophical thin-belief exemption.
+
+### Design history and later evidence
+
+The fixed default was deliberate, not accidental. Commit `b4883ed7d85d` replaced the former `_executive.select(prompt, session_id=...)` call with a fixed Philosophical fallback. Its accompanying 29 May simplification plan calls Philosophical depth “the one robust quality lever” and records the instruction-routing fix plus Philosophical-default among that session's wins.
+
+There is also later, task-specific counter-evidence. The 3 June Fountain Synthesis-Emit experiment (commit `1151e439093d`) reported that a Philosophical register in the **Fountain fire path** repeatedly pointed the same model toward self-nature/existence phrasing despite varied hot beliefs. A gated Synthesis-Emit path using a Conversational register, an outward-facing task prompt and a varied hot set produced cross-domain outputs across eight observed fires. This is not a chat-route A/B and does not prove that the chat default is harmful. It does show that register direction is task-sensitive and that “Philosophical is richer” should not be generalized to every generation path.
+
+### Route test status and fixture correction
+
+The older PR #495 run `46283372998` failed one of its gap-gate tests. Its plain negative-control query matched seeded baseline beliefs after `init_all()`; the fixture had incorrectly assumed the initialized store contained no beliefs. Therefore PR #495's whole-suite result is **not** a green route-test validation and must not be cited as such.
+
+A test-only control is present on PR #497: `tests/test_chat_auto_register_fallback_characterization.py`. It uses only synthetic query tokens, asserts that the production Membrane classifies the query OUTSIDE, asserts that the real `BeliefRetriever` returns no rows, then submits the real `POST /api/chat` request without a register (the same omission produced by the UI's AUTO value). The OUTSIDE QueryRouter returns no register hint, so the API's initial Philosophical fallback remains. The test asserts the response register is Philosophical, while `default_register()` and `classify()` still return Conversational, and verifies that the route reaches the model with zero actual retrieval matches because of the Philosophical thin-belief exemption.
+
+**Exact-head validation:** expanded PR #497 head `961f317201396716a491984605e1669f6aefaf36`, workflow `46302088104`, passed **3,084 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe passed and the full baseline check reported OK. This closes the zero-retrieval AUTO route characterization for the controlled OUTSIDE case; the INSIDE register hint is source-inspected and also resolves to Philosophical.
+
+**Disposition:** source-confirmed UI/server semantic mismatch; intended product policy remains UNKNOWN. The historical comment establishes an intentional fixed default in its original probe-quality context, while the later Fountain experiment shows a different register can be more productive for outward synthesis. The founder decision remains whether AUTO should stay fixed Philosophical (and be labelled accordingly), become a real intent classifier with explicit fallback semantics, or use the documented Conversational default. These choices alter prompt posture and the thin-belief refusal boundary. No option is selected and no runtime/UI change is authorized.
+
+**Method lesson:** follow an empty UI value through browser serialization into the API fallback; inspect the historical reason for the choice; then seek counter-evidence from the same or adjacent generation path without collapsing different paths into one causal claim. A UI label is not proof of a classifier, and a helper's default is not proof that every caller uses it.
+
+See `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`. Phase 0 / Gate 0 only.
+
+
+**Membrane cross-check:** the real QueryRouter does not alter this default. Its OUTSIDE path returns `register_hint=None`; its INSIDE path returns `register_hint="philosophical"`. `api_chat()` applies a route hint only when the user did not explicitly select a register. Both sides therefore preserve the initial Philosophical fallback; AUTO is not being classified into Conversational or Analytical by the Membrane. The new PR #497 test exercises the real OUTSIDE route; the INSIDE return value is source-inspected and is also Philosophical. See the added cross-check in the research audit.
+
+---
+
+## Supplement 59 — Bounded arithmetic sentence-to-operation path (29 November 2026)
+
+NEX already has one narrow, source-reachable sentence-to-capability route. This is a positive control, not the missing general Sentence Code.
+
+### Actual path
+
+A user enters "calculate 15 * 37" through the real chat API. The API-side ToolCaller regex recognises the explicit arithmetic prefix, extracts the bounded numeric expression, checks the permitted character set and parses an AST with a node budget. It turns the sentence into the string-valued argument {"code": "print(15 * 37)"}. The real ToolRegistry interprets only its restricted numeric AST vocabulary (not arbitrary Python); the result is 555. The result is wrapped into a tool-result prompt block and reaches the real chat model request. The assistant row records tool_used="python_exec" on this normal successful path.
+
+This is not only an isolated helper: gui.server.main() calls build_state() with defaults, build_state(with_tools=True) constructs ToolRegistry and ToolCaller, and the real api_chat() handler invokes them before building the final VoiceRequest. Source reachability is established; live-host activation remains UNKNOWN.
+
+Exact-head PR #500 at bed818966091c1b336750de6546b7816962ef0cd, workflow 46301998078: **3,093 passed, 7 skipped, 5 xfailed, 86 subtests passed**; disposable sandbox passed; full baseline OK.
+
+### What is still missing
+
+The selector is regex/prefix-driven and the argument is a string-valued code field, not a durable typed intent/operation object with an identity. The model does not generate a structured tool call here. The API selects and executes the capability before the model receives the result. The current package exposes only three bounded capabilities: web_fetch, restricted arithmetic python_exec, and read-only beliefs_query.
+
+An ambiguous-input probe illustrates the distinction between syntax and intent. "what is 29/11/2026?" is not selected because the selector's alternative is what is followed by a single digit and a word boundary, which requires a one-digit number. "what is 2/11/2026?" does match and is interpreted as sequential division. This is not a policy-defect verdict; it shows that an AST allowlist constrains the expression after selection but does not determine whether a human intended a date or arithmetic.
+
+Existing unit tests also reject arbitrary imports, __import__, file access, assignments/loops, excessive exponents and natural-language input passed directly as code. This establishes a bounded execution language, not a general sentence compiler or approval system.
+
+### Execution, delivery and attribution are separate
+
+The existing PR #459 route test demonstrates that a successful arithmetic operation can execute before the graph-gap gate and still be suppressed on a Technical-register turn with too few belief matches. The registry returns 391, but the route then persists the refusal with tool_used=NULL, returns tool_used=null, and never calls the VoiceClient. The INFO tool log is excluded from the WARNING+ rotating disk sink; the optional influence trace is default-off. Thus ordinary chat attribution may not record that successful execution on this early-return path.
+
+By contrast, the default no-register route selects Philosophical and is exempt from the gap gate, so a pure calculation result can reach the model prompt. The combined tests demonstrate an execution/delivery/attribution split; they do not decide whether a successful capability result should count as sufficient evidence for the reply.
+
+**Disposition:** this is a real narrow sentence-to-capability bridge, but it does not supply the canonical Sentence Code, a general typed operation model, independent approval authority, external-world execution or verification. Do not build a replacement schema or weaken the graph gate on this evidence. Preserve separate contracts for original sentence, interpreted intent, typed operation, capability validation, approval (where warranted), execution, result provenance and independent verification.
+
+See research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains **20% (1 of 5)**; canonical Sentence Code remains NOT LOCATED. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 60 — NEX-authored commitments are typed claims, not user commands (29 November 2026)
+
+NEX contains a second sentence-to-typed-record path, but it runs in the opposite direction from the user arithmetic adapter.
+
+### Producer and identity boundary
+
+The real `commitments.scan()` reads new Fountain events and conversation messages, but parses only utterances whose role is `nex`. The same sentence — “I will reflect on the threshold problem by tomorrow.” — is ignored when it appears as an admin/user message, then admitted as one typed commitment when the identical words appear as a NEX-authored message. This is covered by the new `tests/test_commitments.py::TestProducer.test_only_nex_authored_utterances_create_commitment_rows` on PR #500. Exact-head full CI for the expanded PR #500 head `21cdda1c8458efd03894efb7ad1c95f5b14348d7`, workflow `46303253791`, passed: **3,094 passed, 7 skipped, 5 xfailed, 86 subtests**; disposable sandbox and full baseline passed.
+
+The parser requires an unhedged first-person intention pattern and an explicit deadline for a checkable commitment. It derives a discharge kind (`think`, `speak` or `uncheckable`), topic, counterparty and deadline, then freezes the record with its provenance basis. A later reconciler checks positive evidence within the deadline. User/admin text is only considered for a narrow counterparty-release action; it is not parsed into a new obligation or machine command.
+
+### Source reachability and tracked launcher
+
+The source path is `run.py` → `SelfPredictionLoop` (started by `NEX5_SELF_PRED=1`) → `commitments.scan()` (gated by `NEX5_COMMITMENTS=1`) → frozen commitment record → expectations reconciler (`NEX5_RECONCILER=1`). The tracked `nex_keepalive.sh` launcher sets these gates and `NEX5_COMMITMENT_VALENCE=1`. This establishes source reachability and tracked-launcher arming, not the environment of a currently running host process.
+
+### Verified outcome does not automatically influence the next prompt
+
+PR #491's separate `tests/test_commitment_outcome_consumers_characterization.py` follows a breached commitment through the real scanner, reconciler, AffectState background tick, real chat route and real Fountain prompt builder on isolated temporary stores. Its exact-head workflow `46299607541` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**, with sandbox and baseline green.
+
+That characterization demonstrates:
+- A breached NEX-authored commitment creates an admitted negative `event_valence` row and an `affect_nudges` row.
+- `AffectState` does not apply the nudge while `NEX5_EXPECT_MOOD` is unset; the tracked launcher sets `NEX5_MOOD=1`, but not `NEX5_EXPECT_MOOD=1`. These are different flags. `NEX5_COMMITMENT_VALENCE=1` enables valence/nudge recording, not the later affect consumer.
+- The subsequent actual chat model request and Fountain prompt contain neither the commitment statement nor verdict text.
+- Positive control: a confirmed owned-belief expectation raises its basis belief's confidence and the next chat route renders the revised belief first. The harness therefore detects downstream influence when the separate consumer/learning path is enabled.
+
+There is a further isolation rule in source: `expectations._learn()` explicitly returns zero for producer `commitments`. Commitment verdicts do not directly change belief confidence. The commitment path can create valence/nudge records, but their later affect influence remains behind the separate `NEX5_EXPECT_MOOD` gate.
+
+### Evidence semantics: topic overlap versus discharge
+
+The real `commitments.evidence()` implementation selects Fountain thoughts within the commitment window. For a `think` discharge, it extracts topic tokens from the frozen commitment and marks it discharged if any one thought overlaps at least `min(2, len(topic))` tokens. It does not inspect negation, semantic completion or an independently observed outcome.
+
+A new test candidate, `tests/test_commitments.py::TestSemanticEvidenceLimits.test_topic_overlap_can_mark_explicit_denial_as_think_discharge`, creates the real commitment “I will reflect on the threshold problem by tomorrow”, then inserts a later Fountain thought explicitly saying “I did not reflect on the threshold problem; I left it untouched.” The actual evidence extractor returns `discharged=True` because the topic tokens overlap.
+
+This demonstrates the selector's lexical criterion, not a defect verdict. A topic-bearing thought may or may not satisfy the owner's intended meaning of “reflect on”; that semantic contract remains UNKNOWN. The parallel `speak` path checks topic overlap in any NEX reply in an admin session during the time window. That proves a matching reply was written, not that a counterparty received, understood or acted on it. Describe these as reconciliation against configured text evidence, not independent verification of an external-world effect.
+
+The additional test is now on restacked PR #503 branch `phase0/sentence-operation-path-current-2026-11-29`, based on the current PR #491 head `536e50a974ddb31f1ee98640477fb1a169830065`. Exact-head workflow `46305040624` is pending at this manual revision; earlier old-branch attempts `46304327193` and `46304361212` were cancelled during sandbox build after superseding branch updates. No pass is claimed for this test yet. Do not add a negation filter, semantic model judge, new threshold or policy change without a founder-approved evidence contract.
+
+### Comparison: two different sentence transformations
+
+| Property | User arithmetic adapter | NEX commitment parser |
+|---|---|---|
+| Sentence author | User | NEX |
+| Direction | User sentence → capability argument | NEX utterance → obligation record |
+| Representation | String-valued `{"code": ...}` kwargs | Frozen typed commitment/intention row |
+| Validation | Restricted numeric AST | Author role, hedge, deadline, discharge and counterparty rules |
+| Terminal action | Bounded tool executes immediately | No external operation; later evidence reconciles a claim |
+| Later effect | Tool result may enter chat prompt | Verdict writes ledger/valence; affect consumption is separately gated |
+
+**Disposition:** NEX already has a bounded user-sentence-to-arithmetic path and a separate NEX-authored-sentence-to-commitment-verification path. Neither is the missing general human Sentence Code. The two must not be unified by copying a record shape or conflating claim with command. Preserve author/source identity, typed claim versus typed operation, capability validation, approval authority, execution, independent outcome verification and downstream interpretation as distinct contracts.
+
+Sentence-to-machine remains **20% (1 of 5)**. Canonical owner-authored Sentence Code remains **NOT LOCATED**. No schema, affect setting, learning behaviour or runtime policy is changed. Phase 0 / Gate 0 only.
+
+
+---
+
+## Supplement 61 — explicit denial through the full commitment reconciler (29 November 2026)
+
+The direct evidence-extractor probe in PR #503 showed that a later Fountain thought explicitly denying a promised reflection can still produce `discharged=True` when it repeats the frozen topic tokens. This supplement records the next boundary: the real expectations reconciler.
+
+### Source path
+
+- `commitments.scan()` creates the frozen NEX-authored commitment row.
+- `expectations.ingest()` copies that frozen row into the expectations ledger when it is not already present.
+- When the deadline is due, `expectations.reconcile()` calls the real `commitments.evidence()` selector.
+- For a `think` discharge, the selector reads Fountain thoughts in the interval `(made_at, resolve_at]`, tokenizes each thought, and accepts a hit when any thought overlaps at least `min(2, len(topic))` frozen topic tokens.
+- `adjudicate()` treats `deadline` as a label basis: discrepancy zero maps to `confirmed`; nonzero maps to `violated`, which the reconciler converts to `breached` for commitments.
+- `_resolve()` writes the verdict and evidence into both the expectation row and the producer commitment's `state/observed_state`.
+
+The token function keeps alphabetic words of at least five characters, minus a stop list. For “reflect on the threshold problem”, the frozen topic is `problem` and `threshold`; the action/negation wording is not part of the required match.
+
+### Full-reconciler characterization
+
+Draft PR #504 adds `tests/test_commitments.py::TestSemanticEvidenceLimits.test_topic_overlap_denial_reaches_confirmed_state_through_reconciler`. It creates the real commitment, inserts a later thought explicitly saying the reflection did not happen while retaining both topic tokens, and calls the real `expectations.reconcile()` after the frozen deadline. The test asserts:
+
+- the reconciler reports one confirmed expectation and no violated expectation;
+- the commitment row is persisted as `confirmed`;
+- its observed evidence says `discharged=True` with one thought examined;
+- commitment valence remains zero because `NEX5_COMMITMENT_VALENCE` is off in the fixture.
+
+Exact-head workflow `46306417067` on head `8c4fb6053e14a91c95e0db47a46eb31148e41733` is in progress at this update. No pass is claimed until the full suite, sandbox and baseline complete.
+
+### Interpretation and boundary
+
+This upgrades the denial-to-confirmed path from source-traced to a full-reconciler test characterization for this controlled fixture. It does **not** decide whether the intended meaning of “reflect on” is satisfied by topic contact, nor prove that an external-world act occurred. The semantic evidence contract remains founder-owned and UNKNOWN. This is not yet a defect verdict. Do not add a semantic judge, negation filter, threshold change or runtime remediation without an approved evidence contract.
+
+No runtime source, schema, prompt, flag, threshold, database, host state, action authority or cognition changed. Phase 0 / Gate 0 only. Sentence-to-machine remains 20% (1/5); canonical Sentence Code remains NOT LOCATED.
+
+---
+
+## Supplement 62 — external web-fetch text and the model-request trust boundary (29 November 2026)
+
+The current-main test-only commit `b0b1171dce7757daa20ce1f417de2530b789b6cc` adds `tests/test_tool_prompt_trust.py`, an expected-failure characterization of missing source provenance and missing untrusted-data marking in the `ToolCaller` result formatter.
+
+### Source-to-model path
+
+- `ToolRegistry._web_fetch()` validates the target URL against its HTTP(S), credential and domain constraints, disables redirects, fetches a bounded response body, strips tags/normalizes whitespace, and returns `ToolResult(input=target_url, output=page_text)`.
+- The URL and page text are therefore paired transiently in the in-memory `ToolResult`.
+- `ToolCaller.build_tool_prompt()` currently emits only the tool name and output text plus a generic instruction. It omits `ToolResult.input` and does not delimit the fetched text as untrusted.
+- `gui.server.api_chat()` appends this formatted block to the assembled interior/voice prompt.
+- `VoiceClient.speak()` sends `VoiceRequest.prompt` as a `user`-role message, alongside a separate `system`-role message. The fetched page text is not inserted into the system-role message in this inspected path.
+- The `build_tool_prompt()` docstring says “voice system prompt”; that wording does not match the actual request-role assembly and should be treated as a documentation discrepancy, not as evidence that the system message is replaced.
+
+### Existing and new characterization
+
+PR #491's real-route source-identity test runs two allowlisted web fetches with different Reuters URLs and identical returned bodies. It proves the original user-message rows retain their distinct URLs, while the formatted tool-result blocks and durable tool-execution/injection metadata are identical and do not explicitly bind the fetched body to its source. Input-level causal lineage still exists: input arrival parents both the user-row write and tool execution, and injection is a child of execution. The missing link is argument/result-level source binding, not total loss of the original sentence.
+
+Draft PR #505 adds a real `/api/chat` route test with only the HTTP opener mocked. A hostile instruction-like page body is verified inside the model request's user-role message, outside the system-role message, without an explicit `UNTRUSTED` delimiter in the tool-result block. The original URL remains separately present in the user's sentence. Exact-head workflow `46306658766` on head `997d8dac1a2272ba2a8219f2a966a1bda84abba8` is in progress at this update; no pass is claimed.
+
+### Interpretation and limits
+
+This proves controlled prompt transport and missing source/delimiter formatting. It does not prove model uptake, instruction-following, behavioural effect, exploitability or a live-host exposure. The allowlist and redirect checks are separate capability/network boundaries; they do not provide a content-trust boundary for the fetched page once it is placed in the model context. No mitigation, prompt change, schema change, second event store or trace redesign is selected here.
+
+### Development-method lesson
+
+A helper-level formatter test can expose a missing field or delimiter, but it cannot establish which model-request role receives the text. Follow the value through the real route into the deterministic `VoiceClient` request, while mocking only the external network boundary. Keep source identity, fetched-content identity, trust classification, prompt placement and model behaviour as separate evidence questions.
+
+No runtime or authority change. Phase 0 / Gate 0 only.
