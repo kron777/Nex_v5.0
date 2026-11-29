@@ -1,10 +1,3 @@
-NEX 5.0 — DEVELOPMENT MANUAL (PLAIN-TEXT EDITION)
-Generated from the canonical INDEX.md manual.
-Mirror synchronized with documentation continuation PR #468.
-Evidence snapshot: main at 3dc434439de7423db639b22d547bc103353c29c5; PR #465 Fountain continuity merged; PR #466 three Stage-2 concurrency races reproduced and merged; PR #467 decay-versus-attend probe draft, exact-head CI queued.
-This file is a plain-text mirror for tools and reviewers that prefer .txt files.
-The canonical Markdown manual remains INDEX.md; verify live source and evidence before acting.
-
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Last verified against:** `main` at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; merged PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743` corrected the mind-map source-kind legend
@@ -2328,3 +2321,77 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 6. Preserve the existing bounded arithmetic/retrieval tools as the known-good narrow path. Do not broaden the selector or add state-changing tools until the representation, policy and verification contracts are reviewed and tested.
 
 **Boundaries:** source study only; no runtime code, feature flags, tool allowlist, approval policy, database, frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 boundary or host state changed.
+
+---
+
+## 75. Stage-4 SelfModel cache versus live query snapshot — source trace (29 November 2026)
+
+**Source snapshot:** main source reviewed against the current INDEX snapshot. Paths inspected: `theory_x/stage4_membrane/self_model.py`, `theory_x/stage4_membrane/router.py`, `theory_x/stage4_membrane/__init__.py`, `gui/server.py`, `theory_x/__init__.py`, and `tests/test_self_model.py`.
+
+### Two distinct read paths
+
+- `SelfModel.tick()` refreshes `_snapshot_cache` only when empty or older than `_SNAPSHOT_TTL = 30.0` seconds. It then returns `state()`, which reads the cached snapshot summary under `_lock`.
+- `SelfModel.snapshot()` itself assembles a fresh live snapshot. It does not read or return `_snapshot_cache`; it reads the sense and beliefs stores and, when supplied, calls `DynamicState.status()` twice: once for meta-awareness and again for attention.
+- Stage-4 `MembraneState.snapshot()` delegates directly to `self_model.snapshot()`.
+- The INSIDE branch of `QueryRouter._inside_route()` calls `self_model.snapshot()` directly, formats that live snapshot into prompt context, and returns the same object as `self_model_snap`.
+- `gui/server.py` then uses that returned `self_model_snap` for the observability log. Thus prompt formatting and the log refer to the same live SelfModel snapshot for that route. The 30-second cache is not the source of the INSIDE prompt injection.
+- `gui/server.py` registers SelfModel as a process-lifetime SentienceNode. In the inspected GUI route, the explicit per-turn `.tick()` call is for BehaviouralSelfModel, not SelfModel. The Theory X protocol describes tick as called once per chat turn, but registration alone does not establish that a scheduler actually invokes it; that caller path remains to be located.
+- `tests/test_self_model.py` checks protocol conformance, cache population/TTL behaviour, and that direct `snapshot()` returns expected keys. Its header explicitly says it does not test GUI wiring. These tests therefore do not establish that the cached snapshot supplies the prompt or that the full route is temporally coherent.
+
+### Design-history cross-check
+
+Two existing design documents support the distinction rather than contradict it. `theory_x/SELF_MODEL_DESIGN.md` describes SelfModel as call-driven on every INSIDE query and says the protocol cache is for node/state visibility. `theory_x/SELF_MODEL_B1_DESIGN.md` explicitly says the TTL cache was designed for background SentienceNode polling, not per-request injection; the router's direct `snapshot()` call is intentional. These documents are design-history evidence, not higher authority than current source or the frozen governance. They make it less likely that the cache bypass is an accidental missing wire. The unresolved issue is narrower: whether and where a lifecycle caller invokes `SelfModel.tick()` for monitoring, and whether live prompt snapshots require stronger cross-field consistency.
+
+### Consequence and evidence boundary
+
+The previous broad phrase “SelfModel cache” must not be used as shorthand for the live INSIDE prompt path. There are at least two distinct contracts: a TTL-cached protocol/state summary and a fresh query-time snapshot. The query-time snapshot itself can combine two different DynamicState status reads, and each status is already a composite best-effort observation. This is a source-derived possibility of temporal inconsistency, not a demonstrated incorrect user-facing response.
+
+### Next bounded research
+
+1. Locate all actual callers of `SelfModel.tick()`, `SelfModel.state()` and the SentienceNode registry lifecycle; establish whether any central scheduler invokes the registered node.
+2. Establish the intended contract for the TTL cache: monitoring/state endpoint only, or intended prompt input as well.
+3. Characterize whether the live INSIDE prompt needs a coherent DynamicState snapshot or merely a best-effort attention/self-description.
+4. If coherence is required, design a deterministic consumer-boundary probe before proposing synchronization or API changes.
+5. Do not change the cache, add locks, or route prompt injection through the cache on this source trace alone.
+
+**Boundaries:** source study and documentation only; no runtime code, tests, flags, database, host state, frozen specification, roadmap or Gate 0 boundary changed.
+
+---
+
+## 76. Current sentence-to-operation boundary refresh — NEX main and Sentience 5.5 source trace (29 November 2026)
+
+**NEX main source snapshot:** `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Separate Sentience source snapshot:** `kron777/Sentience_5.5` main at `1767acf1fdb321d046261eb3c3059084c85fc0c8`.  
+**Research artifact:** `research/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md`.
+
+### Current NEX edge
+
+The current `gui/server.py` chat route calls `ToolCaller.should_use_tool(prompt)` with the raw user sentence, then passes that same prompt to `build_tool_kwargs`, executes through `ToolRegistry`, and appends successful results to response context. `ToolCaller.should_use_tool(self, query)` has a one-argument interface. The earlier historical observation that the route passed an empty belief list is stale for this source snapshot; do not carry it forward as a current defect. The selector does not receive the assembled faculty blocks or `belief_text`, but this is a source-confirmed separation, not automatically an accidental missing wire.
+
+The existing path is narrow and real: `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` checks a Flask chat request for `calculate 15 * 37`, confirms `python_exec` was selected and verifies `Result: 555` in the captured voice request. The arithmetic implementation uses a bounded AST interpreter; it does not provide general sentence compilation or arbitrary Python execution.
+
+The current interface has a selected tool-name string, a plain kwargs dictionary and a `ToolResult` dataclass (`tool_name`, `input`, `output`, `success`, `error`). The result record is not a typed operation request. The inspected path has no general operation ID/schema version/preconditions/side-effect class/idempotency/approval/independent-verification contract.
+
+### Sentience 5.5 comparison
+
+A direct read of the separate `kron777/Sentience_5.5` tree distinguishes several prototype components; they are not a verified end-to-end sentence-to-execution path:
+
+- `Voice_Interaction_Node` queues raw command text and places it into a conversational LLM prompt. It does not emit a typed operation.
+- `Cognitive_Reasoning_Node` has an instruction placeholder and directive callback. The callback stores a directive in `latest_states`, but the inspected reasoning coroutine does not read that directive field or a raw sentence. It returns a tuple; its `perform_reasoning()` schedules the coroutine and discards the Future. In the inspected file, `current_decision` is initialized but not subsequently assigned, the reasoning table is created but no write is present, and the ROS publisher is assigned but not used to publish.
+- `Action_Execution_Node` accepts a generic dictionary but its `_perform_action()` is a random simulation placeholder, not actuator execution.
+- `Cognitive_Control_Node` is a separate dictionary-in/boolean-out sketch; the inspected source does not connect it to `Action_Execution_Node`.
+- `Integration_Node` accepts generic HTTP component posts and assembles a frame with `final_action`; the inspected calls do not connect it to the reasoning or action-execution components.
+
+These are separate design sketches in another repository, not the canonical NEX Sentence Code and not a bridge to transplant. Keep “Sentence Code” and “Sentience Code” as distinct terms until the user's intended existing artifact is positively located.
+
+### Interpretation boundary and disposition
+
+The thirteen NEX chat faculties are source-traced into response prompt assembly. The current ToolCaller independently receives the raw sentence. No inspected shared typed operation representation connects those faculty outputs to the ToolRegistry.
+
+This is a real boundary for the stated synthesis goal, but not a reason to promote Mind Aspects, faculty salience or Tibetan map position into action authority. Cognitive interpretation, operation representation, capability validation, approval, execution and verification must remain separate.
+
+The user has confirmed an existing Sentence Code should be reused. Its canonical NEX path/schema, producer and consumer remain **NOT YET LOCATED**, not proven absent. Tree path names and incomplete code-search results do not prove absence. Do not replace it with RDO objective intake, RDO Recursive Extrapolator, the Sentience 5.5 action dictionary, historical translation maps or the NEX `ToolResult` record.
+
+**Next bounded research:** keep locating the existing representation through source references and consumer contracts; map each faculty output against that actual schema once found; identify and test the first translation seam with an isolated fixture and negative control. No runtime change or test/CI claim was made by this research pass.
+
+**Boundaries:** no runtime code, flag, threshold, database, host state, frozen S-01–S-25/M1.8, Master Roadmap or Phase 0/Gate 0 authority changed.
