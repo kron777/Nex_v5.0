@@ -798,6 +798,8 @@ text for display. Once the stored vector matches the constants, the blend
 has a fixed point. No changing winner can be carried when no changing
 per-turn input is supplied.
 
+The call order also matters: `self_present.update()` runs before the selector filters empty text. It accepts the full thirteen-key dictionary, so `turn_count` can advance even if all block strings are empty. Its stored `winner_kind` is the maximum of that fixed raw vector, before empties and budget are applied. With the normal order and weights, `compassion` and `convo` tie at 0.90 and the first-max rule stores `compassion`; this does not prove Compassion text was present or retained. The active selector uses the returned vector and does not read the stored `winner_kind`. Treat the field as a raw-vector max label and the counter as update-call count, not actual prompt-selection observations.
+
 This is a design-to-adapter input-contract gap, not a demonstrated live
 behavioural defect. Both flags are default-off in source; live host values
 are UNKNOWN. Do not arm flags, alter priority weights or invent a raw
