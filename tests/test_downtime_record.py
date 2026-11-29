@@ -117,6 +117,41 @@ class TestDowntimeRecord(unittest.TestCase):
         self.assertIn("boot #", got["content"])
 
 
+    def test_clean_marker_is_consumed_when_downtime_belief_write_fails(self):
+        now = time.time()
+        exact_clean_time = now - 3600
+        fallback_snapshot_time = now - 5400
+        Path(self.snap).write_text("{}")
+        os.utime(self.snap, (fallback_snapshot_time, fallback_snapshot_time))
+        D.mark_clean_shutdown(self.dir, ts=exact_clean_time)
+
+        class FailingWriter:
+            def write(self, sql, params=()):
+                raise RuntimeError("injected beliefs Writer failure")
+
+        first = D.record_boot(
+            FailingWriter(), self.dir, self.snap, now=now
+        )
+        self.assertFalse(first["recorded"])
+        self.assertEqual(first["reason"], "clean_standby")
+        # The exact marker is consumed before the belief INSERT succeeds.
+        self.assertIsNone(D._read_marker(self.dir))
+        self.assertEqual(len(self._rows()), 0)
+
+        # On a subsequent boot, the exact clean timestamp is no longer
+        # available; the remaining JSON mtime is used as the unclean proxy.
+        second = D.record_boot(
+            self.w, self.dir, self.snap, now=now + 120
+        )
+        self.assertTrue(second["recorded"])
+        self.assertEqual(second["reason"], "unclean")
+        self.assertAlmostEqual(
+            second["offline_from"], fallback_snapshot_time, delta=1
+        )
+        self.assertEqual(len(self._rows()), 1)
+        self.assertIn("(unclean)", self._rows()[0]["content"])
+
+
     def test_clean_marker_fsyncs_file_and_directory(self):
         with mock.patch.object(D.os, "fsync", wraps=os.fsync) as fsync:
             self.assertTrue(D.mark_clean_shutdown(self.dir, ts=time.time()))
