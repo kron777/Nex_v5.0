@@ -714,6 +714,9 @@ coupling. Distinguish:
   is implied.
 
 Source examples:
+- Compass reads six underlying raga/dvesa/mana/avidya/moha/amoha detectors even when those detectors' own prompt flags are off. tests/test_compass_detector_reach.py pins this internal reach while confirming their own prompt formatters remain silent. A detector's prompt flag is not a global reader-authorization flag.
+- Upekkha's current-message distress guard returns False on read error, so if the internal pull is hot its steadying cue may still appear. This is source-documented fail-open prompt behaviour, not action safety.
+- Virya's internal yield read calls equanimity_read("") by default. That uses internal pull but not the current human sentence's distress guard. The separate Upekkha prompt block receives the current message. Whether that guard should also constrain effort-yield remains an open contract question.
 - Compass imports Compassion's private _distress_read(message) helper for
   a non-persisting care value. It does not consume Compassion's persisted
   level or formatted stance. Care alone is silent unless another compass
