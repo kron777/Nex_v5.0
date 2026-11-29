@@ -58,3 +58,9 @@ The relevant file history narrows when the contract split was introduced:
 - The original protocol commit 6eedd34e7ee598fab950db6a38a7b9b47aa4f798 predates both implementation and consumer. It documents the intended broad self-view and snapshot design, but does not specify the field-level contract for attention history.
 
 This supports a provenance statement: the mismatch was introduced at the Phase-40 consumer/reader seam and escaped because the new consumer test mocked the reader. It does not establish whether the intended correction is to extend the reader or constrain the consumer.
+
+## Source caller reachability
+
+The current main source closes the normal chat caller chain: run.py assigns the constructed SelfMindView instance to metacognition._smv. In gui/server.py's chat route, state.metacognition.tick() is called before format_for_prompt(); Metacognition.tick() invokes _detect_drift(), whose attention branch calls the assigned object's aspect_history("attention"). Later in the same chat route, SelfMindView.current_summary() is independently appended as current cognitive state. These are two distinct reads: the live summary does not repair the historical attention projection.
+
+This makes the G-97 path source-reachable from a normal chat request when the application state is initialized. It does not prove the current host has this revision running, that the path is active on the user's host, how often it reaches the attention branch, whether rows exist in the one-hour window, or whether a missing attention event changes model output. Those remain runtime/behavioural UNKNOWNs.
