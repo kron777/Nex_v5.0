@@ -1056,3 +1056,48 @@ voice-fallback events only if their inclusion is required by governing
 intent. Do not implement a shutdown redesign or invent a freshness
 threshold before the contract is tested and authority is clear.
 Keep Phase 0 / Gate 0 in force.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 14 — 29 NOVEMBER 2026
+RESTART REPLAY, BOOT ORDER AND PARTIAL-CONSUMPTION BOUNDARY
+======================================================================
+
+See INDEX.md §88 and:
+research/NEX_RESTART_RESUMPTION_FAILURE_AND_ORDERING_2026-11-29.md
+
+SHARED JSON / REQUIRED BOOT ORDER
+- run.py calls downtime.record_boot() before ResumptionSeeder.run(), both
+  using the same state_snapshot.json.
+- record_boot() uses the clean-shutdown marker when present. Without it,
+  it uses the JSON file's mtime as a best-effort unclean-downtime fallback.
+- ResumptionSeeder later moves the JSON file to .consumed.
+- The run.py source comment explicitly preserves this order and cites a
+  live R1 drill on 31 October 2026: reversing it caused the seeder to move
+  the file before record_boot() could read its mtime, making the unclean
+  branch fall through to first_boot.
+- Do not reorder these readers as a local cleanup.
+
+PARTIAL REPLAY
+- Belief promotion is one atomic Writer batch in beliefs.db.
+- Probe reissue is a separate atomic Writer batch in probes.db.
+- The two databases do not share a global transaction.
+- Both helper methods catch their own write failures and return zero.
+  The run method then consumes the source JSON and reports executed=True.
+  An injected failure in one store can therefore coexist with a successful
+  write in the other while the original snapshot is still consumed.
+- The intended retry/at-most-once policy is UNKNOWN. Do not choose a fix.
+
+PROBE COUNT
+- The result currently counts generated UPDATE statements, not rows
+  actually changed. Answered or missing probe IDs can be counted even
+  though the UPDATE WHERE clause matches zero rows.
+- PR #479 adds test-only characterization for this and the partial-failure
+  case. Exact-head CI is pending.
+
+NEXT STUDY
+Verify PR #479 exact-head CI. Preserve the downtime-before-seeder order.
+Establish the intended replay contract before designing progress tracking,
+retry or idempotency. Clarify whether probes_reissued is a statement-attempt
+count or a successfully changed-row count. No runtime remediation is
+selected. Phase 0 / Gate 0 remains.
