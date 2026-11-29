@@ -2836,3 +2836,28 @@ The consumers of genius_tags do not share one aggregation contract:
 These may be intentional different views (score-run history versus latest score per event), but the contracts are not named as such. Until the intended statistical unit is specified, do not compare their counts/rates as if they measure the same population. G-98 remains a characterization risk, not a reproduced runtime defect.
 
 **Evidence boundary:** current-main source at b0b1171dce7757daa20ce1f417de2530b789b6cc. No host DB or live score data inspected; tests not executed. No score, timestamp, schema, runtime, flag or prompt changes. Phase 0/Gate 0 unchanged.
+
+## 91. Fountain-side SelfNarrative — live assembly, mixed clocks and test boundary (29 November 2026)
+
+The second SelfNarrative class, theory_x.stage_tom.self_narrative.SelfNarrative, is an optional Fountain prompt builder. FountainGenerator constructs it only when NEX5_SELF_NARRATIVE=1, and the same flag gates its get_narrative() insertion into prompt_parts before the static spectrum standing-points. NEX5_SELF_NARRATIVE is registered as a boolean flag; its effective host value is UNKNOWN.
+
+Its build_narrative() does not read conversations.db.narrative_log. It synthesises a prompt block from separate reads:
+
+- Recent fires: select up to 18 newest fountain_events rows, then retain at most six substantive thoughts after minimum-length and first-60-character de-duplication. The SQL has no fixed age cutoff; the actual time span is determined by event cadence.
+- Active branches: counts non-empty hot_branch values in fountain_events over the previous two hours and returns the top three.
+- T6 beliefs: reads recent tier-6 belief contents (up to a 12-row candidate pool) and retains up to three after content/pattern filtering; no explicit age cutoff appears in this helper.
+- HOT observation: reads the latest hot_observer belief with tier < 8; no explicit age cutoff appears in this helper.
+- Aggregate self-model: separately computes statistical self-pattern information from beliefs.db, fail-safe if unavailable.
+- Momentum: prepends the current carried thread when one is available.
+
+These are intentionally different selection windows, not one coherent timestamped snapshot: six recent substantive fires, two-hour branch frequency, latest T6 and HOT records without explicit age bounds, aggregate state and current momentum. The resulting prose should be understood as a multi-window synthesis. Do not describe every component as “from the last few hours” or assume cross-source temporal consistency.
+
+### Test evidence
+
+tests/test_fountain.py::test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt explicitly sets NEX5_SELF_NARRATIVE=1 and NEX5_MOMENTUM=1, generates a fire on a forced highest-focus branch, verifies that the branch is persisted on the fire and momentum record, then calls _build_prompt() again and verifies the branch and carried-thread text appear. This is test evidence for the fixture-controlled source/selection/prompt continuity path. It does not invoke a real model or establish behavioural influence on generated content, and it does not establish the flag's current host value.
+
+### Integration consequence
+
+The Fountain-side narrative is a separate prompt input from the persistent chat SelfNarrative. It is generated from substrate reads and affects the next Fountain prompt only when enabled; the persistent chat class accumulates trigger-based narrative_log rows and conditionally renders them into api_chat belief_text. Keep both paths separate in future tracing. The Fountain generator comments also record that a previous EmphasisEngine use of get_narrative() was removed after it was diagnosed as a self_relevance contamination source; this is a historical reason not to reconnect the two mechanisms casually.
+
+**Evidence boundary:** current-main source/test inspection at b0b1171dce7757daa20ce1f417de2530b789b6cc; no tests executed in this audit. Prompt-assembly test evidence is fixture-scoped, not model or runtime behaviour. No flags, code, DB or host state changed; Phase 0/Gate 0 unchanged.
