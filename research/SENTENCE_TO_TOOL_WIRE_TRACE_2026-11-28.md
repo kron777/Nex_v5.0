@@ -108,7 +108,7 @@ No cognitive node, prompt policy, salience threshold, database schema, feature f
 
 ## 9. Current-main follow-up — actual chat execution edge (29 November 2026)
 
-The earlier sections above preserve the historical PR #369 candidate review. The current `main` source snapshot is now `85388b87f671f384c8afeafdad2f726efeea9ebb`; the previously described bounded arithmetic correction is present in the current files inspected below.
+The earlier sections above preserve the historical PR #369 candidate review. The source snapshot for this follow-up was `85388b87f671f384c8afeafdad2f726efeea9ebb`; PR #465 later advanced main to `5d25453457308255ad17c003df0c4ffbe56b7d52` with a test-only change. The previously described bounded arithmetic correction remains present in the current files inspected below.
 
 ### Current source path
 
