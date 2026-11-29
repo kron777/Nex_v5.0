@@ -26,11 +26,24 @@ The route calls the two composers independently under separate route gates: `NEX
 
 Existing tests confirm useful parts of this distinction: Compassion tests cover its own semantic read, persistence and route gating; Compass tests include care-only silence, moral-weight activation and `test_does_not_mutate_compassion_level`. The latter is especially important: it prevents a pure Compass read from advancing Compassion's persisted level.
 
+## 2A. Compass reaches detectors whose own prompt surfaces are off
+
+The additional test `tests/test_compass_detector_reach.py` explicitly characterizes this route. With `NEX5_AMOHA`, `NEX5_AFFLICTIONS` and `NEX5_COMPASSION` unset, `compass.weigh()` still calls the rāga, dveṣa, māna, avidyā, moha and amoha detectors. A high māna read reaches the Compass stance, while the detectors' own prompt surfaces (`amoha_detector.format_for_prompt()` and `self_binding.afflictions_for_prompt()`) remain silent because their own flags are off.
+
+The test's docstring records this as deliberate: earlier commits disarmed the standalone prompt surfaces, while Compass keeps reading the detectors directly. The correct coupling label is **SHARED SUBSTRATE / INTERNAL DETECTOR REACH**, not output handoff. A detector's prompt flag controls its own prompt composer; it does not necessarily control every internal reader of that detector. This is a clear reason to trace both the state-reading function and the prompt-formatting function separately.
+
 ## 3. Equanimity: an independent compassion guard
 
 `upekkha.equanimity_read(message)` independently reads internal rāga/dveṣa levels and calls `compassion.distress_salience(message)`. If the current message crosses the karuṇā guard, equanimity returns grade `none`, even when an internal pull is hot. Its `stance_for(message)` first checks the route's own flag, then formats a prompt-only cue for a live grade.
 
 This is a non-suppression relationship: Upekkha checks whether compassionate care is warranted before offering steadiness. It does not consume the persisted Compassion level or the Compassion stance text. Both are independently derived from the current human sentence and current internal state.
+
+### Guard failure semantics and the empty-message Vīrya check
+
+Two call-contract details should remain explicit:
+
+- Upekkha's `_karuna_live(message)` calls `compassion.distress_salience(message)`, but catches any exception and returns `False`. If internal rāga/dveṣa is hot while the distress read fails, Upekkha can still return a LIGHT/FULL grade and format a steadying prompt cue. This is a deliberate fail-open behaviour in the source comments (“do not block the guard's job on an embeddings error”), not evidence that the distress guard is an action-safety control. No dedicated Upekkha exception-path test was located in the bounded test-tree inventory.
+- Vīrya's default `virya_read()` calls `equanimity_read("")` when the caller does not pass a grade. That preserves the internal rāga/dveṣa yield condition but does not apply the current human sentence's karuṇā check. The GUI separately calls `upekkha.stance_for(prompt)` with the actual prompt; Vīrya's internal yield is a different read. The module docstring describes yielding only when Upekkha is FULL, so the empty message may be intentional for this internal effort modulation. Do not change it without deciding whether the current-message care guard is intended to govern effort as well as the separate Upekkha cue.
 
 ## 4. Vīrya and Praśrabdhi: shared focus/drift helpers, not stance transfer
 
