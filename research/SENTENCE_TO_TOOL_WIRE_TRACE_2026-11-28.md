@@ -382,3 +382,16 @@ Separate **prompt-present** (non-empty content reaches model input), **model-con
 **Notable negative path:** GoalManager is actively queried for observability but its output is deliberately excluded from the chat prompt. This distinguishes invocation from consumption and illustrates a deliberate boundary rather than an absent component.
 
 **Next:** map final prompt order and guards; inspect ablation/workspace evidence and authority; trace the read-only/default-off trace overlay; reconcile ConversationMemory with separate recent-dialogue/tag paths. No runtime/tests/flags changed; source/call-path evidence only. Mind Aspects remain interpretive; Mind Map descriptive; Phase 0/Gate 0 unchanged.
+
+
+## 21. Chat contribution instrumentation — test evidence boundary (29 November 2026)
+
+Inspected NEX5_CHAT_ABLATE, NEX5_CHAT_WORKSPACE, NEX5_SELF_PRESENT and NEX5_TRACE_OVERLAY implementation plus their tests.
+
+- Chat ablation tests prove the helper can remove named blocks, preserves exempt compassion, defaults to full concatenation and treats unknown names as no-op. They do not invoke the model or measure response change.
+- Workspace/self-present tests prove local selection mechanics, carried salience momentum, eventual yielding and persistence through the assembly helper. They do not prove improved live conversational quality.
+- Trace tests prove default-off behaviour, hashed text metadata, fail-safe sink handling, fixture/runtime evidence labelling, and output-identical tracing/selection metadata in controlled integration fixtures. They do not prove the overlay is enabled on a host or provide live runtime evidence.
+
+Therefore the repository has useful instrumentation for a future approved contribution study, but no current behavioural proof that a given prompt faculty changes answer quality. Keep all flags unchanged. A future approved study must control the base prompt, intervene on one block at a time, preserve safety exemptions, predeclare scoring/counter-cases, capture outputs safely, and replicate. Phase 0/Gate 0 authority remains required before any such experiment.
+
+No tests executed in this session; source/test inspection only. No runtime or flag changes.
