@@ -2973,3 +2973,20 @@ The fixture additionally invokes the real Stage-3 `PipelineHooks.on_pipeline_eve
 **Interpretation:** F currently signifies a qualifying processed/logged sensory event, not successful Bonsai attendance. Stage 3 uses source and branch tokens to corroborate beliefs; it does not inspect an attendance-success result. Whether a stale branch ID should remain as sensory provenance after pruning is still a semantic policy question, not automatically a defect. The live frequency of quiet consolidation/overlap remains UNKNOWN.
 
 Exact-head CI for PR #486's latest commit was pending when this note was written. Do not claim a pass until the final head's workflow result is checked. Keep the PR draft. No runtime source, schema, flags, host state, worker topology, frozen S-01–S-25/M1.8, Master Roadmap, Gate 0 or Phase 1 authority changed. No lock, F-step semantic change, attendance field or accumulator feedback was selected.
+
+
+---
+
+## §100 — Stage-3 pipeline hook matches provenance/branch metadata, not the event payload (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md`.
+
+Stage-1 `SenseEvent` carries `stream`, `payload`, `provenance` and `timestamp`. Step F stores `provenance or stream` as `sensation_source` and keeps the explicit stream only in the F-row `meta`. The post-F callback receives only `sensation_source`, `branch_id`, `magnitude` and `valence`; it does not receive the original payload, separate stream, timestamp or attendance-success result.
+
+For ordinary adapters, provenance is a stable source URL/descriptor. ArxivAI, for example, uses the fixed endpoint `https://export.arxiv.org/api/query`, while each article's title, summary and other content is in the separate payload. PipelineHooks tokenizes the source descriptor plus branch ID, then matches those tokens against eligible belief text using a 0.7 overlap threshold after its 0.6 magnitude floor. It does not compare the original sense payload. The hook has no episode-level deduplication/cooldown.
+
+This is not a purely observational consumer: the real `BeliefPromoter.corroborate()` increments `corroboration_count` and refreshes `last_referenced_at`; at source-tier thresholds it can promote a belief. Existing `tests/test_world_model.py` verifies Tier 7 → Tier 6 after three corroborations. Thus repeated qualifying callbacks can conditionally affect belief lifecycle based on source/branch metadata, including when Bonsai attendance for that event returned `None`.
+
+Draft PR #486 now asserts the callback's exact field set and uses a payload title that does not overlap the synthetic belief, while a controlled provenance/branch match still invokes the real PipelineHooks implementation. The callback writer, belief reader and promoter are test doubles; no production database update is claimed. Exact-head CI for the latest PR #486 test head was pending at this documentation update.
+
+**Interpretation:** source/branch-level corroboration may be intentional, but the intended evidence semantics and repeated-event policy remain UNKNOWN. Do not add payload/stream fields, cooldowns, deduplication or threshold changes by assumption. Next trace the active adapter provenance values and assess whether stable metadata can repeatedly corroborate the same candidate beliefs. No runtime, schema, flags, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
