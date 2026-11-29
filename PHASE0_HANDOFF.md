@@ -496,3 +496,11 @@ INDEX §95 and portable manual supplement 21 contain the source trace.
 - A separate latest `self_downtime` belief is added under “Before now, there was a gap:”. Affinity provenance maps it to witnessed, not authored.
 - Keep standing identity, composed identity statement and observed downtime as separate sources and meanings. No runtime change selected.
 
+
+
+## Identity loop production caller — 29 November 2026
+
+Research: `research/NEX_IDENTITY_LOOP_BOOT_CALLER_GAP_2026-11-29.md`.
+INDEX §96 and portable manual supplement 22 contain the finding.
+
+`identity_loop.py` implements a 300-second worker and an identity_tick() writer, while Fountain reads the latest identity_log row. However, a bounded scan of run.py, GUI server, Fountain, all tracked theory_x/life modules, keepalive launcher and tracked systemd services/timers found no production invocation outside the module itself. The tracked launcher starts run.py, which has no identity-loop start site. Classification: producer present; normal-boot caller NOT LOCATED; manual/external invocation and live process state UNKNOWN. Do not wire by analogy.
