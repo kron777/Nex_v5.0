@@ -438,7 +438,7 @@ INDEX §91 and portable manual supplement 17 contain the full source trace.
 - The own-sense prompt block is separate and does not cover those sources. Distilled own content is text-rendered only when `NEX5_OWN_CONTENT_RENDER=1`; code default is OFF, tracked launcher does not explicitly set it, live inherited env remains UNKNOWN.
 - `bump_activation()` runs before the text-render gate. This is an activation write, not proof of prompt text or semantic uptake.
 - Older draft PR #103 contains a broader filter proposal but is based on a different branch, not current main. Do not transplant.
-- Draft PR #481 characterizes a paused tier-6 resumed belief across recency promotion, Fountain candidate selection and OFF/ON text rendering. Exact-head CI pending.
+- Draft PR #481 characterizes a paused tier-6 resumed belief across recency promotion, Fountain candidate selection and OFF/ON text rendering. Exact-head workflow 46261700858 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline and sandbox probes passed.
 
 Next: verify PR #481 CI and identify actual readers of `belief_activation`; clarify intended candidate-warming versus text-rendering policy before any change.
 
