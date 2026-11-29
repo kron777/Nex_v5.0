@@ -1178,3 +1178,51 @@ Fountain cadence or alter downtime beliefs without an approved contract
 and host evidence. A stronger liveness claim needs a controlled host
 comparison of snapshot time and actual shutdown time. Phase 0 / Gate 0
 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 17 — 29 NOVEMBER 2026
+RESTART BELIEF CANDIDATES ARE NOT AUTOMATICALLY PROMPT TEXT
+======================================================================
+
+See INDEX.md §91 and:
+research/NEX_RESTART_BELIEF_CANDIDATES_VS_PROMPT_RENDER_2026-11-29.md
+
+SNAPSHOT → RECENCY PROMOTION
+The restart JSON selects up to five recent beliefs from fountain_insight,
+synergized and auto_probe. It does not filter paused, tier or retired
+marker. ResumptionSeeder changes created_at only; it does not unpause or
+change lifecycle state.
+
+RECENCY CANDIDATE → FOUNTAIN
+All three sources are in Fountain's _OWN_CONTENT_SOURCES. The current own
+query filters tier < 8 but has no paused=0 or erosion_stage!='retired'
+predicate. A paused non-Tier-8 row can therefore enter the own-content
+candidate list after restart. This overlaps older-base draft PR #103,
+which is not validated against current main; do not transplant its code.
+
+CANDIDATE → TEXT
+The source-specific own_sense block is separate and is not one of the
+snapshot-selected sources. Distilled own-content text is rendered only
+when NEX5_OWN_CONTENT_RENDER=1. Code comments say default OFF; the tracked
+launcher does not explicitly set it, while the live inherited environment
+is UNKNOWN. The generator still calls bump_activation() for retrieved
+beliefs before the render gate. That is an activation write, not proof of
+text delivery; downstream activation readers remain to be mapped.
+
+CONTRAST
+The self_downtime block (§89) is directly added to each prompt. Resumed
+prior beliefs are first made recent candidates and only become natural-
+language prompt text when the separate own-content render flag is ON.
+Do not collapse these two forms of continuity.
+
+CHARACTERIZATION
+Draft PR #481 (current head 15c63eeacafb4ac6144bf26618be12609fd381c3)
+adds a temporary-fixture test for the paused row, recency promotion,
+candidate selection and OFF/ON text rendering. CI pending. No runtime fix.
+
+NEXT
+Verify PR #481 exact-head CI; map actual readers of belief_activation;
+revalidate old-base PR #103 against current main; clarify whether
+resumption is intended to warm candidates, render prior thoughts, or
+both. Phase 0 / Gate 0 remains.
