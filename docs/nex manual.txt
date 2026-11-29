@@ -1048,10 +1048,10 @@ INTEROCEPTION
   qualifier. No stale host sample has been observed.
 
 NEXT STUDY
-The draft PR #478 test asserts the main LLM-fire capture edge at the exact
-fountain_event ID. CI is pending. Add tests for restart snapshot signal
-ownership/final-write semantics and a controlled old-sample SelfModel
-fixture. Characterize missing per-fire snapshots for quiescent and
+The PR #478 main LLM-fire snapshot test passed exact-head workflow 46260340306:
+3,079 passed, 7 skipped, 5 xfailed, 86 subtests; baseline and sandbox probes
+passed. Add tests for restart snapshot signal ownership/final-write semantics
+and a controlled old-sample SelfModel fixture. Characterize missing per-fire snapshots for quiescent and
 voice-fallback events only if their inclusion is required by governing
 intent. Do not implement a shutdown redesign or invent a freshness
 threshold before the contract is tested and authority is clear.
@@ -1101,3 +1101,41 @@ Establish the intended replay contract before designing progress tracking,
 retry or idempotency. Clarify whether probes_reissued is a statement-attempt
 count or a successfully changed-row count. No runtime remediation is
 selected. Phase 0 / Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 15 — 29 NOVEMBER 2026
+DOWNTIME BELIEF → FOUNTAIN PROMPT → MODEL REQUEST
+======================================================================
+
+See INDEX.md §89 and:
+research/NEX_DOWNTIME_TO_FOUNTAIN_PROMPT_CONTINUITY_2026-11-29.md
+
+THE SOURCE-TO-PROMPT WIRE
+- run.py calls downtime.record_boot() before ResumptionSeeder.run().
+- record_boot() writes a tier-6 witnessed belief with source self_downtime
+  when a restart gap can be established.
+- FountainGenerator._build_prompt() reads the newest self_downtime belief
+  and appends it under "Before now, there was a gap:".
+- The normal _generate() path sends the assembled prompt in
+  VoiceRequest(prompt=prompt, ...).
+- VoiceClient.speak() places req.prompt into the user-role provider message.
+
+REPEATED CARRY
+The query has no age cutoff and no consumed/acknowledged marker. Therefore
+the same latest downtime record appears in later prompt builds until a
+newer downtime record supersedes it. Intended lifetime is UNKNOWN: this
+could be standing continuity context or a reminder intended only for the
+first post-restart generation. Do not invent a TTL or one-shot mechanism.
+
+CHARACTERIZATION
+Draft PR #480 builds two prompts from a temporary substrate after calling
+the real downtime recorder; both must contain the same record. Latest head:
+a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1. Exact-head CI is pending.
+This is fixture-level prompt construction, not model uptake or behavioural
+benefit.
+
+NEXT
+Verify PR #480 exact-head CI. Establish intended carry lifetime before
+altering the prompt policy. Keep prompt delivery, semantic model uptake and
+beneficial behaviour as separate evidence claims. Phase 0 / Gate 0 remains.
