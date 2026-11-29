@@ -366,9 +366,6 @@ class TestCrossRestartPersistence(unittest.TestCase):
             _cleanup(writers, tmp)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 # ── Phase 40 SelfMindView attention-history contract characterization ─────────
 
@@ -443,3 +440,7 @@ class TestSelfMindViewAttentionHistoryContract(unittest.TestCase):
             [finding["event_type"] for finding in supplied_findings],
             "the detector's recurring-theme condition is reachable when its required field is supplied",
         )
+
+
+if __name__ == "__main__":
+    unittest.main()
