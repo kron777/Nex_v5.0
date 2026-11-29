@@ -101,7 +101,7 @@ The field is serving several distinct temporal roles: original creation time, re
 
 ## Test pointer — PR #482
 
-Draft PR #482 at head `6f81f5adc34cb462c7fdd4af19c97bce88ee0bc6` runs the actual `DriveEmergence._background_tick()` twice with a fixed candidate list and deterministic embeddings. The first pass does not write a drive; after the resumption-style timestamp rewrite, the same worker writes a drive row. Exact-head workflow `46262504654` is queued. This is a controlled worker-level fixture, not evidence of a live qualifying cluster or host drive formation.
+Draft PR #482 at head `6f81f5adc34cb462c7fdd4af19c97bce88ee0bc6` runs the actual `DriveEmergence._background_tick()` twice with a fixed candidate list and deterministic embeddings. The first pass does not write a drive; after the resumption-style timestamp rewrite, the same worker writes a drive row. Exact-head workflow `46262504654` passed at head `6f81f5adc34cb462c7fdd4af19c97bce88ee0bc6`: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline gate passed; Mind Map check 30 nodes, 0 unverified, 12 dark, 2 blocked. This is a controlled worker-level fixture, not evidence of a live qualifying cluster or host drive formation.
 
 
 ## Startup timing correction — exact run.py order (29 November 2026)
