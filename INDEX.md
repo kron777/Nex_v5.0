@@ -3188,3 +3188,20 @@ This is a **source-confirmed temporal-semantics defect candidate**, conditional 
 The Genius score is not just a classifier result: it is a prompt exemplar selector, a retrieval-cadence input, and a rut-notice trigger. Each consumer needs explicit event-time semantics, version policy, duplicate-event policy, and an auditable threshold. The current tests establish tagger producer mechanics and isolated no-data narrative behavior; the reviewed tests do not characterize consumer behavior under multi-version backfill or 90-minute freshness windows. This gap belongs in Phase 0 evidence work before any behavioural experiment.
 
 No code/runtime/flag changes; no tests run in this session; exact host trigger state remains unknown. Phase 0/Gate 0 remains in force.
+
+
+## 89. Rut mirror kill-switch bypass on active chat path (29 November 2026)
+
+**Correction to §88:** the statement that `NEX5_RUT_MIRROR_OFF=1` disables the rut check was too broad. It disables the call only when `SelfNarrative.tick()` is used. The active chat path does not call that method.
+
+Source trace:
+
+1. `run.py` constructs `stage_self_narrative.SelfNarrative`, injects it as `narrative=` into the `Metacognition` constructor, and assigns the instance to `AppState.self_narrative`.
+2. `gui/server.py::api_chat` invokes `state.metacognition.tick()` directly.
+3. `Metacognition.tick()` fetches `self._narrative._maybe_notice_rut` and calls it without checking `NEX5_RUT_MIRROR_OFF`.
+4. The environment check exists inside `SelfNarrative.tick()` only. No flag check exists inside `_maybe_notice_rut()` itself.
+5. The direct Metacognition call therefore bypasses the advertised OFF flag. With qualifying Genius rows and an elapsed two-hour narrative throttle, the helper can still write `narrative_log(trigger='rut_notice')` while `NEX5_RUT_MIRROR_OFF=1` is set.
+
+This is a **source-confirmed control-path defect** (flag coverage), not a claim that the threshold fired on the host. The inspected `tests/test_self_narrative.py::test_tick_is_noop` fixture contains no qualifying Genius rows and tests the no-data result; the reviewed Metacognition tests do not establish the injected narrative + flag interaction. The two visible tests do not characterize the bypass.
+
+A future bounded repair, when Phase 0/Gate 0 permits code changes, should place the flag check at the shared decision point (preferably inside `_maybe_notice_rut()` or a shared wrapper) so every caller observes the same policy, then add a test that seeds >=4 qualifying recent score rows and proves both `SelfNarrative.tick()` and the active Metacognition call respect the OFF flag. Also retain a positive-path test proving the notice is written when enabled. No code changed now; adding this to verified source defects/control gaps for Gate 0 review does not mean it is behaviourally observed.
