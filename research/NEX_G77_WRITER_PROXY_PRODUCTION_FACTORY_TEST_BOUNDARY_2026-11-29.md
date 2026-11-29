@@ -47,9 +47,11 @@ The PR's exact-head workflow `46285794876`, job `141418008259`, passed:
 
 The same CI log reports 30 mind-map nodes, 0 unverified, 12 dark and 2 blocked, with the two missing doctrine-file warnings and overdue P13 marker still visible.
 
-**Important boundary:** the checked-in test helper manually constructs `ProvenanceErosion` and `BeliefPromoter` in the same way as the factory. The checked-in test file does not call the real `build_world_model()` factory. It therefore establishes a strong consumer/wrapper contract failure, but not yet the full production-factory construction path.
+**Factory coverage exists, but not for the composition at issue.** `tests/test_world_model.py::TestWorldModelGUIEndpoints.setUpClass` calls the real `build_world_model()` factory. Its shared `_make_env()` creates ordinary raw Writer objects, not `TaggingBeliefWriter`. `TestWorldModelBuilderStartupRollback.test_partial_thread_start_failure_rolls_back_without_running_loops` also exercises the real factory's start gate and injected partial-start failure, again with raw Writers. Do not describe NEX as lacking World Model factory tests. The missing coverage found in this bounded inspection is the combination of the production wrapper and the real factory/consumer graph.
 
-The user-provided Claude session transcript later reports that Q7 added a real-factory test and boot-order pin, and that 14 tests passed before Q8 mutation work began. Those later changes are not present in the pushed PR #496 commit inspected here. They must not be presented as pushed, committed or CI-verified until a subsequent branch commit and exact-head run show them.
+The PR #496 test helper itself manually constructs `ProvenanceErosion` and `BeliefPromoter` in the same way as the factory; that new test file does not call the real factory. It establishes a strong consumer/wrapper contract failure, but not the exact production-wrapper-plus-factory composition.
+
+The user-provided Claude session transcript later reports that Q7 added a real-factory test and boot-order pin, and that 14 tests passed before Q8 mutation work began. Those later changes are not present in the pushed PR #496 commit inspected here. They must not be presented as pushed, committed or CI-verified until a subsequent branch commit and exact-head run show them. The existing raw-Writer factory tests are separate coverage and do not verify that reported Q7 composition.
 
 ## 3. Factory and lifecycle implications
 
@@ -62,9 +64,9 @@ The normal `build_world_model()` factory publishes a `WorldModelState`, creates 
 - synergizer
 - world consolidation
 
-A future production-factory test must account for these workers. It should either replace the worker bodies with controlled test doubles while exercising the real factory's wiring/start path, or explicitly signal the returned state's stop event and join every started thread under a bounded deadline. It must assert that no test worker remains alive. Do not leave real loops running between tests.
+Existing factory tests demonstrate both successful construction (with raw Writers) and rollback when the second worker start is forced to fail. A new composition test should preserve that lifecycle discipline while passing the actual `TaggingBeliefWriter` through the real factory. It should either replace worker bodies with controlled test functions while retaining real construction and dependency injection, or explicitly signal the returned state's stop event and join every started thread under a bounded deadline. Assert no test worker remains alive. Do not leave real loops running between tests.
 
-A failed factory or GUI startup is a separate lifecycle question, not merely a Writer API assertion. Open issue #445 already records the `gui.server.build_state()` partial-construction/rollback concern. Keep that resource-ownership finding separate from G-77; do not silently broaden either finding.
+A failed GUI startup is a separate lifecycle question, not merely a Writer API assertion. Open issue #445 already records the `gui.server.build_state()` partial-construction/rollback concern. Keep that resource-ownership finding separate from G-77; do not silently broaden either finding.
 
 ## 4. Transaction callback and instrumentation boundary
 
