@@ -19,17 +19,16 @@ from tests import _bootstrap  # noqa: F401
 class _OrderedWriter:
     """Forward writes, but make the high-signal write precede the neutral one."""
 
-    def __init__(self, inner, sql_fragment: str, value_index: int, high_threshold: float = 0.0):
+    def __init__(self, inner, sql_fragment: str, value_index: int):
         self.inner = inner
         self.sql_fragment = sql_fragment
         self.value_index = value_index
-        self.high_threshold = high_threshold
         self.high_written = threading.Event()
 
     def write(self, sql, params=()):
         if self.sql_fragment in sql:
             value = float(params[self.value_index])
-            if value > self.high_threshold:
+            if value > 0:
                 result = self.inner.write(sql, params)
                 self.high_written.set()
                 return result
@@ -87,7 +86,7 @@ class TestAffectStateConcurrentUpdates(unittest.TestCase):
 
         both_loaded = threading.Barrier(2)
         ordered = _OrderedWriter(
-            self.writer, "INSERT OR REPLACE INTO compassion_state", 0, high_threshold=k._BASELINE
+            self.writer, "INSERT OR REPLACE INTO compassion_state", 0
         )
 
         def same_baseline():
