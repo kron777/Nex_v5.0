@@ -2247,7 +2247,7 @@ Do not interpret the absence of a lock as permission to add one. This is a resea
 4. On success, `build_tool_prompt()` formats the result and appends it to `belief_text`; the later voice prompt includes that context. The route also records tool-execution and prompt-injection trace events when the trace overlay is enabled.
 5. `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` exercises this route with `calculate 15 * 37`, checks `tool_used == "python_exec"`, and verifies `Result: 555` appears in the captured voice request. `tests/test_tools.py` covers the selector, registry and rejection boundaries.
 
-This is a real sentence-triggered capability path through a GUI route into a tool result and then into the model's response context. It is stronger than a disconnected helper function. It is still a narrow, heuristic selector, not a general sentence compiler.
+This is a real sentence-triggered capability path through a GUI route into a tool result and then into the model's response context. It is stronger than a disconnected helper function. It is still a narrow, heuristic selector, not a general sentence compiler. The separate chat-faculty path is documented in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`: those faculties contribute prompt/interpretation blocks. In the inspected source order, ToolCaller receives the raw user `prompt`, not the faculty-block outputs. The cognitive interpretation path and capability-selection path therefore converge in the final voice prompt, but are not yet joined through a shared structured operation representation.
 
 ### What the current capabilities actually do
 
