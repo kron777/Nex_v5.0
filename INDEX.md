@@ -3865,3 +3865,16 @@ Source path:
 This is a deterministic source-level consequence of the helper's current selection rule under the described interleaving, not yet a live runtime observation. Existing tests/test_chat_memory.py cover sequential recent-turn injection and anti-repeat, not concurrent submissions or interleaved row insertion. Next test: call _recent_dialogue with A and then a later B already inserted while A is still the current prompt; assert whether A and B both appear. Then use two independent test clients / controlled model delays to characterize route-level request/reply interleaving, if feasible.
 
 Potential remedy to evaluate later: capture the current user_message_id at insertion and query history by a stable turn boundary (id < current_user_message_id), while explicitly linking the assistant reply to that user turn. A per-session request lock/queue is another option but may serialize slow model calls. Do not choose a remedy before the test and latency/ordering consequences are measured. No new event store; use the existing message row identity if sufficient.
+
+
+## §158 — Retain reply-fidelity characterization as executable Phase 0 evidence (30 November 2026)
+
+The route-level reply-fidelity characterization was historically test-verified, but its retention needed a separate check. The eight-test module `tests/test_chat_reply_fidelity_characterization.py` exists at commit `e942226a9977e9317e79ce2939d7a2e11165dd04`; exact-head workflow `46318225403` passed **3,087 tests, 7 skipped, 5 xfailed, 86 subtests**. That commit includes six reply-fidelity route cases, a combined anti-repeat-plus-provenance retry case, and the bounded sentence-to-arithmetic grammar matrix.
+
+A compare of that tested commit with the final `claude/phase0-verification-docs-2026-11-29` branch shows 14 later commits and marks the test module as **removed** in the final branch diff. The research note for that experiment was also removed. Therefore the historical green CI remains valid for that historical tree, but it does not mean the tests are retained by the current #506 branch or present on main.
+
+To preserve the executable evidence, draft PR #510 (`phase0/reply-fidelity-regression-coverage-2026-11-30`) restores the exact eight-test module on current main. Commit `b097915f9f328f6868d955066a2e78de9cff46cc` adds one file only (447 lines; blob `f97fdc9455efb9686b7875e9967588857dce01a6`). New exact-head CI workflow `46323124617` is **in progress**; do not claim this restored commit is green until its own result completes.
+
+The tests use the real Flask route, ToolCaller and ToolRegistry with isolated fixtures. The operation/reply observers are test-local and appended after the HTTP response: they are post-hoc characterization, not a production verifier, not an in-request gate, and not proof that NEX checked correctness before replying. The arithmetic reply grammar is fixture-specific; natural-language paraphrase and nondeterministic web results remain unverified.
+
+No production source, prompt, schema, flag, threshold, host state, approval authority or frozen specification changed. PR #510 remains draft; no merge, Gate 0 advancement or Phase 1 authorization. See the test file and PR #510 for the restored artifact and current CI status.
