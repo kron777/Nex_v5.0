@@ -332,6 +332,32 @@ class TestPhaseTwoControls(_Store):
         self.assertEqual(graph(), before)          # zero confidence change, zero new edges
 
 
+class TestSemanticEvidenceLimits(_Store):
+
+    def test_topic_overlap_can_mark_explicit_denial_as_think_discharge(self):
+        self._fire(T0, "I will reflect on the threshold problem by tomorrow.")
+        stats = C.scan()
+        self.assertEqual(stats["commitments"], 1)
+        cid = self._rows()[0]["id"]
+
+        # This later Fountain thought explicitly says the promised reflection
+        # did NOT happen, but it contains both topic tokens extracted from the
+        # original commitment. The current evidence selector is topic overlap.
+        self._fire(
+            T0 + HOUR,
+            "I did not reflect on the threshold problem; I left it untouched.",
+        )
+        cx = connect(self.conv)
+        try:
+            discrepancy, evidence = C.evidence(cx, cid, dyn_db=self.dyn)
+        finally:
+            cx.close()
+
+        self.assertEqual(discrepancy, 0.0)
+        self.assertTrue(evidence["discharged"])
+        self.assertEqual(evidence["kind"], "think")
+
+
 class TestCanaries(_Store):
 
     def test_release_rate_flags_when_breach_never_fires(self):
