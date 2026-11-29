@@ -79,3 +79,8 @@ The design question is narrower than “should memory expire?”: should this sp
 ## Decay ceiling correction (29 November 2026)
 
 Inspection of `BeliefPromoter.decay_pass()` shows `new_tier = min(7, row["tier"] + 1)` and skips the row when the computed tier is unchanged. Ordinary Stage-3 decay therefore stops at Tier 7; it does not move a Tier-7 row to Tier 8. PR #483's corrected fixture tests a paused Tier-7 witness after one actual Tier-6 → Tier-7 pass. The direct downtime prompt query has no tier predicate, but this study does not establish any other producer of Tier-8 `self_downtime` rows.
+
+
+## Exact-head fixture result — PR #483 (29 November 2026)
+
+Workflow `46263571502` passed at head `874de1564abb458e0491274b13eae6e329f8b73b`: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests. Baseline gate passed. Mind Map check: 30 nodes, 0 unverified, 12 dark, 2 blocked. The fixture proves that a Tier-7 paused downtime witness remains prompt-visible in this path; it does not prove a live host has such a record or determine the intended exemption policy.
