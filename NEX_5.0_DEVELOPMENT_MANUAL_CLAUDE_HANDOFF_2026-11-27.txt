@@ -3138,3 +3138,26 @@ The fixture then processes both rows through the real A-F pipeline and real Stag
 Stage 2 selects by `id > last_sense_id`, not by feed-item URL/content identity, so both rows are processed independently. The article link remains in payload, but Stage-2 callback and pipeline_events lack an origin/article identity for deduplication. Therefore one provider item repeated in a later poll can invoke the same source/branch corroboration path again during normal operation, without crash replay or scheduled WorldConsolidator.
 
 **Interpretation:** another upstream repeat path, distinct from cursor replay (§§107–108) and semantic cluster reprocessing (§103). The fixture proves repeated identical poll results are inserted twice by source; it does not measure live-provider repetition frequency or establish that this behavior is unintended. Do not add GUID/URL dedupe, content hashing, schema constraints or polling watermarks without the approved contract. No runtime, schema, flag, production DB, host, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §110 — Five different repeat classes converge on one scalar corroboration counter (29 November 2026)
+
+**Full synthesis:** `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §15.
+
+The current source/fixture studies identify five distinct repeat mechanisms:
+
+1. **Provider repeat:** the same RSS/Atom item appears in a later poll and is inserted as a new sense row with a new ID (§109).
+2. **Cursor replay:** the same persisted sense row is processed again after interruption before a durable checkpoint (§107).
+3. **Failed-checkpoint expansion:** repeated cursor-write failures let in-memory progress advance across multiple batches while durable cursor remains unchanged (§108).
+4. **Branch fan-out:** one A-F input row produces several distinct Stage-3 hook callbacks for branch IDs (§101; PR #486 fixture).
+5. **Scheduled cluster repeat:** WorldConsolidator reselects unchanged Tier-7 belief records on later 30-minute passes and corroborates them again without a new sense row (§103).
+
+These have different identity/evidence meanings: same external item observed on a later poll, same stored row replayed, one row routed through multiple branches, or the same semantic belief cluster reprocessed. They must not be silently treated as equivalent to distinct new external cases.
+
+Yet PipelineHooks and WorldConsolidator both call the same `BeliefPromoter.corroborate(belief_id)`. The API receives only the belief ID. The persisted record contains a scalar count, last-reference timestamp and generic promotion entry; it does not attribute increments to a pathway, source row, article, branch, pass or case (§105). The Stage-3 callback omits source-row ID, payload and timestamp; `pipeline_events` has no foreign key to `sense_events.id`.
+
+**Synthesis:** runtime `corroboration_count` is a count of accepted corroboration updates, not demonstrably a count of independent external cases. It can aggregate new observations, duplicate polling, replay, branch fan-out and semantic reprocessing. This is the strongest current source-level explanation of the old root SPECIFICATION language ("across many cases") diverging from counter mechanics; it does not establish the current approved intent.
+
+**Disposition:** evidence identity/provenance contract remains UNKNOWN. Do not assume all repeats should be rejected: a repeated observation over time may intentionally add evidence, and distinct branches may intentionally contribute different aspects. Conversely, replay and unchanged semantic-cluster processing may not constitute new cases. The current approved authority must define this. If not located, preserve UNKNOWN. No deduplication, event-ID plumbing, counter redesign, new table, schema, reset or threshold change is authorized. Phase 0 / Gate 0 remains.
