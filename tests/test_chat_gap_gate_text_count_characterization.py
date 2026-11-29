@@ -105,7 +105,6 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
                 ),
             )
 
-
         retriever = BeliefRetriever(readers["beliefs"])
         membrane = MembraneState(
             classifier=CLASSIFIER,
@@ -141,9 +140,11 @@ def _run_chat(tmp_path, monkeypatch, *, observation: str | None):
                 "INSERT INTO fountain_events (ts, thought, readiness) VALUES (?, ?, ?)",
                 (time.time(), observation, 0.70),
             )
-        from theory_x.sustained.focus_loop import focus_tick
         focus_result = focus_tick(state)
-        assert focus_result["focus"] == problem_id if problem_id is not None else focus_result["focus"] is None
+        if problem_id is not None:
+            assert focus_result["focus"] == problem_id
+        else:
+            assert focus_result["focus"] is None
         assert focus_result["obs_added"] == (1 if observation is not None else 0)
 
         writers["conversations"].write(
