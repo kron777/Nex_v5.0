@@ -2192,3 +2192,33 @@ real chat route with the VoiceClient captured, and assert the cue appears
 once in the expected prompt section and role. This tests route delivery,
 not model uptake. No runtime code, detector flag, prompt policy or host
 state changed. Phase 0 / Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 40 — 29 NOVEMBER 2026
+SNAPSHOT WRITER CALL CHAIN AND CADENCE CLOSED
+======================================================================
+
+See INDEX.md §114 and:
+research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md §2A
+
+A source trace now closes the StateSnapshotWriter path. run.py constructs
+the writer, attaches mode state and passes it to build_fountain(). The
+Fountain worker calls write_snapshot() after each generator.generate()
+attempt, unless shutdown is observed before that point. FountainGenerator
+returns None when readiness is below threshold, but the loop still reaches
+the snapshot call. The live cadence is therefore after each active Fountain
+generation attempt/tick, not only after a successful fire as the writer's
+module/class docstrings claim.
+
+The writer also registers a SIGTERM handler and an atexit callback. Its
+write_snapshot() returns False on failure and logs a warning; the Fountain
+loop ignores the boolean. The atomic .tmp-and-replace pattern protects the
+target file from partial replacement, but no caller-level failure signal
+or retry is established.
+
+This is source wiring, not proof of successful host writes or live
+freshness. No runtime file, live process or signal path was inspected.
+Next bounded test: fake generator returning None plus a recording writer,
+and a failed-write return case. Test-only; no snapshot policy/lifecycle
+change. Phase 0 / Gate 0.
