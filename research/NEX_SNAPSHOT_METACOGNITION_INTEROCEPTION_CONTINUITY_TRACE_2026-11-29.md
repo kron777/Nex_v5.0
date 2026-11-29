@@ -111,3 +111,8 @@ The scorer is exposed through `tools/snapshots.py` (`score-pending` and `backfil
 The new PR #478 test adds one consumer-boundary assertion to the existing main LLM-generation integration test: it requires the exact `fountain_events.id` to have one matching temporal-witness row, with the expected hot branch and an unscored NULL retention tier. It is draft and exact-head CI is pending; no test pass is claimed.
 
 Next, separately characterize the no-snapshot boundaries for quiescent and voice-fallback event rows only if the governing intent requires those rows to have temporal-witness snapshots. Do not broaden capture to every event class by assumption. Determine whether substrate-voice capture is deliberately shadowed by `NEX5_RECONCILE=1` or merely retained as a dormant alternate path; runtime host values remain UNKNOWN.
+
+
+## Downstream restart-observation consumer
+
+The downtime observation has a prompt consumer in Fountain: `FountainGenerator._build_prompt()` reads the newest `self_downtime` belief and appends it under “Before now, there was a gap:”. The normal generation path passes the built prompt to `VoiceClient.speak()`, whose provider payload stores it in the user-role message. The query has no age cutoff or consumption marker, so the same latest row is repeated until superseded. See `research/NEX_DOWNTIME_TO_FOUNTAIN_PROMPT_CONTINUITY_2026-11-29.md` and INDEX §89. PR #480 adds a two-prompt temporary-fixture characterization; its exact-head CI is pending.
