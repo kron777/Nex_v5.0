@@ -7,6 +7,7 @@ when a future ownership/synchronization fix closes it, the same test passes.
 from __future__ import annotations
 
 import threading
+import time
 
 import pytest
 
@@ -160,4 +161,74 @@ def test_membrane_flush_does_not_drop_concurrent_append():
         pytest.xfail("reproduced: flush resets a concurrent append without returning it")
     assert in_batch or retained, (
         "accepted accumulator entry must be returned by flush or remain pending"
+    )
+
+
+def test_bonsai_decay_does_not_overwrite_concurrent_attend():
+    setter_entered = threading.Event()
+    resume_decay = threading.Event()
+    attend_started = threading.Event()
+    attend_done = threading.Event()
+    result = {}
+
+    class PausingNode:
+        def __init__(self):
+            self._focus_num = 0.5
+            self.pause_decay_write = True
+            self.branch_id = "decay_probe"
+            self.curiosity_weight = 1.0
+            self.texture_num = 0.5
+            self.last_attended_at = time.time()
+            self.prune_counter = 0
+            self.is_seed = False
+            self.parent_id = None
+
+        @property
+        def focus_num(self):
+            return self._focus_num
+
+        @focus_num.setter
+        def focus_num(self, value):
+            if (
+                threading.current_thread().name == "bonsai-decay"
+                and self.pause_decay_write
+            ):
+                self.pause_decay_write = False
+                setter_entered.set()
+                if not resume_decay.wait(3):
+                    raise TimeoutError("test did not resume Bonsai decay write")
+            self._focus_num = value
+
+    tree = BonsaiTree()
+    node = PausingNode()
+    tree._nodes = {"decay_probe": node}
+
+    decay_thread = threading.Thread(target=tree.decay_pass, name="bonsai-decay")
+    decay_thread.start()
+    assert setter_entered.wait(2), "decay did not reach its focus write seam"
+
+    def attend():
+        attend_started.set()
+        result["node"] = tree.attend("decay_probe", 1.0)
+        result["focus_after_attend"] = node.focus_num
+        attend_done.set()
+
+    attend_thread = threading.Thread(target=attend)
+    attend_thread.start()
+    assert attend_started.wait(2), "attendance thread did not start"
+    attend_completed_before_decay_write = attend_done.wait(1)
+    resume_decay.set()
+    _join(decay_thread, attend_thread)
+
+    if (
+        attend_completed_before_decay_write
+        and result.get("node") is not None
+        and node.focus_num < result["focus_after_attend"]
+    ):
+        pytest.xfail(
+            "reproduced: stale decay write overwrites a concurrent attention increment"
+        )
+
+    assert node.focus_num >= result.get("focus_after_attend", 0.0), (
+        "decay must not overwrite a newer successful attendance"
     )
