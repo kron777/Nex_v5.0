@@ -255,17 +255,166 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
         )
         outside_is_in_prompt = "outside-only focal memory" in prompt_blob
 
-        if outside_is_active and outside_is_in_prompt:
-            pytest.xfail(
-                "the secondary attention path selected outside-source beliefs "
-                "and appended them to the INSIDE route's current model prompt"
-            )
-        if outside_is_active and not outside_is_in_prompt:
+        if outside_is_in_prompt:
+            if outside_is_active:
+                pytest.xfail(
+                    "the secondary attention path selected outside-source beliefs "
+                    "and appended them to the INSIDE route's current model prompt"
+                )
             self.fail(
-                "the fixture selected outside-source WorkingMemory items but "
-                "the expected prompt-injection path did not consume them"
+                "outside-source text reached the prompt without appearing in the "
+                "session WorkingMemory snapshot; an alternate source path is active"
             )
         self.assertFalse(outside_is_in_prompt)
+
+
+class TestWorkingMemoryBeforeGapRefusal(_ChatMemBase):
+    def test_attended_context_from_gap_refused_turn_can_reach_next_prompt(self):
+        """A thin turn can populate WM before gap refusal; later turn can consume it."""
+        import time
+        from unittest.mock import patch
+        import gui.server as gui_server
+        from gui.server import CHAT_GAP_REFUSAL
+        from theory_x.focal_set import FocalSet
+        from theory_x.working_memory import WorkingMemory
+
+        captured = []
+        self._build(lambda url, payload: (
+            captured.append(payload),
+            {"choices": [{"message": {"content": "fresh follow-up reply"}}]},
+        )[1])
+
+        primary_one = {
+            "id": 3311, "content": "inside primary belief one", "tier": 5,
+            "source": "precipitated_from_dynamic",
+        }
+        primary_two = {
+            "id": 3312, "content": "inside primary belief two", "tier": 5,
+            "source": "precipitated_from_sense",
+        }
+        attended = {
+            "id": 3399, "content": "outside attended from refused turn", "tier": 5,
+            "source": "web_scrape",
+        }
+
+        class Retriever:
+            def __init__(self):
+                self.calls = []
+
+            def retrieve(self, query, branch_hints=None, limit=10,
+                         side_filter=None):
+                self.calls.append((query, side_filter, limit))
+                if side_filter == "INSIDE":
+                    if query == "thin non-social turn":
+                        return [primary_one]
+                    return [primary_one, primary_two]
+                if query == "thin non-social turn":
+                    return [attended]
+                return []
+
+        class Harmonizer:
+            def tick(self):
+                return {"active_paradox": 0}
+
+            def format_for_prompt(self):
+                return ""
+
+        class WorldModel:
+            def __init__(self):
+                self.retriever = Retriever()
+                self.harmonizer = Harmonizer()
+
+            def get_disturbance(self):
+                return None
+
+        class InsideMembrane:
+            behavioural = None
+
+            def route(self, query, belief_retriever, dynamic_state=None,
+                      trace=None):
+                rows = belief_retriever.retrieve(
+                    query=query, branch_hints=["systems"], limit=5,
+                    side_filter="INSIDE",
+                )
+                return {
+                    "side": "INSIDE",
+                    "belief_text": "\n".join(
+                        f"- [Tier {row['tier']}] {row['content']}" for row in rows
+                    ),
+                    "register_hint": "philosophical",
+                    "self_model_snap": None,
+                }
+
+        world_model = WorldModel()
+        self.state.world_model = world_model
+        self.state.membrane = InsideMembrane()
+
+        session_id = "WM-GAP-CARRYOVER-SESSION"
+        self.writers["conversations"].write(
+            "INSERT INTO sessions (id, started_at, admin) VALUES (?, ?, 0)",
+            (session_id, time.time()),
+        )
+        c = self.app.test_client()
+        with c.session_transaction() as sess:
+            sess["chat_session_id"] = session_id
+
+        working_memory = WorkingMemory()
+        focal = FocalSet(
+            K=1,
+            min_hold_ticks=0,
+            salience_fn=lambda bid, row, tick: (
+                10.0 if row.get("source") == "web_scrape" else 1.0
+            ),
+        )
+        with patch.object(gui_server, "_focal_set", focal):
+            with patch.object(gui_server, "_working_memory_by_session", {
+                session_id: working_memory
+            }):
+                with patch.dict(os.environ, {"NEX5_TRACE_OVERLAY": "0"}):
+                    first = c.post(
+                        "/api/chat",
+                        json={
+                            "prompt": "thin non-social turn",
+                            "register": "Conversational",
+                        },
+                    )
+                    self.assertEqual(first.status_code, 200, first.get_json())
+                    self.assertEqual(first.get_json().get("text"), CHAT_GAP_REFUSAL)
+                    self.assertEqual(captured, [])
+                    self.assertIn(
+                        "outside attended from refused turn",
+                        [item["content"] for item in working_memory.get_active()],
+                    )
+
+                    second = c.post(
+                        "/api/chat",
+                        json={
+                            "prompt": "qualifying follow-up",
+                            "register": "Conversational",
+                        },
+                    )
+
+        self.assertEqual(second.status_code, 200, second.get_json())
+        self.assertTrue(captured, "the qualifying follow-up should reach the voice")
+        self.assertIn(
+            "outside attended from refused turn",
+            json.dumps(captured[-1]),
+        )
+        self.assertTrue(
+            any(
+                call[0] == "thin non-social turn" and call[1] is None
+                for call in world_model.retriever.calls
+            ),
+            "the first turn must have taken the secondary unfiltered retrieval path",
+        )
+        self.assertFalse(
+            any(
+                call[0] == "qualifying follow-up" and call[1] is None
+                and call[2] > 0
+                for call in world_model.retriever.calls
+            ),
+            "the second turn must consume retained context without new focal candidates",
+        )
 
 
 class TestFocalSetRequestInterleaving(_ChatMemBase):
