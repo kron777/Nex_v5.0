@@ -18,8 +18,9 @@ One real non-belief producer can feed that counter:
 
 - `gui.server.py` calls `state.problem_memory.find_matching(prompt)`.
 - When a match exists, it appends `state.problem_memory.format_for_prompt(matching[0]["id"])` to the same `belief_text`.
+- `theory_x/sustained/focus_loop.py` selects the latest Fountain thought and, when it is at least 300 characters and related to the selected focus title, stores it in `open_problems.observations` through the real `_append_observation()` Writer path. The producer stores the thought text as-is; it does not convert it into a beliefs-table row.
 - `ProblemMemory.format_for_prompt()` formats each saved observation as `- {observation text}`.
-- The observation is arbitrary stored prose, not a row in the `beliefs` table.
+- Therefore a long, focus-related Fountain thought containing a belief-shaped line can be preserved in ProblemMemory as an observation, not a row in the `beliefs` table.
 
 Therefore a ProblemMemory observation beginning with `[Tier ...]` becomes a rendered line beginning `- [Tier ...]`, which the later substring count treats exactly like a retrieved belief. The source path is confirmed; whether this is an intended count of all evidence blocks or an unintended count of belief-shaped text is a contract question.
 
@@ -28,6 +29,7 @@ Therefore a ProblemMemory observation beginning with `[Tier ...]` becomes a rend
 `tests/test_chat_gap_gate_text_count_characterization.py` uses isolated temporary databases and:
 
 - one real belief retrieved by the actual `BeliefRetriever`;
+- the actual FocusLoop `_append_observation()` producer helper, exercised with its production guards (at least 300 characters and a match to the focus title);
 - the real `ProblemMemory` reader, matcher and formatter;
 - the real `MembraneState` / `QueryRouter`;
 - the Flask `POST /api/chat` route;
@@ -39,7 +41,7 @@ Three conditions distinguish the effect:
 2. One belief plus a benign observation → gap refusal, zero model calls.
 3. One belief plus an observation formatted as `- [Tier 6 | 0.99] ...` → two marker occurrences, one actual belief row, model is called.
 
-The test explicitly selects the Technical register so the default Philosophical thin-register exemption does not bypass the gate. The prompt is neither probe nor social. No actual model/network request or live database is used.
+The test explicitly selects the Technical register so the default Philosophical thin-register exemption does not bypass the gate. The marker-bearing observation is long enough and topic-related enough to pass the actual FocusLoop write guard; it remains one ProblemMemory observation and does not create another belief. The prompt is neither probe nor social. No actual model/network request or live database is used.
 
 ## Disposition and limits
 
