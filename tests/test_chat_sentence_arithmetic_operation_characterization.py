@@ -146,7 +146,7 @@ def test_date_shaped_question_is_currently_accepted_as_arithmetic():
     from theory_x.stage_capability.tools import ToolRegistry
     from theory_x.stage_capability.tool_caller import ToolCaller
 
-    query = "what is 29/11/2026?"
+    query = "what is 2/11/2026?"
     registry = ToolRegistry()
     caller = ToolCaller(registry)
 
@@ -156,8 +156,8 @@ def test_date_shaped_question_is_currently_accepted_as_arithmetic():
     tool_name = caller.should_use_tool(query)
     assert tool_name == "python_exec"
     kwargs = caller.build_tool_kwargs(query, tool_name)
-    assert kwargs == {"code": "print(29/11/2026)"}
+    assert kwargs == {"code": "print(2/11/2026)"}
 
     result = registry.execute(tool_name, **kwargs)
     assert result.success, result.error
-    assert float(result.output) == 29 / 11 / 2026
+    assert float(result.output) == 2 / 11 / 2026
