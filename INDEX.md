@@ -3298,3 +3298,8 @@ File history narrows the origin: SelfMindView implementation commit 7418358c2a18
 ## §123 — G-97 normal chat-route caller chain — 29 November 2026
 
 Source reachability is closed: run.py assigns SelfMindView to metacognition._smv; gui/server.py calls metacognition.tick() in the chat route; tick() invokes _detect_drift(), whose attention branch calls aspect_history("attention"). Later in the same route, current_summary() is independently appended as live cognitive-state context. The live summary and historical reader are distinct paths; one does not repair the other. This establishes a source-reachable normal chat path when application state is initialized, not live-host activation, event frequency, missing-event occurrence or model behavioural impact. Those remain UNKNOWN. See manual Supplement 48 and the updated research audit. No runtime change; G-97 remains OPEN; Phase 0 / Gate 0 only.
+
+
+## §124 — Phase-40 repeated drift-write question — 29 November 2026
+
+Source trace: gui/server.py calls Metacognition.tick() in the chat route; tick() calls _detect_drift() on every turn. Phase-40 findings go to _write_event(), which inserts a new row without a Phase-40 deduplication/cooldown; the attention and uncertainty detectors have no per-signal cooldown. A test-only characterization PR #489 at head ab01cf6efce874159852b08ae400dc2bc93eab57 checks whether unchanged qualifying uncertainty history writes the same event twice across two real ticks using the temporary persistence layer. Workflow 46276903485 is queued. This is a policy question, not a defect verdict: intended per-tick vs transition/cooldown semantics remain UNKNOWN. No runtime fix, flag or prompt change. Phase 0 / Gate 0 only.
