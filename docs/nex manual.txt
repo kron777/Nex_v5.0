@@ -815,3 +815,37 @@ checks default-off identity, exempt retention and return type only. This is
 missing adapter coverage, not a demonstrated ranking bug. Do not add a test
 until the static-versus-dynamic salience contract is settled; then test the
 agreed contract at the final selected-text boundary.
+
+======================================================================
+RESEARCH SUPPLEMENT 8 — 29 NOVEMBER 2026
+TYPED THOUGHTPACKET AND COMMITMENT NEAR-MATCHES
+======================================================================
+
+See INDEX.md §82 and:
+research/NEX_THOUGHT_PACKET_AND_COMMITMENT_NEAR_MATCHES_2026-11-29.md
+
+ThoughtPacket in coherence_gate.py is a structured record for NEX-generated
+or internally retrieved thought entering the belief substrate. Producers
+include Fountain, Stage-2 crystallization, Stage-3 Synergizer and the
+CounterfactualNode. CoherenceGate ACCEPT permits the associated thought to
+continue to belief insertion; it is not a machine-action approval. The gate
+returns ACCEPT with gate_error_fallback on evaluation exceptions, so it
+must never be reused as an execution-authority gate. ThoughtPacket has no
+operation ID/opcode/arguments/capability/preconditions/side-effect or
+approval/execution receipt contract.
+
+The commitment parser is the other near-match. It parses NEX-authored
+first-person “I will ... by <explicit time>” statements from Fountain/chat
+into her own commitment/intention ledger. It parses only role == "nex";
+an admin user's message can release an existing commitment but is not
+compiled into a new operation. The Expectations reconciler reads existing
+commitment records; it does not parse the current human sentence.
+
+commitments.enabled() reports NEX5_COMMITMENTS, but scan() does not call
+the helper. No production caller was found in run.py, gui/server.py,
+world_loop.py or expectations.py; tests call scan() directly. This is a
+lifecycle/guard-contract caveat, not evidence of current runtime activity.
+
+Do not substitute either record for Sentence Code, and never reuse
+CoherenceGate ACCEPT as machine-action approval. Canonical Sentence Code
+remains NOT LOCATED. No runtime changes; Phase 0/Gate 0 remains.
