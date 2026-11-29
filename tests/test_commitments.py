@@ -172,6 +172,29 @@ class TestProducer(_Store):
             finally:
                 cx.close()
 
+    def test_only_nex_authored_utterances_create_commitment_rows(self):
+        statement = "I will reflect on the threshold problem by tomorrow."
+        # The same commitment-shaped sentence from the user is not parsed as
+        # a NEX obligation. Admin/user text can only perform the narrow
+        # counterparty-release action; it is not a commitment producer.
+        self._chat(T0, "user", statement, admin=1)
+        self.assertEqual(
+            C.scan(),
+            {"commitments": 0, "intentions": 0, "releases": 0},
+        )
+        self.assertEqual(self._rows(), [])
+
+        # The identical sentence authored by NEX is admitted by the parser.
+        self._chat(T0 + 1, "nex", statement, admin=1)
+        self.assertEqual(
+            C.scan(),
+            {"commitments": 1, "intentions": 0, "releases": 0},
+        )
+        rows = self._rows()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["kind"], "commitment")
+        self.assertEqual(rows[0]["source"], "chat")
+
     def test_intentions_never_enter_the_ledger(self):
         self._fire(T0, "I will think about patience someday.")
         C.scan()
