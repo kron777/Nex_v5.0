@@ -1894,3 +1894,37 @@ This is Phase 0 delivery/idempotency characterization, not a defect
 verdict. The intended guarantee (at-least-once, best-effort or another
 policy) remains UNKNOWN. Do not add event IDs, per-row acknowledgements,
 deduplication, outbox or cursor changes without authority. Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 34 — 29 NOVEMBER 2026
+REPEATED CURSOR WRITE FAILURES CAN EXPAND REPLAY BEYOND 49 ROWS
+======================================================================
+
+See INDEX.md §108 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §13
+
+_sense_poll_loop() calls _save_cursor() after 50 rows, then resets its
+local reads_since_save counter without checking whether the save succeeded.
+_save_cursor() catches/logs Writer exceptions and returns no success result.
+If the cursor write fails, in-memory last_id continues to advance while the
+durable dynamic_cursor value remains old. Another 50 rows later, the worker
+tries again; repeated failures can repeat this reset.
+
+PR #486 adds a deterministic loop-level test with 100 rows and a patched
+successful pipeline. The Writer fails cursor checkpoint writes at IDs 50
+and 100. The worker processes all 100 rows, then an abrupt-exit seam
+prevents the final shutdown save. Durable cursor remains 0. A reliable
+restart reprocesses IDs 1–100 and saves cursor100. This test isolates the
+cursor loop bookkeeping with controlled Reader/Writer and pipeline; it does
+not access production NEX data.
+
+The usual "up to 49 rows replay" figure is therefore conditional on
+successful cursor writes. If cursor writes repeatedly fail while the
+worker continues polling, in-memory progress can diverge from the durable
+cursor by multiple batches; the source enforces no fixed replay bound.
+Live occurrence/rate is UNKNOWN.
+
+This is a checkpoint durability weakness in the current best-effort
+cursor contract, not authorization to add retry/backoff, per-row
+acknowledgements, transactions or change cadence. Establish intended
+delivery semantics first. Phase 0 / Gate 0.
