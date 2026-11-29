@@ -3386,3 +3386,16 @@ Reconciled against the current `nex_keepalive.sh` launch environment and the act
 **Control finding:** `NEX5_GOVERNOR_OFF=1` demonstrates that the adaptive governor path is intentionally shut off in the current launch configuration. G-109 remains a separate control defect: if `NEX5_RUT_MIRROR_OFF=1` is later set, the active Metacognition direct call bypasses it. The two flags do not control the same writer.
 
 **Evidence boundary:** launcher configuration is source-observed; current running process environment, worker health, backfill completion, number/version of rows and threshold outcomes remain UNKNOWN. Do not infer runtime from a shell launch script.
+
+
+## 100. Sentience 5.5 action prototypes are fragmented; no canonical Sentence Code or connected execution chain (29 November 2026)
+
+A bounded cross-repository check of `kron777/Sentience_5.5` clarifies one historical source of action-oriented architecture, but does not locate NEX's canonical Sentence Code.
+
+- `Cognitive_Reasoning_Node` receives `/user_instructions` into `latest_states['directive']` (and has a non-ROS placeholder that records a directive/command_payload). Its `_async_perform_reasoning()` builds the LLM input from sensory data, attention, emotion, motivation, value drift and world model; the `directive` is not included in that LLM input. The reasoning path does not establish a sentence-to-operation compiler.
+- `Behavior_Execution_Node` is a separate prototype. Its `_compute_action()` reads a `directive` dict with reasoning/emotion/value-drift state and asks an LLM for `action_type`, `target`, `parameters`, and `confidence`. `_apply_action()` records the fields in `behavior_log` with note `executed`; in the inspected code it does not invoke a physical/tool capability.
+- `Cognitive_Control_Node.evaluate(directive: dict)` is a separate deterministic approval prototype. The inspected `Behavior_Execution_Node` does not call it; no shared approved-operation receipt is passed between the two.
+- `Action_Execution_Node.execute_action(action: dict)` is yet another separate prototype. Its local rule checks read `force` and `ethical_score`; optional LLM advice is advisory. `_perform_action()` is explicitly a placeholder returning a random boolean, not an action executor. It does not implement CentralColumn's `assess_relevance/process` interface.
+- `The_Central_Column.py` defines `Signal(origin, content, context)` and a broadcast protocol for nodes implementing `assess_relevance()` and `process()`. The inspected action/execution classes do not implement that interface. The console `Orchestrator.py` runs a different path and does not import the CentralColumn or ActionExecutionNode.
+
+**Result:** Sentience 5.5 contains useful separate prototypes for directive, action proposal, approval, and execution-shaped records, but no evidenced end-to-end wire joins them, and no canonical typed sentence/opcode schema was found. Do not transplant the dict shapes into NEX or assume this is the artifact the user referred to. Keep Sentience_5.5 separate from active NEX and from the inaccessible/unlocated Sentience_5.0 predecessor. Canonical Sentence Code in the active project remains NOT LOCATED.
