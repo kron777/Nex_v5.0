@@ -1509,3 +1509,55 @@ Draft PR #485 adds a prompt-builder fixture that marks seeded identity
 claims paused, Tier 8 and retired, then checks floor+extras remain present.
 Exact-head CI pending. No live stale identity rows or intended exemption
 are claimed. Phase 0 / Gate 0 remains.
+
+======================================================================
+RESEARCH SUPPLEMENT 25 — 29 NOVEMBER 2026
+STAGE-2 E/F PRUNE HAND-OFF AND DOWNSTREAM CONSUMER
+======================================================================
+
+See INDEX.md §99 and:
+research/NEX_STAGE2_E_F_PRUNE_HANDOFF_2026-11-29.md
+
+The Stage-2 sense-poll worker runs the A-F pipeline independently of the
+consolidation worker. Consolidation checks the latest internal.temporal
+payload and enters its pass only when
+seconds_since_last_user_message > 300. It then runs Bonsai decay followed
+by pruning.
+
+A branch can therefore be read by Step E and removed before Step F calls
+tree.attend(). Draft PR #486 adds a deterministic fixture that pauses a
+real run_pipeline() after Step E, calls the real consolidation_pass() with
+a controlled 301-second quiet reading, then resumes Step F.
+
+At the latest test candidate head
+10fc67c7630334c69782996b7be329c6053c5c7e, the test characterizes the
+current behavior:
+- tree.attend() returns None because the branch has been pruned;
+- Step F nevertheless counts the qualifying event;
+- the stale branch ID is added to the Stage-2 Membrane accumulator;
+- an F-row INSERT is issued to a recording Writer;
+- the post-F hook receives source, branch, magnitude and valence, but no
+  attendance-success field.
+
+The test also invokes the real Stage-3 PipelineHooks implementation.
+At a controlled magnitude above 0.6, the hook reads a synthetic matching
+belief from a test reader and calls a recording promoter. The Writer,
+belief reader and promoter are test doubles: the fixture does not commit a
+production pipeline_events row or a real belief corroboration update.
+
+This sharpens the meaning of F: it currently denotes a qualifying
+processed/logged sensory event, not proof of successful Bonsai attendance.
+Stage 3 consumes source/branch tokens as corroborating evidence and does
+not inspect an attendance-success result. Whether a stale branch ID should
+remain as sensory provenance after pruning is still UNKNOWN; it may be a
+deliberate record of the processed event rather than a defect.
+
+The fixture is controlled, not a live-host reproduction. The actual
+frequency of quiet consolidation and overlap with A-F processing remain
+UNKNOWN. Exact-head CI for the latest PR #486 commit is pending; do not
+claim a pass until checked.
+
+Do not change Step F, add an attendance-success schema field, add locks,
+change worker topology, implement flush feedback or create another event
+store from this finding. Resolve the semantic contract first. Phase 0 /
+Gate 0 only; Phase 1 remains unauthorized.
