@@ -2687,7 +2687,7 @@ Stage-1 Interoception polls every 30 seconds and persists both a SenseEvent time
 
 ### Characterization follow-up
 
-Draft PR #478 adds a consumer-boundary assertion to the existing mocked-LLM Fountain integration test: the exact `fountain_events.id` must have one corresponding temporal-witness row, with the expected hot branch and a NULL retention tier. CI is pending; no pass is claimed. Characterize quiescent/voice-fallback no-snapshot behavior only if the governing contract requires those event classes to be captured. Do not broaden the policy by assumption.
+Draft PR #478 adds a consumer-boundary assertion to the existing mocked-LLM Fountain integration test: the exact `fountain_events.id` must have one corresponding temporal-witness row, with the expected hot branch and a NULL retention tier. Exact-head workflow 46260340306 passed: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests; baseline and sandbox probes passed. Characterize quiescent/voice-fallback no-snapshot behavior only if the governing contract requires those event classes to be captured. Do not broaden the policy by assumption.
 
 **Disposition:** source-level continuity and lifecycle findings. No runtime fix or defect verdict is selected. Continue with the exact capture-path characterization, snapshot signal/final-write tests and a controlled old-sample SelfModel test. Preserve centralized shutdown ownership; do not invent a freshness threshold.
 
@@ -2726,3 +2726,28 @@ PR #479 adds two test-only fixtures: one injected beliefs-writer failure with su
 **Next:** verify PR #479 exact-head CI; keep the downtime-before-seeder order; determine the intended replay contract before considering a progress/idempotency design; clarify whether `probes_reissued` means attempted statements or rows changed. No runtime remediation is selected.
 
 **Boundaries:** test-only characterization and documentation. No runtime code, schema, flags, database, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §89 — Downtime belief is carried into repeated Fountain prompts (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_DOWNTIME_TO_FOUNTAIN_PROMPT_CONTINUITY_2026-11-29.md`.
+
+The restart path is connected to an actual downstream prompt surface:
+
+1. `run.py` calls `downtime.record_boot()` before `ResumptionSeeder.run()`.
+2. `record_boot()` writes a tier-6 witnessed belief with source `self_downtime` when it can establish a gap of at least five seconds.
+3. `FountainGenerator._build_prompt()` reads the latest `self_downtime` belief and appends it under `Before now, there was a gap:`.
+4. The normal `_generate()` branch passes the built prompt to `VoiceClient.speak(VoiceRequest(prompt=prompt, ...))`.
+5. `VoiceClient.speak()` places `req.prompt` in the provider payload's user-role message.
+
+The prompt query has no age filter and does not mark the record consumed or acknowledged. The same most-recent downtime record is therefore re-injected on each later prompt build until a newer record supersedes it. The source comment describes continuity across a gap but does not specify whether this is intended as persistent standing context or only a first-post-restart reminder. Preserve the observed behavior; do not add a TTL or one-shot marker without a governing contract.
+
+**Characterization:** draft PR #480 builds two successive Fountain prompts after calling the real downtime recorder against temporary substrate files. It asserts that the exact record appears in both. Latest head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`; exact-head CI is pending. This is fixture-level prompt construction, not live model uptake or behavioural effect.
+
+**Disposition:** source path closed to model-facing request construction; semantic uptake and desired carry lifetime remain UNKNOWN.
+
+**Next:** verify PR #480 exact-head CI. Clarify the intended lifetime before changing expiry/consumption behavior. A future behavioural probe must distinguish prompt presence from model use and beneficial effect.
+
+**Boundaries:** test-only characterization and documentation; no runtime, schema, flags, database, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
