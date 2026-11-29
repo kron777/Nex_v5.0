@@ -372,17 +372,17 @@ Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-1
 The separate `kron777/Sentience_5.5` repository contains prototype Cognitive_Reasoning_Node and Action_Execution_Node files. The NEX translation map dated 2026-05-09 historically marks those nodes out of scope and records 6 ports, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. Do not treat this historical map or those separate prototypes as the existing NEX Sentence Code. The user's current term “Sentence Code” is preserved separately from “Sentience Code”; the exact NEX path/schema remains NOT LOCATED. Continue source search; do not recreate or substitute.
 
 
-## Continuity checkpoint — 29 November 2026: two snapshot systems and prompt freshness
+## Continuity checkpoint — 29 November 2026: snapshot coverage and continuity freshness
 
 Source baseline: main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Research note:
 `research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md`.
 INDEX §87 and portable manual supplement 13 record the same findings.
 
-- Two snapshot systems exist: per-fire temporal-witness rows in dynamic.db.substrate_snapshots, captured by FountainGenerator after LLM and substrate-voice fires; and restart-state state_snapshot.json, written by StateSnapshotWriter and consumed by ResumptionSeeder. They are not interchangeable. Per-fire capture is partial; automatic scoring was not found in the inspected boot/Fountain path.
-- Restart-state writer is created during boot and passed into Fountain. The loop writes after an eligible generation attempt, even when no thought is returned.
-- Its constructor replaces run.py's already-installed boot SIGTERM handler until the final graceful-standby handler is installed after app construction. The replacement handler resets SIGTERM to default and re-raises after writing.
-- Normal graceful standby uses `os._exit(0)`, does not explicitly request a final snapshot, and bypasses the writer's atexit callback. Final-snapshot-on-standby is therefore not source-established.
-- Metacognition's post-tick consumer is now closed: chat route tick → cache refresh → formatter → belief_text → VoiceRequest. PR #450 supplies mocked route-level evidence. Model uptake and behavioural benefit remain UNKNOWN.
-- Interoception stores a sample timestamp, but SelfModel reads payload only and drops the sample timestamp, last_created_at and delta. It formats counts without freshness metadata and does not consult scheduler health. No stale host sample has been observed.
+- Two snapshot systems exist: per-fire temporal-witness rows in dynamic.db.substrate_snapshots and restart-state state_snapshot.json consumed by ResumptionSeeder. They are not interchangeable.
+- Per-fire capture covers the main LLM generation path. Substrate-voice capture is conditional on `NEX5_RECONCILE != "1"`; the tracked launcher sets that flag to 1, but live host environment values remain UNKNOWN. Quiescent and voice-fallback event rows return before per-fire capture. The snapshot table is not one row per every fountain_events record.
+- Recent per-fire event IDs are approximated arithmetically, not queried as the true last 30 eligible fires. The CLI exposes scoring; no automatic scoring call was found within the inspected boot/Fountain/snapshot/CLI path.
+- Restart-state writer replaces run.py's boot SIGTERM handler during an interval; normal standby exits through os._exit without explicitly writing a final state JSON snapshot.
+- Metacognition's post-tick consumer is closed: chat route tick → cache refresh → formatter → belief_text → VoiceRequest. PR #450 supplies mocked route-level evidence. Model uptake and behavioural benefit remain UNKNOWN.
+- Interoception stores a sample timestamp, but SelfModel drops it and presents counts without a freshness indication. No stale host sample has been observed.
 
-Next bounded work: add isolated tests for snapshot signal-handler ownership and final-write semantics, and a controlled stale-sample SelfModel fixture. Do not change runtime signal ownership, shutdown sequencing or freshness thresholds before the characterization and authority review. Do not classify these as verified defects solely from source inspection.
+PR #478 adds a focused test for the main LLM-fire per-fire snapshot link; exact-head CI is pending. Next bounded work: characterize snapshot signal/final-write semantics and SelfModel's stale-sample boundary. Do not broaden event capture or change runtime shutdown policy without contract and authority evidence.
