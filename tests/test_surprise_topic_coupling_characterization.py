@@ -35,8 +35,8 @@ def _crystallize(tmp_path, monkeypatch, *, insert_surprise: bool):
             writers["dynamic"].write(
                 "INSERT INTO surprise_events "
                 "(triggered_at, prediction_id, prediction_type, surprise_score, "
-                "surprise_flag, predicted_content, actual_content) "
-                "VALUES (?, 1, 'internal_belief', 0.9, 0, ?, ?)",
+                "surprise_flag, big_surprise, predicted_content, actual_content) "
+                "VALUES (?, 1, 'internal_belief', 0.9, 1, 1, ?, ?)",
                 (time.time(), _PREDICTED_X, _ACTUAL_X),
             )
 
