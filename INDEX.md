@@ -2654,17 +2654,26 @@ These mechanisms are not interchangeable with dialogue history, WorkingMemory, S
 
 ---
 
-## §87 — Snapshot shutdown, metacognition delivery and interoception freshness (29 November 2026)
+## §87 — Two snapshot systems, shutdown ownership and continuity freshness (29 November 2026)
 
 **Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md`.
 
-### Snapshot writer
+### Two different snapshot systems
 
-`run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain loop calls `write_snapshot()` after each eligible generation attempt; the call is not conditional on a non-empty thought. The class docstring's “after each fountain fire” description is therefore narrower than the actual loop call site.
+Do not conflate the per-fire temporal-witness table with the restart-state JSON file.
+
+- **Per-fire temporal witness:** `FountainGenerator._capture_fire_snapshot()` calls `theory_x.snapshots.snapshots.capture_snapshot()` after the main LLM fire and after a substrate-voice fire. It inserts a row keyed by `fountain_event_id` into `dynamic.db.substrate_snapshots` through the Dynamic Writer. The current capture is deliberately partial (several fields remain NULL/empty); retention tier starts NULL. Scoring, coherence backfill, pinning and pruning are exposed through `tools/snapshots.py`. No automatic scoring scheduler was identified in the inspected boot/Fountain path.
+- **Restart-state JSON:** `run.py` constructs `StateSnapshotWriter`, attaches mode state and passes it to `build_fountain()`. The Fountain loop writes `state_snapshot.json` after each eligible generation attempt; the call is not conditional on a non-empty thought. `ResumptionSeeder` reads this JSON on the next boot to promote selected existing belief IDs and reissue listed pending probes.
+
+The old `SUBSTRATE_SNAPSHOTS.md` describes the per-fire temporal-witness table, not the restart-state JSON file. The table is not what ResumptionSeeder reads, and the JSON file is not the retention-tiered per-fire store.
+
+### Restart-state writer shutdown ownership
+
+The class docstring says the JSON writer captures after each Fountain fire and on graceful shutdown; the actual loop call occurs after each eligible generation attempt, including one that returns no thought.
 
 A more important ownership interaction is visible in source: `run.py` first installs its boot SIGTERM handler, then `StateSnapshotWriter.__init__()` replaces it with a handler that writes a snapshot, resets SIGTERM to default and re-raises. The final `_graceful_standby` handler is only installed after the Flask app is built. A SIGTERM during that intervening boot window can bypass the intended boot-shutdown request/rollback path.
 
-During normal standby, `_graceful_standby` drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish the documented final snapshot on normal graceful standby. No host shutdown was induced.
+During normal standby, `_graceful_standby` drains and closes the application, marks clean shutdown, then calls `os._exit(0)`. It does not explicitly call the JSON snapshot writer, and `os._exit` bypasses the writer's `atexit` callback. The source therefore does not establish a final restart-state snapshot on normal graceful standby. No host shutdown was induced.
 
 ### Metacognition post-tick consumer
 
@@ -2676,6 +2685,6 @@ Stage-1 Interoception polls every 30 seconds and persists both a SenseEvent time
 
 **Disposition:** source-level continuity and lifecycle findings. No runtime fix or defect verdict is selected. The exact shutdown and stale-sample behaviours need isolated characterization before backlog classification.
 
-**Next:** add focused tests for snapshot signal ownership/final-write semantics and SelfModel sample-age visibility. Preserve centralized shutdown ownership; do not choose a freshness threshold without evidence.
+**Next:** add focused tests for JSON snapshot signal ownership/final-write semantics and SelfModel sample-age visibility. Separately establish whether the per-fire temporal-witness scoring pass is intentionally manual or has another scheduler/caller. Preserve centralized shutdown ownership; do not choose a freshness threshold without evidence.
 
 **Boundaries:** documentation/research only; no runtime, schema, flags, database, host state, frozen specification, roadmap or action authority changed. Phase 0 / Gate 0 remains.
