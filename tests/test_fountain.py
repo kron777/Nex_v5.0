@@ -320,6 +320,15 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIn("Before now, there was a gap:", prompt)
         self.assertIn(result["content"], prompt)
 
+        # The prompt reader does not consume or age-limit the latest
+        # self_downtime belief. A later Fountain prompt build receives it
+        # again unless a newer downtime record supersedes it.
+        next_prompt, _ = gen._build_prompt(
+            _mock_dynamic_state(hot_branch="systems").status(), 0, {}
+        )
+        self.assertIn("Before now, there was a gap:", next_prompt)
+        self.assertIn(result["content"], next_prompt)
+
 
 # ---- FountainState ------------------------------------------------------------
 
