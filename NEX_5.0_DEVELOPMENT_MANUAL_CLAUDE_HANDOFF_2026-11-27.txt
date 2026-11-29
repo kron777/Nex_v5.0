@@ -3283,3 +3283,31 @@ Search the original user-authored source references and any handoff/design docs 
 `theory_x/stage4_membrane/classifier.py` is a live chat-routing classifier, but it is a different kind of classifier from `decryption/classifier.py`. It assigns `MembraneSide.INSIDE` or `MembraneSide.OUTSIDE`, based on self-inquiry keywords, and is consumed by `QueryRouter` to choose self-model/inside-belief retrieval versus world/outside-belief retrieval. It does not produce an opcode, operation, action arguments or an executable instruction. The current chat route's call to `state.membrane.route()` makes this an active interpretation/retrieval distinction, not a Sentence Code producer.
 
 The distinction is therefore: (1) Stage-4 Membrane classifies the *query's self/world retrieval side*; (2) decryption classifier labels *generated Fountain output form after a probe*; (3) ToolCaller heuristically selects a narrow *capability* from raw user text. None of these by itself is the canonical Sentence Code or a typed join between cognition and operation.
+
+
+## 94. Remaining live classifiers are not sentence-to-operation translation; Stage-B provenance boundary remains open (29 November 2026)
+
+### Problem classifier is a memory-quality filter, not a user-intent parser
+
+`theory_x/stage7_sustained/problem_classify.py` is shared by `ProblemMemory` and offline `scripts/problem_persistence.py`. It classifies stored open-problem records, not incoming user sentences: `is_template()` detects mechanically generated title shapes; `has_anchor()` delegates to the Fountain crystallizer anchor heuristic; `is_real_question()` requires a non-template title plus a specific anchor. `ProblemMemory.select_for_injection()` uses this to filter old open-problem candidates before resurfacing them. This is a live memory selection predicate, not operation translation, tool selection, or authority.
+
+### Tool output drops source provenance and untrusted-data framing
+
+- `ToolResult` carries `tool_name`, `input`, `output`, `success` and `error`. For successful `web_fetch`, `input` is the fetched URL and `output` is the page text.
+- `ToolCaller.build_tool_prompt()` currently formats only tool name and result body; it does not include `ToolResult.input`, nor explicitly delimit the external text as untrusted. `gui/server.py::api_chat` appends this wrapper to `belief_text` when tool execution succeeds.
+- `tests/test_tool_prompt_trust.py::test_external_tool_output_has_source_and_untrusted_boundary` constructs hostile page text plus a source URL and checks both requirements. It calls `pytest.xfail()` when either is absent. Current formatter meets that xfail branch: source URL and untrusted marker are both absent. This is a recorded, reproducible prompt-boundary gap—not an exploit demonstration or proof the model obeyed page instructions.
+- The route's fetch is constrained to an allowlisted domain, HTTP(S), rejects credentials, disables redirects, limits bytes and response text. Those are transport/source restrictions, but they do not replace provenance retention or untrusted-content delimiting at the model boundary.
+
+**Disposition:** source-constructed and test-characterized gap; model-level influence not measured. Keep provenance, content trust classification and any future operation-authority envelope as separate fields. A bounded future repair can use the existing `ToolResult.input` rather than inventing a second source registry, but changes remain subject to Phase 0/Gate 0 authority.
+
+### Current classifier candidate matrix
+
+| Component | Input | Output | Actual role | Sentence Code? |
+|---|---|---|---|---|
+| Stage-4 Membrane classifier | User query | INSIDE / OUTSIDE | Select retrieval side | No |
+| Stage-7 problem classifier | Stored problem title/description | template/anchor/real-question booleans | Filter memory resurfacing candidates | No |
+| Decryption classifier | Post-probe Fountain text | 8 descriptive labels + broad register | Empirical output-shape classification | No |
+| ToolCaller | Raw user query | one of 3 tool names or None + kwargs | Narrow capability selection | No typed operation object |
+| RDO Extrapolator | Development objective | obligations/work packages | External development planning | No runtime role |
+
+The exact canonical Sentence Code source/type/producer/first consumer remains NOT LOCATED. This is not evidence that it does not exist. Next search should follow source history and direct references, not infer a compiler from the nearest classifier.
