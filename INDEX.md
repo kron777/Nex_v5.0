@@ -3954,3 +3954,27 @@ Thus the tracked launcher has a source-reachable, explicitly wired sentence-to-b
 Scope remains narrow: three capabilities; regex/character grammar; arithmetic string passed through a bounded AST interpreter; web fetch and beliefs query. No shared Sentence Code object, no Mind Aspect output consumed by ToolCaller, no general typed operation IR, and no independent final-answer/result check. The canonical owner-authored Sentence Code pointer remains NOT LOCATED. Do not conflate this bounded route with the missing general synthesis path.
 
 Evidence: source-inspected in run.py and gui/server.py; real-route characterization exists in PR #503/#510. Live host activation and behavioural effect remain UNKNOWN. No code, runtime, schema, flag, prompt, authority or frozen-specification change.
+
+
+## §162 — Existing message-row identity can bound chat history at request arrival (30 November 2026)
+
+Follow-up to §157: the chat-history helper does not need a new turn column merely to exclude later-arriving messages from an earlier request. The current route already captures the inserted user-message row ID, but does not pass it into history assembly.
+
+**Source trace:**
+- `substrate/schema/conversations.sql` defines `messages.id INTEGER PRIMARY KEY AUTOINCREMENT`.
+- `substrate/writer.py` documents that `Writer.write()` returns `cursor.lastrowid`.
+- `gui/server.py` / `api_chat` assigns the successful incoming-user insert result to `_user_message_id` (around line 1520). It is currently used only for trace metadata.
+- `_recent_dialogue()` (around line 541) filters by `session_id` and role, orders by `id DESC`, then drops the final user row only when its content matches `current_prompt`. Its signature has no current-row-ID argument.
+- The production call site (around line 2344) calls `_recent_dialogue(state.readers, session_id, prompt)`; it does not pass `_user_message_id`.
+
+**Candidate, not implementation:** pass the inserted message ID into the helper and bound prior history with the existing `session_id`/role filters plus `id < current_user_message_id`, retaining descending limit and oldest-first rendering. This snapshots history at request-arrival order and prevents an earlier request from seeing a later request's row as prior dialogue. It reuses the existing primary key; no `turn_id`, `reply_to_message_id`, new table or second store is justified for this narrow boundary. Query-plan/performance effects have not been measured.
+
+**Failure-mode guard:** `_user_message_id` is assigned only when a writer exists and the insert succeeds; it is not initialized before that branch. A future change must initialize it to `None` and specify safe no-ID behavior rather than referencing an unbound local after a failed insert or absent writer.
+
+**Semantics still open:** an ID cutoff represents history at request arrival. A reply to an earlier concurrent request that is inserted after the later request's user row will also be excluded, even if that reply completes before the later request assembles its prompt. This is internally consistent with an arrival-order snapshot, but the intended concurrent-turn contract has not been approved. The cutoff does not create an explicit user/assistant turn pair or decide response-completion ordering.
+
+**PR #509 evidence levels:** the compassion and affect-carry tests are direct concurrent faculty-function characterizations: they force both invocations to read the same baseline and order a high-signal write before a neutral write. They are not HTTP route tests. Source inspection confirms `api_chat` calls both faculties when their flags are enabled. The chat-history test is separate: it uses two Flask test clients and a controlled barrier inside history assembly.
+
+The first exact-head route-test run on `79e66521cd5ec09f20bcdb342df1d1abcbefcb09`, workflow `46323401233`, ended **1 failed, 3,082 passed, 7 skipped, 5 xfailed, 86 subtests**. The only reported failure was a harness `NameError` because the route test referenced `os.environ` without importing `os`; it did not reach the intended history assertion. Commit `38ba7f536325a5f198371ad1ac19b9b6374003e1` added the import, but its workflow was cancelled when a second refinement was pushed. The prompt-capture helper now identifies the current utterance marker (or final prompt suffix), rather than matching a prior utterance echoed inside another request's history. Current exact head: `c10d879d0a2e5ce749db80175f16fc901be0f9d4`; workflow `46324397288` remains **in progress**. Do not call the route-level characterization green until this exact-head workflow succeeds.
+
+This is source/test evidence, not live-host observation or defect classification. No production source, prompt, schema, flag, threshold, host state, approval authority or frozen specification changed. The verified-defect backlog remains unchanged; Gate 0 remains pending.
