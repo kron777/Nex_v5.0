@@ -435,3 +435,7 @@ A separate Layer-3 CONTINUITY prompt block reads top score rows globally when NE
 ### HOT observer actual prompt seam — G-102 (OPEN)
 
 The dedicated retrieval slot selects one HOT belief from a 72h pool and bumps its activation, but _build_prompt partitions context beliefs into own/seed sets that exclude hot_observer; no HOT text append or retrieval_manifest entry exists for that selected row. A separate `NEX5_SELF_NARRATIVE=1` route reads the latest hot_observer belief (tier<8) and includes it in the living narrative if fires exist. Thus HOT text may enter the prompt through the narrative route, but the dedicated retrieval selection itself appears activation-only despite a comment claiming it reaches prompt. Decide intended contract before changing behavior; align comment/manifest/tests. No tests directly assert this seam. No changes; Phase 0/Gate 0 unchanged.
+
+### Genius design-note status — 29 November 2026
+
+GENIUS_SCORE_v2.md §7 still describes the tagger as signal-only and Fountain prompt context as a future consumer. Current source already has a direct recent-STRIKING prompt block (default enabled unless NEX5_GENIUS_PROMPT_OFF=1), plus separate optional global-score continuity and persistent rut/narrative readers. Treat as historical design/current-source drift; it is not permission to amend the old design doc or proof of sign-off. Do not let producer-only inspection hide current consumers. No change to GENIUS_SCORE_v2.md.
