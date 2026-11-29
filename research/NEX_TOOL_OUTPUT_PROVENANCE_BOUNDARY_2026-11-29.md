@@ -84,16 +84,13 @@ For this particular test, the relevant detail is that it calls `pytest.xfail()` 
 
 The source-level test harness is protected by the repository's sandbox: the workflow runs Docker with no network, read-only root, dropped capabilities, no-new-privileges and a temporary data directory. This does not make the wrapper test a full-route or live-model test; its current test scope remains the direct `build_tool_prompt()` function.
 
-## 7. Follow-up route-level characterization — PR #477
+## 7. Route-level characterization — consolidated PR #474
 
-A separate test-only Phase 0 branch adds `tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_boundary` and is submitted as draft PR #477. It uses the existing Flask test client with a deterministic fake registry; no external HTTP is called. It captures the actual VoiceClient request and checks:
-- hostile-looking external output appears in the user-role message, not the system message;
-- the tool selector is called once and the registry executes once;
-- the isolated tool-result block, rather than the original human sentence, carries source provenance and an explicit `UNTRUSTED` boundary.
+The initial independent attempt was PR #477; it was closed as a duplicate after its useful additional assertions were merged into the fuller test on PR #474. The current route-level test is `tests/test_gui.py::test_chat_web_fetch_output_reaches_voice_prompt_with_untrusted_boundary` on draft PR #474.
 
-The two desired trust properties are guarded by an imperative XFAIL while either remains absent. The test therefore characterizes the missing boundary without turning the Phase 0 baseline red; it will pass once both properties are present. It does not claim model immunity or behaviour change.
+The test patches only the web-fetch function inside the real `ToolRegistry`, uses deterministic output and no external HTTP, captures the actual VoiceClient payload, and checks user/system role separation, one selector call, one fetch call and one model request. It isolates the actual tool-result block and expects the source URL and an explicit `UNTRUSTED` marker. Those two requirements remain imperative XFAIL checks until both are present. This is a characterization test, not a runtime fix or proof of model immunity.
 
-Exact-head workflow `46254585988` for commit `1f5413d5e1274f89759019da80d7d66ae1ad66e8` was still `in_progress` at the time of this update. No pass/fail result is asserted. PR #477 is separate from docs PR #476 and remains draft. Inspect the completed run and test report before any further change or merge.
+The augmented exact head `cf3e31eb858f864ff2f6e442bebafd50d03f1af6` passed workflow `46254862894`: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**. The job log confirms the sandbox probe and baseline passed. PR #474 remains open/draft and unmerged; no runtime trust-boundary fix has been applied.
 
 ## 8. Consolidation correction — PR #474 supersedes duplicate PR #477
 
