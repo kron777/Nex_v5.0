@@ -122,3 +122,12 @@ Test-only PR #509 adds two deterministic concurrency characterization tests that
 ## Finding H — bounded transaction primitive for the candidate race
 
 substrate.Writer.transaction(callback) executes on the single Writer worker after BEGIN IMMEDIATE and allows reads/writes through the supplied SQLite connection in one transaction. The callback must not call the same Writer's synchronous methods (deadlock) and must not let connection/cursors escape. This may support an atomic read-modify-write without a new store or lock manager: ensure schema first, then read prior value, compute decay/integration and upsert within the transaction. For affect_carry key by session_id; compassion_state is id=1. This is a candidate remediation only. First reproduce the race and demonstrate the transaction alternative in tests; no runtime change now.
+
+
+## Finding I — concurrent conversation-history contamination candidate
+
+The browser sendChat() handler sends one POST per submission, with no in-flight guard; Flask is started with threaded=True. api_chat inserts the user message before prompt composition. _recent_dialogue() reads the newest messages by id and removes current_prompt only if its matching user row is the final row. If another concurrent request inserts a later user row before the first request queries history, the first request's own row is not removed and both it and the later request can appear as prior dialogue. The current prompt is also supplied separately, so the earlier request may see itself duplicated and a later request as already spoken.
+
+The messages schema has no turn_id or reply_to_message_id. Assistant messages are inserted after generation completes, so concurrent replies may be persisted in completion order without an explicit turn link. This is a source-level candidate, not a live observation. Existing test_chat_memory tests cover sequential history only.
+
+Test the helper with A inserted, then B inserted, then _recent_dialogue(..., current_prompt=A); if practical, test route-level interleaving with independent clients and controlled response delays. A possible later design is to bound history by current user_message_id and link the assistant row to that turn; per-session serialization is another option with latency cost. No new event store or runtime change.

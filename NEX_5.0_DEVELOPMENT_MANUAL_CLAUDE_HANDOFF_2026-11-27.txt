@@ -3847,3 +3847,21 @@ substrate/writer.py already provides Writer.transaction(callback). The callback 
 This gives a plausible remediation path for §155 without adding a lock manager, event store or second writer: ensure the table exists before the transaction, then perform the state read, decay/integration calculation and upsert inside one Writer.transaction callback. For affect_carry, scope the read/update by session_id; for compassion_state, use id=1. The shared conversations Writer already serializes its queued writes, and BEGIN IMMEDIATE makes the read-modify-write atomic relative to other writers.
 
 This is only a candidate design. First confirm PR #509's deterministic tests reproduce the lost update, then add a test-only transaction prototype showing the same concurrent inputs serialize as intended. Check interactions with the current shared Writer, schema initialization and shutdown. Do not implement until test evidence, intended event semantics and Phase 0 authority are reviewed.
+
+
+
+## §157 — Concurrent chat requests can contaminate conversation-history ordering (30 November 2026)
+
+Source path:
+- gui/static/app.js sendChat() posts each submission independently; it does not disable the send control or guard an in-flight request. It has no automatic retry loop, but a user can submit a second prompt while the first request is pending.
+- run.py starts Flask with threaded=True.
+- api_chat inserts each user message before composing the response.
+- When chat memory is enabled, _recent_dialogue() selects the newest messages ordered by id descending, reverses them, then removes the current prompt only if it is the final user row and its text matches current_prompt.
+- conversations.sql messages schema has id, session_id, role, content, register, timestamp and tool_used; no turn_id or reply_to_message_id.
+- The assistant row is inserted after generation completes.
+
+**Candidate consequence:** if request A inserts its user row, request B inserts a later user row, and A then calls _recent_dialogue(), A is no longer the last user row. The helper therefore fails to remove A and can include both A and B as prior history while A is also supplied as the current prompt. Request A can see a later request's text as if it were already part of the conversation. If replies complete in a different order from requests, assistant rows can also be persisted in completion order, with no explicit user/assistant turn link in the messages schema.
+
+This is a deterministic source-level consequence of the helper's current selection rule under the described interleaving, not yet a live runtime observation. Existing tests/test_chat_memory.py cover sequential recent-turn injection and anti-repeat, not concurrent submissions or interleaved row insertion. Next test: call _recent_dialogue with A and then a later B already inserted while A is still the current prompt; assert whether A and B both appear. Then use two independent test clients / controlled model delays to characterize route-level request/reply interleaving, if feasible.
+
+Potential remedy to evaluate later: capture the current user_message_id at insertion and query history by a stable turn boundary (id < current_user_message_id), while explicitly linking the assistant reply to that user turn. A per-session request lock/queue is another option but may serialize slow model calls. Do not choose a remedy before the test and latency/ordering consequences are measured. No new event store; use the existing message row identity if sufficient.

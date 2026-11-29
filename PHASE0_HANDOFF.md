@@ -1039,3 +1039,9 @@ sendChat() posts once per submission but has no in-flight guard; Flask runs thre
 ## 30 November — §156 existing transaction primitive
 
 Writer.transaction(callback) already runs a read/write callback on the single Writer worker after BEGIN IMMEDIATE. It can make the affect read-modify-write atomic if the callback reads and writes via its supplied connection. Do not call the same Writer's synchronous methods inside the callback (deadlock). Candidate remedy: schema ensured first; then read, decay/integrate and upsert inside one transaction, keyed by session_id for affect_carry and id=1 for compassion_state. No new store/lock manager. Confirm PR #509 race reproduction and test a transaction prototype before any runtime change. See INDEX §156 and manual Supplement 79.
+
+
+
+## 30 November — §157 concurrent chat-history candidate
+
+sendChat() permits a second submission while a prior request is pending; Flask runs threaded=True. api_chat inserts user rows before composition. _recent_dialogue() removes current_prompt only when its matching user row is the final row. If request B inserts after request A but before A's history query, A is no longer the tail; A and B may both appear as prior dialogue while A is also the current prompt. The messages schema has no turn_id/reply_to_message_id; assistant rows are inserted after generation and may follow completion order. Test the helper interleaving, then route-level delays if feasible. Consider history bounded by current user_message_id and explicit assistant-to-user turn link; a per-session queue may serialize slow model calls. See INDEX §157 and manual Supplement 80.

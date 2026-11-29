@@ -3886,3 +3886,13 @@ substrate.Writer.transaction(callback) executes the callback on the Writer worke
 If the §155 race is reproduced, a possible bounded remedy is to ensure the table exists first, then move the read, decay/integration calculation and upsert into one Writer.transaction callback. affect_carry reads/writes by session_id; compassion_state uses id=1. This could preserve the existing one-Writer-per-database architecture without a new store or lock manager.
 
 Candidate only. Confirm the race tests, then demonstrate the transaction alternative in tests before any runtime change. Respect the intended turn boundary and Phase 0 authority.
+
+
+
+# Supplement 80 — Concurrent chat-history contamination candidate (30 November 2026)
+
+The browser sendChat() handler issues one POST per submission and does not guard against another submission while a request is pending. The Flask server runs threaded=True. The chat route inserts each user message before response composition. When chat memory is enabled, _recent_dialogue() queries the newest messages by id and removes the current prompt only if it is the final user row. If a second request inserts another user row first, the earlier request's own row is no longer at the tail and is not removed; the helper can include both the earlier current prompt and the later request as prior history. The earlier request can therefore see a later turn as if it has already happened.
+
+The messages schema has no turn_id or reply_to_message_id, and assistant rows are inserted after generation completes. Concurrent responses can therefore be persisted in completion order without an explicit user/assistant turn link. This is a source-level candidate, not a live runtime observation. Existing chat-memory tests cover sequential history only.
+
+Test first with _recent_dialogue(A) after B has already been inserted; then, if practical, use independent test clients and controlled model delays to characterize route-level interleaving. A possible later approach is to bound history by the current user_message_id and link the assistant row to that turn. A per-session queue/lock is another option but may serialize slow model calls. No new store or runtime change.
