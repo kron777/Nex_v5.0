@@ -219,3 +219,80 @@ def test_prose_stats_build_through_wrapper_leaves_the_corpus_check_unanswered(
             assert answer == 1
     finally:
         _close(writers)
+
+
+
+def test_real_world_factory_registers_hook_with_production_wrapped_writer(
+        tmp_path, monkeypatch):
+    """Cross the actual factory boundary with the same wrapper used at boot.
+
+    The other tests construct the consumers directly. This test calls the
+    production World Model factory, verifies that it injected the wrapped
+    Writer into the promoter and registered the real PipelineHooks callback
+    on the supplied dynamic-state object, then drives one event through that
+    registered callback. Background loop bodies are replaced with no-ops;
+    the factory's real construction, start gate, thread creation and returned
+    worker registry remain in use.
+    """
+    from types import SimpleNamespace
+    import theory_x.stage3_world_model as world_model_module
+
+    # Keep this an integration test of factory wiring, not six live daemon
+    # loops. The actual factory still creates and starts its worker threads.
+    def _no_op_loop(*_args):
+        return None
+
+    for name in (
+        "_decay_loop",
+        "_harmonizer_loop",
+        "_cross_domain_loop",
+        "_erosion_loop",
+        "_synergizer_loop",
+        "_world_consolidation_loop",
+    ):
+        monkeypatch.setattr(world_model_module, name, _no_op_loop)
+
+    writers, readers, raw = _env(tmp_path, monkeypatch, wrapped=True)
+    world_model = None
+    surviving_workers = []
+    try:
+        dynamic_state = SimpleNamespace()
+        world_model = world_model_module.build_world_model(
+            writers, readers, dynamic_state=dynamic_state
+        )
+
+        # Prove the real factory passed the exact production wrapper into the
+        # actual promoter, and registered its actual hook on dynamic state.
+        assert world_model.promoter._writer is writers["beliefs"]
+        assert getattr(dynamic_state, "_pipeline_hook").__self__ is world_model.hooks
+        assert len(world_model._threads) == 6
+
+        belief_id = _belief(
+            raw, "orbital launch cadence is increasing", tier=6
+        )
+        # This is the callback the real dynamic pipeline receives after F.
+        # The production hook catches the promoter's missing transaction()
+        # and therefore returns normally without incrementing the belief.
+        dynamic_state._pipeline_hook({
+            "sensation_source": "orbital launch cadence",
+            "branch_id": "",
+            "magnitude": 0.9,
+            "valence": 0.0,
+        })
+        assert _row(readers["beliefs"], belief_id) == {
+            "tier": 6, "corroboration_count": 0
+        }
+    finally:
+        if world_model is not None:
+            world_model._stop.set()
+            for thread in world_model._threads:
+                thread.join(timeout=2.0)
+            surviving_workers = [
+                thread.name for thread in world_model._threads if thread.is_alive()
+            ]
+        _close(writers)
+
+    assert surviving_workers == [], (
+        "World Model test workers remained alive after bounded shutdown: "
+        f"{surviving_workers}"
+    )
