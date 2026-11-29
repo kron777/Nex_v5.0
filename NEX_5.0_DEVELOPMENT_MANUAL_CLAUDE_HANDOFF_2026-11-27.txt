@@ -2606,3 +2606,61 @@ Build a compact node-to-consumer matrix from current `main`: identify every inst
 **Development-method improvement:** add a mandatory *causal participation check* to the research–develop–observe loop: for every claimed integration, record producer → invocation site → output value → consumer → observable consequence. This is the next refinement to “one wire is never local.” It catches dormant integrations, monitoring-only registrations, stale documentation and misleading “wired” status claims before they become assumptions in later work.
 
 **Evidence level:** current-main source/call-graph inspection. No host runtime, logs, output counterfactuals, or behavioural frequencies were inspected. No test was added or executed. No runtime, test, feature flag, schema, prompt, map, register policy, tool allowlist or authority changed. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
+
+
+## 83. Active chat faculty path — producer-to-prompt census (29 November 2026)
+
+**Snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc; primary route: gui/server.py api_chat; state construction: build_state().
+
+The previous node census exposed an important correction: some modules are not called through the SentienceNode registry, but are nevertheless called directly by api_chat. The route contains a substantial explicit prompt-assembly pipeline. The correct audit target is therefore the active request's producer-to-prompt data path, not only registry/tick calls.
+
+### Current source-visible paths
+
+| Producer / subsystem | Route invocation | Prompt consequence | Conditions / limits |
+|---|---|---|---|
+| Membrane + WorldModel retriever | state.membrane.route(...) | Sets initial belief_text; route result can set register override | Requires both state objects; INSIDE/OUTSIDE path and retrieval result matter |
+| Behavioural SelfModel | behavioural.tick() + format_for_prompt() | Appended to belief_text | Only when route result is INSIDE and behavioural model exists |
+| SelfModel snapshot | Returned in route result and formatted for observability | Router's INSIDE route already injects self-state; server adds a log | Log is not a second prompt contribution |
+| WorldModel Harmonizer | harmonizer.tick(), then formatter | Appended to belief_text | INSIDE only; text appended only when active paradox count is positive and formatter returns text |
+| WorldModel disturbance | get_disturbance() | Conditional tension text appended | Depends on returned disturbance and register conditions; exact output not guaranteed per turn |
+| ProblemMemory | find_matching(prompt), then format_for_prompt(id) | First matching open problem text appended | Only if a match exists |
+| GoalManager | get_active() | No goal text appended; result is logged | Explicit comment records that prompt injection was removed after it bled an internal fountain goal into chat voice |
+| Metacognition | tick() + format_for_prompt() | Non-empty pattern text appended | Called whenever component exists; output may be empty |
+| NovelAssociation | format_for_prompt() | Non-empty association text appended | Component-dependent; comment says surfaced annotation is marked to avoid repeat |
+| SelfNarrative | format_for_prompt(topic=prompt[:100]) via context | Non-empty autobiographical text appended | Topic matching and component availability determine output |
+| AffectState | format_for_prompt() | Non-empty mood/valence text appended | Reads persisted DB state according to source comment |
+| DriveEmergence | format_for_prompt() | Non-empty current-drive text appended | Reads persisted DB state according to source comment |
+| SelfMindView | current_summary() | Non-empty cognitive-state summary appended | Conditional on component and summary |
+| SocialPresence | current_summary() | Non-empty social-posture summary appended | Conditional on component and summary |
+| WorkingMemory | get_active() | Recent-attended items appended | Only Conversational register and belief count at/above CHAT_GAP_MIN_BELIEFS; narrow cross-turn path |
+| Recent dialogue | _recent_dialogue(...) | Included as the convo faculty block | Separate route mechanism; not evidence that ConversationMemory.state() is called |
+| Tag retrieval | _tag_summary_block, _tag_search | Tag block enters faculty assembly | Query-dependent; separate from ConversationMemory |
+| Operator / affect faculties | Multiple stance/composition functions | Named blocks enter _assemble_chat_blocks() | Some are assembled every turn; workspace arbitration/ablation flags can affect inclusion |
+| ToolCaller / ToolRegistry | Select, build kwargs, execute, format result | Tool output is appended into belief_text before final prompt assembly | Tool execution can precede later grounding/gap decision; not action-approval authority |
+
+The route then passes assembled faculty blocks and belief_text into voice_prompt, followed by the user prompt and response composition instruction. This proves a source-level path to model input for the conditional blocks above. It does not prove that the model attends to, obeys, or behaviourally expresses each block. Prompt inclusion is not equivalent to causal influence on the generated sentence.
+
+### New distinction: prompt presence versus sentence influence
+
+The evidence ladder needs one further split:
+
+- **Prompt-present:** source shows non-empty text appended to the actual prompt for a controlled request.
+- **Model-conditioned:** a controlled ablation or counterfactual comparison shows the generated output changes when the block changes or is removed, with other inputs held stable.
+- **Task-relevant effect:** the change improves or harms the intended behaviour under predeclared scoring and counter-cases.
+- **Replicated effect:** the result persists across seeds/sessions/representative prompts and is not merely wording noise.
+
+A formatter returning text or a source concatenation is only a candidate causal input. It is not yet evidence of influence. Existing NEX5_CHAT_ABLATE and NEX5_CHAT_WORKSPACE code paths appear designed to support bounded contribution measurement, but their current configuration, safe use, test coverage and recorded host results must be inspected before relying on them. Do not turn on flags or run behavioural experiments as part of this Phase 0 source audit.
+
+### Important negative result: GoalManager is observed, not injected
+
+The chat route calls GoalManager.get_active() and logs the active goal, but deliberately does not append goal text to the chat prompt. The source comment explains the prior injection was removed because an internal fountain goal leaked verbatim into conversational voice. Therefore this is not an inactive GoalManager: it is actively queried for monitoring, while its returned goal is deliberately excluded from the current chat composition path. This is a useful example of a component with a real invocation but no prompt-consumer edge.
+
+### Next bounded study
+
+1. Map the exact final prompt order and identify every block's source and conditional guard.
+2. Inspect the chat-ablation and workspace tests/docs to determine whether contribution experiments are already specified, retired, or permitted only under a separate authority.
+3. Trace how the route's trace overlay records prompt assembly and tool events, and verify that it remains read-only/default-off.
+4. Reconcile ConversationMemory against _recent_dialogue and other chat-history/tag retrieval paths; do not label it redundant until source and persistence semantics are compared.
+5. Keep all claims at source/call-path level until an approved, controlled behavioural study supplies output comparisons.
+
+**Disposition:** source-level active-route census; no runtime or test changes. No flags changed, no ablation run, no behavioural claim made. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive; no prompt faculty gains operation approval or execution authority. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
