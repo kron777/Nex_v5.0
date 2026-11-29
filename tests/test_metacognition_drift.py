@@ -644,6 +644,33 @@ class TestRepeatedUncertaintyDriftWrites(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertEqual(rows[0]["description"], rows[1]["description"])
 
+    def test_repeated_drift_rows_fill_recent_three_and_displace_older_type(self):
+        # A distinct unresolved observation is older than the repeated condition.
+        self.mc._write_event({
+            "event_type": "topic_diversity_collapse",
+            "description": "Older distinct observation",
+            "severity": 0.4,
+            "source": "fixture",
+        }, time.time() - 60)
+
+        with unittest.mock.patch.dict(os.environ, {
+            "NEX5_METACOG_DIGEST": "0",
+            "NEX5_METACOG_PATTERN": "0",
+        }):
+            for _ in range(4):
+                self.mc.tick()
+
+        recent = self.mc.get_recent(limit=3)
+        self.assertEqual(len(recent), 3)
+        self.assertEqual(
+            [row["event_type"] for row in recent],
+            ["uncertainty_stagnation"] * 3,
+        )
+        self.assertEqual(
+            self.mc.format_for_prompt(),
+            "Self-observation: open problems are holding or growing — no resolution lately.",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
