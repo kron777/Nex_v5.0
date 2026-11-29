@@ -512,3 +512,11 @@ Research: `research/NEX_IDENTITY_LOG_LAZY_SCHEMA_AND_SILENT_READER_2026-11-29.md
 INDEX §97 and portable manual supplement 23 record the evidence.
 
 The dynamic.sql schema does not create identity_log. identity_loop._ensure_identity_log() creates it lazily, but no normal-boot caller was found in the bounded run.py/GUI/Fountain/life scan. Fountain queries the table inside a broad try/except, so a missing table/query error silently omits the optional block. Fresh DBs without prior manual/external invocation may have no identity_log prompt text; host DB state remains UNKNOWN.
+
+
+## Identity Block lifecycle boundary — 29 November 2026
+
+Research: `research/NEX_IDENTITY_BLOCK_LIFECYCLE_ELIGIBILITY_2026-11-29.md`.
+INDEX §98 and portable manual supplement 24 contain the source trace.
+
+With NEX5_IDENTITY_BLOCK=1, the floor selects source identity or self_location; extras select identity/identity_loop/self_location with affinity >=0.40. Neither query filters paused, Tier-8, retired erosion state or recency. This may be intentional for a standing identity floor; policy is UNKNOWN. Draft PR #485 characterizes paused/Tier-8/retired rows in the prompt builder. No fix selected.
