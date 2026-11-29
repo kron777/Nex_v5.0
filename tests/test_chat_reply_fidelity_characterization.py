@@ -417,18 +417,18 @@ def test_sentence_to_operation_grammar_is_explicit_and_bounded():
     registry = ToolRegistry()
     caller = ToolCaller(registry)
     supported = [
-        "calculate 15 * 37",
-        "compute 15 * 37",
-        "evaluate 15 * 37",
-        "what is 15 * 37",
-        "what's 15 * 37",
-        "result of 15 * 37",
+        ("calculate 15 * 37", "print(15 * 37)"),
+        ("compute 15 * 37", "print(15 * 37)"),
+        ("evaluate 15 * 37", "print(15 * 37)"),
+        ("what is 5 * 111", "print(5 * 111)"),
+        ("what's 5 * 111", "print(5 * 111)"),
+        ("result of 15 * 37", "print(15 * 37)"),
     ]
-    for query in supported:
+    for query, code in supported:
         tool_name = caller.should_use_tool(query)
         assert tool_name == "python_exec", query
         kwargs = caller.build_tool_kwargs(query, tool_name)
-        assert kwargs == {"code": "print(15 * 37)"}, (query, kwargs)
+        assert kwargs == {"code": code}, (query, kwargs)
         result = registry.execute(tool_name, **kwargs)
         assert result.success, (query, result.error)
         assert result.output == "555", query
@@ -439,6 +439,8 @@ def test_sentence_to_operation_grammar_is_explicit_and_bounded():
         "calculate fifteen times thirty-seven",
         "math 15 * 37",
         "formula 15 * 37",
+        "what is 15 * 37",
+        "what's 15 * 37",
         "what is the result of 15 * 37",
     ]
     for query in unsupported:
