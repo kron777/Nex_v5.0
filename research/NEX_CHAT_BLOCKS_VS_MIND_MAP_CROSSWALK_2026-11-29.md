@@ -71,3 +71,10 @@ Keep the crosswalk at the level of source fields and consumers:
 - separately trace the operation-representation path when the existing Sentence Code is located.
 
 No ablation, workspace flag change, model experiment or behaviour modification was run or authorised. Preserve Phase 0 / Gate 0.
+
+
+## 7. Other prompt-context producers sit outside the thirteen named slots
+
+The thirteen entries above are the named faculty/context slots passed to `_assemble_chat_blocks()`; they are not the complete set of prompt-context producers on the chat route. The inspected route separately appends ProblemMemory's matching open-problem context, Metacognition's event summary, SelfMindView's live current-state summary, and other conditional context such as harmonizer/disturbance material. Tool results are another separate path. These additional producers do not become extra Tibetan Mind Map nodes or members of the thirteen-slot roster merely because their text is appended to `belief_text`.
+
+ProblemMemory's chat-facing matcher is lexical retrieval; SelfMindView is an internal-state projection; Metacognition is a historical event/observation path. Keep their producer, temporal source, output and consumer contracts distinct from the faculty blocks. None grants action authority.
