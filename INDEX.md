@@ -3367,3 +3367,12 @@ Disposition: one shared rendered-text/control-boundary issue with multiple conte
 PR #498 adds a producer-consistent test through real `PredictiveSubstrate._verify()` → `surprise_events` → `FountainCrystallizer.crystallize()`. A generated surprise score of 0.3 yields `surprise_flag=0` and `big_surprise=0`, but the current continuous PEW formula still raises persisted belief confidence from 0.70 to 0.766. The first test attempt incorrectly assumed plain cosine distance; the fixture was corrected to match NEX's actual `(cosine+1)/2` normalization before distance. Corrected exact-head workflow `46300229982` on `8c220a33411646b6479d49dce71aa20f5b049d58` passed: **3,085 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed.
 
 This is an unresolved signal-contract question, not a defect verdict: whether unflagged positive scores should affect PEW confidence remains UNKNOWN. No formula, threshold, flag filter or runtime change is selected. See manual Supplement 55 and `research/NEX_SURPRISE_TOPIC_COUPLING_AUDIT_2026-11-29.md`.
+
+
+## §132 — Chat AUTO register fallback and thin-belief exemption (29 November 2026)
+
+The source path from the browser shows that the register option labelled AUTO is an empty value. `gui/static/app.js::sendChat()` serializes it as an omitted `register` field. `gui.server.api_chat()` then explicitly defaults the request to Philosophical; it does not call `voice.registers.default_register()` (Conversational) or the current `classify()` stub (also Conversational). The server comment dates this override to 29 May 2026 and says it was for probe-quality richness.
+
+Philosophical is also in `_ALLOW_THIN_REGISTERS`, so AUTO takes the thin-belief gate exemption. PR #495's default-register route control characterizes the zero-belief/no-register case reaching the model under that exemption. This is a source-confirmed semantic mismatch between UI label, shared register helper and API fallback, but not a defect verdict: the server comment suggests the override was intentional. Whether AUTO should remain fixed Philosophical, invoke real classification, or use Conversational remains a founder decision. No UI, route, classifier or gap-gate change is selected.
+
+See `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md` and manual Supplement 56.
