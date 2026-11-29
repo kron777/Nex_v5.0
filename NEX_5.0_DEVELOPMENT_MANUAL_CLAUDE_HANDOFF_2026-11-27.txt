@@ -7,7 +7,7 @@ The canonical Markdown manual remains INDEX.md; verify live source and evidence 
 
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `85388b87f671f384c8afeafdad2f726efeea9ebb`; test-only PR #463 at `4014ebce7732cf1a85625c689c91737a7f69f749` (corrected fixture; exact-head workflow 46196053517 in progress)
+**Last verified against:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`; current-main exact-head validation passed for PR #465 (3,078 passed, 7 skipped), PR #466 (3,078 passed, 7 skipped, 3 xfailed) and PR #468 (3,078 passed, 7 skipped, 4 xfailed).
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2142,7 +2142,7 @@ The prior test did not cross that final application boundary: it called the pure
 
 One test file only: `tests/test_dynamic.py` (+19 lines). No runtime source, feature-flag default, database schema, live service, host state or experiment state changed. This validates the isolated fixture path through the real Fountain prompt consumer. It does not establish live host liveness, prompt influence on the model's output, a beneficial behavioural effect, or whole-system cognitive integration. Branch-pick helper coverage remains distinct from proof of a complete real Fountain generation cycle.
 
-**Next evidence step:** PR #463 separately probes a full mocked generation and next-fire self-narrative carry. Its CI must be reviewed on the current main base before any merge.
+**Next evidence step:** the full mocked generation and next-fire self-narrative carry test passed current-main exact-head CI in PR #465 and is merged. The next evidence boundary is authorised live-host prompt receipt and model uptake; this requires the appropriate Phase 0/Gate 0 approval and must not be inferred from fixture tests.
 
 **Boundaries:** no frozen S-01–S-25/M1.8 content, Master Roadmap, Phase 0/Gate 0 boundary, Tibetan mind-map policy, cognitive/action-authority separation, runtime behaviour or deployment state changed.
 
@@ -2179,7 +2179,7 @@ PR #461 is merged and exact-head CI passed (see §70). The full-generation conti
 
 ---
 
-## 72. Full Fountain branch-to-self-narrative continuity probe — PR #463 (29 November 2026)
+## 72. Full Fountain branch-to-self-narrative continuity probe — PRs #463 and #465 (29 November 2026)
 
 **Original-base candidate:** draft PR #463, corrected head `4014ebce7732cf1a85625c689c91737a7f69f749`, originally based on main `18c8f06171e1de35c3210831a49b63d0e2487af0`. Its corrected exact-head workflow 46196053517 passed 3,078 tests, 7 skipped and 86 subtests. Because it did not include all current-main changes, the test was replayed in PR #465 against main `85388b87f671f384c8afeafdad2f726efeea9ebb`; current-main workflow 46228917398 also passed 3,078 tests, 7 skipped and 86 subtests, and PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`.
 
