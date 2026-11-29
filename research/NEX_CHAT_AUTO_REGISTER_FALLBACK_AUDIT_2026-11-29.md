@@ -32,3 +32,12 @@ Do not change the register default, classifier, UI label or gap-gate exemption i
 These options have different cognitive/prompt and refusal semantics; none is selected here.
 
 **Method lesson:** trace the blank/default value through the actual browser serialization and API fallback. A UI label is not proof of a classifier, and a helper's default is not proof that every caller uses it.
+
+
+## Historical design context — intent and later counter-evidence
+
+The fixed Philosophical fallback was an explicit 29 May 2026 choice, not an accidental consequence of the helper default. Commit `b4883ed7d85d` replaces the previous `_executive.select(prompt, session_id=...)` branch with `by_name("Philosophical")` when the request omits a register. Its accompanying simplification plan records “PHILOS register depth (the one robust quality lever)” and lists “the instruction-routing fix + Philosophical-default” among that session's wins. It says the explicit dropdown still wins.
+
+A later, separate Fountain experiment on 3 June 2026 (commit `1151e439093d`, report included in that commit) found a register-direction effect in the **Fountain fire path**: repeated Philosophical self-nature framing was associated with narrow, recurring self-existence output when fed varied hot beliefs; a gated SYNTH_EMIT path using Conversational and an explicit outward synthesis prompt produced cross-domain outputs across eight fires. This is not a chat-route A/B and does not prove the chat default is harmful. It is counter-evidence to treating Philosophical as universally richer for every task; register direction changes what the same model is invited to do.
+
+**Reconciled disposition:** the chat default was intentional in its original context, but the AUTO label still does not mean intent classification, and the present code still bypasses `ExecutiveControl.select()`. The later Fountain experiment supplies a reason to review context-specific register choice rather than promote one register as universally best. No chat or Fountain register change is selected. The historical test and the later Fountain evidence must not be conflated into a single causal claim.
