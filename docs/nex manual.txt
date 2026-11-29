@@ -3570,3 +3570,50 @@ For each major proposal, record:
 Distinguish impossible, unsupported, unimplemented and unknown. Do not dismiss emergent or learned architectures because they are unconventional, and do not assume conventional patterns are superior.
 
 No runtime or authority change.
+
+
+---
+
+## Supplement 67 — Human sentence → machine operation → verified outcome: architecture investigation (29 November 2026)
+
+Full record: `research/NEX_SENTENCE_OPERATION_VERIFICATION_ARCHITECTURE_2026-11-29.md`.
+
+Reproducible disposable-database experiment: `research/experiments/exp_operation_verification_2026_11_29.py` (13/13 pass; not CI-collected).
+
+### The five claims, verified
+
+1. **Five producers.** Confirmed.
+2. **Fallback to `_evidence_owned()`.** Confirmed, and worse than a fallback. One row from an unregistered producer that falls due makes the whole `reconcile()` pass raise (`no such table` without the owned table; `TypeError` with it). A due commitment stays open, and the caller catches and logs, so the stall would repeat every tick.
+3. **Subject CHECK.** Confirmed. `operation` is rejected; `producer` is unconstrained.
+4. **Goal rejected as deferred.** Confirmed by trigger.
+5. **Reusable maths.** `adjudicate()` is pure and verifies 555 versus 554 correctly. The ledger is not a general operation verifier.
+
+### The chain today
+
+| Stage | State |
+|---|---|
+| Entry | `api_chat` |
+| Interpretation | membrane routing and Mind Aspect stance producers; some persist state |
+| Typed input | ToolCaller kwargs |
+| Validation | fused into the tools |
+| Approval | none in the runtime |
+| Execution | `ToolRegistry.execute` |
+| Result | transient `ToolResult` |
+| Durable record | `messages.tool_used` (name only, on success), plus the default-off causal trace |
+| Verification | none |
+
+**Failures are not distinguished.** A failed tool is durably indistinguishable from no tool, and every failure kind becomes `error_type "str"` in the trace.
+
+### Reuse
+
+The strongest existing facility is the causal-trace overlay: ids, parent links and digests. The pure `adjudicate()` and the `frozen_values` pattern are also reusable.
+
+### Proposed (founder decision; not implemented)
+
+- Next, a test-only trace-only operation-record probe.
+- Keep the expectations ledger for NEX claims.
+- Separately, consider per-row failure isolation in `reconcile()` and durable failure kinds.
+
+**Stale documentation found:** the `init_db.py` schema header still says commitment is rejected on insert.
+
+No runtime or authority change. Phase 0 / Gate 0.

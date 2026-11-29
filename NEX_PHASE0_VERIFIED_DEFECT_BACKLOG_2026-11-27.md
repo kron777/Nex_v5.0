@@ -605,3 +605,21 @@ Metacognition.tick() is called from the chat route; each tick invokes _detect_dr
 - A discharge verdict does not record its evidencing thought; a release does record its trigger.
 
 **Status:** characterization only. The intended semantics are UNKNOWN and founder-owned. No change is proposed. See INDEX §142.
+
+
+### Unclassified reconciler pass-wide failure on unregistered producers — 29 Nov 2026
+
+**Behaviour (disposable-database experiment, real `reconcile()`):**
+- `expectations.producer` is unconstrained, and `reconcile()` sends unknown producers to `_evidence_owned()`.
+- One such due row makes the entire pass raise: `OperationalError` without the owned table, `TypeError` with it.
+- Legitimate due commitments therefore stay open, and the caller's catch-and-log repeats the failure every tick.
+
+**Status:** latent. No such row is written today. No change is proposed.
+
+### Documentation discrepancy — expectations schema header (29 Nov 2026)
+
+`substrate/init_db.py:684-689` says commitment and goal are rejected on insert, and that `breached`/`released` are unreachable. The trigger rejects only `goal`, and commitments have shipped.
+
+### Evidence gap — tool failure classification (29 Nov 2026)
+
+A failed tool leaves `messages.tool_used = NULL`, the same as no tool, and trace `error_type` is `"str"` for every failure kind. Characterization only.

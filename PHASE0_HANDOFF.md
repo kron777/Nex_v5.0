@@ -915,3 +915,16 @@ No runtime change. Phase 0 / Gate 0.
 **Records:** manual Supplements 65–66; INDEX §§142–143; `research/NEX_CROSS_BOUNDARY_SENTENCE_OPERATION_INVESTIGATION_2026-11-29.md`.
 
 No runtime change. Phase 0 / Gate 0.
+
+
+## Sentence → operation → verified-outcome architecture investigation — 29 November 2026 (Claude)
+
+**Verified:** the five expectations-ledger claims. **New:** one unregistered-producer row stalls the whole reconcile pass; failed tool equals no tool in the durable store; trace failure kinds collapse to `"str"`.
+
+**Absent:** approval and verification.
+
+**Reusable:** the causal-trace overlay and the pure `adjudicate()`.
+
+**Next:** a trace-only operation-record probe (test-only).
+
+**Records:** manual Supplement 67; INDEX §144; research note and experiment artifact. No runtime change.

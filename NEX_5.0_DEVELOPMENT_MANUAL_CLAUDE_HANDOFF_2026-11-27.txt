@@ -3538,3 +3538,22 @@ Manual Supplement 66 records:
 - when research should resume instead of coding;
 - AI self-challenge and cross-challenge rules;
 - the architectural bias safeguard (strongest case for and against, evidence, missing evidence, discriminating experiment).
+
+
+## §144 — Sentence → operation → verified outcome: claim verification and capability map (29 November 2026)
+
+**Claims verified (source plus a disposable-database experiment):**
+- five producers;
+- a dispatch fallback that, for an unregistered producer row, fails the **whole** reconcile pass and leaves due commitments open;
+- the subject CHECK rejects `operation`, and `producer` is unconstrained;
+- goal is rejected as deferred;
+- `adjudicate()` is pure and reusable, but the ledger is not a general verifier.
+
+**Chain:**
+- **Present:** entry, interpretation, typed kwargs, tool-internal validation, execution, transient result, name-only persistence, and a default-off trace with parent links.
+- **Absent:** approval, a frozen expected result, verification, a durable failure distinction and partial/ambiguous outcomes.
+- **Collapsed:** trace `error_type` is `"str"` for every failure kind.
+
+**Proposed next step:** a test-only trace-only operation-record probe.
+
+See manual Supplement 67, `research/NEX_SENTENCE_OPERATION_VERIFICATION_ARCHITECTURE_2026-11-29.md` and `research/experiments/exp_operation_verification_2026_11_29.py`. Phase 0 only.
