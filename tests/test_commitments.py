@@ -348,6 +348,9 @@ class TestSemanticEvidenceLimits(_Store):
             "I did not reflect on the threshold problem; I left it untouched.",
         )
         cx = connect(self.conv)
+        # The production reconciler sets Row before calling evidence().
+        # Match that caller contract in this direct extractor characterization.
+        cx.row_factory = Row
         try:
             discrepancy, evidence = C.evidence(cx, cid, dyn_db=self.dyn)
         finally:
