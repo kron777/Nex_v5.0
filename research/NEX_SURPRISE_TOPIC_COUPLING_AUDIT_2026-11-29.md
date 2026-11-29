@@ -92,3 +92,14 @@ The producer writes a continuous distance score and derives two binary classific
 - `confidence_for_fire()` does not filter on `surprise_flag`; it applies the linear score formula to the latest event. In the producer-consistent moderate test, score 0.3 / both flags 0 still lifts confidence from 0.70 to 0.766 while arousal remains unchanged. Score 0.9 / both flags 1 lifts confidence to 0.898 and arousal as well.
 
 The module description says high-surprise events deposit heavier beliefs and routine confirmation stays at the 0.70 baseline. The code clearly establishes a continuous effect for any positive recent score, including below the binary surprise threshold; whether score 0.3 represents a routine confirmation that should remain at baseline, or a meaningful graded prediction error that should still contribute, is UNKNOWN. No score floor, flag filter, or policy adjustment is selected here.
+
+## Existing causal-trace substrate — possible reuse, currently unwired at this edge
+
+There is no need to assume that a new event store is required to investigate lineage. The repository already has an optional parent-linked trace mechanism:
+
+- `influence_trace.py::TraceContext.record()` accepts explicit `parent_ids`; `writer_delta()` accepts the same and records the resulting SQLite row ID. It writes an append-only JSONL sidecar, not a NEX SQLite database, and hashes text-bearing metadata.
+- `NEX5_TRACE_OVERLAY` is explicitly default-off (`0`). Runtime evidence context requires an explicit authorised `NEX5_TRACE_OVERLAY_CONTEXT=runtime`; otherwise fixture traces are L3.
+- `FountainGenerator.generate()` creates a `TraceContext` only when the overlay switch is enabled, passes it through `_generate()`, and the normal crystallizer call passes `trace` into `FountainCrystallizer.crystallize()`. The crystallizer already records quality/coherence-gate and belief-write deltas in that context.
+- `PredictiveSubstrate` currently has no `influence_trace`/`trace` references, and its `_verify()` writes `surprise_events` without emitting a trace event. The crystallizer's current confidence-weighting point likewise emits no event for which surprise row was selected.
+
+**Research implication:** if an authorised future phase requires explicit lineage, the existing sidecar has the parent-link and writer-delta primitives, and the Fountain trace context already reaches the crystallizer. But a single-read selected-event reference would first have to cross `confidence_for_fire()` (or an equivalent bounded result contract) into that trace. Re-querying the database after weighting to guess the selected row would introduce a race and would be especially ambiguous in a batch with tied timestamps. This is only an architectural reuse possibility, not a recommendation to enable or modify the overlay now. No new store, runtime instrumentation, flags or live evidence are introduced by this study.
