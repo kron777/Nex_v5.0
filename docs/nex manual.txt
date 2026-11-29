@@ -2617,3 +2617,40 @@ event occurrence and behavioural effect remain UNKNOWN.
 
 No runtime source, host state, flag, schema, threshold, prompt policy or
 action authority changed. G-97 remains OPEN; Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 49 — 29 NOVEMBER 2026
+PHASE-40 DRIFT: REPEATED WRITES UNDER UNCHANGED HISTORY
+======================================================================
+
+See INDEX.md §124 and draft test-only PR #489.
+
+A further source trace found that Metacognition.tick() calls
+_detect_drift() on every tick. The GUI chat route calls tick() before
+format_for_prompt(). The Phase-40 findings are passed directly to
+_write_event(); the inspected _write_event() always INSERTs a new
+meta_cognition_events row and has no Phase-40 event-type deduplication
+or cooldown. The _detect_drift() attention and uncertainty branches
+also have no per-signal cooldown. Existing cooldowns elsewhere in
+Metacognition do not automatically apply to these Phase-40 branches.
+
+This raises a bounded cadence question: when the same qualifying
+uncertainty history remains unchanged across multiple chat turns, does
+the same uncertainty_stagnation event get persisted again each time?
+A test-only probe is open as PR #489 at
+ab01cf6efce874159852b08ae400dc2bc93eab57. It uses a deterministic
+history provider and the real temporary conversations Writer/Reader,
+calls the real Metacognition.tick() twice, and checks whether two
+identical event rows are stored. Exact-head CI workflow
+46276903485 is queued at this checkpoint.
+
+This is not yet classified as a defect. The intended semantics may be
+per-tick observation, per-condition transition, or cooldown-limited
+reminder; no authoritative policy has been located. If repeated rows
+are confirmed, inspect how get_recent()/format_for_prompt() select and
+surface them, and whether event volume affects the recent-observation
+cache. Do not add deduplication, cooldown, new flags or prompt policy
+without the contract and governance authority.
+
+No runtime code or behavior changed. Phase 0 / Gate 0 only.
