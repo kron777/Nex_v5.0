@@ -1914,6 +1914,14 @@ The assistant should be willing to say: "The next code change is not yet justifi
 
 This is adaptive judgement, not autonomous project authority. The founder's governance and approval boundaries remain intact.
 
+### 9. Worked example — Stage-2 shared-state investigation (29 November 2026)
+
+The four reproduced Bonsai/Membrane lost updates triggered a **subsystem study**, not an immediate lock patch. The investigation expanded from the failing methods to all worker owners, shared readers, snapshot consumers, F-step semantics and the Membrane flush path. That is the correct escalation: repeated races across apparently separate methods show that the shared ownership model may be incomplete.
+
+The development increment stayed bounded: deterministic test-only probes were added, exact-head CI was observed, and no runtime synchronization or worker topology was changed. The fourth probe was integrated on main; its duplicate standalone PR was closed rather than merged twice. The subsequent study found another unconsumed-output question: the Membrane module docstring claims feedback from flush, while the worker currently logs and discards the returned entries.
+
+**Learning pulse:** expected that shared state would remain consistent between worker operations; observed four reproducible stale updates. The current model is insufficient to justify a runtime fix. Next mode is **STUDY** for the snapshot, F-step and flush contracts; the four probes remain active detectors. This is the chapter's adaptive loop in practice, not a new project phase or authority.
+ 
 **Unchanged boundaries:** this chapter adds no runtime mechanism, scheduler, score, database, feature flag, cognitive authority or permission. It does not modify frozen S-01–S-25/M1.8, the Master Roadmap, Phase 0/Gate 0 or the action-authority separation.
 
 ---
@@ -2241,7 +2249,7 @@ Four concrete lost-update interleavings are now represented by deterministic exp
 2. PR #467's separate probe passed exact-head workflow `46230370327` (3,078 passed, 7 skipped, 4 xfailed, 86 subtests; sandbox/baseline/mind-map checks passed) and was closed as superseded by the equivalent mainline test. PR #470's current-main CI will provide a full-suite validation including the integrated test.
 3. Characterize the prune-between-E-and-F boundary: `attend()` returns `None` if the branch has already been pruned, while `step_F()` currently ignores that result and still records an F-step. Establish whether F-step means attempted or successful attendance.
 4. Establish which consumers require a coherent multi-field snapshot and which only need a best-effort ranking signal across both BonsaiTree and Membrane.
-5. If coherent snapshots are required, design deterministic snapshot/read probes before choosing locks, immutable copies or ownership serialization. Include the write path, snapshot path, Dynamic cadence and Fountain read cost.
+5. Read `research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md` for the source-bounded ownership map, invariants and lock/actor/snapshot options. No remediation is selected; first resolve F-step, flush-feedback and snapshot contracts. If coherent snapshots are required, design deterministic probes before choosing locks, immutable copies or ownership serialization.
 6. If eventual/best-effort consistency is the intended contract, document it and test the required weaker invariants rather than introducing synchronization for appearance.
 
 Do not interpret the absence of a lock as permission to add one. This is a research obligation discovered by tracing the actual shared object across worker owners and downstream consumers.
