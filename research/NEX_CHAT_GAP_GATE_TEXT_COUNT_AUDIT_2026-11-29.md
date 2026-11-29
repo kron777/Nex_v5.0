@@ -84,3 +84,10 @@ A follow-up test, `tests/test_chat_auto_register_fallback_characterization.py`, 
 **Fixture history:** the earlier PR #495 attempt failed its full run because its supposed no-belief/plain-text control used a generic query that matched seeded baseline beliefs. The test expected no model call but the route had a real belief hit. Do not use that failed run as evidence. The new fixture uses the same unique-token/retriever assertion discipline as the green #497 tests.
 
 **Disposition:** the route consequence is now characterized with a valid zero-retrieval fixture. The AUTO label / fixed Philosophical fallback remains a UI/API contract ambiguity, not an automatic defect verdict: the server comment says the override was intentionally made for probe-quality richness. No label, register selection, classifier or gate change is selected. See manual Supplement 56, INDEX §132, and `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`.
+
+
+### AUTO-test fixture correction — seeded lexical matches (29 November 2026)
+
+The first exact-head run with the new AUTO route control, workflow `46301172232`, failed its precondition that the real BeliefRetriever returned zero rows. The query was `Tell me about quuxion zorbital fluminal?`; although three tokens were synthetic, the ordinary words `tell` and `about` matched seeded baseline beliefs, and the retriever returned six rows. This was not an API/register behaviour failure; the route precondition was false.
+
+The fixture is corrected to `Quuxion zorbital fluminal?`, containing only the synthetic lexical tokens. The test still explicitly asserts the real retriever result is empty before the POST. This follows the earlier #495 and the first attempt on this test: the initializer seeds beliefs, so “we did not add any fixture beliefs” is not equivalent to zero retrieval. Corrected head exact CI is pending; no pass is claimed yet.
