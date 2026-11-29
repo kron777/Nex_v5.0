@@ -2582,3 +2582,38 @@ It still does not decide which component should change. Do not infer
 that the current implementation or the older protocol text alone
 represents the user's intended final contract. G-97 remains OPEN.
 No runtime change or fix selection. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 48 — 29 NOVEMBER 2026
+G-97: CHAT-ROUTE CALLER CHAIN AND RUNTIME BOUNDARY
+======================================================================
+
+See INDEX.md §123 and the updated aspect-history consumer audit.
+
+The source caller chain is now traced end to end:
+
+1. run.py constructs SelfMindView and assigns that instance to
+   metacognition._smv.
+2. gui/server.py's chat route calls state.metacognition.tick().
+3. Metacognition.tick() invokes _detect_drift().
+4. The attention branch calls the assigned SelfMindView's
+   aspect_history("attention").
+5. Later in the same chat route, SelfMindView.current_summary() is
+   independently appended to the prompt as current cognitive state.
+
+The final two reads must not be conflated. current_summary() computes a
+live database projection; the attention-groove detector reads the
+historical snapshot projection. The live summary therefore does not
+repair the missing historical field.
+
+This establishes source reachability from a normal chat request when
+the application state is initialized. It is stronger than finding a
+dead helper or an unreferenced class. It still does not prove that the
+user's current host is running this revision, that the path is active
+there, how often the attention branch has enough rows, or that the
+missing event changes model output. Host activation, row frequency,
+event occurrence and behavioural effect remain UNKNOWN.
+
+No runtime source, host state, flag, schema, threshold, prompt policy or
+action authority changed. G-97 remains OPEN; Phase 0 / Gate 0 only.
