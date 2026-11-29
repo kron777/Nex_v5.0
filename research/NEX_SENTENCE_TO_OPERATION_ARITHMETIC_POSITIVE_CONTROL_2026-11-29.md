@@ -107,3 +107,39 @@ The source explains the attribution loss on this early path. The normal end-of-t
 ## Production construction reachability
 
 The ToolCaller/Registry path is wired by the normal server builder, not only by the isolated test fixtures. `gui.server.main()` calls `build_state()` with no override. `build_state()` defaults `with_tools=True`; when enabled it constructs `ToolRegistry(beliefs_reader=...)` and `ToolCaller(tool_registry)`, then passes both onto the returned `AppState`. `api_chat()` checks that both are present and then performs `should_use_tool()` → `build_tool_kwargs()` → `ToolRegistry.execute()` before the graph-gap gate. This establishes source reachability through the default server construction path. Whether the live host is currently running this revision and whether the code path is activated in a measured live process remain UNKNOWN.
+
+
+## Adjacent typed-sentence precedent — commitments are NEX-authored claims, not user command compilation
+
+A second in-repository sentence-to-typed-record path exists in `theory_x/stage_world/commitments.py`, but it is directionally different from the arithmetic ToolCaller:
+
+- `SelfPredictionLoop.tick()` calls `commitments.scan()` only when `commitments.enabled()` (`NEX5_COMMITMENTS=1`). `run.py` starts SelfPredictionLoop when `NEX5_SELF_PRED=1`; the tracked `nex_keepalive.sh` launch sets both flags and also sets `NEX5_RECONCILER=1` and `NEX5_COMMITMENT_VALENCE=1`.
+- `commitments.scan()` reads new `fountain_events` and conversation `messages`. It passes Fountain thoughts with role `nex` into `parse()`; it passes chat rows into the same iterator but only parses role `nex`. User/admin rows are checked only for the narrow counterparty-release patterns.
+- `parse()` recognises a limited family of unhedged NEX-authored "I will / I'll / I am going to / I commit to / I promise to ..." phrases. It requires an explicit deadline pattern to create kind `commitment`; without one or with a hedge it creates an intention. It derives a typed discharge kind (`think`, `speak`, or `uncheckable`), topic tokens, counterparty and deadline.
+- `_record()` freezes the claim, discharge, deadline, counterparty, cost band and provenance basis into a commitments row. The expectation reconciler later verifies it against positive evidence: a related Fountain thought or a NEX reply in an operator session within the deadline window. No opportunity or uncheckable discharge remains unresolved, not breached.
+- Commitments have a strong isolation rule: they do not write to the belief graph; `expectations._learn()` returns zero for producer `commitments`. Their optional valence is gated by `NEX5_COMMITMENT_VALENCE`; it writes event_valence/affect_nudges, not belief confidence.
+
+The tracked launcher includes `NEX5_SELF_PRED=1`, `NEX5_COMMITMENTS=1`, `NEX5_RECONCILER=1` and `NEX5_COMMITMENT_VALENCE=1`. This is launcher-armed/source-reachable evidence, not proof those exact values are active on the live host.
+
+### New author-role characterization
+
+The added `tests/test_commitments.py::TestProducer.test_only_nex_authored_utterances_create_commitment_rows` sends the identical sentence — "I will reflect on the threshold problem by tomorrow." — first as an admin/user message and then as a NEX message. The real `commitments.scan()` ignores it as a user obligation (zero rows), then creates one typed commitment when the same words are authored by NEX. This establishes the source-direction boundary through the real scanner and temporary DB, not just the parser helper.
+
+### Comparison with arithmetic ToolCaller
+
+These are two distinct precedents:
+
+| Property | Arithmetic ToolCaller | Commitments parser |
+|---|---|---|
+| Source sentence | User input | NEX-authored output |
+| Entry | `POST /api/chat` | New Fountain events / NEX chat messages |
+| Selection | Regex for explicit arithmetic wording | Regex for NEX intention/commitment wording |
+| Typed representation | String-valued `{"code": ...}` kwargs | Frozen commitment/intention row with discharge/deadline/basis |
+| Validation | Numeric AST allowlist | Hedge, explicit deadline, discharge and counterparty rules |
+| Authority | Capability selection; no separate approval gate on this path | NEX's own stated obligation; counterparty/self release rules |
+| Execution/effect | Pure arithmetic or fetch/query tool runs | No external operation is executed; a future claim is verified |
+| Verification | Tool success/result only | Independent later evidence window and reconciler verdict |
+
+The commitments faculty is therefore a precedent for **NEX-authored sentence → typed claim → independent verification**, not a general human-sentence-to-machine-operation compiler. The arithmetic adapter is a precedent for **user sentence → bounded capability argument → execution/result**, not a general typed claim system. Their contracts should not be conflated or merged by name.
+
+**Synthesis implication:** the missing bridge is not simply "parse a sentence." NEX already has two different specialized transformations with opposite direction and different terminal semantics. A future founder-approved general interface would have to preserve actor/source identity, distinguish claim from command, keep capability validation separate from approval, and record execution separately from later outcome verification. No common schema or replacement Sentence Code is proposed. Canonical Sentence Code remains NOT LOCATED.
