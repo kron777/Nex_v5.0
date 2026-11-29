@@ -3240,6 +3240,8 @@ The documentation PR's first workflow `46272769048` failed after the full baseli
 
 ## §117 — SelfMindView historical attention projection drops a field required by Metacognition — 29 November 2026
 
+**Backlog:** G-97 (OPEN; source-confirmed projection-contract mismatch).
+
 Research: `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`; continuity crosswalk §7.
 
 - `run.py` starts SelfMindView's 300-second snapshot loop and assigns the same object to `metacognition._smv`.
