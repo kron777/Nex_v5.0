@@ -660,7 +660,9 @@ def test_sense_poll_replays_uncheckpointed_rows_after_abrupt_exit():
     assert len(first_f_rows) == 49
     assert [row_id for row_id, _ in first_pass_callbacks] == list(range(1, 50))
 
-    _sense_poll_loop(state, GracefulStopAfterPoll())
+    # Keep the row-ID tracking wrapper active during replay as well.
+    with patch("theory_x.stage2_dynamic.run_pipeline", side_effect=process):
+        _sense_poll_loop(state, GracefulStopAfterPoll())
 
     replayed_callbacks = callbacks[49:]
     all_f_rows = [
