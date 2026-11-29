@@ -1,6 +1,6 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); source studies recorded through §119 on documentation branch `docs/nex-ai-development-manual-2026-11-29`. Latest documentation head `19b253551f71906abf28498321dd5e51a2b131e6`, workflow `46275005312`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. Further documentation updates await exact-head rerun.
+**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); manual and research record now extends through §125 on this documentation branch. Prior documentation head `19b253551f71906abf28498321dd5e51a2b131e6`, workflow `46275005312`, passed **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. The subsequent manual head `832e2bb5bfa93f5be12d8f50813571a9e47a181b`, workflow `46276563724`, was cancelled; §§120–125 and the current additions require a fresh exact-head run. Separately, PR #496 test-only head `2568ea82ebf7b5b727117920b65e0f7c6bc6386d`, workflow `46285794876`, passed **3,090 passed, 7 skipped, 5 xfailed, 86 subtests**; this does not validate the documentation branch.
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -3303,3 +3303,18 @@ Source reachability is closed: run.py assigns SelfMindView to metacognition._smv
 ## §124 — Phase-40 repeated drift-write question — 29 November 2026
 
 Source trace: gui/server.py calls Metacognition.tick() in the chat route; tick() calls _detect_drift() on every turn. Phase-40 findings go to _write_event(), which inserts a new row without a Phase-40 deduplication/cooldown; the attention and uncertainty detectors have no per-signal cooldown. A test-only characterization PR #489 at head ab01cf6efce874159852b08ae400dc2bc93eab57 checks whether unchanged qualifying uncertainty history writes the same event twice across two real ticks using the temporary persistence layer. Workflow 46276903485 is queued. This is a policy question, not a defect verdict: intended per-tick vs transition/cooldown semantics remain UNKNOWN. No runtime fix, flag or prompt change. Phase 0 / Gate 0 only.
+
+
+## §125 — G-77: wrapper contract versus production-factory evidence — 29 November 2026
+
+Source review on main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc` confirms that both `run.py` and `gui/server.py` wrap the beliefs Writer in `TaggingBeliefWriter` before World Model construction. `build_world_model()` passes the same wrapped handle to `ProvenanceErosion`, `BeliefPromoter`, `Harmonizer` and other consumers. The wrapper has named forwarding methods for `write`, `write_many`, `write_many_with_counts`, `queue_depth`, `close` and `start`, but not `transaction()`. Three production callers use `transaction()`: corroboration, decisive contradiction and prose-statistics rebuild. Their existing exception handling can turn the missing method into silent no-op effects.
+
+PR #496 is OPEN and test/documentation-only. Its pushed commit `2568ea82ebf7b5b727117920b65e0f7c6bc6386d` adds 11 tests using the real Writer, wrapper, consumers and isolated temporary stores with raw-Writer positive controls. Exact-head workflow `46285794876`, job `141418008259`, passed **3,090 passed, 7 skipped, 5 xfailed, 86 subtests**; baseline check OK. This validates the checked-in characterization at that commit; no runtime fix is included.
+
+**Factory-coverage qualification:** the pushed PR #496 test helper manually constructs the promoter and erosion dependency. It does not call the actual `build_world_model()` factory. The factory passes the wrapped writer to its consumers and starts six worker threads behind a start gate. A further test should exercise actual factory injection while controlling and joining those workers. The user-provided Claude session transcript later reports a Q7 real-factory test and expanded Q8 mutation work, but those changes were not present in the pushed PR #496 commit inspected for this update. They remain unverified until committed and covered by exact-head CI.
+
+The Writer transaction callback runs on the worker thread and must use the supplied connection; calling the same Writer synchronously inside the callback deadlocks. The three current callbacks use the supplied connection and no nested same-Writer sync call was found. Separately, a future transaction callback that inserts belief rows would bypass `TaggingBeliefWriter.write()` tag injection and intake probing; the three current callbacks do not insert beliefs. Do not introduce generic method forwarding without an explicit instrumentation contract.
+
+Harmonizer's tier-8 retirement followed by `decisive_contradiction()` can map tier 8 back to tier 7. PR #496 characterizes this as a separate pre-existing semantic issue masked by the wrapper failure. The intended retirement/demotion precedence remains UNKNOWN; no fix is selected. GUI `build_state()` partial-start cleanup remains separately recorded in open issue #445.
+
+See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md` and portable manual Supplement 50. Phase 0 / Gate 0 only; no runtime, schema, flag, host state, cognitive policy, frozen specification or roadmap change.
