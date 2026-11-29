@@ -2510,3 +2510,16 @@ An independent re-read of `tool_caller.py`, `tools.py` and the relevant `gui/ser
 **Next mode — STUDY:** continue locating the founder/user-confirmed Sentence Code through exact authoring/source references and its real producer/schema/consumer. Trigger: the current v5 path and historical adjacent repositories have been bounded without locating that canonical artifact. Do not invent a replacement or fuse fragments.
 
 **Governance:** documentation/research only. No runtime source, tests, flags, schema, database, tool allowlist, prompt policy, cognitive behaviour or action authority changed. Frozen S-01–S-25/M1.8, accepted C-1 through C-4, revised U-08, Master Roadmap, Phase 0/Gate 0 and the Phase 1 prohibition remain unchanged.
+
+
+## 79. Membrane and ExecutiveControl boundary check — learning pulse (29 November 2026)
+
+A direct source re-read of `stage4_membrane/classifier.py`, `router.py`, `theory_x/executive_control.py` and `gui/server.py` is recorded in `research/SENTENCE_TO_TOOL_WIRE_TRACE_2026-11-28.md` §16.
+
+**Observed:** Membrane classifies a query only as INSIDE or OUTSIDE, then chooses self-model/inside-belief retrieval or outside-belief retrieval. INSIDE returns a fixed Philosophical register hint. It does not construct or approve an operation and the inspected classifier/router do not read the Tibetan Mind Map. ExecutiveControl is a heuristic voice-register classifier registered as a process-lifetime node, but the current `api_chat` route does not call `_executive.select()`; absent an explicit register, it initially chooses Philosophical. These names must not be confused with operation control or approval authority.
+
+**Probe hypothesis:** `MembraneClassifier.classify_query()` checks the substring `you`. Therefore `youth` contains a self-inquiry keyword and may route a world-oriented query to INSIDE. This is a bounded source-derived candidate, not a verified defect or live-host occurrence.
+
+**Next mode — STUDY:** a small table-driven characterization of classifier boundary words and their route/register consequences would resolve whether this is a real false-positive class. Do not change the classifier before measuring the exact inputs and downstream effects.
+
+**Governance:** no runtime or policy change. Mind Aspects remain interpretive; the Tibetan Mind Map remains descriptive. Frozen S-01–S-25/M1.8, Master Roadmap, Phase 0/Gate 0 and Phase 1 prohibition remain unchanged.
