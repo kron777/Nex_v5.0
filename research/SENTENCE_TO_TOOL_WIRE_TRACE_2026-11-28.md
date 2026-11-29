@@ -693,3 +693,20 @@ Current main includes `mind_map/MIND_MAP.yaml` (SHA `80ebfc506830d297f328fb5ab71
 The map is an interpretive/descriptive index of aspects and ledger roles. It is not a sentence parser, typed operation schema, opcode grammar, capability envelope, approval contract or execution receipt. Keep it distinct from Mind Aspect source modules, Stage-4 Membrane query classification, Stage-B ToolCaller, and the decryption classifier. A previous local host snapshot reportedly lacked `mind_map/`; current remote main has it. Do not conflate those snapshots or infer host deployment from the remote tree.
 
 Canonical Sentence Code remains NOT LOCATED as a specific source/schema/producer/consumer. This is a boundary refinement, not a declaration that the artifact is absent.
+
+
+## 33. Launch-configured F2-V2 backfill and temporal effects in Genius consumers
+
+`nex_keepalive.sh` has `NEX5_SCORE_F2_V2=1` in the current `run.py` launch line. Commit `f9bfbc57cf893f04ea2b21b49c4423d6048df643` armed the flag in the launch line via graceful swap, and later commit `f95ae19d28301c3b464218636c27f49c3d7895e5` records it as armed live through keepalive. `GeniusTagger.__init__` chooses `WEIGHTS_PATH_V2` when the flag is true; `run.py` passes no explicit `weights_path`. Thus the repository launch contract selects the V2 weights, subject to standard data path and successful worker start. Current host process/loaded weights remain unobserved. This supersedes the V2 JSON file's stale “Not live until approved” note.
+
+On the first tagger worker tick, `start_loop()` calls `tick()` immediately. `_backfill()` loads Fountain events from the prior 14 days by event timestamp. It skips only event IDs already tagged under the selected version. Since rows are unique by `(fountain_event_id, weights_version)`, historical V1 events without V2 rows receive a new V2 row. `_write_tag()` stamps every such row with the single `ts_now`, not the original Fountain event time.
+
+Downstream consumers treat `tagged_at` as event freshness: governor 90m, SelfNarrative rut 90m, AffectState 90m, recent-striking prompt block 24h. A successful V2 backfill can therefore put up to 14 days of historical events inside these windows, changing denominators/thresholds and supplying historical exemplars as “recent”. Old V1 and new V2 rows coexist; some consumers count rows without selecting a version or unique event. This is a source-confirmed high-priority G-99 issue, conditional on the backfill completing; current host start/backfill and threshold firing remain unverified.
+
+No timestamp/version changes or tests/flags modified. Phase 0/Gate 0 unchanged.
+
+## 34. Vitarka→vicara: a specific Fountain cross-fire cognitive continuation path
+
+`_select_wide_mode()` produces an item that wide-mode generation records as `self._last_focal_item`. This write is explicitly observational within the current fire. On the next Fountain generation, `_retrieve_context_beliefs()` checks `NEX5_ASSOC_RECALL=1` and `own_n>1`, then calls `_associative_recall()`. The latter uses that prior focal item as a token-overlap query against the own-content belief pool (tier<8), takes up to the configured associative slots while reducing the regular own-content budget by the same count, and maintains a six-hour per-thread shown set. `nex_keepalive.sh` sets the flag to 1; eight `tests/test_associative_recall.py` tests cover its retrieval mechanics.
+
+This is a real cross-fire continuity wire corresponding to MIND_MAP's vitarka (taking hold of a focal object) and vicara (keeping it across the next moment). It is inside Stage-6 Fountain generation, not the user-facing chat ToolCaller path. Its output is retrieved belief context, not an executable operation or Sentence Code. The mapping is interpretive; the code implements the actual behavior. Runtime process flag remains unverified from the current host.
