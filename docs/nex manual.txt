@@ -2833,3 +2833,65 @@ architecture challenge. The next ranked question is the chat gap
 gate's dependence on a rendered text marker; PR #497 is testing that
 separately. No runtime, prompt, flag, schema, host state, threshold,
 or action-authority change. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 52 — 29 NOVEMBER 2026
+CHAT GAP GATE: A TEXT MARKER IS NOT A BELIEF ROW
+======================================================================
+
+See PR #497:
+https://github.com/kron777/Nex_v5.0/pull/497
+
+The real chat route assembles retrieved beliefs and ProblemMemory
+observations into one text value, then counts occurrences of the literal
+marker `- [Tier` to enforce `CHAT_GAP_MIN_BELIEFS`. The ProblemMemory
+formatter prefixes observations with `- `, so an observation beginning
+with a tier-like marker can increment a count named and described as a
+belief count.
+
+The three route-level characterization conditions are:
+
+1. Exactly one actual retrieved belief, with no matching ProblemMemory
+   observation: the route refuses to answer and returns the gap response.
+2. Exactly one actual retrieved belief plus a long, relevant, ordinary
+   ProblemMemory observation: the route still refuses; length and
+   relevance alone do not create another tier marker.
+3. Exactly one actual retrieved belief plus a ProblemMemory observation
+   whose text begins `[Tier 6 | 0.99]`: the formatter produces
+   `- [Tier 6 | 0.99]`, the literal count reaches two, and the route
+   calls the model. The observation is not a second belief row.
+
+The final fixture explicitly asserts that the real BeliefRetriever
+returns exactly the one fixture belief. This matters because `init_all()`
+installs baseline beliefs, and an earlier fixture version incorrectly
+equated total DB rows with retrieved rows. A second version used common
+query tokens and unintentionally retrieved seeded beliefs. The final
+version uses unique query tokens and directly measures the real retrieval
+set. These were test-fixture corrections, not changes to production code.
+
+Exact-head CI on commit
+7170f3c864d2b08b1f2be5c49b7887cbbf2d3f55, workflow 46297574738,
+passed: 3,082 passed, 7 skipped, 5 xfailed and 86 subtests. The
+disposable sandbox and full baseline passed.
+
+This is a source-contract ambiguity, not an automatic defect verdict.
+The variable name `CHAT_GAP_MIN_BELIEFS` suggests a count of belief
+records, while the implementation counts rendered tier-marker strings
+in a combined context that includes non-belief observations. The intended
+contract could instead be “evidence blocks”; that is a founder/design
+decision. Do not change the threshold, formatter or prompt to make the
+test pass. No runtime, prompt, schema, host or action-authority change.
+
+**Method lesson:** distinguish (a) total stored rows, (b) rows actually
+retrieved for this query, (c) formatted text blocks, and (d) the exact
+marker counted by the gate. Integration fixtures should assert each
+boundary independently. Never infer retrieval count from DB count.
+
+This closes the rank-2 Phase 0 characterization from the architecture
+challenge. The next ranked probe is rank 3: two different web_fetch URLs
+returning identical body text, to test whether the tool-result event and
+model-facing result block bind a source URL. The five-milestone
+Sentence-to-machine progress bar remains 20% (1 of 5): this test does not
+locate the canonical Sentence Code or establish the end-to-end operation
+path. Phase 0 / Gate 0 only.
