@@ -630,10 +630,10 @@ INDEX §107 and portable NEX manual supplement 33 contain the evidence.
 
 - `_sense_poll_loop()` reads up to 100 sense rows, runs A-F sequentially, advances its in-memory cursor after every call and persists the cursor every 50 rows or on orderly shutdown.
 - PR #486 adds a deterministic abrupt-exit fixture: 49 rows are processed through the real A-F pipeline/hook, then `SystemExit` simulates process loss before orderly save. Cursor remains 0; restart replays IDs 1–49, creating a second 49 F writes/callbacks; orderly shutdown saves cursor 49.
-- A second fixture lets B/D/E writes succeed, then fails the F event Writer after Bonsai attendance and Membrane accumulation have already happened. `run_pipeline()` catches the failure and returns 0; the post-F hook is never called. The sense-poll caller ignores the return, advances last_id and saves cursor 1. Restart does not retry the row or reapply partial effects. The test asserts B/D/E writes, the failed F write, Bonsai/Membrane mutation and absent hook callback.
+- A second fixture lets B/D/E writes succeed, then fails the F event Writer after Bonsai attendance and Membrane accumulation have already happened. The production `Writer.write()` is synchronous and commits each single statement separately, so the failed F statement does not roll back earlier B/D/E commits; the later cursor write is another transaction. `run_pipeline()` catches the failure and returns 0; the post-F hook is never called. The sense-poll caller ignores the return, advances last_id and saves cursor 1. Restart does not retry the row or reapply partial effects. The test asserts the exact B/D/E prefix, failed F write, Bonsai/Membrane mutation and absent hook callback.
 - Therefore delivery is mixed: abrupt interruption before checkpoint can replay already processed rows (nominally up to 49); caught row-level failures can be acknowledged and skipped. If cursor writes themselves fail repeatedly, `_save_cursor()` swallows the failure and the caller still resets its 50-row counter, so the 49-row bound is not guaranteed.
 - `pipeline_events` and callback payloads do not include the originating `sense_events.id`; replayed events lack a direct origin key, worsening the provenance gap in §105.
-- Latest test candidate head: `9a90afc471c983b4a06aea9a9bb75cea33c03553`; exact-head workflow is still running. Keep PR #486 draft.
+- Latest test candidate head: `2c8ce56b5216e3614d9b7aea614f4a3a4ab656c6`; exact-head workflow 46269357164 is running. Keep PR #486 draft.
 
 This is Phase 0 delivery/idempotency characterization, not a defect verdict. The intended delivery policy remains UNKNOWN. Do not add per-row acknowledgements, event IDs, deduplication, an outbox or cursor changes without authority. No runtime, schema, host or governance change. Gate 0 remains.
 
@@ -646,7 +646,7 @@ INDEX §108 and portable NEX manual supplement 34 contain the result.
 - PR #486 adds a deterministic loop-level fixture with 100 rows and a patched successful pipeline. Cursor writes at IDs 50 and 100 both fail; the worker processes all 100, then abrupt exit prevents final save. Durable cursor remains 0.
 - A reliable restart reprocesses IDs 1–100 and saves cursor100. This uses test Readers/Writers and a minimal pipeline, not production data.
 - Therefore the nominal 49-row replay window is conditional on checkpoint write success. Repeated failures can let in-memory progress diverge across multiple poll batches; the source enforces no fixed bound in that condition.
-- Latest test candidate head: `973806db973fe8f49d32b21bc8f07b552f7ff476`; exact-head CI is pending. Keep PR #486 draft.
+- Latest test candidate head: `2c8ce56b5216e3614d9b7aea614f4a3a4ab656c6`; exact-head workflow 46269357164 is running. Keep PR #486 draft.
 
 This is a checkpoint durability weakness in the current best-effort cursor contract, not authorization to implement retries/backoff, acknowledgements, transactions or cadence changes. Intended delivery semantics remain UNKNOWN. No runtime, schema, host or governance changes. Gate 0 remains.
 
