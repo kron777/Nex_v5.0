@@ -508,7 +508,7 @@ The one-pen census of 112 sites is a pre-merge snapshot at `a6d08405`; rerun `py
 
 PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Tests only; no runtime method, lock, feature flag, database, service or host state changed. The xfails are active defect detectors, not accepted behaviour.
 
-**Further candidate, not yet verified:** PR #467 (draft, head `784c896334b40c89ecb715e21b944c463d584ee5`) adds a deterministic `decay_pass()`-versus-`attend()` stale-write probe. Workflow `46230370327` is queued. Do not count this as a fourth reproduced race until exact-head CI passes and the test demonstrates the condition.
+**Further candidate, not yet verified:** PR #467 (draft, head `784c896334b40c89ecb715e21b944c463d584ee5`) adds a deterministic `decay_pass()`-versus-`attend()` stale-write probe. Workflow `46230370327` is in progress. Do not count this as a fourth reproduced race until exact-head CI passes and the test demonstrates the condition.
 
 **Adjacent unresolved questions:** the E-to-F interval can allow pruning after `step_E()` reads a node but before `step_F()` calls `attend()`; `step_F()` currently ignores the `None` return and still adds to Membrane/logs an F event. No deterministic reproduction or agreed event semantic (attempted vs successful attendance) is recorded. `DynamicState.status()` combines Bonsai snapshot fields with independently read Membrane/worker fields; readiness and Fountain prompt framing also make separate status calls. Whether consumers require a coherent transaction-like snapshot remains unresolved.
 
