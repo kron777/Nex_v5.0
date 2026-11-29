@@ -469,7 +469,7 @@ Research: `research/NEX_DOWNTIME_PROMPT_LIFECYCLE_FILTER_GAP_2026-11-29.md`.
 INDEX §93 and portable manual supplement 19 contain the source trace.
 
 - `record_boot()` inserts self_downtime as Tier 6, unlocked, with last_referenced_at NULL.
-- Tracked launcher enables NEX5_TIER_CLIMB=1; the hourly Stage-3 decay worker can move an unreferenced row Tier6→Tier7 after 30 days and Tier7→Tier8 after the further 48-hour idle window, across separate passes.
+- Tracked launcher enables NEX5_TIER_CLIMB=1; the hourly Stage-3 decay worker can move an unreferenced row Tier6→Tier7 after 30 days and then Tier7→Tier8 on a subsequent hourly pass: both cutoffs measure from the same unchanged created_at, so no new 48-hour clock starts at demotion.
 - Fountain's direct downtime prompt query filters only source and sorts by created_at. It ignores tier, paused, age and retirement status and does not update last_referenced_at. A Tier-8/paused record can persist into prompts while newest.
 - Intent is UNKNOWN because the source comment calls this a standing self-description across the gap.
 - Draft PR #483 characterizes this with real recorder, decay and prompt components in a temporary fixture; latest head `3cafcd2f7914b7b163b35f66dd55591b7edc7a83`, CI pending.
