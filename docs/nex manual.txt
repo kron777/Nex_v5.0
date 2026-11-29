@@ -1226,3 +1226,64 @@ Verify PR #481 exact-head CI; map actual readers of belief_activation;
 revalidate old-base PR #103 against current main; clarify whether
 resumption is intended to warm candidates, render prior thoughts, or
 both. Phase 0 / Gate 0 remains.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 18 — 29 NOVEMBER 2026
+RESUMPTION CREATED_AT REWRITE HAS CROSS-CONSUMER EFFECTS
+======================================================================
+
+See INDEX.md §92 and:
+research/NEX_RESTART_CREATED_AT_CROSS_CONSUMER_FANOUT_2026-11-29.md
+
+ResumptionSeeder rewrites beliefs.created_at for up to five selected IDs.
+This shared field is consumed by more than Fountain.
+
+1. DRIVE EMERGENCE
+   run.py constructs and starts the 600-second DriveEmergence worker.
+   Its candidate query selects up to 200 unpaused beliefs in a 14-day
+   created_at window; the repetition score counts members inside a 7-day
+   recency window. A promoted belief can enter the candidate pool or
+   increase the cluster recency score. DriveEmergence is passed into
+   Fountain, where its current topic is placed into the focus prompt.
+   The tracked launcher sets NEX5_DRIVE_CONTENT=1; the own-voice DF query
+   uses the latest 2,000 fountain_insight/synergized rows ordered by
+   created_at, so promoted rows can also change that corpus.
+
+2. STAGE-3 DECAY
+   The normal WorldModel factory starts an hourly decay loop. The decay
+   predicate uses COALESCE(last_referenced_at, created_at). Its own source
+   comment already acknowledges that resumption delays decay for up to
+   five promoted beliefs when last_referenced_at is NULL. This is a known
+   bounded caveat, not a newly proven defect. A populated last_referenced_at
+   makes this particular fallback independent of the resumption rewrite.
+
+3. DORMANCY
+   DiversityLoop scans every 60s; ClockRunner invokes another scanner on
+   its 20-fire fast cadence. The scanner selects the oldest 50 relevant
+   rows by created_at, uses last_referenced_at or created_at for silence,
+   and derives its threshold from the min/max created_at range for
+   fountain_insight/synergized. Resumption can change a row's fallback age,
+   its position in the oldest-50 batch, and the threshold inputs. Net effect
+   is not measured.
+
+4. INTEROCEPTION
+   The 30-second internal feed stores MAX(created_at) in its
+   last_created_at payload field. Resumption can change that sample.
+   SelfModel currently discards this field; no user-facing effect is
+   established by this edge.
+
+TEST CHARACTERIZATION
+Draft PR #482 adds a deterministic four-member/two-branch fixture:
+one member in the 7-day window gives repetition=0.25; moving a second
+member's created_at to now-1 gives repetition=0.50 while convergence stays
+0.50. That crosses the 0.30 threshold for this fixture only. It does not
+prove a live drive forms. CI pending.
+
+INTERPRETATION
+created_at now serves as birth time, restart recency, retrieval ordering,
+drive freshness, dormancy age and a sampled latest-created timestamp.
+This is cross-consumer coupling, not automatically a defect. Do not add
+a new timestamp column or change resumption policy without full fan-out
+audit, migration/recovery design and explicit authority. Phase 0/Gate 0
+remains.
