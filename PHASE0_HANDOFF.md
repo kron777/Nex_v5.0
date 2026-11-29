@@ -520,3 +520,17 @@ Research: `research/NEX_IDENTITY_BLOCK_LIFECYCLE_ELIGIBILITY_2026-11-29.md`.
 INDEX §98 and portable manual supplement 24 contain the source trace.
 
 With NEX5_IDENTITY_BLOCK=1, the floor selects source identity or self_location; extras select identity/identity_loop/self_location with affinity >=0.40. Neither query filters paused, Tier-8, retired erosion state or recency. This may be intentional for a standing identity floor; policy is UNKNOWN. Draft PR #485 characterizes paused/Tier-8/retired rows in the prompt builder. No fix selected.
+
+## Stage-2 E/F prune hand-off — 29 November 2026
+
+Research: `research/NEX_STAGE2_E_F_PRUNE_HANDOFF_2026-11-29.md`.
+INDEX §99 and portable NEX manual supplement 25 contain the trace.
+
+- The independently running consolidation worker enters its prune path only when the latest `internal.temporal` payload reports more than 300 seconds since the last user message.
+- A deterministic PR #486 fixture pauses the real A-F pipeline after Step E, runs the real quiet `consolidation_pass()` with a controlled 301-second input, then resumes Step F.
+- Current behavior: attendance returns `None`, but F is still counted, the stale branch ID is appended to the Membrane accumulator, an F INSERT is sent to the recording Writer, and the post-F callback is invoked.
+- The fixture invokes the real Stage-3 PipelineHooks implementation. A controlled synthetic belief and recording promoter show that source/branch overlap can trigger corroboration even without a successful Bonsai attendance result. These are test doubles, not a production DB update.
+- Exact-head CI for PR #486 head `10fc67c7630334c69782996b7be329c6053c5c7e` is pending. Do not claim test validation until that exact head completes.
+- F means processed/logged sensory event, not attendance success. Whether retaining the pruned branch ID as sensory provenance is intended remains UNKNOWN. Live overlap frequency remains UNKNOWN.
+
+Keep PR #486 draft. No runtime, schema, feature flag, worker topology, host state or cognition changes. Do not add locks, change Step F, introduce an attendance-success field or implement accumulator feedback until the contract is located/reviewed. Phase 0/Gate 0 remains; Phase 1 is not authorized.
