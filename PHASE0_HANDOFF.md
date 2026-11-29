@@ -582,3 +582,10 @@ No runtime changes, feature flags or tests were changed. Phase 0/Gate 0 remains 
 ## Post-snapshot correction — both vitarka/vicara launch gates (29 November 2026)
 
 `nex_keepalive.sh` sets `NEX5_WIDE_MODES=1` and `NEX5_ASSOC_RECALL=1`, enabling both focal-item recording and next-fire associative retrieval in the repository launch configuration. The MIND_MAP vitarka entry records 2,821 historical `[WIDE MODE] item=...` hits in the 15-Nov soak log; treat this as historical runtime evidence, not current host process state. INDEX §98 and wire trace §35 preserve this distinction. This remains a Fountain cross-fire continuity mechanism, not the user-facing Sentence Code or operation authority.
+
+
+## Post-snapshot correction — Genius consumer gates (29 November 2026)
+
+Consumer inventory and launch matrix are now explicitly separated. `NEX5_GOVERNOR_OFF=1` disables the Fountain adaptive reanimation governor in the current keepalive configuration; `NEX5_CONTINUITY_N` is unset/default 0, disabling the optional score-continuity block. `NEX5_GENIUS_PROMPT_OFF` is absent, so recent-striking prompt exemplars are enabled by code predicate; `NEX5_RUT_MIRROR_OFF` is absent, and the active Metacognition→SelfNarrative path is conditionally enabled; AffectState's worker starts from run.py and its Genius valence nudge is part of the 90-minute query. Therefore a completed V2 backfill can affect the last three, but not the governor or optional continuity block under this launch configuration. Current host process/backfill remains UNKNOWN. INDEX §99 and wire trace §36 record this correction; G-99 has been qualified accordingly.
+
+No flags changed. Phase 0/Gate 0 unchanged.
