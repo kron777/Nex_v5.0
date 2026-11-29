@@ -2355,3 +2355,43 @@ The previous broad phrase “SelfModel cache” must not be used as shorthand fo
 5. Do not change the cache, add locks, or route prompt injection through the cache on this source trace alone.
 
 **Boundaries:** source study and documentation only; no runtime code, tests, flags, database, host state, frozen specification, roadmap or Gate 0 boundary changed.
+
+---
+
+## 76. Current sentence-to-operation boundary refresh — NEX main and Sentience 5.5 source trace (29 November 2026)
+
+**NEX main source snapshot:** `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Separate Sentience source snapshot:** `kron777/Sentience_5.5` main at `1767acf1fdb321d046261eb3c3059084c85fc0c8`.  
+**Research artifact:** `research/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md`.
+
+### Current NEX edge
+
+The current `gui/server.py` chat route calls `ToolCaller.should_use_tool(prompt)` with the raw user sentence, then passes that same prompt to `build_tool_kwargs`, executes through `ToolRegistry`, and appends successful results to response context. `ToolCaller.should_use_tool(self, query)` has a one-argument interface. The earlier historical observation that the route passed an empty belief list is stale for this source snapshot; do not carry it forward as a current defect. The selector does not receive the assembled faculty blocks or `belief_text`, but this is a source-confirmed separation, not automatically an accidental missing wire.
+
+The existing path is narrow and real: `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` checks a Flask chat request for `calculate 15 * 37`, confirms `python_exec` was selected and verifies `Result: 555` in the captured voice request. The arithmetic implementation uses a bounded AST interpreter; it does not provide general sentence compilation or arbitrary Python execution.
+
+The current interface has a selected tool-name string, a plain kwargs dictionary and a `ToolResult` dataclass (`tool_name`, `input`, `output`, `success`, `error`). The result record is not a typed operation request. The inspected path has no general operation ID/schema version/preconditions/side-effect class/idempotency/approval/independent-verification contract.
+
+### Sentience 5.5 comparison
+
+A direct read of the separate `kron777/Sentience_5.5` tree distinguishes several prototype components; they are not a verified end-to-end sentence-to-execution path:
+
+- `Voice_Interaction_Node` queues raw command text and places it into a conversational LLM prompt. It does not emit a typed operation.
+- `Cognitive_Reasoning_Node` has an instruction placeholder and directive callback. The callback stores a directive in `latest_states`, but the inspected reasoning coroutine does not read that directive field or a raw sentence. It returns a tuple; its `perform_reasoning()` schedules the coroutine and discards the Future. In the inspected file, `current_decision` is initialized but not subsequently assigned, the reasoning table is created but no write is present, and the ROS publisher is assigned but not used to publish.
+- `Action_Execution_Node` accepts a generic dictionary but its `_perform_action()` is a random simulation placeholder, not actuator execution.
+- `Cognitive_Control_Node` is a separate dictionary-in/boolean-out sketch; the inspected source does not connect it to `Action_Execution_Node`.
+- `Integration_Node` accepts generic HTTP component posts and assembles a frame with `final_action`; the inspected calls do not connect it to the reasoning or action-execution components.
+
+These are separate design sketches in another repository, not the canonical NEX Sentence Code and not a bridge to transplant. Keep “Sentence Code” and “Sentience Code” as distinct terms until the user's intended existing artifact is positively located.
+
+### Interpretation boundary and disposition
+
+The thirteen NEX chat faculties are source-traced into response prompt assembly. The current ToolCaller independently receives the raw sentence. No inspected shared typed operation representation connects those faculty outputs to the ToolRegistry.
+
+This is a real boundary for the stated synthesis goal, but not a reason to promote Mind Aspects, faculty salience or Tibetan map position into action authority. Cognitive interpretation, operation representation, capability validation, approval, execution and verification must remain separate.
+
+The user has confirmed an existing Sentence Code should be reused. Its canonical NEX path/schema, producer and consumer remain **NOT YET LOCATED**, not proven absent. Tree path names and incomplete code-search results do not prove absence. Do not replace it with RDO objective intake, RDO Recursive Extrapolator, the Sentience 5.5 action dictionary, historical translation maps or the NEX `ToolResult` record.
+
+**Next bounded research:** keep locating the existing representation through source references and consumer contracts; map each faculty output against that actual schema once found; identify and test the first translation seam with an isolated fixture and negative control. No runtime change or test/CI claim was made by this research pass.
+
+**Boundaries:** no runtime code, flag, threshold, database, host state, frozen S-01–S-25/M1.8, Master Roadmap or Phase 0/Gate 0 authority changed.
