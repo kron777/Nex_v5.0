@@ -2744,7 +2744,7 @@ The restart path is connected to an actual downstream prompt surface:
 
 The prompt query has no age filter and does not mark the record consumed or acknowledged. The same most-recent downtime record is therefore re-injected on each later prompt build until a newer record supersedes it. The source comment describes continuity across a gap but does not specify whether this is intended as persistent standing context or only a first-post-restart reminder. Preserve the observed behavior; do not add a TTL or one-shot marker without a governing contract.
 
-**Characterization:** draft PR #480 builds two successive Fountain prompts after calling the real downtime recorder against temporary substrate files. It asserts that the exact record appears in both. Latest head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`; exact-head CI is pending. This is fixture-level prompt construction, not live model uptake or behavioural effect.
+**Characterization:** draft PR #480 builds two successive Fountain prompts after calling the real downtime recorder against temporary substrate files. It asserts that the exact record appears in both. Latest head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`; Exact-head workflow 46261098808 passed: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests; baseline gate and disposable sandbox probe passed. Mind Map check: 30 nodes, 0 unverified, 12 dark, 2 blocked. This is fixture-level prompt construction, not live model uptake or behavioural effect.
 
 **Disposition:** source path closed to model-facing request construction; semantic uptake and desired carry lifetime remain UNKNOWN.
 
