@@ -554,3 +554,10 @@ Two classifier candidates have now been explicitly separated from Sentence Code:
 The NEX_v5.0_research repository is a text-only protocol-decryption corpus. Its opcode taxonomy, SIMILE/TRANSLATE mapping and sentence skeletons are analytical findings, not executable typed operations. The user-specified Sentence Code remains to be located by tracing original references, source creation and consuming call sites; no replacement schema may be designed from these candidates.
 
 INDEX §93, wire trace §30 and locator §7 carry the evidence. No runtime change or experiment; Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot source addendum — tool provenance boundary and classifier census (29 November 2026)
+
+`problem_classify.py` is a live filter over stored open-problem records, not a current-user-sentence parser. The Stage-B web-fetch result already has source URL in `ToolResult.input`, but `build_tool_prompt()` drops it and injects returned page text without an explicit UNTRUSTED boundary. `tests/test_tool_prompt_trust.py` deliberately xfails on exactly these two omissions. D-06 records this as a source/test-characterized gap, not a demonstrated prompt-injection outcome. Existing HTTP/domain/redirect/size guardrails remain intact. INDEX §94 and wire trace §31 describe the boundary. No runtime change or experiment.
+
+The classifier candidate matrix still does not locate the canonical Sentence Code. Its exact source/schema/producer/first consumer remains NOT LOCATED, not absent.
