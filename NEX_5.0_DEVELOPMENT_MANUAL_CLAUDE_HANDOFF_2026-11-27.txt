@@ -3052,3 +3052,24 @@ DriveEmergence is a shared state source with multiple read contracts: semantic r
 The same drive topic can be rendered more than once in Fountain DRIFT and chat because independent consumers append it. This establishes source-level duplication opportunity, not measured model attention or harm. A future test should capture the fully assembled prompt for a winning-drive DRIFT fire and a chat turn, then count distinct drive-topic occurrences; keep wide-mode cases separate.
 
 **Evidence boundary:** current-main source inspection at `b0b1171dce7757daa20ce1f417de2530b789b6cc`; no actual feature flags, AppState wiring or host runtime values inspected. The source startup passes the shared object to these constructors, but host processes are unobserved. No code/test/runtime changes; Phase 0/Gate 0 unchanged.
+
+## 102. Surprise consumer eligibility matrix — same event, different meanings (29 November 2026)
+
+**Correction to §100 / G-106:** the empty-window score itself is not an implementation defect. `theory_x/PREDICTION_PROTOCOL.md` §5 explicitly requires `surprise=1.0` when the comparison set is empty, explaining that nothing happened where NEX expected activity. `tests/test_predictive_substrate.py` verifies score 1.0 and `big_surprise=1`. The unresolved question is how different consumers should represent and use that specified event.
+
+| Consumer | Eligibility rule | Effect of empty event |
+|---|---|---|
+| AffectState | `surprise_flag=1`, since the prior tick | Included; contributes to mean score × 0.2 arousal bump |
+| Global Workspace | score `>0.3` in last 60s; no flag check; empty excluded only if `NEX5_GW_SURPRISE_NONEMPTY=1` | Default path can frame it with an empty quote; test explicitly proves this |
+| Surprise-weighted crystallization | newest event in last 60s; no flag, content or prediction-type filter | Score 1.0 can set next T6 confidence to 0.92 |
+| `life.surprise_loop.surprise_tick()` | `surprise_flag=1` and both actual/predicted content non-empty | Empty event rejected; this loop was not found in `run.py` boot wiring |
+
+### Threshold divergence — G-107
+
+Prediction Protocol's binary surprise flag uses `_SURPRISE_THRESHOLD=0.5`. Global Workspace instead uses raw score `>0.3`, without checking `surprise_flag`; therefore an observed score such as 0.40 (flag=0) can still enter attention competition. The `NEX5_GW_SURPRISE_NONEMPTY=1` filter excludes NULL/near-1 empty windows but does not raise the score threshold to 0.5.
+
+`confidence_for_fire()` selects the latest `surprise_events` row, selects `surprise_flag` and `big_surprise` columns but ignores them, and continuously adds `0.22 * score` to base confidence. A non-flagged observed score of 0.40 therefore produces 0.788 rather than the stated routine baseline of 0.70. The empty 1.0 event produces 0.92. AffectState, by contrast, reads only flagged events; surprise-loop requires flagged + non-empty.
+
+**G-107 — OPEN / consumer-threshold contract question:** these differences may be intentional sensitivities, not a defect. They are not interchangeable semantics: candidate salience (>0.3), binary prediction surprise (>0.5), mood reaction (flag=1), continuous confidence weighting (any score), and promotion eligibility (flag+non-empty). No common threshold should be imposed by guesswork. Decide and document each consumer's intended population, and add matrix tests for scores 0.30, 0.40, 0.50, 0.51, empty 1.0 and valid high-surprise content. Preserve prediction_type distinctions where relevant.
+
+**Evidence boundary:** PREDICTION_PROTOCOL, source and focused tests inspected at current-main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`; tests not executed. No live surprises, host flags or loop state observed. No source, DB or runtime changes; Phase 0/Gate 0 unchanged.
