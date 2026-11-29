@@ -645,3 +645,52 @@ before claiming validation. No runtime code or tool policy changed.
 The duplicate PR #477 was closed after its extra role-separation and single-selector assertions were moved into the fuller PR #474 test. That probe uses the real ToolRegistry with only its web-fetch function replaced by a deterministic mock. It checks one selector call, one fetch call, one model request, and that hostile-looking external text appears in the user-role message but not the system message, before checking provenance and UNTRUSTED framing in the isolated result block.
 
 Earlier #474 head c35fcf1543566d4b4fcfe072a44e0b297d9e9150 passed exact-head workflow 46235017162: 3,079 passed, 7 skipped, 6 xfailed, 86 subtests. Augmented exact head cf3e31eb858f864ff2f6e442bebafd50d03f1af6 is under workflow 46254862894, still in progress when this was written. Do not transfer the earlier pass to the newer head. PR #474 remains open/draft; no runtime fix has been applied.
+
+======================================================================
+RESEARCH SUPPLEMENT 4 — 29 NOVEMBER 2026
+COGNITIVE CAUSAL PARTICIPATION
+======================================================================
+
+See INDEX.md §78 and:
+research/NEX_COGNITIVE_CAUSAL_PARTICIPATION_TRACE_2026-11-29.md
+
+Do not equate a cognitive component being defined, instantiated, registered,
+invoked, consumed or behaviourally effective. The evidence ladder is:
+
+defined -> instantiated -> registered/scheduled -> invoked -> output
+retained -> consumed -> conditionally eligible -> decision-relevant ->
+behaviourally observed -> replicated.
+
+Registration of a SentienceNode in theory_x/__init__.py is for process-level
+monitoring; the registry itself does not schedule tick()/decay(). Trace a
+direct route call or an actual scheduler before claiming invocation.
+
+Current api_chat examples:
+- FocalSet is directly updated from retrieved candidates. Its IDs feed
+  session WorkingMemory. A later prompt block can append active items only
+  for Conversational register and when the belief-count threshold is met.
+  Both blocks are in the same handler, so same-turn use is possible despite
+  the "cross-turn" label. The primary RAG belief set is not replaced.
+- ExecutiveControl is constructed/registered but current api_chat selects
+  explicit register or Philosophical; a source comment says the executive
+  select branch is only restored if reverting that change.
+- ConversationMemory is instantiated but its tick/state methods are not
+  used by the inspected chat route. Chat replay comes from a separate
+  _recent_dialogue path with its own admin/flag gate.
+
+These are route-source findings, not measured host frequency or model
+benefit. Do not reactivate, delete or rewire components from this evidence
+alone.
+
+Every wiring claim should include:
+SOURCE LEVEL: invoked / retained / consumed at <consumer>; conditions <...>.
+EFFECT LEVEL: unmeasured / controlled / observed / replicated.
+
+Study again when registration is confused with execution, route order
+contradicts labels such as "log-only"/"cross-turn", no consumer is found,
+or a prompt contribution is being described as behavioural influence.
+This is a study trigger, not an authorisation to change runtime.
+
+Next: continue mapping each Mind Aspect producer to its actual invocation,
+output field, prompt destination, conditions and consumers. No ablation,
+flag change or behavioural experiment under Phase 0/Gate 0.
