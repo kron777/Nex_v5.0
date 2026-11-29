@@ -2751,3 +2751,22 @@ The prompt query has no age filter and does not mark the record consumed or ackn
 **Next:** verify PR #480 exact-head CI. Clarify the intended lifetime before changing expiry/consumption behavior. A future behavioural probe must distinguish prompt presence from model use and beneficial effect.
 
 **Boundaries:** test-only characterization and documentation; no runtime, schema, flags, database, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §90 — The unclean-downtime mtime is a Fountain snapshot proxy, not a process heartbeat (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_UNCLEAN_DOWNTIME_SNAPSHOT_MTIME_LIMITATION_2026-11-29.md`.
+
+When no clean-shutdown marker is available, `downtime.record_boot()` uses `state_snapshot.json` mtime as the best-effort unclean-downtime start. That file is atomically replaced by `StateSnapshotWriter.write_snapshot()`, but its normal producer is the Fountain loop, not a process-wide heartbeat.
+
+The Fountain loop reaches the JSON write only after waiting its current interval, confirming DynamicState exists, passing the `fountain_enabled` mode gate, completing `generator.generate()` and the drive-probe opportunity, and not observing shutdown before the write. It calls the writer whether or not a thought was returned. A failed snapshot write retains the previous target file/mtime.
+
+Therefore the mtime records the **last successful restart-state snapshot written by an eligible Fountain loop pass**, not the actual process termination time. After an unclean exit, the calculated offline duration can include online time between the last successful snapshot and actual process death. If Fountain is disabled, repeatedly fails before the write or snapshot writing fails, this overhang can be longer; its magnitude is not measured or bounded by source alone. A valid clean-shutdown marker uses a separate timestamp and bypasses this approximation.
+
+**Disposition:** wording/measurement limitation, not a demonstrated incorrect host downtime record. Do not add a process heartbeat, alter Fountain cadence or change downtime beliefs without an approved contract and host evidence.
+
+**Next:** retain the current fallback but describe it as a snapshot-mtime proxy. A stronger liveness claim requires controlled host observation of both last successful snapshot time and actual shutdown boundary.
+
+**Boundaries:** source research only; no runtime, schema, flags, data, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
