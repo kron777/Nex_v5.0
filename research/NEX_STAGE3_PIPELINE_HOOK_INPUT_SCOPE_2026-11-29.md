@@ -108,3 +108,15 @@ At that same historical revision, the root SPECIFICATION says promotion is "phen
 Authority qualification is essential: current `INDEX.md` explicitly says not to substitute the older root `SPECIFICATION.md` for the current user-approved Master Roadmap or frozen S-01–S-25 register. The separate user-authored Development Proposal V2.1 and its approval record remain NOT LOCATED in the reviewed repository/library materials. Do not use this April document to reinterpret or amend the later frozen register, and do not reconstruct the missing proposal. The historic mismatch is preserved as provenance and a future governance-review question only.
 
 The current counter thresholds are therefore source truth about runtime, not proof of current approved intent. The correct disposition is UNKNOWN/authority dependency, not defect verdict and not a licence to replace counters with an event-flag model.
+
+## 10. Persisted corroboration history does not retain the contributing pathway or case identity
+
+The beliefs schema stores one integer `corroboration_count`, one `last_referenced_at` timestamp and a `promotion_log` JSON array. On a non-promoting corroboration call, `BeliefPromoter.corroborate()` updates only the counter and last-referenced timestamp. It does not append an event, store the caller/pathway, branch, source, sense-event ID, WorldConsolidator run ID or case identity.
+
+When a threshold is crossed, the promotion_log append contains only `event='corroboration'`, `from`, `to` and `ts`; it does not identify which calls or pathways accumulated the threshold. The corroboration edge is a relationship between peer beliefs, not an audit of each corroboration call. The Stage-2 pipeline event log can separately record B/D/E/F rows, but the promotion counter update has no foreign key/reference back to those rows, and WorldConsolidator calls do not originate in a sense-event row.
+
+The latest PR #486 in-memory SQLite fixture now asserts that three real Tier-7 promotions produce only the generic four-field promotion entry, with no source, branch, pathway, event ID or case key. This is source/schema and test-fixture evidence; no production history was read or changed.
+
+**Consequence:** after a promotion, the persisted belief state cannot explain whether its threshold was reached through distinct sensory events, multiple branches from one event, repeated scheduled processing of a stable cluster, or a mixture of both pathways. A live database census or logs may provide partial surrounding context, but the belief record itself does not preserve that attribution. This is an observability/provenance limitation, not yet a defect verdict: the approved contract may intentionally want a scalar accumulated corroboration signal.
+
+Do not add a provenance table, source fields, event IDs or schema changes without authority. The immediate Phase 0 task is to determine whether a current approved specification defines the intended unit of corroboration. If not located, record UNKNOWN and leave runtime behavior unchanged.
