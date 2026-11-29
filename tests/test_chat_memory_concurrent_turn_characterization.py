@@ -6,6 +6,7 @@ No production code is changed.
 """
 from __future__ import annotations
 
+import os
 import time
 
 from tests.test_chat_memory import _ChatMemBase
