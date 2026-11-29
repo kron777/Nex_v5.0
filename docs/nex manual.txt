@@ -2116,3 +2116,44 @@ This is a provenance-granularity question, not a defect verdict. The
 current approved meaning of corroboration remains UNKNOWN. Do not pass
 payload, change provenance, add item IDs, deduplicate, alter thresholds
 or change promoter policy without authority. Phase 0 / Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 38 — 29 NOVEMBER 2026
+TWO DISTINCT ITEMS FROM ONE FEED ENDPOINT: PAYLOAD NEGATIVE CONTROL
+======================================================================
+
+See INDEX.md §112 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §17
+
+The next falsifying probe has been added to the test-only PR #486
+characterization suite. It injects one Atom response containing two
+different articles from the same ArxivAI endpoint. The items have distinct
+GUIDs, links, titles, summaries and payloads, but share the same endpoint
+provenance. Both are inserted into an isolated in-memory sense_events table
+and then pass through real A-F and Stage-3 PipelineHooks.
+
+The fixture seeds two test-local beliefs:
+- a source/branch-only match ("arxiv export api query research");
+- a payload-only negative control containing article-specific words
+  ("quasar lattice photonic entanglement tactile locomotion").
+
+The expected result is two promoter calls for the source/branch-matching
+belief and zero for the payload-only control. This is designed to falsify
+the idea that PipelineHooks is comparing article content: the hook's
+current input contains provenance and branch ID, not payload. The existing
+single-article repeat-poll probe remains separate and continues to test
+provider re-poll duplication.
+
+The new characterization is committed on the PR #486 branch at
+2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c. It has not yet been validated by
+an exact-head workflow. Do not claim a test pass until CI for this exact
+head completes. No runtime source, production database, feed network,
+provenance, payload contract, threshold or promoter policy was changed.
+
+If the expected assertions pass, the result will support a narrower
+statement: for these controlled items, Stage-3 matching is determined by
+shared endpoint/branch metadata rather than item-specific article text.
+It will not establish whether that is intended, nor whether repeated
+observations should count as independent corroboration. The approved
+corroboration unit remains UNKNOWN. Phase 0 / Gate 0.
