@@ -251,8 +251,10 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
 
         prompt_blob = json.dumps(captured[-1])
         self.assertIn("inside-only belief alpha", prompt_blob)
-        if "outside-only focal memory alpha" in prompt_blob or \\
-                "outside-only focal memory beta" in prompt_blob:
+        if (
+            "outside-only focal memory alpha" in prompt_blob
+            or "outside-only focal memory beta" in prompt_blob
+        ):
             pytest.xfail(
                 "the process-global FocalSet path retrieves with side_filter=None "
                 "and WorkingMemory appends those candidates to the INSIDE route prompt"
