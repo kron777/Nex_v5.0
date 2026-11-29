@@ -686,3 +686,7 @@ The same unfiltered 90-minute `genius_tags` row query is used by `AffectState._c
 ### G-99 addendum — AffectState shares the backfill scoring clock
 
 Because AffectState uses `tagged_at >= now-5400`, the 14-day backfill rows stamped with current `ts_now` can also populate its nominal 90-minute Genius self-evaluation. With at least five tag rows and at least one eligible high-tier belief, historical fires may influence the Genius component of valence/mood, which `gui/server.py` injects into ordinary chat through AffectState.format_for_prompt(). No host row distribution or mood shift has been observed. G-99 therefore spans the 90m rut, 24h Fountain-striking prompt selector and 90m AffectState valence path.
+
+### G-98/G-99 test-coverage addendum — AffectState
+
+`tests/test_affect_state.py` has no Genius-tag valence coverage: it contains no `genius_tags`, `_GENIUS_VALENCE_WEIGHT` or `genius_nudge` test. The flagged-surprise tests use a mocked dynamic reader and prove generic flagged-row → arousal integration, but no actual_content=NULL production DB row is exercised there. run.py starts GeniusTagger thread before AffectState thread, but both perform immediate ticks and there is no join/barrier; initial backfill consumption by AffectState is a race, not a deterministic startup fact. Later 300s ticks can consume the rows after backfill. Characterize score/event timestamp, weights-version denominator and startup timing separately.
