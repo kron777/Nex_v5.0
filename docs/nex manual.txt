@@ -2221,3 +2221,26 @@ freshness. No runtime file, live process or signal path was inspected.
 Next bounded test: fake generator returning None plus a recording writer,
 and a failed-write return case. Test-only; no snapshot policy/lifecycle
 change. Phase 0 / Gate 0.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 41 — 29 NOVEMBER 2026
+FOUNTAIN SNAPSHOT WRITER: NO-THOUGHT TICK CHARACTERIZATION
+======================================================================
+
+See INDEX.md §115 and PR #487.
+
+A test-only probe has been added in PR #487 at commit
+b85d5f24e767c73d336f5389b578ba34f17b2805. It patches FountainGenerator
+with a deterministic fake whose generate() returns None, shortens the
+Fountain loop interval, and supplies a recording snapshot writer that
+returns False on every write. It expects two snapshot attempts, thereby
+characterizing both the no-thought tick call and the fact that the Fountain
+loop does not use the write_snapshot() boolean return to stop its worker.
+
+The test uses in-memory fakes; it does not call a real model, write a real
+snapshot file, touch production databases, or start host services. The PR
+is draft. Exact-head CI is not yet visible; no test pass is claimed. This
+is a characterization of current source behavior, not a recommendation to
+change snapshot cadence, retry policy, lifecycle or error handling. Phase 0
+/ Gate 0.
