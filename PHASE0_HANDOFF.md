@@ -586,3 +586,12 @@ INDEX §103 and portable manual supplement 29 contain the study.
 - Keep PR #486 draft pending exact-head CI. No cursor, watermark, deduplication, counter reset or activation changes selected.
 
 Together with §102, tracked keepalive launch requests armed WorldConsolidator mode; actual live process state remains UNKNOWN. This is a source/fixture evidence point, not a defect verdict or authority to change counter semantics. Phase 0/Gate 0 remains.
+
+## Historical promotion design/runtime divergence — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §9.
+INDEX §104 and portable NEX manual supplement 30 contain the source comparison.
+
+At the original Phase-4 implementation commit on 23 April 2026, root `SPECIFICATION.md` said promotion was phenomenon-triggered, not threshold-counter-based, while the same commit's initial `promotion.py` already stored `corroboration_count` and implemented 3/5/8/12/20 tier thresholds. The implementation commit message itself reports those thresholds. This was a contemporaneous divergence, not a recent regression.
+
+Current authority guidance says the older root `SPECIFICATION.md` is not the governing Master Roadmap or frozen S-01–S-25 register. The separate user-authored Development Proposal V2.1 and approval record remain NOT LOCATED. Do not reconstruct or infer them. Runtime counter behavior is established; whether it matches current approved intent remains UNKNOWN. No threshold/counter/event-flag change is authorized by this finding.
