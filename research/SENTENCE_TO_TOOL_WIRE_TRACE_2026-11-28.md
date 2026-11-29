@@ -338,3 +338,21 @@ This appears to conflict with the historical `theory_x/DOCTRINE.md` §5 row 3, w
 **Audit rule reinforced:** distinguish module construction, SentienceNode registration, per-request invocation, downstream output consumption and live-host behavioural evidence. These are separate evidence levels.
 
 **Disposition:** source/documentation reconciliation only. No ExecutiveControl wiring or register policy changed. No Membrane classifier change proposed pending a controlled characterization and authoritative intent confirmation.
+
+
+## 19. Cognitive-node lifecycle versus causal influence — cross-node audit (29 November 2026)
+
+**Snapshot:** current `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+The current Theory X registry (`theory_x/__init__.py`) validates the `SentienceNode` shape and stores process-lifetime nodes. It does not itself schedule lifecycle calls or route their outputs to consumers. A full call-path check in `gui/server.py` distinguishes four cases:
+
+- **FocalSet:** constructed and registered; its `update()` is called directly in `api_chat` after belief retrieval. The selected focal IDs feed WorkingMemory, but this block does not replace the full retrieved belief set with the focal subset. This is active measurement plus an indirect context path, not demonstrated general retrieval arbitration.
+- **WorkingMemory:** instantiated per session and directly updated from focal IDs. Its active contents are later appended to `belief_text` only for Conversational register and only when the belief-count gate is met. This is a real conditional prompt-consumption path, notwithstanding the nearby “log-only” label.
+- **ExecutiveControl:** instantiated and registered, but no `_executive.select()` call appears in current `gui/server.py`; its output is not the active chat register selection.
+- **ConversationMemory:** instantiated, but no `_conversation_memory.tick()` or `.state()` call appears in current `gui/server.py`. The route has a separate recent-dialogue mechanism; its relationship to this object remains to be reconciled.
+
+**Pattern:** definition → instantiation → registration/scheduling → invocation → output capture → downstream consumption → decision relevance → behavioural observation → replication. These are separate evidence states. Registry membership and unit-test conformance prove neither invocation nor causal influence. Logging proves observation, not consumption. Prompt injection proves a context path, not decision authority.
+
+**Next probe:** build a node-to-consumer matrix from actual call sites and tests, starting with these four. Determine whether ConversationMemory is unused, superseded or duplicated by comparing its data path with the route's recent-dialogue builder. Characterize WorkingMemory's exact conditional injection and resolve the “log-only” wording. Do not reactivate ExecutiveControl or change register policy without authority. Keep Mind Aspects interpretive and the Tibetan Mind Map descriptive; no cognitive component acquires operation approval or execution authority through registration.
+
+**Evidence:** current-main source/call-graph inspection only; no live-host logs, counterfactual response tests or behavioural frequency. No tests or runtime code changed. Phase 0/Gate 0 remains in force.
