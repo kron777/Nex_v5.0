@@ -22,7 +22,7 @@ The tracked `nex_keepalive.sh` launcher sets `NEX5_TIER_CLIMB=1`. The active Wor
 - Tier 6 uses the 30-day idle window when Tier Climb is ON;
 - Tier 7 uses the ordinary 48-hour idle window. Both cutoffs use the same `created_at` value; demotion does not reset the clock. Once the row exceeds 30 days, it already exceeds 48 hours, so a later hourly pass can move Tier 7 to Tier 8.
 
-If a `self_downtime` row remains unreferenced, it can move Tier 6 → Tier 7 after 30 days and then Tier 7 → Tier 8 on the next eligible hourly pass. The Tier-7 48-hour predicate still measures from the original `created_at`; it does not start a new 48-hour clock at demotion. This is conditional on no intervening reference/other lifecycle change; no live host row was inspected.
+If a `self_downtime` row remains unreferenced, it can move Tier 6 → Tier 7 after 30 days and then Tier 7 (the Stage-3 decay ceiling) on the next eligible hourly pass. The Tier-7 48-hour predicate still measures from the original `created_at`; it does not start a new 48-hour clock at demotion. This is conditional on no intervening reference/other lifecycle change; no live host row was inspected.
 
 ## 3. Fountain consumer is a direct source lookup
 
@@ -54,11 +54,11 @@ This is a separate consumer from the normal own-content candidate path and is no
 Draft PR #483 adds `test_tier8_paused_self_downtime_still_reaches_fountain_prompt`:
 1. Creates a temporary state snapshot file whose mtime is 40 days old.
 2. Calls the real `downtime.record_boot()` with controlled `now`, creating a Tier-6 source row with NULL `last_referenced_at`.
-3. Calls the real `BeliefPromoter.decay_pass()` twice with `NEX5_TIER_CLIMB=1`, moving the fixture row Tier 6 → Tier 7 → Tier 8.
+3. Calls the real `BeliefPromoter.decay_pass()` twice with `NEX5_TIER_CLIMB=1`, moving the fixture row Tier 6 → Tier 7.
 4. Marks the row paused in the temporary database.
 5. Builds a prompt with the real `FountainGenerator` and asserts the Tier-8 paused record is still included.
 
-Latest test head: `3cafcd2f7914b7b163b35f66dd55591b7edc7a83`; exact-head CI is pending. The test does not establish that any live host has actually injected a stale Tier-8 downtime row.
+Latest test head: `874de1564abb458e0491274b13eae6e329f8b73b`; exact-head CI is pending. The test does not establish that any live host has actually injected a stale Tier-8 downtime row.
 
 ## 5. Intent remains unresolved
 
