@@ -584,3 +584,25 @@ run.py starts the GeniusTagger thread before the AffectState thread. Both loops 
 `AffectState._compute_valence_delta()` uses `mood_on()` to add `AND source_kind IN ('authored','self','seeded')` to its tier>=5/confidence>0 belief polarity query. With flag OFF the sample includes all source kinds; with flag ON only authored/self/seeded. Separately `_background_tick()` checks the same flag and, if `mood_eligible()` is true, adds the capped expectation mood_nudge. Thus ON changes baseline sentiment sample immediately, before the gate.
 
 `expectMood_PREREGISTRATION.md` §3 says ON/OFF are behaviourally identical until first negative admitted valence opens the gate. That is not guaranteed if external high-tier beliefs differ in polarity from own-source beliefs. The own-only filter is present in Oct27 source snapshot; prereg was committed Nov7. `tests/test_affect_state.py` has no flag/source_kind/own_only test. G-108 OPEN; must settle whether the sample restriction is part of the treatment and revise study design/controls before any arming. No flag was set or pre-registration edited.
+
+## 24. Fountain tags and Genius-score feedback: producer/consumer correction (29 November 2026)
+
+Correction: the GeniusTagger's module/class docstrings and `run.py` call the scoring daemon log-only and say consumers do not exist. That is stale at system level. The daemon writes scores; Stage 6 consumes them.
+
+**Separate label/data streams:**
+
+- The GUI (`gui/static/app.js`) posts operator-selected `coin/maybe/non` to `/api/coincidence/tag`. The server writes `dynamic.db.fountain_events.tag` and updates existing `word_contexts.fountain_tag` rows together; it then best-effort captures `coincidence_context` and auto-scores open hypotheses. Capture/scoring errors are logged but do not undo the primary label write.
+- The decoder polls Fountain events by increasing ID, tokenizes non-empty thought text, and inserts one `word_contexts` row per distinct token with the event's current tag. The API's update of already-created word rows plus the decoder's copy-from-event handles tag-before-decode and decode-before-tag orderings.
+- The context snapshot is tag-time substrate metadata: aperture/branches, recent Fountain rows, surprises, daemon activity, belief-fire count, and latest identity/pattern/witness state. The prompt formatter later exposes only aperture, hot branch and `belief_delta_1h` alongside the thought.
+- `tag_retrieval` reads `fountain_events.tag`; it is guarded by `NEX_TAG_FEEDBACK_ON` (default 0). Summary: counts + up to 3 recent examples per tag. Query matching: whole prompt lowercased and used as a `LIKE '%...%'` substring, up to 4 recent rows. Not semantic retrieval; duplicates across summary and query match are possible but unmeasured.
+
+**Genius scoring:**
+
+- `genius_training` is the supervised binary training table (`striking` true/false), distinct from the operator's coin/maybe/non labels. The live tagger reads Fountain event content/hot branch and T6 belief context, scores five features, and writes versioned rows to `conversations.db.genius_tags`; it does not read the live `fountain_events.tag` label.
+- `run.py` starts the tagger loop at 60-second intervals (runtime success/weights availability not verified).
+- Consumer A: unless `NEX5_GENIUS_PROMPT_OFF=1`, the Fountain prompt builder can append up to two selected recent STRIKING thought excerpts. Candidate window 24h, exclude <5m, score-ranked, candidate cap 200, first-sentence 5-gram dedup at Jaccard 0.5 (top 10), optional topic/groove filters.
+- Consumer B: unless `NEX5_GOVERNOR_OFF=1`, Fountain context selection reads classes from 90 minutes. With >=4 rows and <=5% STRIKING, dormant-belief reanimation cadence changes 20→5 fires. The same branch may write a T6 `self_rut_notice` belief, once per two hours. The selected reanimated belief joins the context result used by the Fountain prompt.
+- Consumer C: `NEX5_CONTINUITY_N` default 0; when positive, appends high-score Fountain thought excerpts from IDs selected by score only (no class/age/version filter).
+- HUD endpoints expose score/class, which is presentation rather than cognitive influence.
+
+Source establishes actual prompt and context-selection edges, not model attention or measured behavioural effect. Tagger docs saying no consumers exist are stale. Existing tagger tests cover producer mechanics; reviewed adjacent Fountain tests have no direct consumer assertions. The table permits one row per event per weights version, while some consumer queries count/select rows without consistent version/event dedup. Investigate before declaring defect. `self_rut_notice` is not in generator `_OWN_CONTENT_SOURCES`; downstream consumption remains unknown. No source/runtime changes or experiments; Phase 0/Gate 0 unchanged.
