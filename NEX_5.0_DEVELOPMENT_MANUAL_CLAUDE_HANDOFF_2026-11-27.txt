@@ -2572,3 +2572,28 @@ A crucial boundary: `CoherenceGate.check()` catches evaluation exceptions and re
 The module exposes `enabled()` for `NEX5_COMMITMENTS=1`, but `scan()` does not invoke that helper. The inspected production entrypoints `run.py`, `gui/server.py`, `world_loop.py` and `expectations.py` contain no caller that runs `commitments.scan()`; the reconciler consumes rows already present. Tests call `scan()` directly on temporary stores. This is an unconnected lifecycle/guard-contract caveat, not evidence of a current live effect.
 
 **Locator consequence:** ThoughtPacket is internal thought ingress; commitments are NEX-authored obligation accounting. Neither is the user-confirmed Sentence Code or a typed machine operation. Do not reuse CoherenceGate ACCEPT as action approval. Canonical Sentence Code remains NOT LOCATED. No runtime, schema, tests, flags, database, action authority or host state changed; Phase 0 / Gate 0 remains.
+
+---
+
+## 83. Cross-repository near-matches: Eunoia, response intent and generated-thought opcodes are not the user Sentence Code (29 November 2026)
+
+**Source snapshots:** NEX v4 at `f5c4bac0ca12d1099993937926dbf4dee2ae83ea`; NEX v5 research corpus at `b9ca75d8076d09b9facd338fb7801932d986b3d3`.  
+**Research artifact:** `research/NEX_SENTENCE_CODE_CROSS_REPO_NEAR_MATCHES_2026-11-29.md`.
+
+### Candidate classification
+
+- **NEX v4 Eunoia:** a semantic bridge between human query language and NEX belief-graph retrieval/response vocabulary. Its EXPAND mode maps query concepts/keywords to belief topics and returns matching beliefs; COMPRESS and BRIDGE transform belief/response text. This is the closest historical input-side semantic translation candidate, but it does not emit a typed machine operation, capability request or execution plan. The checked v4 entrypoints (`nex_api.py`, `nex_response_protocol.py`, `run.py` and selected `nex/` modules) did not contain Eunoia imports/calls; this is bounded negative evidence, not a full-repository no-caller proof.
+- **NEX v4 NRP intent classifier:** `classify_intent()` returns response-purpose categories used inside `generate()` for response framing, retrieval and token budgets. It is not a machine-operation type.
+- **NEX v4 intent guard:** a separate regex classifier for unsupported action/capability requests, returning category/confidence and refusal wording. It does not parse typed arguments or issue executable requests. Active v4 API wiring was not established in this bounded check.
+- **NEX v4 response router:** `RouteInput` and `RouteDecision` are typed structures for response-tier choice, not an operation request.
+- **NEX v5 research corpus:** A5 extracts 238 sentence skeletons from generated Fountain insight text; opcode verification maps generated sentence patterns to proposed cognitive functions such as OBSERVE, INTROSPECT, HOLD_CONTRADICTION and UNRESOLVE. The ACTION decryption report says the eight sampled Fountain fires previously labelled ACTION were false positives under the later classifier. This is generated-thought grammar/opcode research, not a grammar for human executable requests.
+
+ThoughtPacket, Commitment records and Cent v1.3 IntentEncoder remain separately classified in §82 and the parallel locator. None of these near-matches establishes the canonical Sentence Code source path/schema/producer/consumer.
+
+### Disposition
+
+These are useful ancestors and adjacent representations, but they answer different questions: belief retrieval translation, response purpose, unsupported-capability refusal, response-tier routing, or classification of NEX-generated thought language. Do not stitch them together or promote one into the requested Sentence Code without the original owner-authored contract.
+
+The canonical user-confirmed Sentence Code remains **NOT YET LOCATED**, not proven absent. No source in this pass changes the frozen specification, roadmap or action authority.
+
+**Next bounded work:** keep tracing exact symbols and source pointers from the original Sentence Code owner document; once found, record schema/version, producer, serializer, consumers and tests before comparing it with ToolCaller. Do not invent a replacement. No runtime, tests, flags, host state or behaviour changed; Phase 0 / Gate 0 remains in force.
