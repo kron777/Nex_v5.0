@@ -195,3 +195,36 @@ Yet PipelineHooks and WorldConsolidator both call the same `BeliefPromoter.corro
 **Synthesis:** the runtime counter is a count of accepted corroboration updates, not demonstrably a count of independent external cases. The implementation can aggregate repeated observations, replay, branch fan-out and semantic reprocessing into one number. This is the strongest current source-level explanation of the gap between the old root SPECIFICATION language ("across many cases") and runtime counter mechanics; it does not settle current approved intent.
 
 **Disposition:** cross-layer evidence identity / provenance contract unresolved. Do not assume all repeats are invalid: a repeated observation over time may intentionally be new evidence, and distinct branches may intentionally add distinct aspects. Conversely, process replay and repeated stable-cluster evaluation may or may not qualify as new cases. The separate current authority documents must define that distinction; if absent, preserve UNKNOWN. No dedupe, event-ID plumbing, counter redesign, reset, new table, schema or threshold change is authorized by this finding.
+
+
+## 16. Active Stage-1 provenance census — source descriptors are shared across feed items
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Paths inspected: `theory_x/stage1_sense/__init__.py`, `scheduler.py`, `base.py`, `feeds/_helpers.py`, and every module under `theory_x/stage1_sense/feeds/`. No host process or database was inspected.
+
+### Boot-wired adapter inventory
+
+`build_scheduler()` constructs 28 adapters: four internal sensors, 15 primary external feeds, seven diversification feeds and two AGI/consciousness feeds. The 24 external adapters are imported and placed in the scheduler's adapter list. The feed directory contains 28 external adapter modules; four remain present but are deliberately not imported into the boot list: Reuters, AP News, PhilPapers and PapersWithCode. The source comments record their known DNS/Cloudflare/retired-site reasons. This is why counting files in the directory would overstate the active external adapter set.
+
+The `SenseScheduler` constructor starts its worker threads and calls `start_all()`, enabling external feeds on the normal construction path. This is source-level boot wiring, not proof that any particular host process is currently running or that every poll succeeds.
+
+### Provenance is adapter-level, not item-level
+
+All 24 boot-wired external adapter classes declare a class-level `provenance` descriptor. Some use one endpoint URL; multi-endpoint adapters construct a stable semicolon-joined descriptor from their configured URLs. The shared `parse_rss()` and `parse_json()` helpers receive `provenance` as an argument and copy that exact descriptor into each emitted `SenseEvent`. The individual RSS/Atom item link, title, summary, publication time, authors and tags are carried separately in `payload`. `Adapter.submit()` persists stream, payload, provenance and ingestion timestamp, with no per-item provenance substitution.
+
+### Consequence for Stage-3 matching
+
+The A-F pipeline's callback sets `sensation_source = provenance or stream`. `PipelineHooks` tokenizes only that source descriptor and the branch ID. It does not receive the payload, item link/GUID, title, publication timestamp or a separate stream field when provenance is present. Therefore, for a fixed adapter and branch, the hook's query-token set is identical across different items emitted by that adapter. It is source/branch metadata matching, not direct article-content matching.
+
+A concrete deterministic example from the active ArxivAI adapter:
+- provenance: `https://export.arxiv.org/api/query`;
+- branch: `ai_research`;
+- after the current tokenizer's minimum three-letter rule, the combined token set is `https, export, arxiv, org, api, query, research` (seven tokens; `ai` is too short);
+- belief text `arxiv export api query research` supplies five of those seven tokens, giving overlap `5/7 ≈ 0.714`, above the current 0.7 threshold.
+
+This is a source-derived calculation consistent with the controlled matching belief used by PR #486's feed fixture. The existing fixture repeats the same Atom item; it does not yet compare two *different* item payloads from the same adapter. The code path nevertheless establishes that such items present the same source/branch tokens to the hook. Whether that metadata-only matching is intended is UNKNOWN.
+
+### Next falsifying probe
+
+Add a separate test-only fixture after the current PR #486 exact-head run completes: submit two different Atom items (different GUID/link/title/summary) through the same active adapter, route both through real A-F and PipelineHooks, and use an isolated belief store. Include (a) a belief matching only the fixed provenance/branch tokens and (b) a negative-control belief matching only article-specific payload terms. Observe whether the first receives two real test-local promoter increments and the second receives none. Keep all Writers/Readers/SQLite state test-local. This would prove the content-independence of the match with two distinct items, not just infer it from the callback signature.
+
+**Disposition:** a provenance granularity / consumer-contract finding, not a defect verdict. Source-level boot wiring does not establish current host activity; a fixed token set does not establish that every belief will match; no live frequency or production promotion is claimed. Do not pass payload, change provenance, add item IDs, deduplicate, alter thresholds or change promoter policy without the current approved evidence contract. Phase 0 / Gate 0 remains; no runtime, schema, flags or host state changed.
