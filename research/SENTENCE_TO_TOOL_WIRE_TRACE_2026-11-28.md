@@ -174,7 +174,7 @@ This is a source-derived prompt-injection/provenance risk, not an exploit reprod
 
 ## 12. Current-main continuation — 29 November 2026
 
-**Evidence snapshot:** main at 52b93ddddf3e06e7701d291442f4e1992c07a862.
+**Evidence snapshot:** main at fa9cf508b21c48824fbf585ec9c77606caf2b743.
 
 ### Mind Aspect and Tibetan map status
 
@@ -201,3 +201,6 @@ The Stage-2 Membrane module docstring claims that flushed entries are synthesise
 step_F() ignores the return from tree.attend(), then appends to the accumulator and logs an F row. Its docstring defines the count as logged events, and the database schema has no attendance-success field. An F row is therefore not proof of successful Bonsai mutation. Whether retaining a sensation for a pruned branch is intentional remains unknown.
 
 The shared-state ownership and remediation-option study is recorded in research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md. No lock, feedback loop, event store, runtime worker or host configuration was changed.
+
+
+Mind-map metadata follow-up: PR #470 merged as fa9cf508b21c48824fbf585ec9c77606caf2b743; the source-kind legend now includes inferred and its policy test passes. Current map check still reports the two doctrine references VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt as missing from the repository tree and p13_finitude's UNBLOCK 2026-11-21 marker as past due. These remain NOT LOCATED / UNKNOWN and not authorization; no documents were reconstructed and no flag was rearmed.
