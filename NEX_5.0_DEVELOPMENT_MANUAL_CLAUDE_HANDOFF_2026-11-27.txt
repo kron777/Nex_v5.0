@@ -2958,3 +2958,15 @@ This is not evidence that the design note authorised the later consumer, and it 
 Development lesson: for any subsystem with a historical “does not yet” or “future consumer” statement, search current readers and prompt/action call sites before concluding the component is inert. Re-check this whenever new source consumers appear. The Genius case demonstrates why producer-only audits are insufficient: the tagger's own module docstring says log-only, while downstream Fountain, rut/narrative and HUD consumers now exist.
 
 No source or design document changed. No tests run. Phase 0/Gate 0 unchanged.
+
+## 97. Prompt-block manifest precedes final phrasing transformation (29 November 2026)
+
+`_build_prompt()` constructs `_prompt_text`, then calls `_prompt_block_manifest(_prompt_text)` and stores the result in `self._last_prompt_blocks`. It also emits the `belief_manifest_recorded` trace event. Only after both records are created does it check `NEX5_PHRASING_ROTATE == "1"` and replace `_prompt_text` using `_rotate_item_referent()`. The function returns the transformed prompt.
+
+The caller then supplies the returned prompt to `VoiceRequest` and separately emits the `fountain_voice_prompt_ready` trace event. Thus the model-facing prompt trace reflects the post-rotation prompt, while the durable `fountain_prompt_blocks` table is written later from `_last_prompt_blocks` captured pre-rotation.
+
+`fountain_prompt_blocks` records block ordinal/name (first line prefix), content hash, length and bounded prefix, not full prompt text. When phrase rotation changes a block, its stored hash/length/prefix can disagree with the prompt ultimately sent to the model. The discrepancy is conditional on `NEX5_PHRASING_ROTATE=1`; source comment marks it default OFF. The helper test `tests/test_phrasing_rotate.py` verifies rotation text behavior but not prompt-manifest correspondence; no manifest-specific test was found.
+
+**G-103 — OPEN / audit-manifest ordering mismatch:** move manifest capture after the final transformation or record distinct pre/post hashes with explicit labels, but only after the intended evidence contract is established. Do not change source before Gate 0. The prompt sent to the model is not altered by the manifest; this is an observability accuracy issue.
+
+**Evidence boundary:** source-level order verified in current-main `theory_x/stage6_fountain/generator.py`; test file inspected, not executed. No host flag state or actual manifest rows inspected. No code/runtime/flag changes. Phase 0/Gate 0 unchanged.
