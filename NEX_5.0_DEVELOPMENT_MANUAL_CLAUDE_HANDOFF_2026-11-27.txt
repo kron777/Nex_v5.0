@@ -3396,3 +3396,12 @@ PR #459's separate exact-head test 46186063413 passed (3,078 passed, 7 skipped, 
 The single-digit date-shaped probe is also bounded: "what is 2/11/2026?" is selected as division by the current one-digit selector, while the initially assumed multi-digit form "what is 29/11/2026?" is not selected. This is a syntactic/semantic ambiguity observation, not a policy change.
 
 See manual Supplement 57 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); Sentence Code remains NOT LOCATED. No runtime or authority change.
+
+
+## §134 — Two different sentence transformations: user arithmetic vs NEX commitments (29 November 2026)
+
+PR #500 adds a real scanner characterization to the existing commitments suite: the same time-bound "I will reflect on the threshold problem by tomorrow" sentence is ignored when authored by a user, but stored as a typed commitment when authored by NEX. The test exercises the real commitments.scan() over isolated temporary stores. Its exact-head CI is pending in workflow 46303048229; no pass is claimed yet.
+
+Source shows SelfPredictionLoop invokes commitments.scan() under NEX5_COMMITMENTS; run.py starts the loop under NEX5_SELF_PRED; the tracked launcher sets both plus NEX5_RECONCILER and NEX5_COMMITMENT_VALENCE. The scanner parses Fountain and role='nex' messages. User/admin text can only release a named counterparty commitment through narrow phrases; it is not parsed as an obligation. The parser derives an explicit deadline and a typed think/speak/uncheckable discharge, freezes the record, and the reconciler later evaluates positive evidence. Commitment rows do not write to belief confidence; _learn() skips them.
+
+This is distinct from arithmetic ToolCaller: user sentence → bounded capability argument → immediate execution, versus NEX-authored sentence → typed obligation → later independent verification. The first is not a typed general operation object; the second is not a user command compiler. Do not conflate these paths or invent a common schema. See manual Supplement 57 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); canonical Sentence Code remains NOT LOCATED.
