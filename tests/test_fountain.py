@@ -290,6 +290,74 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIn("Beliefs held: 5", prompt)
 
 
+    def test_restart_resumption_paused_own_belief_candidate_and_render_gate(self):
+        from substrate import db_paths
+        from theory_x.memory.resumption import ResumptionSeeder
+        from theory_x.stage6_fountain.generator import FountainGenerator
+
+        content = "RESUMPTION_PAUSED_OWN_MEMORY_CONTINUITY_SENTINEL_20261129"
+        belief_id = self.writers["beliefs"].write(
+            "INSERT INTO beliefs "
+            "(content, tier, confidence, created_at, source, branch_id, locked, paused, erosion_stage) "
+            "VALUES (?, 6, 0.8, ?, 'fountain_insight', 'systems', 0, 1, 'external')",
+            (content, int(time.time()) - 3600),
+        )
+        snapshot_path = Path(self.tmp) / "state_snapshot.json"
+        snapshot_path.write_text(json.dumps({
+            "snapshot_ts": time.time(),
+            "recent_belief_ids": [belief_id],
+            "pending_probes": [],
+        }))
+
+        paths = db_paths()
+        seeder = ResumptionSeeder(
+            str(paths["beliefs"]), str(paths["probes"]), str(snapshot_path),
+            beliefs_writer=self.writers["beliefs"],
+            probes_writer=self.writers["probes"],
+        )
+        resumed = seeder.run()
+        self.assertTrue(resumed["executed"])
+        self.assertEqual(resumed["promoted_count"], 1)
+
+        row = self.readers["beliefs"].read_one(
+            "SELECT created_at, paused FROM beliefs WHERE id = ?", (belief_id,)
+        )
+        self.assertEqual(row["paused"], 1)
+        self.assertGreater(row["created_at"], int(time.time()) - 5)
+
+        gen = FountainGenerator(
+            sense_writer=self.writers["sense"],
+            dynamic_writer=self.writers["dynamic"],
+            voice_client=_mock_voice_client(),
+            dynamic_reader=self.readers["dynamic"],
+            beliefs_reader=self.readers["beliefs"],
+            beliefs_writer=self.writers["beliefs"],
+        )
+        controls = {
+            "NEX5_GLOBAL_WORKSPACE": "0",
+            "NEX5_ASSOC_RECALL": "0",
+            "NEX5_EDGE_WEIGHTED_FOUNTAIN": "0",
+            "NEX5_GOVERNOR_OFF": "1",
+            "NEX5_HOT_OBSERVER": "0",
+            "NEX5_RETRIEVAL_TEETH": "0",
+        }
+        with mock.patch.dict(os.environ, {**controls, "NEX5_OWN_CONTENT_RENDER": "0"}):
+            candidates = gen._retrieve_context_beliefs(own_n=7, seed_n=0)
+            self.assertIn(belief_id, [r["id"] for r in candidates])
+            prompt_off, _ = gen._build_prompt(
+                _mock_dynamic_state(hot_branch="systems").status(), 1, {"6": 1}
+            )
+            self.assertNotIn(content, prompt_off)
+
+        # The candidate can be rendered as text only when the separate,
+        # default-OFF own-content presentation gate is explicitly enabled.
+        with mock.patch.dict(os.environ, {**controls, "NEX5_OWN_CONTENT_RENDER": "1"}):
+            prompt_on, _ = gen._build_prompt(
+                _mock_dynamic_state(hot_branch="systems").status(), 1, {"6": 1}
+            )
+            self.assertIn(content, prompt_on)
+
+
 # ---- FountainState ------------------------------------------------------------
 
 class TestFountainState(unittest.TestCase):
