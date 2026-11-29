@@ -1979,3 +1979,55 @@ the approved intent. Do not add GUID/URL dedupe, content hashing, schema
 constraints or poll watermarks without the governing contract.
 This is distinct from cursor replay and WorldConsolidator repeat passes.
 Phase 0 / Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 36 — 29 NOVEMBER 2026
+FIVE DIFFERENT REPEAT CLASSES SHARE ONE CORROBORATION COUNTER
+======================================================================
+
+See INDEX.md §110 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §15
+
+The source/fixture studies now distinguish five repeat classes:
+
+1. Provider repeat: the same RSS/Atom item reappears in a later scheduled
+   poll and is inserted as a new sense_events row with a new ID.
+2. Cursor replay: the same persisted sense_events row is processed again
+   after interruption before durable cursor checkpoint.
+3. Failed-checkpoint expansion: repeated cursor-write failures let
+   in-memory progress advance across multiple 50-row intervals while the
+   durable cursor remains unchanged.
+4. Branch fan-out: one A-F input row triggers multiple Stage-3 callbacks
+   for different qualifying branch IDs.
+5. Scheduled cluster repeat: WorldConsolidator selects unchanged Tier-7
+   belief records in later 30-minute passes and corroborates them again
+   without new sense rows entering the cluster.
+
+These have different meanings: same external item observed again, same
+stored row replayed, one row routed across branches, or existing semantic
+beliefs reprocessed. They are not automatically equivalent to distinct
+new external cases.
+
+PipelineHooks and WorldConsolidator both call
+BeliefPromoter.corroborate(belief_id). That method receives only a belief
+ID. The stored belief record has a scalar corroboration_count, a
+last_referenced_at timestamp and a generic promotion log entry. It does
+not attribute increments to a pathway, source row, article, branch,
+consolidation pass or case. Stage-3 callback omits source-row ID, payload
+and timestamp; pipeline_events has no foreign key to sense_events.id.
+
+Synthesis: runtime corroboration_count counts accepted corroboration
+updates, not demonstrably independent external cases. The same scalar can
+aggregate new observations, duplicate polling, process replay, branch
+fan-out and repeated semantic processing.
+
+This does not prove that all repeats are undesirable. A later observation
+of the same item may intentionally count as new evidence; distinct
+branches may represent different aspects. Conversely, replay and
+unchanged-cluster reprocessing may not count as independent cases.
+The intended policy remains UNKNOWN until the current approved
+specification defines the unit of corroboration.
+
+Do not infer deduplication or count-everything policy. Do not add event IDs,
+counter redesign, source-attribution tables, schema, resets or thresholds
+without authority. Phase 0 / Gate 0.
