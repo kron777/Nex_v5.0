@@ -34,6 +34,7 @@ _ATOM = """<?xml version="1.0" encoding="utf-8"?>
 class MemoryWriter:
     def __init__(self):
         self.conn = sqlite3.connect(":memory:")
+        self.conn.row_factory = sqlite3.Row
         self.conn.execute(
             """
             CREATE TABLE sense_events (
