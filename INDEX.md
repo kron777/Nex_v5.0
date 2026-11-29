@@ -2721,7 +2721,7 @@ Both helper methods catch their own failures and return zero. The outer `run()` 
 
 ### Evidence and disposition
 
-PR #479 adds two test-only fixtures: one injected beliefs-writer failure with successful probe reissue, and one statement-count versus rowcount comparison. Exact-head CI is pending. These tests characterize behavior; they do not select a fix or decide whether replay should be best-effort, at-most-once or retryable.
+PR #479 adds two test-only fixtures: one injected beliefs-writer failure with successful probe reissue, and one statement-count versus rowcount comparison. Exact-head workflow 46260664203 passed: 3,081 passed, 7 skipped, 5 xfailed, 86 subtests; baseline gate and disposable sandbox probe passed. Mind Map: 30 nodes, 0 unverified, 12 dark, 2 blocked; only the established warnings remained. These tests characterize behavior; they do not select a fix or decide whether replay should be best-effort, at-most-once or retryable.
 
 **Next:** verify PR #479 exact-head CI; keep the downtime-before-seeder order; determine the intended replay contract before considering a progress/idempotency design; clarify whether `probes_reissued` means attempted statements or rows changed. No runtime remediation is selected.
 
