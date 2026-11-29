@@ -3089,3 +3089,22 @@ The same tracked `nex_keepalive.sh` launch command sets both `NEX5_WORLD_CONSOLI
 WorldConsolidator itself selects Tier-7 records only; PipelineHooks is the path that can supply corroboration to the extra Tier-6 pool. Thus the tracked launch requests sensory metadata corroboration, Tier-7 semantic-cluster corroboration, and an extended Tier-6 opportunity window together. All feed the same `corroboration_count` through the same promoter.
 
 This is affirmative tracked-launch configuration evidence, not proof of current live process environment, candidate selection or completed promotions. It further reinforces the need to define the corroboration unit and source attribution. Do not change flags, candidate pools, thresholds or decay windows without the current approved contract. No runtime, schema, host, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §107 — Sense-poll cursor replays before checkpoint but skips caught pipeline failures (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §12.
+
+`_sense_poll_loop()` loads `last_sense_id` from dynamic.db, reads up to 100 sense rows, runs the A-F pipeline sequentially and saves the cursor every 50 rows (plus on orderly shutdown). Pipeline event writes and cursor writes are separate operations; there is no per-row transaction/acknowledgement coupling.
+
+Draft PR #486 adds two deterministic probes using the real A-F pipeline:
+- **Abrupt exit before checkpoint:** 49 rows are processed through real A-F/hook, then `SystemExit` is raised before the orderly shutdown save. Cursor remains at 0. Restart reprocesses IDs 1–49, producing a second 49 F writes and hook callbacks; an orderly second exit saves cursor 49. The fixture uses test Readers/Writers but real tree, Membrane and pipeline.
+- **Caught pipeline failure:** inject a Writer error into the real pipeline's first event write. `run_pipeline()` catches the exception and returns 0, but `_sense_poll_loop()` ignores that result and still advances `last_id`; shutdown saves cursor 1. Restart queries `id > 1` and does not retry the failed row.
+
+**Delivery implication:** replay-before-checkpoint can repeat already processed rows (normally up to 49 since the last successful checkpoint); a caught row-level error can instead be skipped/acknowledged. If cursor writes themselves fail, `_save_cursor()` swallows the error while the caller resets its 50-row counter, so the 49-row replay bound is not guaranteed under repeated checkpoint-write failures.
+
+The dynamic `pipeline_events` schema does not store the originating `sense_events.id`, and the post-F callback also lacks a source-event ID. Replayed rows therefore create new F rows/callbacks without a direct source-row key. Combined with §105, the scalar corroboration counter cannot explain whether a repeated increment came from a distinct case or replay of a prior case.
+
+**Disposition:** mixed delivery/idempotency contract, not yet a defect verdict. Actual host failure/replay frequency and intended delivery guarantee remain UNKNOWN. Do not add row acknowledgements, event IDs, deduplication, an outbox or change cursor cadence without the current approved contract. No runtime, schema, flags, host, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
