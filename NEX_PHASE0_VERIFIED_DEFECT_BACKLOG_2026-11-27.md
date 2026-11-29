@@ -602,3 +602,15 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Provenance note:** momentum is a singleton id=1 row without fountain_event_id. When influence tracing is enabled its write-delta can reference the pending output candidate, but the durable row itself lacks a direct committed-event key.
 
 **Disposition:** OPEN characterization. Add a deterministic fixture around the post-capture/pre-event stop seam and decide whether momentum is provisional staging or committed continuity state. Do not alter order/schema until the intended commit contract is approved. Phase 0/Gate 0 unchanged.
+
+### G-102 — HOT observer dedicated retrieval slot is selected/activated but not directly rendered by its claimed prompt seam (OPEN / source-comment contract mismatch)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs and _build_prompt; theory_x/stage_tom/self_narrative.py::_recent_hot and build_narrative; theory_x/stage_tom/hot_observer.py::observe.
+
+**Observed:** dedicated retrieval selects one hot_observer belief from a 72-hour pool and appends it to context_beliefs. The caller bumps activation and records retrieval diagnostic history for all returned beliefs. The selected HOT row is not in _OWN_CONTENT_SOURCES or _SEED_SOURCES, and no separate HOT renderer or retrieval_manifest append exists for that row. Optional own-content rendering excludes it too. Hence that dedicated retrieval result is not textually injected through the same path.
+
+**Separate actual prompt route:** when NEX5_SELF_NARRATIVE=1, stage_tom.self_narrative._recent_hot() reads the latest source=hot_observer belief with tier<8 and build_narrative() renders it into the Fountain prompt, provided substantive fires exist. This is a separate lookup/selection, not rendering of the dedicated retrieved row.
+
+**Mismatch:** the dedicated retrieval comment says HOT meta-beliefs reach the prompt. Source shows activation/usage for the retrieved candidate, while text injection happens separately through optional SelfNarrative. This may reflect intended split, or stale comments; authority is UNKNOWN. Tests inspected do not explicitly assert the dedicated HOT row's prompt text inclusion/non-inclusion.
+
+**Disposition:** OPEN characterization/contract question. Define whether the dedicated slot is activation-only or should be a textual prompt slot; then align comments, manifest and tests. No behavior fix or flag change; Phase 0/Gate 0 unchanged.
