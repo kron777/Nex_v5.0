@@ -3224,3 +3224,22 @@ The checked-in score artifacts show why the evidence map must distinguish featur
 - The checked-in default reports 97.1% training accuracy on its 103 training examples. This is in-sample fit evidence, not independent holdout performance. The score design explicitly targets the operator's recognition of striking moments, not a universal or objective measure of “genius”. Do not turn its class labels into claims about intrinsic thought quality.
 
 **Interpretation:** the deployed/default artefact's effective score is a weighted combination of F1, F2, F4 and F5; F3/T6 promotion is present in the feature vector but contributes nothing under the checked-in weights. This matters when describing the causal inputs to the downstream prompt/governor consumers. Runtime selected weights, NEX5_DATA_DIR and NEX5_SCORE_F2_V2 remain unknown. No weight, flag, code or runtime changes; no tests run. Phase 0/Gate 0 unchanged.
+
+
+## 91. AffectState is a separate Genius-score consumer (29 November 2026)
+
+The previous Genius map now needs a fifth consumer category beyond the Fountain prompt selector/governor, optional continuity layer, and chat rut mirror: AffectState reads the same score rows and turns them into a persistent valence input.
+
+- `run.py` constructs AffectState with the conversations Writer/Reader and starts its 300-second background loop. The loop performs an immediate `_background_tick()` before waiting for its first interval; this is separate from the chat route's direct `format_for_prompt()` read.
+- `AffectState._compute_valence_delta()` reads all `genius_tags` rows with `tagged_at >= now - 5400`. If at least five rows exist, it calculates the STRIKING fraction across those rows, maps the fraction around a 0.20 baseline into [-1,1], and blends `0.30 * genius_nudge` with confidence-weighted polarity from the top 20 tier-5+ beliefs. The result is clamped to [-1,1].
+- This query has no class-version selection or distinct fountain-event grouping. It therefore shares G-98's multi-version denominator issue and G-99's backfill scoring-time/event-time issue. A single fire may count more than once after a weight-version backfill; historical events stamped with recent scoring time may enter the current 90-minute mood window.
+- The resulting AffectState row is persisted. `gui/server.py::api_chat` later calls `state.affect_state.format_for_prompt()`, which reads that row and appends the mood label and valence to `belief_text`. The score-to-affect path therefore reaches ordinary chat context through a persisted intermediate.
+- `run.py` starts GeniusTagger before AffectState, but both worker threads perform their initial tick asynchronously and there is no join/barrier. Do not claim that AffectState's first tick necessarily sees the whole GeniusTagger backfill. Later 300-second ticks can read rows after they have been written.
+- `NEX5_EXPECT_MOOD` changes the belief-polarity base population (`source_kind IN ('authored','self','seeded')` when on), independently of the Genius nudge. The existing G-108 pre-registration/measurement concern is separate and must not be collapsed into this Genius lineage question.
+- `tests/test_affect_state.py` covers the generic valence math and prompt formatter but contains no Genius-specific fixture/assertion for `genius_tags`, `_GENIUS_VALENCE_WEIGHT` or `genius_nudge`. It does not prove or characterize score-row contribution, multi-version handling, backfill timing or the chat route's assembled affect block.
+
+Updated consumer classification: Genius scores can (1) select recent striking exemplars for Fountain generation, (2) alter dormant-belief reanimation cadence and write a tier-6 rut belief, (3) optionally supply score-ranked continuity exemplars, (4) create a topic-matched SelfNarrative rut note on chat, and (5) nudge persistent AffectState valence that is subsequently included in chat. The HUD remains a presentation reader. These are source-connected routes; host trigger frequency and model-level effects remain UNKNOWN.
+
+Backlog cross-reference: D-04 (stale system-level “log-only” description), G-98 (multi-version denominator), G-99 (backfill timestamp semantics and downstream consumers), G-109 (rut-mirror OFF bypass), and G-108 (separate EXPECT_MOOD measurement-design issue). Do not duplicate the open items or silently reinterpret them.
+
+No production code, weights, feature flags or tests changed; no runtime/DB inspection was performed. Phase 0/Gate 0 unchanged.
