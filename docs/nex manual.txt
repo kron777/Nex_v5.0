@@ -2503,3 +2503,44 @@ PR #488 remains draft/test-only and its exact-head workflow
 passed. G-97 remains OPEN / source-confirmed. No runtime fix selected.
 Next: locate the intended Phase-40 history interface contract before
 choosing which side owns the correction. Phase 0 / Gate 0 only.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 46 — 29 NOVEMBER 2026
+SELFMINDVIEW: DOCUMENTED INTENT AND WHY THE TEST GAP ESCAPED
+======================================================================
+
+See INDEX.md §121 and the aspect-history consumer contract audit.
+
+The tracked theory_x/THEORY_OF_SELF_PROTOCOL.md describes
+aspect_history() as a time-series of an aspect's numerical metrics.
+Its schema also defines current_themes_json as an attention-aspect JSON
+column, and its future-work section names attention narrowing as a
+Metacognition use case. It does not explicitly say whether the
+historical attention consumer may read that JSON field. This is design
+documentation, not Founder Sign-Off or Frozen V2.1 authority. It narrows
+the documentary ambiguity but does not settle the controlling contract.
+
+The existing tests show why the mismatch escaped:
+- tests/test_self_mind_view.py tests aspect_history("beliefs") and
+  aspect_history("uncertainty"), but has no attention projection test.
+- tests/test_metacognition_drift.py tests attention_groove with a
+  MagicMock SelfMindView returning hand-built rows containing
+  current_themes_json. That validates the detector algorithm for the
+  expected input shape but bypasses the real SQL projection.
+- PR #488 supplies the missing real-reader characterization using
+  persisted temporary snapshot rows.
+
+The failure was between two individually plausible test boundaries:
+the snapshot writer stores the field, and the detector's isolated test
+supplies it. Neither test crossed the real reader. The reader silently
+omits the field, and the consumer's empty-list default hides the gap.
+
+**Method lesson:** where a consumer depends on a reader projection,
+test the producer → persisted representation → real reader → consumer
+chain at least once. A producer test plus a consumer test using a mock
+does not prove the wire between them. Be especially alert when defaults
+turn missing data into valid-looking empty values.
+
+No runtime change, schema change, threshold change or remediation
+selection. G-97 remains OPEN / source-confirmed. Phase 0 / Gate 0 only.
