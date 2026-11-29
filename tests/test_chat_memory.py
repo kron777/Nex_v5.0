@@ -268,5 +268,170 @@ class TestWorkingMemoryMembraneBoundary(_ChatMemBase):
         self.assertFalse(outside_is_in_prompt)
 
 
+class TestFocalSetRequestInterleaving(_ChatMemBase):
+    def test_concurrent_requests_can_read_the_other_requests_focal_ids(self):
+        """Characterize the non-atomic next_tick/update/get_focal_ids route seam."""
+        import threading
+        import time
+        import pytest
+        from unittest.mock import patch
+        import gui.server as gui_server
+        from theory_x.focal_set import FocalSet
+        from theory_x.working_memory import WorkingMemory
+
+        self._build(lambda url, payload: {
+            "choices": [{"message": {"content": "fresh reply"}}]
+        })
+
+        inside = [
+            {"id": 9001, "content": "inside primary alpha", "tier": 5,
+             "source": "precipitated_from_dynamic"},
+            {"id": 9002, "content": "inside primary beta", "tier": 5,
+             "source": "precipitated_from_sense"},
+        ]
+        candidate_a = {
+            "id": "A", "content": "request A focal candidate", "tier": 5,
+            "source": "precipitated_from_dynamic",
+        }
+        candidate_b = {
+            "id": "B", "content": "request B focal candidate", "tier": 5,
+            "source": "precipitated_from_dynamic",
+        }
+
+        class Retriever:
+            def retrieve(self, query, branch_hints=None, limit=10,
+                         side_filter=None):
+                if side_filter == "INSIDE":
+                    return list(inside)
+                return [candidate_a if query == "request A" else candidate_b]
+
+        class Harmonizer:
+            def tick(self):
+                return {"active_paradox": 0}
+
+            def format_for_prompt(self):
+                return ""
+
+        class WorldModel:
+            def __init__(self):
+                self.retriever = Retriever()
+                self.harmonizer = Harmonizer()
+
+            def get_disturbance(self):
+                return None
+
+        class InsideMembrane:
+            behavioural = None
+
+            def route(self, query, belief_retriever, dynamic_state=None,
+                      trace=None):
+                rows = belief_retriever.retrieve(
+                    query=query, branch_hints=["systems"], limit=5,
+                    side_filter="INSIDE",
+                )
+                return {
+                    "side": "INSIDE",
+                    "belief_text": "\\n".join(
+                        f"- [Tier {row['tier']}] {row['content']}" for row in rows
+                    ),
+                    "register_hint": "philosophical",
+                    "self_model_snap": None,
+                }
+
+        self.state.world_model = WorldModel()
+        self.state.membrane = InsideMembrane()
+
+        session_a = "FOCAL-INTERLEAVE-A"
+        session_b = "FOCAL-INTERLEAVE-B"
+        for session_id in (session_a, session_b):
+            self.writers["conversations"].write(
+                "INSERT INTO sessions (id, started_at, admin) VALUES (?, ?, 0)",
+                (session_id, time.time()),
+            )
+
+        client_a = self.app.test_client()
+        client_b = self.app.test_client()
+        with client_a.session_transaction() as sess:
+            sess["chat_session_id"] = session_a
+        with client_b.session_transaction() as sess:
+            sess["chat_session_id"] = session_b
+
+        a_updated = threading.Event()
+        b_updated = threading.Event()
+
+        class InterleavingFocalSet(FocalSet):
+            def update(self, candidates, current_tick):
+                event = super().update(candidates, current_tick)
+                if "A" in candidates:
+                    a_updated.set()
+                    # If a future route-level transaction lock is introduced,
+                    # let A continue after the bounded wait; B then runs after A.
+                    b_updated.wait(timeout=5.0)
+                elif "B" in candidates:
+                    a_updated.wait(timeout=5.0)
+                    b_updated.set()
+                return event
+
+        focal = InterleavingFocalSet(
+            K=1,
+            min_hold_ticks=0,
+            salience_fn=lambda belief_id, data, tick: 1.0,
+        )
+        wm_a = WorkingMemory()
+        wm_b = WorkingMemory()
+        responses = {}
+        errors = []
+
+        def post(client, session_id, prompt):
+            try:
+                responses[session_id] = client.post(
+                    "/api/chat",
+                    json={"prompt": prompt, "register": "Conversational"},
+                )
+            except Exception as exc:
+                errors.append((session_id, repr(exc)))
+
+        with patch.object(gui_server, "_focal_set", focal):
+            with patch.object(gui_server, "_working_memory_by_session", {
+                session_a: wm_a,
+                session_b: wm_b,
+            }):
+                with patch.dict(os.environ, {"NEX5_TRACE_OVERLAY": "0"}):
+                    thread_a = threading.Thread(
+                        target=post, args=(client_a, session_a, "request A")
+                    )
+                    thread_b = threading.Thread(
+                        target=post, args=(client_b, session_b, "request B")
+                    )
+                    thread_a.start()
+                    self.assertTrue(
+                        a_updated.wait(timeout=10.0),
+                        "request A did not reach the FocalSet update seam",
+                    )
+                    thread_b.start()
+                    thread_a.join(timeout=15.0)
+                    thread_b.join(timeout=15.0)
+
+        self.assertFalse(thread_a.is_alive(), "request A did not finish")
+        self.assertFalse(thread_b.is_alive(), "request B did not finish")
+        self.assertEqual(errors, [])
+        self.assertEqual(responses[session_a].status_code, 200)
+        self.assertEqual(responses[session_b].status_code, 200)
+
+        active_a = [item["content"] for item in wm_a.get_active()]
+        active_b = [item["content"] for item in wm_b.get_active()]
+        self.assertIn(
+            "request B focal candidate",
+            active_b,
+            "positive control: request B must consume its own selected candidate",
+        )
+        if "request A focal candidate" not in active_a:
+            pytest.xfail(
+                "request A updated the shared FocalSet, request B replaced its "
+                "focal IDs, then request A read request B's selection"
+            )
+        self.assertIn("request A focal candidate", active_a)
+
+
 if __name__ == "__main__":
     unittest.main()
