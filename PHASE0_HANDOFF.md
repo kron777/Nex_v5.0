@@ -539,3 +539,6 @@ The existing arithmetic route is a narrow verified terminal capability, not a ge
 `decryption/classifier.py` is an analysis classifier only. `decryption/README.md` says this package does not drive the live fire loop; `probe_runner.py` classifies a Fountain output after the live probe has generated it. The classifier emits eight regex-derived template strings and a broad register bucket, not an operation object. Current-main `run.py`, `gui/server.py`, Stage6 generator and ToolCaller do not import or call it. The sister `NEX_v5.0_research` repository is a text-only decipherment corpus, not an executable Sentence Code implementation. INDEX §93, wire trace §30 and the locator §7 record this evidence.
 
 This candidate is ruled out as the canonical runtime Sentence Code, but the user's statement that Sentence Code exists remains the search constraint. Canonical path/schema/producer/consumer remain NOT LOCATED, not absent. No runtime change or experiment. Phase 0/Gate 0 unchanged.
+
+
+Additional candidate check: live Stage-4 Membrane classifier is also not Sentence Code. It returns only INSIDE/OUTSIDE to select retrieval side. This active query-interpretation route is distinct from decryption's post-probe output classifier and the raw-prompt Stage-B capability selector. None forms the missing structured operation join.
