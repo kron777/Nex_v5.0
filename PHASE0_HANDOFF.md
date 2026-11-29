@@ -443,3 +443,11 @@ GENIUS_SCORE_v2.md §7 still describes the tagger as signal-only and Fountain pr
 ### Prompt-block manifest ordering — G-103 (29 November 2026)
 
 `_build_prompt()` captures `_last_prompt_blocks` and the belief-manifest trace before applying the optional `NEX5_PHRASING_ROTATE=1` text change. It returns the transformed prompt, which the caller sends to the model and later records in `fountain_voice_prompt_ready`. The persisted `fountain_prompt_blocks` hash/length/prefix can therefore represent pre-rotation text while model input is post-rotation. This affects audit fidelity only; the manifest does not alter generation. Existing phrase-rotation tests cover the pure helper, not manifest correspondence. G-103 OPEN; settle desired evidence contract before a fix. No tests/code run/changed; Phase 0/Gate 0 unchanged.
+
+### Retired belief → HOT retrieval/use count → DriveEmergence — G-104 (29 November 2026)
+
+Fountain own-content query filters tier<8, but its dedicated HOT query does not. HOT observer creates tier3/confidence0.6/paused0 with source=hot_observer and a branch_id. Harmonizer retirement changes tier=8, locked=0, paused=0 and prefixes content while retaining source/branch/confidence. So a recently retired HOT record can still be selected by the 72h HOT query; every selected result has use_count incremented.
+
+DriveEmergence's 14d candidate query filters confidence>=0.15 and paused=0 but no tier/source. Its design spec mirrors that broader domain. Its repetition score uses use_count and 7d created_at fraction; qualifying clusters require ≥4, embedding similarity, rep/convergence thresholds and ≥2 branches. run.py starts it immediately then every 600s and passes it to VoiceEngine; drive topic enters chat prompt, and drive_alignment contributes 0.10 to VoiceEngine score on use_substrate. Thus retired beliefs can conditionally shape drive/chat retrieval. No live event proved.
+
+Fountain docstring claims DriveEmergence bounds tier≤5/6/7, but code/spec do not. G-104 OPEN scope contract, not automatic defect. Tests use mock candidates without tier and do not assert SQL domain. Resolve intended DriveEmergence retired-tier scope before adding a filter. No changes; Phase 0/Gate 0 unchanged.
