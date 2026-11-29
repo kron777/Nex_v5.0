@@ -23,6 +23,10 @@ right or wrong. What they establish:
    setting), the faculty selection event lists all 13 block kinds as
    selected even when every block text is empty. The trace cannot say which
    Mind Aspects actually contributed text to the prompt.
+4. Two distinct web_fetch URLs returning the same body produce identical
+   model-facing tool-result blocks and identical tool-event metadata. The
+   original user-message rows still differ, but the tool result has no
+   explicit source-URL binding.
 
 Not established: model uptake, behavioural effect, live host flags or the
 intended evidence contract. No runtime code is changed.
