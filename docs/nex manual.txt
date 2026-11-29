@@ -2678,9 +2678,14 @@ The distinction between test levels is important:
   the wrapper/consumer interaction.
 - A helper that manually constructs the promoter like the factory does
   is still not a test of the factory itself.
-- A real factory test validates object distribution and construction,
-  but if that factory starts workers, the test must also control their
-  lifecycle and prove they have stopped before it exits.
+- NEX already has real `build_world_model()` tests in
+  `tests/test_world_model.py`, including a GUI-endpoint factory fixture
+  and a partial-thread-start rollback test. Those fixtures use raw
+  Writers, however; they do not test the production composition in which
+  `TaggingBeliefWriter` is passed through that factory.
+- A factory test validates object distribution and construction, but if
+  that factory starts workers, the test must also control their lifecycle
+  and prove they have stopped before it exits.
 - None of these repository tests proves the deployed host runs the same
   revision or that a behaviour occurred there.
 
