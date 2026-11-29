@@ -32,7 +32,7 @@
    - It is persisted only as the tool's *name* on the reply row, and only when it succeeded. A failed attempt stores NULL, the same as no tool.
    - The opt-in M0.5 trace links sentence row → operation → reply row, but records no operation identity, arguments or result, and lists silent Mind Aspect blocks as "selected". (SRC + new TEST, 4 tests)
 
-4. **Verified outcomes reach later interpretation through exactly one implemented path:** expectation learning → belief confidence → retrieval ranking and prompt. Commitment verdicts stop at the ledger. The Apramada aspect, which guards "held commitments", reads a different source under the same name. (SRC)
+4. **Verified outcomes reach later interpretation through exactly one implemented path:** expectation learning → belief confidence → retrieval ranking and prompt. Commitment verdicts are adjudicated and can be recorded as affect signals (`event_valence`, `affect_nudges`), but they are not learned into belief confidence, and no enabled interpretation consumer has been identified. The Apramada aspect, which guards "held commitments", reads a different source under the same name. (SRC)
 
 ---
 
@@ -139,7 +139,14 @@ The manual's §2 already says a repeated defect suggests a shared invariant. Thi
 3. Corroboration → tier promotion → retrieval eligibility (`tier <= 6`). This counts updates, not cases (C2).
 
 **Open at the last step:**
-- **Commitments.** Verdicts terminate in `expectations`, `event_valence` and `affect_nudges`. `_learn` skips them by design ("HARD NEVER", `expectations.py:594-595`). Mood reads nudges only under `NEX5_EXPECT_MOOD`, which the tracked launcher does not set. No prompt or interpretation reader of commitment outcomes exists in `gui/`, `theory_x/stage6_fountain/` or `run.py`.
+- **Commitments.** Verdicts are adjudicated and recorded as affect signals.
+  - Every resolution writes `event_valence`; a nonzero valence also writes `affect_nudges` (`expectations.py:466-484`).
+  - Commitment valence is admitted under `NEX5_COMMITMENT_VALENCE=1`, which the tracked launcher sets. So this path is live under the launcher configuration, not dead code.
+  - Belief confidence never moves for a commitment: `_learn` returns 0 for `producer == 'commitments'` by design ("HARD NEVER", `expectations.py:594-595`).
+  - `AffectState` reads the nudge through `mood_nudge()` only under `NEX5_EXPECT_MOOD=1`. The tracked launcher does not set that flag (it sets `NEX5_MOOD`, a different one); the live host value is UNKNOWN.
+  - No prompt or per-turn interpretation reader of commitment verdicts was found in `gui/`, `theory_x/stage6_fountain/` or `run.py`.
+
+  Precise conclusion: commitment outcomes are adjudicated and can be recorded as affect signals, but they are not learned into belief confidence and no enabled interpretation consumer has been identified. This sentence was amended after founder review on #491.
 - **Tools.** Never verified.
 
 **A name collision hides the most natural aspect consumer.** The Apramada faculty (`theory_x/stage_affect/apramada.py:1-20, 56-80`) exists to flag when a reply is "about to DROP a held commitment". Its "held commitments" are the momentum thread and open problems. It never reads the `commitments` ledger, which records NEX's explicit "I will … by T" statements and their deadlines. Two subsystems use the same word for different things, and the aspect most concerned with commitments never sees the ones she actually stated.
@@ -168,7 +175,7 @@ Apramada reading open, near-deadline ledger commitments would be a non-gating in
 |---|---|---|
 | 6 | Mostly **side by side**. Real couplings are same-turn function reads: compass ← amoha and affliction detectors; virya ← `upekkha.equanimity_read`; prasrabdhi ← virya helpers; upekkha and affect_carry ← `compassion.distress_salience`. No aspect consumes another's persisted output on the chat path. Integration is prompt co-presence. | SRC (import census) |
 | 7 | **Safe locus:** conditioning an aspect's *own* interpretive output on another's read value. This already exists: upekkha suppresses its own cue when care is warranted. That changes what an aspect says, not whether anything may act. The clearest unbuilt instance is Apramada reading the commitments ledger (C3). **Unsafe:** any reading used as an eligibility input to tool selection, execution or another aspect's admission. Record such conditioning as a trace edge (`conditioned_on`), never as a gate. | SRC + design boundary (manual §4) |
-| 8 | See C3. **Implemented:** expectation learning → belief confidence → retrieval and prompt; quality synthesis → attention; corroboration → tier. **Proposed or open:** commitment outcomes → interpretation; tool verification; mood (flag off). | SRC |
+| 8 | See C3. **Implemented:** expectation learning → belief confidence → retrieval and prompt; quality synthesis → attention; corroboration → tier. **Partial:** commitment outcome → `event_valence`/`affect_nudges` (launcher-armed), but no interpretation consumer, and the mood reader is behind `NEX5_EXPECT_MOOD`, which the launcher does not set. **Open:** tool verification. | SRC |
 | 9 | Data-driven relationship detectors exist: Harmonizer and Synergizer `belief_edges`, NovelAssociation, WorldConsolidator clusters, Metacognition groove and drift, predictive surprise. They reach interpretation through spreading activation, which labels neighbours `TENSION/BRIDGE/SUPPORT/REFINE` in the prompt (`retrieval.py:247-307`, `60-75`). They are inspectable (edge tables) and testable with deterministic embedding seams (PR #486 pattern). `_epistemic_temperature` is computed and attached to every retrieved belief but not rendered on the chat path. | SRC |
 | 10 | **Conceptual only.** `MIND_MAP.yaml` declares 12 property→role constraints, one hard dependency (`p9→p8`) and one undetermined pair. There are no faculty→faculty runtime edges. Runtime couplings such as compass→detectors appear only as free-text node notes (G-95/#366). Map placement carries no causal authority, and the validator plus `tests/test_mind_map_policy.py` enforce that. | SRC |
 
@@ -186,7 +193,7 @@ Apramada reading open, near-deadline ledger commitments would be a non-gating in
 | Q | Answer |
 |---|---|
 | 15 | **Not yet studied:** *fan-out parsing* (one sentence, about twenty independent readers, one structured hand-off) and the *claim-verification architecture* (Expectations ledger) as the template for the sentence/code goal. Also unstudied: the epistemic-status boundary at the prompt. |
-| 16 | **Most likely hidden mismatch:** commitment outcome → interpretation. The machinery is complete and launcher-armed, yet its verdicts have no interpretation consumer, and the Apramada aspect that guards "held commitments" reads a different source under the same name (C3). Runner-up: trace `selected_order` versus actual contribution (now pinned by a test). |
+| 16 | **Most likely hidden mismatch:** commitment outcome → interpretation. The machinery is complete and launcher-armed, and its verdicts reach affect records, yet no enabled interpretation consumer has been identified; and the Apramada aspect that guards "held commitments" reads a different source under the same name (C3). Runner-up: trace `selected_order` versus actual contribution (now pinned by a test). |
 | 17 | **Strongest hypothesis H1:** "NEX has no representation of the meaning of the current human sentence; synthesis is deferred to the LLM." Already partially falsified: membrane `side`/`register_hint` is one structured hand-off. The falsifier for the rest: find any consumer that receives another component's reading of the current sentence as structured input. The census in §1 found none; the new tests pin the operation and aspect-record half. |
 | 18 | Method improvements (§6 M4–M9): a census tool per invariant (threads, as in #475; identity; raw-text readers; flag readers, which found no armed-but-unread flags); whole-tree symbol search plus mocked-call test search before writing "no caller"; INDEX self-consistency checks; separate finding-ID ranges for concurrent AIs. |
 | 19 | See §6. |
@@ -199,7 +206,7 @@ Apramada reading open, near-deadline ledger commitments would be a non-gating in
 |---|---|---|---|
 | H1 | The opt-in trace can link sentence row → operation → reply row, but records no operation identity, arguments or result, and cannot tell silent from contributing aspects. | `tests/test_chat_turn_lineage_characterization.py`: 4 tests on the real `/api/chat` with isolated DBs, the real ToolRegistry and a deterministic model. Mutation-checked: adding an argument digest, filtering empty blocks, or storing failed tool names each turns its test red. | **TEST** (4 passed locally); CI pending |
 | H2 | Identity erasure (C2) is one invariant. | Identity census: for each hand-off function, list the identifiers in its signature and payload. Predicts origin identity is absent at ≥7 of 10 hand-offs. Falsified if most hand-offs already carry an origin key. | proposed (census, no runtime) |
-| H3 | Commitment verdicts never reach interpretation. | A fixture with a `nex` message "I will think about entropy by tomorrow" → `scan()` → advance the clock past the deadline with no qualifying thought → `reconcile()` → `breached`. Then build the next chat voice prompt and Fountain prompt and assert no commitment-outcome text. Positive control: an owned-belief violation lowers confidence and changes `retrieve()` order. | proposed (test-only) |
+| H3 | Commitment verdicts reach affect records but no interpretation consumer. | A fixture with a `nex` message "I will think about entropy by tomorrow" → `scan()` → advance the clock past the deadline with no qualifying thought → `reconcile()` → `breached`. Then build the next chat voice prompt and Fountain prompt and assert no commitment-outcome text. Positive control: an owned-belief violation lowers confidence and changes `retrieve()` order. | proposed (test-only) |
 | H4 | The interpreter cannot see epistemic status. | Seed one authored, one received and one probe-pending belief with equal tier and confidence; assert the rendered belief block is identical in form for all three. Falsified if any source kind or verification marker appears. | proposed (test-only) |
 
 ---
@@ -232,7 +239,7 @@ These are proposals; manual edits belong to the founder's branch.
   - single guarded adjudicator;
   - release authority trigger.
 
-  Require studying it before proposing any operation contract. State that it parses NEX-authored sentences only.
+  Require studying it before proposing any operation contract. State that it parses NEX-authored sentences only. Describe its outcome path precisely: verdicts are recorded as `event_valence`/`affect_nudges` (launcher-armed via `NEX5_COMMITMENT_VALENCE`); they are never learned into belief confidence; mood reads them only under `NEX5_EXPECT_MOOD`; and no enabled interpretation consumer has been identified.
 - **M4 — §5 CAUSAL TRACING, add "Fan-out parsing check":** for any human-input path, enumerate every reader of the raw text, and mark which ones consume another component's interpretation as structured data.
 - **M5 — §7 TESTING, add "Silent-contributor check":** an observability record that lists a component as selected must be tested with all-empty input, to show whether it distinguishes contribution from presence.
 - **M6 — §2 EVIDENCE IDENTITY CHECK, add "Identity census":** one table across all hand-offs (C2) before proposing any local identity fix.
@@ -260,6 +267,26 @@ These are proposals; manual edits belong to the founder's branch.
 4. Decide whether commitment outcomes and epistemic status should reach the interpreter. That would be a Phase 1 behavioural question.
 
 ---
+
+## Sentence Code locator — historical and design candidates
+
+These were reported in founder review on #491 (comment 7258227183). They come from the sister repositories `kron777/Nex_v5.0_research` and `kron777/Sentience_5.5`, which are outside this session's repository scope and were **not independently verified here**. None is the canonical Sentence Code; its owner-authored pointer remains NOT LOCATED.
+
+| Candidate | What it is | Why it is not the Sentence Code |
+|---|---|---|
+| `Nex_v5.0_research/A5_sentence_skeletons.txt` | 238 output sentence skeletons with function words stripped. | Describes NEX's *generated* fires, not human input. Already noted in manual Supplement 9. |
+| `Nex_v5.0_research/nex5_opcode_verification.txt` | Five inferred template→opcode mappings, e.g. SENSE_OBS→OBSERVE 100/100, DIALECTICAL→HOLD_CONTRADICTION 19/19, QUESTION→UNRESOLVE 14/16. | Corpus/context correlations, not a parser. |
+| `Nex_v5.0_research/Phase2_SYNTHESIS.txt` | Output-side parent opcodes and 22+ sub-opcodes, including LIMITATION_NEGATION, CANONICAL_DECLARATION, IDENTITY_ELABORATION, DEFLECTION_REDIRECT, COMMITMENT_SINGULAR. | Output taxonomy; no human-sentence → operation compiler. |
+| `Nex_v5.0_research` README rule | "Decrypt completely before modifying. No engineering on NEX runtime until the protocol is mapped in NEX-native grammar." | A research-governance statement. It is consistent with this report's "what not to build", but it is not Founder Sign-Off or Frozen V2.1 authority unless confirmed. |
+| `Sentience_5.5/NEX_REVIEW.md` §7 | Human faculties (attention, memory, judgement, uncertainty, restraint, corrigibility) mapped to proposed machine-code forms. | A conceptual capability mapping, not a sentence grammar. |
+
+**Crosswalk observation (inference, not verified).** The output-side family COMMITMENT_SINGULAR names the same sentence class that `commitments.parse()` compiles at runtime: NEX's first-person "I will … by T". If that correspondence holds, `commitments.py` is, in effect, the one implemented compiler from an output opcode family to a typed, verifiable record. That makes it the most concrete bridge between the research grammar and runtime machine code.
+
+Confirming this needs:
+- the research file's exact definition of COMMITMENT_SINGULAR;
+- a comparison of its examples against `commitments._COMMIT` (`commitments.py:99-101`).
+
+Do not merge the two vocabularies, rename anything, or treat the opcode list as a schema on this observation alone.
 
 ## Continuity with the concurrent investigation
 
