@@ -2340,7 +2340,7 @@ not the attention projection. Existing Metacognition tests do not
 directly test this Phase-40 attention-groove consumer against the real
 reader. Draft test-only PR #488 now characterizes the real-reader
 omission and demonstrates that the detector can fire when its required
-field is supplied. Exact-head CI is pending; no pass is claimed.
+field is supplied. Latest head `5d545085603f6607a5e2b33bce25803ca683e879`, exact-head workflow `46274342458`: **3,080 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. PR remains draft and test-only.
 
 **Development-method lesson:** trace producer → persisted field →
 projection API → actual consumer. A field can be correctly written and
@@ -2358,50 +2358,80 @@ descriptive only.
 
 ======================================================================
 RESEARCH SUPPLEMENT 44 — 29 NOVEMBER 2026
-PROBLEMMEMORY IS LEXICAL CONTEXT RETRIEVAL, NOT SENTENCE CODE
+PROBLEMMEMORY: SHARED OPEN-PROBLEM LEDGER, NOT SENTENCE CODE
 ======================================================================
 
-The chat route has another human-sentence path that must be kept distinct
-from both SelfMindView and ToolCaller.
+The chat route has a human-sentence path that must be kept distinct
+from both SelfMindView and ToolCaller. ProblemMemory is a shared,
+persistent open-problem ledger; its chat-facing matcher is only one
+of several consumers.
+
+CHAT MATCHING
+-------------
 
 `gui/server.py` calls `state.problem_memory.find_matching(prompt)`.
-`ProblemMemory.find_matching()` tokenizes the raw sentence, strips
-punctuation/stopwords, and returns open problems whose title plus
-description share at least two content words with the query. The route
-takes `matching[0]` and calls `format_for_prompt()`, which injects the
-problem title, description, plan and observations into `belief_text`.
+The matcher tokenizes the raw sentence, strips punctuation/stopwords,
+and returns open problems whose title plus description share at least
+two content words with the query. The route takes `matching[0]` and
+calls `format_for_prompt()`, injecting title, description, plan and
+observations into `belief_text`.
 
-The list of open problems is ordered by `last_touched_at DESC`, and
-`find_matching()` preserves that order rather than ranking matches by
-overlap score. Thus the route's first match is the most recently touched
-qualifying problem, not necessarily the strongest lexical match. This is
-source behaviour, not a defect verdict.
+Open problems are ordered by `last_touched_at DESC`; the matcher
+preserves that order rather than ranking by overlap score. The route's
+first match is therefore the most recently touched qualifying problem,
+not necessarily the strongest lexical match. This is source behaviour,
+not a defect verdict.
 
-`tests/test_problem_memory.py` covers the two-content-word threshold,
-single-word rejection, empty query, closed-problem exclusion and
-punctuation handling. The inspected `tests/test_gui.py` contains no
-ProblemMemory route-injection assertion; the module-level matcher and
-formatter are tested, while this specific route consumer is source-traced.
+The module tests cover the two-content-word threshold, single-word
+rejection, empty query, closed-problem exclusion and punctuation.
+The inspected GUI tests contain no ProblemMemory route-injection
+assertion; the module matcher/formatter are tested, while this route
+consumer is source-traced.
 
-The ToolCaller remains separate: it receives the original `prompt` for
-tool selection and argument construction. It does not receive the
-ProblemMemory match, formatted problem block, faculty outputs or the
-assembled `belief_text`. The three paths are therefore:
+OTHER CONSUMERS — FOLLOW THE ACTUAL METHOD
+------------------------------------------
+
+- **Throw-Net:** TimeFetch calls `ProblemMemory.find_matching()` to
+  emit `source="gap"` candidates. ThrowNetEngine calls
+  `TimeFetch.run(topic)`, then RefinementEngine and CoherenceGate.
+  Its `ThoughtPacket` is a typed candidate-belief packet carrying
+  content, source, confidence, branch and metadata. It is not a user
+  command or external operation.
+- **VoiceEngine:** constructs TimeFetch with the shared ProblemMemory
+  and calls `TimeFetch.run(query)`; ProblemMemory is one candidate
+  source in that retrieval pool.
+- **CounterfactualNode:** receives a TimeFetch object, but the inspected
+  `_process_one()` calls only `fetch_from_beliefs()`. Do not infer
+  that its current processing path consumes the ProblemMemory branch
+  merely because the dependency is injected.
+- **Fountain:** receives ProblemMemory directly. Its no-salient-stream
+  path can call `select_for_injection()`, place a self-posed question
+  into the Fountain prompt, and later write an observation with
+  `observe(..., source="problem_injection")` when the generated thought
+  was not emitted by another fallback. This is internal problem
+  continuity, not parsing of the current user's sentence.
+
+BOUNDARY
+--------
+
+The three chat-facing paths remain separate:
 
 1. Mind/faculty blocks: cognitive interpretation and context.
 2. ProblemMemory: lexical retrieval of an existing open-problem record.
 3. ToolCaller: bounded capability selection from the raw sentence.
 
 SelfMindView adds internal current-state context and historical
-metacognitive observations through its separate paths. These streams
-converge in the response context; none is a verified shared typed
-operation representation. ProblemMemory is a useful near-match to
-sentence understanding, but it is not the canonical Sentence Code.
+metacognitive observations through its separate paths. Throw-Net's
+ThoughtPacket is for candidate-belief admission through CoherenceGate,
+not an external action. These streams converge in response context;
+none is a verified shared typed operation representation.
 
 The canonical Sentence Code artifact remains NOT LOCATED in the bounded
-source/document/issue searches recorded so far. This is not proof that it
-does not exist elsewhere; do not reconstruct it or substitute
-ProblemMemory, ThoughtPacket, faculty blocks or the Tibetan Mind Map.
+source/document/issue searches recorded so far. This is not proof that
+it does not exist elsewhere; preserve the user's statement that it
+already exists as a project constraint. Do not reconstruct it or
+substitute ProblemMemory, ThoughtPacket, faculty blocks or the
+Tibetan Mind Map.
 
 No runtime, schema, flag, host, action authority, frozen specification,
 roadmap, Phase 0 or Gate 0 boundary changed.
