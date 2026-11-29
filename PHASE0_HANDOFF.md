@@ -589,3 +589,10 @@ No runtime changes, feature flags or tests were changed. Phase 0/Gate 0 remains 
 Consumer inventory and launch matrix are now explicitly separated. `NEX5_GOVERNOR_OFF=1` disables the Fountain adaptive reanimation governor in the current keepalive configuration; `NEX5_CONTINUITY_N` is unset/default 0, disabling the optional score-continuity block. `NEX5_GENIUS_PROMPT_OFF` is absent, so recent-striking prompt exemplars are enabled by code predicate; `NEX5_RUT_MIRROR_OFF` is absent, and the active Metacognition→SelfNarrative path is conditionally enabled; AffectState's worker starts from run.py and its Genius valence nudge is part of the 90-minute query. Therefore a completed V2 backfill can affect the last three, but not the governor or optional continuity block under this launch configuration. Current host process/backfill remains UNKNOWN. INDEX §99 and wire trace §36 record this correction; G-99 has been qualified accordingly.
 
 No flags changed. Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot lineage addendum — Sentience 5.5 action prototypes (29 November 2026)
+
+Reviewed the separate Sentience_5.5 action-related files. Directive capture, LLM action proposal, deterministic approval and action execution are distinct classes, with no evidenced end-to-end call chain between them. The Behavior_Execution_Node records generated fields as 'executed' in a log but does not perform a physical/tool action in the inspected method; Action_Execution_Node's `_perform_action()` is a random placeholder and is not wired to The_Central_Column. The CentralColumn has a generic Signal and node protocol that these action classes do not implement. This is historical lineage, not the canonical Sentence Code. INDEX §100, wire trace §37 and locator §9 record the boundary. Keep Sentience_5.5 separate from NEX.
+
+Canonical Sentence Code in active NEX remains NOT LOCATED. No production code or runtime changed; Phase 0/Gate 0 unchanged.
