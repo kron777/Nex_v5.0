@@ -425,3 +425,13 @@ Main Fountain generation writes the singleton momentum row through capture_momen
 Current shutdown tests stop during voice generation or prompt assembly; momentum unit tests test the row independently. Neither covers stop immediately after momentum persistence. G-101 OPEN; deterministic seam fixture required before deciding whether to move/rollback momentum. Durable momentum row has no fountain_event_id, though optional trace can link to candidate.
 
 No tests or code run/changed; Phase 0/Gate 0 unchanged.
+
+### Direct Genius prompt feedback — 29 November 2026
+
+Correction: Genius has a direct Fountain prompt consumer. Unless NEX5_GENIUS_PROMPT_OFF=1, _build_recent_striking_block() selects up to two STRIKING fires scored within 24h (by tagged_at, excluding last five minutes) after score ranking, 5-gram de-dup, optional topic gate and groove filtering, then inserts their actual text into the next Fountain prompt. The flag is registered as str; unset enables this path. G-99 backfill scoring-time can therefore make older-than-24h event text enter this prompt shortly after the 14-day backfill. G-98 multi-version rows can consume slots before event-text dedup.
+
+A separate Layer-3 CONTINUITY prompt block reads top score rows globally when NEX5_CONTINUITY_N>0; default is 0. Persistent chat SelfNarrative rut feedback is another distinct reader. No targeted unit/integration test found for the recent-STRIKING prompt query/assembly.
+
+### HOT observer actual prompt seam — G-102 (OPEN)
+
+The dedicated retrieval slot selects one HOT belief from a 72h pool and bumps its activation, but _build_prompt partitions context beliefs into own/seed sets that exclude hot_observer; no HOT text append or retrieval_manifest entry exists for that selected row. A separate `NEX5_SELF_NARRATIVE=1` route reads the latest hot_observer belief (tier<8) and includes it in the living narrative if fires exist. Thus HOT text may enter the prompt through the narrative route, but the dedicated retrieval selection itself appears activation-only despite a comment claiming it reaches prompt. Decide intended contract before changing behavior; align comment/manifest/tests. No tests directly assert this seam. No changes; Phase 0/Gate 0 unchanged.
