@@ -812,3 +812,11 @@ The expanded search note `research/NEX_SENTENCE_CODE_CROSS_REPO_LOCATOR_SUPPLEME
 ## Web-fetch source identity evidence — 29 November 2026
 
 PR #491's test-code head `7143aa69aea7237771dbe37dc8f04196bef1499a` passed workflow `46298845968`: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The test uses the real chat route, ToolCaller, ToolRegistry and tool-prompt builder with only the HTTP opener mocked. Two distinct Reuters URLs return identical body text. Original user-message rows preserve the URLs, but the model-facing result block and durable `tool_execution` / `tool_prompt_injected` metadata do not bind source URL to result. This is a missing explicit source-to-result association, not complete erasure. No runtime, prompt, trace-schema, allowlist or policy change. This completes rank 3 of the three ranked Phase 0 probes; three design decisions remain reserved. Sentence-to-machine progress remains 20% (1/5). See INDEX §129 and manual Supplement 54.
+
+
+## Phase 0 follow-through — rendered gate and PEW signal contract (29 November 2026)
+
+- PR #497 combines the real FocusLoop → ProblemMemory producer path and real ToolCaller/ToolRegistry web_fetch producer path into one rendered-text gap-gate consumer characterization. Exact-head workflow 46299851328 passed: 3,083 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The intended semantic count (belief rows only vs broader evidence) remains UNKNOWN.
+- PR #498 tests a producer-generated score 0.3 through real PredictiveSubstrate verification and Fountain crystallization. Both binary surprise flags are 0, while persisted confidence rises to 0.766 under the current continuous PEW formula. Corrected exact-head workflow 46300229982 passed: 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline passed. The meaning of "routine confirmation stays at baseline" remains insufficiently specified; no fix is selected.
+- Manual Supplement 55 and INDEX §§130–131 record the source paths, limits, exact CI and method lessons. Keep INDEX and Claude mirror byte-for-byte synchronized.
+- Sentence-to-machine remains 20% (1/5). Canonical Sentence Code remains NOT LOCATED; do not reconstruct. No Gate 0 progression, runtime change or Phase 1 behaviour work is authorized by these studies.
