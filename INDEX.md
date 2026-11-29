@@ -3383,3 +3383,16 @@ See manual Supplement 56 and `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_202
 
 
 Router cross-check: `QueryRouter._outside_route()` returns `register_hint=None`; `_inside_route()` returns `register_hint="philosophical"`. `api_chat()` applies the hint only when the user omitted a register. Therefore both Membrane sides preserve the initial Philosophical fallback; the router does not convert AUTO into a different register. The new PR #497 test exercises the OUTSIDE case; the INSIDE path is source-confirmed. No change selected.
+
+ 
+## §133 — Bounded arithmetic sentence-to-operation positive control (29 November 2026)
+
+PR #500's corrected exact-head run 46301998078 on bed818966091c1b336750de6546b7816962ef0cd passed: **3,093 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and full baseline passed. The test exercises the real Flask POST /api/chat, ToolCaller, ToolRegistry, bounded AST interpreter and deterministic VoiceClient request capture. "calculate 15 * 37" becomes "print(15 * 37)", computes 555, and reaches the actual chat prompt. Production source reachability is also confirmed: gui.server.main() calls build_state(); its default with_tools=True builds the registry/caller pair and assigns them to AppState; api_chat() calls them before prompt assembly. Live-host activation is UNKNOWN.
+
+This is a narrow, real sentence-to-capability positive control, not the missing general Sentence Code. The selector uses regex/prefix rules and passes a string-valued argument, not a durable typed operation identity. The restricted AST interpreter rejects arbitrary imports, file access, assignment/loops, excessive exponents and natural-language input passed directly as code. The model does not select a structured tool call in this path; the API selects and executes first, then gives the result to the model for composition.
+
+PR #459's separate exact-head test 46186063413 passed (3,078 passed, 7 skipped, 86 subtests) and shows successful arithmetic execution can precede the Technical chat graph-gap refusal: output result 391, but early refusal returns/stores tool_used=NULL and never calls the VoiceClient. The INFO tool log is not persisted by the WARNING+ disk sink; optional trace is default-off. This demonstrates an execution/delivery/attribution split, not a selected defect or fix. Whether a validated capability result should count as enough evidence for a reply remains a policy decision.
+
+The single-digit date-shaped probe is also bounded: "what is 2/11/2026?" is selected as division by the current one-digit selector, while the initially assumed multi-digit form "what is 29/11/2026?" is not selected. This is a syntactic/semantic ambiguity observation, not a policy change.
+
+See manual Supplement 57 and research/NEX_SENTENCE_TO_OPERATION_ARITHMETIC_POSITIVE_CONTROL_2026-11-29.md. Sentence-to-machine remains 20% (1/5); Sentence Code remains NOT LOCATED. No runtime or authority change.
