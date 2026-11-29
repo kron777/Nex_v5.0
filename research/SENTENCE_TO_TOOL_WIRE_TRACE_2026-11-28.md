@@ -144,7 +144,9 @@ The next step is to inspect the existing Sentence Code and Mind Aspect source di
 
 The existing chat-faculty prompt path is separately mapped in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`. The current ToolCaller receives the raw user sentence and does not consume those faculty outputs; the two paths meet in the final voice prompt, not in a typed operation representation. This preserves the distinction between cognitive interpretation and action authority.
 
-Current-main replay update: PR #465 replayed this test on current main at 85388b87f671f384c8afeafdad2f726efeea9ebb. Exact-head workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests in 211.00s; the disposable sandbox probe and baseline check passed. PR #465 merged as 5d25453457308255ad17c003df0c4ffbe56b7d52. This is fixture-level continuity evidence only, not live host or behavioural proof.
+Current-main replay update: PR #465 replayed this test on current main at 85388b87f671f384c8afeafdad2f726efeea9ebb. Exact-head workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests in 211.00s; sandbox and baseline checks passed. PR #465 merged as 5d25453457308255ad17c003df0c4ffbe56b7d52. This is fixture-level continuity evidence only, not live host or behavioural proof.
+
+Concurrency follow-up: PR #466 added three deterministic test-only interleaving probes. Workflow 46229804041 passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests in 209.22s; sandbox probe and baseline checker passed. The three xfails reproduce Bonsai prune-after-attend, Membrane decay dropping a concurrent append, and Membrane flush dropping a concurrent append. PR #466 merged as 3dc434439de7423db639b22d547bc103353c29c5. No runtime synchronization or behavioural change was made.
 
 ## 10. Sentience 5.5 execution sketches — verified limitations
 
