@@ -2943,3 +2943,13 @@ The comment on the dedicated retrieval slot says the meta-beliefs "actually reac
 **G-102 — OPEN / source-comment and observability contract mismatch:** clarify whether the dedicated HOT slot is intended only to refresh activation/erosion statistics or also to render its selected content. If textual inclusion is intended, define its prompt slot and manifest semantics before altering code. If activation-only is intended, correct the stale comment and preserve the separate narrative route. Tests inspected do not explicitly assert that a selected HOT slot appears (or does not appear) in prompt text. No behaviour change proposed.
 
 **Evidence boundary:** source inspection at current-main snapshot above; tests inspected, not executed. The separate SelfNarrative test proves other prompt components (branch/momentum), not HOT text inclusion. No flags/runtime/DB state observed. Phase 0/Gate 0 unchanged.
+
+## 96. Genius design-note lag versus implemented prompt consumer (29 November 2026)
+
+`GENIUS_SCORE_v2.md` §7 describes the tagger as a signal-only component and explicitly says consumers that read `genius_tags` and alter behaviour—giving Fountain prompt context as an example—are future work after the tagger lands. The current source no longer matches that statement: FountainGenerator already reads recent STRIKING rows and adds selected thoughts to the next Fountain model prompt unless `NEX5_GENIUS_PROMPT_OFF=1`.
+
+This is not evidence that the design note authorised the later consumer, and it is not evidence that the prompt consumer is defective. It is a historical design/current-implementation drift. Preserve the old document and its date; do not rewrite it or silently treat its proposed sequencing as a live specification. The current source is evidence of implementation, not proof of Founder Sign-Off or frozen-spec approval.
+
+Development lesson: for any subsystem with a historical “does not yet” or “future consumer” statement, search current readers and prompt/action call sites before concluding the component is inert. Re-check this whenever new source consumers appear. The Genius case demonstrates why producer-only audits are insufficient: the tagger's own module docstring says log-only, while downstream Fountain, rut/narrative and HUD consumers now exist.
+
+No source or design document changed. No tests run. Phase 0/Gate 0 unchanged.
