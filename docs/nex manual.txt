@@ -694,3 +694,45 @@ This is a study trigger, not an authorisation to change runtime.
 Next: continue mapping each Mind Aspect producer to its actual invocation,
 output field, prompt destination, conditions and consumers. No ablation,
 flag change or behavioural experiment under Phase 0/Gate 0.
+
+======================================================================
+RESEARCH SUPPLEMENT 5 — 29 NOVEMBER 2026
+FACULTY DEPENDENCY SEMANTICS
+======================================================================
+
+See INDEX.md §79 and:
+research/NEX_FACULTY_DEPENDENCY_SEMANTICS_2026-11-29.md
+
+Do not write a generic faculty arrow A -> B without tracing the actual
+coupling. Distinguish:
+- OUTPUT HANDOFF: B receives A's returned value/state/persisted record.
+- SHARED HELPER: A and B independently call the same function.
+- SHARED SUBSTRATE: A and B independently read the same data/state source.
+- GUARD DEPENDENCY: B checks a separate condition to preserve/suppress its
+  own output.
+- PROMPT CO-PRESENCE: both blocks are composed together; no internal transfer
+  is implied.
+
+Source examples:
+- Compass imports Compassion's private _distress_read(message) helper for
+  a non-persisting care value. It does not consume Compassion's persisted
+  level or formatted stance. Care alone is silent unless another compass
+  dimension is live.
+- Upekkha independently reads internal pull and checks the current message
+  using compassion.distress_salience(message); it suppresses its own cue
+  when care is warranted. It does not consume Compassion's stored state.
+- Virya's internal yield check calls equanimity_read("") when no grade is
+  supplied. The empty message bypasses the current-message compassion guard;
+  the check uses the internal rāga/dveṣa grade and yields only at "full".
+- Prasrabdhi reads Virya's shared _hard_thread and _drift_fraction helpers;
+  it does not consume Virya's stance or virya_read() result.
+
+These are prompt/interpretation relationships, not action authority.
+Their separate route flags and admin gates must be recorded independently.
+A source map arrow is not proof of runtime data transfer, nor an approval
+hierarchy.
+
+Continue the faculty census by tracing exact imported symbols, arguments,
+reads/writes, flags, output and prompt destination. No tests were run or
+runtime changes made in this source-only pass; do not start ablations or
+behavioural experiments under Phase 0/Gate 0.
