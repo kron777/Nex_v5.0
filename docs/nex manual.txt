@@ -2448,3 +2448,58 @@ roadmap, Phase 0 or Gate 0 boundary changed.
 5. End-to-end human-sentence-to-machine-operation test — not run.
 
 The percentage is only a count of these five research milestones; it is not a claim that NEX is 20% implemented or 20% sentient. Preserve the user's statement that the Sentence Code already exists as a project constraint, while keeping its repository location UNKNOWN until found. Do not create a replacement.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 45 — 29 NOVEMBER 2026
+SELFMINDVIEW: CROSS-CHECK THE HISTORY PROJECTION AGAINST EACH CONSUMER
+======================================================================
+
+See INDEX.md §120 and:
+research/NEX_SELFMINDVIEW_ASPECT_HISTORY_CONSUMER_CONTRACT_AUDIT_2026-11-29.md
+
+A bounded contract audit was performed after PR #488 characterized the
+attention-history mismatch. Rather than stopping at the missing field,
+the audit compared every SelfMindView aspect-history projection used by
+the Phase-40 Metacognition drift detector against the exact keys read by
+that consumer.
+
+The attention-groove detector requests aspect_history("attention") and
+reads current_themes_json. The persisted snapshot writer stores this
+column, but the attention projection selects only taken_at,
+recent_belief_count_5m, recent_gate_count_5m and current_drive_theme.
+The field is silently dropped. Metacognition's row.get(..., "[]")
+fallback masks the mismatch by converting every missing value to an
+empty theme set. The real-reader path therefore cannot reach the
+recurring-theme overlap condition from stored themes.
+
+The uncertainty-stagnation detector requests aspect_history("uncertainty")
+and reads open_problem_count. The uncertainty projection selects
+open_problem_count, review_queue_count and t3_t4_count, so its required
+field is present. No equivalent required-key mismatch was found in this
+bounded two-consumer audit.
+
+This distinction matters: the defect is not "SelfMindView history is
+broken" generally. It is one exact attention projection/consumer
+contract mismatch. The API docstring describes numerical metrics, while
+the consumer expects a JSON theme field. Source alone does not decide
+whether the reader should expose that persisted field or the consumer
+should be redesigned around the numerical-only contract.
+
+The live current_summary() path is a separate live database projection;
+it can report current processing themes but does not repair the
+historical snapshot reader. Stored field presence, reader exposure and
+consumer receipt are three separate evidence points.
+
+**Method lesson:** test the real writer → persisted column → real
+projection reader → real consumer chain. Producer-only tests miss
+projection loss; consumer tests with hand-built dictionaries bypass
+the real reader. Compare required keys explicitly at the consumer
+boundary and inspect silent defaults, not just exceptions.
+
+PR #488 remains draft/test-only and its exact-head workflow
+46274342458 passed at 5d545085603f6607a5e2b33bce25803ca683e879:
+3,080 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox and baseline
+passed. G-97 remains OPEN / source-confirmed. No runtime fix selected.
+Next: locate the intended Phase-40 history interface contract before
+choosing which side owns the correction. Phase 0 / Gate 0 only.
