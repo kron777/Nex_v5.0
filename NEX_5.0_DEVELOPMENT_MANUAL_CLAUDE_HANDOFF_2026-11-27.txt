@@ -2395,3 +2395,22 @@ The user has confirmed an existing Sentence Code should be reused. Its canonical
 **Next bounded research:** keep locating the existing representation through source references and consumer contracts; map each faculty output against that actual schema once found; identify and test the first translation seam with an isolated fixture and negative control. No runtime change or test/CI claim was made by this research pass.
 
 **Boundaries:** no runtime code, flag, threshold, database, host state, frozen S-01–S-25/M1.8, Master Roadmap or Phase 0/Gate 0 authority changed.
+
+---
+
+## 77. Tool-output provenance and trust boundary — current-source trace (29 November 2026)
+
+**Source snapshot:** NEX main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_TOOL_OUTPUT_PROVENANCE_BOUNDARY_2026-11-29.md`.
+
+The current web-fetch tool stores its target URL in `ToolResult.input` and page text in `ToolResult.output`. `ToolCaller.build_tool_prompt()` includes the tool name and raw output, but omits the input/source URL and does not mark the output as untrusted. The GUI appends this wrapper to `belief_text`, then includes it in the `Your interior right now` section of `voice_prompt`. `VoiceClient.speak()` sends that `req.prompt` as the user-role message; the inspected route passes `beliefs=None` to the separate system-prompt argument. The wrapper's “voice system prompt” docstring is therefore imprecise for this route.
+
+The existing `tests/test_tool_prompt_trust.py::test_external_tool_output_has_source_and_untrusted_boundary` is an expected-failure detector: it uses a source URL and hostile-looking sample output, then xfails when provenance or an `UNTRUSTED` marker is absent. It tests the wrapper only, not the full chat route or model behaviour. No test or CI run was performed in this documentation pass.
+
+**Evidence boundary:** omitted source and missing untrusted delimiter are source facts. The content is model-facing and may influence the answer, but no exploit or behavioural effect was reproduced. Tool selection runs once from the original user prompt before output is appended; this route does not re-run tool selection on fetched output in the same request.
+
+**Disposition:** known trust/provenance gap with an existing detector, not permission to change the wrapper under this research pass. Before any future operation-proposal path consumes retrieved material, preserve its source and explicitly keep it as untrusted data—not instruction, approval, capability grant or execution authority.
+
+**Next bounded evidence step:** a mocked full-chat-route characterization should inspect the actual VoiceClient payload for ordinary and hostile-looking fetched content, source retention, user/system role, delimiter placement, and the absence of a second same-turn tool selection. This remains a Phase 0 evidence task; no runtime or policy change is authorized.
+
+**Boundaries:** no runtime code, prompt wrapper, tool schema, flag, database, host state, frozen register, roadmap or Gate 0 authority changed.
