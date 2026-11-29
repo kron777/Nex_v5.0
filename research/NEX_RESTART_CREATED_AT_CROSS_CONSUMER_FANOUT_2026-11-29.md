@@ -16,7 +16,7 @@ As recorded in INDEX §91, the three sources are in Fountain's own-content sourc
 
 ## 3. DriveEmergence: active candidate and scoring consumer
 
-`run.py` constructs DriveEmergence and starts its background loop without a dedicated feature flag. Its default cadence is 600 seconds.
+`run.py` constructs and starts DriveEmergence at about line 478, before the resumption seeder at about line 732. Its background loop runs `_background_tick()` immediately, then waits 600 seconds. There is no boot barrier between this worker and ResumptionSeeder: its first candidate read can occur before or concurrently with the timestamp rewrite, so it is not correct to claim that the initial tick necessarily sees the promoted values. Later ticks after the 600-second wait read the post-resumption store if those rows remain eligible.
 
 Each background tick selects up to 200 beliefs with:
 - `confidence >= 0.15`;
@@ -49,7 +49,7 @@ The active DriveEmergence object is passed into Fountain. `FountainGenerator._bu
 
 ## 4. Stage-3 belief decay: known bounded side effect and active loop
 
-`WorldModelState` starts `_decay_loop`, which calls `BeliefPromoter.decay_pass()` hourly. That query uses `COALESCE(last_referenced_at, created_at)` as the idle-age clock.
+`run.py` builds the WorldModel at about line 301, before the resumption seeder at about line 732. The WorldModel starts `_decay_loop`; that loop waits 3600 seconds before its first `BeliefPromoter.decay_pass()`. The usual first decay pass is therefore later than resumption, although there is no explicit boot barrier if startup were to exceed that initial one-hour wait. That query uses `COALESCE(last_referenced_at, created_at)` as the idle-age clock.
 
 The source comment in `promotion.py::decay_pass()` already acknowledges the ResumptionSeeder rewrite: for up to five beliefs whose `last_referenced_at` is NULL, the artificial recent `created_at` delays the decay window after promotion. The comment says this affects at most five beliefs per boot and delays, but does not prevent, decay. It is a known documented consequence, not a newly discovered defect. If `last_referenced_at` is non-NULL, the COALESCE expression uses that field and the resumption rewrite does not change this decay age.
 
@@ -57,7 +57,7 @@ The tracked launcher sets `NEX5_TIER_CLIMB=1`, so Tier 6 uses a longer 30-day de
 
 ## 5. Dormancy scanning: scan order and age calculations
 
-`run.py` starts the DiversityLoop. Its 60-second loop calls its own `DormancyScanner.scan_incremental()`. It also invokes `ClockRunner.tick()`; every 20 Fountain fires, ClockRunner's fast path constructs another scanner and calls `scan_incremental()`.
+`run.py` constructs and starts the DiversityLoop at about line 829, after ResumptionSeeder at about line 732. The DiversityLoop's first `_run()` pass calls its own `DormancyScanner.scan_incremental()` immediately, before its first 60-second wait. It also invokes `ClockRunner.tick()`; every 20 Fountain fires, ClockRunner's fast path constructs another scanner and calls `scan_incremental()`. Thus the normal first DiversityLoop dormancy scan is post-resumption; the fast ClockRunner scan happens later when its fire-count gate is reached.
 
 Each scan:
 - selects up to 50 `fountain_insight`, `synergized` and `behavioural_observation` rows ordered by `created_at ASC`;
@@ -102,3 +102,14 @@ The field is serving several distinct temporal roles: original creation time, re
 ## Test pointer — PR #482
 
 Draft PR #482 at head `6f81f5adc34cb462c7fdd4af19c97bce88ee0bc6` runs the actual `DriveEmergence._background_tick()` twice with a fixed candidate list and deterministic embeddings. The first pass does not write a drive; after the resumption-style timestamp rewrite, the same worker writes a drive row. Exact-head workflow `46262504654` is queued. This is a controlled worker-level fixture, not evidence of a live qualifying cluster or host drive formation.
+
+
+## Startup timing correction — exact run.py order (29 November 2026)
+
+Current main line-order trace:
+- `build_world_model()`: run.py around line 301. Its decay thread immediately waits 3600 seconds before the first decay pass.
+- `DriveEmergence` construction/start: around lines 478–483. Its thread calls `_background_tick()` immediately, then waits 600 seconds. This is BEFORE the resumption seeder around line 732. Its first read can race the seeder; no startup barrier establishes whether it sees old or partly/newly promoted timestamps. Later ticks run after the seeder under ordinary uptime.
+- `ResumptionSeeder.run()`: around lines 729–746.
+- `DiversityLoop` construction/start: around lines 827–830, AFTER the seeder. Its `_run()` calls `dormancy.scan_incremental()` before its first 60-second wait, so the first main-loop dormancy scan sees the post-resumption records.
+
+This temporal ordering is important: don't describe all consumers as reading the same post-resume snapshot. The DriveEmergence first tick is race-ordered, the first DiversityLoop dormancy scan is ordered after resumption, and the WorldModel decay loop's first pass is delayed by its initial one-hour wait.
