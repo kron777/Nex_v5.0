@@ -767,3 +767,8 @@ The G-97 investigation now includes a bounded comparison of all SelfMindView asp
 ## G-97 documentary intent and test-gap provenance — 29 November 2026
 
 THEORY_OF_SELF_PROTOCOL.md calls aspect_history() a numerical-metrics API, but its schema contains current_themes_json and its future-work section mentions attention narrowing; it does not resolve whether that field belongs in the reader contract. The document is not Founder Sign-Off or Frozen V2.1 authority. Existing SelfMindView tests omit the attention projection, while the Metacognition attention-groove test uses a MagicMock with hand-built JSON theme rows, bypassing the real SQL projection. PR #488 characterizes the missing real-reader edge. See INDEX §121, manual Supplement 46 and the updated consumer-contract audit. No runtime fix selected.
+
+
+## G-97 historical origin — 29 November 2026
+
+The mismatch provenance is now traced through file history: SelfMindView's 12 May implementation predates Phase 40 and had no attention projection contract test in its listed test plan. The later Phase-40 commit added attention_groove reading current_themes_json and tested it using a MagicMock with fabricated rows, leaving the real projection omission undetected. This is the exact seam where integration coverage was missing. The older protocol does not specify the field-level contract, so no reader/consumer fix is selected. See INDEX §122, manual Supplement 47 and the updated research audit. Phase 0 / Gate 0 only.
