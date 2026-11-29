@@ -365,3 +365,8 @@ The Stage-2 Membrane flush still logs the number of entries and discards the ret
 
 
 Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md` distinguishes Stage-2 DynamicState.membrane from Stage-4 MembraneState, traces Stage-3 PipelineHooks as the immediate F-event consumer, and identifies Stage-4 SelfModel/QueryRouter and Stage-6 Fountain as DynamicState.status() readers. The status snapshot is also passed into Global Workspace salience arbitration. No snapshot-coherence failure is yet reproduced.
+
+
+### Sentence Code / Sentience Code distinction
+
+The separate `kron777/Sentience_5.5` repository contains prototype Cognitive_Reasoning_Node and Action_Execution_Node files. The NEX translation map dated 2026-05-09 historically marks those nodes out of scope and records 6 ports, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. Do not treat this historical map or those separate prototypes as the existing NEX Sentence Code. The user's current term “Sentence Code” is preserved separately from “Sentience Code”; the exact NEX path/schema remains NOT LOCATED. Continue source search; do not recreate or substitute.
