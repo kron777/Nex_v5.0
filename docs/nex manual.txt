@@ -3936,3 +3936,13 @@ Apramada remains a separate prompt faculty reading momentum and open ProblemMemo
 PR #503's test-only exact-head workflow 46305554996 passed 3,095 passed, 7 skipped, 5 xfailed, 86 subtests. Its fixture shows a thought explicitly denying the promised reflection is still counted as discharge by topic overlap. Alongside PR #508's negative-intention self-release, this establishes two separate test-verified semantic boundaries. Neither is a live-host observation or a decision about intended semantics. Do not patch before defining polarity, release target and positive discharge evidence.
 
 No runtime or frozen-specification change; Gate 0 remains pending.
+
+
+
+# Supplement 84 — ToolCaller is wired by the tracked run.py launcher (30 November 2026)
+
+The tracked launch path is run.py: it creates AppState and database handles, constructs ToolRegistry and ToolCaller in its “12. Tool use” block, assigns them to state.tool_registry/state.tool_caller, then calls create_app(state). api_chat sees those handles and can select/execute a bounded capability. run.py starts Flask with threaded=True; nex_keepalive.sh launches run.py.
+
+This confirms source reachability under the tracked launcher, beyond the alternate gui.server.main() helper that calls build_state(with_tools=True). It does not establish live-host activation or reliable model uptake.
+
+The path is still narrow: three capabilities, regex/character selection, bounded arithmetic AST interpretation, web fetch and beliefs query. No shared Sentence Code object, no Mind Aspect output consumed by ToolCaller, no general typed operation IR and no final-answer/result verifier. Canonical owner-authored Sentence Code remains NOT LOCATED. No runtime change.

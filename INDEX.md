@@ -3936,3 +3936,21 @@ Together with PR #508's negative “I will not …” self-release characterizat
 Do not patch by removing a phrase or adding a generic negation blacklist. Define speech-act polarity, target, and what counts as positive discharge evidence first.
 
 **Governance:** no runtime code, flags, thresholds, schemas, prompt, authority or frozen specification changed. No merge or Gate 0 advancement. The owner-authored Sentence Code pointer remains NOT LOCATED; this commitment pipeline is only an adjacent in-repo precedent.
+
+
+
+## §161 — The tracked launcher wires the bounded ToolCaller into the real chat route (30 November 2026)
+
+The actual tracked boot path is run.py, not merely the alternate gui.server.main() helper:
+
+1. run.py constructs the shared Writers/Readers and AppState.
+2. In its “12. Tool use” block it imports ToolRegistry and ToolCaller, constructs ToolRegistry(beliefs_reader=readers["beliefs"]), then ToolCaller(tool_registry).
+3. It assigns both to state.tool_registry and state.tool_caller before create_app(state).
+4. api_chat checks both are non-None, asks ToolCaller.should_use_tool(prompt), builds bounded kwargs, executes through ToolRegistry, and injects successful ToolResult text into the model-facing prompt.
+5. run.py starts Flask with threaded=True. nex_keepalive.sh launches run.py.
+
+Thus the tracked launcher has a source-reachable, explicitly wired sentence-to-bounded-capability path. This is stronger than saying only that gui.server.main() defaults to with_tools=True. It still does not establish that the live host is currently running that launcher or that the model reliably follows the result.
+
+Scope remains narrow: three capabilities; regex/character grammar; arithmetic string passed through a bounded AST interpreter; web fetch and beliefs query. No shared Sentence Code object, no Mind Aspect output consumed by ToolCaller, no general typed operation IR, and no independent final-answer/result check. The canonical owner-authored Sentence Code pointer remains NOT LOCATED. Do not conflate this bounded route with the missing general synthesis path.
+
+Evidence: source-inspected in run.py and gui/server.py; real-route characterization exists in PR #503/#510. Live host activation and behavioural effect remain UNKNOWN. No code, runtime, schema, flag, prompt, authority or frozen-specification change.

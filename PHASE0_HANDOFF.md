@@ -1073,3 +1073,9 @@ Correction: a literal search missed the aliased call. run.py starts SelfPredicti
 The ledger parses NEX-authored messages/Fountain thoughts. User/admin text is only a narrow counterparty-release path; user “I will …” does not create a commitment. It is an in-repo NEX-authored sentence → typed claim → evidence precedent, not a human-command compiler. Apramada still reads momentum + open ProblemMemory, not the ledger. Commitment outcomes are not learned into belief confidence; NEX5_EXPECT_MOOD is not set by the tracked launcher.
 
 PR #503 exact-head workflow 46305554996 passed 3,095 passed / 7 skipped / 5 xfailed / 86 subtests. Its fixture confirms topic overlap counts an explicit denial as discharge. Alongside PR #508 self-release, two polarity/evidence questions require semantic contract decisions before fixes. Live occurrence UNKNOWN. See INDEX §160 and manual Supplement 83.
+
+
+
+## 30 November — §161 tracked ToolCaller wiring
+
+run.py constructs ToolRegistry + ToolCaller in its “12. Tool use” block, assigns both to AppState, then calls create_app(state). api_chat invokes them when non-None. run.py starts Flask threaded=True; nex_keepalive.sh launches run.py. This establishes source reachability under the tracked launcher, not live host activation or model uptake. It is still only three bounded capabilities; no shared Sentence Code, no Mind Aspect→ToolCaller handoff, no general typed operation IR or final-answer/result verifier. Canonical owner-authored Sentence Code remains NOT LOCATED. See INDEX §161 and manual Supplement 84.
