@@ -52,3 +52,10 @@ The normal route also invokes `MembraneState` / `QueryRouter`, so I checked whet
 - `gui.server.api_chat()` only applies `register_override` when `register_name` was omitted. Therefore both route sides leave the initial `Philosophical` selection intact.
 
 This is source-confirmed for the current router; it narrows the ambiguity. AUTO still doesn't mean an intent classifier, and Membrane side doesn't cause a non-Philosophical selection. The new PR #497 route test exercises a real OUTSIDE Membrane path; the INSIDE return contract is source-inspected and yields the same register. No route or classifier change is selected.
+
+
+## Exact-head route test — AUTO through real OUTSIDE Membrane (29 November 2026)
+
+PR #497 now includes `tests/test_chat_auto_register_fallback_characterization.py`. The final test uses the real BeliefRetriever, MembraneState, QueryRouter and SelfModel. Its query contains only synthetic tokens and is explicitly asserted OUTSIDE; the real retrieval set is asserted empty. It sends POST /api/chat with the register omitted, matching the browser's empty AUTO serialization. The router OUTSIDE hint is None, so the initial Philosophical fallback remains; the route reaches the deterministic model because Philosophical is in the thin-register exemption. The helper default and stub classifier are separately asserted to be Conversational.
+
+Exact-head workflow `46302088104` on `961f317201396716a491984605e1669f6aefaf36` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests passed**; the disposable sandbox probe passed and the full baseline was OK. This confirms the route consequence under the controlled zero-retrieval fixture. It does not establish live frequency or decide whether AUTO should mean fixed Philosophical, real automatic classification, or Conversational fallback. The fixed default's May design intent and June Fountain-only counter-evidence remain separate context, not a chat A/B. No UI, register, classifier or gate change is selected.
