@@ -123,7 +123,7 @@ POST /api/chat
   -> voice prompt / model response
 ```
 
-`create_default_state(with_tools=True)` is the default and constructs the registry/caller. The chat route invokes the selected tool automatically when a heuristic matches; it does not ask for separate approval. Current tools remain bounded to arithmetic interpretation, belief retrieval and allowlisted HTTP retrieval. No general state-changing capability is exposed by this registry.
+`create_default_state(with_tools=True)` is the default and constructs the registry/caller. The chat route invokes the selected tool automatically when a heuristic matches; it does not ask for separate approval. The route is also included in the Flask `_PUBLIC_MUTATIONS` allowlist, so it is not protected by the application admin-session gate. Current tools remain bounded to arithmetic interpretation, belief retrieval and allowlisted HTTP retrieval; no general state-changing capability is exposed by this registry. This does not establish network exposure of the running host. Do not attach state-changing capabilities to this public route without a separate authentication/approval/authorization boundary.
 
 ### Current implementation and tests
 
