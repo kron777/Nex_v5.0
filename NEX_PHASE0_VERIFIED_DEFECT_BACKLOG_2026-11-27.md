@@ -1,7 +1,7 @@
 # NEX Phase 0 — Verified Defect and Evidence-Gap Backlog (Mainline)
 
-**Snapshot index:** `main` at `60cc178ba1f3c895651c86ad95345c98fd5a2198`  
-**Date:** 27 November 2026  
+**Snapshot index:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
+**Date:** 29 November 2026  
 **Purpose:** Separate confirmed documentation/source discrepancies from unknown host/runtime evidence and incomplete audits. This backlog is not approval to change cognition or policy. The header SHA is the latest repository snapshot for navigation only; each finding retains its own source/test evidence date and must be revalidated before being called current.
 
 ## A. Confirmed documentation discrepancies
@@ -493,3 +493,25 @@ PR #347 merged as `8d6bc95d387687ed470713467d8779d09479e11d` after exact-head ru
 PR #348 merged as `321a156e162a6554e27ae329522f253e8f6fe676` after exact-head run `46091039346` passed 2,838 tests, 7 skipped and 45 subtests, baseline OK with no STALE mind-map warnings. `AppState.close()` now stops Stage-2 dynamic loops before closing Writers, with a five-second bounded wait. This is only G-84 step 1: Fountain, SelfPrediction/WorldPrediction, speech/other consumers, decoder and scheduler adapter threads are not all joined under a global deadline. G-84 remains OPEN.
 
 The one-pen census of 112 sites is a pre-merge snapshot at `a6d08405`; rerun `python tools/one_pen_census.py` on current main before treating its count or classifications as current. The scan remains heuristic and does not prove reachability.
+
+
+### G-93 — Stage-2 Bonsai/Membrane concurrent mutation lost updates (OPEN / Phase 0 characterization)
+
+**Current source snapshot:** main at `3dc434439de7423db639b22d547bc103353c29c5`. Relevant paths: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/membrane.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, and `tests/test_dynamic_concurrency_characterization.py`.
+
+**Ownership path:** the Stage-2 sense-poll worker runs the A–F pipeline and mutates Bonsai through `attend()`; the accumulator worker calls Bonsai `decay_pass()` and Membrane `decay_accumulator()`/`flush_accumulator()`; the consolidation worker can call both `decay_pass()` and `prune_pass()`. These operations share in-memory objects without explicit synchronization in the inspected source.
+
+**Reproduced defects:** merged PR #466, exact-head workflow `46229804041`, passed **3,078 tests, 7 skipped, 3 xfailed, 86 subtests**; sandbox probe and baseline checker passed. The three expected failures deliberately reproduce:
+1. `prune_pass()` deletes a non-seed branch after a concurrent `attend()` returned that node and reset its prune counter;
+2. `decay_accumulator()` replaces its list/total using a stale iteration view and drops an append that completed concurrently;
+3. `flush_accumulator()` resets the accumulator/total after copying the old list and drops a concurrent append without returning it.
+
+PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Tests only; no runtime method, lock, feature flag, database, service or host state changed. The xfails are active defect detectors, not accepted behaviour.
+
+**Further candidate, not yet verified:** PR #467 (draft, head `784c896334b40c89ecb715e21b944c463d584ee5`) adds a deterministic `decay_pass()`-versus-`attend()` stale-write probe. Workflow `46230370327` is queued. Do not count this as a fourth reproduced race until exact-head CI passes and the test demonstrates the condition.
+
+**Adjacent unresolved questions:** the E-to-F interval can allow pruning after `step_E()` reads a node but before `step_F()` calls `attend()`; `step_F()` currently ignores the `None` return and still adds to Membrane/logs an F event. No deterministic reproduction or agreed event semantic (attempted vs successful attendance) is recorded. `DynamicState.status()` combines Bonsai snapshot fields with independently read Membrane/worker fields; readiness and Fountain prompt framing also make separate status calls. Whether consumers require a coherent transaction-like snapshot remains unresolved.
+
+**Disposition:** OPEN. Preserve the three xfail probes. Continue source/consumer/ownership and contract study before proposing locks, immutable snapshots or worker serialization. Do not change runtime synchronization before Gate 0/governance review. A lock is not justified merely by the absence of one.
+
+**Boundaries:** Phase 0 characterization only. No frozen S-01–S-25/M1.8, Master Roadmap, Gate 0, cognitive/action-authority separation or host state changed.
