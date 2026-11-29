@@ -778,7 +778,12 @@ Therefore the Expectations reconcile/learning path is **launcher-armed and boot-
 - `corroborate()` now performs the read, threshold decision and tier/count write in one canonical beliefs-Writer transaction, preventing lost increments and duplicate threshold-crossing promotions. The decay path constrains its write to the snapshot tier, unlocked state and unchanged idle cutoff; decisive contradiction performs its read/decision/write transactionally.
 - **Validation:** PR #270 merged as `d2a5c107019d79276879f3ade6ebefd348686e36`; run `46032636987` passed **2,624 tests, 7 skipped, 45 subtests** with baseline OK.
 - **Scope:** atomicity and stale-write protection only; corroboration thresholds, promotion/demotion policy and cadence are unchanged.
-- **Disposition:** CLOSED on current main.
+- **Correction (29 November 2026 — production wrapper boundary, PR #496):** PR #270's atomicity fix is verified for a raw canonical `Writer`, but production boot wraps the beliefs Writer in `TaggingBeliefWriter` (`run.py:163-164`; `gui/server.py:975-976`). The wrapper does not forward `transaction()`.
+  - The production `BeliefPromoter.corroborate()` path raises `AttributeError` and is caught; no corroboration increment, promotion, edge or provenance-erosion reinforcement commits.
+  - `decisive_contradiction()` returns `False` without demotion; `prose_stats.build()` cannot refresh `token_prose_stats`.
+  - Forwarding `transaction()` alone would expose the separate tier-8→7 resurrection path after Harmonizer retirement. The wrapper fix and that tier semantics require founder decisions; no runtime repair is authorised.
+  - PR #496 test-only exact-head workflow `46289206034` passed **3,091 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox and baseline passed. The 12-case characterization includes the real production `build_world_model()` factory with the wrapped Writer and bounded worker cleanup.
+  - **Disposition:** PR #270 closes the raw-Writer stale-transition race only. The production wrapper compatibility gap remains **OPEN / source-confirmed**; host revision and live frequency remain UNKNOWN. See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md` and PR #496.
 
 ### G-78 — Warrant survival ignored the stored promotion-history representation (CLOSED by PR #271)
 
