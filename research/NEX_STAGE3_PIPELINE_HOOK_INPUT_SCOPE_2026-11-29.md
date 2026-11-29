@@ -120,3 +120,14 @@ The latest PR #486 in-memory SQLite fixture now asserts that three real Tier-7 p
 **Consequence:** after a promotion, the persisted belief state cannot explain whether its threshold was reached through distinct sensory events, multiple branches from one event, repeated scheduled processing of a stable cluster, or a mixture of both pathways. A live database census or logs may provide partial surrounding context, but the belief record itself does not preserve that attribution. This is an observability/provenance limitation, not yet a defect verdict: the approved contract may intentionally want a scalar accumulated corroboration signal.
 
 Do not add a provenance table, source fields, event IDs or schema changes without authority. The immediate Phase 0 task is to determine whether a current approved specification defines the intended unit of corroboration. If not located, record UNKNOWN and leave runtime behavior unchanged.
+
+## 11. The tracked launcher arms Tier-6 climb alongside WorldConsolidator
+
+The same `nex_keepalive.sh` launch command sets both `NEX5_WORLD_CONSOLIDATE=1` and `NEX5_TIER_CLIMB=1`. This matters because the second flag changes two parts of the shared Stage-3 promotion system:
+
+1. In `PipelineHooks.on_pipeline_event()`, the ordinary 50-newest belief query is supplemented with up to 500 Tier-6 beliefs (`paused=0`, `locked=0`) so they can receive corroboration calls rather than aging out of the recent window.
+2. In `BeliefPromoter.decay_pass()`, Tier-6 beliefs receive a 720-hour (30-day) idle cutoff, while Tier-5 and Tier-7 retain the ordinary 48-hour cutoff. The promotion thresholds (T7=3, T6=5, etc.) are unchanged.
+
+WorldConsolidator itself selects Tier-7 candidates only; PipelineHooks is the path that can supply corroboration to the extra Tier-6 pool. Since the keepalive launch requests both flags, the tracked configuration combines (a) sensory metadata-based corroboration, (b) scheduled semantic-cluster corroboration for Tier 7, and (c) a longer Tier-6 opportunity window. All of these still feed the same `corroboration_count`/BeliefPromoter rules.
+
+This makes the distinction between source pathways even more consequential: the same shared count is subject to two producers, and the launcher also changes how long T6 can accumulate those calls. It does not prove the live process inherited the tracked environment or that specific beliefs were promoted; those remain host/runtime questions. Do not change flags, thresholds, candidate pools or decay windows without the approved contract.
