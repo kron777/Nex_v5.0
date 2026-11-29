@@ -4,7 +4,11 @@
 **Scope:** source-level trace of restart snapshot production, metacognition post-tick delivery, and interoception freshness.  
 **Disposition:** Phase 0 characterization. No runtime fix or behavioural claim.
 
-## 1. State snapshot: producer, cadence and shutdown ownership
+## 1. Snapshot systems: per-fire temporal witness versus restart-state JSON
+
+The repository contains two distinct snapshot mechanisms. The per-fire temporal-witness table is captured from the FountainGenerator after both main LLM fires and substrate-voice fires; the separate JSON state snapshot is consumed by ResumptionSeeder at the next boot. They must not be treated as one memory or continuity path.
+
+### Restart-state JSON: producer, cadence and shutdown ownership
 
 ### Producer-to-file path
 
@@ -14,6 +18,18 @@
 - After `generator.generate(...)` returns, the loop logs only when `thought` is truthy, but the snapshot call is outside that conditional. Therefore an eligible Fountain loop pass writes a snapshot even when generation returns no thought. It is not strictly “after each successful fire”, as the class docstring says.
 - The write is skipped when the loop exits, has no DynamicState, or the mode gate continues before generation; exceptions before the call also prevent it.
 - `StateSnapshotWriter.write_snapshot()` builds a best-effort snapshot from the three databases and atomically replaces `state_snapshot.json` via a sibling `.tmp` file.
+
+
+### Two different snapshot systems — do not conflate them
+
+The source contains two independent mechanisms with similar names:
+
+1. **Per-fire temporal-witness snapshots:** `FountainGenerator._capture_fire_snapshot()` calls `theory_x.snapshots.snapshots.capture_snapshot()` after the main LLM fire and after a substrate-voice fire. It inserts one row keyed by `fountain_event_id` into `dynamic.db.substrate_snapshots` through the Dynamic Writer. The row is a per-fire substrate capture with retention tier initially NULL; the CLI exposes scoring, backfill, pinning and pruning. The captured fields are deliberately partial in the current generator (for example, coherence, voltage, harmonic pairs, hot branches and beliefs-in-attention are empty/NULL at capture).
+2. **Restart-state JSON snapshot:** `run.py` constructs `StateSnapshotWriter`, passes it into the Fountain builder, and writes `state_snapshot.json` after eligible loop generation attempts. `ResumptionSeeder` reads this file on the next boot to promote selected existing belief IDs and reissue listed pending probes.
+
+These are not two names for one store. They have different schemas, capture cadence, consumers and purposes. The per-fire table is not what `ResumptionSeeder` reads; the JSON state file is not the retention-tiered temporal-witness table. The old `SUBSTRATE_SNAPSHOTS.md` describes the per-fire table, not the restart-state JSON writer.
+
+The bounded source trace found the per-fire capture calls in the generator and the manual scoring interface in `tools/snapshots.py`; no automatic scoring scheduler was identified in the inspected boot/Fountain path. Do not infer that every captured row has been scored or pruned.
 
 ### SIGTERM ownership conflict
 
