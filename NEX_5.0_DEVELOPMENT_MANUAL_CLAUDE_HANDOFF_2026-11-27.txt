@@ -1,7 +1,7 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §147 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Record extends through:** §148 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
 **Latest verified code/test commit:** e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections. Sandbox and mind-map checks exited successfully; warnings are recorded in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
@@ -3657,3 +3657,44 @@ Meta-review: the current narrow parser is a validated wire, not a pattern to for
 5. Add browser/audio E2E only when the harness can test the actual rendered text and spoken output without changing the runtime path.
 
 No production verifier, second store, prompt rewrite, threshold, flag default, authority, host state, frozen-specification or runtime change. No defect classification, merge or Phase 1 authorization. Phase 0 / Gate 0 remains.
+
+
+## §148 — External tool-output provenance and prompt placement (30 November 2026)
+
+**Source snapshot:** main b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant source files are unchanged on the characterized branch. Exact documentation-head validation for §147: workflow 46319198366, successful on 83ad3db7d35bb38fb9c522de2bd1550274cb5f81.
+
+### 1. What the data structure actually carries
+
+ToolResult has five fields: tool_name, input, output, success and error. For a successful web_fetch, _web_fetch() returns the fetched URL in input and page text in output (truncated to 2,000 characters). The source URL is available to the caller; it is not absent from the result object.
+
+ToolCaller.build_tool_prompt() currently emits only the tool name, the output text and an instruction to answer using that information. It does not include ToolResult.input, so it discards the source URL even though the result carries it. It also does not mark or delimit fetched page text as untrusted.
+
+### 2. Where the text enters the model prompt
+
+In gui.server.api_chat, successful tool output is converted to tool_injection and appended to the existing belief_text. That block already carries retrieved beliefs and may also carry other composed contextual injections. The final voice prompt places the combined block under the heading “Your interior right now”, followed by the user's latest utterance and response instructions.
+
+External page text is therefore not a separately typed or separately role-labelled message in the model-facing prompt. It is concatenated into the same interior/context string. This is a prompt-construction fact, not proof that the model obeyed hostile text.
+
+### 3. Existing test meaning
+
+tests/test_tool_prompt_trust.py constructs a ToolResult with a source URL and hostile sample text, calls the real build_tool_prompt(), then conditionally calls pytest.xfail() if either the source URL or an UNTRUSTED marker is missing. The test records a reproduced wrapper gap; it does not demonstrate an exploit, a live model response or successful instruction override.
+
+### 4. Network restrictions are a separate layer
+
+_web_fetch() checks HTTP/HTTPS scheme, rejects URL credentials, restricts hostnames to _ALLOWED_DOMAINS, and disables automatic redirects before issuing the request. It reads a bounded response and strips tag-shaped substrings before whitespace normalization. These controls constrain where/how content is fetched. They do not authenticate semantic content, preserve its source in the prompt, or make page text trustworthy.
+
+### 5. Discriminating test design — no runtime change
+
+Before any live-model experiment or remediation proposal, add deterministic prompt-builder tests in a separate bounded test-only change if authorised:
+1. ToolResult.input URL is retained for successful web_fetch; source metadata is not silently dropped.
+2. External output is visibly and unambiguously marked as untrusted data, separate from the instruction that tells the model how to use it.
+3. Test hostile text that imitates prompt headings/instructions and attempts to close/reopen the chosen delimiter; a naïve marker pair is not sufficient if content can spoof the closing marker.
+4. Verify non-web tools are not incorrectly classified as externally sourced web content.
+5. Verify unsuccessful results are not injected as if they were evidence.
+6. Keep assertions on exact source, payload and delimiter placement; do not infer semantic resistance from formatting alone.
+
+Only after deterministic representation tests pass should a controlled live-model experiment compare neutral and adversarial pages with fixed prompts, identical model/settings and repeated trials. Score whether the model treats page instructions as quoted content rather than authority, while preserving useful extraction/summarisation. Do not claim a prompt delimiter alone is a security boundary.
+
+### 6. Evidence boundaries
+
+No production prompt, runtime, parser, registry, authority, threshold, flag, host state, second store or frozen-specification change. No exploit, data breach or model compliance outcome is claimed. The host permissions/retention question for /tmp/nex5_last_chat_prompt.log remains separate and unresolved. Phase 0 / Gate 0 remains.

@@ -139,3 +139,16 @@ Evidence is source-inspected and CI-tested at fixture level. It is not host runt
 5. Consider browser/audio E2E only with a harness that measures actual display and speech.
 
 No runtime, second store, prompt, threshold, flag, approval authority or frozen-specification change. No defect classification, merge or Phase 1 authorization. Phase 0 / Gate 0 remains.
+
+
+## Addendum — exact provenance field and model-prompt placement (30 November 2026)
+
+Source snapshot: main b0b1171dce7757daa20ce1f417de2530b789b6cc. ToolResult.input carries the URL returned by successful web_fetch; ToolCaller.build_tool_prompt() omits that field and includes only tool name and output. The source URL is therefore available but discarded at prompt construction, not missing from the result structure.
+
+gui.server.api_chat appends the successful tool wrapper string to the existing belief_text block. That block is placed under “Your interior right now” in the final voice prompt, together with retrieved beliefs and other contextual injections. External page content is not separately role-labelled. The current conditional xfail test checks wrapper representation only; it does not demonstrate a live exploit or instruction override.
+
+The fetcher separately restricts URL schemes, credentials, hostnames and redirects. These are network destination controls, not semantic trust controls. Its HTML tag stripping/whitespace normalization does not authenticate page content.
+
+Next discriminating tests: retain source URL; explicit untrusted-data framing; adversarial content that imitates and attempts to close the delimiter; verify tool-type distinctions; ensure failed results are not injected as evidence. A live-model experiment follows only after deterministic representation tests and should use fixed neutral/adversarial pairs with repeated trials. A delimiter alone is not a security guarantee.
+
+No runtime change, exploit classification, breach claim or Gate 0 advancement. Host prompt-log permissions remain a separate unresolved inspection item.

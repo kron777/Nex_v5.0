@@ -968,3 +968,12 @@ Two separate data/trust findings:
 - Trace JSONL text metadata is hashed, but the route separately writes full user/voice prompts to /tmp/nex5_last_chat_prompt.log for model turns. Actual host permissions/retention are UNKNOWN and need host inspection. Do not infer a breach.
 
 All inspected source modules for this path match main at b0b1171d; this branch remains test/documentation-only. No runtime change, defect classification, merge or Phase 1 authorization. See INDEX §147, manual Supplement 70, and the updated research report.
+
+
+## External tool-output provenance continuation — 30 November 2026
+
+Source inspection on main b0b1171dce7757daa20ce1f417de2530b789b6cc establishes that ToolResult.input carries the fetched URL, but ToolCaller.build_tool_prompt() omits it and emits external page text without an UNTRUSTED delimiter. gui.server.api_chat appends this wrapper output to the existing belief_text context block, which is then placed under “Your interior right now” in the model prompt. External page text is concatenated with other contextual material rather than separately role-labelled.
+
+The current conditional xfail test reproduces the missing provenance/trust marker. It does not demonstrate a live prompt-injection outcome. URL scheme/credential/domain restrictions and redirect blocking are separate network controls, not semantic trust controls.
+
+Next: deterministic builder tests for retained source URL, explicit untrusted-data framing, delimiter-spoofing hostile content, tool-type distinctions and unsuccessful-result non-injection. Only then consider controlled repeated live-model trials. Do not assume delimiters alone create a security boundary. No runtime change, exploit classification or Gate 0 advancement. See INDEX §148 and manual Supplement 71.
