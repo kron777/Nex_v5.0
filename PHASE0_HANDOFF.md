@@ -525,3 +525,10 @@ Follow-up to the Fountain/Genius continuation: source review confirms an additio
 Rechecked the historical `observation_reports/fire_path_tools_SCOPE.md` against current-main `tool_caller.py`, `tools.py` and `tests/test_tools.py`. Its claim that `python_exec` is a subprocess sandbox with a broad import allowlist is stale. Current source is a bounded, in-process AST numeric-expression interpreter; the human chat selector accepts only numeric expressions behind recognized calculation prefixes and constructs `print(...)`. It does not expose general Python execution, subprocess, filesystem or network use. No Fountain caller was found in the bounded `generator.py` read. A dated addendum preserves the original report; D-05 records the discrepancy; INDEX §92 / wire trace §29 map the current boundary.
 
 This interpreter is not the missing general Sentence Code, nor a typed operation/approval/verification contract. Canonical Sentence Code remains NOT LOCATED. No production code, flags or runtime changed; Gate 0 remains pending.
+
+
+## Post-snapshot correction — PR #369 status and current route (29 November 2026)
+
+The sentence-to-tool wire trace has been reconciled with repository history: PR #369 merged as `194c75c313e695b60f61d1f02b16f99434e2847d`; exact head `f9bd490eebab6c82f1a3704f7527291ff5489869` passed workflow `46119302748` / run #2294. The obsolete `should_use_tool(prompt, [])` route depiction was corrected to the current `should_use_tool(prompt)` call, and the no-longer-applicable empty-belief-list context claim was removed. The selector still receives raw user text rather than cognitive-faculty blocks or a located Sentence Code object.
+
+The existing arithmetic route is a narrow verified terminal capability, not a general operation compiler. It does not locate or replace the user's Sentence Code. The next trace must identify that existing artifact and its actual extrapolator/consumer path.
