@@ -622,3 +622,17 @@ INDEX §106 and portable NEX manual supplement 32 contain the trace.
 - WorldConsolidator remains Tier-7-only, while PipelineHooks can corroborate the additional Tier-6 candidates. Both feed the same scalar counter/promoter.
 - This is tracked launcher evidence, not live process observation. Actual active environment, selected rows and promotions remain UNKNOWN.
 - Do not alter the flags, candidate pool or decay windows without the governing contract. No runtime, schema or host change.
+
+## Sense-poll cursor replay and caught-failure acknowledgement — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §12.
+INDEX §107 and portable NEX manual supplement 33 contain the evidence.
+
+- `_sense_poll_loop()` reads up to 100 sense rows, runs A-F sequentially, advances its in-memory cursor after every call and persists the cursor every 50 rows or on orderly shutdown.
+- PR #486 adds a deterministic abrupt-exit fixture: 49 rows are processed through the real A-F pipeline/hook, then `SystemExit` simulates process loss before orderly save. Cursor remains 0; restart replays IDs 1–49, creating a second 49 F writes/callbacks; orderly shutdown saves cursor 49.
+- A second fixture injects a Writer failure in the real A-F pipeline. `run_pipeline()` catches it and returns 0, but the caller ignores the return, advances last_id and saves cursor 1. Restart does not retry that row.
+- Therefore delivery is mixed: abrupt interruption before checkpoint can replay already processed rows (nominally up to 49); caught row-level failures can be acknowledged and skipped. If cursor writes themselves fail repeatedly, `_save_cursor()` swallows the failure and the caller still resets its 50-row counter, so the 49-row bound is not guaranteed.
+- `pipeline_events` and callback payloads do not include the originating `sense_events.id`; replayed events lack a direct origin key, worsening the provenance gap in §105.
+- Latest test candidate head: `9a90afc471c983b4a06aea9a9bb75cea33c03553`; exact-head workflow is still running. Keep PR #486 draft.
+
+This is Phase 0 delivery/idempotency characterization, not a defect verdict. The intended delivery policy remains UNKNOWN. Do not add per-row acknowledgements, event IDs, deduplication, an outbox or cursor changes without authority. No runtime, schema, host or governance change. Gate 0 remains.
