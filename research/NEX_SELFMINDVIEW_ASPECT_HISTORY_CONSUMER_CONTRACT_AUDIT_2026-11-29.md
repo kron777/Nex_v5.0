@@ -48,3 +48,13 @@ The existing tests explain how the mismatch escaped:
 - PR #488 closes this specific gap by using the real reader over persisted temporary rows and comparing its result with a provider that supplies the expected field.
 
 This is a concrete test-design lesson: unit tests at producer and consumer endpoints can both pass while their connecting adapter/projection drops the contract field. Add at least one integration-level seam test for every typed or semi-structured reader-consumer boundary, especially where consumer defaults convert missing fields into plausible empty values.
+
+## Historical origin of the mismatch
+
+The relevant file history narrows when the contract split was introduced:
+
+- SelfMindView implementation commit 7418358c2a184cc8528e51e70305c8db3b35d81d (12 May 2026, 13:49 UTC) implemented the snapshot writer and aspect_history() projections from THEORY_OF_SELF_PROTOCOL. Its test plan included aspect_history("beliefs") but no attention projection contract test.
+- Phase-40 Metacognition commit fc8a8b2fe457ef6d17c8eb390a9c27fc5a767e89 (12 May 2026, 15:14 UTC) introduced attention_groove and read current_themes_json from aspect_history("attention"). The same commit added test_metacognition_drift.py with _attention_rows() and a MagicMock SelfMindView. The detector test therefore passed against a fabricated row shape while the pre-existing real reader continued to omit the field.
+- The original protocol commit 6eedd34e7ee598fab950db6a38a7b9b47aa4f798 predates both implementation and consumer. It documents the intended broad self-view and snapshot design, but does not specify the field-level contract for attention history.
+
+This supports a provenance statement: the mismatch was introduced at the Phase-40 consumer/reader seam and escaped because the new consumer test mocked the reader. It does not establish whether the intended correction is to extend the reader or constrain the consumer.
