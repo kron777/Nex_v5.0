@@ -3837,3 +3837,13 @@ The UI and server make concurrency possible:
 This is not yet a confirmed runtime occurrence. A separate test-only PR #509 now contains two deterministic concurrency characterization tests that force the read overlap and write order; exact-head CI is pending. The tests do not change production code. Also note the UI has no automatic retry loop, so the claim is not “the browser retries”; it is that concurrent submissions are possible and no in-flight guard was observed.
 
 Next: validate the fixture tests; if reproduced, determine intended ordering semantics and whether the Writer queue can support a short transaction/CAS or per-session serialization without blocking unrelated chat. Preserve the distinction between user-turn receipt and successful model reply. Do not add a new state store or modify runtime before evidence and authority review.
+
+
+
+## §156 — Existing Writer transaction may provide a bounded race remedy (30 November 2026)
+
+substrate/writer.py already provides Writer.transaction(callback). The callback executes on the single Writer worker thread after BEGIN IMMEDIATE and may read and write through the supplied SQLite connection in one transaction. The same Writer's synchronous methods must not be called from inside that callback (they would deadlock); the callback must use its supplied connection and must not let cursors/connections escape.
+
+This gives a plausible remediation path for §155 without adding a lock manager, event store or second writer: ensure the table exists before the transaction, then perform the state read, decay/integration calculation and upsert inside one Writer.transaction callback. For affect_carry, scope the read/update by session_id; for compassion_state, use id=1. The shared conversations Writer already serializes its queued writes, and BEGIN IMMEDIATE makes the read-modify-write atomic relative to other writers.
+
+This is only a candidate design. First confirm PR #509's deterministic tests reproduce the lost update, then add a test-only transaction prototype showing the same concurrent inputs serialize as intended. Check interactions with the current shared Writer, schema initialization and shutdown. Do not implement until test evidence, intended event semantics and Phase 0 authority are reviewed.

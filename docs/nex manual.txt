@@ -3876,3 +3876,13 @@ The enabled compassion and affect-carry paths both use read–calculate–write 
 This is a candidate race, not yet a confirmed runtime occurrence. Test-only PR #509 adds deterministic tests that force overlapping reads and a high-then-neutral write order; exact-head CI is pending. No production code changed. The browser does not automatically retry; the concern is concurrent submissions, not retry behavior.
 
 If tests reproduce, decide whether updates are ordered by user-turn receipt and whether a transaction/CAS or per-session serialization is appropriate. Do not create a second store or change runtime before evidence and authority review.
+
+
+
+# Supplement 79 — A bounded transaction primitive already exists (30 November 2026)
+
+substrate.Writer.transaction(callback) executes the callback on the Writer worker thread after BEGIN IMMEDIATE. The callback can read and write through the supplied connection in one transaction. It must not call the same Writer's synchronous methods from inside the callback (deadlock); use the supplied connection, and do not let the connection/cursors escape.
+
+If the §155 race is reproduced, a possible bounded remedy is to ensure the table exists first, then move the read, decay/integration calculation and upsert into one Writer.transaction callback. affect_carry reads/writes by session_id; compassion_state uses id=1. This could preserve the existing one-Writer-per-database architecture without a new store or lock manager.
+
+Candidate only. Confirm the race tests, then demonstrate the transaction alternative in tests before any runtime change. Respect the intended turn boundary and Phase 0 authority.

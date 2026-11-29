@@ -1033,3 +1033,9 @@ ThoughtPacket/CoherenceGate is internal thought admission; ToolCaller/ToolRegist
 ## 30 November — §155 concurrent affect-state candidate
 
 sendChat() posts once per submission but has no in-flight guard; Flask runs threaded=True. No automatic browser retry loop was found, but another user submission can occur while a prior POST is pending. api_chat stores each POST as a user message. compassion and affect_carry both read prior state, calculate, then write/upsert separately through the shared Writer; the read-calculate-write is not one atomic transaction. Concurrent requests may both read the same baseline, allowing a later neutral write to overwrite a high-distress update. Test-only PR #509 adds deterministic characterization; CI pending. Not a live runtime observation. See INDEX §155 and manual Supplement 78.
+
+
+
+## 30 November — §156 existing transaction primitive
+
+Writer.transaction(callback) already runs a read/write callback on the single Writer worker after BEGIN IMMEDIATE. It can make the affect read-modify-write atomic if the callback reads and writes via its supplied connection. Do not call the same Writer's synchronous methods inside the callback (deadlock). Candidate remedy: schema ensured first; then read, decay/integrate and upsert inside one transaction, keyed by session_id for affect_carry and id=1 for compassion_state. No new store/lock manager. Confirm PR #509 race reproduction and test a transaction prototype before any runtime change. See INDEX §156 and manual Supplement 79.

@@ -117,3 +117,8 @@ The browser sendChat() handler issues one POST per submission but does not disab
 compassion._advance_level() and affect_carry.update_and_carry() each read prior state, calculate decay/integration, then write/upsert through the shared conversations Writer. In the inspected functions the read-calculate-write is not one atomic transaction or protected by a per-state lock. Two concurrent requests can read the same previous state and serialize writes; a neutral value computed from stale baseline can overwrite a higher distress value written first. This is a candidate race, not a live runtime observation.
 
 Test-only PR #509 adds two deterministic concurrency characterization tests that force overlapping reads and high-then-neutral write order. CI is pending. No production changes. The UI does not automatically retry; the concern is possible concurrent submissions.
+
+
+## Finding H — bounded transaction primitive for the candidate race
+
+substrate.Writer.transaction(callback) executes on the single Writer worker after BEGIN IMMEDIATE and allows reads/writes through the supplied SQLite connection in one transaction. The callback must not call the same Writer's synchronous methods (deadlock) and must not let connection/cursors escape. This may support an atomic read-modify-write without a new store or lock manager: ensure schema first, then read prior value, compute decay/integration and upsert within the transaction. For affect_carry key by session_id; compassion_state is id=1. This is a candidate remediation only. First reproduce the race and demonstrate the transaction alternative in tests; no runtime change now.
