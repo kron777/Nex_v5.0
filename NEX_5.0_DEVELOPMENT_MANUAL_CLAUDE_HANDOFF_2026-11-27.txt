@@ -2496,3 +2496,23 @@ Use explicit edge labels: **OUTPUT HANDOFF**, **SHARED HELPER**, **SHARED SUBSTR
 The recursive test-tree inventory found dedicated Compassion, Compass and detector suites, but no dedicated filenames `test_upekkha.py`, `test_virya.py` or `test_prasrabdhi.py`. This is not proof of zero incidental coverage; no pairwise route test was run in this source-only pass.
 
 **Next bounded study:** continue the faculty census with exact imported symbols, arguments (including empty/default arguments), source-state reads/writes, separate route gates and final prompt destination. This is a tracing method, not authority for new wires or an experiment. No tests were run; no runtime, prompt, flags, host state or action authority changed. Mind Aspects remain interpretive; no faculty gains action approval or execution authority.
+
+---
+
+## 80. Thirteen chat prompt slots are not thirteen Mind Map nodes (29 November 2026)
+
+**Source snapshot:** NEX `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_CHAT_BLOCKS_VS_MIND_MAP_CROSSWALK_2026-11-29.md`.
+
+The chat assembler's thirteen ordered slots are composition inputs, not a census of the descriptive Mind Map:
+
+- **Eight stance/affect slots:** compassion, compass, equanimity, apramada, virya, sraddha, prasrabdhi, affect_carry.
+- **Five support/context slots:** operator, operator_anchor, convo, spectrum, tag.
+
+The map contains direct-name entries for karuna, upeksa, apramada, virya, prasrabdhi and sraddha, but the chat slot and map entry are not automatically identical implementations. Compass is a composite read of care, clarity, affliction and moral-weight dimensions, not a single same-name map factor. Affect-carry is a per-session tone mechanism; the map's vedana/feeling-tone theme is not enough to assert a one-to-one schema. Many other map entries (e.g. amoha, alobha, vedana, mana, vicikitsa, drsti, smrti, vitarka and vicara) are not standalone chat prompt slots.
+
+The chat workspace operates on ordered `(kind, text)` pairs, the Python `_CHAT_BLOCK_SALIENCE` dictionary and a character-budget selector. It does not read Mind Map nodes or factor placement. Compassion and Compass being exempt from workspace eviction only means their text is not discarded by that prompt-space selector; it grants no action authority. Fountain-side workspace arbitration is a different candidate set with different semantics.
+
+`MIND_MAP.yaml` explicitly says descriptive-only/no action authority; the map validator scans runtime Python for imports/YAML loads, and `tests/test_mind_map_policy.py` protects the prohibition. No map-to-runtime selection wire is present or permitted by this policy.
+
+**Disposition:** use the term “13 prompt-block slots”, not “13 Mind Aspects”. Keep the descriptive map, interpretive faculties and prompt assembly separate. The slots do not constitute Sentence Code or a typed operation representation. No runtime, prompt budget, flag, map, tests, host state or action authority changed; no behavioural experiment was run.
