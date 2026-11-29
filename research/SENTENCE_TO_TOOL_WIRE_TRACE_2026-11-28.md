@@ -194,6 +194,15 @@ Do not substitute similarly named artifacts:
 
 A separate `kron777/Nex_v5.0_research` repository (147 entries, last pushed 9 October 2026) contains historical analysis of Fountain output and chat-response opcode patterns, not an executable compiler. Its `ACTION_PROPOSAL` examples are reflective question-form text; `COMMITMENT_SINGULAR` has two examples and is explicitly tentative (one future-tense promise, one descriptive statement about actions). These are not typed operations or proven execution requests. `rdo.objective.v1` is a typed, external/advisory development-objective intake that excludes executable commands and approval, while RDO's extrapolator expands structured engineering obligations; it is not the runtime Sentence Code path. Continue locating the user-confirmed representation by actual source references, schema and consumers. Do not recreate it or derive it from the historical opcode taxonomy.
 
+
+### Stage-world commitment records are not the runtime sentence bridge
+
+`theory_x.stage_world.commitments.parse()` recognises NEX-authored first-person future/commitment phrases (`I will`, `I'll`, `I am going to`, `I commit to`, `I promise to`). `scan()` reads Fountain `thought` rows and NEX-role chat rows, then stores `commitment` or `intention` records with a deadline, counterparty and narrow `think`/`speak`/`uncheckable` discharge classification. User-role text is not parsed into actions; an admin-user message is considered only for release of an existing commitment.
+
+The record is later examined by the expectation reconciler against NEX's subsequent Fountain thoughts or operator-session replies. It is a self-obligation/evidence ledger, not a user command schema or executor. The module docstring says activation is dark-by-default behind `NEX5_COMMITMENTS=1`, but `scan()` itself does not check `enabled()`. No call to `scan()` was found in current `run.py` or `gui/server.py::api_chat`; the tests call it directly. The production activation path remains NOT LOCATED.
+
+Keep this mechanism separate from the target edge: a statement that NEX will perform something is not a command already authorized for execution. The existing Sentence Code path remains to be located by its real producer, schema and consumer.
+
 ### Stage-2 Membrane flush and F-step semantics
 
 The Stage-2 Membrane module docstring claims that flushed entries are synthesised into pattern-sensations and fed back through the A–F pipeline. The current _accumulator_loop() only logs the number of returned entries and discards the list. The inspected GUI, Fountain generator and crystallizer have no Stage-2 accumulator consumer. This is a source/documentation contract mismatch, not yet a verified defect; the docstring may be stale or the feedback wire may be missing.
