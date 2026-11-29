@@ -2540,6 +2540,10 @@ The carry update is executed before empty-text filtering and receives all thirte
 
 `tests/test_self_present.py` proves `evolve()` with manually changing synthetic dictionaries and verifies bounded carry/yield. Its assembly integration test checks only that one enabled assembly call persists a row. `tests/test_chat_blocks_budget.py` checks byte-identical default-off behaviour, exempt-block retention and that the enabled selector returns a string. These tests do not establish that current route assembly supplies changing per-turn salience or that a carried winner changes the live prompt selection.
 
+### Adapter-level test coverage
+
+`tests/test_chat_arbiter.py` tests high-versus-low salience in the pure selector. `tests/test_chat_blocks_budget.py` tests default-off identity, exempt retention and that the enabled wrapper returns a string; it does not assert the final `_assemble_chat_blocks()` selection for high/low non-exempt blocks. This is an adapter coverage gap, not proof of a ranking bug. A future test should be written only after the static-versus-dynamic salience contract is settled.
+
 ### Disposition
 
 This is a **design-to-adapter input-contract gap**, not a demonstrated host behavioural defect. The core blending algorithm works for changing inputs; the current adapter supplies fixed priorities. Both `NEX5_CHAT_WORKSPACE` and `NEX5_SELF_PRESENT` are default-off in source, and live host flag values remain UNKNOWN. Do not infer this is active on the user's machine.
