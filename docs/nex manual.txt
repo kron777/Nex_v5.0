@@ -498,6 +498,8 @@ MembraneState.snapshot() also delegates directly to self_model.snapshot().
 
 The live SelfModel snapshot calls DynamicState.status() twice when a DynamicState is attached: once for meta-awareness and once for attention. Each status is itself a composite best-effort observation. This creates a possibility of temporal mismatch, but no incorrect user-facing behaviour has been demonstrated.
 
+The design-history documents support this split: `theory_x/SELF_MODEL_DESIGN.md` describes the model as call-driven on INSIDE queries, while `theory_x/SELF_MODEL_B1_DESIGN.md` explicitly says the TTL cache is for background SentienceNode polling, not per-request prompt injection. The router's direct live `snapshot()` is therefore intentional according to the recorded design. This is design-history evidence, not governing authority. The remaining locator question is who invokes `SelfModel.tick()` for monitoring; do not assume the missing caller is a runtime defect without completing that search.
+
 gui/server.py registers SelfModel as a process-lifetime SentienceNode. In the inspected GUI route, the explicit per-turn tick is for BehaviouralSelfModel, not SelfModel. The Theory X protocol says tick is called once per chat turn, but registration alone does not prove a scheduler invokes it. Locate the actual registry/tick caller before making claims.
 
 tests/test_self_model.py checks SelfModel protocol conformance, cache population and TTL behaviour, and direct snapshot shape. Its header explicitly says it does not test GUI wiring. These tests do not establish that the cache supplies prompt context or that the route snapshot is temporally coherent.
