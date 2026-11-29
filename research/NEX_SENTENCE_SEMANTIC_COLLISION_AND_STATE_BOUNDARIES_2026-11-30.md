@@ -80,3 +80,10 @@ Adjacent primitive: stage3_world_model/harmonizer.py has a dark semantic-conflic
 Architectural implication: audit the vocabulary, source records, writers/readers, invocation paths and utterance identity for each commitment mechanism before adding anything. Do not create a second event store; InfluenceRecord remains observational only and must not become decision authority.
 
 Evidence: source-inspected in the named primary entry points; full-tree caller census and host service inspection remain outstanding. No code/runtime/spec/roadmap change; no Gate 0 advancement.
+
+
+## Finding D — verification layers have different contracts
+
+The repository includes a read-only source-recovery probe (verifier_probe_stage1.py), a standalone belief-to-source fidelity script (verifier_stage2.py), and a chat provenance module that measures user-turn mirroring. verifier_stage2.py writes a separate offline verification.db and its CONFIRMED verdict means faithful to a source headline, not true in the world. NO_SOURCE_FOUND means the verifier could not recover a source, not that the belief is false. stage_provenance/provenance.py deliberately has no self-grounded verdict because prior grounding tests did not discriminate. api_chat's anti-repeat and provenance retries select by repetition and mirror metrics, not factual consistency with the tool result.
+
+These are not interchangeable. A verifier must name its object and claim: source recovery, source fidelity, reply non-mirroring, operation-result consistency or external truth. The narrow missing contract for sentence-to-operation is consistency between typed operation, actual result and final answer. No generic verifier score or new store is proposed.

@@ -1003,3 +1003,9 @@ Separate “commitment” mechanisms: stage_world/commitments.py parses NEX-auth
 Adjacent primitive: harmonizer.py has a dark semantic-conflict path using embeddings for same-topic matching plus negation disagreement, only when token conflict score is zero. It compares beliefs, not speech acts, and is not a universal parser.
 
 Next: census exact writers/readers/invocation and event identity for each “commitment” meaning. Do not create a second event store; InfluenceRecord remains observational, not authority. See INDEX §150 and manual Supplement 73.
+
+
+
+## 30 November — §151 verification contract distinctions
+
+Separate source recovery (verifier_probe_stage1.py), belief-to-source fidelity (verifier_stage2.py, writes a separate offline verification.db and does not establish world truth), reply non-mirroring (stage_provenance/provenance.py), and final-answer correctness. The provenance path deliberately has no self-grounded verdict; api_chat retries on repetition/mirror metrics, not tool-result factual consistency. A less-mirrored answer is not thereby more accurate. For sentence-to-operation, the missing narrow contract is consistency between typed operation, actual execution result and final user-facing answer. Do not merge these verifier types or add a generic score. See INDEX §151 and manual Supplement 74.

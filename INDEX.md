@@ -3756,3 +3756,18 @@ Adjacent primitive: stage3_world_model/harmonizer.py already has a dark semantic
 The architectural implication is a vocabulary/connection audit before designing new machinery: identify which “commitment” each component means, where its source records live, who writes/reads them, and whether the same utterance identity is preserved. Do not create another event store. If a shared semantic event contract is later justified, first test whether the existing message row ID and default-off InfluenceRecord trace can provide the source anchor and observational ancestry; the trace must remain observational and must not become a decision authority.
 
 Evidence: source-inspected in the named primary entry points; no full-tree runtime caller census or host service inspection yet. No assertion that the ledger is definitely inactive. No code, tests, schema, runtime, frozen-specification or roadmap changes. No Gate 0 advancement.
+
+
+
+## §151 — Verification layers are not interchangeable (30 November 2026)
+
+The source tree contains several mechanisms whose names can suggest “verification”, but their contracts differ:
+
+- verifier_probe_stage1.py is a read-only probe that attempts to recover the likely sense_event URL for a stored belief by token overlap. It tests whether backward source recovery is plausible.
+- verifier_stage2.py is a standalone source-fidelity script for beliefs precipitated from sense events. It compares a belief with a recovered source title and writes verdicts to a separate verification.db. Its own contract says CONFIRMED means faithful to the source headline, not true in the world. NO_SOURCE_FOUND is a verifier miss, not evidence of distortion. This is not a final-chat-reply verifier and is not shown wired into api_chat.
+- stage_provenance/provenance.py measures how much a reply mirrors the user's own turn. It deliberately has no “self-grounded” verdict because grounding tests did not discriminate; its cue can trigger a further model generation based on mirror score.
+- api_chat's anti-repeat and provenance retries select candidates by repetition and mirror score. The inspected route does not independently check a factual final reply against the tool result before returning it.
+
+Therefore, “verification” must always name its object and claim: source recovery, source fidelity, reply non-mirroring, operation-result consistency, or external truth. Passing one is not evidence for another. In particular, a reply that is less mirrored is not thereby more accurate; a belief that faithfully matches a headline is not thereby true; and a tool result existing is not proof the final answer preserved it.
+
+Architectural consequence: keep separate verifier contracts and evidence levels. The sentence-to-operation pathway needs a narrow result-consistency check tied to the actual typed operation/result and final answer, not a generic score or a reuse of the provenance mirror metric. That is a research direction only; no production verifier is proposed or added here.

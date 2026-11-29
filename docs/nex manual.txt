@@ -3824,3 +3824,13 @@ The primary boot and chat entry points inspected so far (run.py, gui/server.py a
 NEX also has a dark semantic-conflict path in stage3_world_model/harmonizer.py: with NEX5_SEMANTIC_CONFLICT enabled, embeddings can establish same-topic belief pairs and a negation signal can distinguish polarity. That is a belief conflict detector, not a sentence speech-act parser. It may be an adjacent design reference, but it should not be generalized without evidence.
 
 Before proposing new machinery, map each use of “commitment”: source record, writer, reader, invocation path, and whether utterance identity is preserved. Do not add a second event store. Keep InfluenceRecord observational only; it must not become a decision authority.
+
+
+
+# Supplement 74 — Verification means different things at different boundaries (30 November 2026)
+
+NEX has several distinct verification-adjacent mechanisms. verifier_probe_stage1.py attempts to recover a source URL for a stored belief. verifier_stage2.py checks whether a belief faithfully represents a recovered source headline and writes a separate verification.db; it explicitly does not establish world truth. stage_provenance/provenance.py measures reply mirroring and deliberately offers no self-grounded verdict because its grounding tests did not discriminate. api_chat's anti-repeat and provenance retries select for non-repetition and lower mirroring, not factual correctness against a tool result.
+
+Do not collapse these into one “verifier”. A result must identify its object and claim: source recovery, source fidelity, reply non-mirroring, operation-result consistency, or truth in the world. For sentence-to-operation work, the missing narrow contract is consistency between the typed operation, actual execution result, and final user-facing answer. A less-mirrored answer is not automatically more accurate.
+
+Research only. No new verifier, store, runtime change or Gate 0 advancement.
