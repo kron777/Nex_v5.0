@@ -77,3 +77,8 @@ The test uses temporary substrate files and a mocked VoiceClient; it does not bo
 ## Exact-head fixture result — PR #480 (29 November 2026)
 
 Workflow `46261098808` passed at head `a94c85511d4eee6aa3eb1e9cfbb9ce7dea4d68f1`: 3,080 passed, 7 skipped, 5 xfailed, 86 subtests. Baseline gate and disposable sandbox probe passed. Mind Map check reported 30 nodes, 0 unverified, 12 dark, 2 blocked. This validates the two successive prompt-build assertions in temporary fixtures only; it does not establish live prompt frequency, model uptake or behavioural effect.
+
+
+## Lifecycle eligibility boundary
+
+A deeper pass found that the direct `self_downtime` Fountain prompt query filters only by source and ordering; it does not filter tier, paused state, age or retirement marker and does not update `last_referenced_at`. The Stage-3 decay path can age an unreferenced Tier-6 row to Tier 7 and then Tier 8 under the tracked `NEX5_TIER_CLIMB=1` policy, yet the direct prompt can still select it. See `research/NEX_DOWNTIME_PROMPT_LIFECYCLE_FILTER_GAP_2026-11-29.md` and INDEX §93. Draft PR #483 characterizes this with a real recorder/decay/prompt fixture; exact-head CI pending. The source comment calls the witness a standing self-description, so intended exemption remains UNKNOWN.
