@@ -32,7 +32,11 @@
    - It is persisted only as the tool's *name* on the reply row, and only when it succeeded. A failed attempt stores NULL, the same as no tool.
    - The opt-in M0.5 trace links sentence row → operation → reply row, but records no operation identity, arguments or result, and lists silent Mind Aspect blocks as "selected". (SRC + new TEST, 4 tests)
 
-4. **Verified outcomes reach later interpretation through exactly one implemented path:** expectation learning → belief confidence → retrieval ranking and prompt. Commitment verdicts are adjudicated and can be recorded as affect signals (`event_valence`, `affect_nudges`), but they are not learned into belief confidence, and no enabled interpretation consumer has been identified. The Apramada aspect, which guards "held commitments", reads a different source under the same name. (SRC)
+4. **Verified outcomes reach later interpretation through two implemented belief-confidence paths** (source-level; host and behavioural effect UNKNOWN):
+   - expectation learning → basis-belief confidence → retrieval ranking and prompt;
+   - prediction surprise → `surprise_events` → crystallizer confidence for new Fountain beliefs → retrieval (also read by AffectState).
+
+   The second path was added after founder review. Commitment verdicts are adjudicated and can be recorded as affect signals (`event_valence`, `affect_nudges`), but they are not learned into belief confidence, and no enabled interpretation consumer has been identified. The Apramada aspect, which guards "held commitments", reads a different source under the same name. (SRC)
 
 ---
 
@@ -137,6 +141,9 @@ The manual's §2 already says a repeated defect suggests a shared invariant. Thi
 1. Owned-belief expectations and surprise predictions → `reconcile()` → `_learn()` moves the confidence of basis beliefs (`expectations.py:583-660`, CAS since G-79). `BeliefRetriever` then scores overlap × confidence and orders by `confidence DESC` (`retrieval.py:162-165, 218`), and the prompt renders `[Tier t | conf]` (`retrieval.py:60-75`). A verified outcome therefore changes what later turns retrieve and show.
 2. GeniusTagger scores → `quality_synthesis` → `quality_signal.json` → Stage-2 attention multipliers (`NEX5_QUALITY_SYNTH=1`). This is a *quality* loop, not a verified-effect loop.
 3. Corroboration → tier promotion → retrieval eligibility (`tier <= 6`). This counts updates, not cases (C2).
+4. **Prediction surprise → new belief confidence.** PredictiveSubstrate writes `surprise_events`. The crystallizer calls `surprise_weighting.confidence_for_fire()` under `NEX5_SURPRISE_WEIGHT` (source default `"1"`; the launcher sets 1), at `crystallizer.py:485-494`. That function sets the confidence of each newly crystallized Fountain belief from the latest `surprise_events` row in the preceding 60 seconds (`surprise_weighting.py:49-55`). It reads `surprise_score` and does not filter on prediction type, `surprise_flag` or the fire it is weighting. Retrieval then scores overlap × confidence. AffectState also reads `surprise_events` (`affect_state.py:265`).
+
+   Whether "latest row in a 60-second window, unfiltered" is the intended signal contract is UNKNOWN; this is not a selected fix. The path was reported in founder review on #476 and confirmed against source here.
 
 **Open at the last step:**
 - **Commitments.** Verdicts are adjudicated and recorded as affect signals.
@@ -175,7 +182,7 @@ Apramada reading open, near-deadline ledger commitments would be a non-gating in
 |---|---|---|
 | 6 | Mostly **side by side**. Real couplings are same-turn function reads: compass ← amoha and affliction detectors; virya ← `upekkha.equanimity_read`; prasrabdhi ← virya helpers; upekkha and affect_carry ← `compassion.distress_salience`. No aspect consumes another's persisted output on the chat path. Integration is prompt co-presence. | SRC (import census) |
 | 7 | **Safe locus:** conditioning an aspect's *own* interpretive output on another's read value. This already exists: upekkha suppresses its own cue when care is warranted. That changes what an aspect says, not whether anything may act. The clearest unbuilt instance is Apramada reading the commitments ledger (C3). **Unsafe:** any reading used as an eligibility input to tool selection, execution or another aspect's admission. Record such conditioning as a trace edge (`conditioned_on`), never as a gate. | SRC + design boundary (manual §4) |
-| 8 | See C3. **Implemented:** expectation learning → belief confidence → retrieval and prompt; quality synthesis → attention; corroboration → tier. **Partial:** commitment outcome → `event_valence`/`affect_nudges` (launcher-armed), but no interpretation consumer, and the mood reader is behind `NEX5_EXPECT_MOOD`, which the launcher does not set. **Open:** tool verification. | SRC |
+| 8 | See C3. **Implemented:** expectation learning → belief confidence → retrieval and prompt; prediction surprise → crystallizer confidence → retrieval (unfiltered latest-row contract open); quality synthesis → attention; corroboration → tier. **Partial:** commitment outcome → `event_valence`/`affect_nudges` (launcher-armed), but no interpretation consumer, and the mood reader is behind `NEX5_EXPECT_MOOD`, which the launcher does not set. **Open:** tool verification. | SRC |
 | 9 | Data-driven relationship detectors exist: Harmonizer and Synergizer `belief_edges`, NovelAssociation, WorldConsolidator clusters, Metacognition groove and drift, predictive surprise. They reach interpretation through spreading activation, which labels neighbours `TENSION/BRIDGE/SUPPORT/REFINE` in the prompt (`retrieval.py:247-307`, `60-75`). They are inspectable (edge tables) and testable with deterministic embedding seams (PR #486 pattern). `_epistemic_temperature` is computed and attached to every retrieved belief but not rendered on the chat path. | SRC |
 | 10 | **Conceptual only.** `MIND_MAP.yaml` declares 12 property→role constraints, one hard dependency (`p9→p8`) and one undetermined pair. There are no faculty→faculty runtime edges. Runtime couplings such as compass→detectors appear only as free-text node notes (G-95/#366). Map placement carries no causal authority, and the validator plus `tests/test_mind_map_policy.py` enforce that. | SRC |
 
