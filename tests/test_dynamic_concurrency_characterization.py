@@ -763,3 +763,94 @@ def test_sense_poll_advances_cursor_after_partial_f_step_writer_failure():
     assert len(failed_pipeline_writes) == 1, "the partially processed row is not retried after cursor advancement"
     assert len(membrane._accumulator) == 1, "the skipped row is not applied a second time"
     assert hook_calls == []
+
+def test_failed_cursor_checkpoints_can_expand_replay_window_past_49_rows():
+    """Failed save attempts reset the local 50-row counter without persistence."""
+    from unittest.mock import patch
+
+    from theory_x.stage2_dynamic import _sense_poll_loop
+
+    cursor = {"value": 0}
+    save_attempts = []
+    processed = []
+
+    rows = [
+        {
+            "id": index,
+            "stream": "ai_research.arxiv",
+            "payload": '{"title":"neural model research"}',
+            "provenance": "test://cursor-checkpoint-failure",
+            "timestamp": 1_800_000_000 + index,
+        }
+        for index in range(1, 101)
+    ]
+
+    class DynamicReader:
+        def read_one(self, sql, params=()):
+            return {"value": cursor["value"]}
+
+    class SenseReader:
+        def read(self, sql, params=()):
+            return [row for row in rows if row["id"] > params[0]][:100]
+
+    class FailingCheckpointWriter:
+        def write(self, sql, params=()):
+            if "INSERT OR REPLACE INTO dynamic_cursor" in sql:
+                save_attempts.append(params[1])
+                raise OSError("injected cursor checkpoint failure")
+            return 1
+
+    class ReliableCheckpointWriter:
+        def write(self, sql, params=()):
+            if "INSERT OR REPLACE INTO dynamic_cursor" in sql:
+                cursor["value"] = params[1]
+            return 1
+
+    class AbruptExit:
+        def is_set(self):
+            return False
+
+        def wait(self, timeout=None):
+            raise SystemExit("simulated interruption after failed checkpoints")
+
+    class StopAfterPoll:
+        def __init__(self):
+            self.stopped = False
+
+        def is_set(self):
+            return self.stopped
+
+        def wait(self, timeout=None):
+            self.stopped = True
+            return True
+
+    def make_state(writer):
+        state = type("State", (), {})()
+        state.readers = {"sense": SenseReader(), "dynamic": DynamicReader()}
+        state.writers = {"dynamic": writer}
+        state.tree = BonsaiTree()
+        state.tree.init_tree()
+        state.membrane = Membrane()
+        state._pipeline_runs = 0
+        return state
+
+    def record_row(row, tree, membrane, writer, hook=None):
+        processed.append(row["id"])
+        return 1
+
+    first_state = make_state(FailingCheckpointWriter())
+    with patch("theory_x.stage2_dynamic.run_pipeline", side_effect=record_row):
+        with pytest.raises(SystemExit, match="simulated interruption"):
+            _sense_poll_loop(first_state, AbruptExit())
+
+    assert processed == list(range(1, 101))
+    assert save_attempts == [50, 100]
+    assert cursor["value"] == 0, "both checkpoint writes failed and were swallowed"
+
+    replay_start = len(processed)
+    second_state = make_state(ReliableCheckpointWriter())
+    with patch("theory_x.stage2_dynamic.run_pipeline", side_effect=record_row):
+        _sense_poll_loop(second_state, StopAfterPoll())
+
+    assert processed[replay_start:] == list(range(1, 101))
+    assert cursor["value"] == 100
