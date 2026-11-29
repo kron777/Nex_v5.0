@@ -89,7 +89,7 @@ Do not connect it blindly: RDO objective obligations describe development work, 
 
 ## 6. Limits and next wire
 
-This is a narrow safety and dataflow correction, not completion of the human-sentence-to-machine-code objective. It covers simple arithmetic only. The next step is to design and test a typed intermediate operation representation for broader capabilities, with explicit schemas, provenance, preconditions, approval policy and post-execution verification. It must reuse the existing capability and governance boundaries rather than introducing a second execution framework.
+This is a narrow safety and dataflow correction, not completion of the human-sentence-to-machine-code objective. It covers simple arithmetic only. The next step is to locate and trace the user's already-existing Sentence Code representation before proposing any representation change. Once its producer, schema/version and consumers are pinned, compare its actual contract with the existing capability interface. Only an evidence-backed missing field or contract may justify a bounded extension proposal; do not design a replacement. Provenance, preconditions, capability validation, approval where required and post-execution verification remain distinct concerns.
 
 ## 7. Sentience 5.5 comparison — useful sketch, not a working execution bridge
 
@@ -169,7 +169,7 @@ A current-source inspection of `ToolResult` and `ToolCaller.build_tool_prompt()`
 - `build_tool_prompt()` formats only the tool name and raw output, followed by "Answer the question using this information." It does not include the input/source URL and does not explicitly delimit the fetched output as untrusted data.
 - The GUI appends this wrapper to `belief_text`, which is later inserted under `Your interior right now:` in `VoiceRequest.prompt` (the user-role message). The route passes `beliefs=None` to `VoiceClient.speak()`, so this content is not inserted through the separate system-prompt beliefs argument. The optional trace overlay records only tool name/success/error type and tool name/injection length; it does not record the input/source URL or output content. The current selector still selects from the user's raw prompt, so fetched content does not directly invoke a second tool in the same route. However, remote text is presented as internal context and can influence the model's answer; any future operation-proposal path must prevent retrieved content from becoming instructions or authority.
 
-This is a source-derived prompt-injection/provenance risk, not an exploit reproduced. Next bounded test: inject a controlled hostile-looking web response through the mocked registry and inspect the exact prompt boundary; then specify source provenance and untrusted-data treatment before changing the wrapper. No runtime change is made in this research pass.
+This is a source-derived prompt-injection/provenance risk, not an exploit reproduced. The bounded test is now merged as PR #471 (`b0b1171d`): `tests/test_tool_prompt_trust.py` constructs a successful mocked `web_fetch` result containing a known source URL and hostile-looking external text, then inspects `ToolCaller.build_tool_prompt()` for source retention and an explicit untrusted-data marker. Exact-head workflow `46231394283` passed, and post-merge full-main workflow `46232939895` passed (3,078 passed, 7 skipped, 4 xfailed, 86 subtests). The test intentionally xfails on the current wrapper because it drops the source and omits the marker. This is detection evidence, not proof of remediation or an exploit demonstration. No runtime change was made.
 
 
 ## 12. Current-main continuation — 29 November 2026
@@ -184,7 +184,7 @@ The current chat-faculty trace maps thirteen faculty blocks into prompt assembly
 
 ### Existing Sentence Code — locator status
 
-The user has confirmed that the Sentence Code representation already exists and must be reused. This trace has not yet pinned its canonical source path/schema, producer or consumer. This is a locator gap, not a claim of absence. The current tree has no path named sentence_code, SentenceCode or sentence compiler; GitHub code-search results were incomplete and cannot prove absence.
+The user has confirmed that the Sentence Code representation already exists and must be reused. This trace has not yet pinned its canonical source path/schema, producer or consumer. This is a locator gap, not a claim of absence. The inspected source tree has no path named `sentence_code`, `SentenceCode` or sentence compiler. GitHub reports `is_code_search_indexed=false` for `Nex_v5.0`, `Sentience_5.5` and `Nex_v5.0_research`; zero-result code searches are therefore not evidence of absence.
 
 Do not substitute similarly named artifacts:
 - SENTIENCE_PROGRAM.md is a phased functional-analogue engineering programme.
@@ -192,7 +192,7 @@ Do not substitute similarly named artifacts:
 - theory_x/SENTIENCE_TRANSLATION_MAP.md is a historical May 2026 Sentience 5.5-to-NEX port crosswalk.
 - The RDO Recursive Extrapolator expands structured development obligations; it is not the runtime sentence-to-tool executor.
 
-Continue locating the existing representation by its actual source references, schema and consumers. Do not recreate it or design a replacement envelope before that trace is complete.
+A separate `kron777/Nex_v5.0_research` repository (147 entries, last pushed 9 October 2026) contains historical analysis of Fountain output and chat-response opcode patterns, not an executable compiler. Its `ACTION_PROPOSAL` examples are reflective question-form text; `COMMITMENT_SINGULAR` has two examples and is explicitly tentative (one future-tense promise, one descriptive statement about actions). These are not typed operations or proven execution requests. `rdo.objective.v1` is a typed, external/advisory development-objective intake that excludes executable commands and approval, while RDO's extrapolator expands structured engineering obligations; it is not the runtime Sentence Code path. Continue locating the user-confirmed representation by actual source references, schema and consumers. Do not recreate it or derive it from the historical opcode taxonomy.
 
 ### Stage-2 Membrane flush and F-step semantics
 
