@@ -981,27 +981,45 @@ authority changes. Phase 0/Gate 0 remains.
 
 ======================================================================
 RESEARCH SUPPLEMENT 13 — 29 NOVEMBER 2026
-SNAPSHOT SHUTDOWN, METACOGNITION DELIVERY AND INTEROCEPTION FRESHNESS
+TWO SNAPSHOT SYSTEMS, SHUTDOWN OWNERSHIP AND INTEROCEPTION FRESHNESS
 ======================================================================
 
 See INDEX.md §87 and:
 research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md
 
-SNAPSHOT WRITER
-- run.py creates StateSnapshotWriter and passes it into the Fountain builder.
-- The Fountain loop writes after an eligible generation attempt, whether or
-  not the attempt returned a thought. This is broader than the class
-  docstring's "after each fountain fire".
-- StateSnapshotWriter.__init__ installs its own SIGTERM handler after
-  run.py has already installed the boot-shutdown handler. Until the final
-  graceful-standby handler is installed after app construction, this
-  temporarily replaces the intended boot handler.
+IMPORTANT: NEX has TWO distinct snapshot systems.
+
+1. PER-FIRE TEMPORAL WITNESS
+   FountainGenerator._capture_fire_snapshot() calls
+   theory_x.snapshots.snapshots.capture_snapshot() after both the main
+   LLM fire and a substrate-voice fire. It inserts a row keyed by
+   fountain_event_id into dynamic.db.substrate_snapshots through the
+   Dynamic Writer. Capture is partial: several values are currently
+   NULL or empty, and retention_tier begins NULL. The snapshots CLI
+   provides scoring, backfill, pinning and pruning. No automatic
+   scoring scheduler was identified in the inspected boot/Fountain path.
+
+2. RESTART-STATE JSON
+   run.py constructs StateSnapshotWriter and passes it into the Fountain
+   builder. The loop writes state_snapshot.json after eligible generation
+   attempts, even if no thought is returned. ResumptionSeeder reads this
+   JSON on the next boot to promote selected existing belief IDs and
+   reissue pending probes.
+
+These stores have different schemas, cadence and consumers. The old
+SUBSTRATE_SNAPSHOTS.md describes the per-fire table, not the restart JSON.
+Do not describe them as one continuity mechanism.
+
+RESTART SNAPSHOT SHUTDOWN
+- StateSnapshotWriter.__init__ replaces run.py's already-installed boot
+  SIGTERM handler until the final graceful-standby handler is installed
+  after app construction.
 - Normal graceful standby drains/closes state and ends with os._exit(0).
-  It does not explicitly write a final snapshot, and os._exit bypasses
-  the registered atexit snapshot callback. The documented final-snapshot
-  guarantee is therefore not established on this path.
+  It does not explicitly write a final restart snapshot; os._exit bypasses
+  the registered atexit callback. A final restart-state snapshot is not
+  source-established on this path.
 - This is source evidence, not a host-level shutdown reproduction. Do not
-  change signal ownership or shutdown ordering without a focused test and
+  change signal ownership or shutdown ordering without focused tests and
   governance review.
 
 METACOGNITION
@@ -1009,25 +1027,23 @@ METACOGNITION
   non-empty output to belief_text and sends the accumulated context through
   the VoiceRequest path.
 - _write_event invalidates the cache after its synchronous Writer call;
-  tick() refreshes the cache before returning. New events can therefore
-  reach same-turn formatting.
-- PR #450 provides route-level fixture evidence through mocked transport.
-  This is prompt/transport delivery, not proof of model uptake or
-  beneficial behavioural effect.
+  tick() refreshes the cache before returning. New events can reach
+  same-turn formatting.
+- PR #450 provides mocked route-level evidence. This is prompt/transport
+  delivery, not proof of model uptake or beneficial behaviour.
 
 INTEROCEPTION
 - Stage-1 Interoception polls every 30 seconds. Its SenseEvent has a sample
   timestamp; its payload also contains last_created_at and
   beliefs_since_last_poll.
-- Stage-4 SelfModel reads only the latest payload, discards the row
-  timestamp and omits last_created_at and delta from its snapshot. Its
-  prompt formatter shows counts without a freshness qualifier and does
-  not consult scheduler last_poll_at/last_error.
-- A stale sample could be shown as current without a visible age. No stale
-  host sample has been observed; this is a source-level observability gap.
+- Stage-4 SelfModel reads only the latest payload, drops the row timestamp,
+  last_created_at and delta, and formats counts without a freshness
+  qualifier. No stale host sample has been observed.
 
 NEXT STUDY
-Add isolated characterization for snapshot signal ownership and final
-write semantics, plus a controlled old-sample SelfModel test. Do not
-implement a shutdown redesign or invent a freshness threshold before the
-contract is tested and authority is clear. Keep Phase 0 / Gate 0 in force.
+Add isolated characterization for restart snapshot signal ownership and
+final-write semantics, plus a controlled old-sample SelfModel test.
+Separately establish whether per-fire temporal-witness scoring is
+intentionally manual or has another scheduler/caller. Do not implement
+a shutdown redesign or invent a freshness threshold before the contract
+is tested and authority is clear. Keep Phase 0 / Gate 0 in force.
