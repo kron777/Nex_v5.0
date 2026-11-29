@@ -626,3 +626,17 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Test boundary:** tests/test_phrasing_rotate.py tests the pure rotation helper only. No prompt-manifest equivalence test was found in the inspected test tree; tests were not executed.
 
 **Disposition:** OPEN instrumentation question. Establish whether the manifest is intended to represent pre- or post-transform assembly; if the final model input is the audit target, capture after every text mutation or record separate explicitly labelled snapshots. No source change; Phase 0/Gate 0 unchanged.
+
+### G-104 — Retired-belief tier contract differs between Fountain HOT retrieval, DriveEmergence and the Fountain exclusion comment (OPEN / scope-contract mismatch)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs; theory_x/stage_tom/hot_observer.py::observe; theory_x/stage3_world_model/harmonizer.py::_apply_synthesis; theory_x/stage3_world_model/erosion.py::record_use; theory_x/stage_drives/drive_emergence.py::_background_tick; theory_x/DRIVE_EMERGENCE_SPEC.md; run.py; theory_x/stage_throw_net/voice_engine.py.
+
+**Observed source:** standard own-content retrieval filters tier<8. Dedicated HOT retrieval query selects source=hot_observer within 72h without tier predicate. HOT observer starts tier=3/confidence=0.6/paused=0 and stores branch_id. Harmonizer retires beliefs by setting tier=8, locked=0, paused=0, and prefixing content; source/branch/confidence remain. The HOT query can therefore select a recently retired HOT row. Every selected row receives record_use(), which increments use_count.
+
+**Downstream:** DriveEmergence's 14-day candidate SQL filters only confidence>=0.15 and paused=0, not tier or source. Its spec explicitly records that broad candidate predicate. It uses use_count in repetition_score and needs min cluster size, embedding similarity, recency factor and multi-branch convergence. `run.py` starts its loop (immediate first tick, then 600s) and passes same object to VoiceEngine. Drive topic is injected to chat; VoiceEngine drive_alignment contributes weight 0.10 on the use-substrate route. These are conditional source paths, not proof a retired HOT row has influenced a real drive.
+
+**Mismatch:** Fountain `_retrieve_context_beliefs()` docstring says tier=8 is explicitly excluded and claims DriveEmergence bounds tier<=5/6/7. Its own HOT query is an exception and current DriveEmergence code/spec do not apply a tier bound. The docstring is inaccurate on these cases; whether broad DriveEmergence scope is intended is unresolved.
+
+**Tests:** test_drive_emergence `_belief` fixture contains no tier field and mock reader bypasses SQL; no tier-8 candidate-domain assertion. No tests run in this audit.
+
+**Disposition:** OPEN scope contract. Decide whether DriveEmergence's candidate pool intentionally spans all non-paused tiers and whether retired HOT observations should be re-selected/used. Because the dedicated DriveEmergence spec agrees with current broad predicate, do not add a tier filter based solely on the Fountain comment. Correct documentation/test contract only after authority is clear. Phase 0/Gate 0 unchanged.
