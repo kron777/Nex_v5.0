@@ -49,7 +49,7 @@ This is a record of what NEX herself said she would do, with a frozen-at-made ba
 
 ### Lifecycle and flag caveat
 
-The module docstring says the parser is dark by default behind `NEX5_COMMITMENTS=1`, and `enabled()` returns that environment predicate. However, the inspected `scan()` entrypoint does not itself call `enabled()`. A direct caller can invoke `scan()` irrespective of that helper. The bounded search of `run.py`, `gui/server.py`, `world_loop.py` and `expectations.py` found no production caller that invokes `commitments.scan()`: the expectations path consumes existing rows via `ingest()` and `evidence()`. Tests call `scan()` directly with temporary stores. Thus there is no evidenced current live scan wire; the guard-coverage issue is an API/lifecycle contract question if a caller is ever introduced, not proof of a current host effect.
+**Superseded initial observation (do not use as current conclusion):** the first bounded search covered `run.py`, `gui/server.py`, `world_loop.py` and `expectations.py` but missed the enclosing `SelfPredictionLoop` call path. Its “no production caller” conclusion was incomplete. The follow-up trace below is authoritative for the current main snapshot. The module docstring's “dark by default” description is also stale relative to the tracked launcher.
 
 ## 3. Sentence-to-operation locator consequence
 
@@ -72,7 +72,7 @@ No runtime, database, test, prompt, tool allowlist, feature flag, mind map, acti
 
 ## 4. Follow-up lifecycle correction — production caller found
 
-The earlier bounded search conclusion that no production caller invoked `commitments.scan()` is superseded by tracing the enclosing background loop and tracked launcher in current NEX main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+The follow-up call-chain trace is the current conclusion: the earlier bounded search missed the enclosing background loop. In current NEX main snapshot `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
 
 - `run.py:646-650` starts `SelfPredictionLoop` when `NEX5_SELF_PRED=1`.
 - `theory_x/stage_world/self_prediction.py:1184-1194` calls `commitments.scan()` from `SelfPredictionLoop.tick()`, guarded by `commitments.enabled()`.
