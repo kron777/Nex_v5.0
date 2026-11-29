@@ -303,14 +303,17 @@ class TestWorkingMemoryBeforeGapRefusal(_ChatMemBase):
 
             def retrieve(self, query, branch_hints=None, limit=10,
                          side_filter=None):
-                self.calls.append((query, side_filter, limit))
                 if side_filter == "INSIDE":
                     if query == "thin non-social turn":
-                        return [primary_one]
-                    return [primary_one, primary_two]
-                if query == "thin non-social turn":
-                    return [attended]
-                return []
+                        rows = [primary_one]
+                    else:
+                        rows = [primary_one, primary_two]
+                elif query == "thin non-social turn":
+                    rows = [attended]
+                else:
+                    rows = []
+                self.calls.append((query, side_filter, limit, len(rows)))
+                return rows
 
         class Harmonizer:
             def tick(self):
@@ -410,7 +413,7 @@ class TestWorkingMemoryBeforeGapRefusal(_ChatMemBase):
         self.assertFalse(
             any(
                 call[0] == "qualifying follow-up" and call[1] is None
-                and call[2] > 0
+                and call[3] > 0
                 for call in world_model.retriever.calls
             ),
             "the second turn must consume retained context without new focal candidates",
