@@ -60,10 +60,12 @@ The current arithmetic path collapses several of those into a regex-selected too
 **Status:** Phase 0 test/research only; exact-head CI pending. Sentence-to-machine progress remains 20% (1 of 5) until the canonical owner artifact, full traceable operation contract, authority path, execution verification and end-to-end criterion are established.
 
 
-## Ambiguous natural-language surface — date-shaped expression
+## Ambiguous natural-language surface — single-digit date-shaped expression
 
-The same bounded route exposes a semantic disambiguation limit. `ToolCaller`'s math candidate pattern recognises "what is [digit…]"; `_MATH_PREFIX` strips "what is"; and `_MATH_CHARS` permits both slash and hyphen. Consequently `what is 29/11/2026?` is selected as `python_exec`, transformed into `print(29/11/2026)`, and evaluated as sequential division.
+The actual source pattern is narrower than the initial hypothesis. `_MATH_PATTERNS` contains the alternative `what is \\d\\b`, which matches one digit followed immediately by a word boundary. Thus `what is 29/11/2026?` is **not** selected as `python_exec`: the first digit is followed by another digit, so the required word boundary is absent. The first characterization expected that multi-digit form to match and failed; that was a test-author inference error, not a production failure.
 
-A second characterization in `tests/test_chat_sentence_arithmetic_operation_characterization.py::test_date_shaped_question_is_currently_accepted_as_arithmetic` pins this route through the real ToolCaller and ToolRegistry. It is deliberately labelled an ambiguous surface, not a defect verdict: the same string could be intended as a date or as an arithmetic expression, and the current lexical/AST contract has no semantic date disambiguation.
+The single-digit form `what is 2/11/2026?` does match. `_MATH_PREFIX` strips "what is"; `_MATH_CHARS` permits slash; the expression passes the restricted AST parser; and the real registry interprets it as `print(2/11/2026)`, i.e. sequential division.
 
-**Design lesson:** syntactic validity is not semantic intent. The AST allowlist prevents arbitrary Python execution once a numeric expression has been selected; it cannot determine whether the user's sentence intended arithmetic in the first place. A future general sentence-to-operation contract will need an explicit intent/type boundary and a conservative ambiguity policy, separate from capability-level expression safety. No date recognition, routing change or confirmation prompt is introduced in Phase 0.
+The corrected characterization in `tests/test_chat_sentence_arithmetic_operation_characterization.py::test_date_shaped_question_is_currently_accepted_as_arithmetic` pins this exact boundary through the real ToolCaller and ToolRegistry.
+
+**Design lesson:** lexical patterns can create inconsistent semantic coverage at digit-count boundaries. The AST allowlist protects the execution language after selection; it does not identify whether a slash-delimited string is a date or arithmetic. A future general sentence-to-operation contract will need a distinct semantic intent/type boundary and a conservative ambiguity policy, separate from capability-level expression safety. No date recognition, routing change or confirmation prompt is introduced in Phase 0.
