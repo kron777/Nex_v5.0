@@ -3058,3 +3058,49 @@ source reachability, launcher arming and live host observation.
 This is a documentation/evidence-quality correction only. No runtime
 code, specification, authority, environment setting or service state
 changed. Phase 0 / Gate 0 remains unchanged.
+
+
+======================================================================
+RESEARCH SUPPLEMENT 56 — 29 NOVEMBER 2026
+CHAT FACULTY MAP: CURRENT-MAIN FRESHNESS RECHECK
+======================================================================
+
+The 28 November NEX chat faculty wire map originally used main at
+`3d7205536588e34a887939784d436ec70e8c6777`. Current main is
+`b0b1171dce7757daa20ce1f417de2530b789b6cc`, 135 commits later.
+
+A source compare found the relevant changes in gui/server.py,
+stage_affect/affect_state.py, stage_tom/self_binding.py,
+self_mind_view.py, persona_responder.py and mind-map YAML. The
+compassion, compass, equanimity, apramada, virya, sraddha, prasrabdhi
+and affect-carry faculty modules were not changed paths in that compare.
+
+Targeted checks:
+- `self_binding._cluster_reads()` was fetched at both snapshots; its
+  complete function body is byte-for-byte identical.
+- The gui/server.py diff changes the ToolCaller invocation signature
+  and shutdown bookkeeping; it does not change the ordered faculty
+  block list or the chat faculty prompt-assembly path in the map.
+- The other changed modules add cooperative stop-event checks and
+  shutdown/persistence boundaries. They do not establish a new
+  faculty-to-action authority path.
+
+The 28 November faculty map therefore remains a useful source-level
+map for the inspected chat faculty path at current main. This is not a
+fresh test of every faculty combination, not a live-host flag check and
+not a behavioural measurement. Live activation remains UNKNOWN.
+
+Current main's repository tree contains `mind_map/MIND_MAP.yaml`,
+`MIND_MAP.mmd`, `mind_map.py` and `TRIAGE.md`. File presence is not
+proof that every node is behaviourally active.
+
+Preserve the user's explicit architecture boundary: Mind Aspects
+provide cognitive interpretation and may shape prompt framing; the
+Tibetan mind map is descriptive only. No Mind Aspect may gate, score,
+block or veto actions merely because of its position in the map.
+
+Research note updated:
+`research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` §7.
+
+No runtime code, feature flag, policy, specification or host state
+changed. Phase 0 / Gate 0 remains unchanged.
