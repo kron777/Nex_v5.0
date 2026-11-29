@@ -637,3 +637,12 @@ The scorer computes F1 length/structure, F2 anti-template, F3 T6 promotion, F4 s
 `NEX5_SCORE_F2_V2` defaults off. If set to 1, tagger selects the alternate weights file and the feature function switches to anti-template-v2; source explicitly pairs the refit with its different F2 scale. Default data root is `<repo>/data`, overridable by `NEX5_DATA_DIR`; both weights paths are resolved from the parent of that data root. Therefore the checked-in default applies under the normal data path, but host override and currently loaded version are unknown.
 
 The default file's 97.1% accuracy is on its 103 training examples, not independent validation. Design text describes the target as the operator's judgement of striking moments, not a universal genius measure. Downstream consumers must be described as consuming this specific calibrated proxy, not objective thought quality. No weights, flags or runtime changed; Gate 0 unchanged.
+
+
+## 28. AffectState consumer: Genius score → persisted valence → chat prompt (29 November 2026)
+
+`run.py` starts AffectState's 300-second background worker; its first `_background_tick()` runs immediately on the worker thread. `_compute_valence_delta()` queries `genius_tags` with `tagged_at >= now-5400`. At >=5 rows it calculates STRIKING/total, maps the rate around 0.20 into [-1,1], and blends it at weight 0.30 with the polarity of the top 20 tier>=5/confidence>0 beliefs. It does not filter `weights_version` or group by `fountain_event_id`. The value is persisted in `affect_state`.
+
+`gui/server.py::api_chat` calls `state.affect_state.format_for_prompt()`, which reads the persisted row and appends “Affective state: <mood> (valence …)” to `belief_text`. This is a conditional, persisted score-to-prompt path. `NEX5_EXPECT_MOOD` separately changes the source-kind population used for the belief-polarity part; do not conflate that with Genius score handling (see G-108).
+
+Consequences: the consumer shares the G-98 multi-version row-denominator risk and G-99 backfill-time issue. The GeniusTagger and AffectState workers both do immediate first ticks and have no startup barrier, so whether the first AffectState tick sees the full backfill is a race; later 300s ticks can consume completed rows. Tests/test_affect_state.py does not test the Genius read path, multi-version duplication, backfill timestamps or assembled chat affect prompt. No runtime rows or behaviour observed; Gate 0 unchanged.
