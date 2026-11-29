@@ -1645,3 +1645,47 @@ need one corroboration per belief per source event. Do not add event IDs,
 deduplication, cooldowns or threshold changes without an approved contract.
 PR #486 latest candidate head b6cbb133805578ada8787c757e16b2054c96b39a;
 exact-head CI pending at this update. Phase 0 / Gate 0 only.
+
+======================================================================
+RESEARCH SUPPLEMENT 28 — 29 NOVEMBER 2026
+WORLD CONSOLIDATION IS ARMED BY THE TRACKED KEEPALIVE LAUNCHER
+======================================================================
+
+See INDEX.md §102 and:
+research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md §7
+
+_world_consolidation_loop() returns without spawning work when
+NEX5_WORLD_CONSOLIDATE is absent. But nex_keepalive.sh's launch_nex()
+explicitly sets NEX5_WORLD_CONSOLIDATE=1 in the environment used for
+run.py. The tracked normal keepalive launch therefore requests armed mode.
+This does not prove which process is running now or that a scheduled pass
+has completed; effective live process state remains UNKNOWN.
+
+When the environment value is non-empty, the Stage-3 worker constructs
+WorldConsolidator, waits 1,800 seconds before its first tick, then repeats
+every 30 minutes. The value 1 selects armed mode (as opposed to dry/report).
+
+An armed pass selects recent Tier-7 beliefs, filters for world-content,
+clusters candidates by semantic similarity and calls the shared
+BeliefPromoter.corroborate() for eligible cluster members. The
+_MAX_PROMOTE_PER_RUN=3 value limits successful promotions, not total
+corroborate() calls: the counter increases only when a call returns True.
+Non-promoting calls can continue across eligible candidates until the
+candidate set is exhausted or three promotions succeed.
+
+This differs from PipelineHooks:
+- PipelineHooks is invoked per qualifying branch after an A-F sense event
+  and matches provenance/branch metadata against belief content.
+- WorldConsolidator operates over existing Tier-7 belief records and
+  groups them by semantic similarity.
+Both pathways update the same scalar corroboration_count through the
+same BeliefPromoter and can contribute to the same tier thresholds.
+
+Thus the counter aggregates different evidence pathways with different
+granularities. The intended meaning of a distinct "case", and whether the
+two pathways should share one counter, remain UNKNOWN. Do not alter
+thresholds, counter semantics, worker activation or event granularity
+without locating the governing contract.
+
+This is source and tracked-launch evidence, not a live process observation.
+No runtime, schema, host or feature-flag change was made. Phase 0 / Gate 0.
