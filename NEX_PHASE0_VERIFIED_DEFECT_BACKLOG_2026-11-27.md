@@ -531,3 +531,8 @@ The equivalent standalone probe in draft PR #467 passed exact-head workflow `462
 Related nuance: `pipeline.py::step_F` ignores the return from `tree.attend()`, then appends to Membrane, logs an F event and increments the count. Its docstring defines the return as count logged, and the pipeline event schema has no attendance-success field. An F row therefore does not prove successful Bonsai mutation.
 
 **Disposition:** OPEN / intended contract UNKNOWN. This may be a stale/aspirational module docstring or a missing feedback wire. It is not yet a verified defect because the controlling specification and expected feedback semantics have not been located. Do not implement feedback, silently rewrite the docstring, add a second event store, or change F-step semantics until the contract and consumers are traced. Phase 0 only; no runtime code changed.
+
+
+### G-95 continuation — remediation options recorded, no fix selected
+
+`research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md` compares per-object locks, single-owner command queue, optimistic versioning and immutable reader snapshots. It defines the four reproduced lost-update invariants and leaves snapshot consistency, F-step success semantics and Membrane flush feedback as UNKNOWN. No runtime change or remediation selection is authorized.
