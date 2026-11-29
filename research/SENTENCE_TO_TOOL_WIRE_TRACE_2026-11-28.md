@@ -239,7 +239,7 @@ Snapshot: `kron777/Sentience_5.5` `main` tree `1767acf1fdb321d046261eb3c3059084c
 
 ### Consequence
 
-The historical repositories contain useful pieces—query-to-belief translation, response intent, peer exchange, model-proposed tool calls, capability refusals and simulated action prototypes—but no verified canonical Sentence Code producer/schema/consumer chain. The owner-authored PR #369 review explicitly cautioned against saying Sentence Code was implemented in the NEX v5 tree without a concrete external or differently named source pointer: https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334. Preserve the user-confirmed reuse constraint; keep the artifact NOT LOCATED in the inspected sources. Do not assemble a substitute from these fragments.\n
+The historical repositories contain useful pieces—query-to-belief translation, response intent, peer exchange, model-proposed tool calls, capability refusals and simulated action prototypes—but no verified canonical Sentence Code producer/schema/consumer chain. The owner-authored PR #369 review explicitly cautioned against saying Sentence Code was implemented in the NEX v5 tree without a concrete external or differently named source pointer: https://github.com/kron777/Nex_v5.0/pull/369#issuecomment-7235702334. Preserve the user-confirmed reuse constraint; keep the artifact NOT LOCATED in the inspected sources. Do not assemble a substitute from these fragments.
 
 ## 14. Adjacent Cent intent encoder — downstream readiness, not human sentence compilation (29 November 2026)
 
