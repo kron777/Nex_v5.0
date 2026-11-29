@@ -111,6 +111,34 @@ def _multi_branch_beliefs(n: int = 5, branches=("alpha", "beta", "gamma")) -> li
     return beliefs
 
 
+def test_resumption_created_at_promotion_can_cross_drive_recency_threshold():
+    now = time.time()
+    cluster = [
+        _belief(1, branch_id="systems", use_count=1, created_at=now - 2 * 86400),
+        _belief(2, branch_id="cognition", use_count=1, created_at=now - 10 * 86400),
+        _belief(3, branch_id="systems", use_count=1, created_at=now - 10 * 86400),
+        _belief(4, branch_id="cognition", use_count=1, created_at=now - 10 * 86400),
+    ]
+
+    # One naturally recent member gives the four-member cluster a 0.25
+    # recency weight. The existing repetition threshold is 0.30.
+    before = _repetition_score(cluster, now)
+    convergence_before = _convergence_score(cluster)
+    assert before == 0.25
+    assert before < 0.30
+
+    # ResumptionSeeder rewrites created_at to now-1 for a selected ID.
+    # Holding content, use_count and branch identity constant isolates that
+    # one temporal-field change.
+    cluster[1]["created_at"] = now - 1
+    after = _repetition_score(cluster, now)
+    convergence_after = _convergence_score(cluster)
+
+    assert after == 0.50
+    assert after >= 0.30
+    assert convergence_after == convergence_before == 0.50
+
+
 # ── Test 1 — both signals → drive written ────────────────────────────────────
 
 class TestBothSignalsDriveWritten(unittest.TestCase):
