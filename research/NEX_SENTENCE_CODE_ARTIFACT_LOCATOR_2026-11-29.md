@@ -191,3 +191,14 @@ The executable interaction entrypoints do not join this chain to user input. The
 **Disposition:** this is a useful neighbouring concept for separating a *committed decision* from a later *intent-readiness envelope*. It is not an input-side sentence parser, and there is no verified live caller connecting its encoder/scheduler to the interactive sentence path. It is not the user-confirmed NEX Sentence Code and must not be substituted for it.
 
 **Next useful check:** if this project is ever revisited as a separate system, inspect the full source/assembly for decision-object provenance and actual caller wiring before treating the action package as live. That is outside the current NEX Phase 0 task.
+
+
+## 7. Additional candidate ruled out — decryption classifier / opcode corpus (29 November 2026)
+
+Current-main `decryption/classifier.py` is not the canonical Sentence Code. Its README places `decryption/` in an outside-in probe/analysis subsystem, explicitly not in the live fire loop. `probe_runner.py` calls `classify_text()` only after a probe output has already been generated, then stores a template label and broad register bucket. The eight output categories are regex-derived descriptive classes, not structured executable operations.
+
+An exact current-main import scan of `run.py`, `gui/server.py`, `theory_x/stage6_fountain/generator.py` and `theory_x/stage_capability/tool_caller.py` found no call or import of the decryption classifier. No decryption/classifier-specific test was found under `tests/`.
+
+The sister `kron777/Nex_v5.0_research` repository is a 147-file, text-only decipherment corpus. The README says not to engineer runtime until the protocol is mapped in NEX-native grammar. Its opcode verification, Phase 1/2 taxonomy, sentence skeletons and SIMILE/TRANSLATE findings are empirical or hypothesised analyses, not a machine-readable operation schema. In particular, the Phase2 TRANSLATE note says there is no separate TRANSLATE classifier class in that corpus; SIMILE carries those five source/target mapping patterns.
+
+**Result:** keep decryption/classifier and the opcode corpus as valuable interpretation/research artifacts, but do not substitute them for Sentence Code or make ACTION a runtime execution selector. The user's assertion that Sentence Code already exists remains a governing search constraint. Its exact canonical source/type/producer/consumer remains NOT LOCATED; this is not an absence claim. Next search should follow original user-authored references and explicit source imports rather than guessed artifact names.
