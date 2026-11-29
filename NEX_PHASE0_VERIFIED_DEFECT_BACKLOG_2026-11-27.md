@@ -738,3 +738,8 @@ Because AffectState uses `tagged_at >= now-5400`, the 14-day backfill rows stamp
 **Test gap:** tests/test_self_narrative.py::test_tick_is_noop has no qualifying Genius rows; the reviewed Metacognition tests do not inject a SelfNarrative instance with qualifying rows and the OFF flag set. No test proves the bypass on a qualifying data set.
 
 **Disposition:** source-confirmed flag-coverage defect; runtime occurrence/host writes unobserved. Future bounded repair should put the guard in the shared helper/decision boundary and add positive/negative tests for both SelfNarrative and Metacognition invocation paths. No code or flag changes; Phase 0/Gate 0 unchanged.
+
+
+### G-99 deployment-gate addendum (29 November 2026)
+
+Current keepalive line sets `NEX5_GOVERNOR_OFF=1`, so the adaptive Fountain reanimation governor and its tier-6 rut-belief writer are disabled in the repository launch configuration. `NEX5_CONTINUITY_N` is unset/default 0, so the optional score-continuity prompt is also off. Do not count either as a configured V2-backfill consumer. In contrast, `NEX5_GENIUS_PROMPT_OFF` is absent (recent-striking exemplars enabled by predicate), `NEX5_RUT_MIRROR_OFF` is absent (chat SelfNarrative route enabled subject to data thresholds; G-109 covers explicit OFF bypass), and AffectState worker starts from `run.py` with its 90-minute Genius nudge. A completed V2 backfill can affect those three consumer paths. This is launcher/configuration evidence only; current host process state and backfill completion remain UNKNOWN.
