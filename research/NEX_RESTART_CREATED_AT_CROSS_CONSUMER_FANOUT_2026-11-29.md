@@ -97,3 +97,8 @@ The field is serving several distinct temporal roles: original creation time, re
 4. Measure any claimed drive/dormancy effect with a pre-registered isolated probe or approved host observation; prompt inclusion and algorithmic scoring are not evidence of beneficial behavior.
 
 **Boundaries:** source research and test-only characterization. No runtime code, schema, feature flag, database, host state, frozen specification, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+## Test pointer — PR #482
+
+Draft PR #482 adds a deterministic test of the 7-day repetition-weight threshold crossing when one additional member's `created_at` is promoted to `now - 1`. Exact-head CI is pending at `f53b98976e6b4e403d311d124a663f622da76316`. The fixture validates the arithmetic possibility only, not a live drive outcome.
