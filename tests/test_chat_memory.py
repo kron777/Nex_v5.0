@@ -331,7 +331,7 @@ class TestFocalSetRequestInterleaving(_ChatMemBase):
                 )
                 return {
                     "side": "INSIDE",
-                    "belief_text": "\\n".join(
+                    "belief_text": "\n".join(
                         f"- [Tier {row['tier']}] {row['content']}" for row in rows
                     ),
                     "register_hint": "philosophical",
