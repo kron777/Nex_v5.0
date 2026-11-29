@@ -3311,3 +3311,18 @@ The distinction is therefore: (1) Stage-4 Membrane classifies the *query's self/
 | RDO Extrapolator | Development objective | obligations/work packages | External development planning | No runtime role |
 
 The exact canonical Sentence Code source/type/producer/first consumer remains NOT LOCATED. This is not evidence that it does not exist. Next search should follow source history and direct references, not infer a compiler from the nearest classifier.
+
+
+## 95. MIND_MAP source and policy are present; descriptive interpretation is not operation authority (29 November 2026)
+
+Current remote `main` contains `mind_map/MIND_MAP.yaml` (blob SHA `80ebfc506830d297f328fb5ab715c71ccbcd6e85`). Its metadata identifies the subject as NEX5/Sentience aspects of mind sorted by ledger role and its centre as one moment = one Cost-and-Trace Ledger entry. The file contains 30 substantive aspect/phenomenological entries plus four structural/summary entries (`scope_void`, `prices_void`, `two_of_thirteen`, `dark_family`); it groups them into five ledger roles: Prices, Writes, Readers, Consumers and Scope markers.
+
+The YAML's explicit constraint says the map is descriptive only: no node may gate, score, block or veto an action. Its policy requires source/evidence/verification metadata and treats `dark`, `blocked`, and `unverified` as evidence/status modifiers, not authority. This is a strong source-level expression of the user's interpretive/descriptive-versus-operational separation.
+
+This constraint is not merely decorative. `mind_map/mind_map.py::check_descriptive_only()` validates the constraint, rejects action-authority keys, parses a set of NEX runtime roots to reject imports of `mind_map` and runtime references to `MIND_MAP.yaml`, while allowing external RDO evidence readers. `tests/test_mind_map_policy.py` has eight policy tests, including current-map compliance and rejection of runtime imports/YAML loads. CI's test workflow runs `python mind_map/mind_map.py --check --verify` after the test baseline.
+
+**Boundary:** the map documents aspects and their relationship to the ledger; its data contract contains descriptive node IDs, role notes, evidence and source references. It does not provide sentence grammar, operation opcodes, typed arguments, preconditions, provenance for a requested operation, approval or execution receipts. It is therefore a cognitive/interpretive map, not the canonical Sentence Code. It must inform our understanding of Mind Aspects without acquiring execution authority.
+
+**Correction to old local snapshot note:** a prior host/local checkout report said the `mind_map/` directory was absent. The currently inspected remote main includes it. These are different snapshots; for current remote repository source, the map is present. No user-host runtime conclusion follows from remote main alone.
+
+Canonical Sentence Code remains NOT LOCATED as an independently identifiable source/schema/producer/consumer. The map's presence and policy now sharpen the candidate boundary but do not close the Sentence Code search.
