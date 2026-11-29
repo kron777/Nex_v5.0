@@ -455,3 +455,13 @@ NEX5_RUT_MIRROR_OFF is in nex_config.KNOWN_FLAGS as str; NEX5_SELF_NARRATIVE is 
 theory_x/SELF_NARRATIVE_SPEC.md remains DRAFT — awaiting Phase 26-build. Its §5 says persistent SelfNarrative.tick() is a no-op and §3 lists only goal-complete and groove triggers. Current source tick() can invoke rut checking; current wiring and tests also show problem opened/closed, gate-accept/problem and novel-association narrative writes. The old draft has not been elevated to authority; retain it as historical design, do not silently rewrite it.
 
 tests/test_self_narrative.py::test_tick_is_noop uses a fixture without eligible Genius rows. It confirms no row is created in that setup; it does not test the rut condition, flag-off semantics or the Metacognition private-method caller. No runtime/test execution in this audit. Phase 0/Gate 0 unchanged.
+
+## 27. Genius temporal attribution and row-versus-event denominator (29 November 2026)
+
+GeniusTagger defaults to a 14-day initial backfill and start_loop performs an immediate first tick. _backfill() selects fountain_events using original event ts, but writes each corresponding genius_tags row with the same current ts_now as tagged_at. Therefore tagged_at describes scoring/write time; it is not necessarily source-event time.
+
+The persistent SelfNarrative rut detector queries genius_tags WHERE tagged_at >= now - 5400. A newly completed 14-day backfill can put historical source fires into that 90-minute query window. This means a rut-rate read immediately after a backfill can be based on old fountain events processed in one batch, not only recent thought production. This is a source-proven temporal transformation; no actual host/backfill/rut event was observed. Intended reference clock remains UNKNOWN pending an explicit contract.
+
+Consumer aggregation also differs: theory_x/genius/panel.py lists versioned score rows and computes totals/rate with COUNT(*) GROUP BY class across all rows, while /api/decoder/recent chooses the newest score row per fountain_event_id. The rut detector also counts raw rows in its time window without grouping by event or selecting a version. Keep score-row statistics and unique-event statistics distinct until the intended measure is specified.
+
+G-99 records the backfill timestamp/source-event timestamp risk. G-98 records multiple-version duplicate sampling. Both are characterization items, not live reproduced failures. No fixes, tests, flags or runtime changes. Phase 0/Gate 0 unchanged.
