@@ -3159,3 +3159,37 @@ The own-only filter is not a recent accidental edit: it was already present in t
 - `self_rut_notice` is written at tier 6, but it is not among the inspected generator's `_OWN_CONTENT_SOURCES`. Its later readers and any route back into context remain to be traced; do not assume the ordinary own-content slot consumes it.
 
 **Next trace:** enumerate all `genius_tags` readers and their exact predicates, establish version/event dedup semantics, trace `self_rut_notice` beyond its write, and inspect consumer-specific test opportunities. No experiments, flags, code or host runtime state were changed. Phase 0/Gate 0 remains in force.
+
+
+## 88. Rut-notice loop activation and Genius timestamp semantics (29 November 2026)
+
+### SelfNarrative rut detection is active through Metacognition
+
+The previous §87 left the rut-notice consumer's activation unresolved. Current-main source closes that gap:
+
+- `run.py` constructs the `stage_self_narrative.SelfNarrative`, supplies it to `Metacognition`, and assigns it to `AppState`. Its registry entry alone would not schedule it; the Theory X registry is only a registry.
+- The active `gui/server.py::api_chat` calls `state.metacognition.tick()` on the chat path. `Metacognition.tick()` directly calls the injected narrative object's private `_maybe_notice_rut()` method when present. It does not rely on `SelfNarrative.tick()` being scheduled.
+- `_maybe_notice_rut()` reads Genius class rows from the previous 90 minutes, requires at least four rows and a STRIKING rate <=5%, and writes one `narrative_log` row with trigger `rut_notice` if the last such row is at least two hours old. `NEX5_RUT_MIRROR_OFF=1` disables this check.
+- Later in the same `api_chat` flow, `state.self_narrative.format_for_prompt()` is called and its output can be appended to `belief_text`. The formatter limits output to five recent entries and, when given a topic, uses a case-insensitive SQL `LIKE` substring filter. The route supplies `prompt[:100]` as that topic. Therefore a newly written rut notice can become prompt context on the same or a later chat turn only when it matches that literal topic substring; it is not unconditional injection.
+- `SelfNarrative.tick()` also calls `_maybe_notice_rut()`, but no direct call to that method was found in the inspected route/start path. The active call is through Metacognition. A generic process-registry sweep must not be inferred from `register()`.
+- `tests/test_self_narrative.py::test_tick_is_noop` runs with no qualifying Genius rows. It demonstrates the no-data branch, not an unconditional no-op contract for all production states.
+
+There are now two distinct rut-notice writers driven by the Genius score stream: Fountain's governor can write a tier-6 belief with source `self_rut_notice`; the chat's Metacognition→SelfNarrative path can write a `narrative_log` entry with trigger `rut_notice`. They use separate stores and throttles. Their text is similar, but their downstream readers differ. The tier-6 belief is not in Fountain's `_OWN_CONTENT_SOURCES` or membrane `_INSIDE_SOURCES`; general `BeliefRetriever` does include eligible tier<=6 beliefs without a source allowlist and can therefore retrieve it when query overlap/ranking permits. Its route-level retrieval remains conditional and unmeasured.
+
+### Timestamp semantic mismatch in versioned scoring
+
+A more important issue emerged in the Genius data contract:
+
+- `GeniusTagger._backfill()` loads Fountain events from the preceding configurable window (14 days by default), but writes every backfilled row with the same `ts_now` as `tagged_at`: `_write_tag(fid, score, cls, version, ts_now)`. The original Fountain event timestamp remains in `fountain_events.ts` and is not stored in `genius_tags`.
+- Steady-state `_tag_window()` also writes `tagged_at=ts_now`, which is ordinarily close to the event's `ts`. The column therefore means **score-record creation/processing time**, not reliably the age of the underlying thought.
+- Consumer A (`_build_recent_striking_block`) describes a last-24-hour set of recent fires, but filters `genius_tags.tagged_at` within 24 hours and excludes rows tagged in the last five minutes. After a new-weights backfill, older fires within the backfill window can consequently qualify as recently tagged and be placed into the later Fountain prompt once the five-minute exclusion elapses.
+- Consumer B (the 90-minute governor in `_retrieve_context_beliefs`) and the chat SelfNarrative rut detector also use `tagged_at` as their 90-minute window. A backfill can make historical fires appear newly scored for those windows, potentially changing the measured striking rate and triggering cadence/rut responses on historical rather than contemporaneous output.
+- The schema deliberately permits one row per `(fountain_event_id, weights_version)`. A re-fit/backfill can therefore produce multiple recent rows for one underlying fire. Consumer B counts rows, not unique event IDs or a selected active version; this can weight repeated events more than once. Consumer A applies content dedup only after taking up to 200 score rows, so duplicate versions can consume candidate slots before dedup. The optional `NEX5_CONTINUITY_N` query can return repeated event IDs across versions and has no explicit ordering on the subsequent dynamic `IN` fetch.
+
+This is a **source-confirmed temporal-semantics defect candidate**, conditional on a successful backfill and enough rows; host manifestation is unknown. The code proves the timestamps are assigned as described and consumers use those timestamps as freshness windows. It does not prove a re-fit happened on the host or that any threshold fired. No production change is made in Phase 0. The next defensible correction, if authority later permits, is to distinguish event time from scoring time at the consumer boundary (join to `fountain_events.ts`) and explicitly select the intended weights version / one score per event. Do not add another event store or silently rewrite historic timestamps.
+
+### Research consequence
+
+The Genius score is not just a classifier result: it is a prompt exemplar selector, a retrieval-cadence input, and a rut-notice trigger. Each consumer needs explicit event-time semantics, version policy, duplicate-event policy, and an auditable threshold. The current tests establish tagger producer mechanics and isolated no-data narrative behavior; the reviewed tests do not characterize consumer behavior under multi-version backfill or 90-minute freshness windows. This gap belongs in Phase 0 evidence work before any behavioural experiment.
+
+No code/runtime/flag changes; no tests run in this session; exact host trigger state remains unknown. Phase 0/Gate 0 remains in force.
