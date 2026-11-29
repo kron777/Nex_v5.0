@@ -577,15 +577,17 @@ This corrects any earlier shorthand that WorldConsolidator is merely dormant bec
 ## Repeated scheduled WorldConsolidator candidate processing — 29 November 2026
 
 Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §8.
-INDEX §103 and portable manual supplement 29 contain the study.
+INDEX §103 and portable NEX manual supplement 29 contain the result.
 
-- Candidate query selects recent Tier-7 records by created_at DESC with LIMIT 120, then up to 60 world-content records. It has no last-corroborated timestamp, new-case lower bound, source-event cursor or pass watermark.
-- An armed pass rebuilds semantic clusters and calls the shared promoter for each eligible member. The three-successful-promotions cap does not cap total calls because its counter increments only on True returns.
-- A test-only fixture runs two consecutive passes over the identical three-record pool with deterministic embeddings. The same IDs are sent to the recording promoter twice: 101, 102, 103, 101, 102, 103. It proves repeat selection/call structure, not production DB writes.
-- Existing World Model tests prove three real promoter calls can promote a Tier-7 belief to Tier 6. Therefore repeated unchanged clusters can conditionally contribute multiple counter increments without a new sense row; actual live occurrence and intended definition of a "case" remain UNKNOWN.
-- Keep PR #486 draft pending exact-head CI. No cursor, watermark, deduplication, counter reset or activation changes selected.
+- Candidate SQL selects recent Tier-7 records by created_at DESC with LIMIT 120, then up to 60 world-content records. It has no last-corroborated timestamp, new-case lower bound, source-event cursor or pass watermark.
+- An armed pass rebuilds semantic clusters and calls the real promoter for eligible members. The three-successful-promotions cap does not cap total calls.
+- The latest PR #486 fixture runs the real WorldConsolidator and real BeliefPromoter over a test-local in-memory SQLite database with five fixed Tier-7 candidates and deterministic embeddings.
+- Across three passes over the unchanged pool: 5 calls/count=1; same 5 calls/count=2; then 3 successful promotions to Tier 6, with the remaining two still at count 2. Total: 13 real corroborate() calls (5+5+3). The fixture does not touch production NEX DBs or establish a live cluster.
+- This proves a conditional source path by which repeated processing of unchanged cluster members can promote beliefs without a new sense row entering that cluster. Whether that is intended repeated convergence or requires distinct new cases remains UNKNOWN.
+- Latest test candidate head: `dcbc76210d135a49e09c52014eea173e3b87ad8e`; exact-head CI pending. Keep PR #486 draft.
 
-Together with §102, tracked keepalive launch requests armed WorldConsolidator mode; actual live process state remains UNKNOWN. This is a source/fixture evidence point, not a defect verdict or authority to change counter semantics. Phase 0/Gate 0 remains.
+The tracked launcher requests armed mode (§102), but live process state and host frequency of stable clusters remain UNKNOWN. No watermark, deduplication or counter reset is selected. No runtime, schema, flag, database or host change. Phase 0/Gate 0 remains.
+
 
 ## Historical promotion design/runtime divergence — 29 November 2026
 
