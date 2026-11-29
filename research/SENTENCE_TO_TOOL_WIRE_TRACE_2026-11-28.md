@@ -356,3 +356,29 @@ The current Theory X registry (`theory_x/__init__.py`) validates the `SentienceN
 **Next probe:** build a node-to-consumer matrix from actual call sites and tests, starting with these four. Determine whether ConversationMemory is unused, superseded or duplicated by comparing its data path with the route's recent-dialogue builder. Characterize WorkingMemory's exact conditional injection and resolve the “log-only” wording. Do not reactivate ExecutiveControl or change register policy without authority. Keep Mind Aspects interpretive and the Tibetan Mind Map descriptive; no cognitive component acquires operation approval or execution authority through registration.
 
 **Evidence:** current-main source/call-graph inspection only; no live-host logs, counterfactual response tests or behavioural frequency. No tests or runtime code changed. Phase 0/Gate 0 remains in force.
+
+
+## 20. Active chat faculty path — producer-to-prompt census (29 November 2026)
+
+Current gui/server.py::api_chat contains a broad direct-call prompt assembly pipeline. Several components do not participate via the SentienceNode.tick() registry, yet their outputs are directly consumed. Source-visible paths include:
+
+- **Membrane + WorldModel:** route query and establish initial belief_text and optional register hint.
+- **Behavioural SelfModel:** tick + format + append, only for INSIDE routes.
+- **WorldModel Harmonizer:** tick and append only for INSIDE routes with active paradoxes and non-empty formatted text.
+- **ProblemMemory:** find a matching open problem and append formatted text when a match exists.
+- **GoalManager:** get_active() is called and logged, but the goal is deliberately not injected into the chat prompt. The source comment explains this was removed after an internal fountain goal leaked into conversational voice.
+- **Metacognition, NovelAssociation, SelfNarrative, AffectState, DriveEmergence, SelfMindView, SocialPresence:** direct formatter/summary calls; non-empty output is appended to belief_text.
+- **WorkingMemory:** active items are appended only for Conversational register when the belief-count threshold is met.
+- **Recent dialogue:** the separate _recent_dialogue() mechanism enters the convo faculty block; this does not establish that the ConversationMemory object is called.
+- **Tag, operator and affect blocks:** named faculty blocks enter _assemble_chat_blocks(), subject to query/flag/selection conditions.
+- **ToolCaller/ToolRegistry:** selected tool executes and its formatted result is added to belief_text before final prompt composition; execution is not action approval.
+
+The assembled faculty blocks and belief_text are then included in voice_prompt. This proves a source-level prompt path where conditions are met, not that the model attends to or obeys every block.
+
+### Evidence refinement
+
+Separate **prompt-present** (non-empty content reaches model input), **model-conditioned** (controlled ablation/counterfactual changes output with other inputs held stable), **task-relevant effect** (predeclared measure improves or harms), and **replicated effect**. Prompt inclusion alone is not causal proof. Existing NEX5_CHAT_ABLATE and NEX5_CHAT_WORKSPACE mechanisms may support contribution measurement, but their test/authority/configuration status must be checked before use. Do not enable flags or run behavioural experiments in this Phase 0 audit.
+
+**Notable negative path:** GoalManager is actively queried for observability but its output is deliberately excluded from the chat prompt. This distinguishes invocation from consumption and illustrates a deliberate boundary rather than an absent component.
+
+**Next:** map final prompt order and guards; inspect ablation/workspace evidence and authority; trace the read-only/default-off trace overlay; reconcile ConversationMemory with separate recent-dialogue/tag paths. No runtime/tests/flags changed; source/call-path evidence only. Mind Aspects remain interpretive; Mind Map descriptive; Phase 0/Gate 0 unchanged.
