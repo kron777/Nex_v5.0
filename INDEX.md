@@ -2416,3 +2416,17 @@ The detector's CI semantics were checked against `.github/workflows/tests.yml`, 
 **Next bounded evidence step:** a mocked full-chat-route characterization should inspect the actual VoiceClient payload for ordinary and hostile-looking fetched content, source retention, user/system role, delimiter placement, and the absence of a second same-turn tool selection. This remains a Phase 0 evidence task; no runtime or policy change is authorized.
 
 **Boundaries:** no runtime code, prompt wrapper, tool schema, flag, database, host state, frozen register, roadmap or Gate 0 authority changed.
+
+### Follow-up route-level characterization — PR #477 (29 November 2026)
+
+A separate test-only Phase 0 branch has been submitted as draft PR #477:
+https://github.com/kron777/Nex_v5.0/pull/477
+
+The new `tests/test_gui.py::test_external_tool_output_provenance_at_chat_model_boundary` uses the existing Flask test client and a deterministic fake registry. It does not call the network. It captures the actual VoiceClient payload and checks that:
+- the external result appears in the user-role message, not the system message;
+- the selector is called once and the registry executes once, so fetched content is not re-selected as another same-turn tool request;
+- the isolated tool-result block itself contains source provenance and an explicit `UNTRUSTED` marker.
+
+The final two assertions use an imperative XFAIL while either property is missing. The test therefore records the known gap without making the Phase 0 baseline fail; a full boundary implementation will pass the assertions. The existing baseline and sandbox policy are unchanged.
+
+**CI status at documentation time:** exact-head workflow run `46254585988` for commit `1f5413d5e1274f89759019da80d7d66ae1ad66e8` was `in_progress`; no pass/fail result is claimed. PR #477 is open/draft and separate from the documentation-only PR #476. Do not merge or claim completion until the actual run result and exact test report are inspected.
