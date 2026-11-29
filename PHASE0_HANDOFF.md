@@ -568,3 +568,12 @@ The classifier candidate matrix still does not locate the canonical Sentence Cod
 Current remote main contains `mind_map/MIND_MAP.yaml`: 30 substantive aspect/phenomenological entries plus four structural rows, sorted into Prices/Writes/Readers/Consumers/Scope markers. Its YAML explicitly forbids any node gating/scoring/blocking/vetoing actions. `mind_map.py::check_descriptive_only()` enforces descriptive-only status, and eight policy tests plus the CI `--check --verify` step verify that runtime imports/loads remain disallowed while external RDO evidence reading is allowed. This is the descriptive aspect map, not Sentence Code. A prior local host snapshot that lacked the directory is a different snapshot and does not negate its presence on remote main. INDEX §95, wire trace §32 and locator §8 record this distinction.
 
 Canonical Sentence Code source/schema/producer/consumer remains NOT LOCATED. No change to runtime or authority. Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot source addendum — V2 scorer launch and Mind Aspect continuity (29 November 2026)
+
+Correction to the score note: the optional V2 weight JSON says “Not live until approved”, but `nex_keepalive.sh` sets `NEX5_SCORE_F2_V2=1`; commits f9bfbc5 and f95ae19 record the graceful swap/armed-live state. The tagger's first worker tick backfills up to 14 days under V2 and stamps the backfill batch with current `tagged_at`; 90-minute and 24-hour consumers use that field as freshness. This makes G-99 a high-priority configured temporal issue, although current host backfill completion remains UNKNOWN. INDEX §96 and wire trace §33 record the proof; G-99 has been extended without creating a duplicate ID.
+
+Positive mind-aspect trace: MIND_MAP's vitarka/vicara pair corresponds to `_last_focal_item` recorded by wide-mode Fountain generation and used on the following fire by `_associative_recall()` when `NEX5_ASSOC_RECALL=1`. The launcher sets that flag; eight tests cover retrieval mechanics. This is a Fountain cross-fire continuity path, not the user chat Sentence Code or an operation authority. INDEX §97 and wire trace §34 record the boundary.
+
+No runtime changes, feature flags or tests were changed. Phase 0/Gate 0 remains unchanged.
