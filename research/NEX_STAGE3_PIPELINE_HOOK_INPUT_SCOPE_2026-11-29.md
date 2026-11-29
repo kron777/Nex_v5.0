@@ -131,3 +131,23 @@ The same `nex_keepalive.sh` launch command sets both `NEX5_WORLD_CONSOLIDATE=1` 
 WorldConsolidator itself selects Tier-7 candidates only; PipelineHooks is the path that can supply corroboration to the extra Tier-6 pool. Since the keepalive launch requests both flags, the tracked configuration combines (a) sensory metadata-based corroboration, (b) scheduled semantic-cluster corroboration for Tier 7, and (c) a longer Tier-6 opportunity window. All of these still feed the same `corroboration_count`/BeliefPromoter rules.
 
 This makes the distinction between source pathways even more consequential: the same shared count is subject to two producers, and the launcher also changes how long T6 can accumulate those calls. It does not prove the live process inherited the tracked environment or that specific beliefs were promoted; those remain host/runtime questions. Do not change flags, thresholds, candidate pools or decay windows without the approved contract.
+
+## 12. Sense-poll cursor has replay-before-checkpoint and skip-after-caught-failure paths
+
+`_sense_poll_loop()` loads `last_sense_id` from `dynamic.db`, reads sense rows in batches of up to 100, processes them sequentially through `run_pipeline()`, and saves the cursor after every 50 rows. On orderly shutdown it saves the latest in-memory cursor. The pipeline-event writes and cursor write are separate Writer requests; the cursor is not transactionally coupled to each row's pipeline processing.
+
+The latest draft PR #486 adds two deterministic probes using the real A-F pipeline:
+
+1. **Crash before the 50-row checkpoint:** process 49 rows with the real A-F pipeline and hook, then raise `SystemExit` from the worker's wait seam to model abrupt process loss before the shutdown save. The persisted cursor remains at 0. Restarting the same worker against the same sense rows processes IDs 1–49 again, writes a second set of F events, and calls the hook again. The fixture observes 49 F events/callbacks on the first run and 98 after replay, then the orderly second run saves cursor 49. The event/cursor Writer and sense Reader are test doubles; tree, Membrane and `run_pipeline()` are real.
+
+2. **Caught row-level pipeline failure:** inject a Writer failure into the real pipeline's first `pipeline_events` write. `run_pipeline()` catches the exception and returns 0. The sense-poll loop does not inspect that return value; it still advances `last_id` and on orderly exit saves cursor 1. A new worker then queries `id > 1` and does not retry the failed row.
+
+These paths establish a mixed delivery behavior:
+- abrupt exit before a successful cursor checkpoint can replay already-processed rows (normally up to 49 since the last successful checkpoint);
+- an internally caught pipeline failure can be acknowledged by cursor advancement and skipped, because the loop advances regardless of the result/hit count.
+
+A failed cursor write is separately swallowed by `_save_cursor()`; its caller still resets `reads_since_save` to zero, so the source does not guarantee the 49-row bound when checkpoint writes themselves fail repeatedly. Actual host rates and failure frequency remain UNKNOWN.
+
+The dynamic `pipeline_events` table does not store the originating `sense_events.id`, and the post-F hook envelope also lacks a source-event ID. Thus replayed F rows/callbacks are not linked back to an originating sense row through those records. This compounds the corroboration-count attribution gap (§10): one source row may be counted multiple times after replay, while a caught failure may never be retried.
+
+**Disposition:** Phase 0 delivery/idempotency characterization, not a defect verdict. The intended guarantee may be at-least-once, best-effort or another policy; no current approved contract has been located. Do not add per-row acknowledgements, deduplication, transactional outbox, event IDs or change cursor cadence without authority.
