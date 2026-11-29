@@ -1,8 +1,8 @@
 # NEX v5.0 — Phase 0 Mainline Handoff
 
-**Date:** 27 November 2026  
+**Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `f03a3d2e7b9c71801e44be73cf728c01cb791c9d`  
+**Evidence snapshot:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
@@ -289,3 +289,67 @@ Every `warrant_validate` verdict from before PR #271 was computed on history-fre
 - PR #348 merged as `321a156e162a6554e27ae329522f253e8f6fe676`; exact-head CI run `46091039346`: 2,838 passed, 7 skipped, 45 subtests; baseline OK, no STALE warnings. AppState now quiesces dynamic loops before Writer close. G-84 remains open for the remaining producers and global shutdown deadline.
 - The 112-site census is pre-merge evidence at `a6d08405`; rerun it on current main before using the count as current.
 - Founder decisions G-80, G-78, G-76 and the non-substrate scope question under G-61 remain pending. Gate 0 remains pending; Phase 1 remains unauthorized.
+
+
+## 29 November 2026 — Stage-2 continuity, concurrency and sentence-to-tool evidence
+
+**Current repository snapshot:** `main` at `fa9cf508b21c48824fbf585ec9c77606caf2b743`. Gate 0 remains **PENDING — founder review required**. Phase 1 remains unauthorized.
+
+### Stage-2 continuity and concurrency
+
+- PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. Exact-head workflow `46228917398` passed 3,078 tests, 7 skipped and 86 subtests. Its isolated full-generation fixture verifies that a selected Bonsai branch is persisted in Fountain events and momentum, then carried into the next self-narrative prompt. This is fixture-level continuity, not live host activation, model uptake or beneficial behaviour.
+- PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Exact-head workflow `46229804041` passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests; sandbox and baseline checks passed. The three xfails reproduce Bonsai prune-after-attend and Membrane decay/flush dropping concurrent appends. These are now confirmed test-reproduced lost-update defects. Runtime source was not changed.
+- PR #467 is a draft test-only probe for a fourth possible race: Bonsai `decay_pass()` overwriting a concurrent `attend()`. Head `784c896334b40c89ecb715e21b944c463d584ee5`; workflow `46230370327` is in progress. Do not count this as reproduced until exact-head CI completes.
+- Still unverified: prune between pipeline E and F (and whether an F record means attempted or successful attendance); coherent snapshot requirements for DynamicState/Fountain. The four shared-object lost-update interleavings are now test-reproduced.
+- Do not add locks or change worker ownership solely because the source currently lacks synchronization. Establish the required consistency contract, all shared readers/writers, lock ordering, cadence and downstream costs first.
+
+### Human sentence to bounded capability
+
+The current `POST /api/chat` path uses a narrow heuristic ToolCaller to select bounded arithmetic, belief retrieval or allowlisted web retrieval, calls ToolRegistry automatically on a match, and injects the result into the voice prompt. The path does not yet consume Mind Aspect outputs or a shared typed Sentence Code representation. There is no general typed operation envelope, separate action approval or independent verification of a real-world effect. The chat route is in the public mutation allowlist; do not attach state-changing capabilities without separately designed authentication, approval and authorization. RDO is an external development-work intake path, not this runtime executor. Sentience 5.5 execution sketches are not verified actuator paths.
+
+Preserve the distinctions: Mind Aspects provide cognitive interpretation; the Tibetan mind map is descriptive only; typed operation representation, capability validation, approval authority, execution and verification remain separate. No aspect or map position may gate, score, block or veto an action.
+
+### Next bounded actions
+
+1. Preserve the four test-reproduced Stage-2 lost-update probes; do not implement locks before defining the consistency contract and all readers/writers.
+2. Continue the E/F semantic trace and determine whether an F log denotes an attempted or successful tree mutation before designing a test.
+3. Define the consistency contract for Bonsai snapshots and DynamicState status consumers; measure actual consumer requirements before selecting synchronization.
+4. Continue locating the existing Sentence Code source/schema and map actual Mind Aspect outputs to ToolCaller/ToolRegistry without recreating either structure.
+5. Keep INDEX, its plain-text Claude mirror, this handoff and the verified defect backlog synchronized.
+
+### Evidence boundary
+
+All evidence above is repository source and isolated CI/test evidence. It does not establish current host process liveness, effective feature flags, live database state, deployed prompt receipt or behavioural improvement. No host/runtime state, feature flag, database, service, frozen specification, roadmap or gate was changed.
+
+
+### Sentence Code and Mind Aspect artifact locator — 29 November 2026
+
+The current source review confirms the existing descriptive map at `mind_map/MIND_MAP.yaml` and the thirteen chat-faculty source/prompt connections in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`. The map describes; the actual faculty modules interpret. Neither map placement nor an aspect is an action-control authority.
+
+The user's existing Sentence Code is not yet pinned to a canonical source path/schema in the current trace. This remains a locator gap, not a declaration that it is absent. `SENTIENCE_PROGRAM.md` is a phased functional-analogue programme; `SENTIENCE_SYNTHESIS.md` is a draft conceptual memo with no code change; `theory_x/SENTIENCE_TRANSLATION_MAP.md` is a historical May 2026 Sentience 5.5-to-NEX port crosswalk. None is to be silently substituted for the existing Sentence Code. The RDO Recursive Extrapolator is development-work decomposition, not the runtime sentence-to-tool executor.
+
+Continue locating the existing representation through its source references, schema and consumers. Do not recreate it, invent a new name or infer its authority from a similarly named document. The current ToolCaller receives raw sentence text and chooses bounded arithmetic/belief/web retrieval; the chat faculty blocks enter the voice prompt separately. The verified bridge between those paths remains open.
+
+
+### Mind-map implementation-status nuance and G-94
+
+The current `mind_map/MIND_MAP.yaml` has 30 actual nodes (plus four structural placeholders): 18 composite source mappings, 7 direct-file mappings, 3 explicitly absent and 2 inferred. Evidence classes: 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve are `dark` (tested code exists but is not invoked by the live loop); two are `blocked` (absent by principled refusal). Do not infer that all map entries are operational or active.
+
+G-94 is RESOLVED by PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743`: the map policy now lists `inferred`, and a test keeps it aligned with the validator. Exact-head workflow `46230924363` passed 3,079 tests, 7 skipped, 4 xfailed and 86 subtests; baseline passed. The map check still warns that VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt are not present in the current repo tree and that p13_finitude's UNBLOCK 2026-11-21 marker is past due. Do not reconstruct the missing documents or treat the marker as authorization.
+
+
+### G-95 research note — Stage-2 Membrane flush feedback contract
+
+The Stage-2 Membrane module docstring claims flushed entries are synthesised into pattern-sensations and fed back through the A–F pipeline. Current `_accumulator_loop()` only logs `len(flushed)`; the returned entries are discarded. The inspected GUI, Fountain generator and crystallizer have no accumulator consumer. This is a source/documentation mismatch, not yet a verified defect: the intended contract may be stale or the feedback wire may be missing. Do not implement it until the governing spec/roadmap and expected recursion semantics are located.
+
+`step_F()` ignores `tree.attend()`'s return and logs/counts F events regardless. Its docstring says count logged, and the DB event schema has no success field; an F row is not proof of successful tree attendance. A prune between E/F can therefore leave a branch ID in the accumulator; whether this is intentional sensory retention remains unknown.
+
+
+### Stage-2 remediation study pointer
+
+`research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md` records the shared worker ownership map, four supported invariants, unresolved snapshot/F-step/flush contracts, and compares per-object locks, single-owner actor, optimistic versioning and immutable snapshots. No option is selected or authorized. The next mode is STUDY; do not implement a lock or feedback loop before the contracts and governance boundary are resolved.
+
+
+### G-96 — unresolved MIND_MAP doctrine references and past-due marker
+
+The current map check (PR #470 workflow 46230924363) reports missing doctrine references to VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, plus p13_finitude's UNBLOCK 2026-11-21 marker as past due. Both files are not present in the current repository tree and a Library title-only search did not locate them. This is NOT proof they do not exist elsewhere. Preserve NOT LOCATED / UNKNOWN; do not reconstruct the documents. The p13_finitude node remains descriptive metadata: its own notes say the marker is not authorization to rearm, and live process state remains UNKNOWN. No flag or host state changed.

@@ -104,3 +104,103 @@ These are valuable architectural sketches of voice intake, structured action env
 ## 8. Governance
 
 No cognitive node, prompt policy, salience threshold, database schema, feature flag, frozen S-01–S-25 register, M1.8 content, or M0/M1 gate order was changed. The change narrows the existing arithmetic tool boundary and adds isolated tests only.
+
+
+## 9. Current-main follow-up — actual chat execution edge (29 November 2026)
+
+The earlier sections above preserve the historical PR #369 candidate review. The source snapshot for this follow-up was `85388b87f671f384c8afeafdad2f726efeea9ebb`; PR #465 later advanced main to `5d25453457308255ad17c003df0c4ffbe56b7d52` with a test-only change. The previously described bounded arithmetic correction remains present in the current files inspected below.
+
+### Current source path
+
+```text
+POST /api/chat
+  -> ToolCaller.should_use_tool(prompt)
+  -> ToolCaller.build_tool_kwargs(prompt, tool_name)
+  -> ToolRegistry.execute(tool_name, **kwargs)
+  -> ToolResult
+  -> ToolCaller.build_tool_prompt(prompt, result)
+  -> append to belief_text
+  -> voice prompt / model response
+```
+
+`create_default_state(with_tools=True)` is the default and constructs the registry/caller. The chat route invokes the selected tool automatically when a heuristic matches; it does not ask for separate approval. The route is also included in the Flask `_PUBLIC_MUTATIONS` allowlist, so it is not protected by the application admin-session gate. Current tools remain bounded to arithmetic interpretation, belief retrieval and allowlisted HTTP retrieval; no general state-changing capability is exposed by this registry. This does not establish network exposure of the running host. Do not attach state-changing capabilities to this public route without a separate authentication/approval/authorization boundary.
+
+### Current implementation and tests
+
+- `ToolCaller` recognises a narrow set of explicit numeric calculation prefixes, belief-query wording, explicit URLs and supported CoinGecko price queries.
+- The arithmetic extractor checks a strict character allowlist, a 990-character cap and 61 AST-node cap. The registry evaluates a small AST allowlist in-process. It rejects query-only invocation, arbitrary imports, assignments, loops, file access, unsupported AST elements, oversized values and excessive exponents.
+- `web_fetch` restricts scheme and hostname, rejects URL credentials, disables redirects, times out and caps the response read. `beliefs_query` performs a bounded retrieval.
+- `tests/test_tools.py` covers selection, bounded arithmetic, injection rejection, URL/domain boundaries and registry failure cases.
+- `tests/test_gui.py::test_chat_calculation_uses_safe_tool_wire` sends a calculation through `/api/chat`, asserts `tool_used == "python_exec"`, and checks the result is present in the captured voice request.
+
+### Architectural correction to the historical interpretation
+
+This is a genuine but narrow sentence-to-capability bridge. It does not consume the Mind Aspect outputs or a typed Sentence Code representation in the inspected call path. It does not create a general typed operation envelope, consult a separate action-approval authority, perform arbitrary state-changing execution, or independently verify an external effect. The Stage Gate is a thought/substrate coherence gate, not an execution permission gate; RDO is a separate development-work path, not the runtime chat executor. The Tibetan mind map remains descriptive and has no action-authority role.
+
+The next step is to inspect the existing Sentence Code and Mind Aspect source directly and map their current outputs to the ToolCaller/ToolRegistry interface. Do not replace or recreate those structures, and do not broaden the executor before operation schema, provenance, preconditions, approval and verification are separately defined.
+
+**Scope:** source review and test review only. No runtime or policy change.
+
+
+The existing chat-faculty prompt path is separately mapped in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`. The current ToolCaller receives the raw user sentence and does not consume those faculty outputs; the two paths meet in the final voice prompt, not in a typed operation representation. This preserves the distinction between cognitive interpretation and action authority.
+
+Current-main replay update: PR #465 replayed this test on current main at 85388b87f671f384c8afeafdad2f726efeea9ebb. Exact-head workflow 46228917398 passed 3,078 tests, 7 skipped and 86 subtests in 211.00s; sandbox and baseline checks passed. PR #465 merged as 5d25453457308255ad17c003df0c4ffbe56b7d52. This is fixture-level continuity evidence only, not live host or behavioural proof.
+
+Concurrency follow-up: PR #466 added three deterministic test-only interleaving probes. Workflow 46229804041 passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests; sandbox probe and baseline checker passed. The three xfails reproduce Bonsai prune-after-attend, Membrane decay dropping a concurrent append, and Membrane flush dropping a concurrent append. PR #466 merged as 3dc434439de7423db639b22d547bc103353c29c5. Main follow-up commit 52b93ddddf3e06e7701d291442f4e1992c07a862 adds the fourth deterministic probe: Bonsai decay overwriting a concurrent attendance increment. The commit message records 3,078 passed, 7 skipped, 4 xfailed and 86 subtests; GitHub currently exposes no workflow run directly attached to that commit. The equivalent standalone probe in PR #467 passed exact-head workflow 46230370327 with the same counts and was closed as superseded by the integrated mainline test. No runtime synchronization or behavioural change was made.
+
+## 10. Sentience 5.5 execution sketches — verified limitations
+
+A direct source re-read of the relevant Sentience 5.5 files confirms that the separate pieces are not a complete execution bridge:
+
+- `Voice_Interaction_Node.submit_command()` queues a raw string; `_generate_response()` wraps it in a basic LLM prompt and returns language. No typed operation is created in that path.
+- `Action_Execution_Node.execute_action()` combines simple rule checks with optional LLM advice, but `_perform_action()` explicitly returns a random simulated result. The LLM-unavailable fallback reports `is_safe=True`; this is advisory demo logic and must not be copied as an execution permission policy.
+- `Behavior_Execution_Node._compute_action()` asks an LLM for action_type/target/parameters/confidence. `_apply_action()` updates in-memory history and writes a `behavior_log` row whose notes say `executed`; the inspected method does not call an actuator or verify a physical/external effect.
+- `Interaction_Interface_Node` maps action labels to canned response strings and emits a versioned frame. It acknowledges an `execute_task` label but does not perform the task.
+- `System_Safety_Node` checks CPU/memory thresholds and can request shutdown; it is not a per-operation capability validator or approval service.
+
+These sources offer useful shapes for separating voice intake, proposed action data, system health and interaction feedback. They do not establish a trusted sentence-to-operation, approval, execution and verification chain. Reuse schemas or ideas only after their actual contracts are mapped; do not import the demo fallback semantics or treat a logged "executed" row as proof of execution.
+
+
+## 11. Tool-output trust and provenance boundary
+
+A current-source inspection of `ToolResult` and `ToolCaller.build_tool_prompt()` found:
+
+- `ToolResult` stores `tool_name`, `input`, `output`, `success` and `error`.
+- `build_tool_prompt()` formats only the tool name and raw output, followed by "Answer the question using this information." It does not include the input/source URL and does not explicitly delimit the fetched output as untrusted data.
+- The GUI appends this wrapper to `belief_text`, which is later inserted under `Your interior right now:` in `VoiceRequest.prompt` (the user-role message). The route passes `beliefs=None` to `VoiceClient.speak()`, so this content is not inserted through the separate system-prompt beliefs argument. The optional trace overlay records only tool name/success/error type and tool name/injection length; it does not record the input/source URL or output content. The current selector still selects from the user's raw prompt, so fetched content does not directly invoke a second tool in the same route. However, remote text is presented as internal context and can influence the model's answer; any future operation-proposal path must prevent retrieved content from becoming instructions or authority.
+
+This is a source-derived prompt-injection/provenance risk, not an exploit reproduced. Next bounded test: inject a controlled hostile-looking web response through the mocked registry and inspect the exact prompt boundary; then specify source provenance and untrusted-data treatment before changing the wrapper. No runtime change is made in this research pass.
+
+
+## 12. Current-main continuation — 29 November 2026
+
+**Evidence snapshot:** main at fa9cf508b21c48824fbf585ec9c77606caf2b743.
+
+### Mind Aspect and Tibetan map status
+
+The descriptive map at mind_map/MIND_MAP.yaml contains 30 actual nodes plus four structural placeholders. The source kinds are 18 composite, 7 direct-file, 3 absent and 2 inferred. Evidence classes are 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve nodes are marked dark (tested code exists but the live loop does not invoke it); two are blocked (absent by principled refusal). This is not evidence that all 30 are operational. The map's own constraint remains explicit: descriptive only; no node may gate, score, block or veto an action.
+
+The current chat-faculty trace maps thirteen faculty blocks into prompt assembly. These provide interpretation/context but are not consumed by the ToolCaller in the inspected POST /api/chat path. The ToolCaller still receives the raw user prompt; the faculty blocks and the tool result meet in the final voice context, not in a shared typed operation.
+
+### Existing Sentence Code — locator status
+
+The user has confirmed that the Sentence Code representation already exists and must be reused. This trace has not yet pinned its canonical source path/schema, producer or consumer. This is a locator gap, not a claim of absence. The current tree has no path named sentence_code, SentenceCode or sentence compiler; GitHub code-search results were incomplete and cannot prove absence.
+
+Do not substitute similarly named artifacts:
+- SENTIENCE_PROGRAM.md is a phased functional-analogue engineering programme.
+- SENTIENCE_SYNTHESIS.md is a draft conceptual memo with no code change.
+- theory_x/SENTIENCE_TRANSLATION_MAP.md is a historical May 2026 Sentience 5.5-to-NEX port crosswalk.
+- The RDO Recursive Extrapolator expands structured development obligations; it is not the runtime sentence-to-tool executor.
+
+Continue locating the existing representation by its actual source references, schema and consumers. Do not recreate it or design a replacement envelope before that trace is complete.
+
+### Stage-2 Membrane flush and F-step semantics
+
+The Stage-2 Membrane module docstring claims that flushed entries are synthesised into pattern-sensations and fed back through the A–F pipeline. The current _accumulator_loop() only logs the number of returned entries and discards the list. The inspected GUI, Fountain generator and crystallizer have no Stage-2 accumulator consumer. This is a source/documentation contract mismatch, not yet a verified defect; the docstring may be stale or the feedback wire may be missing.
+
+step_F() ignores the return from tree.attend(), then appends to the accumulator and logs an F row. Its docstring defines the count as logged events, and the database schema has no attendance-success field. An F row is therefore not proof of successful Bonsai mutation. Whether retaining a sensation for a pruned branch is intentional remains unknown.
+
+The shared-state ownership and remediation-option study is recorded in research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md. No lock, feedback loop, event store, runtime worker or host configuration was changed.
+
+
+Mind-map metadata follow-up: PR #470 merged as fa9cf508b21c48824fbf585ec9c77606caf2b743; the source-kind legend now includes inferred and its policy test passes. Current map check still reports the two doctrine references VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt as missing from the repository tree and p13_finitude's UNBLOCK 2026-11-21 marker as past due. These remain NOT LOCATED / UNKNOWN and not authorization; no documents were reconstructed and no flag was rearmed.
