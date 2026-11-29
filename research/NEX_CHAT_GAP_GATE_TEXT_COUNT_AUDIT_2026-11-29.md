@@ -96,3 +96,8 @@ The fixture is corrected to `Quuxion zorbital fluminal?`, containing only the sy
 ### AUTO-test route realism refinement — real Membrane (29 November 2026)
 
 The corrected zero-retrieval test is now wired through the real `MembraneState`, `QueryRouter`, `SelfModel` and `BeliefRetriever`, rather than only the route's fallback-retriever path. The unique query `Quuxion zorbital fluminal?` is asserted OUTSIDE by the production classifier. The router's OUTSIDE result carries `register_hint=None`, so the API's initial Philosophical fallback remains unchanged. This follows the exact production chain more closely; the existing explicit no-register/default-helper assertions and deterministic VoiceClient capture remain. New test commit `cd39e9a0bd61200e5821becee18f316380583b77`; exact-head CI is pending.
+
+
+## Exact-head validation — combined gap gate and AUTO route controls (29 November 2026)
+
+Expanded PR #497 head `961f317201396716a491984605e1669f6aefaf36`, workflow `46302088104`, passed **3,084 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The disposable sandbox probe and full baseline passed. The validated head includes the FocusLoop → ProblemMemory producer path, ToolCaller → web_fetch producer path, and the zero-retrieval AUTO route control through the real OUTSIDE Membrane/QueryRouter. The test validates controlled route behavior; live-host frequency and the intended AUTO policy remain UNKNOWN.
