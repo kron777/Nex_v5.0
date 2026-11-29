@@ -139,3 +139,15 @@ call is bound by exactly the same walls a chat-path call is.
 
 Nothing above is built. This is the scope for Jon to decide against, not a
 plan already in motion.
+
+---
+
+## Current-main implementation addendum — 29 November 2026
+
+This report remains a historical scope note for the *candidate* of exposing chat tools to Fountain. Its description of `python_exec` above is not the current-main implementation contract.
+
+Current `theory_x/stage_capability/tools.py::_python_exec()` does not run Python in a subprocess. It parses a restricted AST and interprets a bounded numeric language in-process. Allowed nodes are numeric literals, bounded unary/binary arithmetic, a narrow `print(expression)` wrapper, selected `math` constants/functions and a narrowly accepted `import math` AST node (the import node is skipped; supported names are locally interpreted). It rejects general imports, assignments, loops, file access, dunder imports, arbitrary calls and non-numeric expressions. The chat selector in `tool_caller.py` further constrains the expression to numeric characters/operators and a recognized calculation prefix before constructing `print(...)`.
+
+`tests/test_tools.py` characterizes those arithmetic restrictions. Treat the subprocess/broad-import-allowlist statements in the original report as historical/stale. The bounded AST evaluator is not arbitrary Python execution and does not demonstrate a general sentence compiler. The inspected current-main chat route remains the only caller located; no `ToolCaller`/`ToolRegistry` invocation was found in the bounded Fountain generator read.
+
+No change to the historical candidate decision: Fountain tool access remains a proposal in this report, not implemented capability. This addendum changes documentation only and does not arm a flag or alter tool behavior.

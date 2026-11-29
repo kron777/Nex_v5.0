@@ -17,6 +17,7 @@ import shutil
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from tests import _bootstrap  # noqa: F401
@@ -364,6 +365,76 @@ class TestCrossRestartPersistence(unittest.TestCase):
                 "meta_cognition_events must persist across Metacognition instantiation")
         finally:
             _cleanup(writers, tmp)
+
+
+# ── Rut-mirror OFF flag: cross-caller control characterization ────────────────
+
+class TestRutMirrorGateCharacterization(unittest.TestCase):
+    """Keep the explicit OFF flag invariant visible across both entry paths."""
+
+    def setUp(self):
+        self.writers, self.readers, self.tmp = _make_env()
+        from theory_x.stage_self_narrative.self_narrative import SelfNarrative
+        from theory_x.stage9_metacognition.metacognition import Metacognition
+
+        self.narrative = SelfNarrative(
+            self.writers["conversations"], self.readers["conversations"]
+        )
+        self.mc = Metacognition(
+            self.writers["conversations"],
+            self.readers["conversations"],
+            self.readers["beliefs"],
+            narrative=self.narrative,
+        )
+
+    def tearDown(self):
+        _cleanup(self.writers, self.tmp)
+
+    def _seed_rut_trough(self):
+        """Four recent ordinary tags satisfy the helper's minimum sample."""
+        now = time.time()
+        for offset in range(4):
+            self.writers["conversations"].write(
+                "INSERT INTO genius_tags "
+                "(fountain_event_id, score, class, weights_version, tagged_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (910000 + offset, 0.0, "ordinary", "rut-gate-test", now - offset),
+            )
+
+    def _rut_notices(self):
+        return self.readers["conversations"].read(
+            "SELECT id, trigger FROM narrative_log WHERE trigger = ?",
+            ("rut_notice",),
+        )
+
+    def test_metacognition_path_writes_rut_notice_when_enabled(self):
+        """Positive control: qualifying data reaches the real shared helper."""
+        self._seed_rut_trough()
+        with patch.dict(os.environ, {"NEX5_RUT_MIRROR_OFF": "0"}):
+            self.mc.tick()
+        self.assertEqual(len(self._rut_notices()), 1)
+
+    def test_self_narrative_tick_respects_rut_mirror_off(self):
+        """The SelfNarrative entry point already honours the explicit OFF flag."""
+        self._seed_rut_trough()
+        with patch.dict(os.environ, {"NEX5_RUT_MIRROR_OFF": "1"}):
+            self.narrative.tick()
+        self.assertEqual(self._rut_notices(), [])
+
+    def test_metacognition_path_respects_rut_mirror_off(self):
+        """Characterize the active chat caller's OFF-flag bypass."""
+        import pytest
+
+        self._seed_rut_trough()
+        with patch.dict(os.environ, {"NEX5_RUT_MIRROR_OFF": "1"}):
+            self.mc.tick()
+        notices = self._rut_notices()
+        if notices:
+            pytest.xfail(
+                "active Metacognition.tick() calls _maybe_notice_rut() "
+                "without applying NEX5_RUT_MIRROR_OFF"
+            )
+        self.assertEqual(notices, [])
 
 
 if __name__ == "__main__":

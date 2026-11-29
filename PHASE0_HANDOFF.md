@@ -370,3 +370,254 @@ Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-1
 ### Sentence Code / Sentience Code distinction
 
 The separate `kron777/Sentience_5.5` repository contains prototype Cognitive_Reasoning_Node and Action_Execution_Node files. The NEX translation map dated 2026-05-09 historically marks those nodes out of scope and records 6 ports, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. Do not treat this historical map or those separate prototypes as the existing NEX Sentence Code. The user's current term “Sentence Code” is preserved separately from “Sentience Code”; the exact NEX path/schema remains NOT LOCATED. Continue source search; do not recreate or substitute.
+
+
+### Genius → rut mirror → narrative continuity correction — 29 November 2026
+
+Genius score rows have a downstream consumer: the persistent stage_self_narrative.SelfNarrative._maybe_notice_rut() reads recent genius_tags. Active api_chat invokes this through Metacognition.tick(), which directly calls the private method. The detector checks a 90-minute window, needs at least four rows, writes a rut_notice when STRIKING fraction is <=5%, and throttles notices to two hours. The persistent SelfNarrative is queried later in the same chat route, but the exact prompt[:100] substring filter makes narrative injection conditional/narrow. Do not repeat the earlier broad “Genius is log-only with no downstream effect” claim: it is not read by the coincidence tag_retrieval module, but it does feed this separate narrative path and GUI display endpoints.
+
+**G-97 (OPEN):** SelfNarrative.tick() checks NEX5_RUT_MIRROR_OFF=1, but the active chat path calls Metacognition.tick(), which invokes _maybe_notice_rut() directly without checking the flag. Source-level kill-switch bypass; host activation UNKNOWN. Tests lack coverage.
+
+**G-98 (OPEN characterization risk):** genius_tags permits one event under multiple weight versions; the rut detector's 90-minute query doesn't deduplicate event IDs or select one version. A re-backfilled event could be counted more than once. No live DB evidence; fixture characterization required.
+
+Two SelfNarrative classes must remain distinct: the persistent conversations-DB class used by chat, and the optional stage_tom Fountain-prompt class behind NEX5_SELF_NARRATIVE=1. The latter builds narrative from recent fires/T6/branches/HOT/momentum and does not read the persistent narrative_log; its private write list is not consumed by get_narrative().
+
+No runtime code, DB, weights, environment flags or tests changed. Source inspection only; no test suite run. Continue with fixture-only characterization and verify the intended kill-switch contract before any fix. Phase 0/Gate 0 unchanged.
+
+### SelfNarrative registry/spec clarification — 29 November 2026
+
+NEX5_RUT_MIRROR_OFF is correctly registered in nex_config.KNOWN_FLAGS as str; NEX5_SELF_NARRATIVE is registered as bool. The G-97 concern is not a forgotten registry entry: Metacognition bypasses the guard in the active chat path.
+
+theory_x/SELF_NARRATIVE_SPEC.md remains explicitly DRAFT — awaiting Phase 26-build. It describes tick() as no-op and only two v1 write triggers, whereas current source includes rut checking and more trigger call sites. Its status has not been elevated; do not rewrite or treat it as authority. The test named test_tick_is_noop uses a fixture without eligible Genius rows and does not prove universal no-op behaviour.
+
+No spec or code changes. No tests executed. Preserve G-97/G-98 as above; continue with fixture design for the kill-switch and versioned scoring denominator. Phase 0/Gate 0 unchanged.
+
+### Genius timestamp-window correction — G-99 (29 November 2026)
+
+GeniusTagger backfills a default 14-day event window on its immediate first tick. It selects fires by original fountain_events.ts but writes every score row with current ts_now as genius_tags.tagged_at. The rut detector takes its previous-90-minute sample by tagged_at, so the first rut check after backfill can include source events spread across 14 days that were scored in one recent batch. This is a source-level time-basis mismatch; intended clock (event time versus evaluation time) is UNKNOWN, and no live rut event is claimed.
+
+Also refine G-98: the Genius panel lists versioned score rows and computes all-time class totals by raw row count, while /api/decoder/recent collapses to newest score per fountain event. Rut-rate also counts raw recent score rows. Treat row/version and unique-event measures separately until the design specifies which population each metric represents.
+
+Next fixture characterization: (1) old fountain ts values backfilled at one tagged_at; (2) same fountain_event_id under two weights versions; (3) NEX5_RUT_MIRROR_OFF through both tick callers. No code/DB/flag changes; Phase 0/Gate 0 unchanged.
+
+### Fountain-side SelfNarrative prompt route — 29 November 2026
+
+The optional stage_tom SelfNarrative is built inside FountainGenerator only when NEX5_SELF_NARRATIVE=1 and injected into the Fountain prompt before static spectrum standing-points. It reads up to six substantive recent fires, two-hour branch counts, latest T6 beliefs, latest tier<8 HOT observation, aggregate self-model and momentum. Those sources have different age windows; it is a multi-window synthesis, not one coherent timestamp snapshot.
+
+tests/test_fountain.py::test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt verifies a forced branch and momentum appear in the next assembled Fountain prompt. It is fixture prompt-assembly evidence, not model-behaviour evidence. This class does not read the persistent chat narrative_log and is not the same class instance as run.py wires into Metacognition and the chat route.
+
+Keep the two prompt routes distinct. A previous EmphasisEngine integration of the Fountain narrative was removed after a self_relevance contamination finding; do not rejoin them without tracing the original contamination and proving the intended contract. No test run or runtime flag change in this audit.
+
+### Fountain path-label / branch-label collision — G-100 (29 November 2026)
+
+Fountain writes actual dynamic branch IDs to fountain_events.hot_branch on the main LLM path, but writes the literal path labels substrate_voice, quiescent and voice_fallback to the same column for alternate paths. stage_tom.self_narrative._active_branches() groups all non-empty hot_branch values from the last two hours without producer/path filtering. A sufficiently frequent path label can thus be represented in the generated line as a subject/attention branch. Duplicate-retrieval stillness rows use NULL hot_branch and do not enter this aggregate.
+
+G-100 is OPEN as a source-verified semantic aggregation risk; actual top-three frequency and prompt effect are unknown. Measure event volumes and settle the hot_branch contract before changing a filter/schema/prompt.
+
+build_narrative uses separate helper reads/connections, not an atomic multi-source snapshot: event recency, 2h branch count, 24h HOT aggregate, latest T6/HOT and a 30-minute momentum expiry. Paused-belief nuance remains an open edge case: Harmonizer appears to use pause transiently during resolution, then unpauses held tensions or resets pause during retirement/synthesis; do not label missing paused=0 in the narrative reads a defect yet.
+
+No source/schema/test/runtime/flag changes. Phase 0/Gate 0 unchanged.
+
+### Momentum/core-event shutdown seam — G-101 (29 November 2026)
+
+Main Fountain generation writes the singleton momentum row through capture_momentum() BEFORE the paired sense_events/fountain_events inserts, then checks _stopping() again. A stop arriving after momentum commit but before that check leaves a carried thread without either core event row. This is a narrow source-level race, not reproduced. It can influence the next fire only through the optional Fountain SelfNarrative path when enabled, fresh (<30 min) and other substantive fires exist.
+
+Current shutdown tests stop during voice generation or prompt assembly; momentum unit tests test the row independently. Neither covers stop immediately after momentum persistence. G-101 OPEN; deterministic seam fixture required before deciding whether to move/rollback momentum. Durable momentum row has no fountain_event_id, though optional trace can link to candidate.
+
+No tests or code run/changed; Phase 0/Gate 0 unchanged.
+
+### Direct Genius prompt feedback — 29 November 2026
+
+Correction: Genius has a direct Fountain prompt consumer. Unless NEX5_GENIUS_PROMPT_OFF=1, _build_recent_striking_block() selects up to two STRIKING fires scored within 24h (by tagged_at, excluding last five minutes) after score ranking, 5-gram de-dup, optional topic gate and groove filtering, then inserts their actual text into the next Fountain prompt. The flag is registered as str; unset enables this path. G-99 backfill scoring-time can therefore make older-than-24h event text enter this prompt shortly after the 14-day backfill. G-98 multi-version rows can consume slots before event-text dedup.
+
+A separate Layer-3 CONTINUITY prompt block reads top score rows globally when NEX5_CONTINUITY_N>0; default is 0. Persistent chat SelfNarrative rut feedback is another distinct reader. No targeted unit/integration test found for the recent-STRIKING prompt query/assembly.
+
+### HOT observer actual prompt seam — G-102 (OPEN)
+
+The dedicated retrieval slot selects one HOT belief from a 72h pool and bumps its activation, but _build_prompt partitions context beliefs into own/seed sets that exclude hot_observer; no HOT text append or retrieval_manifest entry exists for that selected row. A separate `NEX5_SELF_NARRATIVE=1` route reads the latest hot_observer belief (tier<8) and includes it in the living narrative if fires exist. Thus HOT text may enter the prompt through the narrative route, but the dedicated retrieval selection itself appears activation-only despite a comment claiming it reaches prompt. Decide intended contract before changing behavior; align comment/manifest/tests. No tests directly assert this seam. No changes; Phase 0/Gate 0 unchanged.
+
+### Genius design-note status — 29 November 2026
+
+GENIUS_SCORE_v2.md §7 still describes the tagger as signal-only and Fountain prompt context as a future consumer. Current source already has a direct recent-STRIKING prompt block (default enabled unless NEX5_GENIUS_PROMPT_OFF=1), plus separate optional global-score continuity and persistent rut/narrative readers. Treat as historical design/current-source drift; it is not permission to amend the old design doc or proof of sign-off. Do not let producer-only inspection hide current consumers. No change to GENIUS_SCORE_v2.md.
+
+### Prompt-block manifest ordering — G-103 (29 November 2026)
+
+`_build_prompt()` captures `_last_prompt_blocks` and the belief-manifest trace before applying the optional `NEX5_PHRASING_ROTATE=1` text change. It returns the transformed prompt, which the caller sends to the model and later records in `fountain_voice_prompt_ready`. The persisted `fountain_prompt_blocks` hash/length/prefix can therefore represent pre-rotation text while model input is post-rotation. This affects audit fidelity only; the manifest does not alter generation. Existing phrase-rotation tests cover the pure helper, not manifest correspondence. G-103 OPEN; settle desired evidence contract before a fix. No tests/code run/changed; Phase 0/Gate 0 unchanged.
+
+### Retired belief → HOT retrieval/use count → DriveEmergence — G-104 (29 November 2026)
+
+Fountain own-content query filters tier<8, but its dedicated HOT query does not. HOT observer creates tier3/confidence0.6/paused0 with source=hot_observer and a branch_id. Harmonizer retirement changes tier=8, locked=0, paused=0 and prefixes content while retaining source/branch/confidence. So a recently retired HOT record can still be selected by the 72h HOT query; every selected result has use_count incremented.
+
+DriveEmergence's 14d candidate query filters confidence>=0.15 and paused=0 but no tier/source. Its design spec mirrors that broader domain. Its repetition score uses use_count and 7d created_at fraction; qualifying clusters require ≥4, embedding similarity, rep/convergence thresholds and ≥2 branches. run.py starts it immediately then every 600s and passes it to VoiceEngine; drive topic enters chat prompt, and drive_alignment contributes 0.10 to VoiceEngine score on use_substrate. Thus retired beliefs can conditionally shape drive/chat retrieval. No live event proved.
+
+Fountain docstring claims DriveEmergence bounds tier≤5/6/7, but code/spec do not. G-104 OPEN scope contract, not automatic defect. Tests use mock candidates without tier and do not assert SQL domain. Resolve intended DriveEmergence retired-tier scope before adding a filter. No changes; Phase 0/Gate 0 unchanged.
+
+### Retrieval selection versus model exposure — G-105 (29 November 2026)
+
+`_retrieve_context_beliefs()` calls `record_use()` on every selected candidate BEFORE `_build_prompt()` partitions for text rendering. `_build_prompt()` also bumps activation for every candidate. The HOT observer row gets both counters but is not in `_OWN_CONTENT_SOURCES` or `_SEED_SOURCES`, and the dedicated path has no HOT text renderer. Thus use_count means retrieval selection in this implementation, not guaranteed model prompt exposure.
+
+DriveEmergence uses use_count for repetition scoring, so it measures repeated candidate selection. `ProvenanceErosion._erosion_check()` uses reinforce_count, not use_count, to advance stage. Tests separately prove counter increments and drive scoring, not actual exposure. G-105 OPEN metric-contract question. Do not infer model consumption from counters or add a second event store.
+
+### Drive → predictive surprise → next-fire feedback (29 November 2026)
+
+DriveEmergence is passed into PredictiveSubstrate. Internal prediction centroid = 0.6 latest belief embedding + 0.3 open-problem embedding + 0.1 drive embedding. When the next prediction window is verified, its minimum distance to newly created beliefs becomes surprise_score, written to surprise_events. Global Workspace reads recent surprise rows (last60s, score>0.3; W=1.0), and FountainCrystallizer uses the latest 60s surprise to assign new T6 belief confidence (default NEX5_SURPRISE_WEIGHT=1; score1 → confidence .92). Thus the drive topic can conditionally feed a prediction, a later workspace frame and the confidence of a subsequent belief.
+
+**G-106 (OPEN): empty windows can masquerade as maximum surprise.** No observations → score=1.0, actual_content=NULL, flags surprise/big_surprise=1. `NEX5_GW_SURPRISE_NONEMPTY` is default off, so Global Workspace can select it at W=1 and frame an empty quote as surprise; `confidence_for_fire()` also admits it and may give next belief .92. Existing test explicitly asserts empty candidate wins when flag off and is skipped when on. Surprise-loop promotion helper rejects NULL actual/predicted rows, but no startup wiring found in run.py, so not established active.
+
+Define absence-of-evidence separately from observed expectation violation for each consumer. Do not change code/flags before Gate 0. Existing helper test is not end-to-end proof; live flags/data unknown.
+
+### DriveEmergence same-instance fan-out — 29 November 2026
+
+One DriveEmergence instance is passed from run.py to VoiceEngine (drive alignment +0.10 in retrieval scoring), PredictiveSubstrate (drive embedding +0.10 in internal-belief centroid), SelfMindView (live current_drive_theme, summary and persisted snapshot), Fountain (Global Workspace candidate plus a separately appended direct focus line), and chat AppState (direct drive text plus SelfMindView current-summary block). These are distinct consumer contracts, not one action authority.
+
+Fountain DRIFT can repeat the same drive topic if it wins Global Workspace and is appended again as a direct line; wide-mode `_wide_fac` intentionally excludes both. Chat can also describe the topic both directly and through SelfMindView. Source-level duplication opportunity, not measured influence. Test full prompt capture separately for DRIFT, wide and chat. Predictor uses latest ten beliefs without tier/paused filter; don't equate with WorldModel retrieval filter.
+
+No source or tests changed; current host flags/runtime unobserved. Phase 0/Gate 0 unchanged.
+
+### Surprise consumer contract correction — G-106/G-107 (29 November 2026)
+
+PREDICTION_PROTOCOL §5 explicitly defines an empty comparison window as score=1.0 (nothing happened where activity was expected), and predictor tests verify it. Do not call producer scoring a defect. The question is consumer eligibility/representation. Current consumers differ: AffectState uses surprise_flag=1; Global Workspace uses score>0.3 and accepts empty unless NEX5_GW_SURPRISE_NONEMPTY=1; surprise_weighting uses newest raw score and gives empty=1 a confidence .92; life.surprise_loop rejects empty actual/predicted (no run.py startup found).
+
+G-107 OPEN: producer flag threshold is >.5, while GWT threshold is >.3 and confidence weighting is continuous. A real .40 event (flag=0) can reach GWT and set confidence .788, but not AffectState or promotion. Decide consumer-specific intended semantics and test score bands; do not harmonise by assumption.
+
+### Genius → AffectState → chat path (29 November 2026)
+
+AffectState is an active run.py loop (300s), registered and stored in AppState; chat injects its mood_label + valence. Its `_compute_valence_delta()` requires at least one eligible tier≥5/confidence>0 belief, then reads Genius tags by tagged_at over 90m and, at ≥5 rows, computes STRIKING rate around 20% baseline with 0.30 blend into belief polarity. Because backfill stamps current scoring time, 14-day historical fires can affect this “recent” valence nudge; multiple weights versions can multiply-count the same event. This extends G-98/G-99 to ordinary chat affect context.
+
+AffectState also receives flagged surprise scores into arousal (mean ×0.2); empty-window rows are flagged too. Its ordinary chat formatter omits arousal. Fountain `NEX5_VALENCE_DRIVE` (default OFF) is the separate arousal×valence novelty modulation; `NEX5_MOOD` (default OFF) gates composed-emotion prompt text. Do not claim default prompt/selection effect from arousal without those flags.
+
+Correction: SocialPresence is NOT active in current run.py. The code explicitly records it was cut and assigns `_social_presence=None`; GUI injection is conditional on AppState non-None. Its class can read arousal, but that is not an active boot consumer. No test/runtime/flag changes.
+
+### AffectState tests and boot sequencing — evidence boundary (29 November 2026)
+
+`tests/test_affect_state.py` proves mocked flagged surprise rows raise arousal and no row/no reader does not; it has no `actual_content=NULL` database case. It contains no Genius valence (`genius_tags` / `genius_nudge`) test. `format_for_prompt` tests prove only mood+valence, not arousal.
+
+run.py starts GeniusTagger before AffectState, both with immediate background first ticks, but there is no join/barrier that guarantees backfill completes before AffectState's first query. First-tick consumption is therefore a race; later 300s ticks may see the backfill. Tests don't exercise startup scheduling. No tests run or source changed.
+
+### NEX5_EXPECT_MOOD dual-effect / pre-registration blocker — G-108 (29 November 2026)
+
+`mood_on()` is used twice: in `_compute_valence_delta()` it immediately changes the baseline belief sample from all `tier>=5/confidence>0` to only `source_kind IN (authored,self,seeded)`; in `_background_tick()` it separately gates the capped expectation mood_nudge on `mood_eligible()`. Thus NEX5_EXPECT_MOOD is a dual-effect switch. The Nov7 pre-registration says ON/OFF are identical until the first negative admitted event opens the gate, but the source-kind filter is active before that gate and may change valence immediately when the sample has external/read beliefs with different polarity.
+
+The source filter already existed in the Oct27 snapshot before the Nov7 pre-registration. tests/test_affect_state.py has no flag/source_kind/own_only test. G-108 OPEN and blocks arming until the treatment is properly specified. Decide whether the own-only restriction is part of the treatment and pre-register/source-control it explicitly. Do not silently alter the pre-registration or set the flag. No code/flag changes.
+
+## Post-snapshot source continuation — Fountain/Genius causal path (29 November 2026)
+
+**Source snapshot:** current remote main at b0b1171dce7757daa20ce1f417de2530b789b6cc. This is source-only remote inspection. No host files, live databases, service state, model state or runtime counters were collected.
+
+- The GeniusTagger's own module/class documentation, run.py startup log and schema comment still say “log-only”, but source consumers exist. Added D-04 to distinguish score producer from Fountain prompt/selection consumers, chat rut mirror, AffectState and HUD readers. This is a documentation/source-map discrepancy, not measured behavioural effect.
+- G-98/G-99 already cover multi-version row counting and the scoring-time/event-time mismatch for rut/AffectState. G-99 has been extended to include the Stage 6 adaptive governor: the same 90-minute tagged_at query can alter 20→5 belief-reanimation cadence and write a tier-6 self_rut_notice belief. The 24-hour recent-striking prompt path also uses that score timestamp.
+- Added G-109: NEX5_RUT_MIRROR_OFF is guarded in SelfNarrative.tick(), but the active chat route invokes Metacognition.tick(), which directly calls _maybe_notice_rut() without the flag. This is a source-confirmed control-path defect; qualifying host data/trigger occurrence remain UNKNOWN. The flag is registered in nex_config.KNOWN_FLAGS.
+- Checked-in default Genius weights compute five features but give T6-promotion/F3 zero weight. The optional F2-V2 file also gives F3 zero; the runtime-selected weights path/version remains unverified. 97.1% accuracy in the default artifact is training-set accuracy, not a holdout result.
+- INDEX.md §§87–90 and wire trace §§24–27 contain the source detail. The Claude handoff mirror remains byte-for-byte aligned to the INDEX body.
+
+**Disposition:** no production code, weights, feature flags, tests or runtime settings changed. No behavioural experiment was run. PR #473 remains a documentation-only draft; its exact-head workflow status must be checked independently and is not assumed passed. Phase 0 remains active; Gate 0 remains pending founder review; Phase 1 remains unauthorized.
+
+
+## Post-snapshot source addendum — AffectState Genius consumer (29 November 2026)
+
+Follow-up to the Fountain/Genius continuation: source review confirms an additional consumer in `theory_x/stage_affect/affect_state.py`. Its 300-second background worker reads Genius rows from the prior 90 minutes, requires at least five rows, computes a striking-rate nudge (0.30 blend weight) into persisted valence, and `gui/server.py` later injects that affect row into ordinary chat. Its query does not deduplicate by event ID or select one weights version, so this shares G-98/G-99. Startup initial ticks of GeniusTagger and AffectState are asynchronous without a barrier; initial backfill consumption is a race, not a guaranteed sequence. `tests/test_affect_state.py` has no Genius-specific consumer coverage.
+
+`INDEX.md` §91 and wire trace §28 record the full path. The source map now lists the five score-consuming routes plus HUD presentation, and preserves G-98/G-99 rather than duplicating them. No runtime/test/weights/flag changes. Phase 0/Gate 0 remain unchanged.
+
+
+## Post-snapshot source addendum — arithmetic capability boundary (29 November 2026)
+
+Rechecked the historical `observation_reports/fire_path_tools_SCOPE.md` against current-main `tool_caller.py`, `tools.py` and `tests/test_tools.py`. Its claim that `python_exec` is a subprocess sandbox with a broad import allowlist is stale. Current source is a bounded, in-process AST numeric-expression interpreter; the human chat selector accepts only numeric expressions behind recognized calculation prefixes and constructs `print(...)`. It does not expose general Python execution, subprocess, filesystem or network use. No Fountain caller was found in the bounded `generator.py` read. A dated addendum preserves the original report; D-05 records the discrepancy; INDEX §92 / wire trace §29 map the current boundary.
+
+This interpreter is not the missing general Sentence Code, nor a typed operation/approval/verification contract. Canonical Sentence Code remains NOT LOCATED. No production code, flags or runtime changed; Gate 0 remains pending.
+
+
+## Post-snapshot correction — PR #369 status and current route (29 November 2026)
+
+The sentence-to-tool wire trace has been reconciled with repository history: PR #369 merged as `194c75c313e695b60f61d1f02b16f99434e2847d`; exact head `f9bd490eebab6c82f1a3704f7527291ff5489869` passed workflow `46119302748` / run #2294. The obsolete `should_use_tool(prompt, [])` route depiction was corrected to the current `should_use_tool(prompt)` call, and the no-longer-applicable empty-belief-list context claim was removed. The selector still receives raw user text rather than cognitive-faculty blocks or a located Sentence Code object.
+
+The existing arithmetic route is a narrow verified terminal capability, not a general operation compiler. It does not locate or replace the user's Sentence Code. The next trace must identify that existing artifact and its actual extrapolator/consumer path.
+
+
+## Post-snapshot source addendum — decryption classifier lead resolved (29 November 2026)
+
+`decryption/classifier.py` is an analysis classifier only. `decryption/README.md` says this package does not drive the live fire loop; `probe_runner.py` classifies a Fountain output after the live probe has generated it. The classifier emits eight regex-derived template strings and a broad register bucket, not an operation object. Current-main `run.py`, `gui/server.py`, Stage6 generator and ToolCaller do not import or call it. The sister `NEX_v5.0_research` repository is a text-only decipherment corpus, not an executable Sentence Code implementation. INDEX §93, wire trace §30 and the locator §7 record this evidence.
+
+This candidate is ruled out as the canonical runtime Sentence Code, but the user's statement that Sentence Code exists remains the search constraint. Canonical path/schema/producer/consumer remain NOT LOCATED, not absent. No runtime change or experiment. Phase 0/Gate 0 unchanged.
+
+
+Additional candidate check: live Stage-4 Membrane classifier is also not Sentence Code. It returns only INSIDE/OUTSIDE to select retrieval side. This active query-interpretation route is distinct from decryption's post-probe output classifier and the raw-prompt Stage-B capability selector. None forms the missing structured operation join.
+
+
+## Post-snapshot source addendum — classifier candidates distinguished (29 November 2026)
+
+Two classifier candidates have now been explicitly separated from Sentence Code:
+
+- `decryption/classifier.py` is used by `decryption/probe_runner.py` after a live Fountain probe has already produced an output. It records an eight-way regex-derived template label and broad register bucket. The decryption README says the subsystem does not drive the live fire loop; the runtime chat/Fountain/tool paths do not import this classifier.
+- `theory_x/stage4_membrane/classifier.py` is live in chat, but it returns only INSIDE/OUTSIDE to choose self-model/inside-belief retrieval versus ordinary world-belief retrieval. It is not an opcode or operation representation.
+
+The NEX_v5.0_research repository is a text-only protocol-decryption corpus. Its opcode taxonomy, SIMILE/TRANSLATE mapping and sentence skeletons are analytical findings, not executable typed operations. The user-specified Sentence Code remains to be located by tracing original references, source creation and consuming call sites; no replacement schema may be designed from these candidates.
+
+INDEX §93, wire trace §30 and locator §7 carry the evidence. No runtime change or experiment; Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot source addendum — tool provenance boundary and classifier census (29 November 2026)
+
+`problem_classify.py` is a live filter over stored open-problem records, not a current-user-sentence parser. The Stage-B web-fetch result already has source URL in `ToolResult.input`, but `build_tool_prompt()` drops it and injects returned page text without an explicit UNTRUSTED boundary. `tests/test_tool_prompt_trust.py` deliberately xfails on exactly these two omissions. D-06 records this as a source/test-characterized gap, not a demonstrated prompt-injection outcome. Existing HTTP/domain/redirect/size guardrails remain intact. INDEX §94 and wire trace §31 describe the boundary. No runtime change or experiment.
+
+The classifier candidate matrix still does not locate the canonical Sentence Code. Its exact source/schema/producer/first consumer remains NOT LOCATED, not absent.
+
+
+## Post-snapshot source addendum — descriptive mind map verified in remote main (29 November 2026)
+
+Current remote main contains `mind_map/MIND_MAP.yaml`: 30 substantive aspect/phenomenological entries plus four structural rows, sorted into Prices/Writes/Readers/Consumers/Scope markers. Its YAML explicitly forbids any node gating/scoring/blocking/vetoing actions. `mind_map.py::check_descriptive_only()` enforces descriptive-only status, and eight policy tests plus the CI `--check --verify` step verify that runtime imports/loads remain disallowed while external RDO evidence reading is allowed. This is the descriptive aspect map, not Sentence Code. A prior local host snapshot that lacked the directory is a different snapshot and does not negate its presence on remote main. INDEX §95, wire trace §32 and locator §8 record this distinction.
+
+Canonical Sentence Code source/schema/producer/consumer remains NOT LOCATED. No change to runtime or authority. Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot source addendum — V2 scorer launch and Mind Aspect continuity (29 November 2026)
+
+Correction to the score note: the optional V2 weight JSON says “Not live until approved”, but `nex_keepalive.sh` sets `NEX5_SCORE_F2_V2=1`; commits f9bfbc5 and f95ae19 record the graceful swap/armed-live state. The tagger's first worker tick backfills up to 14 days under V2 and stamps the backfill batch with current `tagged_at`; 90-minute and 24-hour consumers use that field as freshness. This makes G-99 a high-priority configured temporal issue, although current host backfill completion remains UNKNOWN. INDEX §96 and wire trace §33 record the proof; G-99 has been extended without creating a duplicate ID.
+
+Positive mind-aspect trace: MIND_MAP's vitarka/vicara pair corresponds to `_last_focal_item` recorded by wide-mode Fountain generation and used on the following fire by `_associative_recall()` when `NEX5_ASSOC_RECALL=1`. The launcher sets that flag; eight tests cover retrieval mechanics. This is a Fountain cross-fire continuity path, not the user chat Sentence Code or an operation authority. INDEX §97 and wire trace §34 record the boundary.
+
+No runtime changes, feature flags or tests were changed. Phase 0/Gate 0 remains unchanged.
+
+
+## Post-snapshot correction — both vitarka/vicara launch gates (29 November 2026)
+
+`nex_keepalive.sh` sets `NEX5_WIDE_MODES=1` and `NEX5_ASSOC_RECALL=1`, enabling both focal-item recording and next-fire associative retrieval in the repository launch configuration. The MIND_MAP vitarka entry records 2,821 historical `[WIDE MODE] item=...` hits in the 15-Nov soak log; treat this as historical runtime evidence, not current host process state. INDEX §98 and wire trace §35 preserve this distinction. This remains a Fountain cross-fire continuity mechanism, not the user-facing Sentence Code or operation authority.
+
+
+## Post-snapshot correction — Genius consumer gates (29 November 2026)
+
+Consumer inventory and launch matrix are now explicitly separated. `NEX5_GOVERNOR_OFF=1` disables the Fountain adaptive reanimation governor in the current keepalive configuration; `NEX5_CONTINUITY_N` is unset/default 0, disabling the optional score-continuity block. `NEX5_GENIUS_PROMPT_OFF` is absent, so recent-striking prompt exemplars are enabled by code predicate; `NEX5_RUT_MIRROR_OFF` is absent, and the active Metacognition→SelfNarrative path is conditionally enabled; AffectState's worker starts from run.py and its Genius valence nudge is part of the 90-minute query. Therefore a completed V2 backfill can affect the last three, but not the governor or optional continuity block under this launch configuration. Current host process/backfill remains UNKNOWN. INDEX §99 and wire trace §36 record this correction; G-99 has been qualified accordingly.
+
+No flags changed. Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot lineage addendum — Sentience 5.5 action prototypes (29 November 2026)
+
+Reviewed the separate Sentience_5.5 action-related files. Directive capture, LLM action proposal, deterministic approval and action execution are distinct classes, with no evidenced end-to-end call chain between them. The Behavior_Execution_Node records generated fields as 'executed' in a log but does not perform a physical/tool action in the inspected method; Action_Execution_Node's `_perform_action()` is a random placeholder and is not wired to The_Central_Column. The CentralColumn has a generic Signal and node protocol that these action classes do not implement. This is historical lineage, not the canonical Sentence Code. INDEX §100, wire trace §37 and locator §9 record the boundary. Keep Sentience_5.5 separate from NEX.
+
+Canonical Sentence Code in active NEX remains NOT LOCATED. No production code or runtime changed; Phase 0/Gate 0 unchanged.
+
+
+## Post-snapshot test addendum — G-109 rut-mirror OFF caller coverage (29 November 2026)
+
+The Phase 0 evidence branch adds `tests/test_metacognition.py::TestRutMirrorGateCharacterization` at commit `159c86067c7aa687ba92d0424cc019e5e4df250f`. The fixture seeds four recent ordinary Genius-tag rows, then compares the positive Metacognition path with the OFF-flag paths through both SelfNarrative and Metacognition. The Metacognition OFF-path test dynamically xfails if a rut note is written despite `NEX5_RUT_MIRROR_OFF=1`; the direct SelfNarrative entrypoint is expected to suppress it. The exact-head CI result must be checked before treating the characterization as validated.
+
+This is a test-only Phase 0 probe. It does not repair the source guard, change any flag or host configuration, inspect live databases, or establish a runtime occurrence. G-109 remains OPEN. A later repair requires the relevant approval and should place the guard at the shared effect boundary, then re-check every caller. INDEX §101 records the source comparison and method refinement. Frozen specification, Master Roadmap, Phase 0/Gate 0 and Phase 1 boundaries remain unchanged.
+
+
+## Post-snapshot continuity addendum — FocalSet to session WorkingMemory (29 November 2026)
+
+Source trace `research/NEX_WORKING_MEMORY_CROSS_SESSION_TRACE_2026-11-29.md` follows the actual GUI wire. One process-global FocalSet (K=4) selects from up to ten World Model candidates per chat request; the route copies matching current-request candidate records into a lazily created WorkingMemory object keyed by session ID. Later, up to five active items are appended to `belief_text` for Conversational register when at least two belief matches exist. WorkingMemory has capacity seven and a 300-second base half-life; it is volatile and separate from dialogue history.
+
+This corrects stale GUI comments calling it log-only. The upstream attention selector is process-global while the downstream buffer is per session. Request ordering can therefore influence shared focal priorities, but only IDs found in the current request's candidate set are copied into its buffer; no private dialogue text is copied by this path. No cross-session privacy defect is demonstrated. The session buffer map has no removal path found in the inspected GUI file; global selector scope, session-object retention, same-turn RAG overlap and same-ID content refresh remain study questions.
+
+INDEX §108 records the evidence and boundaries. Next step is an isolated Flask route fixture with two synthetic sessions and captured prompts. No runtime code, flags, schema or host state changed. Phase 0/Gate 0 unchanged. The G-109 test characterization remains subject to exact-head workflow 46248838265; at the last check, its sandbox image build was still running.
+
+
+## Post-snapshot WorkingMemory side/concurrency/trace addendum — 29 November 2026
+
+See research/NEX_WORKING_MEMORY_CROSS_SESSION_TRACE_2026-11-29.md, Phase 0 addendum. The later FocalSet retrieval in api_chat uses no Membrane side filter, unlike the initial INSIDE route; selected candidates are placed in WorkingMemory and injected later in that same request if the effective register is Conversational and the initial belief count is at least two. A route-level characterization was added. The first exact-head run 46249745610 at f46463ac passed 3,081 / 7 skipped / 7 xfailed / 86 subtests; its test assertion was then refined at 951e63f4 to remain forward-compatible and needs a new exact-head validation.
+
+Additional source findings: the WorkingMemory buffer is not admin-gated and can persist across logout because chat_session_id is retained; this carries attended belief text, not raw dialogue history. The GUI is threaded, but the global FocalSet's next_tick → update → get_focal_ids request sequence has no transaction boundary, while the per-session WorkingMemory registry also lacks synchronized creation. Existing WorkingMemory locks/tests cover object operations only. The optional InfluenceTrace final prompt event captures the prompt but does not include explicit parents for the secondary FocalSet/WorkingMemory source path.
+
+These remain Phase 0 study questions, not confirmed requirements violations or live-host occurrences. Next: deterministic interleaving probes, intended side/session contract clarification, and causal-lineage comparison. No production code changed and Gate 0 remains in force.

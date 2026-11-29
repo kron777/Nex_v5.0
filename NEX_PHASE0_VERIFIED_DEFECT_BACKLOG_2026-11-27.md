@@ -18,6 +18,25 @@
 - **Impact:** The 30-node convention is correct. The prior Phase 0 report/crosswalk mislabelled the aggregate 39 entries as nodes.
 - **Disposition:** CLOSED as an audit counting error. No map entries were removed, merged or changed. Preserve the existing 30 nodes, 5 arms and 4 findings.
 
+### D-04 — GeniusTagger “log-only” source descriptions are stale at system level (rechecked 29 November 2026)
+
+- **Sources:** theory_x/genius/tagger.py, run.py, substrate/init_db.py, theory_x/stage6_fountain/generator.py, theory_x/stage_self_narrative/self_narrative.py, theory_x/stage9_metacognition/metacognition.py, theory_x/stage_affect/affect_state.py, gui/server.py.
+- **Discrepancy:** tagger module/class docs, run.py startup log and schema comment describe genius_tags as log-only / say downstream consumers do not exist. Current source reads the score table in the Fountain recent-striking prompt block, Fountain adaptive reanimation governor, optional Fountain continuity block, Metacognition→SelfNarrative rut mirror, AffectState valence calculation, and HUD/panel presentation.
+- **Qualification:** score-row writes remain a separate producer; downstream consumers are now implemented in source. Prompt/predicate participation is established, not model attention, behavioural benefit or current host activation. The tracked log-only descriptions need correction when source-comment edits are authorized.
+- **Disposition:** OPEN documentation/source-map discrepancy. Do not disable consumers or alter the score system on the strength of the old log-only description. Phase 0/Gate 0 unchanged.
+### D-05 — Fire-path tool scope report describes a superseded Python execution model (29 November 2026)
+
+- **Source:** `observation_reports/fire_path_tools_SCOPE.md` versus current `theory_x/stage_capability/tools.py::_python_exec`, `theory_x/stage_capability/tool_caller.py`, and `tests/test_tools.py`.
+- **Discrepancy:** the scope report says `python_exec` runs Python in a subprocess, with a broad standard-library allowlist and module import blocklist. Current source parses a restricted AST and interprets numeric expressions in-process; it does not run arbitrary Python or launch a subprocess. The chat selector is narrower still and only selects numeric expressions behind recognized calculation prefixes.
+- **Qualification:** this is a documentation drift in a historical candidate scope note. The current tool remains chat-path only in the inspected route; no Fountain caller was found in the bounded generator read. This does not establish autonomous code execution or any new fire-path capability.
+- **Disposition:** OPEN documentation correction. A dated addendum has been appended to the scope note; preserve the historical original text. No production code or capability changed; Phase 0/Gate 0 unchanged.
+### D-06 — Successful web-fetch prompt injection drops source provenance and untrusted boundary (29 November 2026)
+
+- **Source:** `theory_x/stage_capability/tools.py::ToolResult/_web_fetch`, `theory_x/stage_capability/tool_caller.py::build_tool_prompt`, `gui/server.py::api_chat`, `tests/test_tool_prompt_trust.py`.
+- **Data path:** successful fetch returns target URL in `ToolResult.input` and page text in `output`. The formatter emits only tool name and result body; `api_chat` appends it to `belief_text`.
+- **Reproduction test:** `tests/test_tool_prompt_trust.py::test_external_tool_output_has_source_and_untrusted_boundary` seeds a source URL plus instruction-like hostile page text, then checks both URL retention and an explicit `UNTRUSTED` boundary. The test deliberately `xfail`s because both properties are currently absent.
+- **Qualification:** source- and test-characterized trust/provenance gap. No successful prompt injection, model obedience or behavioural effect is established. Transport allowlist/redirect/size controls exist but do not substitute for model-boundary provenance/framing.
+- **Disposition:** OPEN for Phase 0 review. A bounded future repair can preserve the existing `ToolResult.input` and explicitly delimit untrusted fetched text. No production code changed; Gate 0 unchanged.
 ### D-03 — MIND_MAP doctrine references absent
 
 - **Evidence:** Current-main CI warns that `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt` are missing. Both paths are absent from the current Git tree; path-specific commit-history searches returned no source-file history. Library searches found references to the filenames in an audit/carry-over text, but did not surface either authoritative source document.
@@ -543,3 +562,187 @@ Related nuance now source-traced: `pipeline.py::step_F` ignores the return from 
 **Source snapshot:** main at `30cc14221aa9c0acab8bbcc3012d5b72b32b79a6`. The CI map check in workflow `46230924363` warns that `meta.doctrine` cites `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt`, neither present in the current repository tree. A Library title-only search for both exact names returned no results. Preserve status as **NOT LOCATED / UNKNOWN**; this does not prove the files do not exist in another archive or source. Do not reconstruct them.
 
 The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. Its map note explicitly says this is not authorization to rearm; the launch line removal and live process state are separate facts. The Tibetan mind map is descriptive only. No feature flag, process, service or host state changed.
+
+
+### G-97 — Rut-mirror kill switch bypassed by Metacognition chat caller (OPEN / source-verified control-flow inconsistency)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: gui/server.py::api_chat, run.py, theory_x/stage9_metacognition/metacognition.py::tick, theory_x/stage_self_narrative/self_narrative.py::tick and ::_maybe_notice_rut.
+
+**Ownership / call path:** run.py constructs the persistent stage_self_narrative SelfNarrative and passes the same object into Metacognition. The chat route calls state.metacognition.tick(). Metacognition then invokes self._narrative._maybe_notice_rut() directly through getattr. The SelfNarrative object's own tick() is not the call used by this route.
+
+**Mismatch:** SelfNarrative.tick() suppresses rut checking when NEX5_RUT_MIRROR_OFF=1; the direct private-method call from Metacognition.tick() does not inspect the flag. Thus the flag is bypassed on the active chat invocation path in source. The method can write rut_notice into narrative_log when at least four Genius rows exist in the previous 90 minutes and the STRIKING rate is <=5%, throttled to two hours. The route later queries the same narrative object; injection additionally requires its exact substring topic predicate.
+
+**Evidence:** source-level control flow and shared object wiring verified. tests/test_self_narrative.py and tests/test_metacognition.py do not mention NEX5_RUT_MIRROR_OFF, rut_notice or the private call contract. No test executed in this audit; no live environment flag or rut event observed. This is a verified source-level kill-switch bypass, not a claim that the rut condition is currently firing.
+
+**Disposition:** OPEN. Characterize the intended kill-switch contract and add a deterministic integration test covering both SelfNarrative.tick and Metacognition.tick paths before considering a code correction. No runtime fix selected or applied; Phase 0/Gate 0 remains in force.
+
+### G-98 — Rut-rate query can count one fountain event across multiple Genius weight versions (OPEN / characterization risk, not runtime-reproduced)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. substrate/init_db.py permits multiple genius_tags rows per fountain event, uniquely keyed by (fountain_event_id, weights_version). GeniusTagger scopes existing-tag checks by weights version and can backfill the same source-event window under another version. The rut detector queries only class and recent tagged_at; it does not filter version or collapse to one row per fountain_event_id.
+
+**Risk:** following a weight-version change/re-backfill, multiple recent score rows for a single source event could count multiple times in the rut denominator. This could bias the <=5% test. Current runtime contents were not inspected; no evidence that a duplicate exists or has caused a false rut notice. The /api/decoder/recent display path explicitly retains the newest row per fountain event, unlike the rut query.
+
+**Disposition:** OPEN characterization question. Use fixtures with two weight versions for one event and compare per-row versus per-event rates; decide the intended denominator before changing query semantics. No database or scoring changes; Phase 0/Gate 0 unchanged.
+
+### G-99 — Rut window uses scoring timestamp for backfilled historical fountain events (OPEN / temporal-attribution risk)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/genius/tagger.py::_DEFAULT_BACKFILL_HOURS, start_loop(), tick(), _backfill(), _write_tag(); theory_x/stage_self_narrative/self_narrative.py::_maybe_notice_rut().
+
+**Observed source path:** default first backfill covers 14 days. start_loop() performs an immediate first tick; tick() calls _backfill() once. _backfill() selects fountain events using their original ts but invokes _write_tag(..., ts_now) for each selected event. The stored tagged_at is therefore the current scoring timestamp for every row in that batch.
+
+**Consumer mismatch:** _maybe_notice_rut() reads rows from the last 5,400 seconds using tagged_at, not the original fountain_events.ts. A recent backfill can therefore make historical events from a much wider source-time window appear in the rut detector's 90-minute sample. This may cause a rate to represent newly scored historical data rather than recent thought production.
+
+**Evidence boundary:** source-level temporal behavior verified. No live database, startup run, backfill output or rut notice observed. The intended clock is UNKNOWN: this may be intended as a recent-scoring-quality measure, but the resulting text describes recent thinking. No test executed.
+
+**Disposition:** OPEN characterization / contract question. Establish whether the rut threshold is about source-event time or score-evaluation time. Build fixtures spanning old fountain ts values but one common tagged_at, then compare expected windows. Do not change timestamps or query semantics until the intended time basis is approved. Phase 0/Gate 0 unchanged.
+
+**G-99 addendum (29 November 2026) — additional consumers of the same scoring clock:** Stage 6 FountainGenerator._retrieve_context_beliefs() uses the last 90 minutes of genius_tags.tagged_at for its adaptive governor. If at least four rows exist and STRIKING rate is <=5%, it changes dormant-belief reanimation cadence from every 20th fire to every fifth and can write a tier-6 self_rut_notice belief once per two hours. Thus the same historical backfill cohort can influence Fountain selection cadence and create a belief notice, not only affect the chat rut mirror and AffectState. The separate 24-hour recent-striking prompt selector likewise uses tagged_at (already noted above). These are conditional source effects; no host backfill/threshold firing observed.
+**G-99 addendum (29 November 2026 — V2 launch/backfill confirmed):** the prior status called the V2 weights optional/not-live because the JSON note says “Not live until approved”. That note is stale. Current `nex_keepalive.sh` sets `NEX5_SCORE_F2_V2=1`; commit `f9bfbc57cf893f04ea2b21b49c4423d6048df643` armed it through a graceful swap and `f95ae19d28301c3b464218636c27f49c3d7895e5` later records it as armed live. `run.py` constructs GeniusTagger with no weight-path override; with the default data root and successful start, it selects `v2-f2v2`.
+
+On its first worker tick, the tagger backfills 14 days of Fountain events not yet tagged under the selected version; all new rows receive the same startup `tagged_at=ts_now`. Because V1 and V2 rows coexist and all freshness consumers use `tagged_at`, a successful V2 startup backfill can put up to 14 days of historical fires into the governor/SelfNarrative/AffectState 90m cohorts and recent-striking 24h cohort. This strengthens G-99 from a generic version/timestamp hazard to a configured startup path. Current host worker/backfill completion and threshold outcomes remain UNKNOWN; do not claim observed host impact.
+
+### G-100 — Fountain branch summary can classify producer paths as attention branches (OPEN / source-verified semantic risk)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py alternate event writers; theory_x/stage_tom/self_narrative.py::_active_branches() and build_narrative().
+
+**Observed source:** the ordinary LLM fire records a branch selected from dynamic-state branch focus. Alternate writers store literal values in the same hot_branch column: substrate_voice, quiescent, and voice_fallback. The duplicate-retrieval stillness marker uses NULL hot_branch and does not participate in this particular query.
+
+**Mismatch:** _active_branches() groups every non-empty hot_branch across fountain_events for the previous two hours, with no producer/path/mode filter. The top-three values are formatted as "My attention in the last few hours has been on...". A high-frequency producer-path label can therefore be rendered as a topical attention branch.
+
+**Evidence boundary:** source-level data-contract mismatch verified. Whether these labels reach the top three in real data is UNKNOWN; no live DB or generated prompt inspected. No test run.
+
+**Disposition:** OPEN characterization. Measure event counts by producer/path and confirm the intended meaning of hot_branch before proposing a filter, separate provenance field or wording change. Do not alter schema or prompt before Gate 0.
+
+### G-101 — Momentum may commit before a Fountain fire is cancelled at shutdown (OPEN / narrow source-level consistency race)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py main generated-thought path around capture_momentum and paired event inserts; theory_x/stage_tom/momentum.py::capture_momentum; tests/test_fountain_shutdown.py; tests/test_momentum_writer.py.
+
+**Observed sequence:** generator checks _stopping(), calls capture_momentum() (when NEX5_MOMENTUM is enabled; source default is "1"), checks _stopping() again, then writes the sense_events internal.fountain row and the fountain_events row. capture_momentum() already upserts dynamic.db momentum id=1 through the shared writer.
+
+**Risk:** if stop is set after the momentum upsert but before the second check, generator returns None without either paired core event row. The durable carried fragment can refer to an output that did not become a committed Fountain event. It may be surfaced only under the optional stage_tom SelfNarrative path, if that flag is enabled, the momentum is still fresh (<30 minutes) and other substantive fires allow narrative assembly.
+
+**Test coverage boundary:** shutdown tests currently stop during prompt assembly or voice generation and assert that event writers are not called; they do not inject a stop after momentum persistence. Momentum tests verify its independent writer, carry count, resolution stamp and read-without-create behavior; they do not test atomicity with the event pair. No tests executed in this audit.
+
+**Provenance note:** momentum is a singleton id=1 row without fountain_event_id. When influence tracing is enabled its write-delta can reference the pending output candidate, but the durable row itself lacks a direct committed-event key.
+
+**Disposition:** OPEN characterization. Add a deterministic fixture around the post-capture/pre-event stop seam and decide whether momentum is provisional staging or committed continuity state. Do not alter order/schema until the intended commit contract is approved. Phase 0/Gate 0 unchanged.
+
+### G-102 — HOT observer dedicated retrieval slot is selected/activated but not directly rendered by its claimed prompt seam (OPEN / source-comment contract mismatch)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs and _build_prompt; theory_x/stage_tom/self_narrative.py::_recent_hot and build_narrative; theory_x/stage_tom/hot_observer.py::observe.
+
+**Observed:** dedicated retrieval selects one hot_observer belief from a 72-hour pool and appends it to context_beliefs. The caller bumps activation and records retrieval diagnostic history for all returned beliefs. The selected HOT row is not in _OWN_CONTENT_SOURCES or _SEED_SOURCES, and no separate HOT renderer or retrieval_manifest append exists for that row. Optional own-content rendering excludes it too. Hence that dedicated retrieval result is not textually injected through the same path.
+
+**Separate actual prompt route:** when NEX5_SELF_NARRATIVE=1, stage_tom.self_narrative._recent_hot() reads the latest source=hot_observer belief with tier<8 and build_narrative() renders it into the Fountain prompt, provided substantive fires exist. This is a separate lookup/selection, not rendering of the dedicated retrieved row.
+
+**Mismatch:** the dedicated retrieval comment says HOT meta-beliefs reach the prompt. Source shows activation/usage for the retrieved candidate, while text injection happens separately through optional SelfNarrative. This may reflect intended split, or stale comments; authority is UNKNOWN. Tests inspected do not explicitly assert the dedicated HOT row's prompt text inclusion/non-inclusion.
+
+**Disposition:** OPEN characterization/contract question. Define whether the dedicated slot is activation-only or should be a textual prompt slot; then align comments, manifest and tests. No behavior fix or flag change; Phase 0/Gate 0 unchanged.
+
+### G-103 — Fountain prompt-block manifest captures pre-rotation text (OPEN / instrumentation accuracy)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant path: theory_x/stage6_fountain/generator.py::_build_prompt, `_prompt_block_manifest`, `NEX5_PHRASING_ROTATE` branch and post-fire fountain_prompt_blocks persistence; tests/test_phrasing_rotate.py.
+
+**Observed order:** `_prompt_text` is built; `_prompt_block_manifest(_prompt_text)` is stored in `_last_prompt_blocks`; prompt-context manifest trace is recorded; then, if NEX5_PHRASING_ROTATE=1, `_prompt_text` is transformed; transformed prompt is returned and sent to the voice model. Later persistence writes the earlier `_last_prompt_blocks` against the generated fountain_event_id.
+
+**Impact:** when phrase rotation changes prompt text, durable prompt-block hashes/lengths/prefixes can represent the pre-rotation string while the model receives the post-rotation string. This does not alter the prompt; it weakens forensic accuracy of the stored prompt-block manifest. The final voice_prompt_ready trace is recorded after _build_prompt returns and therefore sees the transformed prompt.
+
+**Test boundary:** tests/test_phrasing_rotate.py tests the pure rotation helper only. No prompt-manifest equivalence test was found in the inspected test tree; tests were not executed.
+
+**Disposition:** OPEN instrumentation question. Establish whether the manifest is intended to represent pre- or post-transform assembly; if the final model input is the audit target, capture after every text mutation or record separate explicitly labelled snapshots. No source change; Phase 0/Gate 0 unchanged.
+
+### G-104 — Retired-belief tier contract differs between Fountain HOT retrieval, DriveEmergence and the Fountain exclusion comment (OPEN / scope-contract mismatch)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs; theory_x/stage_tom/hot_observer.py::observe; theory_x/stage3_world_model/harmonizer.py::_apply_synthesis; theory_x/stage3_world_model/erosion.py::record_use; theory_x/stage_drives/drive_emergence.py::_background_tick; theory_x/DRIVE_EMERGENCE_SPEC.md; run.py; theory_x/stage_throw_net/voice_engine.py.
+
+**Observed source:** standard own-content retrieval filters tier<8. Dedicated HOT retrieval query selects source=hot_observer within 72h without tier predicate. HOT observer starts tier=3/confidence=0.6/paused=0 and stores branch_id. Harmonizer retires beliefs by setting tier=8, locked=0, paused=0, and prefixing content; source/branch/confidence remain. The HOT query can therefore select a recently retired HOT row. Every selected row receives record_use(), which increments use_count.
+
+**Downstream:** DriveEmergence's 14-day candidate SQL filters only confidence>=0.15 and paused=0, not tier or source. Its spec explicitly records that broad candidate predicate. It uses use_count in repetition_score and needs min cluster size, embedding similarity, recency factor and multi-branch convergence. `run.py` starts its loop (immediate first tick, then 600s) and passes same object to VoiceEngine. Drive topic is injected to chat; VoiceEngine drive_alignment contributes weight 0.10 on the use-substrate route. These are conditional source paths, not proof a retired HOT row has influenced a real drive.
+
+**Mismatch:** Fountain `_retrieve_context_beliefs()` docstring says tier=8 is explicitly excluded and claims DriveEmergence bounds tier<=5/6/7. Its own HOT query is an exception and current DriveEmergence code/spec do not apply a tier bound. The docstring is inaccurate on these cases; whether broad DriveEmergence scope is intended is unresolved.
+
+**Tests:** test_drive_emergence `_belief` fixture contains no tier field and mock reader bypasses SQL; no tier-8 candidate-domain assertion. No tests run in this audit.
+
+**Disposition:** OPEN scope contract. Decide whether DriveEmergence's candidate pool intentionally spans all non-paused tiers and whether retired HOT observations should be re-selected/used. Because the dedicated DriveEmergence spec agrees with current broad predicate, do not add a tier filter based solely on the Fountain comment. Correct documentation/test contract only after authority is clear. Phase 0/Gate 0 unchanged.
+
+### G-105 — Fountain use_count records retrieval selection, not verified model exposure (OPEN / evidence-semantics contract)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage6_fountain/generator.py::_retrieve_context_beliefs and _build_prompt; theory_x/stage3_world_model/erosion.py::record_use and _erosion_check; theory_x/stage_drives/drive_emergence.py::_repetition_score; tests/test_erosion.py; tests/test_drive_emergence.py.
+
+**Observed order:** `_retrieve_context_beliefs()` calls record_use() for every selected result before `_build_prompt()` partitions results for rendering. `_build_prompt()` bumps activation for all context_beliefs. The dedicated HOT result is selected, counted and activation-bumped, but is not in `_OWN_CONTENT_SOURCES` or `_SEED_SOURCES`, and no direct HOT renderer appends its content to the prompt.
+
+**Metric consumer:** DriveEmergence uses sum(use_count)/cluster_size, scaled by the fraction created in last seven days, as its repetition score. It therefore consumes selection frequency, not verified model exposure. `ProvenanceErosion._erosion_check()` advances stages using reinforce_count; use_count increment by itself does not meet an erosion threshold.
+
+**Test boundary:** `test_erosion.py` proves record_use increments the counter. `test_drive_emergence.py` proves candidate use_count participates in scoring using fixtures. Neither tests whether selected rows were actually rendered or consumed by the model.
+
+**Disposition:** OPEN evidence-semantics contract. Establish whether use_count intentionally represents retrieval selection or whether “use” is expected to mean prompt/model exposure. Preserve the current counter as selection history; do not retroactively label it as model exposure. No new counter/store or code change proposed; Phase 0/Gate 0 unchanged.
+
+### G-106 — Empty prediction windows can be treated as maximum surprise by default consumers (OPEN / evidence-semantic mismatch)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage_prediction/predictive_substrate.py::_verify_one; theory_x/stage_tom/global_workspace.py::_surprise_candidate/arbitrate; theory_x/stage_prediction/surprise_weighting.py::confidence_for_fire; theory_x/stage6_fountain/crystallizer.py; theory_x/life/surprise_loop.py; tests/test_gw_surprise_nonempty.py.
+
+**Producer semantics:** when no belief/sense/user-message observations exist in a prediction window, `_verify_one()` sets surprise_score=1.0 and actual_content=None. It then sets surprise_flag and big_surprise to 1. The value means no observations were available to compare, not that an observed item was unexpectedly different.
+
+**Global Workspace consumer:** reads latest surprise row in prior 60s, requires score>0.3 but does not require actual_content. NEX5_GW_SURPRISE_NONEMPTY excludes NULL/near-1.0 empty windows only if set to 1; source default is OFF. `_W_SURPRISE=1.0`, higher than stakes .90, momentum .55, bonsai .50 and drive .45. `tests/test_gw_surprise_nonempty.py` explicitly asserts that an empty candidate wins when OFF and is skipped when ON. This is helper-level test evidence.
+
+**Confidence consumer:** `confidence_for_fire()` reads the newest surprise row in 60s without filtering NULL actual content, prediction_type or surprise_flag. FountainCrystallizer calls it unless NEX5_SURPRISE_WEIGHT is set away from 1 (source default is 1). A score 1.0 raises the next crystallized belief to 0.92 from 0.70 base with 0.22 maximum boost. This is a source-level path, not evidence that such an event occurred on the live host.
+
+**Different consumer rule:** life/surprise_loop.py::surprise_tick() requires nonempty predicted and actual content before promoting the row. No import/startup reference to surprise_loop was found in run.py, so this promotion helper is not established in the main startup graph.
+
+**Disposition:** OPEN. Decide whether empty observation windows are meaningful prediction failures or absence of evidence. Explicitly specify eligibility separately for workspace framing, confidence weighting and belief promotion. The right correction may differ by consumer; do not blindly apply one global filter. No code/flag/test changes; Phase 0/Gate 0 unchanged.
+
+**G-106 clarification (29 November 2026):** PREDICTION_PROTOCOL §5 explicitly requires empty comparison sets to produce score 1.0; tests/test_predictive_substrate.py verifies score 1.0 and big_surprise=1. The producer behavior is therefore specification-consistent. Keep G-106 focused on downstream representation/eligibility (e.g. empty quote in GWT, confidence boost), not as a request to change producer scoring.
+
+### G-107 — Surprise consumers apply different thresholds and eligibility predicates (OPEN / semantic contract question)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: theory_x/stage_prediction/predictive_substrate.py::_verify_one; theory_x/stage_tom/global_workspace.py::_surprise_candidate; theory_x/stage_affect/affect_state.py surprise read; theory_x/stage_prediction/surprise_weighting.py::confidence_for_fire; theory_x/life/surprise_loop.py::surprise_tick; theory_x/PREDICTION_PROTOCOL.md.
+
+**Observed predicates:** producer flag threshold is score>0.5. Global Workspace accepts raw score>0.3 and does not inspect surprise_flag; empty actual_content is skipped only when NEX5_GW_SURPRISE_NONEMPTY=1. AffectState reads only surprise_flag=1. confidence_for_fire selects the latest row from the last 60s and uses raw score continuously; it fetches surprise_flag/big_surprise but doesn't use them, so score .40 (flag 0) still boosts confidence to .788 from .70 base. `surprise_loop.surprise_tick` requires flag=1 and nonempty actual and predicted content. No surprise_loop startup call found in run.py.
+
+**Interpretation:** differing thresholds may be intentional consumer sensitivity. No basis to force them to match. Empty score 1.0 is explicitly required by PREDICTION_PROTOCOL §5; the open question concerns how each consumer should represent/use absence-of-activity signals. A .40 real observation can influence GWT and confidence but not mood/promotion.
+
+**Disposition:** OPEN consumer-contract characterization. Define each consumer's intended population and test score bands (.30, .40, .50, .51), empty actual_content and high-surprise content. Keep producer signal, observed content, prediction type and consumer effect distinct. No code/flag/test changes; Phase 0/Gate 0 unchanged.
+
+### G-98 addendum — AffectState valence denominator
+
+The same unfiltered 90-minute `genius_tags` row query is used by `AffectState._compute_valence_delta()`. Once at least one eligible high-tier belief exists, it requires at least five recent tag rows and calculates STRIKING rate over raw rows without grouping by fountain_event_id or selecting a weights_version. Multiple version rows for one fire can therefore also multiply-count in the affective valence nudge (factor 0.30 blended with belief polarity). This extends the original rut denominator risk to the valence calculation that is injected into chat. Still a source-level possibility, not a live-observed duplicate.
+
+### G-99 addendum — AffectState shares the backfill scoring clock
+
+Because AffectState uses `tagged_at >= now-5400`, the 14-day backfill rows stamped with current `ts_now` can also populate its nominal 90-minute Genius self-evaluation. With at least five tag rows and at least one eligible high-tier belief, historical fires may influence the Genius component of valence/mood, which `gui/server.py` injects into ordinary chat through AffectState.format_for_prompt(). No host row distribution or mood shift has been observed. G-99 therefore spans the 90m rut, 24h Fountain-striking prompt selector and 90m AffectState valence path.
+
+### G-98/G-99 test-coverage addendum — AffectState
+
+`tests/test_affect_state.py` has no Genius-tag valence coverage: it contains no `genius_tags`, `_GENIUS_VALENCE_WEIGHT` or `genius_nudge` test. The flagged-surprise tests use a mocked dynamic reader and prove generic flagged-row → arousal integration, but no actual_content=NULL production DB row is exercised there. run.py starts GeniusTagger thread before AffectState thread, but both perform immediate ticks and there is no join/barrier; initial backfill consumption by AffectState is a race, not a deterministic startup fact. Later 300s ticks can consume the rows after backfill. Characterize score/event timestamp, weights-version denominator and startup timing separately.
+
+### G-108 — NEX5_EXPECT_MOOD changes source population before the pre-registered gate opens (OPEN / measurement-design blocker)
+
+**Source snapshot/history:** `AffectState._compute_valence_delta()` already conditionally adds `source_kind IN ('authored','self','seeded')` when `mood_on()` returns true in the Oct 27 source snapshot `a21831b24f9b59d483a031864d289e12c6d82159`. The `expectMood_PREREGISTRATION.md` was committed Nov 7 (`a242716ca33bf8716af70e8caf26bb67c06d78ee`).
+
+**Two effects of the same flag:** (a) `_compute_valence_delta()` changes its base belief-polarity population immediately: OFF = all tier>=5/confidence>0; ON = only authored/self/seeded. (b) `_background_tick()` additionally applies `expectations.mood_nudge()` only when the flag is on and `mood_eligible()` is true.
+
+**Mismatch:** pre-registration §3 asserts ON/OFF are behaviourally identical from arming until the first negative admitted event opens `mood_eligible()`. But effect (a) is not behind that gate. If external/read high-tier beliefs in the top-20 confidence sample have polarity different from own-source beliefs, valence can diverge before the first negative admitted event. Actual host sample/effect is unknown; the claim of equivalence is not source-guaranteed.
+
+**Coverage:** `tests/test_affect_state.py` contains no `NEX5_EXPECT_MOOD`, `source_kind` or own-only filter test. Tests do not characterize the two flag effects together.
+
+**Disposition:** OPEN / arming blocker. Before any owner's explicit arming decision, decide whether own-only filtering is intended as part of this treatment. Either pre-register both effects and a source-mix baseline, or seek authority to separate controls. Preserve the existing pre-registration record; do not silently edit or arm it. No code/flag changes. Phase 0/Gate 0 unchanged.
+
+### G-109 — NEX5_RUT_MIRROR_OFF bypassed by active Metacognition caller (OPEN / source-confirmed control-path defect)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant paths: run.py, gui/server.py::api_chat, theory_x/stage9_metacognition/metacognition.py::tick, theory_x/stage_self_narrative/self_narrative.py::tick/_maybe_notice_rut, tests/test_self_narrative.py, tests/test_metacognition.py.
+
+**Observed wiring:** run.py injects the SelfNarrative instance into Metacognition and stores it in AppState. Every active chat call to state.metacognition.tick() reaches Metacognition.tick(), which directly invokes the injected _maybe_notice_rut() helper when present.
+
+**Control mismatch:** NEX5_RUT_MIRROR_OFF=1 is checked inside SelfNarrative.tick() only. The active Metacognition caller bypasses that method and calls the private helper directly; the helper itself contains no flag guard. Thus the named OFF flag does not suppress the active chat-path rut write when the data/threshold/throttle predicates are met. The flag is present in nex_config.KNOWN_FLAGS; this is not a missing-registration issue.
+
+**Test gap:** tests/test_self_narrative.py::test_tick_is_noop has no qualifying Genius rows; the reviewed Metacognition tests do not inject a SelfNarrative instance with qualifying rows and the OFF flag set. No test proves the bypass on a qualifying data set.
+
+**Disposition:** source-confirmed flag-coverage defect; runtime occurrence/host writes unobserved. Future bounded repair should put the guard in the shared helper/decision boundary and add positive/negative tests for both SelfNarrative and Metacognition invocation paths. No code or flag changes; Phase 0/Gate 0 unchanged.
+
+
+### G-99 deployment-gate addendum (29 November 2026)
+
+Current keepalive line sets `NEX5_GOVERNOR_OFF=1`, so the adaptive Fountain reanimation governor and its tier-6 rut-belief writer are disabled in the repository launch configuration. `NEX5_CONTINUITY_N` is unset/default 0, so the optional score-continuity prompt is also off. Do not count either as a configured V2-backfill consumer. In contrast, `NEX5_GENIUS_PROMPT_OFF` is absent (recent-striking exemplars enabled by predicate), `NEX5_RUT_MIRROR_OFF` is absent (chat SelfNarrative route enabled subject to data thresholds; G-109 covers explicit OFF bypass), and AffectState worker starts from `run.py` with its 90-minute Genius nudge. A completed V2 backfill can affect those three consumer paths. This is launcher/configuration evidence only; current host process state and backfill completion remain UNKNOWN.
+
+
+**Test-characterization update (29 November 2026):** `tests/test_metacognition.py::TestRutMirrorGateCharacterization` now adds an isolated positive control (four recent ordinary tags; flag `0` writes one rut note), a direct `SelfNarrative.tick()` OFF-flag check, and an active `Metacognition.tick()` OFF-flag check that dynamically xfails when the bypass writes. Added on the evidence branch in commit `159c86067c7aa687ba92d0424cc019e5e4df250f`. The exact-head workflow is not yet recorded here; do not count the test as validated until CI completes. This characterizes the conditional source path, not a current-host occurrence. No production code or flag changed.
