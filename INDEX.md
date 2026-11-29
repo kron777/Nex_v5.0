@@ -3108,3 +3108,16 @@ Draft PR #486 adds two deterministic probes using the real A-F pipeline:
 The dynamic `pipeline_events` schema does not store the originating `sense_events.id`, and the post-F callback also lacks a source-event ID. Replayed rows therefore create new F rows/callbacks without a direct source-row key. Combined with §105, the scalar corroboration counter cannot explain whether a repeated increment came from a distinct case or replay of a prior case.
 
 **Disposition:** mixed delivery/idempotency contract, not yet a defect verdict. Actual host failure/replay frequency and intended delivery guarantee remain UNKNOWN. Do not add row acknowledgements, event IDs, deduplication, an outbox or change cursor cadence without the current approved contract. No runtime, schema, flags, host, frozen register, roadmap, Gate 0 or Phase 1 authority changed.
+
+
+---
+
+## §108 — Repeated cursor checkpoint failures can replay more than 49 rows (29 November 2026)
+
+**Source snapshot:** main at `b0b1171dce7757daa20ce1f417de2530b789b6cc`. Full trace: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §13.
+
+The sense-poll loop resets `reads_since_save=0` immediately after calling `_save_cursor()`, without receiving a success/failure result. The helper catches and logs Writer exceptions but does not report failure to the caller. Therefore, when a checkpoint write fails, the in-memory `last_id` continues to advance while the durable cursor remains unchanged; subsequent failed checkpoints repeat the same reset.
+
+Draft PR #486 adds a deterministic loop-level fixture with 100 rows and a patched successful pipeline. The cursor Writer fails the save attempts at IDs 50 and 100. The worker processes all 100 rows, then an abrupt-exit seam prevents the final shutdown save. Durable cursor remains 0. A reliable restart processes IDs 1–100 again and then saves cursor100. This fixture isolates the cursor loop with controlled Readers/Writers and a minimal pipeline; it does not re-test A-F behavior or access production data. Exact-head CI for the latest PR #486 commit remains pending.
+
+**Interpretation:** the nominal 49-row replay estimate holds only while cursor writes succeed. Repeated failures can let in-memory progress diverge by multiple polling batches from durable cursor state; there is no fixed source-enforced replay bound in that condition. Live frequency remains UNKNOWN. This is a checkpoint durability/observability weakness in the current best-effort contract, not authorization to add retries, acknowledgements, transactions, outbox or alter cursor cadence. No runtime/schema/host/governance changes; Phase 0/Gate 0 remains.
