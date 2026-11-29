@@ -151,3 +151,13 @@ A failed cursor write is separately swallowed by `_save_cursor()`; its caller st
 The dynamic `pipeline_events` table does not store the originating `sense_events.id`, and the post-F hook envelope also lacks a source-event ID. Thus replayed F rows/callbacks are not linked back to an originating sense row through those records. This compounds the corroboration-count attribution gap (§10): one source row may be counted multiple times after replay, while a caught failure may never be retried.
 
 **Disposition:** Phase 0 delivery/idempotency characterization, not a defect verdict. The intended guarantee may be at-least-once, best-effort or another policy; no current approved contract has been located. Do not add per-row acknowledgements, deduplication, transactional outbox, event IDs or change cursor cadence without authority.
+
+## 13. Repeated cursor-write failures defeat the nominal 49-row replay window
+
+The sense-poll loop sets `reads_since_save=0` immediately after calling `_save_cursor()`, regardless of whether the helper succeeded. `_save_cursor()` catches/logs Writer exceptions and returns no success signal. Thus a failed 50-row checkpoint is treated by the caller as if the checkpoint interval were satisfied, while the durable cursor remains unchanged. If the same failure repeats, the in-memory `last_id` continues advancing across subsequent batches without durable progress.
+
+Draft PR #486 adds a deterministic loop-level fixture with 100 sense rows and a fake successful pipeline. The cursor Writer fails both save attempts at IDs 50 and 100; `_sense_poll_loop()` swallows both failures, resets its local counter each time, and then an abrupt-exit seam prevents the final shutdown save. The durable cursor remains 0 despite all 100 rows being processed. A reliable restart then reads and processes IDs 1–100 again before saving cursor 100. This fixture uses test Readers/Writers and a minimal patched pipeline; it isolates the cursor loop's checkpoint bookkeeping rather than re-testing A-F semantics.
+
+This demonstrates that the "up to 49 rows replay" estimate is conditional on successful checkpoint writes. With repeated failed cursor writes and continued worker operation, the divergence between in-memory progress and the durable cursor can grow across polling batches; no fixed bound is enforced by the current code. The exact live occurrence/rate is UNKNOWN.
+
+**Disposition:** checkpoint durability weakness in the existing best-effort cursor contract, not a repair authorization. A retry/backoff, acknowledgement or transactional coupling change could alter throughput, shutdown behavior or replay guarantees; do not implement without current authority. Record intended delivery semantics as UNKNOWN until located.
