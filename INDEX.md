@@ -2338,6 +2338,10 @@ There is already a small, hardened bridge from a human sentence to a selected ca
 - `gui/server.py` registers SelfModel as a process-lifetime SentienceNode. In the inspected GUI route, the explicit per-turn `.tick()` call is for BehaviouralSelfModel, not SelfModel. The Theory X protocol describes tick as called once per chat turn, but registration alone does not establish that a scheduler actually invokes it; that caller path remains to be located.
 - `tests/test_self_model.py` checks protocol conformance, cache population/TTL behaviour, and that direct `snapshot()` returns expected keys. Its header explicitly says it does not test GUI wiring. These tests therefore do not establish that the cached snapshot supplies the prompt or that the full route is temporally coherent.
 
+### Design-history cross-check
+
+Two existing design documents support the distinction rather than contradict it. `theory_x/SELF_MODEL_DESIGN.md` describes SelfModel as call-driven on every INSIDE query and says the protocol cache is for node/state visibility. `theory_x/SELF_MODEL_B1_DESIGN.md` explicitly says the TTL cache was designed for background SentienceNode polling, not per-request injection; the router's direct `snapshot()` call is intentional. These documents are design-history evidence, not higher authority than current source or the frozen governance. They make it less likely that the cache bypass is an accidental missing wire. The unresolved issue is narrower: whether and where a lifecycle caller invokes `SelfModel.tick()` for monitoring, and whether live prompt snapshots require stronger cross-field consistency.
+
 ### Consequence and evidence boundary
 
 The previous broad phrase “SelfModel cache” must not be used as shorthand for the live INSIDE prompt path. There are at least two distinct contracts: a TTL-cached protocol/state summary and a fresh query-time snapshot. The query-time snapshot itself can combine two different DynamicState status reads, and each status is already a composite best-effort observation. This is a source-derived possibility of temporal inconsistency, not a demonstrated incorrect user-facing response.
