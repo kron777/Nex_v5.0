@@ -47,7 +47,7 @@ def _read_events(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-def _run_turn(tmp_path, monkeypatch, *, fail_tool=False):
+def _run_turn(tmp_path, monkeypatch, *, fail_tool=False, sentence=_SENTENCE):
     """One real chat turn with the overlay ON; returns evidence from every store."""
     data_dir = tmp_path / "data"
     data_dir.mkdir()
@@ -101,10 +101,10 @@ def _run_turn(tmp_path, monkeypatch, *, fail_tool=False):
         client = create_app(state).test_client()
         with client.session_transaction() as session:
             session["chat_session_id"] = "lineage-session"
-        response = client.post("/api/chat", json={"prompt": _SENTENCE})
+        response = client.post("/api/chat", json={"prompt": sentence})
         assert response.status_code == 200, response.get_json()
         messages = [dict(row) for row in readers["conversations"].read(
-            "SELECT id, role, tool_used FROM messages ORDER BY id")]
+            "SELECT id, role, content, tool_used FROM messages ORDER BY id")]
         tool_tables = {}
         for db_name, reader in readers.items():
             names = [row["name"] for row in reader.read(
@@ -213,3 +213,89 @@ def test_silent_faculty_blocks_are_recorded_as_selected(tmp_path, monkeypatch):
     # Nothing in the selection event marks which kinds carried text.
     assert not {"empty_kinds", "contributing_kinds", "text_lengths"} & set(
         selection["metadata"])
+
+
+def test_distinct_web_sources_with_same_body_have_no_tool_result_source_link(
+        tmp_path, monkeypatch):
+    """The user row keeps the URL; the tool result and trace do not bind it."""
+    import urllib.request
+
+    url_one = "https://reuters.com/2026/11/29/article-one"
+    url_two = "https://reuters.com/2026/11/29/article-two"
+    prompt_one = f"Summarize this source: {url_one}"
+    prompt_two = f"Summarize this source: {url_two}"
+    fetched_urls = []
+    body = b"<html><body>Identical article text for both sources.</body></html>"
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            return False
+
+        def read(self, limit=-1):
+            return body[:limit] if limit >= 0 else body
+
+    class FakeOpener:
+        def open(self, request, timeout=10):
+            fetched_urls.append(request.full_url)
+            return FakeResponse()
+
+    monkeypatch.setattr(
+        urllib.request, "build_opener",
+        lambda *_args, **_kwargs: FakeOpener(),
+    )
+
+    first_dir = tmp_path / "source_one"
+    second_dir = tmp_path / "source_two"
+    first_dir.mkdir()
+    second_dir.mkdir()
+    first = _run_turn(first_dir, monkeypatch, sentence=prompt_one)
+    second = _run_turn(second_dir, monkeypatch, sentence=prompt_two)
+
+    assert fetched_urls == [url_one, url_two]
+
+    def _tool_block(run):
+        blocks = [
+            message["content"]
+            for message in run["model_requests"][-1]["messages"]
+            if "Tool used: web_fetch" in message.get("content", "")
+        ]
+        assert len(blocks) == 1
+        return blocks[0]
+
+    block_one = _tool_block(first)
+    block_two = _tool_block(second)
+    assert block_one == block_two
+    assert "Identical article text for both sources." in block_one
+    assert url_one not in block_one
+    assert url_two not in block_two
+
+    user_one = next(m for m in first["messages"] if m["role"] == "user")
+    user_two = next(m for m in second["messages"] if m["role"] == "user")
+    reply_one = next(m for m in first["messages"] if m["role"] == "nex")
+    reply_two = next(m for m in second["messages"] if m["role"] == "nex")
+    assert url_one in user_one["content"]
+    assert url_two in user_two["content"]
+    assert user_one["content"] != user_two["content"]
+    assert reply_one["tool_used"] == reply_two["tool_used"] == "web_fetch"
+    assert first["payload"]["tool_used"] == second["payload"]["tool_used"] == "web_fetch"
+
+    execution_one = _one(first["events"], event="tool_execution")
+    execution_two = _one(second["events"], event="tool_execution")
+    injection_one = _one(first["events"], event="tool_prompt_injected")
+    injection_two = _one(second["events"], event="tool_prompt_injected")
+
+    # The original user message differs, but neither the durable tool event
+    # nor the model-facing result block binds the fetched URL to the result.
+    assert execution_one["metadata"] == execution_two["metadata"]
+    assert set(execution_one["metadata"]) == {"tool_name", "success", "error_type"}
+    assert execution_one["metadata"]["tool_name"] == "web_fetch"
+    assert execution_one["metadata"]["success"] is True
+    assert injection_one["metadata"] == injection_two["metadata"]
+    assert set(injection_one["metadata"]) == {"tool_name", "injection_length"}
+    assert url_one not in json.dumps(execution_one["metadata"])
+    assert url_two not in json.dumps(execution_two["metadata"])
+    assert url_one not in json.dumps(injection_one["metadata"])
+    assert url_two not in json.dumps(injection_two["metadata"])
