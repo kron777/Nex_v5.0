@@ -3069,14 +3069,24 @@ A source audit of the actual UI → route path found that the chat register labe
 
 - `gui/templates/index.html` places `<option value="">AUTO</option>` first in the register dropdown.
 - `gui/static/app.js::sendChat()` serializes the selected register as `register: reg || undefined`; the empty AUTO value therefore omits the field from the request.
-- `gui/server.py::api_chat()` then selects `Philosophical` explicitly when no register is supplied. Its comment records the 29 May 2026 edit: default chat to Philosophical for “probe-quality richness”.
+- `gui/server.py::api_chat()` then selects `Philosophical` explicitly when no register is supplied. The source comment dates this edit to 29 May 2026 and says it was for “probe-quality richness”.
 - `voice/registers.py::default_register()` returns `Conversational`, and `classify()` is a stub that also returns Conversational. Neither is called by this no-register API branch.
 - The chat gap gate separately exempts `Philosophical` from the minimum-belief refusal. Thus AUTO → omitted field → Philosophical also takes the Philosophical thin-belief exemption.
 
-The route-level default-register control already characterized in PR #495 demonstrates that a no-register request resolves to Philosophical and reaches the model with zero beliefs because of the exemption. PR #491's route-lineage fixture also omits the register and exercises the no-register path.
+### Design history and later evidence
 
-**Disposition:** source-confirmed UI/server semantic mismatch; intended policy remains UNKNOWN. The server comment indicates the override was intentional, so this is not classified as a defect. The remaining founder decision is whether AUTO should remain fixed Philosophical (and be labelled accordingly), become a real intent classifier with explicit fallback semantics, or use the documented Conversational default. Those options change prompt posture and gap-gate behaviour. No option is selected and no runtime/UI change is authorized.
+The fixed default was deliberate, not accidental. Commit `b4883ed7d85d` replaced the former `_executive.select(prompt, session_id=...)` call with a fixed Philosophical fallback. Its accompanying 29 May simplification plan calls Philosophical depth “the one robust quality lever” and records the instruction-routing fix plus Philosophical-default among that session's wins.
 
-**Method lesson:** follow an empty UI value through client serialization into the API fallback. Do not infer that AUTO means classification, or that a shared helper's default is used by every caller.
+There is also later, task-specific counter-evidence. The 3 June Fountain Synthesis-Emit experiment (commit `1151e439093d`) reported that a Philosophical register in the **Fountain fire path** repeatedly pointed the same model toward self-nature/existence phrasing despite varied hot beliefs. A gated Synthesis-Emit path using a Conversational register, an outward-facing task prompt and a varied hot set produced cross-domain outputs across eight observed fires. This is not a chat-route A/B and does not prove that the chat default is harmful. It does show that register direction is task-sensitive and that “Philosophical is richer” should not be generalized to every generation path.
+
+### Route test status and fixture correction
+
+The older PR #495 run `46283372998` failed one of its gap-gate tests. Its plain negative-control query matched seeded baseline beliefs after `init_all()`; the fixture had incorrectly assumed the initialized store contained no beliefs. Therefore PR #495's whole-suite result is **not** a green route-test validation and must not be cited as such.
+
+A new test-only control is present on PR #497: `tests/test_chat_auto_register_fallback_characterization.py`. It uses a unique-token query, asserts that the real `BeliefRetriever` returns no rows, then submits the real `POST /api/chat` request without a register (the same omission produced by the UI's AUTO value). It asserts the response register is Philosophical, while `default_register()` and `classify()` still return Conversational, and verifies that the route reaches the model with zero actual retrieval matches because of the Philosophical thin-belief exemption. Exact-head CI for the expanded PR #497 branch is pending at this manual revision; do not claim it passed until the current run completes.
+
+**Disposition:** source-confirmed UI/server semantic mismatch; intended product policy remains UNKNOWN. The historical comment establishes an intentional fixed default in its original probe-quality context, while the later Fountain experiment shows a different register can be more productive for outward synthesis. The founder decision remains whether AUTO should stay fixed Philosophical (and be labelled accordingly), become a real intent classifier with explicit fallback semantics, or use the documented Conversational default. These choices alter prompt posture and the thin-belief refusal boundary. No option is selected and no runtime/UI change is authorized.
+
+**Method lesson:** follow an empty UI value through browser serialization into the API fallback; inspect the historical reason for the choice; then seek counter-evidence from the same or adjacent generation path without collapsing different paths into one causal claim. A UI label is not proof of a classifier, and a helper's default is not proof that every caller uses it.
 
 See `research/NEX_CHAT_AUTO_REGISTER_FALLBACK_AUDIT_2026-11-29.md`. Phase 0 / Gate 0 only.
