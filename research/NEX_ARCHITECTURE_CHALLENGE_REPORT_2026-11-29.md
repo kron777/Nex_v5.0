@@ -291,7 +291,7 @@ These were reported in founder review on #491 (comment 7258227183). They come fr
 
 - The historical example is `Phase2_COMMITMENT_SINGULAR.txt` B7-27: "From this moment forward, I will adhere to the instruction of being solely present in what I am doing…". As reported in review, the research labels it the only genuinely prospective action statement in its 69-response corpus.
 - `commitments.parse()` matches the "I will adhere" lead (`_COMMIT`, `commitments.py:99-101`). But "from this moment forward" is not one of `_deadline()`'s explicit patterns (`:169-204`), so the result is `kind='intention'`, `deadline=None`, discharge `uncheckable`. Run locally: `{'kind': 'intention', 'deadline': None, 'discharge': {'kind': 'uncheckable'}, 'hedged': False, 'counterparty': None}`.
-- Intentions never enter the Expectations ledger (`PRODUCER_FILTER`, `expectations.py:107-109`). The current runtime would record this utterance but never verify it.
+- Intentions never enter the Expectations ledger (`PRODUCER_FILTER`, `expectations.py:116`). The current runtime would record this utterance but never verify it.
 
 **Disposition.** The two share a conceptual and linguistic predecessor. The runtime parser imposes a stronger contract: an explicit deadline plus a discharge condition that can be checked against the record. Keep the vocabularies separate. Do not infer that the schemas are identical, or that historical fires of this family would have been verified by the current ledger. This is a source-level comparison, not evidence that the parser processed the archived utterance.
 
