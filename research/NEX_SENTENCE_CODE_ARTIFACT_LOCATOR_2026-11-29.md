@@ -32,7 +32,7 @@ The next search must identify the artifact by its actual source references, sche
 | `SENTIENCE_SYNTHESIS.md` | Draft conceptual memo; explicitly no code change; proposes a Cost-and-Trace Ledger | Proposal, not a shipped representation or executor |
 | `theory_x/SENTIENCE_TRANSLATION_MAP.md` | Historical Sentience 5.5 node-to-NEX port crosswalk; last updated 9 May 2026; its method describes 100 Sentience source files and 74 classes | A cognitive-function port map, not a current sentence compiler or authority over frozen specifications |
 | `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md` | Current source trace of thirteen chat faculties and prompt composition | Maps interpretation and prompt effects, not the Sentence Code itself |
-| RDO `rdo.objective.v1` / Recursive Extrapolator | Structured development-objective intake, decomposition, reconciliation and work packages | External development-work path; not runtime user-sentence execution |
+| RDO `rdo.objective.v1` / Recursive Extrapolator | Versioned, external/advisory development-objective intake preserving `original_text` and submitted `intent`; typed obligation expansion, reconciliation and work packages | Excludes executable commands, deployment instructions and approvals; work-package eligibility is advisory; resume does not continue execution or grant approval |
 | Stage B `ToolCaller` / `ToolRegistry` | Raw sentence heuristic selects bounded arithmetic, belief retrieval or allowlisted web retrieval | Narrow capability bridge; does not consume the Mind Aspect outputs or a verified Sentence Code |
 
 ## 4. Current verified join points
@@ -101,6 +101,8 @@ Relevant material includes `A5_sentence_skeletons.txt`, `nex5_opcode_verificatio
 These documents may provide useful historical cognitive-language analysis, but there is no verified producer→representation→consumer chain for the user's current Sentence Code in this repository. Do not equate its opcode labels with operation identifiers, schema fields, authorisation, or executable instructions.
 
 Current v5 has a different `SelfLocationCommitment.commit()` path: `run.py` calls it during boot and it writes one fixed, idempotent locked Tier-1 belief (`I am inside`). This is a static self-location assertion, not a parser for user sentences and not the historical `COMMITMENT_SINGULAR` chat pattern.
+
+Another near-neighbour is RDO's `rdo.objective.v1` intake (`rdo/OBJECTIVE_INTAKE.md` and `rdo/schemas/objective.v1.schema.json`). It preserves a caller-supplied `original_text` and a separately submitted `intent`, then creates a typed development-obligation graph for reconciliation and work-package planning. Its own contract explicitly excludes reconciliation outcomes, source evidence, approvals, gate authorisations, executable commands and deployment instructions; work-package eligibility is advisory, and resume does not continue execution or grant approval. It is a developer-objective/planning contract, not the user's runtime Sentence Code and not a general command interface.
 
 **Search-index limitation:** GitHub reports code search as not indexed for `Nex_v5.0`, `Sentience_5.5` and `Nex_v5.0_research`. Therefore prior zero-result GitHub code searches cannot support any absence claim. Direct tree and file inspection can establish what was inspected, but not prove the founder-identified artifact does not exist elsewhere or under a different name.
 
