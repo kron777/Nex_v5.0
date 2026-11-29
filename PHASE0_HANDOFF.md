@@ -370,3 +370,16 @@ Cross-stage consumer map: `research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-1
 ### Sentence Code / Sentience Code distinction
 
 The separate `kron777/Sentience_5.5` repository contains prototype Cognitive_Reasoning_Node and Action_Execution_Node files. The NEX translation map dated 2026-05-09 historically marks those nodes out of scope and records 6 ports, 2 subsumed, 2 deferred, 2 partial, 28 out of scope and 23 unmapped. Do not treat this historical map or those separate prototypes as the existing NEX Sentence Code. The user's current term “Sentence Code” is preserved separately from “Sentience Code”; the exact NEX path/schema remains NOT LOCATED. Continue source search; do not recreate or substitute.
+
+
+### Genius → rut mirror → narrative continuity correction — 29 November 2026
+
+Genius score rows have a downstream consumer: the persistent stage_self_narrative.SelfNarrative._maybe_notice_rut() reads recent genius_tags. Active api_chat invokes this through Metacognition.tick(), which directly calls the private method. The detector checks a 90-minute window, needs at least four rows, writes a rut_notice when STRIKING fraction is <=5%, and throttles notices to two hours. The persistent SelfNarrative is queried later in the same chat route, but the exact prompt[:100] substring filter makes narrative injection conditional/narrow. Do not repeat the earlier broad “Genius is log-only with no downstream effect” claim: it is not read by the coincidence tag_retrieval module, but it does feed this separate narrative path and GUI display endpoints.
+
+**G-97 (OPEN):** SelfNarrative.tick() checks NEX5_RUT_MIRROR_OFF=1, but the active chat path calls Metacognition.tick(), which invokes _maybe_notice_rut() directly without checking the flag. Source-level kill-switch bypass; host activation UNKNOWN. Tests lack coverage.
+
+**G-98 (OPEN characterization risk):** genius_tags permits one event under multiple weight versions; the rut detector's 90-minute query doesn't deduplicate event IDs or select one version. A re-backfilled event could be counted more than once. No live DB evidence; fixture characterization required.
+
+Two SelfNarrative classes must remain distinct: the persistent conversations-DB class used by chat, and the optional stage_tom Fountain-prompt class behind NEX5_SELF_NARRATIVE=1. The latter builds narrative from recent fires/T6/branches/HOT/momentum and does not read the persistent narrative_log; its private write list is not consumed by get_narrative().
+
+No runtime code, DB, weights, environment flags or tests changed. Source inspection only; no test suite run. Continue with fixture-only characterization and verify the intended kill-switch contract before any fix. Phase 0/Gate 0 unchanged.
