@@ -1,8 +1,8 @@
 # NEX v5.0 — Phase 0 Mainline Handoff
 
-**Date:** 27 November 2026  
+**Date:** 29 November 2026  
 **Repository:** https://github.com/kron777/Nex_v5.0  
-**Evidence snapshot:** `main` at `f03a3d2e7b9c71801e44be73cf728c01cb791c9d`  
+**Evidence snapshot:** `main` at `${main}`  
 **Gate 0:** **PENDING — founder review required**
 
 ## Read these together
@@ -289,3 +289,34 @@ Every `warrant_validate` verdict from before PR #271 was computed on history-fre
 - PR #348 merged as `321a156e162a6554e27ae329522f253e8f6fe676`; exact-head CI run `46091039346`: 2,838 passed, 7 skipped, 45 subtests; baseline OK, no STALE warnings. AppState now quiesces dynamic loops before Writer close. G-84 remains open for the remaining producers and global shutdown deadline.
 - The 112-site census is pre-merge evidence at `a6d08405`; rerun it on current main before using the count as current.
 - Founder decisions G-80, G-78, G-76 and the non-substrate scope question under G-61 remain pending. Gate 0 remains pending; Phase 1 remains unauthorized.
+
+
+## 29 November 2026 — Stage-2 continuity, concurrency and sentence-to-tool evidence
+
+**Current repository snapshot:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`. Gate 0 remains **PENDING — founder review required**. Phase 1 remains unauthorized.
+
+### Stage-2 continuity and concurrency
+
+- PR #465 merged as `5d25453457308255ad17c003df0c4ffbe56b7d52`. Exact-head workflow `46228917398` passed 3,078 tests, 7 skipped and 86 subtests. Its isolated full-generation fixture verifies that a selected Bonsai branch is persisted in Fountain events and momentum, then carried into the next self-narrative prompt. This is fixture-level continuity, not live host activation, model uptake or beneficial behaviour.
+- PR #466 merged as `3dc434439de7423db639b22d547bc103353c29c5`. Exact-head workflow `46229804041` passed 3,078 tests, 7 skipped, 3 xfailed and 86 subtests; sandbox and baseline checks passed. The three xfails reproduce Bonsai prune-after-attend and Membrane decay/flush dropping concurrent appends. These are now confirmed test-reproduced lost-update defects. Runtime source was not changed.
+- PR #467 is a draft test-only probe for a fourth possible race: Bonsai `decay_pass()` overwriting a concurrent `attend()`. Head `784c896334b40c89ecb715e21b944c463d584ee5`; workflow `46230370327` is queued. Do not count this as reproduced until exact-head CI completes.
+- Still unverified: prune between pipeline E and F (and whether an F record means attempted or successful attendance); coherent snapshot requirements for DynamicState/Fountain; concurrent decay/attendance beyond PR #467's pending probe.
+- Do not add locks or change worker ownership solely because the source currently lacks synchronization. Establish the required consistency contract, all shared readers/writers, lock ordering, cadence and downstream costs first.
+
+### Human sentence to bounded capability
+
+The current `POST /api/chat` path uses a narrow heuristic ToolCaller to select bounded arithmetic, belief retrieval or allowlisted web retrieval, calls ToolRegistry automatically on a match, and injects the result into the voice prompt. The path does not yet consume Mind Aspect outputs or a shared typed Sentence Code representation. There is no general typed operation envelope, separate action approval or independent verification of a real-world effect. The chat route is in the public mutation allowlist; do not attach state-changing capabilities without separately designed authentication, approval and authorization. RDO is an external development-work intake path, not this runtime executor. Sentience 5.5 execution sketches are not verified actuator paths.
+
+Preserve the distinctions: Mind Aspects provide cognitive interpretation; the Tibetan mind map is descriptive only; typed operation representation, capability validation, approval authority, execution and verification remain separate. No aspect or map position may gate, score, block or veto an action.
+
+### Next bounded actions
+
+1. Review PR #467 exact-head CI when it completes; retain the test as characterization only.
+2. Continue the E/F semantic trace and determine whether an F log denotes an attempted or successful tree mutation before designing a test.
+3. Define the consistency contract for Bonsai snapshots and DynamicState status consumers; measure actual consumer requirements before selecting synchronization.
+4. Inspect existing Sentence Code and Mind Aspect source and authoritative documents directly; map their actual outputs to ToolCaller/ToolRegistry without recreating either structure.
+5. Keep INDEX, its plain-text Claude mirror, this handoff and the verified defect backlog synchronized.
+
+### Evidence boundary
+
+All evidence above is repository source and isolated CI/test evidence. It does not establish current host process liveness, effective feature flags, live database state, deployed prompt receipt or behavioural improvement. No host/runtime state, feature flag, database, service, frozen specification, roadmap or gate was changed.
