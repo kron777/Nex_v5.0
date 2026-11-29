@@ -102,3 +102,19 @@ A follow-up trace closes the previously open producer/consumer chain. `run.py` c
 The writer also registers a SIGTERM handler and an `atexit` callback at construction. The signal handler writes a final snapshot and restores/re-raises SIGTERM; the atexit callback is a separate best-effort exit path. `write_snapshot()` itself returns `False` on failure and logs a warning; the Fountain loop ignores that boolean. The write uses a `.tmp` file followed by replacement, avoiding a partially written target file, but it does not surface failure to the caller.
 
 This establishes source wiring and call frequency semantics, not successful writes or freshness on the live host. No runtime snapshot file, live process or signal path was inspected. No test in this pass verifies the exact worker cadence or failed-write visibility. The next bounded step is a deterministic test of the Fountain loop with a fake generator returning `None` and a recording snapshot writer, plus a failed-write return case. Keep it test-only; do not alter snapshot policy or lifecycle without authority.
+
+
+## 7. SelfMindView's two continuity paths and the attention-history contract
+
+A follow-up source trace separates two consumers of the same SelfMindView object:
+
+- The chat route calls `current_summary()`, which computes `current_state()` from live database reads and appends a short deterministic summary to `belief_text`. It does not read the periodic `self_mind_snapshots` table.
+- `run.py` assigns the same SelfMindView instance to `metacognition._smv`. Metacognition uses `aspect_history()` to inspect persisted snapshots for historical drift signals.
+
+The internal `intentions` aspect reads the latest open problem and active drive from the conversations database; it does not parse the human sentence. The model-facing summary reports only a problem ID (not title), drive theme and summary counts, rather than the full intention sample. SelfMindView is internal-state context, not Sentence Code.
+
+A source-level mismatch was found in the historical path. The snapshot writer stores `current_themes_json`, and Metacognition's attention-groove detector parses that field. The real `aspect_history("attention")` SQL projection omits it. Because the detector defaults a missing field to `[]`, the real reader supplies empty sets and the recurring-theme overlap condition cannot fire. The uncertainty projection does include `open_problem_count`, which its consumer reads correctly.
+
+The existing tests cover beliefs and uncertainty history, but not this attention reader/consumer contract. Draft test-only PR #488 characterizes the omission and demonstrates that the detector condition is reachable when the expected field is supplied; exact-head CI is pending. See `research/NEX_SELFMINDVIEW_METACOGNITION_HISTORY_CONTRACT_2026-11-29.md`.
+
+**Method lesson:** verify producer → stored field → projection → actual consumer. A persisted field can silently disappear at an intermediate reader, especially when the consumer uses a default value rather than raising. No runtime fix or policy change is selected; preserve Phase 0 / Gate 0.
