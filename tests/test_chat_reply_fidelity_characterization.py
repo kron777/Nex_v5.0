@@ -401,7 +401,7 @@ def test_fidelity_tracks_both_accepted_retries_in_sequence(
 
     assert anti_repeat["metadata"]["selected_as_final"] is True
     assert provenance["metadata"]["selected_as_final"] is True
-    assert anti_repeat["seq"] < provenance["seq"]
+    assert anti_repeat["sequence"] < provenance["sequence"]
     assert anti_repeat["event_id"] in provenance["parent_ids"]
     assert provenance["event_id"] in sanitised["parent_ids"]
     assert run["payload"]["text"] == "RESULT: 553"
