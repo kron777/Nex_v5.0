@@ -140,3 +140,6 @@ This is a genuine but narrow sentence-to-capability bridge. It does not consume 
 The next step is to inspect the existing Sentence Code and Mind Aspect source directly and map their current outputs to the ToolCaller/ToolRegistry interface. Do not replace or recreate those structures, and do not broaden the executor before operation schema, provenance, preconditions, approval and verification are separately defined.
 
 **Scope:** source review and test review only. No runtime or policy change.
+
+
+The existing chat-faculty prompt path is separately mapped in `research/NEX_CHAT_FACULTY_WIRE_MAP_2026-11-28.md`. The current ToolCaller receives the raw user sentence and does not consume those faculty outputs; the two paths meet in the final voice prompt, not in a typed operation representation. This preserves the distinction between cognitive interpretation and action authority.
