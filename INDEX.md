@@ -2328,6 +2328,8 @@ The purportedly action-oriented samples are especially important to classify cor
 
 Current v5 `SelfLocationCommitment.commit()` is different again: `run.py` calls it at boot to write a fixed, idempotent Tier-1 self-location belief. It is not a sentence parser or a command executor.
 
+RDO's `rdo.objective.v1` is another typed near-neighbour, but its `rdo/OBJECTIVE_INTAKE.md` contract defines an external/advisory development-objective intake. It preserves caller-supplied `original_text` and `intent`, then expands a development-obligation graph for source reconciliation and work-package planning. The input excludes approvals, gate authorisations, executable commands and deployment instructions; eligibility is advisory and resuming a cycle does not continue execution or grant approval. This is the development-work extrapolator path, not the user's runtime Sentence Code or a natural-language machine-action executor.
+
 **Locator consequence:** the existing Sentence Code remains user-confirmed but **NOT LOCATED** in the inspected sources. GitHub reports code search as not indexed for NEX v5, Sentience 5.5 and the research repository, so zero-result search is not evidence of absence. Continue through actual source references, original authoring documents, schema and consumers; do not reconstruct the missing artifact from historical opcode studies.
 
 ### External tool-output provenance and trust-boundary characterization — PR #471 (29 November 2026)
