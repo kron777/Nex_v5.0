@@ -703,3 +703,8 @@ PR #486 remains draft on `phase0/stage2-e-f-prune-characterization`, based on ma
 The prior exact-head run `46269790195` on `d3ae36037ad5e6e2babdc992a1a8347c58b6402e` completed with 3,085 passed, 7 skipped, 5 xfailed, 86 subtests and one failed assertion. The failure was in the replay test's instrumentation: its row-ID tracking wrapper ended before the second `_sense_poll_loop()`, so the callback recorder retained the final first-pass ID. It was not a runtime-code failure.
 
 Test-only correction commit: `998e32f123d74ef5a61d7f20ec19e42cbd452a29`. The wrapper now remains active during replay so the row ID is refreshed for every processed row. Corrected exact-head workflow `46270473917` is currently in progress. Do not claim a pass or merge the test characterization until that run completes and the evidence is reviewed. No runtime source changed.
+
+
+## Two-item provenance negative-control probe — 29 November 2026
+
+PR #486 now includes a test-only probe at 2f89f74caae423a6ddd7731d2f7eb1dd53f09d0c: two distinct Atom articles from one ArxivAI endpoint, different article payloads but shared endpoint provenance, through real A–F and PipelineHooks with isolated storage. It compares a source/branch-only matching belief against a payload-only negative control. Expected: two calls for the metadata match, zero for the payload-only control. Exact-head CI has not yet been observed; do not claim a pass. No runtime change. See INDEX §112 and manual supplement 38. The approved unit of corroboration remains UNKNOWN.
