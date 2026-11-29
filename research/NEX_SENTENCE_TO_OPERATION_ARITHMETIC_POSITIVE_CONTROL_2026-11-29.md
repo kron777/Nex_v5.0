@@ -143,3 +143,18 @@ These are two distinct precedents:
 The commitments faculty is therefore a precedent for **NEX-authored sentence → typed claim → independent verification**, not a general human-sentence-to-machine-operation compiler. The arithmetic adapter is a precedent for **user sentence → bounded capability argument → execution/result**, not a general typed claim system. Their contracts should not be conflated or merged by name.
 
 **Synthesis implication:** the missing bridge is not simply "parse a sentence." NEX already has two different specialized transformations with opposite direction and different terminal semantics. A future founder-approved general interface would have to preserve actor/source identity, distinguish claim from command, keep capability validation separate from approval, and record execution separately from later outcome verification. No common schema or replacement Sentence Code is proposed. Canonical Sentence Code remains NOT LOCATED.
+
+
+## Commitment verdict downstream — typed verification does not guarantee later interpretive influence
+
+The commitments precedent has a second, distinct boundary after typed record creation. PR #491's `tests/test_commitment_outcome_consumers_characterization.py` exercises the real commitment scanner, expectations reconciler, AffectState background tick, actual `/api/chat` route and real `FountainGenerator._build_prompt()` on isolated databases, with only the model stubbed.
+
+It establishes:
+- A breached NEX-authored commitment creates an admitted negative `event_valence` row and an `affect_nudges` row.
+- `AffectState` does not apply the nudge while `NEX5_EXPECT_MOOD` is unset. The tracked `nex_keepalive.sh` launcher sets `NEX5_COMMITMENT_VALENCE=1`, but does not set `NEX5_EXPECT_MOOD=1`; the affect consumer remains off under the explicit tracked launcher environment. The separate `NEX5_MOOD=1` launcher flag is not the same variable.
+- The next actual chat model request and the next actual Fountain prompt contain neither the commitment statement nor verdict text.
+- Positive control: a confirmed owned-belief expectation does raise its basis belief's confidence, and the real chat route renders the revised belief first. The harness therefore detects downstream influence when a consumer/learning path exists.
+
+Exact-head workflow `46299607541` on PR #491's report head `1085dfbc7412ad86f6de3c9084f81cb396e98953` passed: **3,091 passed, 7 skipped, 5 xfailed, 86 subtests passed**; sandbox and baseline passed. The H3 code characterization itself is in `tests/test_commitment_outcome_consumers_characterization.py` on that PR branch; this is independent evidence used to qualify the commitments comparison, not a new test in this PR.
+
+**Disposition:** the commitments path has a typed, frozen claim and an independent evidence/reconciliation step, but its verdict does not automatically become a future belief or prompt input. The result is stored as a substrate affect signal; the tracked launcher does not enable the consumer that would apply it. Live host environment, actual runtime activation and behavioural effects remain UNKNOWN. Do not turn this into a claim that commitment verification is absent, nor a claim that its outcome influences subsequent cognition. Preserve the stages: claim parsing → frozen typed record → evidence adjudication → valence/nudge recording → optional affect consumption → later prompt influence. No Phase 1 learning or mood change is selected.
