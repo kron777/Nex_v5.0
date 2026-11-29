@@ -573,3 +573,16 @@ INDEX §102 and portable NEX manual supplement 28 contain the update.
 - Do not change counter semantics, thresholds, event granularity, environment flags or worker cadence without the governing contract.
 
 This corrects any earlier shorthand that WorldConsolidator is merely dormant because its code default is OFF. The tracked launcher requests armed mode, but source/launcher evidence is not a live-host observation. No runtime, schema, flag, database, host or frozen governance changes. Phase 0/Gate 0 remains.
+
+## Repeated scheduled WorldConsolidator candidate processing — 29 November 2026
+
+Research: `research/NEX_STAGE3_PIPELINE_HOOK_INPUT_SCOPE_2026-11-29.md` §8.
+INDEX §103 and portable manual supplement 29 contain the study.
+
+- Candidate query selects recent Tier-7 records by created_at DESC with LIMIT 120, then up to 60 world-content records. It has no last-corroborated timestamp, new-case lower bound, source-event cursor or pass watermark.
+- An armed pass rebuilds semantic clusters and calls the shared promoter for each eligible member. The three-successful-promotions cap does not cap total calls because its counter increments only on True returns.
+- A test-only fixture runs two consecutive passes over the identical three-record pool with deterministic embeddings. The same IDs are sent to the recording promoter twice: 101, 102, 103, 101, 102, 103. It proves repeat selection/call structure, not production DB writes.
+- Existing World Model tests prove three real promoter calls can promote a Tier-7 belief to Tier 6. Therefore repeated unchanged clusters can conditionally contribute multiple counter increments without a new sense row; actual live occurrence and intended definition of a "case" remain UNKNOWN.
+- Keep PR #486 draft pending exact-head CI. No cursor, watermark, deduplication, counter reset or activation changes selected.
+
+Together with §102, tracked keepalive launch requests armed WorldConsolidator mode; actual live process state remains UNKNOWN. This is a source/fixture evidence point, not a defect verdict or authority to change counter semantics. Phase 0/Gate 0 remains.
