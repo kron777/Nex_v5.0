@@ -7,7 +7,7 @@ The canonical Markdown manual remains INDEX.md; verify live source and evidence 
 
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; draft PR #470 carries the mind-map source-kind legend correction
+**Last verified against:** `main` at `52b93ddddf3e06e7701d291442f4e1992c07a862`; merged PR #465 and #466; main test-only follow-up `52b93ddddf3e06e7701d291442f4e1992c07a862` adds the fourth Stage-2 race probe; PR #467 closed as superseded; merged PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743` corrected the mind-map source-kind legend
 **Evidence date:** 29 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
@@ -2215,7 +2215,7 @@ The first attempt, head `3c26932c22c57d069028cde135672eff7516f303`, failed only 
 
 ## 73. Bonsai concurrent mutation and status-snapshot consistency — source review and reproduced probes (29 November 2026)
 
-**Source snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862` (PR #465, PR #466 and the follow-up commit add tests only; Bonsai/Membrane runtime source unchanged). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `theory_x/stage2_dynamic/membrane.py`, `tests/test_dynamic.py`, `tests/test_dynamic_concurrency_characterization.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
+**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743` (PR #465, PR #466 and the follow-up commit add tests only; Bonsai/Membrane runtime source unchanged). Paths inspected: `theory_x/stage2_dynamic/bonsai.py`, `theory_x/stage2_dynamic/__init__.py`, `theory_x/stage2_dynamic/pipeline.py`, `theory_x/stage2_dynamic/membrane.py`, `tests/test_dynamic.py`, `tests/test_dynamic_concurrency_characterization.py`, and the Fountain status consumer in `theory_x/stage6_fountain/generator.py`.
 
 ### Observed ownership and access pattern
 
@@ -2261,7 +2261,7 @@ Do not interpret the absence of a lock as permission to add one. This is a resea
 
 ## 74. Current chat sentence-to-tool path and the operation-authority gap (29 November 2026)
 
-**Source snapshot:** main at `52b93ddddf3e06e7701d291442f4e1992c07a862` (PR #466 and the follow-up commit added test-only characterization; no runtime code changed). Paths inspected: `gui/server.py`, `theory_x/stage_capability/tool_caller.py`, `theory_x/stage_capability/tools.py`, `tests/test_tools.py`, `tests/test_gui.py`, and `theory_x/stage_gate/coherence_gate.py`.
+**Source snapshot:** main at `fa9cf508b21c48824fbf585ec9c77606caf2b743` (PR #466 and the follow-up commit added test-only characterization; no runtime code changed). Paths inspected: `gui/server.py`, `theory_x/stage_capability/tool_caller.py`, `theory_x/stage_capability/tools.py`, `tests/test_tools.py`, `tests/test_gui.py`, and `theory_x/stage_gate/coherence_gate.py`.
 
 ### The existing live source path
 
@@ -2302,7 +2302,7 @@ Likewise, the RDO Recursive Extrapolator consumes structured development obligat
 - The RDO objective/extrapolator path is a separate development-work intake and decomposition system. It is not called by this chat route and must not be treated as the runtime Sentence Code executor. The Sentience 5.5 execution sketches are also not a ready executor to transplant: `Action_Execution_Node._perform_action()` returns a random simulated result; `Behavior_Execution_Node._apply_action()` stores an action record marked `executed` but does not call an actuator; `Interaction_Interface_Node` emits canned response frames. These are architectural sketches, not verified machine execution.
 - The Tibetan mind map remains descriptive. It does not gate, score, block or veto capability use.
 
-The 30-node map is not a claim that all aspects are live: the current inventory records 18 composite, 7 direct-file, 3 absent and 2 inferred source kinds; evidence classes are 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve nodes are marked `dark` (tested code not invoked by the live loop), and two are `blocked` (absent by principled refusal). See `research/NEX_SENTENCE_CODE_ARTIFACT_LOCATOR_2026-11-29.md` for the bounded inventory and source paths. A small map metadata mismatch is also recorded there: the prose `meta.policy.source` omits `inferred`, although `mind_map/mind_map.py` accepts it and two nodes use it.
+The 30-node map is not a claim that all aspects are live: the current inventory records 18 composite, 7 direct-file, 3 absent and 2 inferred source kinds; evidence classes are 14 implemented, 5 measured, 9 static, 1 unknown and 1 inferred. Twelve nodes are marked `dark` (tested code not invoked by the live loop), and two are `blocked` (absent by principled refusal). See `research/NEX_SENTENCE_CODE_ARTIFACT_LOCATOR_2026-11-29.md` for the bounded inventory and source paths. The source-kind legend mismatch (G-94) was corrected by PR #470 at `fa9cf508b21c48824fbf585ec9c77606caf2b743`: the map now lists `inferred`, and a test keeps the legend aligned with the validator. Its exact-head workflow `46230924363` passed **3,079 passed, 7 skipped, 4 xfailed, 86 subtests**; the baseline passed. The same map check still warns that `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt` are not present in the current repository tree, and that p13_finitude's `UNBLOCK 2026-11-21` marker is past due. Neither missing reference is reconstructed, and the past-due marker is not authority to rearm anything.
 
 ### What this means for the target
 
