@@ -2814,3 +2814,25 @@ The existing test named test_tick_is_noop passes on a fixture with no eligible G
 ### Development consequence
 
 For each evolving faculty, compare its spec's status and claimed lifecycle against current source, callers and fixtures. A test called 'no-op' must state the data/flag conditions under which no-op was established. Preserve DRAFT, UNKNOWN and historical status rather than silently normalising the spec to match implementation. No source/spec mutation or tests executed; Phase 0/Gate 0 unchanged.
+
+## 90. Genius sample time semantics and consumer denominator reconciliation (29 November 2026)
+
+### Backfill time versus fountain-event time — G-99
+
+GeniusTagger's default backfill window is 14 days. Its loop performs an immediate first tick at startup; the first tick calls _backfill(). The backfill selects fountain_events by their original ts, but passes the single current ts_now to _write_tag() for every event. The stored genius_tags.tagged_at therefore represents score/write time, not the source fountain event's ts.
+
+The rut detector's 90-minute query filters genius_tags.tagged_at, not fountain_events.ts. After initial backfill, this window can contain rows for fountain thoughts produced across the previous 14 days, all scored during the recent backfill batch. It can therefore compute a supposedly recent quality/rut rate from a batch of historical material. The source proves this timestamp transformation and query mismatch; it does not prove that a rut notice actually fired or that the current host has a recently backfilled dataset.
+
+Disposition: G-99 is an OPEN temporal-attribution risk. The intended sample clock must be established: scoring-time window or source-event-time window? If it is intended to represent recent thinking, event time is likely the relevant clock, but that is a design interpretation, not yet an authorized code change. Characterize backfill and steady-state samples separately; preserve both timestamps in any proposed evidence model rather than silently overwriting one with the other.
+
+### Multiple dashboard/query units — G-98 refinement
+
+The consumers of genius_tags do not share one aggregation contract:
+
+- The rut detector counts recent rows by tagged_at and does not group by fountain_event_id or filter weights_version.
+- theory_x/genius/panel.py returns recent score rows with their weights_version, so the displayed list can include more than one version row for a fountain event. Its summary stats use COUNT(*) GROUP BY class across the entire table, not only the newest/current version and not distinct fountain-event IDs. It then sets current_version from the newest returned tag row. Thus its aggregate rate is row/version-weighted while its current_version label is taken from one newest row.
+- gui/server.py /api/decoder/recent instead collapses rows by fountain_event_id, keeping the newest tagged_at row for each event before attaching the score badge.
+
+These may be intentional different views (score-run history versus latest score per event), but the contracts are not named as such. Until the intended statistical unit is specified, do not compare their counts/rates as if they measure the same population. G-98 remains a characterization risk, not a reproduced runtime defect.
+
+**Evidence boundary:** current-main source at b0b1171dce7757daa20ce1f417de2530b789b6cc. No host DB or live score data inspected; tests not executed. No score, timestamp, schema, runtime, flag or prompt changes. Phase 0/Gate 0 unchanged.
