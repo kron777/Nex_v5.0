@@ -3371,3 +3371,23 @@ Correction and precision for §97: the current `nex_keepalive.sh` launch line se
 The `mind_map/MIND_MAP.yaml` record for vitarka reports 2,821 historical `[WIDE MODE] item=...` hits in the 15-Nov soak log, including examples of concrete feed items. That is a documented historical runtime observation and corroborates that the setter fired in that recorded period. It is **not** a current-process check, and it does not establish that wide mode fires on every Fountain cycle. The map itself scopes the mechanism to wide-mode fires only.
 
 Evidence ladder: source path implemented; eight associative-recall tests characterize retrieval mechanics; launcher config arms both gates; MIND_MAP records historical 2,821-hit observation; current host process/flag/worker state remains UNKNOWN. This is the appropriately bounded positive example of a cognitive continuity wire. It does not turn the map into authority and it does not create a user-sentence-to-operation compiler.
+
+
+## 99. Genius consumer gate matrix — implementation is not deployment activation (29 November 2026)
+
+Reconciled against the current `nex_keepalive.sh` launch environment and the actual code predicates. This matrix supersedes any wording in §§87–96 that could be read as saying all source consumers are enabled together.
+
+| Genius-score consumer | Source gate / condition | Current keepalive configuration | Launch interpretation |
+|---|---|---|---|
+| Fountain recent-striking exemplars | `NEX5_GENIUS_PROMPT_OFF != 1`, readers exist, selected block non-empty | OFF flag is absent | Enabled by config; actual rows/block availability unknown |
+| Fountain adaptive governor / 20→5 cadence / tier-6 rut belief | `NEX5_GOVERNOR_OFF != 1` | `NEX5_GOVERNOR_OFF=1` | Explicitly disabled |
+| Optional Fountain score-continuity block | `NEX5_CONTINUITY_N > 0` | Unset; source default `0` | Disabled by default |
+| Metacognition→SelfNarrative rut note | `Metacognition.tick()` directly calls `_maybe_notice_rut()`; helper has no internal flag guard | `NEX5_RUT_MIRROR_OFF` absent | Route is enabled when qualifying rows/throttle allow; explicit OFF setting would be bypassed by this caller (G-109) |
+| AffectState Genius valence nudge | Worker started from `run.py`; query needs at least 5 rows in 90m | Worker startup is unconditional in inspected `run.py`; no separate Genius-off gate found | Source path is started; qualifying rows and effect on computed valence remain data-dependent |
+| HUD/panel score display | API/panel endpoint reads score rows | Not an action pathway | Presentation only; UI visibility/config not assessed here |
+
+**Backfill impact revised accordingly:** if the launch-configured V2 tagger completes its initial 14-day backfill, recent-striking exemplars can include old events newly tagged under V2; the SelfNarrative rut-rate window and AffectState 90-minute valence window can likewise include historical events. The adaptive Fountain governor is OFF in the current launcher and should not be counted as a configured live effect. The optional continuity block is also OFF by default. The same rows can still exist in the database and remain queryable to dashboards.
+
+**Control finding:** `NEX5_GOVERNOR_OFF=1` demonstrates that the adaptive governor path is intentionally shut off in the current launch configuration. G-109 remains a separate control defect: if `NEX5_RUT_MIRROR_OFF=1` is later set, the active Metacognition direct call bypasses it. The two flags do not control the same writer.
+
+**Evidence boundary:** launcher configuration is source-observed; current running process environment, worker health, backfill completion, number/version of rows and threshold outcomes remain UNKNOWN. Do not infer runtime from a shell launch script.
