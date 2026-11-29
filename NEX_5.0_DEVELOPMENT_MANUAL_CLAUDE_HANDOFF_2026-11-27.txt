@@ -2464,3 +2464,25 @@ Stop studying when decision-relevant uncertainty is resolved or further evidence
 
 ---
 
+## 76. Route-level trust-boundary probe and language-representation locator update (29 November 2026)
+
+### Route-level characterization — draft PR #474
+
+PR [#474](https://github.com/kron777/Nex_v5.0/pull/474), branch `phase0/chat-webfetch-prompt-boundary-2026-11-29`, head `c35fcf1543566d4b4fcfe072a44e0b297d9e9150`, adds one test to `tests/test_gui.py`. It runs the real `POST /api/chat` route with a mocked `web_fetch` result and mocked voice transport. It checks that the fetched text reaches the actual model-facing user message, isolates the tool-output block from the user's own sentence, and records the current omission of the fetched source URL and an explicit untrusted-data marker as an expected failure.
+
+The exact-head sandbox workflow [46235017162](https://github.com/kron777/Nex_v5.0/actions/runs/46235017162) completed successfully: **3,079 passed, 7 skipped, 6 xfailed, 86 subtests passed**. The disposable sandbox probe reported unprivileged execution, read-only source, disposable data/tmpfs, no default route and no outbound network. The map verification reported 30 nodes, 0 unverified, 12 dark and 2 blocked; it still warned that `VIRTUE_SLATE.md` and `mental_factors_inventory_alobha_spec.txt` are missing, and that `p13_finitude` carries a past-due UNBLOCK marker. These are documentation/map warnings, not authorisation to change flags or recreate missing doctrine. The test itself performs no live fetch and no LLM request.
+
+**Interpretation:** this is an end-to-end reproduction of prompt-boundary exposure, not a successful prompt-injection demonstration and not a repair. The route performs the tool call before assembling the model request; the test proves the retrieved text is then included in that request. The missing provenance and untrusted-data framing remain open. A textual marker alone would not be a hard security boundary. No runtime code or tool policy was changed. PR #474 remains draft.
+
+### Cross-generation language mechanisms — precise distinction
+
+The historical-source locator now records a further NEX v4 finding: `nex_response_protocol.py` is actually imported by `nex_api.py`; its `classify_intent(query, prior_intent)` maps an incoming human query to a finite response-purpose/topic label, then the NRP retrieves matching beliefs and generates prose. This is a real sentence-to-response-intent path, but the output is not a machine operation or executable instruction. `nex_response_router.py` chooses answer-generation tiers. Eunoia maps concepts to belief topics; the standalone `nex_intent_guard.py` classifies capability/refusal categories but has no callsite in the inspected active API/terminal entrypoints. Keep these interfaces distinct.
+
+The separate `Sentience_5.5` prototypes accept a raw instruction placeholder and can ask an LLM for action-shaped dictionaries, but the reasoning node's prompt omits the directive field, the standalone action node simulates success, and the behaviour node only logs action records. They are not a verified NEX v5 Sentence Code producer/consumer chain. The historical `Nex_v5.0_research` opcode corpus classifies generated Fountain output patterns rather than compiling user instructions. The private `nex-development-relay` contains only its transport README and a 25 November 2026 smoke-test inbox item; it supplies no Sentence Code artifact or NEX task handoff.
+
+**Disposition:** the founder/user-confirmed Sentence Code remains an existing reuse constraint, with its canonical source, schema, producer and consumer **NOT LOCATED** in the source/document snapshots inspected. The NEX v4 response-intent classifier is the closest verified input-side predecessor found so far, but it does not justify substituting or rebuilding the canonical representation. Continue through authoritative authoring documents/source pointers, not by fusing historical fragments.
+
+**Boundaries:** PR #474 is test-only; PR #473 is documentation-only. No NEX runtime code, feature flags, tool allowlist, database, mind-map authority, approval policy, frozen S-01–S-25/M1.8, accepted C-1 through C-4, revised U-08, Master Roadmap, Phase 0/Gate 0 or Phase 1 authority changed.
+
+---
+
