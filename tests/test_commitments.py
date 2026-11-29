@@ -361,6 +361,38 @@ class TestSemanticEvidenceLimits(_Store):
         self.assertEqual(evidence["kind"], "think")
 
 
+    def test_topic_overlap_denial_reaches_confirmed_state_through_reconciler(self):
+        self._fire(T0, "I will reflect on the threshold problem by tomorrow.")
+        stats = C.scan()
+        self.assertEqual(stats["commitments"], 1)
+        commitment = self._rows()[0]
+        cid = commitment["id"]
+
+        # The thought explicitly denies the promised act, but repeats both
+        # frozen topic tokens. Follow the real reconciler through its verdict.
+        self._fire(
+            T0 + HOUR,
+            "I did not reflect on the threshold problem; I left it untouched.",
+        )
+
+        result = X.reconcile(now=float(commitment["resolve_at"]) + 1)
+
+        self.assertEqual(result["confirmed"], 1)
+        self.assertEqual(result["violated"], 0)
+        verdict = self._valence()[cid]
+        self.assertEqual(verdict["state"], "confirmed")
+        self.assertEqual(
+            (verdict["valence"], verdict["reason"]),
+            (0.0, "commitment_valence_off"),
+        )
+
+        resolved = next(row for row in self._rows() if row["id"] == cid)
+        observed = json.loads(resolved["observed_state"])
+        self.assertEqual(resolved["state"], "confirmed")
+        self.assertTrue(observed["discharged"])
+        self.assertEqual(observed["examined"], 1)
+
+
 class TestCanaries(_Store):
 
     def test_release_rate_flags_when_breach_never_fires(self):
