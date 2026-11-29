@@ -53,3 +53,20 @@ This characterizes a false-positive possibility in the **belief-count proxy**, n
 A possible next Phase 0 question, after this seam is validated: should the gap gate consume a structured count already available from retrieval, or is counting all explicitly formatted belief-like evidence intentional? Do not implement either option before the contract is reviewed.
 
 **Evidence labels:** source-confirmed projection/writer path; deterministic fixture/test-verified route effect pending exact-head CI; live frequency and behavioural consequences UNKNOWN.
+
+
+## Additional producer: external web_fetch result (29 November 2026)
+
+A complementary test, `tests/test_chat_gap_gate_web_fetch_characterization.py`, exercises a second upstream producer that writes into the same assembled `belief_text`:
+
+- `ToolCaller.should_use_tool()` selects `web_fetch` for the explicit Reuters URL in the human sentence.
+- The real `ToolRegistry._web_fetch()` checks the allowlisted Reuters domain and consumes a controlled HTTP response.
+- The returned `ToolResult.output` passes through the real `ToolCaller.build_tool_prompt()` and is appended to `belief_text` before the literal marker count.
+- The real `BeliefRetriever` is asserted to return zero matches for a unique-token query; the standard initializer's seed beliefs are not mistaken for a zero-row database.
+- In the paired negative control, ordinary fetched text leaves the route below the gate and the refusal is returned without calling the model. With exactly two `- [Tier` markers in the external body, the same empty-retrieval route calls the deterministic VoiceClient.
+
+This is a distinct **producer path**, not a new underlying defect class: both the FocusLoop/ProblemMemory test above and the web_fetch test demonstrate that heterogeneous context sources feed one rendered-string counter. The combined finding is therefore a projection/control-boundary issue at the final `belief_text` assembly boundary, with multiple producer routes and potentially different policy status. The tests do not decide whether web evidence or ProblemMemory observations should be allowed to satisfy the gate; they show only that the current implementation treats any matching marker as a counted belief.
+
+**Manual-method extension:** the projection-boundary checklist should enumerate *all writers to the shared rendered object* between its initial construction and the decision, not just the nearest preceding adapter. Use one negative control per distinct producer family where that family has a different trust/meaning contract. Then deduplicate the finding at the consumer boundary rather than opening unrelated defects for each writer.
+
+**Follow-up status:** this test was added on the same Phase 0 branch as the FocusLoop/ProblemMemory test, so both producer paths can be reviewed and verified together. Exact-head CI for the combined branch is pending. No runtime code, thresholds, prompt, schema, flag, host or action-authority change.
