@@ -614,3 +614,15 @@ The same check warns that `p13_finitude` carries `UNBLOCK 2026-11-21 PAST DUE`. 
 **Mismatch:** the dedicated retrieval comment says HOT meta-beliefs reach the prompt. Source shows activation/usage for the retrieved candidate, while text injection happens separately through optional SelfNarrative. This may reflect intended split, or stale comments; authority is UNKNOWN. Tests inspected do not explicitly assert the dedicated HOT row's prompt text inclusion/non-inclusion.
 
 **Disposition:** OPEN characterization/contract question. Define whether the dedicated slot is activation-only or should be a textual prompt slot; then align comments, manifest and tests. No behavior fix or flag change; Phase 0/Gate 0 unchanged.
+
+### G-103 — Fountain prompt-block manifest captures pre-rotation text (OPEN / instrumentation accuracy)
+
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant path: theory_x/stage6_fountain/generator.py::_build_prompt, `_prompt_block_manifest`, `NEX5_PHRASING_ROTATE` branch and post-fire fountain_prompt_blocks persistence; tests/test_phrasing_rotate.py.
+
+**Observed order:** `_prompt_text` is built; `_prompt_block_manifest(_prompt_text)` is stored in `_last_prompt_blocks`; prompt-context manifest trace is recorded; then, if NEX5_PHRASING_ROTATE=1, `_prompt_text` is transformed; transformed prompt is returned and sent to the voice model. Later persistence writes the earlier `_last_prompt_blocks` against the generated fountain_event_id.
+
+**Impact:** when phrase rotation changes prompt text, durable prompt-block hashes/lengths/prefixes can represent the pre-rotation string while the model receives the post-rotation string. This does not alter the prompt; it weakens forensic accuracy of the stored prompt-block manifest. The final voice_prompt_ready trace is recorded after _build_prompt returns and therefore sees the transformed prompt.
+
+**Test boundary:** tests/test_phrasing_rotate.py tests the pure rotation helper only. No prompt-manifest equivalence test was found in the inspected test tree; tests were not executed.
+
+**Disposition:** OPEN instrumentation question. Establish whether the manifest is intended to represent pre- or post-transform assembly; if the final model input is the audit target, capture after every text mutation or record separate explicitly labelled snapshots. No source change; Phase 0/Gate 0 unchanged.
