@@ -2551,3 +2551,24 @@ This is a **design-to-adapter input-contract gap**, not a demonstrated host beha
 The missing contract is the authoritative source of per-turn raw salience. Do not invent a metric, infer faculty strength from text length, change salience weights, alter exemptions, or arm either flag. First locate the reviewed W3 input decision and establish whether the intended value is static priority or dynamic relevance/activation. If static is intended, revise the capability description—not runtime—to say the mechanism carries a fixed priority vector. If dynamic is intended, the input producer must be separately specified and validated before wiring.
 
 **Boundary:** source/documentation only; no runtime, tests, flags, database, map, prompt, host state or action authority changed. Phase 0 / Gate 0 remains in force.
+
+---
+
+## 82. Typed ThoughtPacket and commitment records are not Sentence Code (29 November 2026)
+
+**Source snapshot:** NEX `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.  
+**Research artifact:** `research/NEX_THOUGHT_PACKET_AND_COMMITMENT_NEAR_MATCHES_2026-11-29.md`.
+
+### ThoughtPacket: belief-substrate ingress, not an operation request
+
+The `ThoughtPacket` dataclass has content, source_node, confidence, optional branch_id and metadata. Its actual producers wrap generated or internally retrieved candidates from Fountain, Stage-2 crystallization, Stage-3 Synergizer and CounterfactualNode. `CoherenceGate.check()` decides whether that thought proceeds to belief-substrate insertion, holding or reshape processing. Its ACCEPT is a substrate-admission result, not capability validation or action approval.
+
+A crucial boundary: `CoherenceGate.check()` catches evaluation exceptions and returns ACCEPT with reason `gate_error_fallback`. That availability choice may fit thought admission, but must never be repurposed as an execution-approval boundary. ThoughtPacket contains no opcode, typed arguments, target capability, preconditions, side-effect class, approval receipt or execution/verification contract.
+
+### Commitment parser: NEX's own obligation ledger, not user intent
+
+`stage_world.commitments.parse()` recognises a narrow set of first-person NEX-authored “I will … by <explicit time>” statements and produces commitment/intention records with obligation, discharge type, deadline, counterparty and hedge status. `scan()` reads Fountain thoughts and chat rows, but only parses `role == "nex"`. An admin user's message may release an existing commitment; it is not parsed into a new machine operation. The Expectations reconciler later reads stored rows; it does not compile the user's current sentence.
+
+The module exposes `enabled()` for `NEX5_COMMITMENTS=1`, but `scan()` does not invoke that helper. The inspected production entrypoints `run.py`, `gui/server.py`, `world_loop.py` and `expectations.py` contain no caller that runs `commitments.scan()`; the reconciler consumes rows already present. Tests call `scan()` directly on temporary stores. This is an unconnected lifecycle/guard-contract caveat, not evidence of a current live effect.
+
+**Locator consequence:** ThoughtPacket is internal thought ingress; commitments are NEX-authored obligation accounting. Neither is the user-confirmed Sentence Code or a typed machine operation. Do not reuse CoherenceGate ACCEPT as action approval. Canonical Sentence Code remains NOT LOCATED. No runtime, schema, tests, flags, database, action authority or host state changed; Phase 0 / Gate 0 remains.
