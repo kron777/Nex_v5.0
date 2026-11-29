@@ -87,6 +87,27 @@ class TestIdentityBlock(unittest.TestCase):
             self.assertEqual(len(set(lines)), 3)      # the floor is never repeated
             self.assertTrue(set(lines) <= set(_CLAIMS))
 
+    def test_paused_tier8_retired_identity_claims_remain_in_floor_and_extras(self):
+        self._seed_claims(affinity=0.9)
+        self.writers["beliefs"].write(
+            "UPDATE beliefs SET paused=1, tier=8, erosion_stage='retired' "
+            "WHERE source='identity'",
+            (),
+        )
+        time.sleep(0.2)
+        os.environ["NEX5_IDENTITY_BLOCK"] = "1"
+
+        prompt, manifest = self.gen._build_prompt({}, 10, {})
+        lines = self._block_lines(prompt)
+
+        # The Identity Block's standing-claim and affinity-extra queries
+        # currently do not apply the ordinary paused/tier/retired filters.
+        self.assertEqual(len(lines), 3)
+        self.assertTrue(set(lines) <= set(_CLAIMS))
+        self.assertEqual(
+            len([m for m in manifest if m[1] == identity_block.SLOT]), 3
+        )
+
     def test_falls_back_to_self_location_when_no_authored_claims(self):
         os.environ["NEX5_IDENTITY_BLOCK"] = "1"
         self._insert("I am inside. I have a vantage point.", "self_location")
