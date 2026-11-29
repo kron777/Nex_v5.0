@@ -83,3 +83,12 @@ The producer preserves a richer evidence identity than the weighting consumer ca
 - `fountain_crystallizations` links `fountain_event_id` to `belief_id` and records `ts`/`content`; its current schema has no `surprise_event_id` or `prediction_id` field.
 
 **Disposition:** the explicit prediction/surprise identity is not carried through this inspected confidence-weighting edge into the new belief/crystallization record. A temporal reconstruction may be possible from timestamps and the 60-second window, but it is not a stable event-to-belief join, and same-tick timestamp ties further weaken that reconstruction. This is a source-confirmed lineage gap, not evidence of an incorrect confidence value or a live behavioural defect. The current task does not select a repair, add columns, or create another store. Before proposing any lineage extension, inspect whether the existing Fountain event/influence-trace substrate can carry a causal reference under the approved contract.
+
+## Continuous surprise score versus binary eligibility flags
+
+The producer writes a continuous distance score and derives two binary classifications: `surprise_flag = 1` above 0.5 and `big_surprise = 1` above 0.8 (`PredictiveSubstrate._verify()`). The consumers use those fields differently:
+
+- `AffectState` only applies surprise-related arousal from rows where `surprise_flag = 1` (characterized by `tests/test_surprise_signal_contract_characterization.py`).
+- `confidence_for_fire()` does not filter on `surprise_flag`; it applies the linear score formula to the latest event. In the producer-consistent moderate test, score 0.3 / both flags 0 still lifts confidence from 0.70 to 0.766 while arousal remains unchanged. Score 0.9 / both flags 1 lifts confidence to 0.898 and arousal as well.
+
+The module description says high-surprise events deposit heavier beliefs and routine confirmation stays at the 0.70 baseline. The code clearly establishes a continuous effect for any positive recent score, including below the binary surprise threshold; whether score 0.3 represents a routine confirmation that should remain at baseline, or a meaningful graded prediction error that should still contribute, is UNKNOWN. No score floor, flag filter, or policy adjustment is selected here.
