@@ -11,6 +11,7 @@ This is a portable operating reference for any AI or human assisting with NEX re
 
 Active repository: https://github.com/kron777/Nex_v5.0
 Current orientation/evidence index: INDEX.md
+Current CI/mirror checkpoint: Supplement 94 and INDEX.md §171 (30 November 2026, 06:59 SAST / 04:59 UTC); Supplement 95/§172 record later test additions and new-head CI; Supplement 96/§173 record the independently reproduced Fountain telemetry observer. Earlier pending-status notes retain their historical snapshot meaning.
 Treat INDEX.md as an evidence index and orientation document, not as the authority that creates requirements.
 
 Governance hierarchy:
@@ -4114,3 +4115,39 @@ PR #511 now captures the full Fountain TraceContext with the default-off overlay
 #### Supplement 93 wording correction — current PR #511 includes trace capture
 
 The earlier note that PR #511 did not test InfluenceRecord ancestry is superseded. The current test enables the overlay during full Fountain generation and captures the TraceContext. It confirms prompt-ready digest/length, absence of raw selected title, and no writer-delta for the separate WorldBridge log write. It characterizes this missing writer edge without claiming all trace parent relations are absent or altering the trace/runtime schema. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending.
+
+
+# Supplement 94 — Current CI results and the exact Claude mirror (30 November 2026)
+
+The 06:59 SAST (UTC+02; 04:59 UTC) checkpoint in INDEX §171 supersedes the pending CI status recorded for #509 and #511 and retains #510's completed result. All four inspected PRs, including documentation PR #506, remained draft/unmerged. Their workflows succeeded, but checkout logs show synthetic PR merges rather than bare branch heads; INDEX §171 records the full head, base and tested-merge identities. Later test additions are recorded separately in Supplement 95.
+
+PR #511 head `c705ff79b61892326f886b489eee0797de9b2bf2`, workflow `46353782155`, tested merge `39ed2645a336adf66c6f0db38305a6f5a5d72f13` against main `b0b1171dce7757daa20ce1f417de2530b789b6cc`: 3,081 passed, 7 skipped, 5 xfailed, 86 subtests. Sandbox, baseline and mind-map checks succeeded; existing doctrine/P13 warnings remain. The corrected test retains structural absence checks for `id` and `sense_event_id`; the numeric substring check was removed. Trace coverage asserts prompt SHA-256 metadata/raw-title absence and no WorldBridge writer-delta event, not prompt length or universal trace absence. No production attribution fix, approved correlation contract or live-host observation follows from this result.
+
+For current lookup, #509 head `09e9462f` passed workflow `46326243008` (3,085 passed); #510 head `b097915f` passed `46323124617` (3,087 passed); #506 head `2a545574` passed `46333008923` (3,079 passed). The #506 result covers its listed pre-refresh tree only. Use the exact identities in INDEX §171 before carrying a CI claim into another branch or later edit.
+
+The byte-for-byte INDEX mirror is `NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt`, not this companion manual. Both mirror and INDEX resolved to Git blob `33bf8ad7443eac4cba6557be6e040931a0aec9b2` at #506 head `2a545574c96b57a4548c247e1b7fd1886655d188`. Maintain whole-file equality on refresh. No runtime/governance change; Phase 0 / Gate 0 remains pending founder review.
+
+
+# Supplement 95 — Parallel verification of rejection and later-reader boundaries (30 November 2026)
+
+This follows the 06:59 SAST (04:59 UTC) checkpoint in Supplement 94. #510 test head `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b` expands the reply-fidelity module from eight to ten passing local cases. When a provenance retry has an equal or worse score, the original correct reply remains returned/stored, its hashes remain consistent and the sanitizer stays parented to the accepted original. Relaxing the strict comparator is detected by the equality case; assigning rejected-candidate lineage is detected by both cases. This closes a coverage gap in already-correct behavior, not a production verifier or reply-policy fix.
+
+#509 published test head: `0d7640f7aff7dceeddd98f2ab30c22afb29f7ddf`. `tests/test_chat_antirepeat_concurrency_characterization.py` adds two event-controlled same/different-session cases; the four-module focused run passes 12/12 locally, up from ten. The real in-process admin route uses temporary SQLite and deterministic model replies, with chat memory enabled and provenance/trace disabled. A's initial model prompt excludes B. B then persists a reply before A's model returns. A's later same-session anti-repeat read sees that reply and causes an extra model call and changed returned response; a different session does not. B's stored row is asserted, but A's final persisted row is not. A diagnostic in-memory reader cutoff changes the same-session result while the control passes (expected mutation result: 1 failed, 1 passed). Independent cross-review found no blocker. No production source or concurrent-turn contract changed.
+
+Completed full-CI receipts, separate from the ten-case/twelve-case local runs:
+
+- #510 workflow `46356808090` / job `141642701458`: 3,089 passed, 7 skipped, 5 xfailed, 86 subtests; tested merge `2b80d9165df3db398eeed4e37094fe48fdbd383c` of `45ecc9a3` into main `b0b1171d`.
+- #509 workflow `46357074801` / job `141643548702`: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; tested merge `96c50c05ca07d4369e32297b5b0e67c10a18b627` of `0d7640f7` into main `b0b1171d`.
+
+Both sandbox probes and baselines passed with zero intentional deselections. Mind-map verification succeeded with 30 nodes, 0 unverified, 12 dark and 2 blocked; existing doctrine/P13 warnings remain. The older successful runs in Supplement 94 remain bounded to their older heads. Existing PRs remain draft/unmerged. The practical lesson is to trace later readers as well as initial prompt assembly: independent source review, deterministic controls, targeted mutations and cross-review led to exact-ref CI, including the actual synthetic merge checkout. This is validated process learning, not new governance or Gate 0 advancement. Full evidence and limits: INDEX §172.
+
+
+# Supplement 96 — Fountain corroboration telemetry and retained observer (30 November 2026)
+
+Thraine's Fountain attribution evidence was independently reviewed and reproduced; source page: https://chatgpt.com/space/page_6e52bd25d484819199952e75b59d461c. The retained byte-identical observer is `tests/experiments/fountain_attribution_probe_2026_11_30.py`, SHA-256 `12e915ac80a3c38c9d0227ce5fed0d273fd4a78c8d38e5425a1543e015fe0db4`. Invoke its `isolated` and `full` modes by absolute script path from detached #511 checkout `c705ff79b61892326f886b489eee0797de9b2bf2`, using the pinned source/test fixtures and prepared isolated test environment. INDEX §173 provides the exact command pattern. The generator blob matches main `b0b1171d`: `26061914b1dd80858c3568217cd1ef0c49ce2c51`.
+
+The isolated cases reproduce counts 1,2,1,1,1,1: primary only; recent matching non-injected different stream/fire; stale match; unrelated text; duplicate stream; non-injected matching row alone. The paired full fixture adds a recent matching different-stream row with injected=0/fire999 and raises corroboration 1→2. The primary marker reaches the model prompt; the nearby marker appears in no model message. Equal stored output is imposed by the transport stub, not causal evidence about a real model.
+
+Source behavior is a `now-600..now+1` timestamp window plus lexical matching and distinct stream counting, with no injected/fire filter. It is explicitly observational; a repository Python search found schema/initialization/write sites but no shadow-table read consumer. This bounds the interpretation of the telemetry without selecting a runtime fix or redefining attribution.
+
+Independent reproduction passed the baseline #511 fixture (one test), all six isolated cases and both full paired cases, with zero network attempts/live-data violations recorded. Environment versions differed from Thraine's; no identical-environment claim is made. The retained artifact's test-owned location passed the existing one-pen compliance check (one test); the architecture guard is unchanged. No new full CI for this script/docs refresh and no runtime source, specification, governance or Gate 0 change. This observer is reusable evidence, not a new runtime mechanism.
