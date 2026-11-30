@@ -1154,3 +1154,14 @@ Located = opcode taxonomy/output classifier. NOT LOCATED = owner-authoritative i
 Research note: `research/NEX_COMMITMENT_SUBOPCODE_VS_LEDGER_2026-11-30.md`; manual Supplement 92.
 
 Historical `COMMITMENT_SINGULAR` has two cases only: one “I will adhere” reply to a user imperative and one present-habitual “actions I take” description; archive calls evidence insufficient. Current commitments.py parses NEX-authored utterances, requires an explicit deadline for `kind=commitment`, otherwise records intention; checkable discharge is thought or NEX speech. User rows are not parsed as commitments, except a narrow release of an existing NEX commitment. No ToolCaller operation or execution is produced. B7-27 has no deadline; current parse would yield intention (source-derived, not replayed). Do not turn ledger or ACTION label into a command router. No runtime change; Gate 0 pending.
+
+
+## 30 November — §170 opcode runtime-consumer crosswalk
+
+Research note: `research/NEX_OPCODE_RUNTIME_CONSUMER_CROSSWALK_2026-11-30.md`; manual Supplement 93.
+
+Five archived opcodes have partial current analogues but no shared dispatcher. OBSERVE is source-reachable: run.py constructs WorldBridgeSelector → FountainGenerator._build_prompt() calls select_and_log(mark_injected=True) → selected sense text enters the prompt. The selector docstring/run.py comment still say Phase A log-only, which is stale. Live call omits fountain_event_id; world_bridge_log may show injected=1 with NULL fire ID. PR #511 test-only draft drives real selector + Fountain prompt and pins the current null attribution behavior; exact-head CI 46331233517 was pending. No fix/correlation contract.
+
+INTROSPECT analogue: Membrane QueryRouter→SelfModel on inbound self-inquiry. HOLD_CONTRADICTION analogue: Harmonizer belief-pair topic/polarity reconciliation. UNRESOLVE adjacent analogue: ProblemMemory open questions + ThrowNet repeated gap/reject recovery. SIMILE/TRANSLATE remains generative output metaphor; no typed translator found. These are distinct contracts, not one opcode interpreter. Archived precursor statistics do not imply current sequence dispatch; no live path calls the post-hoc decryption classifier to route operations.
+
+No runtime/prompt/schema/flag/threshold/authority/host/frozen-spec/roadmap/backlog change; Gate 0 remains pending.
