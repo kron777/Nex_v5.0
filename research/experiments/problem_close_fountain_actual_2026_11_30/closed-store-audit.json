@@ -1,0 +1,1016 @@
+{
+  "audit_helper_sha256": "bee02c6ea7734f86e1a67e77b4f8cc0747f2bff307a6dd19e404fcc39d7d046c",
+  "runs": {
+    "author": {
+      "raw_receipt_sha256": "db26751d05414f5137f10b3391ed7452444dc36bf34f761c0da54dc67c66ae44",
+      "database_count": 6,
+      "all_complete_logical_tables_match": true,
+      "schema_comparison_requested": true,
+      "schema_matches": true,
+      "main_database_bytes_unchanged": true,
+      "files_before": {
+        "beliefs.db": {
+          "exists": true,
+          "bytes": 503808,
+          "sha256": "7bb45028fefcadbaf9a5b7c8251d7fdfb6986c2623a52aeb16554f90f3d130eb"
+        },
+        "beliefs.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "beliefs.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "sense.db": {
+          "exists": true,
+          "bytes": 20480,
+          "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+        },
+        "sense.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sense.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "dynamic.db": {
+          "exists": true,
+          "bytes": 401408,
+          "sha256": "26ee3525084dc7124ddc31435c461d9d289098576d4d5ee05df391b8d5d7e7ee"
+        },
+        "dynamic.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamic.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "intel.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+        },
+        "intel.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "intel.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "conversations.db": {
+          "exists": true,
+          "bytes": 282624,
+          "sha256": "f3c5bb60b4127ac69776aa5f0411feeeb35947d6da1c7f5d01152338727661fc"
+        },
+        "conversations.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conversations.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "probes.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+        },
+        "probes.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probes.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        }
+      },
+      "files_after": {
+        "beliefs.db": {
+          "exists": true,
+          "bytes": 503808,
+          "sha256": "7bb45028fefcadbaf9a5b7c8251d7fdfb6986c2623a52aeb16554f90f3d130eb"
+        },
+        "beliefs.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "beliefs.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "sense.db": {
+          "exists": true,
+          "bytes": 20480,
+          "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+        },
+        "sense.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sense.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "dynamic.db": {
+          "exists": true,
+          "bytes": 401408,
+          "sha256": "26ee3525084dc7124ddc31435c461d9d289098576d4d5ee05df391b8d5d7e7ee"
+        },
+        "dynamic.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamic.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "intel.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+        },
+        "intel.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "intel.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "conversations.db": {
+          "exists": true,
+          "bytes": 282624,
+          "sha256": "f3c5bb60b4127ac69776aa5f0411feeeb35947d6da1c7f5d01152338727661fc"
+        },
+        "conversations.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conversations.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "probes.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+        },
+        "probes.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probes.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        }
+      },
+      "table_row_counts": {
+        "beliefs": {
+          "arc_closers": 0,
+          "arc_members": 0,
+          "arcs": 0,
+          "auto_probe_log": 0,
+          "belief_activation": 5,
+          "belief_blacklist": 20,
+          "belief_boost": 0,
+          "belief_edges": 0,
+          "belief_lineage": 0,
+          "beliefs": 76,
+          "collision_grades": 0,
+          "config": 0,
+          "consolidations": 0,
+          "dormant_beliefs": 0,
+          "fountain_crystallizations": 0,
+          "gate_decisions": 0,
+          "grade_mismatches": 0,
+          "grader_versions": 0,
+          "groove_alerts": 0,
+          "held_resolutions": 0,
+          "held_thoughts": 0,
+          "intake_resonance_log": 0,
+          "koan_reads": 0,
+          "novel_association_log": 0,
+          "pattern_template_scores": 0,
+          "patterns": 0,
+          "residue": 0,
+          "signal_cooldown": 0,
+          "signals": 0,
+          "speech_queue": 0,
+          "sqlite_sequence": 3,
+          "synergizer_log": 0,
+          "throw_net_sessions": 0,
+          "throw_net_triggers": 0,
+          "throw_net_x_vars": 0,
+          "undo_events": 0,
+          "undo_log_meta": 1,
+          "world_bridge_log": 3
+        },
+        "sense": {
+          "sense_events": 0,
+          "sqlite_sequence": 0
+        },
+        "dynamic": {
+          "accumulator": 0,
+          "bonsai_branches": 0,
+          "coincidence_context": 0,
+          "crystallization_events": 0,
+          "crystallization_rejects": 0,
+          "current_focus": 0,
+          "daemon_kv": 0,
+          "daily_activities": 0,
+          "drive_proposals": 0,
+          "dynamic_cursor": 1,
+          "emphasis_log": 0,
+          "episodes": 0,
+          "fountain_events": 0,
+          "fountain_prompt_blocks": 0,
+          "fountain_retrieval_log": 0,
+          "ghost_flags": 0,
+          "harmonizer_events": 0,
+          "held_tensions": 0,
+          "hypotheses": 0,
+          "pattern_log": 0,
+          "persona_rejects": 0,
+          "pipeline_events": 0,
+          "predictions": 0,
+          "self_mind_snapshots": 0,
+          "self_state": 1,
+          "self_state_history": 6,
+          "shadow_budget_spend": 0,
+          "social_presence_snapshots": 0,
+          "source_kind_audit_log": 0,
+          "sqlite_sequence": 1,
+          "stillness_log": 0,
+          "substrate_fires": 0,
+          "substrate_snapshots": 0,
+          "surprise_events": 0,
+          "tier_snapshots": 0,
+          "topic_gate_shadow_log": 0,
+          "tree_snapshots": 0,
+          "witness_log": 0,
+          "word_contexts": 0,
+          "word_tags": 0
+        },
+        "intel": {
+          "analysis_snapshots": 0,
+          "market_data": 0,
+          "news_events": 0,
+          "sqlite_sequence": 0
+        },
+        "conversations": {
+          "affect_history": 0,
+          "affect_nudges": 0,
+          "affect_state": 0,
+          "apatrapya_ratings": 0,
+          "drive_activations": 0,
+          "drive_emergence_log": 0,
+          "drives": 0,
+          "drives_competing": 0,
+          "drives_competing_log": 0,
+          "event_valence": 0,
+          "expectation_canary_log": 0,
+          "expectation_learning_log": 0,
+          "expectations": 0,
+          "genius_tags": 0,
+          "genius_training": 0,
+          "goals": 0,
+          "learning_cap_hits": 0,
+          "learning_guard_ticks": 0,
+          "learning_subtractions": 0,
+          "messages": 0,
+          "meta_cognition_events": 0,
+          "metacog_summaries": 0,
+          "mood_nudge_applied": 0,
+          "narrative_log": 4,
+          "open_problems": 3,
+          "provenance_snapshots": 0,
+          "review_queue": 0,
+          "self_present": 0,
+          "sessions": 0,
+          "sqlite_sequence": 2,
+          "stillness_log": 0,
+          "substrate_coherence": 0,
+          "voice_profile": 0
+        },
+        "probes": {
+          "probe_context": 0,
+          "probe_tags": 0,
+          "probes": 0,
+          "sqlite_sequence": 0
+        }
+      },
+      "logical_store_sha256": "2cd172cefcb9861a2b611ee9434a265efc6eebceb175dff10b553dbcb07e6176",
+      "schema_sha256": "670253822c39ba063ad21f2c5af28a04e3f73a6bcd8a9d2498696b01f1863143",
+      "original_reader_source_pins": {
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+        "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+        "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+        "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+        "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+      },
+      "scope": "Original canonical read-only connections over retained closed stores; no new experimental observation, producer or prompt build."
+    },
+    "independent": {
+      "raw_receipt_sha256": "dee8eb6ff7ae95957ecea40184e6e23bd4f2397c2630099590837a999fa6676f",
+      "database_count": 6,
+      "all_complete_logical_tables_match": true,
+      "schema_comparison_requested": true,
+      "schema_matches": true,
+      "main_database_bytes_unchanged": true,
+      "files_before": {
+        "beliefs.db": {
+          "exists": true,
+          "bytes": 503808,
+          "sha256": "4cc77cb9adc3a2de6475f2d5423a1715b4d5f719e80a61445ebbb9c44715ed8f"
+        },
+        "beliefs.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "beliefs.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "sense.db": {
+          "exists": true,
+          "bytes": 20480,
+          "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+        },
+        "sense.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sense.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "dynamic.db": {
+          "exists": true,
+          "bytes": 401408,
+          "sha256": "cbc39d7986b9c39b291f35c5f54278c38a13a56f8c130076bc890294a2ebb31e"
+        },
+        "dynamic.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamic.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "intel.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+        },
+        "intel.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "intel.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "conversations.db": {
+          "exists": true,
+          "bytes": 282624,
+          "sha256": "8dea816656755fe96a021e78f0b271cf1781a39eb31de014634ff2020a7f126a"
+        },
+        "conversations.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conversations.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "probes.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+        },
+        "probes.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probes.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        }
+      },
+      "files_after": {
+        "beliefs.db": {
+          "exists": true,
+          "bytes": 503808,
+          "sha256": "4cc77cb9adc3a2de6475f2d5423a1715b4d5f719e80a61445ebbb9c44715ed8f"
+        },
+        "beliefs.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "beliefs.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "sense.db": {
+          "exists": true,
+          "bytes": 20480,
+          "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+        },
+        "sense.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sense.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "dynamic.db": {
+          "exists": true,
+          "bytes": 401408,
+          "sha256": "cbc39d7986b9c39b291f35c5f54278c38a13a56f8c130076bc890294a2ebb31e"
+        },
+        "dynamic.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamic.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "intel.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+        },
+        "intel.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "intel.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "conversations.db": {
+          "exists": true,
+          "bytes": 282624,
+          "sha256": "8dea816656755fe96a021e78f0b271cf1781a39eb31de014634ff2020a7f126a"
+        },
+        "conversations.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conversations.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "probes.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+        },
+        "probes.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probes.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        }
+      },
+      "table_row_counts": {
+        "beliefs": {
+          "arc_closers": 0,
+          "arc_members": 0,
+          "arcs": 0,
+          "auto_probe_log": 0,
+          "belief_activation": 6,
+          "belief_blacklist": 20,
+          "belief_boost": 0,
+          "belief_edges": 0,
+          "belief_lineage": 0,
+          "beliefs": 76,
+          "collision_grades": 0,
+          "config": 0,
+          "consolidations": 0,
+          "dormant_beliefs": 0,
+          "fountain_crystallizations": 0,
+          "gate_decisions": 0,
+          "grade_mismatches": 0,
+          "grader_versions": 0,
+          "groove_alerts": 0,
+          "held_resolutions": 0,
+          "held_thoughts": 0,
+          "intake_resonance_log": 0,
+          "koan_reads": 0,
+          "novel_association_log": 0,
+          "pattern_template_scores": 0,
+          "patterns": 0,
+          "residue": 0,
+          "signal_cooldown": 0,
+          "signals": 0,
+          "speech_queue": 0,
+          "sqlite_sequence": 3,
+          "synergizer_log": 0,
+          "throw_net_sessions": 0,
+          "throw_net_triggers": 0,
+          "throw_net_x_vars": 0,
+          "undo_events": 0,
+          "undo_log_meta": 1,
+          "world_bridge_log": 3
+        },
+        "sense": {
+          "sense_events": 0,
+          "sqlite_sequence": 0
+        },
+        "dynamic": {
+          "accumulator": 0,
+          "bonsai_branches": 0,
+          "coincidence_context": 0,
+          "crystallization_events": 0,
+          "crystallization_rejects": 0,
+          "current_focus": 0,
+          "daemon_kv": 0,
+          "daily_activities": 0,
+          "drive_proposals": 0,
+          "dynamic_cursor": 1,
+          "emphasis_log": 0,
+          "episodes": 0,
+          "fountain_events": 0,
+          "fountain_prompt_blocks": 0,
+          "fountain_retrieval_log": 0,
+          "ghost_flags": 0,
+          "harmonizer_events": 0,
+          "held_tensions": 0,
+          "hypotheses": 0,
+          "pattern_log": 0,
+          "persona_rejects": 0,
+          "pipeline_events": 0,
+          "predictions": 0,
+          "self_mind_snapshots": 0,
+          "self_state": 1,
+          "self_state_history": 6,
+          "shadow_budget_spend": 0,
+          "social_presence_snapshots": 0,
+          "source_kind_audit_log": 0,
+          "sqlite_sequence": 1,
+          "stillness_log": 0,
+          "substrate_fires": 0,
+          "substrate_snapshots": 0,
+          "surprise_events": 0,
+          "tier_snapshots": 0,
+          "topic_gate_shadow_log": 0,
+          "tree_snapshots": 0,
+          "witness_log": 0,
+          "word_contexts": 0,
+          "word_tags": 0
+        },
+        "intel": {
+          "analysis_snapshots": 0,
+          "market_data": 0,
+          "news_events": 0,
+          "sqlite_sequence": 0
+        },
+        "conversations": {
+          "affect_history": 0,
+          "affect_nudges": 0,
+          "affect_state": 0,
+          "apatrapya_ratings": 0,
+          "drive_activations": 0,
+          "drive_emergence_log": 0,
+          "drives": 0,
+          "drives_competing": 0,
+          "drives_competing_log": 0,
+          "event_valence": 0,
+          "expectation_canary_log": 0,
+          "expectation_learning_log": 0,
+          "expectations": 0,
+          "genius_tags": 0,
+          "genius_training": 0,
+          "goals": 0,
+          "learning_cap_hits": 0,
+          "learning_guard_ticks": 0,
+          "learning_subtractions": 0,
+          "messages": 0,
+          "meta_cognition_events": 0,
+          "metacog_summaries": 0,
+          "mood_nudge_applied": 0,
+          "narrative_log": 4,
+          "open_problems": 3,
+          "provenance_snapshots": 0,
+          "review_queue": 0,
+          "self_present": 0,
+          "sessions": 0,
+          "sqlite_sequence": 2,
+          "stillness_log": 0,
+          "substrate_coherence": 0,
+          "voice_profile": 0
+        },
+        "probes": {
+          "probe_context": 0,
+          "probe_tags": 0,
+          "probes": 0,
+          "sqlite_sequence": 0
+        }
+      },
+      "logical_store_sha256": "27228dec0d2e7d422d346c1bd1d22fb66f6462551b7c464fc29eafd314bad6b3",
+      "schema_sha256": "670253822c39ba063ad21f2c5af28a04e3f73a6bcd8a9d2498696b01f1863143",
+      "original_reader_source_pins": {
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+        "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+        "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+        "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+        "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+      },
+      "scope": "Original canonical read-only connections over retained closed stores; no new experimental observation, producer or prompt build."
+    },
+    "root": {
+      "raw_receipt_sha256": "3897132cb996cf8e6cc8cf04444ed3681156ef68eeebc91b405403d4349194d3",
+      "database_count": 6,
+      "all_complete_logical_tables_match": true,
+      "schema_comparison_requested": true,
+      "schema_matches": true,
+      "main_database_bytes_unchanged": true,
+      "files_before": {
+        "beliefs.db": {
+          "exists": true,
+          "bytes": 503808,
+          "sha256": "c24ddb42ec615c2dd0631d1c16aea64ed63d4e4f3a5f805a354d28b16353bac7"
+        },
+        "beliefs.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "beliefs.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "sense.db": {
+          "exists": true,
+          "bytes": 20480,
+          "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+        },
+        "sense.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sense.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "dynamic.db": {
+          "exists": true,
+          "bytes": 401408,
+          "sha256": "9bc97d41c05899788bdd10cab8cff0b2a57259996d89b6bc8f626e3b6837efdb"
+        },
+        "dynamic.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamic.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "intel.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+        },
+        "intel.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "intel.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "conversations.db": {
+          "exists": true,
+          "bytes": 282624,
+          "sha256": "82a74577861f8858548ced9377cbc97d30917db6fa3cc25f7887d58df44d813b"
+        },
+        "conversations.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conversations.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "probes.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+        },
+        "probes.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probes.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        }
+      },
+      "files_after": {
+        "beliefs.db": {
+          "exists": true,
+          "bytes": 503808,
+          "sha256": "c24ddb42ec615c2dd0631d1c16aea64ed63d4e4f3a5f805a354d28b16353bac7"
+        },
+        "beliefs.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "beliefs.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "sense.db": {
+          "exists": true,
+          "bytes": 20480,
+          "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+        },
+        "sense.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sense.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "dynamic.db": {
+          "exists": true,
+          "bytes": 401408,
+          "sha256": "9bc97d41c05899788bdd10cab8cff0b2a57259996d89b6bc8f626e3b6837efdb"
+        },
+        "dynamic.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dynamic.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "intel.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+        },
+        "intel.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "intel.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "conversations.db": {
+          "exists": true,
+          "bytes": 282624,
+          "sha256": "82a74577861f8858548ced9377cbc97d30917db6fa3cc25f7887d58df44d813b"
+        },
+        "conversations.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conversations.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        },
+        "probes.db": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+        },
+        "probes.db-wal": {
+          "exists": true,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "probes.db-shm": {
+          "exists": true,
+          "bytes": 32768,
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+        }
+      },
+      "table_row_counts": {
+        "beliefs": {
+          "arc_closers": 0,
+          "arc_members": 0,
+          "arcs": 0,
+          "auto_probe_log": 0,
+          "belief_activation": 6,
+          "belief_blacklist": 20,
+          "belief_boost": 0,
+          "belief_edges": 0,
+          "belief_lineage": 0,
+          "beliefs": 76,
+          "collision_grades": 0,
+          "config": 0,
+          "consolidations": 0,
+          "dormant_beliefs": 0,
+          "fountain_crystallizations": 0,
+          "gate_decisions": 0,
+          "grade_mismatches": 0,
+          "grader_versions": 0,
+          "groove_alerts": 0,
+          "held_resolutions": 0,
+          "held_thoughts": 0,
+          "intake_resonance_log": 0,
+          "koan_reads": 0,
+          "novel_association_log": 0,
+          "pattern_template_scores": 0,
+          "patterns": 0,
+          "residue": 0,
+          "signal_cooldown": 0,
+          "signals": 0,
+          "speech_queue": 0,
+          "sqlite_sequence": 3,
+          "synergizer_log": 0,
+          "throw_net_sessions": 0,
+          "throw_net_triggers": 0,
+          "throw_net_x_vars": 0,
+          "undo_events": 0,
+          "undo_log_meta": 1,
+          "world_bridge_log": 3
+        },
+        "sense": {
+          "sense_events": 0,
+          "sqlite_sequence": 0
+        },
+        "dynamic": {
+          "accumulator": 0,
+          "bonsai_branches": 0,
+          "coincidence_context": 0,
+          "crystallization_events": 0,
+          "crystallization_rejects": 0,
+          "current_focus": 0,
+          "daemon_kv": 0,
+          "daily_activities": 0,
+          "drive_proposals": 0,
+          "dynamic_cursor": 1,
+          "emphasis_log": 0,
+          "episodes": 0,
+          "fountain_events": 0,
+          "fountain_prompt_blocks": 0,
+          "fountain_retrieval_log": 0,
+          "ghost_flags": 0,
+          "harmonizer_events": 0,
+          "held_tensions": 0,
+          "hypotheses": 0,
+          "pattern_log": 0,
+          "persona_rejects": 0,
+          "pipeline_events": 0,
+          "predictions": 0,
+          "self_mind_snapshots": 0,
+          "self_state": 1,
+          "self_state_history": 6,
+          "shadow_budget_spend": 0,
+          "social_presence_snapshots": 0,
+          "source_kind_audit_log": 0,
+          "sqlite_sequence": 1,
+          "stillness_log": 0,
+          "substrate_fires": 0,
+          "substrate_snapshots": 0,
+          "surprise_events": 0,
+          "tier_snapshots": 0,
+          "topic_gate_shadow_log": 0,
+          "tree_snapshots": 0,
+          "witness_log": 0,
+          "word_contexts": 0,
+          "word_tags": 0
+        },
+        "intel": {
+          "analysis_snapshots": 0,
+          "market_data": 0,
+          "news_events": 0,
+          "sqlite_sequence": 0
+        },
+        "conversations": {
+          "affect_history": 0,
+          "affect_nudges": 0,
+          "affect_state": 0,
+          "apatrapya_ratings": 0,
+          "drive_activations": 0,
+          "drive_emergence_log": 0,
+          "drives": 0,
+          "drives_competing": 0,
+          "drives_competing_log": 0,
+          "event_valence": 0,
+          "expectation_canary_log": 0,
+          "expectation_learning_log": 0,
+          "expectations": 0,
+          "genius_tags": 0,
+          "genius_training": 0,
+          "goals": 0,
+          "learning_cap_hits": 0,
+          "learning_guard_ticks": 0,
+          "learning_subtractions": 0,
+          "messages": 0,
+          "meta_cognition_events": 0,
+          "metacog_summaries": 0,
+          "mood_nudge_applied": 0,
+          "narrative_log": 4,
+          "open_problems": 3,
+          "provenance_snapshots": 0,
+          "review_queue": 0,
+          "self_present": 0,
+          "sessions": 0,
+          "sqlite_sequence": 2,
+          "stillness_log": 0,
+          "substrate_coherence": 0,
+          "voice_profile": 0
+        },
+        "probes": {
+          "probe_context": 0,
+          "probe_tags": 0,
+          "probes": 0,
+          "sqlite_sequence": 0
+        }
+      },
+      "logical_store_sha256": "1db2f60628ceae2b18350b883e3b5d6e726f2a84ebf4bf746cb293cf52f70380",
+      "schema_sha256": "670253822c39ba063ad21f2c5af28a04e3f73a6bcd8a9d2498696b01f1863143",
+      "original_reader_source_pins": {
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+        "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+        "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+        "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+        "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+      },
+      "scope": "Original canonical read-only connections over retained closed stores; no new experimental observation, producer or prompt build."
+    }
+  }
+}

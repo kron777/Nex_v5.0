@@ -1,0 +1,38 @@
+{
+  "schema": "nex.phase0.ci-receipt.v1",
+  "head": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4",
+  "run_id": 46457924515,
+  "job_id": 141985889389,
+  "conclusion": "success",
+  "tested_merge": "7b8926e85aed7964009a8a5d50d21beb9b340e60",
+  "base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "counts": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 178.2,
+    "known_intentional_deselections": 0
+  },
+  "sandbox": "passed",
+  "baseline": "passed",
+  "mind_map": {
+    "result": "passed",
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "warnings": "Existing missing doctrine references and past-due P13 notices"
+  },
+  "scope": "Root read completed run/job metadata and log; CI does not collect the standalone source-model archive. Independent review is separately assigned.",
+  "full_log_bytes": 165624,
+  "full_log_sha256": "b838d72675d9e2453d021a6265691367160305c71833520f46c5e2a755ed0a87",
+  "log_excerpt": [
+    "2026-11-30T16:06:12.1868490Z HEAD is now at 7b8926e8 Merge 1e3dd15d24b911c971fc7c1ce3852d20208de1c4 into a5648e35ba71a949259a50a898845f66ec834431",
+    "2026-11-30T16:08:03.2553626Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network",
+    "2026-11-30T16:08:03.3461848Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run.",
+    "2026-11-30T16:11:02.0776650Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 178.20s (0:02:58)",
+    "2026-11-30T16:11:03.2213759Z [baseline] OK — no failures outside the known-intentional set.",
+    "2026-11-30T16:11:04.8150382Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+  ]
+}

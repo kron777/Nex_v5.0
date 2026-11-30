@@ -1,0 +1,34 @@
+class Guard:
+    def check(self, trace=None):
+        # Stillness guard — Row 9 extension. Metacognition writes a stillness_log
+        # row when sustained groove exceeds threshold; we skip crystallization
+        # while any row has expires_at > now (pure substrate read, zero coupling).
+        if self._conversations_reader is not None:
+            try:
+                _now = time.time()
+                _still = self._conversations_reader.read_one(
+                    "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+                    (_now,),
+                )
+                if _still:
+                    if trace is not None:
+                        _stillness_gate_id = trace.gate(
+                            "HOLD", gate="stillness_precondition",
+                            reason_code="active_stillness_window",
+                            parent_ids=[
+                                rid for rid in (
+                                    trace.reference("fountain_output_candidate"),
+                                    trace.reference("fountain_event_delta"),
+                                ) if rid
+                            ],
+                        )
+                        trace.remember("fountain_crystallizer_terminal", _stillness_gate_id)
+                    errors.record(
+                        "Stillness active — skipping fountain crystallization",
+                        source=_LOG_SOURCE,
+                        level="INFO",
+                    )
+                    return None
+            except Exception:
+                pass  # table absent on fresh install; proceed normally
+        return "reached-after-guard"

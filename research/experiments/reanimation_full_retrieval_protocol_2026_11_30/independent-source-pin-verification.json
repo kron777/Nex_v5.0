@@ -1,0 +1,372 @@
+{
+  "reviewer": "/root/two_status_review",
+  "verified_at_utc": "2026-11-30T16:48:12.702288+00:00",
+  "protocol": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md",
+    "bytes": 23967,
+    "sha256": "e40473db7eb4b42ada44976728dd6361a5156d65bcc95b016d2ea5c1b4f78cf9"
+  },
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "published_docs_head": "ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+  "all_named_runtime_test_pins": [
+    {
+      "path": "alpha.py",
+      "bytes": 1037,
+      "git_blob": "f6652674f2bdc75e13f1eff6d1b11d2f0b170876",
+      "sha256": "6c959b36694a3c5e00a62931df7e729a3037e9a25e779df78667a59ef1132eee",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "errors.py",
+      "bytes": 8310,
+      "git_blob": "01a6437bb7d0a0465a40aad1f8426585856683c6",
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "influence_trace.py",
+      "bytes": 17376,
+      "git_blob": "4774d9cc43ef1eb4bf8d07160c89c2aca1fbbd2b",
+      "sha256": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "keystone.py",
+      "bytes": 3489,
+      "git_blob": "b11f239d1f5190629e5318fbda1424ef6ee3dda3",
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "nex_config.py",
+      "bytes": 14432,
+      "git_blob": "04a8e77838b7c14259abfef6f8df5e42597cdaca",
+      "sha256": "60113f2e62d5141c40887d7d03da15df52a78aff2ab3b895e555054a0b30c0ab",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "run.py",
+      "bytes": 47102,
+      "git_blob": "8ebe33c251e874b16107428eb4e92cf6301a4621",
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/__init__.py",
+      "bytes": 853,
+      "git_blob": "2ea69db77901e823e845ea5440e9e824d3627e3a",
+      "sha256": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/db.py",
+      "bytes": 7190,
+      "git_blob": "fa11251590a346c802cfb79659e2eb000b186849",
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/init_db.py",
+      "bytes": 63560,
+      "git_blob": "494d0a86d2fc42053fd3005d6a6b4e19c376d262",
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/reader.py",
+      "bytes": 1939,
+      "git_blob": "71451231fc9070d21a88da38ee76b9a1310f52d9",
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/writer.py",
+      "bytes": 15765,
+      "git_blob": "788e7da09d3790a56317afa1f9a084a0e0d080fc",
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/paths.py",
+      "bytes": 1656,
+      "git_blob": "ee3b010443c9cc4d9788e86c304098ae51075329",
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/source_kind.py",
+      "bytes": 8544,
+      "git_blob": "11b052d529defefecd16caafae5b95a3b251c0f0",
+      "sha256": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/koan_seeds.py",
+      "bytes": 30699,
+      "git_blob": "308f78087c2944365322aafd8cb7bd217d1771b0",
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/blacklist_seeds.py",
+      "bytes": 1555,
+      "git_blob": "fbb2bbc1af1c511d7dd34e066f4e0e4dc6f99fd1",
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/schema/beliefs.sql",
+      "bytes": 14762,
+      "git_blob": "44a3f95dbf4c522d84dd030c9c825afffe760b6b",
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/schema/conversations.sql",
+      "bytes": 2748,
+      "git_blob": "73fb543bdeb014c1816eb5838896282759a6cb63",
+      "sha256": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/schema/dynamic.sql",
+      "bytes": 12436,
+      "git_blob": "1d56e7e98ea882d6ae3a73bdef6108d310973a73",
+      "sha256": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/schema/sense.sql",
+      "bytes": 477,
+      "git_blob": "2951385d4b1d5442805cccb8412827b125e78323",
+      "sha256": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/schema/intel.sql",
+      "bytes": 1023,
+      "git_blob": "88857df999d22c726d6da9110286b4579f3eda66",
+      "sha256": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "substrate/schema/probes.sql",
+      "bytes": 948,
+      "git_blob": "04212ae620c5bd5c3a0d64f81fa79ef72eb2f401",
+      "sha256": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/__init__.py",
+      "bytes": 2074,
+      "git_blob": "661dc737f54c88f763588606867ae1b9cd7e6654",
+      "sha256": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/__init__.py",
+      "bytes": 533,
+      "git_blob": "fc1bd057bf6b74e287cc7819bd8f0fe07db0e33e",
+      "sha256": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/reanimate.py",
+      "bytes": 1274,
+      "git_blob": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/dormancy.py",
+      "bytes": 3074,
+      "git_blob": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/consolidation.py",
+      "bytes": 6043,
+      "git_blob": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e",
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/loop.py",
+      "bytes": 2356,
+      "git_blob": "186a1979283394a53154b609855b80f1fcfe0247",
+      "sha256": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/residue.py",
+      "bytes": 4943,
+      "git_blob": "4a6abc80cbe6177e4069f3d350a987e531332d9f",
+      "sha256": "038a63466c6123bfa456b806351d9d2d9bfeae108604afe535e413fe8612b8a4",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/boost.py",
+      "bytes": 2949,
+      "git_blob": "89dd21275ccb571d7b9cbe1c2f9ca36b5d1d67da",
+      "sha256": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/diversity/embeddings.py",
+      "bytes": 1738,
+      "git_blob": "e9bfae8d2636fed21c4ff21e612477cd888bb3cc",
+      "sha256": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/__init__.py",
+      "bytes": 10390,
+      "git_blob": "64405fab88dd831f735705b388cf85c0bfd1cdee",
+      "sha256": "b86f2944150ea79283de092c8c0ac5a7571d3ea8c53abc498262923d4fa08971",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "bytes": 267416,
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/readiness.py",
+      "bytes": 8943,
+      "git_blob": "9132a0acd139ee817b4166dd51abe9ec8cec4108",
+      "sha256": "f29c020f1c57a7f83a133057266f4afaefca9f48f20609fb75b34bce9efdb433",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/tag_protocol/writer_wrapper.py",
+      "bytes": 6994,
+      "git_blob": "b015c095b04a4a69c1b879f66e0d3e09ec10f145",
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "voice/llm.py",
+      "bytes": 13091,
+      "git_blob": "a41e04db8569393dc2ae2ebe622cf1e67ae3de66",
+      "sha256": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "voice/registers.py",
+      "bytes": 2254,
+      "git_blob": "e9d836ec1854572f6209e0f25435aec6653fe4df",
+      "sha256": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "tests/test_diversity.py",
+      "bytes": 21275,
+      "git_blob": "276312eec7163fcadbe40901fff1f1448994378d",
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "tests/test_retrieval.py",
+      "bytes": 5869,
+      "git_blob": "efd27b50c3cdc5ef64769fefcbb5529cc44ea90e",
+      "sha256": "d15dea4edb14b5e4058ff19f71f75fd0960967e55456183f39a955473d4a0246",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "tests/test_fountain.py",
+      "bytes": 19288,
+      "git_blob": "b2ce8d082552101d155a9810e2c162713a555d7f",
+      "sha256": "caa6e8b48270b876c8aacdc6328f20b8c7bbfddc5c58e24cf0b169012d139f88",
+      "both_pinned_refs_exact": true
+    }
+  ],
+  "additional_read_constructor_dependency_pins": [
+    {
+      "path": "speech/governor.py",
+      "bytes": 3778,
+      "git_blob": "ad80270accb2e5ab8874c6a557b965277289939f",
+      "sha256": "38bfe9a931af63f9a535f9f8719905f2e894b7a9be0ded59b691b47603d82130",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/stage_emphasis/emphasis_engine.py",
+      "bytes": 12243,
+      "git_blob": "21d67aa1b86fe224d30dd17fed64cba987e71a6c",
+      "sha256": "a2f988d825adecd27ef67f1409ae5f4df33f8d8ada65f381fa2bb00aeb92cff9",
+      "both_pinned_refs_exact": true
+    },
+    {
+      "path": "theory_x/stage_emphasis/prediction_tracker.py",
+      "bytes": 4532,
+      "git_blob": "96c74a502616af1ee47d4204612158c8edea545d",
+      "sha256": "e354b2a33fc62c222c7df47fd402103cf3af890f78e53b1ad63d7acda13a4353",
+      "both_pinned_refs_exact": true
+    }
+  ],
+  "committed_doc_pins": [
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "sha256": "aa9a47a100ff04830b30ada276702c8e48b71d91978ce8721e15801ae98a2ce7",
+      "git_blob": "fc78023a487ca3bbcbe09823563506d602109a91",
+      "bytes": 217924
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "sha256": "3727d46166e7230b633052b4342438aaa82a9232346f04dffc062fae6b1d6649",
+      "git_blob": "92b0ffd6d25474deb6f3c37f5df27e194c9edd3c",
+      "bytes": 130046
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "sha256": "6205297344bb1bb42a1ab3adf14c7fca67ccdc68a083b5a2210e40cbf80140f0",
+      "git_blob": "85cf63246d03b73bb00d1aff70e155105820c886",
+      "bytes": 629923
+    },
+    {
+      "path": "NEX_PHASE0_SYSTEM_RESEARCH_2026-11-27.md",
+      "sha256": "45a69c06da69744a2384e625a431d792b91ad512eeef5def89e2088da19e437c",
+      "git_blob": "685796df51e168ef1a2c030affdfa4e6d252f984",
+      "bytes": 25759
+    },
+    {
+      "path": "INDEX.md",
+      "sha256": "6205297344bb1bb42a1ab3adf14c7fca67ccdc68a083b5a2210e40cbf80140f0",
+      "git_blob": "85cf63246d03b73bb00d1aff70e155105820c886",
+      "bytes": 629923
+    },
+    {
+      "path": "research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md",
+      "sha256": "df59d2848382bfa72e398b9ff3089be17686a3aabc8a893bc7659950da3a28d1",
+      "git_blob": "9a2118614804edb03813c03cabc3588da23ccc84",
+      "bytes": 4988
+    }
+  ],
+  "all_four_prior_independent_replay_pins_match": true,
+  "full_read_pr_diff_pins": [
+    {
+      "number": 102,
+      "head_sha": "2186e4f48ec9f0ef5f183fec3f610a74aec1ff2b",
+      "base_sha": "de93134f34adac07a3a41c2a05b33720510a2bfc",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/102",
+      "diff_bytes": 7672,
+      "diff_sha256": "d72c84451fa4f5c11d97f7f1145deadfe3cac3e7d6d8c9c602d8851275ae2abd",
+      "complete_diff_read": true,
+      "proposed_changes_not_applied": true
+    },
+    {
+      "number": 103,
+      "head_sha": "a3ffb808862546fbf88318e1fd91929129fe14f5",
+      "base_sha": "de93134f34adac07a3a41c2a05b33720510a2bfc",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/103",
+      "diff_bytes": 18139,
+      "diff_sha256": "fae59bca92c5fa2de1dcf8218e24c70291caaab4b61a2ce4b88a2ef0b410d0fe",
+      "complete_diff_read": true,
+      "proposed_changes_not_applied": true
+    }
+  ],
+  "authority": "Static read-only source/evidence verification; no runtime import, test, fixture, production function, observer or new model case executed."
+}

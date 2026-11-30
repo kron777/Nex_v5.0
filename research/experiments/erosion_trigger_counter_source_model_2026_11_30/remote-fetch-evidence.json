@@ -1,0 +1,114 @@
+{
+  "repository": "kron777/Nex_v5.0",
+  "head": "ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+  "tree_sha": "c224e6dcdedbc2ef53df284ae822d9d0eccc6efc",
+  "tree_truncated": false,
+  "parents": [
+    "1e3dd15d24b911c971fc7c1ce3852d20208de1c4"
+  ],
+  "changed_files": [
+    {
+      "path": "INDEX.md",
+      "status": "modified",
+      "git_blob": "85cf63246d03b73bb00d1aff70e155105820c886"
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "status": "modified",
+      "git_blob": "85cf63246d03b73bb00d1aff70e155105820c886"
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "status": "modified",
+      "git_blob": "92b0ffd6d25474deb6f3c37f5df27e194c9edd3c"
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "status": "modified",
+      "git_blob": "fc78023a487ca3bbcbe09823563506d602109a91"
+    },
+    {
+      "path": "docs/nex manual.txt",
+      "status": "modified",
+      "git_blob": "291f7543b20eb9bbd32e0d91f78aba524f5d14c9"
+    },
+    {
+      "path": "research/NEX_EROSION_TRIGGER_COUNTER_SOURCE_MODEL_2026-11-30.md",
+      "status": "added",
+      "git_blob": "2e7814893fa1f66597e0f7d0b4ffe7ef177e118f"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30.tar.xz",
+      "status": "added",
+      "git_blob": "7136d67463762ad1ea02970f227add1cc95c2c3b"
+    }
+  ],
+  "archive": {
+    "content": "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\n",
+    "encoding": "base64",
+    "sha": "7136d67463762ad1ea02970f227add1cc95c2c3b",
+    "display_url": "https://github.com/kron777/Nex_v5.0/blob/ae34b1c6508dde5a738240d540c39c9ff6ed6292/research/experiments/erosion_trigger_counter_source_model_2026_11_30.tar.xz",
+    "display_title": "erosion_trigger_counter_source_model_2026_11_30.tar.xz"
+  },
+  "report": {
+    "content": "# G-76 — Provenance erosion: contribution versus trigger\n\n**Date:** 30 November 2026. **Authority:** Phase 0 only, Gate 0 pending. Existing G-76 founder question stays open. No runtime changes.\n\n## Source and existing evidence\n\nRuntime locator #505 `997d8dac1a2272ba2a8219f2a966a1bda84abba8`. Fetched exact full bytes of `theory_x/stage3_world_model/erosion.py` (Git blob 93a80b9105d7510c58f793e40cecbb1364832d5b) and `undo_log.py` (53186fdd3305f79b72c0a65775618964431f96d9). Local copied bytes independently match these Git blob IDs. Erosion lines 46–55 increment use, 57–66 increment reinforcement; both invoke _erosion_check (68–109), whose readiness predicate compares reinforce_count and skips protected/locked rows. Successful advance resets reinforce_count, increments confidence up to 1, then invokes real log_undo source, which writes separately and catches its own exception. Alternate erosion_pass (111–174) uses keyset scan and same counter. Promotion.py blob 035f89c34d0bd9391bc531107f7689f14a529042 corroborate (118–187) invokes erosion.record_reinforce only after successful tier promotion; no promotion execution here. Earlier G-76 caller inventory and §194/§199 retrieval usage evidence retained; no new complete caller inventory. Existing tests/test_erosion.py blob 530191ab3252a632ec077eaed8988ae5a4819357 covers use/reinforce counts, normal threshold, protected sources, keyset, scan failure/recovery, per-row write fault. This distinct test asks whether a use invocation can trigger a ready threshold and recover an interrupted per-belief checker. Existing source claim that ordinary use does not advance must distinguish threshold contribution from trigger.\n\n## Executed model\n\nExact whole module sources loaded in a separate process; synthetic two-table in-memory SQLite schema, synchronous Writer/Reader adapter, diagnostic tap substituted for real imports; real undo_log function executed against adapter; real system clock unchanged. No canonical Writer threads or init_all, complete DB schema, full app, background loops, host, actual retrieval/promoter or model. One-shot fault on first read_one in the selected case, before SQL delegation; original error caught by checker. Each case starts with one synthetic belief with confidence .6 and indicated reinforcement; one fresh connection per case, closed in finally. Complete before/after tables, SQL, params, read results, write rowcounts, returned result, diagnostics, timestamps and final snapshots retained. Assertions run outside source catches. No stdout redirection performed by driver: use new output paths only. Source copies have .py.txt to distinguish evidence from runtime/test collection.\n\n| Case | Input and action | Observed final use/reinforcement/stage/undo count |\n|---|---|---|\n| Below threshold | R9, eleven uses | 11/9/external/0 |\n| Positive reinforcement | R9, reinforce once | 0/0/nex_absorbed/1 |\n| Ready use | R10, two uses | 2/0/nex_absorbed/1 (first use advanced) |\n| Interrupted checker | R9, reinforce; one read fault; use | after fault 0/10/external/0; after use 1/0/nex_absorbed/1 |\n| Alternate periodic pass | R10, pass | 0/0/nex_absorbed/1 |\n| Locked | R10, use | 1/10/external/0 |\n| Protected source | R10, use | 1/10/external/0 |\n\nSuccessful transitions reached .62 confidence and wrote exactly one eroded undo row, with cause_ref reflecting checker versus pass. Error tap retains one expected exception in interrupted case, no unexpected errors. Two full same-environment runs: seven cases, nineteen operations each, exit 0; no independent reproduction claimed. Comparison retains all 28 raw leaf differences and accepts only actual start/end, undo at or matching SQL timestamp position, each within the corresponding case clock interval; zero stable differences. This validator is bounded, not a proof of all possible source equivalence. Raw timestamps not normalized away.\n\n## Reproduction\n\nArchive research/experiments/erosion_trigger_counter_source_model_2026_11_30.tar.xz (SHA-256 d27c354156dbcee4b3c9a2e5025b8740ed1974a75cd837f2a91db69303b08cc4; Git blob 7136d67463762ad1ea02970f227add1cc95c2c3b). Extract into new isolated directory; run `python driver.py.txt` to stdout or redirect into a new path; do not overwrite included receipts. `python compare.py.txt` validates the two included receipts; first.json SHA256 8c9f1d24812bd62b8aff365161f6f833d97e3ebc0d3388d874b40da88cef55c3; second.json 3b60d4fd73056ab4766fb6b9d13684d7bf20c3ecd13b83f670a4d2c514739925; comparison.json 6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa.\n\n## Boundary and next actual task\n\nThe three known workspace checkout/venv locators are absent here; direct network clone had DNS failure and Flask is unavailable. Exact full module source model is useful but not a canonical application fixture. Next actual task: original canonical storage, original erosion object with one precisely scoped failing check Reader call after committed reinforcement and restored same Reader; subsequent original record_use; compare normal threshold, below threshold, ready use and protected/locked controls. Observe real undo storage/error, full row fields and actual callers separately. Existing §194/§199 usage tests must not be duplicated or retroactively reinterpreted. No production occurrence, desired semantics, repair, policy or host prevalence established. No change to frozen authority, schema, flags or phase.\n\nPrevious G-83 publication CI 46457924515/job141985889389 completed on merge 7b8926e85aed7964009a8a5d50d21beb9b340e60 into a5648e35ba71a949259a50a898845f66ec834431: 3079 passed/7 skipped/5 xfailed/86 subtests, 178.20s, zero intentional deselections, baseline/map pass. This is parent CI, not these standalone model runs.\n",
+    "url": "https://api.github.com/repos/kron777/Nex_v5.0/contents/research/NEX_EROSION_TRIGGER_COUNTER_SOURCE_MODEL_2026-11-30.md?ref=ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+    "display_url": "https://api.github.com/repos/kron777/Nex_v5.0/contents/research/NEX_EROSION_TRIGGER_COUNTER_SOURCE_MODEL_2026-11-30.md?ref=ae34b1c6508dde5a738240d540c39c9ff6ed6292"
+  },
+  "source_tree_entries": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "779210ce60397f83f92a16054db27411a9c86cd4",
+      "size": 1956,
+      "url": "https://api.github.com/repos/kron777/Nex_v5.0/git/blobs/779210ce60397f83f92a16054db27411a9c86cd4"
+    },
+    {
+      "path": "scripts/check_test_baseline.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "748d80d0c1f09826af993429e843eeed09696639",
+      "size": 2291,
+      "url": "https://api.github.com/repos/kron777/Nex_v5.0/git/blobs/748d80d0c1f09826af993429e843eeed09696639"
+    },
+    {
+      "path": "tests/test_erosion.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "530191ab3252a632ec077eaed8988ae5a4819357",
+      "size": 15041,
+      "url": "https://api.github.com/repos/kron777/Nex_v5.0/git/blobs/530191ab3252a632ec077eaed8988ae5a4819357"
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93a80b9105d7510c58f793e40cecbb1364832d5b",
+      "size": 6580,
+      "url": "https://api.github.com/repos/kron777/Nex_v5.0/git/blobs/93a80b9105d7510c58f793e40cecbb1364832d5b"
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "035f89c34d0bd9391bc531107f7689f14a529042",
+      "size": 17235,
+      "url": "https://api.github.com/repos/kron777/Nex_v5.0/git/blobs/035f89c34d0bd9391bc531107f7689f14a529042"
+    },
+    {
+      "path": "theory_x/stage3_world_model/undo_log.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53186fdd3305f79b72c0a65775618964431f96d9",
+      "size": 1566,
+      "url": "https://api.github.com/repos/kron777/Nex_v5.0/git/blobs/53186fdd3305f79b72c0a65775618964431f96d9"
+    }
+  ],
+  "retrieval_history": [
+    "Contents URL with github_fetch rejected binary as non-UTF-8.",
+    "Git blob URL with github_fetch rejected binary as non-UTF-8.",
+    "github_fetch_file encoding=base64 succeeded at the exact publication ref.",
+    "Root subsequently adopted the same publication locally; decoded remote and local bytes will be compared before extraction."
+  ]
+}

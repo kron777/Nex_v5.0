@@ -1,0 +1,102 @@
+{
+  "reviewer": "/root/two_status_review",
+  "frozen_at_utc": "2026-11-30T16:39:14.113684+00:00",
+  "scope": "One unchanged seven-case G-76 replay, exact-source review, archived comparator reproduction, complete three-receipt comparison and read-only call/clock audit. Originals unchanged; no repo or remote edits.",
+  "files": [
+    {
+      "path": "independent-source-and-full-raw-review.json",
+      "bytes": 17664,
+      "sha256": "c170a08c457c214ede6ae1fa447d82c6c740e6f4dd54bee1cacf3b91fb142858"
+    },
+    {
+      "path": "independent.complete-call-and-clock-audit.json",
+      "bytes": 30435,
+      "sha256": "47c9f6f67691e0e39af7874c705c97c1913d7024c1c1a5a2398e54dd738a520a"
+    },
+    {
+      "path": "independent.execution.json",
+      "bytes": 1682,
+      "sha256": "0156263c48da4402a7adae14b6541bb49290d0b0e295b84d5e659806beaed5b0"
+    },
+    {
+      "path": "independent.full-raw-comparison.json",
+      "bytes": 21290,
+      "sha256": "0d1809a27ade31e2f97c5c79d6fe757094bf15f5db82987fa3b2cd29282d0af6"
+    },
+    {
+      "path": "independent.pre-execution-review.json",
+      "bytes": 7439,
+      "sha256": "6a65d58b3cf047fdafc83b6ea302e65cca9436262400ed2f4533e1276577a3f9"
+    },
+    {
+      "path": "independent.results.json",
+      "bytes": 37857,
+      "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c"
+    },
+    {
+      "path": "independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent_review_audit.py.txt",
+      "bytes": 12565,
+      "sha256": "32bed0df351d0e3c330d4ee30dd5beb0de5bd11f807d38e16ee0b31a39e9183c"
+    },
+    {
+      "path": "original-comparator.execution.json",
+      "bytes": 939,
+      "sha256": "05b688997dc5f7c5a9b757fe9fc2123c9d2d020f5141dfe8ad7a4858cf6e5858"
+    },
+    {
+      "path": "original-comparator.reproduced.json",
+      "bytes": 5232,
+      "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa"
+    },
+    {
+      "path": "original-comparator.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "remote-fetch-evidence.json",
+      "bytes": 19314,
+      "sha256": "9a326aa48827824efae966cc3652dfc95949f1cf1faebe2c09ae4fab062a0267"
+    },
+    {
+      "path": "unpacked/compare.py.txt",
+      "bytes": 1062,
+      "sha256": "747f2b5376e4a7802b9cc26b656ed00fdd43c5e11b1b09f6caa33b6b592751c6"
+    },
+    {
+      "path": "unpacked/comparison.json",
+      "bytes": 5232,
+      "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa"
+    },
+    {
+      "path": "unpacked/driver.py.txt",
+      "bytes": 4730,
+      "sha256": "6fb3ff5e9ecc78c6eafc0fcf318166e4092a6f346607ba57e10552131bc9a027"
+    },
+    {
+      "path": "unpacked/erosion.py.txt",
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39"
+    },
+    {
+      "path": "unpacked/first.json",
+      "bytes": 37851,
+      "sha256": "8c9f1d24812bd62b8aff365161f6f833d97e3ebc0d3388d874b40da88cef55c3"
+    },
+    {
+      "path": "unpacked/second.json",
+      "bytes": 37855,
+      "sha256": "3b60d4fd73056ab4766fb6b9d13684d7bf20c3ecd13b83f670a4d2c514739925"
+    },
+    {
+      "path": "unpacked/undo_log.py.txt",
+      "bytes": 1566,
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159"
+    }
+  ]
+}

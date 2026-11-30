@@ -1,0 +1,1578 @@
+{
+  "cases": [
+    {
+      "case": "healthy",
+      "events": [
+        {
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                1
+              ],
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+              "rows": [
+                {
+                  "confidence": 0.8,
+                  "content": "A",
+                  "created_at": 10.0,
+                  "id": 1,
+                  "source": "fixture",
+                  "tier": 3
+                }
+              ]
+            }
+          ],
+          "consume": 20,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "result": [
+            {
+              "confidence": 0.8,
+              "content": "A",
+              "created_at": 10.0,
+              "id": 1,
+              "source": "fixture",
+              "tier": 3
+            }
+          ],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        },
+        {
+          "calls": [],
+          "consume": 40,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": null,
+          "result": [],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": 100.0
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      },
+      "full_sql_trace": [
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 1,
+              "content": "A"
+            }
+          ]
+        },
+        {
+          "args": [
+            100.0,
+            1
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            1
+          ],
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+          "rows": [
+            {
+              "confidence": 0.8,
+              "content": "A",
+              "created_at": 10.0,
+              "id": 1,
+              "source": "fixture",
+              "tier": 3
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": null
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "post_pop_failure",
+      "events": [
+        {
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                1
+              ],
+              "fault": "injected exact lookup failure",
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?"
+            }
+          ],
+          "consume": 20,
+          "fault_armed": true,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "result": [],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        },
+        {
+          "calls": [],
+          "consume": 40,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": null,
+          "result": [],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        },
+        {
+          "pending": {
+            "belief_id": 2,
+            "content": "B"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 2,
+            "content": "B"
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                2
+              ],
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+              "rows": [
+                {
+                  "confidence": 0.7,
+                  "content": "B",
+                  "created_at": 11.0,
+                  "id": 2,
+                  "source": "fixture",
+                  "tier": 4
+                }
+              ]
+            }
+          ],
+          "consume": 60,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 2,
+            "content": "B"
+          },
+          "result": [
+            {
+              "confidence": 0.7,
+              "content": "B",
+              "created_at": 11.0,
+              "id": 2,
+              "source": "fixture",
+              "tier": 4
+            }
+          ],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": 100.0
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": 101.0
+          }
+        ]
+      },
+      "full_sql_trace": [
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 1,
+              "content": "A"
+            }
+          ]
+        },
+        {
+          "args": [
+            100.0,
+            1
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            1
+          ],
+          "fault": "injected exact lookup failure",
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?"
+        },
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 2,
+              "content": "B"
+            }
+          ]
+        },
+        {
+          "args": [
+            101.0,
+            2
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            2
+          ],
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+          "rows": [
+            {
+              "confidence": 0.7,
+              "content": "B",
+              "created_at": 11.0,
+              "id": 2,
+              "source": "fixture",
+              "tier": 4
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": null
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "non_cadence",
+      "events": [
+        {
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "calls": [],
+          "consume": 19,
+          "fault_armed": false,
+          "pending_after": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "pending_before": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "result": [],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                1
+              ],
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+              "rows": [
+                {
+                  "confidence": 0.8,
+                  "content": "A",
+                  "created_at": 10.0,
+                  "id": 1,
+                  "source": "fixture",
+                  "tier": 3
+                }
+              ]
+            }
+          ],
+          "consume": 20,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "result": [
+            {
+              "confidence": 0.8,
+              "content": "A",
+              "created_at": 10.0,
+              "id": 1,
+              "source": "fixture",
+              "tier": 3
+            }
+          ],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": 100.0
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      },
+      "full_sql_trace": [
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 1,
+              "content": "A"
+            }
+          ]
+        },
+        {
+          "args": [
+            100.0,
+            1
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            1
+          ],
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+          "rows": [
+            {
+              "confidence": 0.8,
+              "content": "A",
+              "created_at": 10.0,
+              "id": 1,
+              "source": "fixture",
+              "tier": 3
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": null
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "overwrite",
+      "events": [
+        {
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "pending": {
+            "belief_id": 2,
+            "content": "B"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 2,
+            "content": "B"
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                2
+              ],
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+              "rows": [
+                {
+                  "confidence": 0.7,
+                  "content": "B",
+                  "created_at": 11.0,
+                  "id": 2,
+                  "source": "fixture",
+                  "tier": 4
+                }
+              ]
+            }
+          ],
+          "consume": 20,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 2,
+            "content": "B"
+          },
+          "result": [
+            {
+              "confidence": 0.7,
+              "content": "B",
+              "created_at": 11.0,
+              "id": 2,
+              "source": "fixture",
+              "tier": 4
+            }
+          ],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          }
+        },
+        {
+          "calls": [],
+          "consume": 40,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": null,
+          "result": [],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": 100.0
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": 101.0
+          }
+        ]
+      },
+      "full_sql_trace": [
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 1,
+              "content": "A"
+            }
+          ]
+        },
+        {
+          "args": [
+            100.0,
+            1
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 2,
+              "content": "B"
+            }
+          ]
+        },
+        {
+          "args": [
+            101.0,
+            2
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            2
+          ],
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+          "rows": [
+            {
+              "confidence": 0.7,
+              "content": "B",
+              "created_at": 11.0,
+              "id": 2,
+              "source": "fixture",
+              "tier": 4
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": null
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "serialized",
+      "events": [
+        {
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                1
+              ],
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+              "rows": [
+                {
+                  "confidence": 0.8,
+                  "content": "A",
+                  "created_at": 10.0,
+                  "id": 1,
+                  "source": "fixture",
+                  "tier": 3
+                }
+              ]
+            }
+          ],
+          "consume": 20,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 1,
+            "content": "A"
+          },
+          "result": [
+            {
+              "confidence": 0.8,
+              "content": "A",
+              "created_at": 10.0,
+              "id": 1,
+              "source": "fixture",
+              "tier": 3
+            }
+          ],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": null
+              }
+            ]
+          }
+        },
+        {
+          "pending": {
+            "belief_id": 2,
+            "content": "B"
+          },
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          },
+          "wake": {
+            "belief_id": 2,
+            "content": "B"
+          }
+        },
+        {
+          "calls": [
+            {
+              "args": [
+                2
+              ],
+              "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+              "rows": [
+                {
+                  "confidence": 0.7,
+                  "content": "B",
+                  "created_at": 11.0,
+                  "id": 2,
+                  "source": "fixture",
+                  "tier": 4
+                }
+              ]
+            }
+          ],
+          "consume": 40,
+          "fault_armed": false,
+          "pending_after": null,
+          "pending_before": {
+            "belief_id": 2,
+            "content": "B"
+          },
+          "result": [
+            {
+              "confidence": 0.7,
+              "content": "B",
+              "created_at": 11.0,
+              "id": 2,
+              "source": "fixture",
+              "tier": 4
+            }
+          ],
+          "store": {
+            "beliefs": [
+              {
+                "confidence": 0.8,
+                "content": "A",
+                "created_at": 10.0,
+                "id": 1,
+                "source": "fixture",
+                "tier": 3
+              },
+              {
+                "confidence": 0.7,
+                "content": "B",
+                "created_at": 11.0,
+                "id": 2,
+                "source": "fixture",
+                "tier": 4
+              }
+            ],
+            "dormant": [
+              {
+                "belief_id": 1,
+                "dormancy_score": 0.9,
+                "reanimated_at": 100.0
+              },
+              {
+                "belief_id": 2,
+                "dormancy_score": 0.8,
+                "reanimated_at": 101.0
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": 100.0
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": 101.0
+          }
+        ]
+      },
+      "full_sql_trace": [
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 1,
+              "content": "A"
+            }
+          ]
+        },
+        {
+          "args": [
+            100.0,
+            1
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            1
+          ],
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+          "rows": [
+            {
+              "confidence": 0.8,
+              "content": "A",
+              "created_at": 10.0,
+              "id": 1,
+              "source": "fixture",
+              "tier": 3
+            }
+          ]
+        },
+        {
+          "args": [],
+          "read": "SELECT d.belief_id, b.content FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id WHERE d.reanimated_at IS NULL ORDER BY d.dormancy_score DESC LIMIT 1",
+          "rows": [
+            {
+              "belief_id": 2,
+              "content": "B"
+            }
+          ]
+        },
+        {
+          "args": [
+            101.0,
+            2
+          ],
+          "rowcount": 1,
+          "write": "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?"
+        },
+        {
+          "args": [
+            2
+          ],
+          "read": "SELECT id, content, source, tier, confidence, created_at FROM beliefs WHERE id=?",
+          "rows": [
+            {
+              "confidence": 0.7,
+              "content": "B",
+              "created_at": 11.0,
+              "id": 2,
+              "source": "fixture",
+              "tier": 4
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "beliefs": [
+          {
+            "confidence": 0.8,
+            "content": "A",
+            "created_at": 10.0,
+            "id": 1,
+            "source": "fixture",
+            "tier": 3
+          },
+          {
+            "confidence": 0.7,
+            "content": "B",
+            "created_at": 11.0,
+            "id": 2,
+            "source": "fixture",
+            "tier": 4
+          }
+        ],
+        "dormant": [
+          {
+            "belief_id": 1,
+            "dormancy_score": 0.9,
+            "reanimated_at": null
+          },
+          {
+            "belief_id": 2,
+            "dormancy_score": 0.8,
+            "reanimated_at": null
+          }
+        ]
+      }
+    }
+  ],
+  "excerpt_fnv1a": "4faf181e",
+  "generator_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+  "scope": "exact reanimate module and extracted consumer, synthetic SQLite adapters/schema/virtual clock; not canonical runtime",
+  "source_git_blob": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+  "sqlite_version": "3.53.1"
+}

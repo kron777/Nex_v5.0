@@ -1,0 +1,205 @@
+"""Read-only audit of three retained receipts; does not run the source model."""
+from pathlib import Path
+from datetime import datetime, timezone
+from collections import Counter
+import copy
+import hashlib
+import json
+
+ROOT = Path(__file__).resolve().parent
+INPUTS = {
+    "original_first": ROOT / "unpacked/first.json",
+    "original_second": ROOT / "unpacked/second.json",
+    "independent": ROOT / "independent.results.json",
+}
+SHA = lambda raw: hashlib.sha256(raw).hexdigest()
+RAW = {name: path.read_bytes() for name, path in INPUTS.items()}
+DOCS = {name: json.loads(raw) for name, raw in RAW.items()}
+USE = "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?"
+REINFORCE = "UPDATE beliefs SET reinforce_count = reinforce_count + 1 WHERE id = ?"
+READ_ONE = "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?"
+READ_PASS = ("SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs "
+             "WHERE locked = 0 AND erosion_stage != 'nex_core' AND id > ? ORDER BY id ASC LIMIT ?")
+ADVANCE = ("UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, "
+           "confidence = MIN(1.0, confidence + 0.02) WHERE id = ?")
+UNDO = "INSERT INTO undo_events (belief_id, kind, at, cause_ref) VALUES (?, ?, ?, ?)"
+FAULT = "fixture single pre-delegation read fault"
+SPECS = [
+    ("below_threshold_uses", 9, "test", 0, [("record_use", False)] * 11),
+    ("normal_reinforce", 9, "test", 0, [("record_reinforce", False)]),
+    ("ready_use", 10, "test", 0, [("record_use", False)] * 2),
+    ("failed_check_then_use", 9, "test", 0, [("record_reinforce", True), ("record_use", False)]),
+    ("pass_control", 10, "test", 0, [("erosion_pass", False)]),
+    ("locked_control", 10, "test", 1, [("record_use", False)]),
+    ("protected_control", 10, "keystone_seed", 0, [("record_use", False)]),
+]
+
+
+def full_differences(left, right, path=(), out=None):
+    if out is None:
+        out = []
+    if type(left) is not type(right):
+        out.append({"path": list(path), "left": left, "right": right,
+                    "left_type": type(left).__name__, "right_type": type(right).__name__})
+    elif isinstance(left, dict):
+        for key in sorted(set(left) | set(right)):
+            if key not in left or key not in right:
+                item = {"path": list(path + (key,)), "left_present": key in left,
+                        "right_present": key in right}
+                if key in left:
+                    item["left"] = left[key]
+                if key in right:
+                    item["right"] = right[key]
+                out.append(item)
+            else:
+                full_differences(left[key], right[key], path + (key,), out)
+    elif isinstance(left, list):
+        for index in range(max(len(left), len(right))):
+            if index >= len(left) or index >= len(right):
+                item = {"path": list(path + (index,)), "left_present": index < len(left),
+                        "right_present": index < len(right)}
+                if index < len(left):
+                    item["left"] = left[index]
+                if index < len(right):
+                    item["right"] = right[index]
+                out.append(item)
+            else:
+                full_differences(left[index], right[index], path + (index,), out)
+    elif left != right:
+        out.append({"path": list(path), "left": left, "right": right})
+    return out
+
+
+def audit_document(doc):
+    assert len(doc["cases"]) == len(SPECS)
+    clock_paths = set()
+    total = Counter()
+    cases = []
+    for ci, (case, spec) in enumerate(zip(doc["cases"], SPECS, strict=True)):
+        name, reinforcement, source, locked, ops = spec
+        assert case["case"] == name
+        assert type(case["start"]) is type(case["end"]) is float
+        assert case["start"] <= case["end"]
+        prefix = ("cases", ci)
+        clock_paths.update([prefix + ("start",), prefix + ("end",)])
+        before = {"beliefs": [{"id": 1, "source": source, "erosion_stage": "external",
+                              "reinforce_count": reinforcement, "locked": locked,
+                              "use_count": 0, "confidence": 0.6}], "undo_events": []}
+        counts = Counter()
+        assert len(case["history"]) == len(ops)
+        for hi, (history, (op, fault)) in enumerate(zip(case["history"], ops, strict=True)):
+            assert history["op"] == op and history["fault"] is fault
+            assert not full_differences(history["before"], before)
+            after = copy.deepcopy(before)
+            row = after["beliefs"][0]
+            calls = []
+            diagnostics = []
+            if op != "erosion_pass":
+                column = "use_count" if op == "record_use" else "reinforce_count"
+                row[column] += 1
+                calls.append(["write", USE if op == "record_use" else REINFORCE, [1], 1])
+                counts[column + "_writes"] += 1
+            selected = {key: row[key] for key in
+                        ("id", "source", "erosion_stage", "reinforce_count", "locked")}
+            if fault:
+                calls.append(["read_one_failed", READ_ONE, [1]])
+                diagnostics.append({"message": "erosion_check read error: " + FAULT,
+                                    "source": "erosion", "exc": FAULT})
+                counts["expected_pre_delegation_read_failures"] += 1
+            else:
+                calls.append(["read", READ_PASS, [0, 500], [selected]] if op == "erosion_pass"
+                             else ["read_one", READ_ONE, [1], selected])
+                counts["successful_reads"] += 1
+            threshold = {"external": 10, "nex_absorbed": 30}[row["erosion_stage"]]
+            advances = (not fault and not locked and source != "keystone_seed"
+                        and row["reinforce_count"] >= threshold)
+            if advances:
+                assert row["erosion_stage"] == "external"
+                row.update(erosion_stage="nex_absorbed", reinforce_count=0, confidence=0.62)
+                calls.append(["write", ADVANCE, ["nex_absorbed", 1], 1])
+                at = history["calls"][len(calls)][2][2]
+                assert type(at) is float and case["start"] <= at <= case["end"]
+                cause = ("erosion_pass" if op == "erosion_pass" else "erosion_check") + ":external->nex_absorbed"
+                calls.append(["write_many", UNDO, [1, "eroded", at, cause], 1])
+                after["undo_events"].append({"id": 1, "belief_id": 1, "kind": "eroded",
+                                             "at": at, "cause_ref": cause})
+                clock_paths.add(prefix + ("history", hi, "calls", len(calls) - 1, 2, 2))
+                diagnostics.append({"message": "erosion_pass advanced 1 beliefs" if op == "erosion_pass"
+                                    else "belief 1 eroded to stage 'nex_absorbed'",
+                                    "source": "erosion", "level": "INFO"})
+                counts["stage_update_writes"] += 1
+                counts["undo_write_many_rows"] += 1
+            assert not full_differences(history["calls"], calls)
+            assert not full_differences(history["after"], after)
+            assert not full_differences(history["diagnostics"], diagnostics)
+            expected_result = 1 if op == "erosion_pass" else None
+            assert not full_differences(history["result"], expected_result)
+            for part in ("before", "after"):
+                for ui, undo in enumerate(history[part]["undo_events"]):
+                    assert case["start"] <= undo["at"] <= case["end"]
+                    clock_paths.add(prefix + ("history", hi, part, "undo_events", ui, "at"))
+            counts.update({"operations": 1, "adapter_records": len(calls),
+                           "diagnostics": len(diagnostics)})
+            before = after
+        assert not full_differences(case["final"], before)
+        for ui, undo in enumerate(case["final"]["undo_events"]):
+            clock_paths.add(prefix + ("final", "undo_events", ui, "at"))
+        total.update(counts)
+        cases.append({"case": name, "counts": dict(counts), "final": case["final"],
+                      "all_calls_results_before_after_final_and_diagnostics_verified": True})
+    assert total == Counter({"use_count_writes": 16, "reinforce_count_writes": 2,
+                             "stage_update_writes": 4, "undo_write_many_rows": 4,
+                             "successful_reads": 18, "expected_pre_delegation_read_failures": 1,
+                             "operations": 19, "adapter_records": 45, "diagnostics": 5})
+    assert len(clock_paths) == 28
+    return {"totals": dict(total), "cases": cases,
+            "validated_clock_paths": [list(p) for p in sorted(clock_paths, key=str)]}, clock_paths
+
+
+AUDITS = {name: audit_document(doc) for name, doc in DOCS.items()}
+PAIRS = []
+for left, right in [("original_first", "original_second"),
+                    ("original_first", "independent"), ("original_second", "independent")]:
+    differences = full_differences(DOCS[left], DOCS[right])
+    assert AUDITS[left][1] == AUDITS[right][1]
+    assert len(differences) == 28
+    assert {tuple(d["path"]) for d in differences} == AUDITS[left][1]
+    for difference in differences:
+        case_index = difference["path"][1]
+        for label, field in [(left, "left"), (right, "right")]:
+            value = difference[field]
+            case = DOCS[label]["cases"][case_index]
+            assert type(value) is float and case["start"] <= value <= case["end"]
+    PAIRS.append({"left": left, "right": right, "recorded_difference_count": len(differences),
+                  "clock_difference_count": 28, "non_clock_difference_count": 0,
+                  "differences": differences})
+original_comparison = json.loads((ROOT / "unpacked/comparison.json").read_text())
+expected_original = [{"path": d["path"], "first": d["left"], "second": d["right"]}
+                     for d in PAIRS[0]["differences"]]
+assert not full_differences(original_comparison["differences"], expected_original)
+comparison = {"reviewer": "/root/two_status_review",
+              "reviewed_at_utc": datetime.now(timezone.utc).isoformat(),
+              "method": "Strict recursive complete JSON comparison; type and missing subtree differences retained. No raw value is changed or suppressed.",
+              "inputs": {name: {"path": str(INPUTS[name]), "bytes": len(raw), "sha256": SHA(raw)}
+                         for name, raw in RAW.items()},
+              "comparisons": PAIRS,
+              "timestamp_qualification": "Only the independently enumerated case start/end, exact undo INSERT timestamp parameter, and its corresponding persisted row aliases are accepted. Exact SQL, complete other parameters, row identity/cause, equality of aliases and per-case time interval are verified first for each receipt.",
+              "original_comparison_complete_difference_list_matches": True,
+              "full_receipts_equal": False,
+              "normalization_applied": False,
+              "environment_limit": "Only the independent execution receipt records Python/SQLite versions. Original versions are not inferred."}
+audit = {"reviewer": "/root/two_status_review",
+         "scope": "Offline audit of retained raw data only; no source model execution or extra cases.",
+         "inputs": {name: SHA(raw) for name, raw in RAW.items()},
+         "audit_by_input": {name: result[0] for name, result in AUDITS.items()},
+         "adapter_scope": "45 records include 18 successful reads, one expected pre-SQL read fault, and 26 write-row records. Schema creation, initial fixture insert and snapshot SELECTs are outside the adapter trace.",
+         "diagnostic_scope": "Exactly the expected checker read error plus four INFO messages. Error exception is stringified by the declared tap; no real error sink was used.",
+         "ownership_and_clock_scope": "The same per-case adapter handles the committed increment, failed checker read and subsequent use. The original log_undo source supplies the real timestamp; no clock replacement is used."}
+for name, value in [("independent.full-raw-comparison.json", comparison),
+                    ("independent.complete-call-and-clock-audit.json", audit)]:
+    with (ROOT / name).open("x") as out:
+        json.dump(value, out, indent=2)
+        out.write("\n")
+    print(name, SHA((ROOT / name).read_bytes()))
+print(json.dumps({"totals_per_input": {name: value[0]["totals"] for name, value in AUDITS.items()},
+                  "difference_counts": [p["recorded_difference_count"] for p in PAIRS]}, indent=2))

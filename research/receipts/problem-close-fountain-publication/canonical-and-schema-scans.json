@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_sense.py::TestAdapterBase::test_no_direct_sqlite3_outside_substrate",
+    "tests/test_schema_indexes.py::TestBeliefsInsertColumnsExist::test_insert_columns_are_a_subset_of_schema",
+    "tests/test_schema_indexes.py::TestEveryReferencedTableExistsOnFreshInit::test_referenced_tables_exist_or_have_a_lazy_creator",
+    "tests/test_schema_indexes.py::TestEveryStaticStatementCompilesOnFreshInit::test_static_sql_compiles_against_fresh_schema"
+  ],
+  "cwd": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs",
+  "start_unix": 1796057172.3063364,
+  "end_unix": 1796057176.142688,
+  "exit_code": 0,
+  "log_bytes": 803,
+  "log_sha256": "35675e782fbc395c35fdb91a3a6c88725f0144308b3f95a61d46b6296944648c",
+  "scope": "One canonical-access scan and three repository-wide static schema/SQL scans. Standalone research execution is separate."
+}

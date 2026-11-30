@@ -1,0 +1,244 @@
+{
+  "schema": "nex.lossless-run-data-archive.v1",
+  "archive": "author.data.tar.xz",
+  "archive_bytes": 161776,
+  "archive_sha256": "8e55d00cd14cfce450b1f1018387563c77c9707c4bdaec0d56d6f1eb800de597",
+  "member_count": 29,
+  "original_content_bytes": 18099825,
+  "all_members_read_back_equal_to_original_bytes": true,
+  "archive_header_policy": "Regular files only; normalized archive mode 0644, owner 0 and mtime 0. Original metadata is recorded below. File contents, including every physical timestamp inside raw JSON and database bytes, are unchanged.",
+  "members": [
+    {
+      "member": "author-execution-manifest.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-execution-manifest.json",
+      "bytes": 23614,
+      "sha256": "32b635ee206c79fa9ce638e409f7f154d8d2725fdd8bf84cf11033f8a1acb44a",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055635776277614
+    },
+    {
+      "member": "author-run/1_open/observation.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/1_open/observation.json",
+      "bytes": 493202,
+      "sha256": "454e2653dc360b39e0c43b2d1901ee465289304201e8e40bc99d641a0e618faa",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055409181092458
+    },
+    {
+      "member": "author-run/2_closed/observation.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/2_closed/observation.json",
+      "bytes": 501358,
+      "sha256": "76e5a593f1f92941a09dd9a35ef2664606f02044549b4b1ed5b5fead1b1f19f7",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055409893106328
+    },
+    {
+      "member": "author-run/3_resumed/observation.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/3_resumed/observation.json",
+      "bytes": 505705,
+      "sha256": "dd2aefa5f43e721dc154e7b7f5d12083df28480633f88fcaa76b93ddab5a423e",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410597120043
+    },
+    {
+      "member": "author-run/data/beliefs.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/beliefs.db",
+      "bytes": 503808,
+      "sha256": "7bb45028fefcadbaf9a5b7c8251d7fdfb6986c2623a52aeb16554f90f3d130eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410601120121
+    },
+    {
+      "member": "author-run/data/beliefs.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055926865358158
+    },
+    {
+      "member": "author-run/data/beliefs.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410725122537
+    },
+    {
+      "member": "author-run/data/conversations.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "f3c5bb60b4127ac69776aa5f0411feeeb35947d6da1c7f5d01152338727661fc",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410601120121
+    },
+    {
+      "member": "author-run/data/conversations.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055926870194167
+    },
+    {
+      "member": "author-run/data/conversations.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410769361698
+    },
+    {
+      "member": "author-run/data/dynamic.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/dynamic.db",
+      "bytes": 401408,
+      "sha256": "26ee3525084dc7124ddc31435c461d9d289098576d4d5ee05df391b8d5d7e7ee",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410609120276
+    },
+    {
+      "member": "author-run/data/dynamic.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055926868519360
+    },
+    {
+      "member": "author-run/data/dynamic.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410751296328
+    },
+    {
+      "member": "author-run/data/intel.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055408161071980
+    },
+    {
+      "member": "author-run/data/intel.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055926869963099
+    },
+    {
+      "member": "author-run/data/intel.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410768348149
+    },
+    {
+      "member": "author-run/data/probes.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055408165072061
+    },
+    {
+      "member": "author-run/data/probes.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055926871072447
+    },
+    {
+      "member": "author-run/data/probes.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410780296986
+    },
+    {
+      "member": "author-run/data/sense.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055408153071816
+    },
+    {
+      "member": "author-run/data/sense.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055926868280481
+    },
+    {
+      "member": "author-run/data/sense.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410749733144
+    },
+    {
+      "member": "author-run/integrity.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/integrity.json",
+      "bytes": 4426,
+      "sha256": "9ccf6dc4c1abc3e30172868d7b51905fd6ac4887672c9de112435f8ff33aea2d",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410889407703
+    },
+    {
+      "member": "author-run/nex5_retrieval_history.log",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/nex5_retrieval_history.log",
+      "bytes": 852,
+      "sha256": "eeb79222f7662076abb040d34e74a9aaaafc071b4725927b04b36e1e9265d6ec",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410025108899
+    },
+    {
+      "member": "author-run/partial-observations.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/partial-observations.json",
+      "bytes": 5895493,
+      "sha256": "382440eb8893308e3bd57737290c0fb91b1bbe58f64f078070c24ae558249f6c",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055410725122537
+    },
+    {
+      "member": "author.attempt1.execution.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.attempt1.execution.json",
+      "bytes": 1325,
+      "sha256": "9a88bb06f6ce5b8be6fa054f853f6b98d80050e17f942caa2b7e4dd90681af92",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055411397699967
+    },
+    {
+      "member": "author.attempt1.source.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.attempt1.source.json",
+      "bytes": 82138,
+      "sha256": "6ad60922975157ca814269385bad01495e5272aa1b23050cc2c335ce6ddae602",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055405928587015
+    },
+    {
+      "member": "author.results.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.results.json",
+      "bytes": 9120202,
+      "sha256": "db26751d05414f5137f10b3391ed7452444dc36bf34f761c0da54dc67c66ae44",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055411353134771
+    },
+    {
+      "member": "instrument-freeze.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/instrument-freeze.json",
+      "bytes": 1046,
+      "sha256": "8e9703c6c05bfe175197fa4c1f749f27256b82ea90a8df74d5d6e5a32497d9fe",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055405927305322
+    }
+  ]
+}

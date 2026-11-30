@@ -1,0 +1,56 @@
+{
+  "kind": "independent pre-run source review",
+  "reviewer": "/root/two_status_fixture",
+  "verdict": "PASS: no material source, observer or containment blocker in the bounded protocol",
+  "driver": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+    "bytes": 78155,
+    "sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b"
+  },
+  "protocol_sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+  "source_archive": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-run.source.json",
+    "sha256": "90b5a0d91246dc10c530c8c765c18f3f612a699dd5961c2ad485902c7c79dd26"
+  },
+  "named_driver_pins": 48,
+  "all_named_pins_verified_against_clean_exact_runtime": true,
+  "helper_pin_verified": true,
+  "syntax_parsed_without_import": true,
+  "reviewed_boundaries": [
+    "Original six-store initialization and real Writer workers, actual shared owners, default flags plus declared schema diagnostic.",
+    "Three real opens/tag returns/narrative hooks, measured first selector winner, one original close and one explicit nine-column resume projection.",
+    "Exactly three full prompt builds/WorldBridge selections/normal matcher calls; all central results and healthy empty query oracles checked outside source catches.",
+    "Complete problem block exactly once, canonical stored state separately retained, no hardcoded tie winner or assumed SQL id ordering.",
+    "Original classifiers/anchors and full raw returns; dynamic arguments from original status/count/tier sources.",
+    "Real diagnostic/context/activation/WorldBridge/self-state effects retained, including original ancillary exceptions and DEBUG records.",
+    "Exact canonical source connect aliases, original Tripwire execute methods and native cursor returns preserved; core fetched rows observed through Reader returns, no universal direct-fetch claim.",
+    "Weak-reference connection registry uses a lock for unique indices and retains every weak entry without prolonging native handles; surviving connections cleaned only after original Writers.",
+    "Full partial raw calls/SQL/diagnostics/profile outcomes saved during cleanup on success or failure; existing-output/workdir/dirty/runtime guards, runtime/external inventories and closed-store checks.",
+    "All active source dictionaries and method/class bindings are restored, original clocks untouched, no model/fire/complete-stage-loop or G80 claim."
+  ],
+  "pre_run_findings_and_resolutions": [
+    {
+      "finding": "Single-statement selector filter indexed sql on Writer.write_many records, which have no sql key.",
+      "resolution": "Current filter uses get and cannot misclassify batch records."
+    },
+    {
+      "finding": "Canonical WorldBridge write caller is the original TaggingBeliefWriter.write wrapper, not directly _log_selection.",
+      "resolution": "Current oracle selects exact normalized INSERT SQL and beliefs db and retains the actual caller."
+    },
+    {
+      "finding": "Cleanup originally named an unavailable db_module.ProgrammingError export.",
+      "resolution": "Current code catches the exported canonical Error and validates the exact ProgrammingError closed-database diagnostic; unexpected outcomes are retained and fail restoration."
+    },
+    {
+      "finding": "Fresh ancillary affect fallback and identity tables can be absent.",
+      "resolution": "Original schema tripwire and direct statement outcomes retained; no manufactured schemas and no global zero-error claim."
+    },
+    {
+      "finding": "Weakref import was checked during a changing partial draft.",
+      "resolution": "Confirmed present in final reviewed source; no actual runtime failure occurred."
+    }
+  ],
+  "perturbation_count_source_reason": "Original generator _build_prompt calls recursive_self.format_for_prompt, which calls perturbation, then calls perturbation directly once later. Each calls _bound_state then bind. Therefore three builds imply six original perturbation/_bound_state/bind entries if both paths complete, with source success still checked from actual results.",
+  "serialization_review": "Known call arguments/results are scalar/list/tuple/mapping/set or declared canonical owners. Argument/result/log/statement serialization failures are captured explicitly and cannot be accepted as healthy fallbacks. Native SQLite cursors are recorded by type only and are not consumed or replaced.",
+  "execution_status": "Source review only. No actual experiment, unit test or refusal control executed by this review. Author/root/independent execution remains separately evidenced."
+}

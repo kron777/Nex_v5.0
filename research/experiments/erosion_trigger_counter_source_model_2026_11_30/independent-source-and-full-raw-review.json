@@ -1,0 +1,454 @@
+{
+  "reviewer": "/root/two_status_review",
+  "reviewed_at_utc": "2026-11-30T16:39:14.112390+00:00",
+  "conclusion": "One unchanged independent replay confirms the seven-case source-model finding: use contributes only use_count, yet its checker invocation can trigger erosion using already sufficient reinforcement, including after the deliberately interrupted prior checker. No source-pin or observed result discrepancy. G-76 authority and actual-runtime boundary remain open.",
+  "source_refs": {
+    "runtime_505": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+    "publication_parent": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4",
+    "publication": "ae34b1c6508dde5a738240d540c39c9ff6ed6292"
+  },
+  "source_pins": [
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "bytes": 6580,
+      "git_blob": "93a80b9105d7510c58f793e40cecbb1364832d5b",
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39",
+      "same_exact_bytes_at_all_three_refs": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/undo_log.py",
+      "bytes": 1566,
+      "git_blob": "53186fdd3305f79b72c0a65775618964431f96d9",
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159",
+      "same_exact_bytes_at_all_three_refs": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "bytes": 17235,
+      "git_blob": "035f89c34d0bd9391bc531107f7689f14a529042",
+      "sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da",
+      "same_exact_bytes_at_all_three_refs": true
+    },
+    {
+      "path": "tests/test_erosion.py",
+      "bytes": 15041,
+      "git_blob": "530191ab3252a632ec077eaed8988ae5a4819357",
+      "sha256": "87b9bb3bc8a1890bede9445c110056a2959c58167a8e5adb1cca867f6236326c",
+      "same_exact_bytes_at_all_three_refs": true
+    }
+  ],
+  "source_function_locations": [
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "function": "record_use",
+      "source_lines": [
+        46,
+        55
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "function": "record_reinforce",
+      "source_lines": [
+        57,
+        66
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "function": "_erosion_check",
+      "source_lines": [
+        68,
+        109
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "function": "erosion_pass",
+      "source_lines": [
+        111,
+        174
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/undo_log.py",
+      "function": "log_undo",
+      "source_lines": [
+        24,
+        38
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "function": "corroborate",
+      "source_lines": [
+        118,
+        189
+      ]
+    }
+  ],
+  "archive": {
+    "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30.tar.xz",
+    "bytes": 6648,
+    "sha256": "d27c354156dbcee4b3c9a2e5025b8740ed1974a75cd837f2a91db69303b08cc4",
+    "git_blob": "7136d67463762ad1ea02970f227add1cc95c2c3b"
+  },
+  "published_report": {
+    "path": "research/NEX_EROSION_TRIGGER_COUNTER_SOURCE_MODEL_2026-11-30.md",
+    "bytes": 5752,
+    "sha256": "a2af1e252aaabe8b23f8bfc7d5074cc9db8212a11bea139a990a6a8c8caecda8",
+    "git_blob": "2e7814893fa1f66597e0f7d0b4ffe7ef177e118f"
+  },
+  "execution": {
+    "reviewer": "/root/two_status_review",
+    "independent_model_execution_number": 1,
+    "command": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "-B",
+      "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked/driver.py.txt"
+    ],
+    "cwd": "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked",
+    "started_utc": "2026-11-30T16:33:20.182049+00:00",
+    "finished_utc": "2026-11-30T16:33:20.246392+00:00",
+    "elapsed_seconds": 0.06434951799928967,
+    "returncode": 0,
+    "environment": {
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "python_executable": "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "sqlite": "3.53.1",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "scope": "Independent environment recorded here; unchanged driver does not include environment fields, and original archive does not establish original Python/SQLite versions."
+    },
+    "stdout": {
+      "path": "independent.results.json",
+      "bytes": 37857,
+      "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c"
+    },
+    "stderr": {
+      "path": "independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "original_seven_extracted_files_unchanged": true,
+    "original_archive_unchanged": true,
+    "original_report_unchanged": true,
+    "pre_execution_review_sha256": "6a65d58b3cf047fdafc83b6ea302e65cca9436262400ed2f4533e1276577a3f9",
+    "scope": "Exactly one unchanged driver execution. Seven original cases, no extra cases or actual canonical-runtime upgrade. Real source clock untouched."
+  },
+  "comparison": {
+    "pairwise_complete_raw_difference_counts": [
+      28,
+      28,
+      28
+    ],
+    "pairwise_non_clock_difference_counts": [
+      0,
+      0,
+      0
+    ],
+    "all_28_differences_are_scalar_floats": true,
+    "complete_difference_list_file": "independent.full-raw-comparison.json",
+    "raw_normalization_applied": false,
+    "full_receipts_equal": false,
+    "timestamp_classification": "14 real case start/end fields; 4 actual undo INSERT timestamp parameters; 10 corresponding undo row aliases across before/after/final snapshots. Exact SQL and complete other parameters, row identity, cause, alias equality and case intervals independently verified in all three runs."
+  },
+  "counts_per_run": {
+    "use_count_writes": 16,
+    "successful_reads": 18,
+    "operations": 19,
+    "adapter_records": 45,
+    "diagnostics": 5,
+    "reinforce_count_writes": 2,
+    "stage_update_writes": 4,
+    "undo_write_many_rows": 4,
+    "expected_pre_delegation_read_failures": 1
+  },
+  "observed_cases": [
+    {
+      "case": "below_threshold_uses",
+      "operations": 11,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.6,
+            "erosion_stage": "external",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 9,
+            "source": "test",
+            "use_count": 11
+          }
+        ],
+        "undo_events": []
+      }
+    },
+    {
+      "case": "normal_reinforce",
+      "operations": 1,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 0
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796056400.2242997,
+            "belief_id": 1,
+            "cause_ref": "erosion_check:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      }
+    },
+    {
+      "case": "ready_use",
+      "operations": 2,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 2
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796056400.2244465,
+            "belief_id": 1,
+            "cause_ref": "erosion_check:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      }
+    },
+    {
+      "case": "failed_check_then_use",
+      "operations": 2,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 1
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796056400.2246003,
+            "belief_id": 1,
+            "cause_ref": "erosion_check:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      }
+    },
+    {
+      "case": "pass_control",
+      "operations": 1,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 0
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796056400.2247496,
+            "belief_id": 1,
+            "cause_ref": "erosion_pass:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      }
+    },
+    {
+      "case": "locked_control",
+      "operations": 1,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.6,
+            "erosion_stage": "external",
+            "id": 1,
+            "locked": 1,
+            "reinforce_count": 10,
+            "source": "test",
+            "use_count": 1
+          }
+        ],
+        "undo_events": []
+      }
+    },
+    {
+      "case": "protected_control",
+      "operations": 1,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.6,
+            "erosion_stage": "external",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 10,
+            "source": "keystone_seed",
+            "use_count": 1
+          }
+        ],
+        "undo_events": []
+      }
+    }
+  ],
+  "original_comparator_reproduction": {
+    "reviewer": "/root/two_status_review",
+    "started_utc": "2026-11-30T16:33:55.671940+00:00",
+    "finished_utc": "2026-11-30T16:33:55.703985+00:00",
+    "command": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "-B",
+      "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked/compare.py.txt"
+    ],
+    "cwd": "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked",
+    "returncode": 0,
+    "stdout_bytes": 5232,
+    "stdout_sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa",
+    "stderr": "",
+    "original_comparison_sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa",
+    "comparison_output_byte_identical": true,
+    "scope": "One unchanged read-only comparator execution over the original first.json and second.json only. No model cases or source variants executed. Its broad path predicate is separately qualified by independent audit."
+  },
+  "additive_review_qualification": {
+    "finding": "The archived comparator is broader than a general exact-SQL timestamp validator.",
+    "source": "compare.py.txt final predicate: p[-3] == calls OR (calls in p AND p[-2:] == [2, 2]), after accepting any changed field named at/start/end and testing float type/case interval.",
+    "meaning": "It checks candidate clock values and broad path shape, not the SQL statement and undo row identity. No mutation test or new model case was run to demonstrate a variant. The finding is from direct source inspection.",
+    "resolution_for_these_receipts": "A separately saved read-only audit checks every original and independent complete call/result/state and derives only the real undo INSERT timestamp slot and its persisted aliases. All observed 28 differences qualify; zero other differences. The archive and its comparator remain byte-identical.",
+    "scope": "This qualifies the validator guarantee, not the observed source-model outcome or the already bounded no-general-equivalence claim."
+  },
+  "source_and_test_review": [
+    {
+      "source": "erosion.py full module",
+      "finding": "record_use and record_reinforce each commit their own increment and invoke the same original checker. The checker reads reinforcement, source and locked state, resets reinforcement on an advance, raises confidence by 0.02 up to 1, then calls original log_undo. A later ready_use does not add a second undo after the reset."
+    },
+    {
+      "source": "undo_log.py full module",
+      "finding": "The original function supplies unmodified real time and attempts a separate write_many transaction. It catches its own write errors; no undo fault was injected here, so transaction/undo failure behavior is source-inspected only."
+    },
+    {
+      "source": "promotion.py corroborate 118\u2013187",
+      "finding": "The inspected actual promoter calls record_reinforce only after a successful promotion transaction and corroboration edge handling. This model does not execute the promoter, full retrieval or app lifecycle."
+    },
+    {
+      "source": "tests/test_erosion.py full file",
+      "finding": "Existing tests cover use/reinforcement increments, normal threshold, protected source, periodic pass, keyset removal behavior, idempotence, mid-scan failure/recovery and per-row write failure. Their actual canonical fixtures do not supply this exact per-belief checker interruption followed by later use sequence. Tests were read, not rerun."
+    }
+  ],
+  "instrument_limits": [
+    "Synthetic two-table schema and synchronous adapters replace canonical init_all, Writer workers and Reader owners. The controlled row includes only seven belief fields; complete production schemas, defaults and concurrent app activity are not established.",
+    "Exactly 45 adapter records per run include 18 successful reads, one expected pre-SQL read fault and 26 write-row records. Direct DDL, fixture insertion and snapshot queries are outside that adapter trace.",
+    "The fault is precisely before SQL delegation at the first selected read_one. It is cleared before the original checker catches it. The same adapter then handles the subsequent use; no failure or different error was suppressed from the retained diagnostics.",
+    "Four INFO diagnostics and one expected checker read exception are retained. The declared error tap stringifies exception objects; real error-ring/sink behavior is not measured.",
+    "Adapter construction, initial fixture insert/commit, erosion construction and first clock read precede the driver try/finally. Successful execution reaches all seven finally closes, but failures before that try are not a cleanup guarantee.",
+    "Driver source modules and imports are replaced only in the isolated child process. Exactly one independent model run and one read-only archived-comparator run occurred; the independent audit performs no model operations.",
+    "Real raw timestamps are preserved. Independent Python 3.12.14/SQLite 3.53.1 are recorded externally; original archive versions are not reported and are not inferred."
+  ],
+  "unknowns_retained": [
+    "Desired use-versus-reinforcement semantics and founder policy; G-76 remains OPEN.",
+    "Actual canonical-store recreation of the targeted interruption and later use.",
+    "Actual caller scheduling, native/HTTP/model context, live occurrence, host prevalence and concurrency.",
+    "Failure paths beyond the single existing injected read failure, including separate undo write failure.",
+    "Full app or Gate 0 readiness; no runtime, schema, policy, flag or production fix is selected."
+  ],
+  "integrity": {
+    "all_seven_extracted_original_files_unchanged": true,
+    "original_archive_unchanged": true,
+    "original_published_report_unchanged": true,
+    "remote_base64_and_local_archive_bytes_identical": true,
+    "no_repository_edits": true,
+    "no_remote_writes": true,
+    "one_unchanged_model_replay": true,
+    "no_added_model_cases": true,
+    "no_actual_runtime_upgrade": true
+  },
+  "evidence_files": [
+    {
+      "path": "independent.complete-call-and-clock-audit.json",
+      "bytes": 30435,
+      "sha256": "47c9f6f67691e0e39af7874c705c97c1913d7024c1c1a5a2398e54dd738a520a"
+    },
+    {
+      "path": "independent.execution.json",
+      "bytes": 1682,
+      "sha256": "0156263c48da4402a7adae14b6541bb49290d0b0e295b84d5e659806beaed5b0"
+    },
+    {
+      "path": "independent.full-raw-comparison.json",
+      "bytes": 21290,
+      "sha256": "0d1809a27ade31e2f97c5c79d6fe757094bf15f5db82987fa3b2cd29282d0af6"
+    },
+    {
+      "path": "independent.pre-execution-review.json",
+      "bytes": 7439,
+      "sha256": "6a65d58b3cf047fdafc83b6ea302e65cca9436262400ed2f4533e1276577a3f9"
+    },
+    {
+      "path": "independent.results.json",
+      "bytes": 37857,
+      "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c"
+    },
+    {
+      "path": "independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent_review_audit.py.txt",
+      "bytes": 12565,
+      "sha256": "32bed0df351d0e3c330d4ee30dd5beb0de5bd11f807d38e16ee0b31a39e9183c"
+    },
+    {
+      "path": "original-comparator.execution.json",
+      "bytes": 939,
+      "sha256": "05b688997dc5f7c5a9b757fe9fc2123c9d2d020f5141dfe8ad7a4858cf6e5858"
+    },
+    {
+      "path": "original-comparator.reproduced.json",
+      "bytes": 5232,
+      "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa"
+    },
+    {
+      "path": "original-comparator.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "remote-fetch-evidence.json",
+      "bytes": 19314,
+      "sha256": "9a326aa48827824efae966cc3652dfc95949f1cf1faebe2c09ae4fab062a0267"
+    }
+  ]
+}

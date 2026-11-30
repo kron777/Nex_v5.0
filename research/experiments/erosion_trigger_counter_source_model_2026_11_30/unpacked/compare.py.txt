@@ -1,0 +1,22 @@
+import json,sys
+from pathlib import Path
+r=Path(__file__).resolve().parent
+a,b=[json.loads((r/n).read_text()) for n in ('first.json','second.json')];diff=[]
+def walk(x,y,p=()):
+    if type(x)!=type(y):raise AssertionError(p)
+    if isinstance(x,dict):
+        assert x.keys()==y.keys()
+        for k in x:walk(x[k],y[k],p+(k,))
+    elif isinstance(x,list):
+        assert len(x)==len(y)
+        for i,(j,k) in enumerate(zip(x,y)):walk(j,k,p+(i,))
+    elif x!=y:diff.append({'path':list(p),'first':x,'second':y})
+walk(a,b)
+for d in diff:
+    p=d['path']; assert p[0]=='cases';i=p[1];x,y=d['first'],d['second'];ca,cb=a['cases'][i],b['cases'][i]
+    assert type(x)==type(y)==float
+    assert ca['start']<=x<=ca['end'] and cb['start']<=y<=cb['end']
+    if p[-1] not in ('at','start','end'):
+        # actual undo timestamp as third SQL parameter
+        assert p[-3]=='calls' or ('calls' in p and p[-2:]==[2,2]),p
+print(json.dumps({'differences':diff,'stable_differences':0,'cases':len(a['cases']),'operations':sum(len(c['history']) for c in a['cases'])},indent=2))

@@ -1,0 +1,244 @@
+{
+  "reviewed_at_utc": "2026-11-30T16:21:53.134022+00:00",
+  "reviewer": "/root/two_status_review",
+  "status": "pre-execution source/safety review complete; zero independent G-83 executions at this receipt",
+  "archive": {
+    "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30.tar.xz",
+    "bytes": 7116,
+    "sha256": "8cca9a18796a82b163c411323fe0d05c5a79573197015933fb62c258af5bf451",
+    "git_blob": "1bf7ca1be009f6af8b950c5564e21158e938d220"
+  },
+  "report": {
+    "path": "research/NEX_GROOVE_STILLNESS_REPLAY_SOURCE_MODEL_2026-11-30.md",
+    "bytes": 8428,
+    "sha256": "e9ad061e994ce460cf87dde9d7c7f35a89fbf9e101570ffb7a91831372936f5d",
+    "git_blob": "837de80e8999b9a776ceabcf9f32fdf922ae4366"
+  },
+  "source_refs": {
+    "runtime_505": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+    "publication_parent": "2dd30209b276c945c863ab602734463c5d45dfa7",
+    "publication": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4"
+  },
+  "source_pins": [
+    {
+      "path": "theory_x/diversity/groove.py",
+      "git_blob": "1174b9001c7ffc876cec78ae677cb664481ad04e",
+      "sha256": "c1c54b9ba3e7563277e0b29f0f0b7ef6ee1063717cfb93c319014146fb655388",
+      "bytes": 15402,
+      "identical_at_all_three_refs": true
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "git_blob": "de853bd93a11dcfe39ee8afa30a84e5c7b1f8b08",
+      "sha256": "959b05be77b936708c93af74c9dd882abce52980e8dec5192c236a298ebaf112",
+      "bytes": 53300,
+      "identical_at_all_three_refs": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/crystallizer.py",
+      "git_blob": "c0a5cf1388825e7fc9438cf1188aedd8e2ed8959",
+      "sha256": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a",
+      "bytes": 52155,
+      "identical_at_all_three_refs": true
+    },
+    {
+      "path": "gui/server.py",
+      "git_blob": "ecaa6982544e883a50dbf85c5de1e10f74180c67",
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "bytes": 224786,
+      "identical_at_all_three_refs": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "bytes": 267416,
+      "identical_at_all_three_refs": true
+    },
+    {
+      "path": "substrate/schema/beliefs.sql",
+      "git_blob": "44a3f95dbf4c522d84dd030c9c825afffe760b6b",
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+      "bytes": 14762,
+      "identical_at_all_three_refs": true
+    },
+    {
+      "path": "substrate/init_db.py",
+      "git_blob": "494d0a86d2fc42053fd3005d6a6b4e19c376d262",
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+      "bytes": 63560,
+      "identical_at_all_three_refs": true
+    }
+  ],
+  "archive_members": [
+    {
+      "name": "metacog_slice.py.txt",
+      "bytes": 5729,
+      "sha256": "a27a5bac0915e13e934c3840edc64ba72c804075f03827977f49d7fe3d7ef9b8",
+      "git_blob": "1891f120322ae8608244932dcc7597b6c91637e4",
+      "tar_mode": 420,
+      "regular_file": true
+    },
+    {
+      "name": "crystallizer_slice.py.txt",
+      "bytes": 1677,
+      "sha256": "e081250964567cfed1a58be372c1d93c65a8a0397362677fda81ff084a504d19",
+      "git_blob": "a7caab0041decae4b2dc0d88b9141b02a3c37bc8",
+      "tar_mode": 420,
+      "regular_file": true
+    },
+    {
+      "name": "driver.py.txt",
+      "bytes": 7993,
+      "sha256": "2190f7285deae729dc8751c4057aefd2b37427c850a03f43157edc3fb1bfd916",
+      "git_blob": "8795273ad6caf89e2e1dabe63962807ef868aae2",
+      "tar_mode": 420,
+      "regular_file": true
+    },
+    {
+      "name": "first.json",
+      "bytes": 98561,
+      "sha256": "8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1",
+      "git_blob": "6cfd45dd43575c88f705f8e70d15a50920e2a6bb",
+      "tar_mode": 420,
+      "regular_file": true
+    },
+    {
+      "name": "second.json",
+      "bytes": 98561,
+      "sha256": "8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1",
+      "git_blob": "6cfd45dd43575c88f705f8e70d15a50920e2a6bb",
+      "tar_mode": 420,
+      "regular_file": true
+    }
+  ],
+  "extraction": {
+    "destination": "/workspace/scratch/2c1bbb32384d/g83-groove-stillness-independent/unpacked",
+    "new_directory": true,
+    "method": "each validated regular member written with exclusive xb; no extractall",
+    "path_checks": "single relative component, allowlist, exact expected size, no duplicate, no links or special files"
+  },
+  "exact_source_sections": [
+    {
+      "name": "tick_prefix",
+      "source_lines": [
+        242,
+        264
+      ],
+      "archived_in": "metacog_slice.py.txt",
+      "bytes": 930,
+      "sha256": "8291568b52309035e048157d0e87e3d23fe4a911beb3ece33a048d24b7a7d54c",
+      "exact_occurrences": 1
+    },
+    {
+      "name": "_detect_groove",
+      "source_lines": [
+        412,
+        443
+      ],
+      "archived_in": "metacog_slice.py.txt",
+      "bytes": 1245,
+      "sha256": "604c830a633e046eee93c50e7b833d3f96511457e22f2b5038c67b87b4374162",
+      "exact_occurrences": 1
+    },
+    {
+      "name": "_write_event",
+      "source_lines": [
+        1016,
+        1035
+      ],
+      "archived_in": "metacog_slice.py.txt",
+      "bytes": 1059,
+      "sha256": "c603bcc4354c41490db5d45ea62c0bdedd2c5eadf0c369b65b8f53d7ab56582d",
+      "exact_occurrences": 1
+    },
+    {
+      "name": "_maybe_engage_stillness",
+      "source_lines": [
+        1037,
+        1090
+      ],
+      "archived_in": "metacog_slice.py.txt",
+      "bytes": 2115,
+      "sha256": "0e7d1e3092656b56f26fe7ceee2faffbe4ca87e570a2f3ca2eef7f27b1d2f3aa",
+      "exact_occurrences": 1
+    },
+    {
+      "name": "crystallizer_stillness_guard",
+      "source_lines": [
+        301,
+        331
+      ],
+      "archived_in": "crystallizer_slice.py.txt",
+      "bytes": 1594,
+      "sha256": "1e715e490e0fff12cea367e21841b1df0030819d65cedad1326866505feb73c3",
+      "exact_occurrences": 1
+    }
+  ],
+  "exact_constants": [
+    {
+      "line": 50,
+      "literal": "_LOG_SOURCE = \"metacognition\""
+    },
+    {
+      "line": 59,
+      "literal": "_GROOVE_LOOKBACK = 600       # seconds to look back for groove alerts"
+    },
+    {
+      "line": 64,
+      "literal": "_STILLNESS_THRESHOLD  = 3       # groove events in window before stillness fires"
+    },
+    {
+      "line": 65,
+      "literal": "_STILLNESS_WINDOW_S   = 1800    # 30-min sliding window for groove count"
+    },
+    {
+      "line": 66,
+      "literal": "_STILLNESS_DURATION_S = 60.0    # fixed suppression duration (build-tunable)"
+    }
+  ],
+  "original_receipts_byte_identical": true,
+  "test_source_pins": [
+    {
+      "path": "tests/test_metacognition.py",
+      "git_blob": "e2604f7baf113999b89e8c66c8bdf4fae22f5a8d",
+      "sha256": "aa20a00daad47f78797937d69c653fa38cae07ca85c48b7af1a94d79df4ad720",
+      "bytes": 15239,
+      "source_review_only_no_test_execution": true
+    },
+    {
+      "path": "tests/test_stillness.py",
+      "git_blob": "9a855ee570dcc2e1f0b7b1da6c61cfd072de8ea7",
+      "sha256": "48923d831bd1da74a12062f37201f364dbf85bde92b07ed1caed6e6835c336b4",
+      "bytes": 11980,
+      "source_review_only_no_test_execution": true
+    }
+  ],
+  "read_scope": {
+    "all_three_archived_executable_texts_read_in_full": true,
+    "all_executable_texts_parse_without_import": true,
+    "driver_is_top_level": "must execute by subprocess once; never import it",
+    "source_read": "complete tick and archived full methods/guard, cited producer/consumer/schema ranges, complete relevant mock and real-groove test bodies"
+  },
+  "execution_boundary": {
+    "exactly_one_unchanged_replay_authorized": true,
+    "five_existing_cases_only": true,
+    "new_variants": false,
+    "canonical_runtime": false,
+    "network": false,
+    "model": false,
+    "http": false,
+    "real_narrative_or_error_sink": false,
+    "synthetic_in_memory_stores": true,
+    "virtual_clock": true
+  },
+  "pre_run_findings": [
+    "The excerpt tick omits all later detectors/cache/state and its return-state; its None result is not a real full-tick result.",
+    "Source slices and five constant declarations match the #505 Git blobs at all three refs.",
+    "The diagnostic tap records explicitly reported errors, but some source catches are silent; successful read counts must independently support the observed no-error claim.",
+    "Driver closes both connections on successful Case.finish; failure cleanup is not guaranteed by try/finally.",
+    "Full tick unconditionally extends drift findings with value drift, whose keystone cache imports embedding and embeds selected locked tier-1 seeds; absent optional SMV/SP does not remove this dependency.",
+    "Original GrooveSpotter.detect_all also reaches centroid checking when previous window has at least five rows, with embedding work for both windows.",
+    "Existing tests cover individual groove/acknowledgement/age behavior and mocked stillness thresholds/guard checks; they do not execute this joined sequential extracted-source cohort."
+  ]
+}

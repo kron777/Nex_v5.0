@@ -1,0 +1,998 @@
+{
+  "reviewer": "/root/two_status_review",
+  "reviewed_at_utc": "2026-11-30T16:36:30.723326+00:00",
+  "method": "Strict recursive complete JSON comparison; type and missing subtree differences retained. No raw value is changed or suppressed.",
+  "inputs": {
+    "original_first": {
+      "path": "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked/first.json",
+      "bytes": 37851,
+      "sha256": "8c9f1d24812bd62b8aff365161f6f833d97e3ebc0d3388d874b40da88cef55c3"
+    },
+    "original_second": {
+      "path": "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked/second.json",
+      "bytes": 37855,
+      "sha256": "3b60d4fd73056ab4766fb6b9d13684d7bf20c3ecd13b83f670a4d2c514739925"
+    },
+    "independent": {
+      "path": "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/independent.results.json",
+      "bytes": 37857,
+      "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c"
+    }
+  },
+  "comparisons": [
+    {
+      "left": "original_first",
+      "right": "original_second",
+      "recorded_difference_count": 28,
+      "clock_difference_count": 28,
+      "non_clock_difference_count": 0,
+      "differences": [
+        {
+          "path": [
+            "cases",
+            0,
+            "end"
+          ],
+          "left": 1796054994.5138218,
+          "right": 1796054995.1386151
+        },
+        {
+          "path": [
+            "cases",
+            0,
+            "start"
+          ],
+          "left": 1796054994.5132926,
+          "right": 1796054995.138018
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "end"
+          ],
+          "left": 1796054994.5141072,
+          "right": 1796054995.1388917
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5140798,
+          "right": 1796054995.1388566
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5140798,
+          "right": 1796054995.1388566
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "history",
+            0,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054994.5140798,
+          "right": 1796054995.1388566
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "start"
+          ],
+          "left": 1796054994.514,
+          "right": 1796054995.1387947
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "end"
+          ],
+          "left": 1796054994.5143733,
+          "right": 1796054995.139255
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796054995.1392052
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796054995.1392052
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            0,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796054995.1392052
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            1,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796054995.1392052
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            1,
+            "before",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796054995.1392052
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "start"
+          ],
+          "left": 1796054994.514245,
+          "right": 1796054995.139154
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "end"
+          ],
+          "left": 1796054994.514653,
+          "right": 1796054995.1395261
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5146248,
+          "right": 1796054995.1395073
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "history",
+            1,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5146248,
+          "right": 1796054995.1395073
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "history",
+            1,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054994.5146248,
+          "right": 1796054995.1395073
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "start"
+          ],
+          "left": 1796054994.5145493,
+          "right": 1796054995.1394227
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "end"
+          ],
+          "left": 1796054994.5150595,
+          "right": 1796054995.1397302
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5150385,
+          "right": 1796054995.1397102
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5150385,
+          "right": 1796054995.1397102
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "history",
+            0,
+            "calls",
+            2,
+            2,
+            2
+          ],
+          "left": 1796054994.5150385,
+          "right": 1796054995.1397102
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "start"
+          ],
+          "left": 1796054994.5149794,
+          "right": 1796054995.1396532
+        },
+        {
+          "path": [
+            "cases",
+            5,
+            "end"
+          ],
+          "left": 1796054994.5152228,
+          "right": 1796054995.1398876
+        },
+        {
+          "path": [
+            "cases",
+            5,
+            "start"
+          ],
+          "left": 1796054994.5151813,
+          "right": 1796054995.1398475
+        },
+        {
+          "path": [
+            "cases",
+            6,
+            "end"
+          ],
+          "left": 1796054994.5153975,
+          "right": 1796054995.1400332
+        },
+        {
+          "path": [
+            "cases",
+            6,
+            "start"
+          ],
+          "left": 1796054994.515331,
+          "right": 1796054995.1399913
+        }
+      ]
+    },
+    {
+      "left": "original_first",
+      "right": "independent",
+      "recorded_difference_count": 28,
+      "clock_difference_count": 28,
+      "non_clock_difference_count": 0,
+      "differences": [
+        {
+          "path": [
+            "cases",
+            0,
+            "end"
+          ],
+          "left": 1796054994.5138218,
+          "right": 1796056400.2240765
+        },
+        {
+          "path": [
+            "cases",
+            0,
+            "start"
+          ],
+          "left": 1796054994.5132926,
+          "right": 1796056400.2237694
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "end"
+          ],
+          "left": 1796054994.5141072,
+          "right": 1796056400.2243192
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5140798,
+          "right": 1796056400.2242997
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5140798,
+          "right": 1796056400.2242997
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "history",
+            0,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054994.5140798,
+          "right": 1796056400.2242997
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "start"
+          ],
+          "left": 1796054994.514,
+          "right": 1796056400.2241905
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "end"
+          ],
+          "left": 1796054994.5143733,
+          "right": 1796056400.2244778
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            0,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            1,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            1,
+            "before",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5142946,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "start"
+          ],
+          "left": 1796054994.514245,
+          "right": 1796056400.2244139
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "end"
+          ],
+          "left": 1796054994.514653,
+          "right": 1796056400.2246134
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5146248,
+          "right": 1796056400.2246003
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "history",
+            1,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5146248,
+          "right": 1796056400.2246003
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "history",
+            1,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054994.5146248,
+          "right": 1796056400.2246003
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "start"
+          ],
+          "left": 1796054994.5145493,
+          "right": 1796056400.2245545
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "end"
+          ],
+          "left": 1796054994.5150595,
+          "right": 1796056400.2247968
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5150385,
+          "right": 1796056400.2247496
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054994.5150385,
+          "right": 1796056400.2247496
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "history",
+            0,
+            "calls",
+            2,
+            2,
+            2
+          ],
+          "left": 1796054994.5150385,
+          "right": 1796056400.2247496
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "start"
+          ],
+          "left": 1796054994.5149794,
+          "right": 1796056400.224684
+        },
+        {
+          "path": [
+            "cases",
+            5,
+            "end"
+          ],
+          "left": 1796054994.5152228,
+          "right": 1796056400.2249267
+        },
+        {
+          "path": [
+            "cases",
+            5,
+            "start"
+          ],
+          "left": 1796054994.5151813,
+          "right": 1796056400.2248988
+        },
+        {
+          "path": [
+            "cases",
+            6,
+            "end"
+          ],
+          "left": 1796054994.5153975,
+          "right": 1796056400.2250166
+        },
+        {
+          "path": [
+            "cases",
+            6,
+            "start"
+          ],
+          "left": 1796054994.515331,
+          "right": 1796056400.2249928
+        }
+      ]
+    },
+    {
+      "left": "original_second",
+      "right": "independent",
+      "recorded_difference_count": 28,
+      "clock_difference_count": 28,
+      "non_clock_difference_count": 0,
+      "differences": [
+        {
+          "path": [
+            "cases",
+            0,
+            "end"
+          ],
+          "left": 1796054995.1386151,
+          "right": 1796056400.2240765
+        },
+        {
+          "path": [
+            "cases",
+            0,
+            "start"
+          ],
+          "left": 1796054995.138018,
+          "right": 1796056400.2237694
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "end"
+          ],
+          "left": 1796054995.1388917,
+          "right": 1796056400.2243192
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1388566,
+          "right": 1796056400.2242997
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1388566,
+          "right": 1796056400.2242997
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "history",
+            0,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054995.1388566,
+          "right": 1796056400.2242997
+        },
+        {
+          "path": [
+            "cases",
+            1,
+            "start"
+          ],
+          "left": 1796054995.1387947,
+          "right": 1796056400.2241905
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "end"
+          ],
+          "left": 1796054995.139255,
+          "right": 1796056400.2244778
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1392052,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1392052,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            0,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054995.1392052,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            1,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1392052,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "history",
+            1,
+            "before",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1392052,
+          "right": 1796056400.2244465
+        },
+        {
+          "path": [
+            "cases",
+            2,
+            "start"
+          ],
+          "left": 1796054995.139154,
+          "right": 1796056400.2244139
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "end"
+          ],
+          "left": 1796054995.1395261,
+          "right": 1796056400.2246134
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1395073,
+          "right": 1796056400.2246003
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "history",
+            1,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1395073,
+          "right": 1796056400.2246003
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "history",
+            1,
+            "calls",
+            3,
+            2,
+            2
+          ],
+          "left": 1796054995.1395073,
+          "right": 1796056400.2246003
+        },
+        {
+          "path": [
+            "cases",
+            3,
+            "start"
+          ],
+          "left": 1796054995.1394227,
+          "right": 1796056400.2245545
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "end"
+          ],
+          "left": 1796054995.1397302,
+          "right": 1796056400.2247968
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "final",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1397102,
+          "right": 1796056400.2247496
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "history",
+            0,
+            "after",
+            "undo_events",
+            0,
+            "at"
+          ],
+          "left": 1796054995.1397102,
+          "right": 1796056400.2247496
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "history",
+            0,
+            "calls",
+            2,
+            2,
+            2
+          ],
+          "left": 1796054995.1397102,
+          "right": 1796056400.2247496
+        },
+        {
+          "path": [
+            "cases",
+            4,
+            "start"
+          ],
+          "left": 1796054995.1396532,
+          "right": 1796056400.224684
+        },
+        {
+          "path": [
+            "cases",
+            5,
+            "end"
+          ],
+          "left": 1796054995.1398876,
+          "right": 1796056400.2249267
+        },
+        {
+          "path": [
+            "cases",
+            5,
+            "start"
+          ],
+          "left": 1796054995.1398475,
+          "right": 1796056400.2248988
+        },
+        {
+          "path": [
+            "cases",
+            6,
+            "end"
+          ],
+          "left": 1796054995.1400332,
+          "right": 1796056400.2250166
+        },
+        {
+          "path": [
+            "cases",
+            6,
+            "start"
+          ],
+          "left": 1796054995.1399913,
+          "right": 1796056400.2249928
+        }
+      ]
+    }
+  ],
+  "timestamp_qualification": "Only the independently enumerated case start/end, exact undo INSERT timestamp parameter, and its corresponding persisted row aliases are accepted. Exact SQL, complete other parameters, row identity/cause, equality of aliases and per-case time interval are verified first for each receipt.",
+  "original_comparison_complete_difference_list_matches": true,
+  "full_receipts_equal": false,
+  "normalization_applied": false,
+  "environment_limit": "Only the independent execution receipt records Python/SQLite versions. Original versions are not inferred."
+}

@@ -1,0 +1,3229 @@
+{
+  "cases": [
+    {
+      "all_adapter_calls": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999401
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000001
+          ],
+          1,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998201
+          ],
+          {
+            "n": 1
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000002
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999402
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000002
+          ],
+          2,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000002
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998202
+          ],
+          {
+            "n": 2
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000002
+          ],
+          null
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000003
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999403
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000003
+          ],
+          3,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000003
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998203
+          ],
+          {
+            "n": 3
+          }
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO stillness_log (started_at, duration_s, expires_at, trigger, groove_count) VALUES (?, ?, ?, ?, ?)",
+          [
+            1000003,
+            60.0,
+            1000063.0,
+            "sustained_groove",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000003
+          ],
+          {
+            "id": 1
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000004
+          ],
+          {
+            "id": 1
+          }
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999404
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000004
+          ],
+          4,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000004
+          ],
+          {
+            "id": 1
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000004
+          ],
+          {
+            "id": 1
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000063
+          ],
+          null
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000063
+          ],
+          null
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000063
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999463
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000063
+          ],
+          5,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000063
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998263
+          ],
+          {
+            "n": 5
+          }
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO stillness_log (started_at, duration_s, expires_at, trigger, groove_count) VALUES (?, ?, ?, ?, ?)",
+          [
+            1000063,
+            60.0,
+            1000123.0,
+            "sustained_groove",
+            5
+          ],
+          2,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000063
+          ],
+          {
+            "id": 2
+          }
+        ]
+      ],
+      "all_diagnostics": [
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness engaged: 60s on sustained groove (3 groove events in 1800s window)",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness active — skipping fountain crystallization",
+          "source": "fixture-crystallizer"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness active — skipping fountain crystallization",
+          "source": "fixture-crystallizer"
+        },
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness active — skipping fountain crystallization",
+          "source": "fixture-crystallizer"
+        },
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness engaged: 60s on sustained groove (5 groove events in 1800s window)",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness active — skipping fountain crystallization",
+          "source": "fixture-crystallizer"
+        }
+      ],
+      "final": {
+        "groove_alerts": [
+          {
+            "acknowledged_at": null,
+            "alert_type": "exact_repetition",
+            "detected_at": 1000000.0,
+            "id": 1,
+            "pattern": "same pattern",
+            "sample_belief_ids": "[10,11,12]",
+            "severity": 0.7,
+            "window_size": 3
+          }
+        ],
+        "meta_cognition_events": [
+          {
+            "created_at": 1000001.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 1,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          },
+          {
+            "created_at": 1000002.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 2,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          },
+          {
+            "created_at": 1000003.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 3,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          },
+          {
+            "created_at": 1000004.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 4,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          },
+          {
+            "created_at": 1000063.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 5,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          }
+        ],
+        "stillness_log": [
+          {
+            "duration_s": 60.0,
+            "expires_at": 1000063.0,
+            "groove_count": 3,
+            "id": 1,
+            "started_at": 1000003.0,
+            "trigger": "sustained_groove"
+          },
+          {
+            "duration_s": 60.0,
+            "expires_at": 1000123.0,
+            "groove_count": 5,
+            "id": 2,
+            "started_at": 1000063.0,
+            "trigger": "sustained_groove"
+          }
+        ]
+      },
+      "name": "one-unacknowledged-replayed",
+      "steps": [
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999401
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000001
+              ],
+              1,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998201
+              ],
+              {
+                "n": 1
+              }
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            }
+          ],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000001,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000002
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999402
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000002
+              ],
+              2,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000002
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998202
+              ],
+              {
+                "n": 2
+              }
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000002
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            }
+          ],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000002,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000003
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999403
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000003
+              ],
+              3,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000003
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998203
+              ],
+              {
+                "n": 3
+              }
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO stillness_log (started_at, duration_s, expires_at, trigger, groove_count) VALUES (?, ?, ?, ?, ?)",
+              [
+                1000003,
+                60.0,
+                1000063.0,
+                "sustained_groove",
+                3
+              ],
+              1,
+              1
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000003
+              ],
+              {
+                "id": 1
+              }
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness engaged: 60s on sustained groove (3 groove events in 1800s window)",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness active — skipping fountain crystallization",
+              "source": "fixture-crystallizer"
+            }
+          ],
+          "guard_after": null,
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000003,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000004.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 4,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000004
+              ],
+              {
+                "id": 1
+              }
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999404
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000004
+              ],
+              4,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000004
+              ],
+              {
+                "id": 1
+              }
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000004
+              ],
+              {
+                "id": 1
+              }
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "Stillness active — skipping fountain crystallization",
+              "source": "fixture-crystallizer"
+            },
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness active — skipping fountain crystallization",
+              "source": "fixture-crystallizer"
+            }
+          ],
+          "guard_after": null,
+          "guard_before": null,
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000004,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000004.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 4,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000004.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 4,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000063
+              ],
+              null
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000063
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [],
+          "now": 1000063,
+          "selected_ids": [],
+          "tick": false
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000004.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 4,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000063.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 5,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              },
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000123.0,
+                "groove_count": 5,
+                "id": 2,
+                "started_at": 1000063.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000002.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000003.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000004.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 4,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000063.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000003.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000063
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999463
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000063
+              ],
+              5,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000063
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998263
+              ],
+              {
+                "n": 5
+              }
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO stillness_log (started_at, duration_s, expires_at, trigger, groove_count) VALUES (?, ?, ?, ?, ?)",
+              [
+                1000063,
+                60.0,
+                1000123.0,
+                "sustained_groove",
+                5
+              ],
+              2,
+              1
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000063
+              ],
+              {
+                "id": 2
+              }
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness engaged: 60s on sustained groove (5 groove events in 1800s window)",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness active — skipping fountain crystallization",
+              "source": "fixture-crystallizer"
+            }
+          ],
+          "guard_after": null,
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000063,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        }
+      ]
+    },
+    {
+      "all_adapter_calls": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999401
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000001
+          ],
+          1,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998201
+          ],
+          {
+            "n": 1
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "fixture-producer",
+          "write",
+          "UPDATE groove_alerts SET acknowledged_at=? WHERE id=?",
+          [
+            1000001.5,
+            1
+          ],
+          1,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000002
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999402
+          ],
+          []
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000002
+          ],
+          null
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000003
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999403
+          ],
+          []
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000003
+          ],
+          null
+        ]
+      ],
+      "all_diagnostics": [
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        }
+      ],
+      "final": {
+        "groove_alerts": [
+          {
+            "acknowledged_at": 1000001.5,
+            "alert_type": "exact_repetition",
+            "detected_at": 1000000.0,
+            "id": 1,
+            "pattern": "same pattern",
+            "sample_belief_ids": "[10,11,12]",
+            "severity": 0.7,
+            "window_size": 3
+          }
+        ],
+        "meta_cognition_events": [
+          {
+            "created_at": 1000001.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 1,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          }
+        ],
+        "stillness_log": []
+      },
+      "name": "acknowledgement-after-first",
+      "steps": [
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999401
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000001
+              ],
+              1,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998201
+              ],
+              {
+                "n": 1
+              }
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            }
+          ],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000001,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": 1000001.5,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": 1000001.5,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000002
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999402
+              ],
+              []
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000002
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [],
+          "now": 1000002,
+          "selected_ids": [],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": 1000001.5,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": 1000001.5,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000003
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999403
+              ],
+              []
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000003
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [],
+          "now": 1000003,
+          "selected_ids": [],
+          "tick": true
+        }
+      ]
+    },
+    {
+      "all_adapter_calls": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            999998,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            999999,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          2,
+          1
+        ],
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          3,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999401
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 3,
+              "pattern": "same pattern",
+              "severity": 0.7
+            },
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 999999.0,
+              "id": 2,
+              "pattern": "same pattern",
+              "severity": 0.7
+            },
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 999998.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000001
+          ],
+          1,
+          1
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000001
+          ],
+          2,
+          1
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000001
+          ],
+          3,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998201
+          ],
+          {
+            "n": 3
+          }
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO stillness_log (started_at, duration_s, expires_at, trigger, groove_count) VALUES (?, ?, ?, ?, ?)",
+          [
+            1000001,
+            60.0,
+            1000061.0,
+            "sustained_groove",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          {
+            "id": 1
+          }
+        ]
+      ],
+      "all_diagnostics": [
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness engaged: 60s on sustained groove (3 groove events in 1800s window)",
+          "source": "metacognition"
+        },
+        {
+          "level": "INFO",
+          "message": "Stillness active — skipping fountain crystallization",
+          "source": "fixture-crystallizer"
+        }
+      ],
+      "final": {
+        "groove_alerts": [
+          {
+            "acknowledged_at": null,
+            "alert_type": "exact_repetition",
+            "detected_at": 999998.0,
+            "id": 1,
+            "pattern": "same pattern",
+            "sample_belief_ids": "[10,11,12]",
+            "severity": 0.7,
+            "window_size": 3
+          },
+          {
+            "acknowledged_at": null,
+            "alert_type": "exact_repetition",
+            "detected_at": 999999.0,
+            "id": 2,
+            "pattern": "same pattern",
+            "sample_belief_ids": "[10,11,12]",
+            "severity": 0.7,
+            "window_size": 3
+          },
+          {
+            "acknowledged_at": null,
+            "alert_type": "exact_repetition",
+            "detected_at": 1000000.0,
+            "id": 3,
+            "pattern": "same pattern",
+            "sample_belief_ids": "[10,11,12]",
+            "severity": 0.7,
+            "window_size": 3
+          }
+        ],
+        "meta_cognition_events": [
+          {
+            "created_at": 1000001.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 1,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          },
+          {
+            "created_at": 1000001.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 2,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          },
+          {
+            "created_at": 1000001.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 3,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          }
+        ],
+        "stillness_log": [
+          {
+            "duration_s": 60.0,
+            "expires_at": 1000061.0,
+            "groove_count": 3,
+            "id": 1,
+            "started_at": 1000001.0,
+            "trigger": "sustained_groove"
+          }
+        ]
+      },
+      "name": "three-distinct-alert-ids",
+      "steps": [
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 999998.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              },
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 999999.0,
+                "id": 2,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              },
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 3,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 2,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              },
+              {
+                "created_at": 1000001.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 3,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": [
+              {
+                "duration_s": 60.0,
+                "expires_at": 1000061.0,
+                "groove_count": 3,
+                "id": 1,
+                "started_at": 1000001.0,
+                "trigger": "sustained_groove"
+              }
+            ]
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 999998.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              },
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 999999.0,
+                "id": 2,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              },
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 3,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999401
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 3,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                },
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 999999.0,
+                  "id": 2,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                },
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 999998.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000001
+              ],
+              1,
+              1
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000001
+              ],
+              2,
+              1
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000001
+              ],
+              3,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998201
+              ],
+              {
+                "n": 3
+              }
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO stillness_log (started_at, duration_s, expires_at, trigger, groove_count) VALUES (?, ?, ?, ?, ?)",
+              [
+                1000001,
+                60.0,
+                1000061.0,
+                "sustained_groove",
+                3
+              ],
+              1,
+              1
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              {
+                "id": 1
+              }
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness engaged: 60s on sustained groove (3 groove events in 1800s window)",
+              "source": "metacognition"
+            },
+            {
+              "level": "INFO",
+              "message": "Stillness active — skipping fountain crystallization",
+              "source": "fixture-crystallizer"
+            }
+          ],
+          "guard_after": null,
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              3
+            ],
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              2
+            ],
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000001,
+          "selected_ids": [
+            3,
+            2,
+            1
+          ],
+          "tick": true
+        }
+      ]
+    },
+    {
+      "all_adapter_calls": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000599
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999999
+          ],
+          [
+            {
+              "alert_type": "exact_repetition",
+              "detected_at": 1000000.0,
+              "id": 1,
+              "pattern": "same pattern",
+              "severity": 0.7
+            }
+          ]
+        ],
+        [
+          "metacognition-writer",
+          "write",
+          "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+          [
+            "groove",
+            "Groove alert: exact_repetition — pattern: same pattern",
+            0.7,
+            "groove_spotter/exact_repetition",
+            1000599
+          ],
+          1,
+          1
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000599
+          ],
+          null
+        ],
+        [
+          "metacognition-reader",
+          "read_one",
+          "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+          [
+            998799
+          ],
+          {
+            "n": 1
+          }
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000599
+          ],
+          null
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000600
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            1000000
+          ],
+          []
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000600
+          ],
+          null
+        ]
+      ],
+      "all_diagnostics": [
+        {
+          "level": "INFO",
+          "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+          "source": "metacognition"
+        }
+      ],
+      "final": {
+        "groove_alerts": [
+          {
+            "acknowledged_at": null,
+            "alert_type": "exact_repetition",
+            "detected_at": 1000000.0,
+            "id": 1,
+            "pattern": "same pattern",
+            "sample_belief_ids": "[10,11,12]",
+            "severity": 0.7,
+            "window_size": 3
+          }
+        ],
+        "meta_cognition_events": [
+          {
+            "created_at": 1000599.0,
+            "description": "Groove alert: exact_repetition — pattern: same pattern",
+            "event_type": "groove",
+            "id": 1,
+            "resolved_at": null,
+            "severity": 0.7,
+            "source": "groove_spotter/exact_repetition"
+          }
+        ],
+        "stillness_log": []
+      },
+      "name": "strict-alert-age-boundary",
+      "steps": [
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000599.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000599
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999999
+              ],
+              [
+                {
+                  "alert_type": "exact_repetition",
+                  "detected_at": 1000000.0,
+                  "id": 1,
+                  "pattern": "same pattern",
+                  "severity": 0.7
+                }
+              ]
+            ],
+            [
+              "metacognition-writer",
+              "write",
+              "INSERT INTO meta_cognition_events (event_type, description, severity, source, created_at) VALUES (?, ?, ?, ?, ?)",
+              [
+                "groove",
+                "Groove alert: exact_repetition — pattern: same pattern",
+                0.7,
+                "groove_spotter/exact_repetition",
+                1000599
+              ],
+              1,
+              1
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000599
+              ],
+              null
+            ],
+            [
+              "metacognition-reader",
+              "read_one",
+              "SELECT COUNT(*) AS n FROM meta_cognition_events WHERE event_type = 'groove' AND created_at >= ?",
+              [
+                998799
+              ],
+              {
+                "n": 1
+              }
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000599
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "metacognition event: groove — Groove alert: exact_repetition — pattern: same pattern",
+              "source": "metacognition"
+            }
+          ],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [
+            [
+              "I noticed I am repeatedly returning to same pattern",
+              "groove",
+              1
+            ]
+          ],
+          "now": 1000599,
+          "selected_ids": [
+            1
+          ],
+          "tick": true
+        },
+        {
+          "after": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000599.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [
+              {
+                "acknowledged_at": null,
+                "alert_type": "exact_repetition",
+                "detected_at": 1000000.0,
+                "id": 1,
+                "pattern": "same pattern",
+                "sample_belief_ids": "[10,11,12]",
+                "severity": 0.7,
+                "window_size": 3
+              }
+            ],
+            "meta_cognition_events": [
+              {
+                "created_at": 1000599.0,
+                "description": "Groove alert: exact_repetition — pattern: same pattern",
+                "event_type": "groove",
+                "id": 1,
+                "resolved_at": null,
+                "severity": 0.7,
+                "source": "groove_spotter/exact_repetition"
+              }
+            ],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000600
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                1000000
+              ],
+              []
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000600
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [],
+          "now": 1000600,
+          "selected_ids": [],
+          "tick": true
+        }
+      ]
+    },
+    {
+      "all_adapter_calls": [
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ],
+        [
+          "groove-reader",
+          "read",
+          "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+          [
+            999401
+          ],
+          []
+        ],
+        [
+          "crystallizer-reader",
+          "read_one",
+          "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+          [
+            1000001
+          ],
+          null
+        ]
+      ],
+      "all_diagnostics": [],
+      "final": {
+        "groove_alerts": [],
+        "meta_cognition_events": [],
+        "stillness_log": []
+      },
+      "name": "empty-pool",
+      "steps": [
+        {
+          "after": {
+            "groove_alerts": [],
+            "meta_cognition_events": [],
+            "stillness_log": []
+          },
+          "before": {
+            "groove_alerts": [],
+            "meta_cognition_events": [],
+            "stillness_log": []
+          },
+          "calls": [
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ],
+            [
+              "groove-reader",
+              "read",
+              "SELECT id, alert_type, severity, pattern, detected_at FROM groove_alerts WHERE detected_at > ? AND acknowledged_at IS NULL ORDER BY detected_at DESC LIMIT 3",
+              [
+                999401
+              ],
+              []
+            ],
+            [
+              "crystallizer-reader",
+              "read_one",
+              "SELECT id FROM stillness_log WHERE expires_at > ? LIMIT 1",
+              [
+                1000001
+              ],
+              null
+            ]
+          ],
+          "diagnostics": [],
+          "guard_after": "reached-after-guard",
+          "guard_before": "reached-after-guard",
+          "narrative_tap": [],
+          "now": 1000001,
+          "selected_ids": [],
+          "tick": true
+        }
+      ]
+    }
+  ],
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "scope": "exact groove-prefix and detector/write/stillness methods + exact crystallizer guard; synthetic SQLite adapters, virtual clock, narrative/diagnostic taps, trace=None; not complete tick or crystallizer",
+  "slice_git_blobs": {
+    "crystallizer_slice.py.txt": "a7caab0041decae4b2dc0d88b9141b02a3c37bc8",
+    "metacog_slice.py.txt": "1891f120322ae8608244932dcc7597b6c91637e4"
+  },
+  "source_ref": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "sqlite": "3.53.1"
+}

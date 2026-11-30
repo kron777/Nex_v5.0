@@ -1,0 +1,143 @@
+{
+  "reviewer": "/root/two_status_review",
+  "reviewed_at_utc": "2026-11-30T16:25:54.416229+00:00",
+  "repository": "kron777/Nex_v5.0",
+  "publication_head": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4",
+  "run_id": 46457924515,
+  "job_id": 141985889389,
+  "run_attempt": 1,
+  "run_number": 3889,
+  "run_status": "completed",
+  "conclusion": "success",
+  "actual_tested_merge": "7b8926e85aed7964009a8a5d50d21beb9b340e60",
+  "actual_merge_base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "job_steps_all_successful": true,
+  "pytest": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 178.2,
+    "known_intentional_deselections": 0
+  },
+  "sandbox_probe": "passed; unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network",
+  "baseline": "OK",
+  "mind_map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "check_verify_completed": true,
+    "warnings_retained": true
+  },
+  "warnings": [
+    "Missing VIRTUE_SLATE.md doctrine citation",
+    "Missing mental_factors_inventory_alobha_spec.txt doctrine citation",
+    "p13_finitude past-due UNBLOCK emitted twice",
+    "actions/checkout@v4 Node.js 20 deprecation / forced Node.js 24"
+  ],
+  "log": {
+    "path": "job_141985889389.log",
+    "bytes": 165624,
+    "lines": 1322,
+    "sha256": "b838d72675d9e2453d021a6265691367160305c71833520f46c5e2a755ed0a87",
+    "initial_bom_preserved": true,
+    "source": "independently fetched completed job log using github_fetch_workflow_job_logs; not inferred from status badge"
+  },
+  "github_metadata": {
+    "path": "github-metadata.json",
+    "sha256": "8b3f5cbe613821fa93d5de0cbf6923a2847cdac1d8597ef1fd30f4b85e99910a",
+    "run_html_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46457924515"
+  },
+  "source_pins": [
+    {
+      "path": ".github/workflows/tests.yml",
+      "git_blob": "779210ce60397f83f92a16054db27411a9c86cd4",
+      "sha256": "865ed7f3c4605413b93f7f535d16bf620f3ae17e643e85bcf0826dbe19f638b4",
+      "bytes": 1956
+    },
+    {
+      "path": "scripts/check_test_baseline.py",
+      "git_blob": "748d80d0c1f09826af993429e843eeed09696639",
+      "sha256": "0bd894f2be3ab27ed841be86a041905d7612a6c462a7ad73a51901aafb9850fd",
+      "bytes": 2291
+    }
+  ],
+  "log_evidence": {
+    "tested_merge": [
+      {
+        "line": 661,
+        "text": "2026-11-30T16:06:12.1868490Z HEAD is now at 7b8926e8 Merge 1e3dd15d24b911c971fc7c1ce3852d20208de1c4 into a5648e35ba71a949259a50a898845f66ec834431"
+      }
+    ],
+    "full_checkout_hash": [
+      {
+        "line": 664,
+        "text": "2026-11-30T16:06:12.1934531Z 7b8926e85aed7964009a8a5d50d21beb9b340e60"
+      }
+    ],
+    "sandbox": [
+      {
+        "line": 1253,
+        "text": "2026-11-30T16:08:03.2553626Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network"
+      }
+    ],
+    "deselections": [
+      {
+        "line": 1254,
+        "text": "2026-11-30T16:08:03.3461848Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run."
+      }
+    ],
+    "pytest": [
+      {
+        "line": 1299,
+        "text": "2026-11-30T16:11:02.0776650Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 178.20s (0:02:58)"
+      }
+    ],
+    "baseline": [
+      {
+        "line": 1301,
+        "text": "2026-11-30T16:11:03.2213759Z [baseline] OK \u2014 no failures outside the known-intentional set."
+      }
+    ],
+    "mind_map": [
+      {
+        "line": 1302,
+        "text": "2026-11-30T16:11:04.8150382Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+      }
+    ],
+    "doctrine_missing_virtue": [
+      {
+        "line": 1303,
+        "text": "2026-11-30T16:11:04.8151330Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md"
+      }
+    ],
+    "doctrine_missing_factors": [
+      {
+        "line": 1304,
+        "text": "2026-11-30T16:11:04.8152204Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt"
+      }
+    ],
+    "p13_past_due": [
+      {
+        "line": 1305,
+        "text": "2026-11-30T16:11:04.8153070Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+      },
+      {
+        "line": 1306,
+        "text": "2026-11-30T16:11:04.8153656Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+      }
+    ],
+    "node20": [
+      {
+        "line": 1322,
+        "text": "2026-11-30T16:11:05.0884719Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+      }
+    ]
+  },
+  "scope": [
+    "This completed CI belongs only to head 1e3dd15d and its stated tested merge, not a later branch head.",
+    "Baseline pytest and map passing do not execute the archived .tar.xz source model. Its one independent replay is separately recorded.",
+    "Existing warnings are retained. No Gate 0, merge, runtime-contract or actual G-83 upgrade claim."
+  ]
+}

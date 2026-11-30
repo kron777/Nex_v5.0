@@ -1,0 +1,443 @@
+{
+  "reviewed_at_utc": "2026-11-30T16:24:42.550818+00:00",
+  "scope": "Read-only audit of retained raw JSON and inspected unchanged source; no replay or added model cases.",
+  "totals": {
+    "successful_guard_reads": 26,
+    "successful_groove_reads": 12,
+    "successful_active_stillness_reads": 8,
+    "successful_event_count_reads": 7,
+    "steps": 13,
+    "prefix_ticks": 12,
+    "observer_only_steps": 1,
+    "event_writes": 10,
+    "stillness_writes": 3,
+    "narrative_tap_calls": 10,
+    "diagnostics": 18,
+    "adapter_records": 73,
+    "fixture_writes": 7
+  },
+  "cases": [
+    {
+      "name": "one-unacknowledged-replayed",
+      "counts": {
+        "successful_guard_reads": 12,
+        "successful_groove_reads": 5,
+        "successful_active_stillness_reads": 5,
+        "successful_event_count_reads": 4,
+        "steps": 6,
+        "prefix_ticks": 5,
+        "observer_only_steps": 1,
+        "event_writes": 5,
+        "stillness_writes": 2,
+        "narrative_tap_calls": 5,
+        "diagnostics": 11,
+        "adapter_records": 34,
+        "fixture_writes": 1
+      },
+      "adapter_counts": {
+        "fixture-producer/write": 1,
+        "crystallizer-reader/read_one": 12,
+        "groove-reader/read": 5,
+        "metacognition-writer/write": 7,
+        "metacognition-reader/read_one": 9
+      },
+      "fixture_writes": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ]
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "virtual_now": 1000001,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 1,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 1,
+          "virtual_now": 1000002,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 1,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 2,
+          "virtual_now": 1000003,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 1,
+          "stillness_writes": 1,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 3,
+          "virtual_now": 1000004,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 1,
+          "event_writes": 1,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 4,
+          "virtual_now": 1000063,
+          "tick": false,
+          "selected_ids": [],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 0,
+          "metacognition_successful_reads": 0,
+          "event_writes": 0,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 5,
+          "virtual_now": 1000063,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 1,
+          "stillness_writes": 1,
+          "all_required_sql_and_parameters_and_results_verified": true
+        }
+      ],
+      "final_tables_match_last_step": true
+    },
+    {
+      "name": "acknowledgement-after-first",
+      "counts": {
+        "successful_guard_reads": 6,
+        "successful_groove_reads": 3,
+        "successful_active_stillness_reads": 1,
+        "successful_event_count_reads": 1,
+        "steps": 3,
+        "prefix_ticks": 3,
+        "observer_only_steps": 0,
+        "event_writes": 1,
+        "stillness_writes": 0,
+        "narrative_tap_calls": 1,
+        "diagnostics": 1,
+        "adapter_records": 14,
+        "fixture_writes": 2
+      },
+      "adapter_counts": {
+        "fixture-producer/write": 2,
+        "crystallizer-reader/read_one": 6,
+        "groove-reader/read": 3,
+        "metacognition-writer/write": 1,
+        "metacognition-reader/read_one": 2
+      },
+      "fixture_writes": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "fixture-producer",
+          "write",
+          "UPDATE groove_alerts SET acknowledged_at=? WHERE id=?",
+          [
+            1000001.5,
+            1
+          ],
+          1,
+          1
+        ]
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "virtual_now": 1000001,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 1,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 1,
+          "virtual_now": 1000002,
+          "tick": true,
+          "selected_ids": [],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 0,
+          "event_writes": 0,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 2,
+          "virtual_now": 1000003,
+          "tick": true,
+          "selected_ids": [],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 0,
+          "event_writes": 0,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        }
+      ],
+      "final_tables_match_last_step": true
+    },
+    {
+      "name": "three-distinct-alert-ids",
+      "counts": {
+        "successful_guard_reads": 2,
+        "successful_groove_reads": 1,
+        "successful_active_stillness_reads": 1,
+        "successful_event_count_reads": 1,
+        "steps": 1,
+        "prefix_ticks": 1,
+        "observer_only_steps": 0,
+        "event_writes": 3,
+        "stillness_writes": 1,
+        "narrative_tap_calls": 3,
+        "diagnostics": 5,
+        "adapter_records": 12,
+        "fixture_writes": 3
+      },
+      "adapter_counts": {
+        "fixture-producer/write": 3,
+        "crystallizer-reader/read_one": 2,
+        "groove-reader/read": 1,
+        "metacognition-writer/write": 4,
+        "metacognition-reader/read_one": 2
+      },
+      "fixture_writes": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            999998,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ],
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            999999,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          2,
+          1
+        ],
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          3,
+          1
+        ]
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "virtual_now": 1000001,
+          "tick": true,
+          "selected_ids": [
+            3,
+            2,
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 3,
+          "stillness_writes": 1,
+          "all_required_sql_and_parameters_and_results_verified": true
+        }
+      ],
+      "final_tables_match_last_step": true
+    },
+    {
+      "name": "strict-alert-age-boundary",
+      "counts": {
+        "successful_guard_reads": 4,
+        "successful_groove_reads": 2,
+        "successful_active_stillness_reads": 1,
+        "successful_event_count_reads": 1,
+        "steps": 2,
+        "prefix_ticks": 2,
+        "observer_only_steps": 0,
+        "event_writes": 1,
+        "stillness_writes": 0,
+        "narrative_tap_calls": 1,
+        "diagnostics": 1,
+        "adapter_records": 10,
+        "fixture_writes": 1
+      },
+      "adapter_counts": {
+        "fixture-producer/write": 1,
+        "crystallizer-reader/read_one": 4,
+        "groove-reader/read": 2,
+        "metacognition-writer/write": 1,
+        "metacognition-reader/read_one": 2
+      },
+      "fixture_writes": [
+        [
+          "fixture-producer",
+          "write",
+          "INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)",
+          [
+            1000000,
+            "exact_repetition",
+            0.7,
+            "same pattern",
+            "[10,11,12]",
+            3
+          ],
+          1,
+          1
+        ]
+      ],
+      "steps": [
+        {
+          "index": 0,
+          "virtual_now": 1000599,
+          "tick": true,
+          "selected_ids": [
+            1
+          ],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 2,
+          "event_writes": 1,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        },
+        {
+          "index": 1,
+          "virtual_now": 1000600,
+          "tick": true,
+          "selected_ids": [],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 0,
+          "event_writes": 0,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        }
+      ],
+      "final_tables_match_last_step": true
+    },
+    {
+      "name": "empty-pool",
+      "counts": {
+        "successful_guard_reads": 2,
+        "successful_groove_reads": 1,
+        "steps": 1,
+        "prefix_ticks": 1,
+        "observer_only_steps": 0,
+        "event_writes": 0,
+        "stillness_writes": 0,
+        "narrative_tap_calls": 0,
+        "diagnostics": 0,
+        "adapter_records": 3,
+        "fixture_writes": 0
+      },
+      "adapter_counts": {
+        "crystallizer-reader/read_one": 2,
+        "groove-reader/read": 1
+      },
+      "fixture_writes": [],
+      "steps": [
+        {
+          "index": 0,
+          "virtual_now": 1000001,
+          "tick": true,
+          "selected_ids": [],
+          "guard_successful_reads": 2,
+          "groove_successful_reads": 1,
+          "metacognition_successful_reads": 0,
+          "event_writes": 0,
+          "stillness_writes": 0,
+          "all_required_sql_and_parameters_and_results_verified": true
+        }
+      ],
+      "final_tables_match_last_step": true
+    }
+  ],
+  "silent_catch_limit": "Both guard and active-stillness source have silent except blocks. This actual replay contains each expected successful read with exact SQL/parameters/result, including all negative returns. Thus these five observed cases did not rely on a swallowed read exception. The driver is not claimed to detect every future swallowed exception.",
+  "adapter_coverage": "73 source/fixture adapter entries; direct schema setup and snapshot SELECT calls occur outside the adapter trace. No claim that adapter entries cover every SQLite operation.",
+  "cleanup_limit": "Successful Case.finish checks both transaction flags and closes both in-memory connections by inspected control flow. No counted connection spy or failure-cleanup guarantee; no physical stores remain to audit."
+}

@@ -1,0 +1,65 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-B",
+    "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/unpacked/probe.py"
+  ],
+  "cwd": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/unpacked",
+  "started_utc": "2026-11-30T16:05:14.243380+00:00",
+  "finished_utc": "2026-11-30T16:05:14.303557+00:00",
+  "returncode": 0,
+  "stdout_path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.results.json",
+  "stdout_bytes": 39751,
+  "stdout_sha256": "da7c8eb0800d75c85db30f61bec08eeab151a1fdea0b2099c6238e7f16676fd5",
+  "stderr": "",
+  "python_version": "3.12.14",
+  "probe_sha256": "eeafdbe289d0e217957b18c3018f0d108935c0810a758df9ba1e3ac3bbe8cb5e",
+  "unpacked_files_before": {
+    "first.json": {
+      "bytes": 39751,
+      "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd"
+    },
+    "probe.py": {
+      "bytes": 4849,
+      "sha256": "eeafdbe289d0e217957b18c3018f0d108935c0810a758df9ba1e3ac3bbe8cb5e"
+    },
+    "second.json": {
+      "bytes": 39751,
+      "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd"
+    },
+    "source/generator_excerpt.txt": {
+      "bytes": 662,
+      "sha256": "880b236c8beeab61c293c731e0a6e0c5680a01135de613110e7b8d050b99e6ac"
+    },
+    "source/reanimate.py": {
+      "bytes": 1274,
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67"
+    }
+  },
+  "unpacked_files_after": {
+    "first.json": {
+      "bytes": 39751,
+      "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd"
+    },
+    "probe.py": {
+      "bytes": 4849,
+      "sha256": "eeafdbe289d0e217957b18c3018f0d108935c0810a758df9ba1e3ac3bbe8cb5e"
+    },
+    "second.json": {
+      "bytes": 39751,
+      "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd"
+    },
+    "source/generator_excerpt.txt": {
+      "bytes": 662,
+      "sha256": "880b236c8beeab61c293c731e0a6e0c5680a01135de613110e7b8d050b99e6ac"
+    },
+    "source/reanimate.py": {
+      "bytes": 1274,
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67"
+    }
+  },
+  "unpacked_files_unchanged": true,
+  "original_archive_unchanged": true,
+  "original_report_unchanged": true,
+  "execution_scope": "Exactly one unchanged five-case extracted-source/in-memory SQLite model replay; no extra cases, canonical runtime, full Fountain, clock loop, provider/model request or repository change."
+}

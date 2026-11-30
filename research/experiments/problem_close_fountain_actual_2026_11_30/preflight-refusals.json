@@ -1,0 +1,84 @@
+{
+  "driver_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+  "controls": [
+    {
+      "name": "existing_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/guards/existing-run",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/guards/existing-output.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "response": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink"
+      },
+      "workdir_not_created": true
+    },
+    {
+      "name": "output_inside_runtime",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/guards/inside-run",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-review505/refusal-output.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_inside_runtime\"}\n",
+      "stderr": "",
+      "response": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_inside_runtime"
+      },
+      "workdir_not_created": true
+    },
+    {
+      "name": "dirty_runtime",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/guards/dirty-run",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/guards/dirty-output.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"dirty_runtime\"}\n",
+      "stderr": "",
+      "response": {
+        "exitcode": 3,
+        "abort_reason": "dirty_runtime"
+      },
+      "workdir_not_created": true
+    }
+  ],
+  "runtime_entry_count": 1101,
+  "runtime_before_after_equal": true,
+  "existing_output_unchanged": true,
+  "actual_experiment_cases_executed": 0,
+  "scope": "Three preflight refusal controls only; no NEX owner or experimental observation was constructed. The sole dirty marker was created by this audit and removed in finally."
+}

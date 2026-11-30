@@ -1,0 +1,19 @@
+{
+  "scope": "Static self-check of the saved proposal; no runtime module imported, no fixture/test executed.",
+  "protocol_sha256": "627e7b24af61ee468053b97d28aad1acb83cd7bb56fd43629b0a608064621f95",
+  "runtime_clean_exact505": true,
+  "pins_verified_again": true,
+  "critical_source_facts": {
+    "generator_default_budgets": "_retrieve_context_beliefs(self, own_n: int = 7, seed_n: int = 2)",
+    "two_owned_rows_fit": "Two fountain_insight rows share fixture-g80: under own7, source cap3, branch cap2, neither is excluded by a cap; no surplus own candidate remains to save as residue.",
+    "ordinary_before_pop": "Original own/seed reads occur before the pending pop, while ordinary rows are appended to result afterward. Pending overwrite does not modify either belief row or the already-queryable ordinary eligibility fields.",
+    "native_row_shapes": "Dedicated B is converted to a six-column dict; ordinary rows retain branch_id/boost_value columns and their native row type. Matching ID does not imply identical row shape.",
+    "governor": "An actual conversations Reader is supplied. Healthy empty genius_tags means cadence remains20; counters20 and40 are fixture controls and both satisfy it.",
+    "residue": "The original _reap can update its module-level timestamp and issue an empty DELETE; no suppression or all-store-readonly assumption is allowed.",
+    "producer_boundary": "Canonical fixture beliefs/dormant eligibility rows are explicit setup. No scanner or production crystallizer/tags producer is credited.",
+    "counter_boundary": "No actual fires or notify_fire calls occur, and the ClockRunner-local candidate slot is not consumed.",
+    "return_boundary": "Complete retrieval list only; no prompt rendering/model request/uptake claim."
+  },
+  "three_preflight_controls_scope": "The existing instrument family rejects occupied output, occupied evidence directory, and a destination inside the pinned runtime before helper/runtime access; symlink/path-overlap protections remain in its general preflight. The future instrument must retain exact chosen refusal commands and expected exit3 receipts without adding runtime observation variants.",
+  "review_status": "Awaiting independent source review and root decision. No implementation authorization implied by this self-check."
+}

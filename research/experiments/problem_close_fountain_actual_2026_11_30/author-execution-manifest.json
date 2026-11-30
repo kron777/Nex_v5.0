@@ -1,0 +1,557 @@
+{
+  "kind": "author_execution_manifest",
+  "prepared_at_utc": "2026-11-30T16:20:35.775774+00:00",
+  "status": "Accepted first author attempt; independently reproduced result pending complete reviewer raw/closed-store/refusal audit.",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "python_version": "3.12.14",
+  "protocol_sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+  "script_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+  "semantic_projection_sha256": "d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa",
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+      "relative_path": "exp_problem_close_fountain_actual_2026_11_30.py",
+      "role": "frozen executed instrument",
+      "bytes": 78155,
+      "sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/instrument-freeze.json",
+      "relative_path": "instrument-freeze.json",
+      "role": "pre-execution freeze and command",
+      "bytes": 1046,
+      "sha256": "8e9703c6c05bfe175197fa4c1f749f27256b82ea90a8df74d5d6e5a32497d9fe"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.attempt1.source.json",
+      "relative_path": "author.attempt1.source.json",
+      "role": "exact original executed source preserved as UTF-8",
+      "bytes": 82138,
+      "sha256": "6ad60922975157ca814269385bad01495e5272aa1b23050cc2c335ce6ddae602"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.attempt1.execution.json",
+      "relative_path": "author.attempt1.execution.json",
+      "role": "first and only author process execution",
+      "bytes": 1325,
+      "sha256": "9a88bb06f6ce5b8be6fa054f853f6b98d80050e17f942caa2b7e4dd90681af92"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.results.json",
+      "relative_path": "author.results.json",
+      "role": "complete accepted raw author result",
+      "bytes": 9120202,
+      "sha256": "db26751d05414f5137f10b3391ed7452444dc36bf34f761c0da54dc67c66ae44"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/integrity.json",
+      "relative_path": "author-run/integrity.json",
+      "role": "all runtime and named external path containment",
+      "bytes": 4426,
+      "sha256": "9ccf6dc4c1abc3e30172868d7b51905fd6ac4887672c9de112435f8ff33aea2d"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/partial-observations.json",
+      "relative_path": "author-run/partial-observations.json",
+      "role": "complete original observer transcript preserved even on failure",
+      "bytes": 5895493,
+      "sha256": "382440eb8893308e3bd57737290c0fb91b1bbe58f64f078070c24ae558249f6c"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/nex5_retrieval_history.log",
+      "relative_path": "author-run/nex5_retrieval_history.log",
+      "role": "redirected original retrieval diagnostic",
+      "bytes": 852,
+      "sha256": "eeb79222f7662076abb040d34e74a9aaaafc071b4725927b04b36e1e9265d6ec"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/1_open/observation.json",
+      "relative_path": "author-run/1_open/observation.json",
+      "role": "complete single-stage observation",
+      "bytes": 493202,
+      "sha256": "454e2653dc360b39e0c43b2d1901ee465289304201e8e40bc99d641a0e618faa"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/2_closed/observation.json",
+      "relative_path": "author-run/2_closed/observation.json",
+      "role": "complete single-stage observation",
+      "bytes": 501358,
+      "sha256": "76e5a593f1f92941a09dd9a35ef2664606f02044549b4b1ed5b5fead1b1f19f7"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/3_resumed/observation.json",
+      "relative_path": "author-run/3_resumed/observation.json",
+      "role": "complete single-stage observation",
+      "bytes": 505705,
+      "sha256": "dd2aefa5f43e721dc154e7b7f5d12083df28480633f88fcaa76b93ddab5a423e"
+    }
+  ],
+  "canonical_main_databases": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/beliefs.db",
+      "relative_path": "author-run/data/beliefs.db",
+      "role": "closed canonical main database",
+      "bytes": 503808,
+      "sha256": "7bb45028fefcadbaf9a5b7c8251d7fdfb6986c2623a52aeb16554f90f3d130eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/sense.db",
+      "relative_path": "author-run/data/sense.db",
+      "role": "closed canonical main database",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/dynamic.db",
+      "relative_path": "author-run/data/dynamic.db",
+      "role": "closed canonical main database",
+      "bytes": 401408,
+      "sha256": "26ee3525084dc7124ddc31435c461d9d289098576d4d5ee05df391b8d5d7e7ee"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/intel.db",
+      "relative_path": "author-run/data/intel.db",
+      "role": "closed canonical main database",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/conversations.db",
+      "relative_path": "author-run/data/conversations.db",
+      "role": "closed canonical main database",
+      "bytes": 282624,
+      "sha256": "f3c5bb60b4127ac69776aa5f0411feeeb35947d6da1c7f5d01152338727661fc"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data/probes.db",
+      "relative_path": "author-run/data/probes.db",
+      "role": "closed canonical main database",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    }
+  ],
+  "execution": {
+    "argv": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+      "--code",
+      "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain505",
+      "--workdir",
+      "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run",
+      "--output",
+      "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.results.json",
+      "--containment-helper",
+      "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+    ],
+    "started_at_utc": "2026-11-30T16:16:45.929106+00:00",
+    "ended_at_utc": "2026-11-30T16:16:51.397490+00:00",
+    "elapsed_seconds": 5.468401142999937,
+    "exitcode": 0,
+    "stdout": "{\"complete_problem_block_counts\": [1, 1, 1], \"matcher_target_counts\": [1, 0, 0], \"output\": \"/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.results.json\", \"selected_ids\": [1, 1, 1], \"selected_states\": [\"open\", \"closed\", \"closed\"], \"semantic_sha256\": \"d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa\", \"stages\": 3}\n",
+    "stderr": "",
+    "script_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+    "timeout": false
+  },
+  "failed_author_runtime_attempts": 0,
+  "prior_versions_executed": false,
+  "pre_run_review_fixes": "Before first execution, static reviews corrected a possible write_many SQL-key oracle, the real tagging-wrapper caller identification for WorldBridge and a cleanup exception export. Only the final b071eb08 reviewed bytes were executed; no stimulus variant was added.",
+  "observations": [
+    {
+      "stage": "open",
+      "selected": {
+        "id": 1,
+        "title": "Quartz orbit 17",
+        "description": "Why does quartz orbit 17 recur?"
+      },
+      "stored_state": "open",
+      "normal_matcher_ids": [
+        1
+      ],
+      "complete_problem_block_count": 1,
+      "prompt_utf8_bytes": 2850,
+      "prompt_sha256": "b6d7f63613d1b1382a8d78a6000de2788d05c2d36d228f5a0ad5abca659a949d",
+      "actual_retrieved_context_ids": [
+        13,
+        46
+      ],
+      "actual_retrieval_manifest": [
+        [
+          13,
+          "seed",
+          1,
+          null
+        ],
+        [
+          46,
+          "seed",
+          2,
+          null
+        ]
+      ],
+      "actual_self_binding_attending": [
+        "Velvet signal 43",
+        "Velvet signal 43"
+      ],
+      "actual_selector_order": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "stage": "closed",
+      "selected": {
+        "id": 1,
+        "title": "Quartz orbit 17",
+        "description": "Why does quartz orbit 17 recur?"
+      },
+      "stored_state": "closed",
+      "normal_matcher_ids": [],
+      "complete_problem_block_count": 1,
+      "prompt_utf8_bytes": 3816,
+      "prompt_sha256": "369d57418756abcb1d970d0db07e93259a87535b8a88c6b635aca26c10af0a69",
+      "actual_retrieved_context_ids": [
+        50,
+        35
+      ],
+      "actual_retrieval_manifest": [
+        [
+          50,
+          "seed",
+          1,
+          null
+        ],
+        [
+          35,
+          "seed",
+          2,
+          null
+        ]
+      ],
+      "actual_self_binding_attending": [
+        "Velvet signal 43",
+        "Velvet signal 43"
+      ],
+      "actual_selector_order": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "stage": "resumed",
+      "selected": {
+        "id": 1,
+        "title": "Quartz orbit 17",
+        "description": "Why does quartz orbit 17 recur?"
+      },
+      "stored_state": "closed",
+      "normal_matcher_ids": [],
+      "complete_problem_block_count": 1,
+      "prompt_utf8_bytes": 3898,
+      "prompt_sha256": "9b723b3c70d06594b6d5b9c7bb35d3f33088786b09ecd3fac786b2cc447f8aa5",
+      "actual_retrieved_context_ids": [
+        50,
+        57
+      ],
+      "actual_retrieval_manifest": [
+        [
+          50,
+          "seed",
+          1,
+          null
+        ],
+        [
+          57,
+          "seed",
+          2,
+          null
+        ]
+      ],
+      "actual_self_binding_attending": [
+        "Velvet signal 43",
+        "Velvet signal 43"
+      ],
+      "actual_selector_order": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "full_problem_blocks_equal": true,
+  "full_prompts_equal": false,
+  "actual_source_counts": {
+    "init_all": 1,
+    "Writer.__init__": 12,
+    "Writer._run": 12,
+    "Writer.close": 12,
+    "Writer.submit": 430,
+    "Writer.write": 422,
+    "Writer.write_many": 8,
+    "Reader.read": 1097,
+    "Reader.read_one": 2,
+    "canonical.connect": 1182,
+    "TaggingBeliefWriter.__init__": 1,
+    "TaggingBeliefWriter.write": 10,
+    "tag_protocol.generate": 3,
+    "VoiceClient.__init__": 1,
+    "VoiceClient.speak": 0,
+    "FountainGenerator.__init__": 1,
+    "FountainGenerator._build_prompt": 3,
+    "FountainGenerator._retrieve_context_beliefs": 3,
+    "FountainGenerator.generate": 0,
+    "FountainGenerator._generate": 0,
+    "build_fountain": 0,
+    "build_dynamic": 0,
+    "DynamicState.status": 3,
+    "BonsaiTree.init_tree": 1,
+    "BonsaiTree.snapshot": 3,
+    "BonsaiTree.attend": 0,
+    "WorldBridgeSelector.__init__": 1,
+    "WorldBridgeSelector.select_and_log": 3,
+    "WorldBridgeSelector._identify_active_streams": 3,
+    "WorldBridgeSelector._compute_stream_cadences": 3,
+    "WorldBridgeSelector._log_selection": 3,
+    "WorldBridgeSelector._pick_events": 0,
+    "recursive_self.format_for_prompt": 3,
+    "recursive_self.perturbation": 6,
+    "recursive_self._bound_state": 6,
+    "self_binding.bind": 6,
+    "activation.bump_activation": 6,
+    "residue.pop_residue": 3,
+    "residue.save_residue": 0,
+    "reanimate.pop_reanimated": 0,
+    "errors.record": 3,
+    "errors._to_disk": 3,
+    "errors._disk_sink": 0,
+    "problem_classify.is_real_question": 9,
+    "problem_classify.is_template": 9,
+    "problem_classify.has_anchor": 9,
+    "crystallizer._has_anchor": 9,
+    "ProblemMemory._clean_tokens": 10,
+    "ProblemMemory.open": 3,
+    "ProblemMemory.close": 1,
+    "ProblemMemory.resume": 1,
+    "ProblemMemory.select_for_injection": 3,
+    "ProblemMemory.find_matching": 3,
+    "ProblemMemory.list_open": 3,
+    "ProblemMemory.format_for_prompt": 0,
+    "ProblemMemory.observe": 0,
+    "ProblemMemory.touch": 0,
+    "ProblemMemory.update_plan": 0,
+    "ProblemMemory.tick": 0,
+    "ProblemMemory.decay": 0,
+    "SelfNarrative.write_narrative": 4,
+    "SelfNarrative.format_for_prompt": 0,
+    "SelfNarrative.tick": 0,
+    "SelfNarrative.decay": 0,
+    "self_binding._read_emotion": 6,
+    "self_binding._read_raga": 6,
+    "self_binding._read_dominant_drive": 6,
+    "self_binding._read_attention": 6,
+    "self_binding._read_substrate": 6
+  },
+  "canonical_write_calls_by_phase": [
+    {
+      "phase": "build_closed",
+      "method": "write",
+      "count": 7
+    },
+    {
+      "phase": "build_closed",
+      "method": "write_many",
+      "count": 2
+    },
+    {
+      "phase": "build_open",
+      "method": "write",
+      "count": 8
+    },
+    {
+      "phase": "build_open",
+      "method": "write_many",
+      "count": 2
+    },
+    {
+      "phase": "build_resumed",
+      "method": "write",
+      "count": 7
+    },
+    {
+      "phase": "build_resumed",
+      "method": "write_many",
+      "count": 2
+    },
+    {
+      "phase": "canonical_initialization",
+      "method": "write",
+      "count": 368
+    },
+    {
+      "phase": "canonical_initialization",
+      "method": "write_many",
+      "count": 2
+    },
+    {
+      "phase": "construct_components",
+      "method": "write",
+      "count": 24
+    },
+    {
+      "phase": "control_close",
+      "method": "write",
+      "count": 2
+    },
+    {
+      "phase": "problem_production",
+      "method": "write",
+      "count": 6
+    }
+  ],
+  "named_pin_count": 48,
+  "imported_runtime_python_source_count": 88,
+  "named_or_imported_source_path_union_count": 96,
+  "additional_imports_outside_named_pins": {
+    "speech/__init__.py": "9bea28b78dbc026e5d9e53f6a148be881bff76ddd89d02794feb2968d623652d",
+    "speech/config.py": "57d69c6932332116e1e84fe56092840b3ba3b409eac4f2cc89289d19f070fc17",
+    "speech/governor.py": "38bfe9a931af63f9a535f9f8719905f2e894b7a9be0ded59b691b47603d82130",
+    "speech/kokoro_backend.py": "17f5430dced7d0bf67bf00072bf2d9067b75b8f3d7d72548230cb91fb9ba0774",
+    "speech/player.py": "f7362a02db4c4e58df3210289fbb847244bde859e6d668bd7d5df73c78066369",
+    "speech/queue_consumer.py": "948daa3df29ffc28ac36619601f52fcb1e4689779baa0e26462aae27a1a70818",
+    "theory_x/diversity/__init__.py": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593",
+    "theory_x/diversity/boost.py": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402",
+    "theory_x/diversity/grader.py": "e295bf9899b3ef5cc3a5f23bf58f80455ace81c7e050080b5eb134c34c1dc290",
+    "theory_x/diversity/lineage.py": "a1b7150a16cd3300de10d441c9ef3521efbb4ac03f99ceac9866140c55c815ad",
+    "theory_x/diversity/loop.py": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f",
+    "theory_x/diversity/reanimate.py": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+    "theory_x/executive_control.py": "e10c1a2a6da279e4edb27e9a7a54888755e69c5094b76b2401f33e796dde7111",
+    "theory_x/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory_x/memory/snapshot_writer.py": "aa2c862c8e0fc7534173f5be9ccb7858853b2d73547ea24103e4963e3fa47671",
+    "theory_x/modes/__init__.py": "9044913a2dcffdcd3fb40ab1cbc7df37bd3ac8ff77af476abeb137af5c30aaed",
+    "theory_x/modes/modes.py": "8422c89cd9aa798e8fe9f91ec9c908a513f3151fe4b18a90186f4f8bdff40f66",
+    "theory_x/modes/state.py": "5e4afe3a222742ff059bb20daef38a6249ce5af14b4cabef806c0c67bfeae2a4",
+    "theory_x/stage2_dynamic/attention.py": "9409c1a68e6dccd9afcd5299a826bf3eadb7166fd6153780980b316a5480ebf2",
+    "theory_x/stage2_dynamic/consolidation.py": "639b8483395ae4130efbe2e911124ab70c747b0a1bc77f7cd0824e913f444bfa",
+    "theory_x/stage2_dynamic/crystallization.py": "06f98c1de3dc4fd099fc1dde253ab3759589fcac55597e032ac5939452b86e4c",
+    "theory_x/stage2_dynamic/emergent_drives.py": "1c91c6bc5a62bd68b68bdbc8655f77a22e07120b15ce84869887b93f1433b7ab",
+    "theory_x/stage2_dynamic/pipeline.py": "b1fc232cf582e25553f0a5609236f9dd6038cce5ac82b1291f6062d579119095",
+    "theory_x/stage6_fountain/condenser.py": "f0eb832837f0ada56cd2f48f63e67caa0ea554b2f0e73cc80650219a531a609f",
+    "theory_x/stage_affect/__init__.py": "1229e4e25852117e7eec99c49efda9a8932da5751dee35df66497085715e0788",
+    "theory_x/stage_affect/affect_state.py": "6f98bde49807184cdcf4830b7f081fb6f503a9f6fd5713e57ebd23f69c33cfa8",
+    "theory_x/stage_emphasis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory_x/stage_emphasis/emphasis_engine.py": "a2f988d825adecd27ef67f1409ae5f4df33f8d8ada65f381fa2bb00aeb92cff9",
+    "theory_x/stage_emphasis/prediction_tracker.py": "e354b2a33fc62c222c7df47fd402103cf3af890f78e53b1ad63d7acda13a4353",
+    "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+    "theory_x/stage_gate/coherence_gate.py": "5a019236138059d6189c16e2050ee9ac930491c1c66e819b02c81d6a662523e2",
+    "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+    "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+    "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+    "theory_x/stage_throw_net/__init__.py": "bab7fddc7c23afde489412ca616d9894aa149efc10eeec95a2431662dc6c05e5",
+    "theory_x/stage_throw_net/monitor.py": "db87d1026b1cd81e462ffb4a37cf7c867cac631e269cff0e6a1a3f4cf030640e",
+    "theory_x/stage_throw_net/refinement_engine.py": "5257190accb297129501c7aa523623e91ec6a1583e0c139e331f13aadf4d222d",
+    "theory_x/stage_throw_net/throw_net_engine.py": "e391f1508afcd70fccd9c58fc3c592fbef8fa65432bfd596504da333434f5139",
+    "theory_x/stage_throw_net/time_fetch.py": "32fb33742d3d9eeb24c5b8cf54f016a6529674f1bd7167e3661a4a69c0832919",
+    "theory_x/stage_throw_net/trigger_detector.py": "5ecbbfcfa47c7cb280e52e79b52b0522d66c6a9dd366301ba88d9de81e9a302f",
+    "theory_x/stage_throw_net/voice_engine.py": "0b8c2747ed2482e936530d5ecdc9a152aa9ee99de4acb2eb7e0eb1bf38ab4ecf",
+    "theory_x/stage_tom/__init__.py": "d7f36fba9378ee4395b38a7454fef9ca1fc6f2d4fe8c77e725abe177b3b9b6c9",
+    "theory_x/stage_tom/self_mind_view.py": "45140168cd9e3b59498d7ec958c6909b1b4ac5602087b2fb399284bd7648e944",
+    "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377",
+    "theory_x/substrate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory_x/world_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "voice/__init__.py": "7e7164ca8a81e5903f0729b57db10e84b18514c6f74014f3c1dc69c2b3a22d63"
+  },
+  "source_pin_scope": "Every named file and every imported runtime Python file was independently matched to the exact #505 Git blob; the 48 named pins alone do not exhaust imports. Union96 counts all source paths, including schema SQL.",
+  "ancillary_statement_exception_groups": [
+    {
+      "db": "dynamic",
+      "type": "OperationalError",
+      "message": "no such table: momentum",
+      "count": 3
+    },
+    {
+      "db": "dynamic",
+      "type": "OperationalError",
+      "message": "no such table: affect_state",
+      "count": 6
+    },
+    {
+      "db": "dynamic",
+      "type": "OperationalError",
+      "message": "no such table: identity_log",
+      "count": 3
+    }
+  ],
+  "canonical_reader_writer_api_exceptions": 0,
+  "error_channel_events": [
+    {
+      "timestamp": 1796055408,
+      "source": "stage6_fountain",
+      "level": "DEBUG",
+      "message": "Fountain context: own=0 seed=2 (most recent own: NONE)",
+      "traceback": null
+    },
+    {
+      "timestamp": 1796055409,
+      "source": "stage6_fountain",
+      "level": "DEBUG",
+      "message": "Fountain context: own=0 seed=2 (most recent own: NONE)",
+      "traceback": null
+    },
+    {
+      "timestamp": 1796055410,
+      "source": "stage6_fountain",
+      "level": "DEBUG",
+      "message": "Fountain context: own=0 seed=2 (most recent own: NONE)",
+      "traceback": null
+    }
+  ],
+  "error_channel_disk": {
+    "exists": false,
+    "relative_path": "error-channel/errors.log",
+    "raw_text": "",
+    "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "handler_count": 0,
+    "lazy_sink_failed": false
+  },
+  "source_native_connection_cleanup_counts": {
+    "already_released": 1174,
+    "already_closed": 6,
+    "remaining_native_handle_closed_by_fixture": 2
+  },
+  "runtime_entry_count_including_ignored": 1101,
+  "known_external_path_count": 24,
+  "runtime_unchanged": true,
+  "known_external_paths_unchanged": true,
+  "restoration": {
+    "environment": true,
+    "cwd": true,
+    "profile_main": true,
+    "profile_threads": true,
+    "observer_bindings": true,
+    "time_function": true,
+    "logging_handlers": true,
+    "generator_open_binding": true,
+    "embedding_guard": true,
+    "canonical_connect_binding": true,
+    "new_threads_absent": true
+  },
+  "zero_guard_attempts": {
+    "network_guard_attempts": 0,
+    "embedding_guard_attempts": 0,
+    "model_guard_attempts": 0,
+    "unexpected_outside_writes": 0,
+    "observer_failures": 0,
+    "restore_errors": 0
+  },
+  "scope_limits": [
+    "Three direct original _build_prompt calls, not three Fountain fires; global injection/fire timestamps and total_fires remain constructor zero.",
+    "Original generation/writeback/model/HTTP/background loops and G80 reanimation remain unexecuted; no cooldown or stuck-state lifecycle conclusion.",
+    "The original full block is stable, while random drift/context selections and real clocks make the complete prompts and ancillary stores differ.",
+    "Three missing ancillary tables (momentum, dynamic.affect_state, identity_log) produce12 original caught statement errors and12 logger records; core canonical API calls had zero errors and original central channel had3 DEBUG records. This is not a globally error-free execution claim.",
+    "Canonical API result observations and native statement attempts/returns preserve original connections/cursors. Direct native fetch results are not universally traced; no cursor is consumed by instrumentation.",
+    "Closed main DB bytes match after canonical readback. WAL/SHM sidecars remain retained and their original post-readback inventory is in the complete raw result; do not turn later readback lifecycle effects into an immutability claim for sidecars.",
+    "All fixture work is private on exact runtime; no production edit, policy choice, authority change, remote publication, merge or Gate advancement."
+  ]
+}

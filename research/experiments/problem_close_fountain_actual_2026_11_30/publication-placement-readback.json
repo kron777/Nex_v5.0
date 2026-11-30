@@ -1,0 +1,123 @@
+{
+  "verdict": "PASS",
+  "scope": "Separate existing archive audit implementation reopens both newly created archives and compares every member to the original source path; every new textual evidence file passes whitespace checks. No staging or docs edits.",
+  "new_archive_audits": [
+    {
+      "manifest": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/problem_close_fountain_actual_2026_11_30/review.data.manifest.json",
+      "manifest_sha256": "afe1358bf31edb81ce7047eba322ec2adcdd9495669962da6ed07e4689634974",
+      "archive": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/problem_close_fountain_actual_2026_11_30/review.data.tar.xz",
+      "archive_sha256": "694e1c4e087a6a894511b1341c2e0997f1902ff1ccf1f0c1cd095426cdf95fe9",
+      "member_count": 2,
+      "original_content_bytes": 13585295,
+      "all_regular_members_safe": true,
+      "all_member_bytes_exact_original": true,
+      "header_metadata_only_normalized": true,
+      "members": [
+        {
+          "member": "author-vs-independent.complete-differences.json",
+          "bytes": 6840153,
+          "sha256": "f52bb38784168dc99c2d786aae569f25cd39468f80dd4dd591471e0682f58ad0",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "author-vs-root.complete-differences.json",
+          "bytes": 6745142,
+          "sha256": "49b1fc3a7c7e262f0550482b0c6823a312a2e426a35e65fcc7f16351a91bb85e",
+          "exact_original_content_equal": true
+        }
+      ]
+    },
+    {
+      "manifest": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.manifest.json",
+      "manifest_sha256": "43f763d00d5d85fce5427a00e292a9ccf880bbdf6a911d43a6566d9de80840b7",
+      "archive": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+      "archive_sha256": "693fe8de4952977a356965f7eeffe30dbfc380df1109e46dab07c9f90e856c68",
+      "member_count": 12,
+      "original_content_bytes": 1049112,
+      "all_regular_members_safe": true,
+      "all_member_bytes_exact_original": true,
+      "header_metadata_only_normalized": true,
+      "members": [
+        {
+          "member": "1e3dd15d/github-metadata.json",
+          "bytes": 16200,
+          "sha256": "8b3f5cbe613821fa93d5de0cbf6923a2847cdac1d8597ef1fd30f4b85e99910a",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "1e3dd15d/independent-artifact-manifest.json",
+          "bytes": 894,
+          "sha256": "e62384b872659a93a15631de16db6f5c0095eb45e990ba681b38a87ad967f50b",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "1e3dd15d/job_141985889389.log",
+          "bytes": 165624,
+          "sha256": "b838d72675d9e2453d021a6265691367160305c71833520f46c5e2a755ed0a87",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "1e3dd15d/log-response.json",
+          "bytes": 167360,
+          "sha256": "c536f59f4fc30a470aaceae4fe570177f5db84256b256d706275bf5d77c3d2af",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "2dd30209/job_141981513029.log",
+          "bytes": 166120,
+          "sha256": "64e29c6ce07cf67207ab91825e2be7c51fa10cc57349e97af06c5da6891a638d",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "2dd30209/job_141981513029.log-response.json",
+          "bytes": 168078,
+          "sha256": "6915da3fdfa5b50580c5d70480e47f64fd4ee0803018747f3649d9a17f4cefcc",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "2dd30209/job_141981513029.remote.json",
+          "bytes": 1159,
+          "sha256": "757eeb42044de34ee301279583b92ff3003aec488f42a6bbb669f54e48f049f4",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "2dd30209/run_46456683166.remote.json",
+          "bytes": 13873,
+          "sha256": "71dd0cd512459fedeab1e17540cc7b3f4c4126d34ab3be6822089b0232ad1bb7",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "ae34b1c6/github-metadata.json",
+          "bytes": 16185,
+          "sha256": "5a55d8de4158e697059e95a5239e7fc316c3d5afd28722541f34d8424a915c17",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "ae34b1c6/independent-artifact-manifest.json",
+          "bytes": 858,
+          "sha256": "89bea734f2e2478096d275b0085a45ddf671b029b4ad11ebfd7a60b892529d7e",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "ae34b1c6/job_141993408826.log",
+          "bytes": 165513,
+          "sha256": "88be7583cf3a220f68a3aaea8bb1fd5e2aa1970c6b328da136274ef8c2ae7e50",
+          "exact_original_content_equal": true
+        },
+        {
+          "member": "ae34b1c6/log-response.json",
+          "bytes": 167248,
+          "sha256": "e8d5a875ecc698a6aec525b1b3a4aec177dce56708bfd5cb785103849a5c5c1a",
+          "exact_original_content_equal": true
+        }
+      ]
+    }
+  ],
+  "newly_created_path_counts": {
+    "G76": 20,
+    "section200": 16,
+    "receipts": 11
+  },
+  "all_new_text_whitespace_checks_passed": true,
+  "placement_receipt_sha256": "03423c1139e0a9a0bca9e3fb52795ac91b85e2d189269038584f748507008548"
+}

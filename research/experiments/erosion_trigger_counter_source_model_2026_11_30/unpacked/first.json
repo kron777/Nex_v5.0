@@ -1,0 +1,1436 @@
+{
+  "cases": [
+    {
+      "case": "below_threshold_uses",
+      "end": 1796054994.5138218,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.6,
+            "erosion_stage": "external",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 9,
+            "source": "test",
+            "use_count": 11
+          }
+        ],
+        "undo_events": []
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 2
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 3
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 2
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 4
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 3
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 5
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 4
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 6
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 5
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 7
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 6
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 8
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 7
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 9
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 8
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 10
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 9
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 11
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 10
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        }
+      ],
+      "start": 1796054994.5132926
+    },
+    {
+      "case": "normal_reinforce",
+      "end": 1796054994.5141072,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 0
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796054994.5140798,
+            "belief_id": 1,
+            "cause_ref": "erosion_check:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5140798,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET reinforce_count = reinforce_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test"
+              }
+            ],
+            [
+              "write",
+              "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
+              [
+                "nex_absorbed",
+                1
+              ],
+              1
+            ],
+            [
+              "write_many",
+              "INSERT INTO undo_events (belief_id, kind, at, cause_ref) VALUES (?, ?, ?, ?)",
+              [
+                1,
+                "eroded",
+                1796054994.5140798,
+                "erosion_check:external->nex_absorbed"
+              ],
+              1
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "belief 1 eroded to stage 'nex_absorbed'",
+              "source": "erosion"
+            }
+          ],
+          "fault": false,
+          "op": "record_reinforce",
+          "result": null
+        }
+      ],
+      "start": 1796054994.514
+    },
+    {
+      "case": "ready_use",
+      "end": 1796054994.5143733,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 2
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796054994.5142946,
+            "belief_id": 1,
+            "cause_ref": "erosion_check:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5142946,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test"
+              }
+            ],
+            [
+              "write",
+              "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
+              [
+                "nex_absorbed",
+                1
+              ],
+              1
+            ],
+            [
+              "write_many",
+              "INSERT INTO undo_events (belief_id, kind, at, cause_ref) VALUES (?, ?, ?, ?)",
+              [
+                1,
+                "eroded",
+                1796054994.5142946,
+                "erosion_check:external->nex_absorbed"
+              ],
+              1
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "belief 1 eroded to stage 'nex_absorbed'",
+              "source": "erosion"
+            }
+          ],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 2
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5142946,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5142946,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        }
+      ],
+      "start": 1796054994.514245
+    },
+    {
+      "case": "failed_check_then_use",
+      "end": 1796054994.514653,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 1
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796054994.5146248,
+            "belief_id": 1,
+            "cause_ref": "erosion_check:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET reinforce_count = reinforce_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one_failed",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ]
+            ]
+          ],
+          "diagnostics": [
+            {
+              "exc": "fixture single pre-delegation read fault",
+              "message": "erosion_check read error: fixture single pre-delegation read fault",
+              "source": "erosion"
+            }
+          ],
+          "fault": true,
+          "op": "record_reinforce",
+          "result": null
+        },
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5146248,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test"
+              }
+            ],
+            [
+              "write",
+              "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
+              [
+                "nex_absorbed",
+                1
+              ],
+              1
+            ],
+            [
+              "write_many",
+              "INSERT INTO undo_events (belief_id, kind, at, cause_ref) VALUES (?, ?, ?, ?)",
+              [
+                1,
+                "eroded",
+                1796054994.5146248,
+                "erosion_check:external->nex_absorbed"
+              ],
+              1
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "belief 1 eroded to stage 'nex_absorbed'",
+              "source": "erosion"
+            }
+          ],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        }
+      ],
+      "start": 1796054994.5145493
+    },
+    {
+      "case": "pass_control",
+      "end": 1796054994.5150595,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.62,
+            "erosion_stage": "nex_absorbed",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 0,
+            "source": "test",
+            "use_count": 0
+          }
+        ],
+        "undo_events": [
+          {
+            "at": 1796054994.5150385,
+            "belief_id": 1,
+            "cause_ref": "erosion_pass:external->nex_absorbed",
+            "id": 1,
+            "kind": "eroded"
+          }
+        ]
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5150385,
+                "belief_id": 1,
+                "cause_ref": "erosion_pass:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "read",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE locked = 0 AND erosion_stage != 'nex_core' AND id > ? ORDER BY id ASC LIMIT ?",
+              [
+                0,
+                500
+              ],
+              [
+                {
+                  "erosion_stage": "external",
+                  "id": 1,
+                  "locked": 0,
+                  "reinforce_count": 10,
+                  "source": "test"
+                }
+              ]
+            ],
+            [
+              "write",
+              "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
+              [
+                "nex_absorbed",
+                1
+              ],
+              1
+            ],
+            [
+              "write_many",
+              "INSERT INTO undo_events (belief_id, kind, at, cause_ref) VALUES (?, ?, ?, ?)",
+              [
+                1,
+                "eroded",
+                1796054994.5150385,
+                "erosion_pass:external->nex_absorbed"
+              ],
+              1
+            ]
+          ],
+          "diagnostics": [
+            {
+              "level": "INFO",
+              "message": "erosion_pass advanced 1 beliefs",
+              "source": "erosion"
+            }
+          ],
+          "fault": false,
+          "op": "erosion_pass",
+          "result": 1
+        }
+      ],
+      "start": 1796054994.5149794
+    },
+    {
+      "case": "locked_control",
+      "end": 1796054994.5152228,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.6,
+            "erosion_stage": "external",
+            "id": 1,
+            "locked": 1,
+            "reinforce_count": 10,
+            "source": "test",
+            "use_count": 1
+          }
+        ],
+        "undo_events": []
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 1,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 1,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 1,
+                "reinforce_count": 10,
+                "source": "test"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        }
+      ],
+      "start": 1796054994.5151813
+    },
+    {
+      "case": "protected_control",
+      "end": 1796054994.5153975,
+      "final": {
+        "beliefs": [
+          {
+            "confidence": 0.6,
+            "erosion_stage": "external",
+            "id": 1,
+            "locked": 0,
+            "reinforce_count": 10,
+            "source": "keystone_seed",
+            "use_count": 1
+          }
+        ],
+        "undo_events": []
+      },
+      "history": [
+        {
+          "after": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "keystone_seed",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "before": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "keystone_seed",
+                "use_count": 0
+              }
+            ],
+            "undo_events": []
+          },
+          "calls": [
+            [
+              "write",
+              "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+              [
+                1
+              ],
+              1
+            ],
+            [
+              "read_one",
+              "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs WHERE id = ?",
+              [
+                1
+              ],
+              {
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "keystone_seed"
+              }
+            ]
+          ],
+          "diagnostics": [],
+          "fault": false,
+          "op": "record_use",
+          "result": null
+        }
+      ],
+      "start": 1796054994.515331
+    }
+  ],
+  "scope": "exact module bytes, synthetic adapters/schema, real undo clock, diagnostic tap; no canonical runtime",
+  "source_pins": {
+    "erosion.py.txt": "93a80b9105d7510c58f793e40cecbb1364832d5b",
+    "undo_log.py.txt": "53186fdd3305f79b72c0a65775618964431f96d9"
+  }
+}
