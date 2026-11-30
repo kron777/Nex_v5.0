@@ -4109,3 +4109,8 @@ The direct missing join is `sense_event_id → WorldBridge selection → prompt-
 #### Supplement 93 addendum — trace capture tests the missing WorldBridge writer event
 
 PR #511 now captures the full Fountain TraceContext with the default-off overlay explicitly enabled in the fixture. The test confirms `fountain_voice_prompt_ready` exists with prompt SHA-256/length metadata and no raw selected event title, but no `sqlite_writer_delta` represents the separate beliefs `world_bridge_log` write. This preserves the distinction between an existing aggregate Fountain prompt/output trace and the missing WorldBridge selection event edge. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending. No trace schema or runtime behavior changed.
+
+
+#### Supplement 93 wording correction — current PR #511 includes trace capture
+
+The earlier note that PR #511 did not test InfluenceRecord ancestry is superseded. The current test enables the overlay during full Fountain generation and captures the TraceContext. It confirms prompt-ready digest/length, absence of raw selected title, and no writer-delta for the separate WorldBridge log write. It characterizes this missing writer edge without claiming all trace parent relations are absent or altering the trace/runtime schema. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending.
