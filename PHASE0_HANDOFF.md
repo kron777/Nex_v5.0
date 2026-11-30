@@ -1136,3 +1136,14 @@ A read-only census covered all 273 `theory_x/**/*.py` modules and 252 tracked Ma
 The `gui/server.py` chat route sends the raw human prompt to ToolCaller/ToolRegistry. No ThoughtPacket creation or direct CoherenceGate.check() is present for the incoming chat sentence; Mind Aspect blocks are composed separately and not passed to ToolCaller as a typed operation. RDO's `rdo.objective.v1` and Recursive Extrapolator are external advisory development planning on structured Obligation seeds, not runtime sentence compilation. Theory X ReshapeTransformer restates held thoughts, also not code synthesis.
 
 Canonical owner-authored Sentence Code path/schema/producer/consumer remains NOT LOCATED. Next is identity-based source tracing, not replacement design. No runtime/test/schema/prompt/flag/authority/frozen-specification/roadmap/backlog change; Gate 0 pending.
+
+
+## 30 November — §168 opcode research vs inbound Sentence Code
+
+Research note: `research/NEX_OPCODE_RESEARCH_VS_SENTENCE_CODE_2026-11-30.md`; manual Supplement 91.
+
+Located the NEX opcode research archive `kron777/Nex_v5.0_research`: output-template → OBSERVE / INTROSPECT / TRANSLATE / HOLD_CONTRADICTION / UNRESOLVE mapping, 22 sub-opcodes plus cross-references, and sequence operation classes REGISTER / INTERRUPT / REACTIVE / REG-SATURATING / EPISODIC-ARC. Preserve this real NEX research lineage.
+
+Current NEX `decryption/classifier.py` is post-hoc: `classify_text()` labels one generated Fountain output using regex and `probe_runner.py` stores the label in probes.db after the output exists. decryption README says it does not drive the live fire loop. run.py, gui/server.py and FountainGenerator do not reference it. ACTION in the archive is largely reactive declaration/negation; not executable machine action. TRANSLATE is SIMILE in the corpus, not a separate class.
+
+Located = opcode taxonomy/output classifier. NOT LOCATED = owner-authoritative inbound human Sentence Code grammar/schema that emits typed operations and joins capability validation/execution receipts. Next: establish whether that intended artefact is an extension of this protocol or a separate source/version, then trace producers/consumers. No runtime/governance change; Gate 0 pending.
