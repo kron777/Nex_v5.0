@@ -1,0 +1,30 @@
+[
+  {
+    "archive": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.raw-receipts.tar.xz",
+    "manifest": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.raw-receipts.manifest.json",
+    "bytes": 823808,
+    "sha256": "200b4be2823bbd29fa41c0db1f71f45d0ecb65cc59d5f7b41185dbfd3e2c542e",
+    "members": 26
+  },
+  {
+    "archive": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.author-run-data.tar.xz",
+    "manifest": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.author-run-data.manifest.json",
+    "bytes": 28540,
+    "sha256": "3bcd2ae31acc171a1d4a3096faa0e382c63179ee7cb299b2ce29422e10cbbe9e",
+    "members": 18
+  },
+  {
+    "archive": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.root-run-data.tar.xz",
+    "manifest": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.root-run-data.manifest.json",
+    "bytes": 28580,
+    "sha256": "30fe949440d622ab509b32a80718a8a3ef107834821a6096066b9b61b543cdb8",
+    "members": 18
+  },
+  {
+    "archive": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.independent-run-data.tar.xz",
+    "manifest": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.independent-run-data.manifest.json",
+    "bytes": 28528,
+    "sha256": "5e4306467abe147cb203861033e4c40a04b3b2ef097c8f64570024e93cd734a0",
+    "members": 18
+  }
+]

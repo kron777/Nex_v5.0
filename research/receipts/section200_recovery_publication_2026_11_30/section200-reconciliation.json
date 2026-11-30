@@ -1,0 +1,151 @@
+{
+  "base": "ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+  "remote_parent": "83f38985c850f9d4f981c6411be680a32137d4cf",
+  "documents": [
+    {
+      "path": "INDEX.md",
+      "remote_changed_original_lines": [
+        5
+      ],
+      "local_changed_original_lines": [
+        4,
+        5,
+        9
+      ],
+      "remote_appended_lines": 20,
+      "local_appended_lines": 31
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "remote_changed_original_lines": [
+        5
+      ],
+      "local_changed_original_lines": [
+        4,
+        5,
+        9
+      ],
+      "remote_appended_lines": 20,
+      "local_appended_lines": 31
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "remote_changed_original_lines": [],
+      "local_changed_original_lines": [],
+      "remote_appended_lines": 20,
+      "local_appended_lines": 13
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "remote_changed_original_lines": [
+        8
+      ],
+      "local_changed_original_lines": [
+        8
+      ],
+      "remote_appended_lines": 20,
+      "local_appended_lines": 17
+    },
+    {
+      "path": "docs/nex manual.txt",
+      "remote_changed_original_lines": [
+        14
+      ],
+      "local_changed_original_lines": [
+        14
+      ],
+      "remote_appended_lines": 20,
+      "local_appended_lines": 17
+    }
+  ],
+  "copied_new_paths": [
+    "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-artifact-manifest.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.complete-call-and-clock-audit.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.execution.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.full-raw-comparison.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.pre-execution-review.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.results.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.stderr.txt",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent_review_audit.py.txt",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.execution.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.reproduced.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.stderr.txt",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/remote-fetch-evidence.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/compare.py.txt",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/comparison.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/driver.py.txt",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/erosion.py.txt",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/first.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/second.json",
+    "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/undo_log.py.txt",
+    "research/experiments/exp_problem_close_fountain_actual_2026_11_30.py",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-artifact-manifest.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.execution.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.full-raw-comparison.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.pre-execution-review.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.results.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.stderr.txt",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.successful-call-audit.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/crystallizer_slice.py.txt",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/driver.py.txt",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/first.json",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/metacog_slice.py.txt",
+    "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/second.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/archive_readback_audit.py",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/author-execution-manifest.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/author.attempt1.execution.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.manifest.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.tar.xz",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/closed-store-audit.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/closed_store_audit.py",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/full-raw-audit.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/full_raw_audit.py",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/independent-evidence-publication-locations.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-manifest.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-review.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.manifest.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.tar.xz",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/independent.execution.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/instrument-freeze.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/lazy-connect-alias-restoration-qualification.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/pre-execution-source-notes.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/pre-run-source-review.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/preflight-refusals.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/publication-evidence-placement.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/publication-placement-readback.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/publication-run-archives-audit.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.manifest.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.tar.xz",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.manifest.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.tar.xz",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/root.execution.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/root.preflight.json",
+    "research/experiments/problem_close_fountain_actual_2026_11_30/runtime-preflight.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-artifact-manifest.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-source-and-full-raw-review.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.execution.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.full-raw-comparison.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.pre-execution-review.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.results.json",
+    "research/experiments/reanimation_pending_source_consumer_2026_11_30/root-read-and-full-raw-recheck.json",
+    "research/receipts/phase0_1e3dd15d_ci_2026_11_30.json",
+    "research/receipts/phase0_1e3dd15d_ci_independent_2026_11_30.json",
+    "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.manifest.json",
+    "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+    "research/receipts/phase0_2dd30209_ci_2026_11_30.json",
+    "research/receipts/phase0_2dd30209_ci_independent_2026_11_30.json",
+    "research/receipts/phase0_ae34b1c6_ci_2026_11_30.json",
+    "research/receipts/phase0_ae34b1c6_ci_independent_2026_11_30.json",
+    "research/receipts/phase0_pr506_description_before_section200_2026_11_30.json",
+    "research/receipts/phase0_problem_narrative_publication_content_review_2026_11_30.json",
+    "research/receipts/phase0_problem_narrative_publication_review_2026_11_30.json",
+    "research/receipts/phase0_section200_prior_evidence_locations_2026_11_30.json",
+    "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.json",
+    "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.log",
+    "research/receipts/problem-close-fountain-publication/mind-map.json",
+    "research/receipts/problem-close-fountain-publication/mind-map.log"
+  ]
+}

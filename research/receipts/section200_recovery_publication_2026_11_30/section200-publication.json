@@ -1,0 +1,13 @@
+{
+  "head": "fccaa3051824478eb5dc1635c30d94dfb8363692",
+  "parent": "83f38985c850f9d4f981c6411be680a32137d4cf",
+  "tree": "9f12d83c95f656e21e699918e02905eab66c68b9",
+  "branch": "claude/phase0-verification-docs-2026-11-29",
+  "draft": true,
+  "merged": false,
+  "verified_at": "2026-11-30T18:31:59.962Z",
+  "independent_review_sha256": "bc2bd23f1470fe1a09dc77de2b95c88e7955a1a20a48b559ef2d3ccec51f3c03",
+  "prior_paths_preserved": 1323,
+  "new_research_paths": 98,
+  "changed_paths": 5
+}

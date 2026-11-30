@@ -850,3 +850,10 @@ Complete random/physical-clock differences and real binding/activation/schema ef
 ### Additive independent review status for G-80 / G-83 / G-76
 
 Each parallel source model now has one unchanged independent replay and a complete comparison saved in its corresponding experiment directory. G-80 reproduces all five case records, corrects the unexecuted dormant scanner locator to pick_dormant and leaves full ordinary retrieval open. G-83 reproduces its full cases with only actual environment metadata differences. G-76 reproduces seven cases/nineteen operations, with28 precisely audited clock/alias differences per pair and zero others; its original broader comparator predicate is qualified additively. Original published reports/archives remain byte-identical. These reviews do not upgrade synthetic stores, truncated consumers or tapped diagnostics into full canonical application evidence. Policies and actual follow-through remain open; no fix or Gate0 advancement is selected.
+
+
+## G-80 follow-through — actual complete-retrieval membership (30 November 2026)
+
+The complete actual Fountain retrieval study observes that pending overwrite does not remove A from ordinary returned context in its two-belief cohort. Dedicated B appears in addition to ordinary B on the first call. This qualifies the scope of the prior extracted pending-consumer evidence without closing mark-before-delivery durability, crash recovery, failed post-pop lookup, naturally produced eligibility, scheduling population or model-delivery questions. No remedy is selected. See §201 / Supplement 124 and the preserved complete receipts.
+
+Independent full-raw, retained-store and archive review passes with the explicit source/fixture/restoration limits. Full comparison and review receipts accompany the report.

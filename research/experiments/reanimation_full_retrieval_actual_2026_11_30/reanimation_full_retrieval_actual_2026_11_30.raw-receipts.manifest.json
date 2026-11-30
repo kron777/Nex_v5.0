@@ -1,0 +1,166 @@
+{
+  "scope": "Exact immutable bytes from the three completed isolated canonical executions. No normalization, omission from selected membership, or failed-run replacement.",
+  "archive": "reanimation_full_retrieval_actual_2026_11_30.raw-receipts.tar.xz",
+  "bytes": 823808,
+  "sha256": "200b4be2823bbd29fa41c0db1f71f45d0ecb65cc59d5f7b41185dbfd3e2c542e",
+  "member_count": 26,
+  "members": [
+    {
+      "member": "author/author.execution.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/author.execution.json",
+      "bytes": 1574,
+      "sha256": "23e10384d96e5cca4032cd4e2d5c393f11188042a1fe08a0b29702f4700b9e21"
+    },
+    {
+      "member": "author/author.results.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/author.results.json",
+      "bytes": 10479536,
+      "sha256": "ac20485d0f278b2626ce9223d9e454e8b3ca7112c865b31069e809f566c75564"
+    },
+    {
+      "member": "author/author.stdout.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/author.stdout.txt",
+      "bytes": 239,
+      "sha256": "bd77a4e6917dbc801a022f7a8827eadc076e89821146c0fddd803f045f274ce3"
+    },
+    {
+      "member": "author/author.stderr.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/author.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "author/run-1/execution-source.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/execution-source.json",
+      "bytes": 67919,
+      "sha256": "4a48bc87d2af0b2b50f7addb47a358af4dead179e093248661dc9b740eb0ae78"
+    },
+    {
+      "member": "author/run-1/integrity.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/integrity.json",
+      "bytes": 326936,
+      "sha256": "513cc24735e0edbd7bf30d5145e0f5dfdec2892e4c889ed1b5f2334892d90c67"
+    },
+    {
+      "member": "author/run-1/nex5_retrieval_history.log",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/nex5_retrieval_history.log",
+      "bytes": 1041,
+      "sha256": "e0c658d1747360614b6c538f641767a2f5e8b3b3dfd554216ad1bf518e48f8cc"
+    },
+    {
+      "member": "author/run-1/partial-observations.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/partial-observations.json",
+      "bytes": 9697082,
+      "sha256": "158fb5b14049826f4c50b145b697cc6092b620e961c8bd779fe61f5df1198305"
+    },
+    {
+      "member": "root/root.execution.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/root.execution.json",
+      "bytes": 1561,
+      "sha256": "21756db589b446fcc2df93618b7682900a51792bba0527bb1ea4d7da1af854f8"
+    },
+    {
+      "member": "root/root.results.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/root.results.json",
+      "bytes": 10452168,
+      "sha256": "2a8e85eea7bc5893fecb5bf8603d6eb0f49c1904de791b3c6aae0d6ec4c1d4a1"
+    },
+    {
+      "member": "root/root.stdout.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/root.stdout.txt",
+      "bytes": 235,
+      "sha256": "ef10c410f8e0290ba4d163dd82e41052e3444be92ec494c4d6a75745b197e43b"
+    },
+    {
+      "member": "root/root.stderr.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/root.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "root/run-1/execution-source.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/run-1/execution-source.json",
+      "bytes": 67911,
+      "sha256": "9975d287e4018a3c05097379ba76e89e934544b06fb3f3fd6f5785c2e2d56364"
+    },
+    {
+      "member": "root/run-1/integrity.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/run-1/integrity.json",
+      "bytes": 326936,
+      "sha256": "f03e0997bba4b2d56ee703f865cee717f1ba0c2be2b32d462e4f20e787191c8a"
+    },
+    {
+      "member": "root/run-1/nex5_retrieval_history.log",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/run-1/nex5_retrieval_history.log",
+      "bytes": 1044,
+      "sha256": "096e7d78e497273f544ed4acbb5253efdf1ba6401f080530ee3b43e965b4b159"
+    },
+    {
+      "member": "root/run-1/partial-observations.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-root/run-1/partial-observations.json",
+      "bytes": 9674315,
+      "sha256": "3adaa4e878aed8f2ae251d6338da3a5597727d140506f43ad96bfae490f253b1"
+    },
+    {
+      "member": "independent/independent.execution.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/independent.execution.json",
+      "bytes": 1716,
+      "sha256": "222989e69b97e51e18a72bb5e169d3500d180219025be6e2f0a60cd8fbe3f2c3"
+    },
+    {
+      "member": "independent/independent.results.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/independent.results.json",
+      "bytes": 10478680,
+      "sha256": "c3ba2bf4fafbd259716d4c82c8a90bb9706a3ff3365baa1ff8fc0e9791ce0834"
+    },
+    {
+      "member": "independent/independent.stdout.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/independent.stdout.txt",
+      "bytes": 244,
+      "sha256": "cd847bf07e2df92c1f23452cb86c4a331a7d5441a478157553be8f43eb739a04"
+    },
+    {
+      "member": "independent/independent.stderr.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "independent/run-1/execution-source.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/run-1/execution-source.json",
+      "bytes": 67924,
+      "sha256": "3b097fec6c4696af74437b30529faf920d6982931206822ed7b7ee70729ece14"
+    },
+    {
+      "member": "independent/run-1/integrity.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/run-1/integrity.json",
+      "bytes": 326936,
+      "sha256": "b22fba81b83dc8d60b94fa9611441263de998d2dbb06bd3fced7d29337791601"
+    },
+    {
+      "member": "independent/run-1/nex5_retrieval_history.log",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/run-1/nex5_retrieval_history.log",
+      "bytes": 1050,
+      "sha256": "cc77e7a061cd53e7c30ab00a5e6ea2da8891c57042d35f813aeb9214c4b30f57"
+    },
+    {
+      "member": "independent/run-1/partial-observations.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/run-1/partial-observations.json",
+      "bytes": 9696215,
+      "sha256": "e0ee8d7c227249b277b33b24f3bcd78a902a94c029f85597dae4955825bf6dce"
+    },
+    {
+      "member": "author/author-observation-summary.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/author-observation-summary.json",
+      "bytes": 8130,
+      "sha256": "c912f278dd7a13366989ab483c99ab1f826d70ac9b22a23645fc33876534f145"
+    },
+    {
+      "member": "output-refusals/output-refusals.results.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/output-refusals/output-refusals.results.json",
+      "bytes": 369762,
+      "sha256": "5a945e41bed72675f95f12a7854cc6dd7c23536303a2512f46beaaaa41551344"
+    }
+  ],
+  "full_archive_readback_verified": true
+}

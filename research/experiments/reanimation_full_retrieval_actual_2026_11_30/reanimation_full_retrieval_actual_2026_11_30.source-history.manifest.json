@@ -1,0 +1,112 @@
+{
+  "scope": "Exact frozen protocol, accepted driver/helper, initial source candidate and pre-execution review/correction history. No runtime source mutation or normalized evidence.",
+  "archive": "reanimation_full_retrieval_actual_2026_11_30.source-history.tar.xz",
+  "bytes": 49848,
+  "sha256": "6aa0946ba3c001a0d191c71b76151ebefe7bfea31137932e588725dcbbf14c73",
+  "member_count": 17,
+  "members": [
+    {
+      "member": "author/exp_reanimation_full_retrieval_actual_2026_11_30.py",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/exp_reanimation_full_retrieval_actual_2026_11_30.py",
+      "bytes": 64099,
+      "sha256": "162028f3877f2713e01592abbafa823cfc0db551d5ee9b7fd377f27ee7453ff9"
+    },
+    {
+      "member": "author/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md",
+      "bytes": 24207,
+      "sha256": "82eb42d5e7b99b8953c76dd7e47a2e188bedf7dca9ddc2f6faabb416b0ccad1a"
+    },
+    {
+      "member": "author/source-pins-and-anchors.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/source-pins-and-anchors.json",
+      "bytes": 17414,
+      "sha256": "f1dd498e4e1c5e0184024f651ad49d92013f4136e4a317635f02da3a21a4a0c8"
+    },
+    {
+      "member": "author/source-operation-map.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/source-operation-map.json",
+      "bytes": 2717,
+      "sha256": "dafdce99ef6250fb4548f5336d205a9c201ec63a35df55e226e8c665ddf473a1"
+    },
+    {
+      "member": "author/pre-review-candidate-15d156a9.source.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/pre-review-candidate-15d156a9.source.json",
+      "bytes": 64248,
+      "sha256": "96f38f86b8747e3cd91065d5669f1f9ed7756598efb9b60ca3186ee227ee1369"
+    },
+    {
+      "member": "author/candidate-freeze.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/candidate-freeze.json",
+      "bytes": 347,
+      "sha256": "f104b378e09a55ab12fb69194cb5aaa9318e6264693434d3a9897928fdb106b6"
+    },
+    {
+      "member": "author/candidate-freeze-v2.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/candidate-freeze-v2.json",
+      "bytes": 570,
+      "sha256": "dd2e2c4aa400003b4f7b7aab59e8bef34c93ff0ddc1b4cf9cef6db32ea171b72"
+    },
+    {
+      "member": "author/run_frozen_author.py",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run_frozen_author.py",
+      "bytes": 2145,
+      "sha256": "5c4a833773f22db8016b69322b088ecbaf96efc0c56fdd603a11e2dc5041da89"
+    },
+    {
+      "member": "author/run_output_refusals.py",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run_output_refusals.py",
+      "bytes": 3537,
+      "sha256": "2e6e47bcf1165087d7f5554895e57dc695cd0f434777784e57a7b5b36d3d6a55"
+    },
+    {
+      "member": "author/package_immutable_evidence.py",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/package_immutable_evidence.py",
+      "bytes": 3507,
+      "sha256": "5d95169ac9fefe59dfb06e6bf83545cf45139317c3817ae3570b3416e20c4918"
+    },
+    {
+      "member": "author/execution-identity-summary.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/execution-identity-summary.json",
+      "bytes": 1368,
+      "sha256": "5e6edcb3664cb4face0d5db70b3adfcb5610a5dcc1975a331e3a9cfc1aede7a4"
+    },
+    {
+      "member": "review/independent-protocol-source-review.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/independent-protocol-source-review.json",
+      "bytes": 11707,
+      "sha256": "6c58b7c75073f6178428b0fdc7752be4871bb6dc3772138b7dbff36ab7c811dd"
+    },
+    {
+      "member": "review/preexecution-review-15d156a9.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/preexecution-review-15d156a9.json",
+      "bytes": 2211,
+      "sha256": "e56eba03877f85ae3c6587772c227c15f8bfff97c434b2cfb8e68fd044b80889"
+    },
+    {
+      "member": "review/preexecution-review-162028f3.json",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/preexecution-review-162028f3.json",
+      "bytes": 1657,
+      "sha256": "610ff4c915f38e2b5a00a5fbcc32b0978e7b322f7209935c2d3dbb77fd28818e"
+    },
+    {
+      "member": "review/reviewed-candidate-15d156a9.py.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/reviewed-candidate-15d156a9.py.txt",
+      "bytes": 61399,
+      "sha256": "15d156a9c6e59eae165716bf1b0be9fc4e4ebc7315b404653794811693bc2db9"
+    },
+    {
+      "member": "review/accepted-driver-162028f3.py.txt",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-review/accepted-driver-162028f3.py.txt",
+      "bytes": 64099,
+      "sha256": "162028f3877f2713e01592abbafa823cfc0db551d5ee9b7fd377f27ee7453ff9"
+    },
+    {
+      "member": "dependencies/exp_chat_recent_query_failure_2026_11_30.py",
+      "source_path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py",
+      "bytes": 50097,
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+    }
+  ],
+  "full_archive_readback_verified": true
+}

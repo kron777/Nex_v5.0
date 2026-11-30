@@ -1,0 +1,465 @@
+{
+  "reviewer": "/root/g80_actual_review",
+  "recorded_at_utc": "2026-11-30T18:43:28.687030+00:00",
+  "status": "PASS_WITH_STATED_LIMITS",
+  "accepted_driver_sha256": "162028f3877f2713e01592abbafa823cfc0db551d5ee9b7fd377f27ee7453ff9",
+  "protocol_sha256": "82eb42d5e7b99b8953c76dd7e47a2e188bedf7dca9ddc2f6faabb416b0ccad1a",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "scope": "Independent pre-run source review, one unchanged prescribed reproduction, complete author/independent/root raw evidence review, read-only canonical audit of retained stores, full immutable archive member readback, and review of author-owned refusal controls. No production or runtime-source modification.",
+  "conclusion": {
+    "two_actual_wakes": "Pending None -> A -> B; each original call changes exactly its own persisted reanimated_at mark and returns the pending object.",
+    "two_complete_original_retrievals": "At synthetic counter20: A once/B twice plus2 real random seed rows, length5. At40: A/B once each plus2 seeds, length4.",
+    "interpretation": "Dedicated pending overwrite does not imply ordinary unavailability in this two-own-belief cohort. No general recovery or delivery contract is established.",
+    "all78_beliefs_unchanged_after_setup": true,
+    "broader_G80_status": "OPEN",
+    "gate0": "PENDING"
+  },
+  "completed_actual_runs": [
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-author/author.results.json",
+      "sha256": "ac20485d0f278b2626ce9223d9e454e8b3ca7112c865b31069e809f566c75564",
+      "bytes": 10479536,
+      "summary": {
+        "runtime_entries": 1101,
+        "seed_ids": [
+          [
+            41,
+            39
+          ],
+          [
+            38,
+            36
+          ]
+        ],
+        "pending_returns": [
+          77,
+          78
+        ],
+        "profiles": {
+          "init_all": 1,
+          "canonical.connect": 1209,
+          "Writer.__init__": 12,
+          "Writer._run": 12,
+          "Writer.write": 399,
+          "Writer.write_many": 2,
+          "Writer.submit": 401,
+          "Writer.close": 12,
+          "Reader.read": 1192,
+          "Reader.read_one": 0,
+          "VoiceClient.__init__": 1,
+          "VoiceClient.speak": 0,
+          "FountainGenerator.__init__": 1,
+          "FountainGenerator._retrieve_context_beliefs": 2,
+          "FountainGenerator._build_prompt": 0,
+          "FountainGenerator.generate": 0,
+          "FountainGenerator._generate": 0,
+          "FountainGenerator._associative_recall": 0,
+          "build_fountain": 0,
+          "ReadinessEvaluator.score": 0,
+          "reanimate.wake_one": 2,
+          "reanimate.pop_reanimated": 2,
+          "residue.pop_residue": 2,
+          "residue._reap": 2,
+          "residue.fetch_residue_beliefs": 2,
+          "residue.save_residue": 0,
+          "DormancyScanner.scan_incremental": 0,
+          "ClockRunner.tick": 0,
+          "ClockRunner.get_reanimated_belief": 0,
+          "diversity.notify_fire": 0,
+          "DiversityLoop.__init__": 0,
+          "DiversityLoop.start": 0,
+          "DiversityLoop._run": 0,
+          "errors.record": 0,
+          "errors._to_disk": 0,
+          "errors._disk_sink": 0,
+          "embedding.get_model": 0,
+          "embedding.embed": 0,
+          "embedding.embed_belief": 0
+        },
+        "api_records": 1593,
+        "statement_records": 4893,
+        "restored_bindings": 32,
+        "censused_modules": 49,
+        "late_aliases_found": 0,
+        "error_channel_events": 0,
+        "central_and_ancillary_exceptions": 0,
+        "guard_attempts": 0,
+        "connection_cleanup_counts": {
+          "already_released": 1072,
+          "already_closed": 6
+        }
+      }
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/independent.results.json",
+      "sha256": "c3ba2bf4fafbd259716d4c82c8a90bb9706a3ff3365baa1ff8fc0e9791ce0834",
+      "bytes": 10478680,
+      "summary": {
+        "runtime_entries": 1101,
+        "seed_ids": [
+          [
+            42,
+            31
+          ],
+          [
+            76,
+            20
+          ]
+        ],
+        "pending_returns": [
+          77,
+          78
+        ],
+        "profiles": {
+          "init_all": 1,
+          "canonical.connect": 1209,
+          "Writer.__init__": 12,
+          "Writer._run": 12,
+          "Writer.write": 399,
+          "Writer.write_many": 2,
+          "Writer.submit": 401,
+          "Writer.close": 12,
+          "Reader.read": 1192,
+          "Reader.read_one": 0,
+          "VoiceClient.__init__": 1,
+          "VoiceClient.speak": 0,
+          "FountainGenerator.__init__": 1,
+          "FountainGenerator._retrieve_context_beliefs": 2,
+          "FountainGenerator._build_prompt": 0,
+          "FountainGenerator.generate": 0,
+          "FountainGenerator._generate": 0,
+          "FountainGenerator._associative_recall": 0,
+          "build_fountain": 0,
+          "ReadinessEvaluator.score": 0,
+          "reanimate.wake_one": 2,
+          "reanimate.pop_reanimated": 2,
+          "residue.pop_residue": 2,
+          "residue._reap": 2,
+          "residue.fetch_residue_beliefs": 2,
+          "residue.save_residue": 0,
+          "DormancyScanner.scan_incremental": 0,
+          "ClockRunner.tick": 0,
+          "ClockRunner.get_reanimated_belief": 0,
+          "diversity.notify_fire": 0,
+          "DiversityLoop.__init__": 0,
+          "DiversityLoop.start": 0,
+          "DiversityLoop._run": 0,
+          "errors.record": 0,
+          "errors._to_disk": 0,
+          "errors._disk_sink": 0,
+          "embedding.get_model": 0,
+          "embedding.embed": 0,
+          "embedding.embed_belief": 0
+        },
+        "api_records": 1593,
+        "statement_records": 4893,
+        "restored_bindings": 32,
+        "censused_modules": 49,
+        "late_aliases_found": 0,
+        "error_channel_events": 0,
+        "central_and_ancillary_exceptions": 0,
+        "guard_attempts": 0,
+        "connection_cleanup_counts": {
+          "already_released": 1072,
+          "already_closed": 6
+        }
+      }
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-root/root.results.json",
+      "sha256": "2a8e85eea7bc5893fecb5bf8603d6eb0f49c1904de791b3c6aae0d6ec4c1d4a1",
+      "bytes": 10452168,
+      "summary": {
+        "runtime_entries": 1101,
+        "seed_ids": [
+          [
+            15,
+            39
+          ],
+          [
+            49,
+            47
+          ]
+        ],
+        "pending_returns": [
+          77,
+          78
+        ],
+        "profiles": {
+          "init_all": 1,
+          "canonical.connect": 1209,
+          "Writer.__init__": 12,
+          "Writer._run": 12,
+          "Writer.write": 399,
+          "Writer.write_many": 2,
+          "Writer.submit": 401,
+          "Writer.close": 12,
+          "Reader.read": 1192,
+          "Reader.read_one": 0,
+          "VoiceClient.__init__": 1,
+          "VoiceClient.speak": 0,
+          "FountainGenerator.__init__": 1,
+          "FountainGenerator._retrieve_context_beliefs": 2,
+          "FountainGenerator._build_prompt": 0,
+          "FountainGenerator.generate": 0,
+          "FountainGenerator._generate": 0,
+          "FountainGenerator._associative_recall": 0,
+          "build_fountain": 0,
+          "ReadinessEvaluator.score": 0,
+          "reanimate.wake_one": 2,
+          "reanimate.pop_reanimated": 2,
+          "residue.pop_residue": 2,
+          "residue._reap": 2,
+          "residue.fetch_residue_beliefs": 2,
+          "residue.save_residue": 0,
+          "DormancyScanner.scan_incremental": 0,
+          "ClockRunner.tick": 0,
+          "ClockRunner.get_reanimated_belief": 0,
+          "diversity.notify_fire": 0,
+          "DiversityLoop.__init__": 0,
+          "DiversityLoop.start": 0,
+          "DiversityLoop._run": 0,
+          "errors.record": 0,
+          "errors._to_disk": 0,
+          "errors._disk_sink": 0,
+          "embedding.get_model": 0,
+          "embedding.embed": 0,
+          "embedding.embed_belief": 0
+        },
+        "api_records": 1593,
+        "statement_records": 4893,
+        "restored_bindings": 32,
+        "censused_modules": 49,
+        "late_aliases_found": 0,
+        "error_channel_events": 0,
+        "central_and_ancillary_exceptions": 0,
+        "guard_attempts": 0,
+        "connection_cleanup_counts": {
+          "already_released": 1072,
+          "already_closed": 6
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "left": "/workspace/scratch/631c82be7ffd/g80-author/author.results.json",
+      "right": "/workspace/scratch/631c82be7ffd/g80-review/independent.results.json",
+      "raw_differing_leaf_count": 27120,
+      "after_literal_path_remap_count": 12872,
+      "classification_counts": {
+        "validated_source_clock": 5483,
+        "process_identity": 7310,
+        "validated_random_seed_projection": 65,
+        "time_bearing_beliefs_database_hash": 3,
+        "separate_checkout_metadata_hash": 2,
+        "validated_diagnostic_render": 3,
+        "validated_close_duration": 6
+      },
+      "details": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/comparison-0-1.json.xz",
+      "uncompressed_sha256": "2668d849d80bff33fb2a1dc12b4e0466e0234afa875f401185055bc23e81d677",
+      "compressed_sha256": "ffe05d968c73e2d60ef29184d3d8330ca8c473eb5147820a67fbd1fd32b6e94a",
+      "compressed_bytes": 223176,
+      "unclassified_examples": []
+    },
+    {
+      "left": "/workspace/scratch/631c82be7ffd/g80-author/author.results.json",
+      "right": "/workspace/scratch/631c82be7ffd/g80-root/root.results.json",
+      "raw_differing_leaf_count": 27110,
+      "after_literal_path_remap_count": 12862,
+      "classification_counts": {
+        "validated_source_clock": 5483,
+        "process_identity": 7310,
+        "validated_random_seed_projection": 55,
+        "time_bearing_beliefs_database_hash": 3,
+        "separate_checkout_metadata_hash": 2,
+        "validated_diagnostic_render": 3,
+        "validated_close_duration": 6
+      },
+      "details": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/comparison-0-2.json.xz",
+      "uncompressed_sha256": "1a138b57248753833b89be715704d7bc6e6d4bba811c7306a614bc9ebcf5a292",
+      "compressed_sha256": "9bbaa81eb88b09c72ddd921f9dfe48a6017685950e7b61a73cd309ad4c9b8502",
+      "compressed_bytes": 223240,
+      "unclassified_examples": []
+    },
+    {
+      "left": "/workspace/scratch/631c82be7ffd/g80-review/independent.results.json",
+      "right": "/workspace/scratch/631c82be7ffd/g80-root/root.results.json",
+      "raw_differing_leaf_count": 27120,
+      "after_literal_path_remap_count": 12872,
+      "classification_counts": {
+        "validated_source_clock": 5483,
+        "process_identity": 7310,
+        "validated_random_seed_projection": 65,
+        "time_bearing_beliefs_database_hash": 3,
+        "separate_checkout_metadata_hash": 2,
+        "validated_diagnostic_render": 3,
+        "validated_close_duration": 6
+      },
+      "details": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/comparison-1-2.json.xz",
+      "uncompressed_sha256": "aa5950606876be93ee20fd07ae1d0fa1f0e64f847da70ed6d5d98c495050f15b",
+      "compressed_sha256": "0b505238278dda277fb92a2a30a0dc266a2a74386c805de1600e9091cda67fd7",
+      "compressed_bytes": 223480,
+      "unclassified_examples": []
+    }
+  ],
+  "semantic_projection_sha256": "89d237ad0d279f090635eae5de7c7b5f79d1c0cfda15d6a7d93c6a5dfa9c5898",
+  "all_raw_differences_preserved_and_classified": true,
+  "full_normalized_receipt_equality_claimed": false,
+  "post_execution_canonical_audit": {
+    "databases": 18,
+    "database_and_sidecar_files": 54,
+    "full_logical_and_schema_readback_matches": true,
+    "all_main_database_and_sidecar_bytes_unchanged_during_readback": true,
+    "source_uses": "Original substrate.Reader.connection, then read-only queries on returned canonical connection."
+  },
+  "archive_readback": {
+    "archives": 5,
+    "members": 97,
+    "uncompressed_content_bytes": 66811299,
+    "all_members_match_manifests_and_original_bytes": true
+  },
+  "refusal_controls": {
+    "cases": 3,
+    "all_exitcodes": 3,
+    "exact_expected_reasons": true,
+    "predependency_refusal_established": true,
+    "complete_runtime_and_protected_targets_unchanged": true,
+    "independent_reexecution": false
+  },
+  "source_coverage": [
+    {
+      "run": "g80-author",
+      "named_pins": 39,
+      "imported_sources": 49,
+      "overlap": 26,
+      "union": 62,
+      "namespace_globals": 1235,
+      "named_external_paths": 24,
+      "all_actual_imports_match_exact_runtime_git_blobs": true
+    },
+    {
+      "run": "g80-review",
+      "named_pins": 39,
+      "imported_sources": 49,
+      "overlap": 26,
+      "union": 62,
+      "namespace_globals": 1235,
+      "named_external_paths": 24,
+      "all_actual_imports_match_exact_runtime_git_blobs": true
+    },
+    {
+      "run": "g80-root",
+      "named_pins": 39,
+      "imported_sources": 49,
+      "overlap": 26,
+      "union": 62,
+      "namespace_globals": 1235,
+      "named_external_paths": 24,
+      "all_actual_imports_match_exact_runtime_git_blobs": true
+    }
+  ],
+  "instrument_correction_history": [
+    "Initial driver15d156a9 was never executed; source review added guards for embed/embed_belief plus get_model and original embedding zero profiles.",
+    "Corrected driver162028f3 has three accepted actual executions and no failed measured runtime attempt.",
+    "Offline full-raw reviewer initially encountered legitimate schema sql=null and method-only profile records; exact failing parser sources/errors are preserved under raw-review-v1/v2.",
+    "Offline reviewer v3 passed; final v4 additionally verifies every repeated random-seed projection and explicit pending/reaper/counter/voice restoration identity receipt. No measured runtime was repeated for these reviewer changes."
+  ],
+  "remaining_limits": [
+    "Returned candidate lists only; no _build_prompt/generate/model delivery or uptake.",
+    "Exactly two synthetic dormant eligibility rows and synthetic generator counter assignments; no scanner, actual counter population, scheduler, concurrency, post-pop failure or crash execution.",
+    "Canonical belief Writer is direct; normal boot-only tagging wrapper is absent. Erosion remains absent.",
+    "Restoration measures32 touched bindings, explicit source state and1235 globals in49 loaded runtime modules; not arbitrary closures/locals or universal process restoration.",
+    "Containment is1101 runtime entries and24 named external paths; not universal host observation.",
+    "Existing helper legacy execution flag means binding preservation;39 named original-code profiles independently establish the observed calls.",
+    "G80 policy/durability, G73 eligibility and G81 timing remain separate; no approved remedy, merge, deployment, frozen specification change or Gate0 advancement."
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/independent-protocol-source-review.json",
+      "bytes": 11707,
+      "sha256": "6c58b7c75073f6178428b0fdc7752be4871bb6dc3772138b7dbff36ab7c811dd"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/preexecution-review-15d156a9.json",
+      "bytes": 2211,
+      "sha256": "e56eba03877f85ae3c6587772c227c15f8bfff97c434b2cfb8e68fd044b80889"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/preexecution-review-162028f3.json",
+      "bytes": 1657,
+      "sha256": "610ff4c915f38e2b5a00a5fbcc32b0978e7b322f7209935c2d3dbb77fd28818e"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/independent.execution.json",
+      "bytes": 1716,
+      "sha256": "222989e69b97e51e18a72bb5e169d3500d180219025be6e2f0a60cd8fbe3f2c3"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/review_complete_receipts.py",
+      "bytes": 19683,
+      "sha256": "c46219320b59133065ffaa5ac9b93c79c577d1b3f45d5bddcf7eeefefb9fa6d5"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v1/failure-source.json",
+      "bytes": 19104,
+      "sha256": "d0f1fc2ace01560c48149388893c6867f76197701a4efb565fc27f49b2327a6e"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v2/failure-source.json",
+      "bytes": 19065,
+      "sha256": "ed7292eafbe3f3a556dafd4b18d8e9946d5f1755c3db34b9b2474cdb5b115fed"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/review_complete_receipts_v3.py.txt",
+      "bytes": 18453,
+      "sha256": "360773449ac2ba570e933830f4bc9c89d8f9ea8846629798cb80089e64f61b66"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v3/full-raw-review.json",
+      "bytes": 10929,
+      "sha256": "139161e07d2b7a0a430ae9111f368024fd020eaf50005e62400a2481f3ecaf40"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/full-raw-review.json",
+      "bytes": 10929,
+      "sha256": "abd7546c75b20d89a6971988f2aefda3614cede214bfc562307ff4f8ac7bee7c"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/audit_closed_stores.py",
+      "bytes": 3564,
+      "sha256": "1eda342222dd4fce5a3e938ca98a4a3665841fd9b2aab0863c091cd01df206f2"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/independent-closed-store-audit.json",
+      "bytes": 629811,
+      "sha256": "6e544233f0c6485772a994cf9fe147877e49566d88d6ccbeba4bcde88555cd44"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/independent-archive-readback.json",
+      "bytes": 2103,
+      "sha256": "7157df3f46285fea873ef9ea6173cad2c8baf5b705809e107473bb901a7c27a0"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/independent-refusal-and-import-review.json",
+      "bytes": 1315,
+      "sha256": "ebadf6b7990993f568dcfa3108434b2267c440d19616565077d65429d4fe0a0a"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/comparison-0-1.json.xz",
+      "bytes": 223176,
+      "sha256": "ffe05d968c73e2d60ef29184d3d8330ca8c473eb5147820a67fbd1fd32b6e94a"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/comparison-0-2.json.xz",
+      "bytes": 223240,
+      "sha256": "9bbaa81eb88b09c72ddd921f9dfe48a6017685950e7b61a73cd309ad4c9b8502"
+    },
+    {
+      "path": "/workspace/scratch/631c82be7ffd/g80-review/raw-review-v4/comparison-1-2.json.xz",
+      "bytes": 223480,
+      "sha256": "0b505238278dda277fb92a2a30a0dc266a2a74386c805de1600e9091cda67fd7"
+    }
+  ]
+}

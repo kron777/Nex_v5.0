@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "scope": "One independent full readback of newly created sixth G80 archive only; no runtime execution or changes to the prior completed audit.",
+  "manifest": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.final-review.manifest.json",
+  "archive": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.final-review.tar.xz",
+  "archive_sha256": "7430fb574782ede22091845a28609dc3c7b1ecae7ae6d517e7502fbb73d92e6c",
+  "members": [
+    {
+      "member": "independent/independent-protocol-source-review.json",
+      "bytes": 11707,
+      "sha256": "6c58b7c75073f6178428b0fdc7752be4871bb6dc3772138b7dbff36ab7c811dd",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/preexecution-review-15d156a9.json",
+      "bytes": 2211,
+      "sha256": "e56eba03877f85ae3c6587772c227c15f8bfff97c434b2cfb8e68fd044b80889",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/preexecution-review-162028f3.json",
+      "bytes": 1657,
+      "sha256": "610ff4c915f38e2b5a00a5fbcc32b0978e7b322f7209935c2d3dbb77fd28818e",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/independent.execution.json",
+      "bytes": 1716,
+      "sha256": "222989e69b97e51e18a72bb5e169d3500d180219025be6e2f0a60cd8fbe3f2c3",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/review_complete_receipts.py",
+      "bytes": 19683,
+      "sha256": "c46219320b59133065ffaa5ac9b93c79c577d1b3f45d5bddcf7eeefefb9fa6d5",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v1/failure-source.json",
+      "bytes": 19104,
+      "sha256": "d0f1fc2ace01560c48149388893c6867f76197701a4efb565fc27f49b2327a6e",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v2/failure-source.json",
+      "bytes": 19065,
+      "sha256": "ed7292eafbe3f3a556dafd4b18d8e9946d5f1755c3db34b9b2474cdb5b115fed",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/review_complete_receipts_v3.py.txt",
+      "bytes": 18453,
+      "sha256": "360773449ac2ba570e933830f4bc9c89d8f9ea8846629798cb80089e64f61b66",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v3/full-raw-review.json",
+      "bytes": 10929,
+      "sha256": "139161e07d2b7a0a430ae9111f368024fd020eaf50005e62400a2481f3ecaf40",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v4/full-raw-review.json",
+      "bytes": 10929,
+      "sha256": "abd7546c75b20d89a6971988f2aefda3614cede214bfc562307ff4f8ac7bee7c",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/audit_closed_stores.py",
+      "bytes": 3564,
+      "sha256": "1eda342222dd4fce5a3e938ca98a4a3665841fd9b2aab0863c091cd01df206f2",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/independent-closed-store-audit.json",
+      "bytes": 629811,
+      "sha256": "6e544233f0c6485772a994cf9fe147877e49566d88d6ccbeba4bcde88555cd44",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/independent-archive-readback.json",
+      "bytes": 2103,
+      "sha256": "7157df3f46285fea873ef9ea6173cad2c8baf5b705809e107473bb901a7c27a0",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/independent-refusal-and-import-review.json",
+      "bytes": 1315,
+      "sha256": "ebadf6b7990993f568dcfa3108434b2267c440d19616565077d65429d4fe0a0a",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v4/comparison-0-1.json.xz",
+      "bytes": 223176,
+      "sha256": "ffe05d968c73e2d60ef29184d3d8330ca8c473eb5147820a67fbd1fd32b6e94a",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v4/comparison-0-2.json.xz",
+      "bytes": 223240,
+      "sha256": "9bbaa81eb88b09c72ddd921f9dfe48a6017685950e7b61a73cd309ad4c9b8502",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/raw-review-v4/comparison-1-2.json.xz",
+      "bytes": 223480,
+      "sha256": "0b505238278dda277fb92a2a30a0dc266a2a74386c805de1600e9091cda67fd7",
+      "exact_source_match": true
+    },
+    {
+      "member": "independent/independent-final-review.json",
+      "bytes": 18559,
+      "sha256": "7a3f9d386e73ba3e32b0a915d13646a3a87d0d0da69bc72e26e319a19cf390b9",
+      "exact_source_match": true
+    },
+    {
+      "member": "root/root-source-and-return-review.json",
+      "bytes": 13683,
+      "sha256": "a3f7bcdce8bd9a9b33434f5506b2de6ac0bbe6346165ce95acc0e391ef1a1951",
+      "exact_source_match": true
+    }
+  ],
+  "member_count": 19,
+  "uncompressed_member_bytes": 1454385
+}

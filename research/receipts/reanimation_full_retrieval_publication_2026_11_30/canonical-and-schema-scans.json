@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_sense.py::TestAdapterBase::test_no_direct_sqlite3_outside_substrate",
+    "tests/test_schema_indexes.py::TestBeliefsInsertColumnsExist::test_insert_columns_are_a_subset_of_schema",
+    "tests/test_schema_indexes.py::TestEveryReferencedTableExistsOnFreshInit::test_referenced_tables_exist_or_have_a_lazy_creator",
+    "tests/test_schema_indexes.py::TestEveryStaticStatementCompilesOnFreshInit::test_static_sql_compiles_against_fresh_schema"
+  ],
+  "cwd": "/workspace/scratch/631c82be7ffd/nex-publication",
+  "started_at_utc": "2026-11-30T18:42:19.418728+00:00",
+  "exit_code": 0,
+  "seconds": 3.655371551000144,
+  "log_sha256": "02525c8eea15cd068c1f239378ca6d21639ce3f9a24a83f3e42faccdde3f276e",
+  "scope": "Canonical-access/static-schema checks for newly added research Python source; separate from actual standalone experiments."
+}
