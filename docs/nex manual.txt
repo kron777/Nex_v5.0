@@ -11,7 +11,7 @@ This is a portable operating reference for any AI or human assisting with NEX re
 
 Active repository: https://github.com/kron777/Nex_v5.0
 Current orientation/evidence index: INDEX.md
-Current evidence/mirror checkpoint: Supplement 104/INDEX §181 follows assistant-write failure into next-turn history; Supplement 103/INDEX §180 separates operation ownership from equal numeric values; Supplement 102/INDEX §179 records the bounded typed numeric experiment and independently qualified v2 runner results; Supplement 101/§178 preserves C's corrections. Supplements 99–100/§§176–177 retain completion-order, source-observer and original assessment evidence. Earlier notes retain their historical source and CI scope.
+Current evidence/mirror checkpoint: Supplement 105/INDEX §182 follows actual recent-message GET bodies into unchanged polling source; Supplement 104/INDEX §181 follows assistant-write failure into next-turn history; Supplement 103/INDEX §180 separates operation ownership from equal numeric values; Supplement 102/INDEX §179 records the bounded typed numeric experiment and independently qualified v2 runner results; Supplement 101/§178 preserves C's corrections. Supplements 99–100/§§176–177 retain completion-order, source-observer and original assessment evidence. Earlier notes retain their historical source and CI scope.
 Treat INDEX.md as an evidence index and orientation document, not as the authority that creates requirements.
 
 Governance hierarchy:
@@ -4321,3 +4321,16 @@ With memory enabled for C in the same admin session, the actual model-request hi
 Independent review/execution and root reproduction agree. Exact source/result hashes are in §181 and the note. Real canonical writes are preserved except for the one explicitly intercepted assistant call; no source is edited, no research trace event is added, and the disposable checkout remains clean. The injected failure does not reproduce a SQLite, disk, timeout or commit-then-error condition.
 
 Correct numeric communication, delivered HTTP text, committed assistant storage and later history transport are separate observations. No persistence remedy or API/UI policy is chosen. Continue with the conversation reload consumer at the available source/fixture level. Gate 0 remains pending; standalone research results are separate from full CI.
+
+
+# Supplement 105 — Stored GET rows and the recent-message source consumer (30 November 2026)
+
+See INDEX §182 and research/NEX_CHAT_RECENT_SOURCE_CONSUMER_2026-11-30.md. The previous failure/history experiment is extended through a separate three-control GET/JavaScript source model. Ordinary successful storage, ordinary assistant-write failure and a seeded internal-session row yield actual GET row counts 2/1/1 and modeled append counts 0/0/1. The successful ordinary control proves that an absent polling append is not unique to failed persistence.
+
+Two real chat POSTs, three recent GETs and three page GETs execute against temporary canonical storage and the unchanged route; the ordinary cases execute the real tool with fixed model replies. Python parses the actual GET HTML and finds an empty chat-log in all cases. Actual recent GET bodies feed original apiFetch, esc, appendChat and polling excerpts in a minimal Node element model. The matching clock/since, response body hashes, source-generated fetch paths, cursor movement, modeled element assignments and unexpected harness operations are checked. The internal positive control exercises the append path despite the source's silent exception handler.
+
+Independent reproduction and root reproduction are byte-identical. Exact script/Node/JSON hashes are recorded in §182 and the note. Runtime source pins match exact #505 and the main snapshot; previous Node and storage artifacts are unchanged. One polling callback executes per case. browser_verified=false/full_app_executed=false remain explicit; Node uses mocked fetch and does not parse HTML or run a native DOM. Python's separate HTML parsing does not establish browser reload behavior.
+
+The origin commit describes autonomous-message visibility. No ordinary-history restore, complete-delivery, same-timestamp or pagination contract was found in that evidence. Next bounded task: preserve one polling context, poll an ordinary row at T, commit an internal row afterward at T versus T+1, and compare actual database presence, next GET response and appended elements. Equal-timestamp rows already present in one returned batch remain eligible for append. The late-arrival prediction is not measured by this one-poll fixture; the newest-50 case remains separate.
+
+Predecessor 39cccfd CI passed 3,079 tests, 7 skipped, 5 xfailed and 86 subtests in workflow 46376697662 / job 141705789232, actual synthetic merge 4d9d7ea700dd20e48a3bfecaa68485907184443d into documentation base a5648e35, zero intentional deselections. Sandbox/baseline/mind-map passed with existing doctrine/P13 warnings. Current additive documentation needs its own CI receipt; standalone research modes are separate. Phase 0/Gate 0 and native-browser access limits remain unchanged.

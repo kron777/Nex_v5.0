@@ -5,7 +5,7 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
-**Current PR evidence:** INDEX §181 / manual Supplement 104 record correct reply delivery with injected assistant-write failure and next-turn history; INDEX §180 / manual Supplement 103 record the completed equal-value operation-binding control; INDEX §179 / manual Supplement 102 record the independently reproduced typed numeric experiment and v2 runner qualifications; §178 / Supplement 101 preserve C's corrections. §§175–177 retain the composed/history, completion-order, source-observer and original assessment evidence. Earlier entries retain their exact historical refs; the current continuation is at the end.
+**Current PR evidence:** INDEX §182 / manual Supplement 105 record the three-control recent-message GET/source-consumer experiment and the exact completed predecessor CI; INDEX §181 / manual Supplement 104 record correct reply delivery with injected assistant-write failure and next-turn history; INDEX §180 / manual Supplement 103 record the completed equal-value operation-binding control; INDEX §179 / manual Supplement 102 record the independently reproduced typed numeric experiment and v2 runner qualifications; §178 / Supplement 101 preserve C's corrections. §§175–177 retain the composed/history, completion-order, source-observer and original assessment evidence. Earlier entries retain their exact historical refs; the current continuation is at the end.
 
 ## Read these together
 
@@ -1319,3 +1319,14 @@ The third continuation is retained in research/NEX_CHAT_REPLY_STORAGE_HISTORY_20
 Next C request, in the same memory-enabled session, receives question+answer versus question-only history through the actual captured model payload. Its own writes commit and no tool runs. Two cases/four routes/two tools/four deterministic model callbacks pass, with independent reproduction and unchanged runtime sources. This is history transport and a specific pre-delegation fault; no SQLite/disk/commit ambiguity or real-model effect is measured.
 
 The next source review follows conversation reload/history consumers. Keep native-browser access limits intact. The project remains Phase 0, Gate 0 pending; no persistence, response-status, repair or warning policy is selected. See INDEX §181 / Supplement 104 for exact artifact identities.
+
+
+## 30 November 2026 — recent GET/source-consumer continuation / INDEX §182
+
+The completed three-control observer is retained in research/NEX_CHAT_RECENT_SOURCE_CONSUMER_2026-11-30.md and adjacent Python/Node/JSON artifacts. Actual GET row counts 2/1/1 become modeled append counts 0/0/1 for ordinary successful store, ordinary failed store and seeded internal positive row. Both ordinary cases are filtered by the same polling condition. Matching fixture clock/since, actual response-body hashes, requests, cursor movement and the exercised internal append path prevent empty-result or silent-catch false passes. Fresh server HTML contains an empty chat-log; native browser/full-app evidence remains false. Independent and root receipts are byte-identical.
+
+Predecessor 39cccfd passed CI 46376697662 / job 141705789232, 3,079 passed/7 skipped/5 xfailed/86 subtests, zero deselections, actual tested merge 4d9d7ea700dd20e48a3bfecaa68485907184443d into a5648e35. Its source tree equals reviewed local c759346's e587e05d19b212f35d2833c50080ce5556394c80. Existing warnings remain; standalone experiment execution is separately recorded.
+
+Next concrete task: two-poll late-arrival control. In one unchanged source context, poll an ordinary row at T; then commit an internal row after that poll at T. Compare an otherwise identical internal row at T+1. Check real DB presence, the source's actual resulting since value, the next real GET payload and modeled append. Keep equal-timestamp rows already in a returned batch distinct from late rows; do not claim all ties are dropped. A newest-50 boundary is a later separate test with distinct timestamps. The prediction remains source-supported until executed.
+
+No cursor, replay, response-status, recovery or production policy is selected. Preserve original artifacts and exact manual mirror. NEX remains incomplete; Phase 0/Gate 0 and the recorded browser boundary remain unchanged.

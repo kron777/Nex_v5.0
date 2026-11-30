@@ -1,12 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §181 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Current evidence checkpoint:** §181 follows a correct delivered reply through assistant-write failure into next-turn history; §180 separates equal numeric values from operation ownership; §179 independently rechecks C v2 and records the bounded typed numeric experiment; §178 preserves C's corrections. §177 retains the original assessment; §176 adds the overlapping A-first completion control and exact CI receipts; §175 retains the four-case history-consumer extension. Earlier receipts retain their exact source and tested-merge identities. The result at e942226a remains historical evidence in §147.
+**Record extends through:** §182 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current evidence checkpoint:** §182 follows the recent-message GET into unchanged frontend source; §181 follows a correct delivered reply through assistant-write failure into next-turn history; §180 separates equal numeric values from operation ownership; §179 independently rechecks C v2 and records the bounded typed numeric experiment; §178 preserves C's corrections. §177 retains the original assessment; §176 adds the overlapping A-first completion control and exact CI receipts; §175 retains the four-case history-consumer extension. Earlier receipts retain their exact source and tested-merge identities. The result at e942226a remains historical evidence in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
-**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims; §178 records the accepted corrections and the v2 checker/runner; §179 adds independent v2 runner qualifications and a typed numeric/whole-reply grammar experiment. §180 records the equal-value operation-binding control; §181 characterizes assistant-write failure and next-turn history. See manual Supplements 94–104, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
+**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims; §178 records the accepted corrections and the v2 checker/runner; §179 adds independent v2 runner qualifications and a typed numeric/whole-reply grammar experiment. §180 records the equal-value operation-binding control; §181 characterizes assistant-write failure and next-turn history; §182 follows committed GET rows into the source polling consumer. See manual Supplements 94–105, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -293,7 +293,7 @@ When in doubt: the current source and approved governing documents win—not thi
 
 ---
 
-*Last amended: 30 November 2026 — current evidence extends through §181; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
+*Last amended: 30 November 2026 — current evidence extends through §182; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
 
 
 
@@ -4456,3 +4456,24 @@ Next request C shares the session and explicitly enables memory. Its actual capt
 **Measured:** two passing cases, four real route calls, two real tool executions and four deterministic model callbacks. Independent execution and root reproduction agree on semantic results. The script SHA-256 is `e80584f239a99cb8c4948d05d60382f8874f5b9b240c8fce982364589feac707`; retained root JSON SHA-256 is `fff8ef05b279765bef6389dec4ee5aeda9180b3b3775e80d17863b57ab4db4e7`. Runtime source/checkouts remain unchanged; no research trace event is added; zero guarded Python socket connection attempts were observed. Generated IDs/timestamps vary, so reproduction checks exact relationships and outcomes.
 
 This is a pre-delegation fixture exception, not an actual SQLite/disk/commit-then-error reproduction. The successful-delivery/failed-persistence contract remains unresolved. No retry, rollback, schema, HTTP-status or warning policy is selected. Next read-only seam: conversation reload/history consumers; native-browser limits remain in force. Phase 0 / Gate 0 unchanged. See manual Supplement 104 and the backlog's communication/persistence evidence entry.
+
+
+## §182 — Recent-message GET and unchanged polling-source consumer (30 November 2026)
+
+The continuation after §181 is retained in `research/NEX_CHAT_RECENT_SOURCE_CONSUMER_2026-11-30.md`, with adjacent `research/experiments/exp_chat_recent_consumer_2026_11_30.py`, `exp_chat_recent_consumer_source_2026_11_30.cjs` and complete JSON. Three controls pair ordinary successful storage, ordinary assistant-write failure before delegation, and an explicitly seeded internal-session message. The successful control prevents an incorrect attribution of every missing ordinary replay to the failed write.
+
+The real server executes two chat POSTs, three recent-message GETs and three page GETs, using temporary canonical writers/readers, two real Python tools and fixed model replies. Recent GET row counts are **2 / 1 / 1**. All three fresh server HTML responses contain an empty chat-log. Python parses that HTML; no native page or browser is loaded.
+
+Actual GET bodies then feed unchanged, pinned apiFetch/esc/appendChat/polling excerpts in a minimal Node element model. Exactly one registered polling callback executes per case. Modeled append counts are **0 / 0 / 1**, and final cursors are **1700000000 / 1700000000 / 1700000005**. The source-generated URL and actual GET both use since=1699999950, derived from a fixture clock of 1700000010. Body hashes, request paths, cursor movement, element properties and harness violations are checked; the internal positive control exercises the path that the source's silent catch could otherwise conceal.
+
+The polling source admits only internal_ session rows; ordinary rows advance its cursor but are not appended, even when stored successfully. This is source-model behavior, not native-browser reload or session restoration. The seeded positive row is not a running internal producer. Equal-timestamp payload ordering is not asserted; no second poll, late arrival or newest-50 completeness case runs here. browser_verified=false and full_app_executed=false remain explicit. Python connection guards observe zero attempts; Node fetch transport is mocked and not network-monitored.
+
+Independent execution and root reproduction are byte-identical. Python SHA-256: `d869c27dde15abf7f0f894953d49f963a982370806343a44c23825f4f884f7e1`; Node SHA-256: `78609285040e69dffdf4c87fac5faee264b7829456b9cf684e61938f8e23a36f`; JSON SHA-256: `09d8ea790d408d2e61e3563665b072cc469bfc2288f551426859cc1a815812ae`. The route, app.js and template pins match both exact #505 and main b0b1171d; the runtime checkout remains clean. Earlier Node and storage artifacts are unchanged.
+
+The origin commit `b1e588fc45a4cf9253148590ecc8adb4974de7a1` (16 May 2026) was read: this feed was introduced to surface NEX-initiated messages. It does not supply an approved ordinary-history restore, completeness, tie or pagination contract. Next: two polls with a late internal row at the already-observed timestamp T versus T+1, preserving one source context and checking actual DB/GET/append observations. This remains a source-supported hypothesis; rows already included in a batch at equal timestamps are not excluded by the append condition. A newest-50 boundary is a separate later case. No cursor/remedy/policy selection follows from this checkpoint.
+
+### Completed predecessor CI
+
+Published `39cccfd340d2f9c5c00155965a13e985dc2255dc` passed workflow [46376697662](https://github.com/kron777/Nex_v5.0/actions/runs/46376697662), job `141705789232`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, 199.54 seconds, zero intentional deselections. Actual checkout: synthetic merge `4d9d7ea700dd20e48a3bfecaa68485907184443d` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox, baseline and mind-map passed; map 30 nodes / 0 unverified / 12 dark / 2 blocked, retaining missing-doctrine/P13 warnings. Published 39cccfd and reviewed local c759346 share tree e587e05d19b212f35d2833c50080ce5556394c80. This is the predecessor's receipt, not this additive continuation's CI or execution of standalone research modes.
+
+See manual Supplement 105 and the backlog's recent-message consumer entry. Phase 0/Gate 0, frozen specifications and native-browser access boundaries remain unchanged. NEX is incomplete; the next bounded task is explicit in the handoff.
