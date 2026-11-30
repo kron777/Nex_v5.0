@@ -3964,3 +3964,21 @@ The test-only prototype is PR #509 commit `241fba6ee5e9b70716b195a89a917d04fedb1
 A wording-only follow-up commit `0f1b12d36bf147a1bfdce000b1a0d05ed577d80e` renames the prototype to `test_message_id_cutoff_snapshots_history_at_persisted_insert_order` to avoid overstating the guarantee. It changes no behavior; exact-head workflow `46325547753` is running. The previous method-name head passed its full baseline.
 
 No defect classification, production fix, schema change or Gate 0 advancement.
+
+
+
+# Supplement 86 — OpenBeat is a second consumer of the current-message tail assumption (30 November 2026)
+
+The chat-history reader is not the only request-local consumer affected by concurrent inserts. gui/server.py calls affect_carry.stance_for() without passing the current user-message row ID. Under the optional OpenBeat path, theory_x/stage_affect/affect_carry.py::_openbeat_prev_message() selects the two newest same-session user rows and returns the second newest, relying on the newest being the current request.
+
+Controlled interleaving: P is the previous user message; request A is inserted; later request B is inserted before A reaches the OpenBeat reader. The latest two user rows are B,A, so A's delayed lookup returns A itself as its previous message, not P. The resulting OpenBeat prompt can therefore point the model back to the current request as though it were the still-unanswered previous one.
+
+PR #509 adds a direct stance_for() characterization at head 09e9462f3d220ebc20a48a0e1d61f28fc057ab77; exact-head workflow 46326243008 is in progress. This is not yet a green test result, HTTP route reproduction or live-host observation.
+
+The source path is conditional: OpenBeat must be enabled, a previous-turn spike flag must exist, and carried weight must be in the LIGHT band. nex_keepalive.sh explicitly enables NEX5_CHAT_MEMORY=1 and NEX5_AFFECT_CARRY=1, but does not explicitly set NEX5_AFFECT_CARRY_OPENBEAT. The code defaults the sub-switch off when absent; because the launcher does not clear inherited environment, the actual running value remains unknown.
+
+Other inspected message readers are not equivalent: the server-created ConversationMemory object has no observed caller in gui/server.py; social-presence and metacognition reads are aggregate analyses; commitments consumes an incremental cursor; anti-repeat reads recent NEX replies and is a separate shared-session policy. The current turn_n count is used by VoiceEngine to label query-trigger source IDs, not to select candidates.
+
+If a request-boundary change is later approved, the same existing current message ID should be passed to both _recent_dialogue and affect_carry.stance_for; OpenBeat should query the most recent prior user row before that ID. The ID is shared-Writer persisted insert order, not a network-arrival clock. No schema or second store is required for this candidate. Safe behaviour when the user insert fails or writer is absent still needs to be specified.
+
+No production change, launch-flag change, defect classification or Gate 0 advancement.
