@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "frozen_instrument_sha256": "5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b",
+  "raw_results": {
+    "author": {
+      "path": "/workspace/scratch/25c5ad78cfdc/warrant-author/result.json",
+      "bytes": 8595479,
+      "sha256": "b62bd3d6d9cf7459906f102adfe51b9eebfe8cadd1d28c9fdb7d304f1dc834af"
+    },
+    "root": {
+      "path": "/workspace/scratch/25c5ad78cfdc/warrant-root/result.json",
+      "bytes": 8582406,
+      "sha256": "70bed8bf856b336bbe4bd91c8574c54bd7db9fa6b4e9c0040822227bc6cdd9e9"
+    },
+    "independent": {
+      "path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.results.json",
+      "bytes": 8595480,
+      "sha256": "729e7fc283990d72dc9b91aeacd609bef1eca2fa538a3a55ea70f2b5767ee35c"
+    }
+  },
+  "pairs": [
+    {
+      "pair": [
+        "author",
+        "root"
+      ],
+      "raw_difference_file_sha256": "4a799e6724a39c37c026d25dc5d660296c1fdd7a88731caf7a9012e2837f0946",
+      "raw_differences_recomputed_exactly": true,
+      "literal_root_mapped_arrays_recomputed_exactly": true,
+      "raw_count": 9810,
+      "literal_root_mapped_count": 3567,
+      "classification_counts": {
+        "validated_original_clock_or_declared_age_alias": 3112,
+        "verified_corresponding_canonical_database_hash": 8,
+        "verified_private_Git_pointer_hash": 2,
+        "validated_exact_original_score_formula": 18,
+        "validated_SQL_numeric_clock_rendering": 415,
+        "validated_real_close_duration": 12
+      },
+      "remaining_full_differences": [],
+      "remaining_count": 0
+    },
+    {
+      "pair": [
+        "author",
+        "independent"
+      ],
+      "raw_difference_file_sha256": "91a3e442fde15e781247a3316bb8eeed5547372ade0734be9a78747f0a5bc3b6",
+      "raw_differences_recomputed_exactly": true,
+      "literal_root_mapped_arrays_recomputed_exactly": true,
+      "raw_count": 9810,
+      "literal_root_mapped_count": 3567,
+      "classification_counts": {
+        "validated_original_clock_or_declared_age_alias": 3112,
+        "verified_corresponding_canonical_database_hash": 8,
+        "verified_private_Git_pointer_hash": 2,
+        "validated_exact_original_score_formula": 18,
+        "validated_SQL_numeric_clock_rendering": 415,
+        "validated_real_close_duration": 12
+      },
+      "remaining_full_differences": [],
+      "remaining_count": 0
+    },
+    {
+      "pair": [
+        "root",
+        "independent"
+      ],
+      "raw_difference_file_sha256": "bd144c50fc145258f2211eee507e715f991f0884d85367e2962686d243a9596d",
+      "raw_differences_recomputed_exactly": true,
+      "literal_root_mapped_arrays_recomputed_exactly": true,
+      "raw_count": 9810,
+      "literal_root_mapped_count": 3567,
+      "classification_counts": {
+        "validated_original_clock_or_declared_age_alias": 3112,
+        "verified_corresponding_canonical_database_hash": 8,
+        "verified_private_Git_pointer_hash": 2,
+        "validated_exact_original_score_formula": 18,
+        "validated_SQL_numeric_clock_rendering": 415,
+        "validated_real_close_duration": 12
+      },
+      "remaining_full_differences": [],
+      "remaining_count": 0
+    }
+  ],
+  "no_unexplained_stable_differences": true,
+  "full_normalized_sha256": {
+    "author": "0c7e6c09e55ab7b92a4ac86979b531548c0eb0a21683aea0ebcbbdd9b2664052",
+    "root": "0c7e6c09e55ab7b92a4ac86979b531548c0eb0a21683aea0ebcbbdd9b2664052",
+    "independent": "0c7e6c09e55ab7b92a4ac86979b531548c0eb0a21683aea0ebcbbdd9b2664052"
+  },
+  "full_normalization_scope": "Complete receipts compared only after the explicitly enumerated source-validated transformations; raw bytes remain unequal and preserved. This digest is not a raw receipt digest or host/model assertion.",
+  "semantic_projection": {
+    "roles": {
+      "target_A": 77,
+      "locked_L": 1,
+      "event_ids": [
+        1,
+        2
+      ],
+      "retrieval_R1": 1,
+      "retrieval_R2": 2,
+      "identity_RI": 3
+    },
+    "use_cycle_returns": [
+      2,
+      0
+    ],
+    "score_sustain_days": [
+      2,
+      0,
+      2
+    ],
+    "retained_recorded_summary_days": 2,
+    "retained_eligible_cursor": 2.0,
+    "excluded_identity_raw_row": 3,
+    "canonical_beliefs_retained": 77,
+    "original_seed_beliefs_retained": 76,
+    "scorer_calls": 3,
+    "source_query_successes": {
+      "Recorder_source_reads": 10,
+      "Scorer_SELECTs": 30
+    },
+    "original_first_cycle_commits": 9,
+    "second_cycle_writes": 0,
+    "canonical_tables": 121,
+    "original_real_Writer_lifecycles_closed": 12,
+    "runtime_entries_unchanged": 1101,
+    "named_outside_paths_unchanged": 15
+  },
+  "semantic_projection_sha256": "147271d1c5ca166c11bdffa993d8210b3f3836ed82da29d183666ee723a6c7e5",
+  "semantic_projection_scope": "Narrow explicit measured relation, separate from complete full-raw/classified comparisons.",
+  "canonical_readback_summary_sha256": "9f6229311ee39915c5e2e8de3e87cd256293c68da7ca5e78445d551beb19a68a",
+  "source": "/workspace/scratch/25c5ad78cfdc/warrant-review/review_complete_warrant_v4.py",
+  "source_sha256": "6311b14858d6807fa62f9a384c2f9810403711a8559837b0bcbacba662bf1c82",
+  "dependency": {
+    "path": "/workspace/scratch/25c5ad78cfdc/warrant-review/enumerate_complete_raw_differences.py",
+    "sha256": "170abaff7ea63b2e12bbe28946a3ed37b6014aa2b7d202b5a519828c1f9fed19"
+  },
+  "no_additional_runtime_study_or_database_readback": true
+}

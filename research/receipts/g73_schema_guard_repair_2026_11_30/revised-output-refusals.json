@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "case": "existing_workdir",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/b291b1cf46b9/g73-schema-repair/research/experiments/exp_dormancy_reference_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/runtime",
+        "--workdir",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/run-data",
+        "--output",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/refused-existing-workdir.results.json",
+        "--containment-helper",
+        "/workspace/scratch/b291b1cf46b9/g73-schema-repair/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"destination\": \"workdir\"}\n",
+      "stderr": "",
+      "started_at": 1796072231.9037042,
+      "finished_at": 1796072232.0909352,
+      "full_evidence_file_inventory_unchanged": true
+    },
+    {
+      "case": "existing_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/b291b1cf46b9/g73-schema-repair/research/experiments/exp_dormancy_reference_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/runtime",
+        "--workdir",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/refused-existing-output-data",
+        "--output",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/revised.results.json",
+        "--containment-helper",
+        "/workspace/scratch/b291b1cf46b9/g73-schema-repair/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"destination\": \"output\"}\n",
+      "stderr": "",
+      "started_at": 1796072232.0909574,
+      "finished_at": 1796072232.2645733,
+      "full_evidence_file_inventory_unchanged": true
+    },
+    {
+      "case": "output_inside_runtime",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/b291b1cf46b9/g73-schema-repair/research/experiments/exp_dormancy_reference_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/runtime",
+        "--workdir",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/refused-inside-runtime-data",
+        "--output",
+        "/workspace/scratch/b291b1cf46b9/g73-repair-evidence/runtime/refused-result.json",
+        "--containment-helper",
+        "/workspace/scratch/b291b1cf46b9/g73-schema-repair/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"destination\": \"output\"}\n",
+      "stderr": "",
+      "started_at": 1796072232.2645965,
+      "finished_at": 1796072232.4253156,
+      "full_evidence_file_inventory_unchanged": true
+    }
+  ],
+  "guarded_file_count": 1176
+}

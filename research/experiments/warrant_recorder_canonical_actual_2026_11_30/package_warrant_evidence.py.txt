@@ -1,0 +1,77 @@
+from pathlib import Path
+import hashlib
+import json
+import tarfile
+
+PREVIOUS = Path('/workspace/scratch/25c5ad78cfdc')
+CURRENT = Path('/workspace/scratch/b291b1cf46b9')
+OUTPUT = CURRENT / 'warrant-package'
+OUTPUT.mkdir(exist_ok=False)
+EXCLUDE = {'runtime', 'runtime.git', 'runtime-git', '__pycache__'}
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def files_under(root, archive_root):
+    found = []
+    for path in sorted(root.rglob('*')):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(root)
+        if any(part in EXCLUDE for part in relative.parts):
+            continue
+        assert not path.is_symlink(), path
+        found.append((path, str(Path(archive_root) / relative)))
+    return found
+
+groups = {
+    'author-evidence': files_under(PREVIOUS / 'warrant-author', 'author'),
+    'root-evidence': files_under(PREVIOUS / 'warrant-root', 'root'),
+    'independent-evidence': files_under(PREVIOUS / 'warrant-review', 'independent'),
+    'source-protocol-and-approvals': (
+        files_under(PREVIOUS / 'warrant-protocol', 'protocol')
+        + files_under(PREVIOUS / 'warrant-protocol-review', 'protocol-review')
+        + files_under(PREVIOUS / 'warrant-instrument-review', 'instrument-review')
+        + [(PREVIOUS / 'nex-g55-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py',
+            'dependencies/exp_chat_recent_query_failure_2026_11_30.py')]
+    ),
+    'recovery-review': files_under(CURRENT / 'warrant-review', 'recovery-review'),
+    'prior-g73-cancelled-ci': files_under(PREVIOUS / 'g73-publication-ci', 'g73-publication-ci'),
+}
+
+archives = []
+for name, files in groups.items():
+    assert files and len({a for _, a in files}) == len(files)
+    members = [{'archive_path': a, 'source_path': str(p), 'bytes': p.stat().st_size,
+                'sha256': digest(p)} for p, a in files]
+    archive = OUTPUT / (name + '.tar.xz')
+    with tarfile.open(archive, 'w:xz', preset=6) as tf:
+        for p, a in files:
+            tf.add(p, arcname=a, recursive=False)
+    checked = []
+    with tarfile.open(archive, 'r:xz') as tf:
+        actual = tf.getmembers()
+        assert [m.name for m in actual] == [m['archive_path'] for m in members]
+        for member, expected in zip(actual, members):
+            assert member.isfile()
+            raw = tf.extractfile(member).read()
+            assert len(raw) == expected['bytes']
+            assert hashlib.sha256(raw).hexdigest() == expected['sha256']
+            assert digest(Path(expected['source_path'])) == expected['sha256']
+            checked.append({'path': member.name, 'bytes': len(raw), 'sha256': expected['sha256']})
+    record = {'archive': archive.name, 'archive_bytes': archive.stat().st_size,
+              'archive_sha256': digest(archive), 'member_count': len(members),
+              'original_bytes': sum(m['bytes'] for m in members), 'members': members,
+              'full_member_readback': checked, 'all_source_bytes_still_match': True}
+    (OUTPUT / (name + '.manifest.json')).write_text(json.dumps(record, indent=2) + '\n')
+    archives.append({k: v for k, v in record.items() if k not in {'members', 'full_member_readback'}})
+
+summary = {'status': 'PASS', 'scope': 'All included evidence bytes sealed and every archive member reread against its original source; no application or database execution.',
+           'source_runtime': '997d8dac1a2272ba2a8219f2a966a1bda84abba8',
+           'frozen_instrument_sha256': '5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b',
+           'archives': archives, 'member_count': sum(a['member_count'] for a in archives),
+           'original_bytes': sum(a['original_bytes'] for a in archives),
+           'excluded': sorted(EXCLUDE), 'application_executions': 3,
+           'packaging_source_sha256': digest(Path(__file__))}
+(OUTPUT / 'sealed-checkpoint.json').write_text(json.dumps(summary, indent=2) + '\n')
+print(json.dumps(summary, indent=2))

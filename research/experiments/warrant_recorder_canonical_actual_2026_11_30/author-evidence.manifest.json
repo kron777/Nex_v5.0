@@ -1,0 +1,342 @@
+{
+  "archive": "author-evidence.tar.xz",
+  "archive_bytes": 225768,
+  "archive_sha256": "4b53e4e2cf18c05e33e57e7bfb02ab12518ecf1d462f3f47dc32327e9218d72e",
+  "member_count": 30,
+  "original_bytes": 17966747,
+  "members": [
+    {
+      "archive_path": "author/AUTHOR_RESULT_NOTES_2026-11-30.md",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/AUTHOR_RESULT_NOTES_2026-11-30.md",
+      "bytes": 9357,
+      "sha256": "009e41534ae254e0ed3e21bdf6a23ea243f7ae24848fbde4e1e56fd30a6d046f"
+    },
+    {
+      "archive_path": "author/author_archive_plan.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/author_archive_plan.json",
+      "bytes": 5803,
+      "sha256": "62011229b1f0806d795a47fae930ac2882eda50b6989e758d39e058225845362"
+    },
+    {
+      "archive_path": "author/author_result_summary.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/author_result_summary.json",
+      "bytes": 6906,
+      "sha256": "dcb03700f2d603211473b0981bc46f98521a8812d43f94c103d6f4f5a470c8bb"
+    },
+    {
+      "archive_path": "author/evidence/data/beliefs.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/beliefs.db",
+      "bytes": 544768,
+      "sha256": "c9eca0709d2f41bed11cca61f83eba09b7a9db0ef855dd63f3e78921c9e828d2"
+    },
+    {
+      "archive_path": "author/evidence/data/beliefs.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "author/evidence/data/beliefs.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/evidence/data/conversations.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "archive_path": "author/evidence/data/conversations.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "author/evidence/data/conversations.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/evidence/data/dynamic.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "7d1a648fccc77efdd836f147859d9fadeab30914b27b0ea8a90c79dbbd9f5d10"
+    },
+    {
+      "archive_path": "author/evidence/data/dynamic.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "author/evidence/data/dynamic.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/evidence/data/intel.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "archive_path": "author/evidence/data/intel.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "author/evidence/data/intel.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/evidence/data/probes.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "archive_path": "author/evidence/data/probes.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "author/evidence/data/probes.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/evidence/data/sense.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "archive_path": "author/evidence/data/sense.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "author/evidence/data/sense.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/evidence/integrity.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/integrity.json",
+      "bytes": 324856,
+      "sha256": "d1f65ce0baadb69cf22f9ce4ab6f136330515693713206d68b167e5b55e18cb9"
+    },
+    {
+      "archive_path": "author/evidence/partial_observer_records.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/evidence/partial_observer_records.json",
+      "bytes": 7507511,
+      "sha256": "e43e6a20ac86821aca391d56a4639df918c0d4dc1ff038e4621d54ffb1913ffe"
+    },
+    {
+      "archive_path": "author/execution.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/execution.json",
+      "bytes": 1912,
+      "sha256": "781cf77e5cdfee24e4743d9dff93ffd5d5eba29d5841829df3db39e26e2c6634"
+    },
+    {
+      "archive_path": "author/execution_plan.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/execution_plan.json",
+      "bytes": 1172,
+      "sha256": "7942a493dabab65c54188503e4e7fd36206fe3d703b015c85fb94d72105880aa"
+    },
+    {
+      "archive_path": "author/exp_warrant_recorder_canonical_2026_11_30.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/exp_warrant_recorder_canonical_2026_11_30.py",
+      "bytes": 43784,
+      "sha256": "5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b"
+    },
+    {
+      "archive_path": "author/preexecution_freeze_v1.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/preexecution_freeze_v1.json",
+      "bytes": 7270,
+      "sha256": "0eac63883ac896114901670cdbb313f604f6b7a914c15c4c70a6d7c08296aa42"
+    },
+    {
+      "archive_path": "author/result.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/result.json",
+      "bytes": 8595479,
+      "sha256": "b62bd3d6d9cf7459906f102adfe51b9eebfe8cadd1d28c9fdb7d304f1dc834af"
+    },
+    {
+      "archive_path": "author/stderr.txt",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "author/stdout.txt",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-author/stdout.txt",
+      "bytes": 425,
+      "sha256": "965f7fa035fe8202c9d36c3f7cd3111c6712bdb00f147f4e00ad641c174a7a2a"
+    }
+  ],
+  "full_member_readback": [
+    {
+      "path": "author/AUTHOR_RESULT_NOTES_2026-11-30.md",
+      "bytes": 9357,
+      "sha256": "009e41534ae254e0ed3e21bdf6a23ea243f7ae24848fbde4e1e56fd30a6d046f"
+    },
+    {
+      "path": "author/author_archive_plan.json",
+      "bytes": 5803,
+      "sha256": "62011229b1f0806d795a47fae930ac2882eda50b6989e758d39e058225845362"
+    },
+    {
+      "path": "author/author_result_summary.json",
+      "bytes": 6906,
+      "sha256": "dcb03700f2d603211473b0981bc46f98521a8812d43f94c103d6f4f5a470c8bb"
+    },
+    {
+      "path": "author/evidence/data/beliefs.db",
+      "bytes": 544768,
+      "sha256": "c9eca0709d2f41bed11cca61f83eba09b7a9db0ef855dd63f3e78921c9e828d2"
+    },
+    {
+      "path": "author/evidence/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "author/evidence/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "path": "author/evidence/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "author/evidence/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/evidence/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "7d1a648fccc77efdd836f147859d9fadeab30914b27b0ea8a90c79dbbd9f5d10"
+    },
+    {
+      "path": "author/evidence/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "author/evidence/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "author/evidence/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "author/evidence/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "author/evidence/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "author/evidence/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "author/evidence/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "author/evidence/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/evidence/integrity.json",
+      "bytes": 324856,
+      "sha256": "d1f65ce0baadb69cf22f9ce4ab6f136330515693713206d68b167e5b55e18cb9"
+    },
+    {
+      "path": "author/evidence/partial_observer_records.json",
+      "bytes": 7507511,
+      "sha256": "e43e6a20ac86821aca391d56a4639df918c0d4dc1ff038e4621d54ffb1913ffe"
+    },
+    {
+      "path": "author/execution.json",
+      "bytes": 1912,
+      "sha256": "781cf77e5cdfee24e4743d9dff93ffd5d5eba29d5841829df3db39e26e2c6634"
+    },
+    {
+      "path": "author/execution_plan.json",
+      "bytes": 1172,
+      "sha256": "7942a493dabab65c54188503e4e7fd36206fe3d703b015c85fb94d72105880aa"
+    },
+    {
+      "path": "author/exp_warrant_recorder_canonical_2026_11_30.py",
+      "bytes": 43784,
+      "sha256": "5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b"
+    },
+    {
+      "path": "author/preexecution_freeze_v1.json",
+      "bytes": 7270,
+      "sha256": "0eac63883ac896114901670cdbb313f604f6b7a914c15c4c70a6d7c08296aa42"
+    },
+    {
+      "path": "author/result.json",
+      "bytes": 8595479,
+      "sha256": "b62bd3d6d9cf7459906f102adfe51b9eebfe8cadd1d28c9fdb7d304f1dc834af"
+    },
+    {
+      "path": "author/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "author/stdout.txt",
+      "bytes": 425,
+      "sha256": "965f7fa035fe8202c9d36c3f7cd3111c6712bdb00f147f4e00ad641c174a7a2a"
+    }
+  ],
+  "all_source_bytes_still_match": true
+}

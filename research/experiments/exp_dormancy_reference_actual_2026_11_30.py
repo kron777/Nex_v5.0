@@ -465,7 +465,7 @@ def run(code, workdir, helper):
                     assert len({entry["connection_number"] for entry in trace}) == 1
                     updates = [entry for entry in trace if entry["sql"].startswith("UPDATE beliefs SET corroboration_count")]
                     assert len(updates) == expected_update_count
-                    assert len([entry for entry in trace if entry["sql"].startswith("SELECT content, tier, corroboration_count, locked")]) == 1
+                    assert len([entry for entry in trace if entry["sql"].startswith("SELECT content, tier, corroboration_count, locked FROM beliefs")]) == 1
                     transaction_witnesses.append({"belief_id": bid, "transaction_api": item, "original_callback_profile": callback,
                                                   "complete_transaction_trace": trace, "successful_commit_observed": True,
                                                   "corroboration_update_statements": len(updates)})

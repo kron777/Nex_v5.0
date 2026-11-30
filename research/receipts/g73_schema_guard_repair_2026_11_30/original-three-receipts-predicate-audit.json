@@ -1,0 +1,222 @@
+{
+  "scope": "Complete original raw receipts, trace-prefix selection only; no cross-run equality claim.",
+  "original_source_sha256": "5f261fe8dee63e601b784c91fed5f474c0443db6443fa2eedf713f94063dba61",
+  "revised_source_sha256": "005d6c3ff876833be6a40e5657d21d18a5182e6a82a21c4e2b0a36f258a7169a",
+  "only_exact_constant_extension": true,
+  "original_prefix": "SELECT content, tier, corroboration_count, locked",
+  "revised_prefix": "SELECT content, tier, corroboration_count, locked FROM beliefs",
+  "original_runtime_source_sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da",
+  "original_runtime_query": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = ?",
+  "receipts": [
+    {
+      "path": "/workspace/scratch/25c5ad78cfdc/g73-author/result.json",
+      "bytes": 6217839,
+      "sha256": "3047c7f332a54f70c1c7ea8e85184a219021c7662d8a55a6a6949bace2b23b7d",
+      "complete_raw_matches_identical": true,
+      "all_matches": [
+        {
+          "path": [
+            "transaction_witnesses",
+            0,
+            "complete_transaction_trace",
+            1,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+        },
+        {
+          "path": [
+            "transaction_witnesses",
+            1,
+            "complete_transaction_trace",
+            1,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+        },
+        {
+          "path": [
+            "sql_trace",
+            2159,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+        },
+        {
+          "path": [
+            "sql_trace",
+            2163,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+        }
+      ],
+      "transaction_witnesses": [
+        {
+          "belief_id": 77,
+          "matching_count_before": 1,
+          "matching_count_after": 1,
+          "matched_row": {
+            "phase": "original_target_corroboration",
+            "connection_number": 12,
+            "db_path": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/beliefs.db",
+            "thread": "Writer(beliefs)",
+            "sql": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+          }
+        },
+        {
+          "belief_id": 1,
+          "matching_count_before": 1,
+          "matching_count_after": 1,
+          "matched_row": {
+            "phase": "original_locked_corroboration",
+            "connection_number": 12,
+            "db_path": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/beliefs.db",
+            "thread": "Writer(beliefs)",
+            "sql": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/25c5ad78cfdc/g73-root/result.json",
+      "bytes": 6207981,
+      "sha256": "4dfdf1ed2bb65da5bbbbff49ac8fe6ce9cfcb401a16d8eae3d9251c954615c19",
+      "complete_raw_matches_identical": true,
+      "all_matches": [
+        {
+          "path": [
+            "transaction_witnesses",
+            0,
+            "complete_transaction_trace",
+            1,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+        },
+        {
+          "path": [
+            "transaction_witnesses",
+            1,
+            "complete_transaction_trace",
+            1,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+        },
+        {
+          "path": [
+            "sql_trace",
+            2159,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+        },
+        {
+          "path": [
+            "sql_trace",
+            2163,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+        }
+      ],
+      "transaction_witnesses": [
+        {
+          "belief_id": 77,
+          "matching_count_before": 1,
+          "matching_count_after": 1,
+          "matched_row": {
+            "phase": "original_target_corroboration",
+            "connection_number": 12,
+            "db_path": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/beliefs.db",
+            "thread": "Writer(beliefs)",
+            "sql": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+          }
+        },
+        {
+          "belief_id": 1,
+          "matching_count_before": 1,
+          "matching_count_after": 1,
+          "matched_row": {
+            "phase": "original_locked_corroboration",
+            "connection_number": 12,
+            "db_path": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/beliefs.db",
+            "thread": "Writer(beliefs)",
+            "sql": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/workspace/scratch/25c5ad78cfdc/g73-review/independent.results.json",
+      "bytes": 6217869,
+      "sha256": "7c8aa8e6822b805018bddf3afee35bd977d0665cf13b11fe5eb2f539f2a7c816",
+      "complete_raw_matches_identical": true,
+      "all_matches": [
+        {
+          "path": [
+            "transaction_witnesses",
+            0,
+            "complete_transaction_trace",
+            1,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+        },
+        {
+          "path": [
+            "transaction_witnesses",
+            1,
+            "complete_transaction_trace",
+            1,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+        },
+        {
+          "path": [
+            "sql_trace",
+            2159,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+        },
+        {
+          "path": [
+            "sql_trace",
+            2163,
+            "sql"
+          ],
+          "value": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+        }
+      ],
+      "transaction_witnesses": [
+        {
+          "belief_id": 77,
+          "matching_count_before": 1,
+          "matching_count_after": 1,
+          "matched_row": {
+            "phase": "original_target_corroboration",
+            "connection_number": 12,
+            "db_path": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/beliefs.db",
+            "thread": "Writer(beliefs)",
+            "sql": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+          }
+        },
+        {
+          "belief_id": 1,
+          "matching_count_before": 1,
+          "matching_count_after": 1,
+          "matched_row": {
+            "phase": "original_locked_corroboration",
+            "connection_number": 12,
+            "db_path": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/beliefs.db",
+            "thread": "Writer(beliefs)",
+            "sql": "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+          }
+        }
+      ]
+    }
+  ]
+}

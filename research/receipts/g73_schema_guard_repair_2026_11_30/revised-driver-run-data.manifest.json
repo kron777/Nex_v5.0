@@ -1,0 +1,395 @@
+{
+  "scope": "Complete one amended-driver execution with all created files and source union; runtime checkout and Git internals excluded. No original receipt replaced.",
+  "members": [
+    {
+      "path": "execution/run-data/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "f738d975830518bafe93bb40bf6234bcbbd913ac7c9fe48972da535d2041d993"
+    },
+    {
+      "path": "execution/run-data/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "execution/run-data/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution/run-data/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "path": "execution/run-data/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "execution/run-data/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution/run-data/data/dynamic.db",
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    {
+      "path": "execution/run-data/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "execution/run-data/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution/run-data/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "execution/run-data/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "execution/run-data/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution/run-data/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "execution/run-data/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "execution/run-data/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution/run-data/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "execution/run-data/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "execution/run-data/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "execution/run-data/integrity.json",
+      "bytes": 384372,
+      "sha256": "dc2b56975d6652eb9194ea5c4c52d18c5dec63ccb7faccf7d019b2243d855e69"
+    },
+    {
+      "path": "execution/run-data/partial_observer_records.json",
+      "bytes": 5177114,
+      "sha256": "bb6549821fc1fed806736914ef53462326d43fbc03a280d57abf63996943cedc"
+    },
+    {
+      "path": "execution/revised.results.json",
+      "bytes": 6325180,
+      "sha256": "6738debab3a784dee0b0203fdd86f5fb04c7227b0876fc1d790be53803fe172b"
+    },
+    {
+      "path": "execution/revised.execution.json",
+      "bytes": 1840,
+      "sha256": "181c9aff8e56e8aa0fc5094f4a8d728fe374f774c92420ba26d7396e39a29b8f"
+    },
+    {
+      "path": "execution/revised.pre-execution-freeze.json",
+      "bytes": 1192,
+      "sha256": "6838422f1418626468977f42b5cf18fad0db0b48bdbc55ef2883dbd0496839ff"
+    },
+    {
+      "path": "source/exp_dormancy_reference_actual_2026_11_30.py",
+      "bytes": 44457,
+      "sha256": "005d6c3ff876833be6a40e5657d21d18a5182e6a82a21c4e2b0a36f258a7169a"
+    },
+    {
+      "path": "source/exp_chat_recent_query_failure_2026_11_30.py",
+      "bytes": 50097,
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+    },
+    {
+      "path": "source/original_frozen_driver_5f261fe8.py.txt",
+      "bytes": 44444,
+      "sha256": "5f261fe8dee63e601b784c91fed5f474c0443db6443fa2eedf713f94063dba61"
+    },
+    {
+      "path": "runtime-source/alpha.py",
+      "bytes": 1037,
+      "sha256": "6c959b36694a3c5e00a62931df7e729a3037e9a25e779df78667a59ef1132eee"
+    },
+    {
+      "path": "runtime-source/errors.py",
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+    },
+    {
+      "path": "runtime-source/gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735"
+    },
+    {
+      "path": "runtime-source/keystone.py",
+      "bytes": 3489,
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd"
+    },
+    {
+      "path": "runtime-source/run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555"
+    },
+    {
+      "path": "runtime-source/substrate/__init__.py",
+      "bytes": 853,
+      "sha256": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690"
+    },
+    {
+      "path": "runtime-source/substrate/blacklist_seeds.py",
+      "bytes": 1555,
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0"
+    },
+    {
+      "path": "runtime-source/substrate/db.py",
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9"
+    },
+    {
+      "path": "runtime-source/substrate/init_db.py",
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d"
+    },
+    {
+      "path": "runtime-source/substrate/koan_seeds.py",
+      "bytes": 30699,
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458"
+    },
+    {
+      "path": "runtime-source/substrate/paths.py",
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+    },
+    {
+      "path": "runtime-source/substrate/reader.py",
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824"
+    },
+    {
+      "path": "runtime-source/substrate/schema/beliefs.sql",
+      "bytes": 14762,
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441"
+    },
+    {
+      "path": "runtime-source/substrate/schema/conversations.sql",
+      "bytes": 2748,
+      "sha256": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b"
+    },
+    {
+      "path": "runtime-source/substrate/schema/dynamic.sql",
+      "bytes": 12436,
+      "sha256": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a"
+    },
+    {
+      "path": "runtime-source/substrate/schema/intel.sql",
+      "bytes": 1023,
+      "sha256": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b"
+    },
+    {
+      "path": "runtime-source/substrate/schema/probes.sql",
+      "bytes": 948,
+      "sha256": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63"
+    },
+    {
+      "path": "runtime-source/substrate/schema/sense.sql",
+      "bytes": 477,
+      "sha256": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126"
+    },
+    {
+      "path": "runtime-source/substrate/source_kind.py",
+      "bytes": 8544,
+      "sha256": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c"
+    },
+    {
+      "path": "runtime-source/substrate/writer.py",
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+    },
+    {
+      "path": "runtime-source/tests/test_diversity.py",
+      "bytes": 21275,
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a"
+    },
+    {
+      "path": "runtime-source/tests/test_promotion_atomicity.py",
+      "bytes": 11770,
+      "sha256": "939b21093b478f67284cffaf29ebed420dc75df0c39f4ff9d149432803af7a00"
+    },
+    {
+      "path": "runtime-source/tests/test_world_model.py",
+      "bytes": 22245,
+      "sha256": "b8a2b02b9ff8882b4ab23259bcb66e6d5f007b674a246596ac71d89e7ea1c5e3"
+    },
+    {
+      "path": "runtime-source/theory_x/__init__.py",
+      "bytes": 2074,
+      "sha256": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/__init__.py",
+      "bytes": 533,
+      "sha256": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/boost.py",
+      "bytes": 2949,
+      "sha256": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/consolidation.py",
+      "bytes": 6043,
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/dormancy.py",
+      "bytes": 3074,
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/embeddings.py",
+      "bytes": 1738,
+      "sha256": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/grader.py",
+      "bytes": 3868,
+      "sha256": "e295bf9899b3ef5cc3a5f23bf58f80455ace81c7e050080b5eb134c34c1dc290"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/lineage.py",
+      "bytes": 2226,
+      "sha256": "a1b7150a16cd3300de10d441c9ef3521efbb4ac03f99ceac9866140c55c815ad"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/loop.py",
+      "bytes": 2356,
+      "sha256": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f"
+    },
+    {
+      "path": "runtime-source/theory_x/diversity/reanimate.py",
+      "bytes": 1274,
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67"
+    },
+    {
+      "path": "runtime-source/theory_x/stage1_sense/internal/interoception.py",
+      "bytes": 3321,
+      "sha256": "5b28cab0b6102145ad0cbb44e87136316de8049f4e1c85d561467ad1c0909029"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/__init__.py",
+      "bytes": 12572,
+      "sha256": "c111f7cd6f7a07117fd62a1ba45da6f3395548cb54a4a335b0c77ed9e2cae535"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/activation.py",
+      "bytes": 8073,
+      "sha256": "9c36d2babe4974efcc8ec864681589836cd17cf78c198f7ae86c1bca05dd8c20"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/erosion.py",
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/harmonizer.py",
+      "bytes": 51226,
+      "sha256": "4d1e512c7e1f4369a8cdec20878a4e38f0c65f10bc69d9451facf563c618f813"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/pipeline_hooks.py",
+      "bytes": 3225,
+      "sha256": "e41c96c2b06dbe9a53fe46a5b3ee212c05b4b88808cf869f6d591e257fd5f789"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/promotion.py",
+      "bytes": 17235,
+      "sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/retrieval.py",
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/synergizer.py",
+      "bytes": 29097,
+      "sha256": "6c287303fe962ab1c13cc2159577086f976d3c96cddba02237f73717d3279697"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/undo_log.py",
+      "bytes": 1566,
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159"
+    },
+    {
+      "path": "runtime-source/theory_x/stage3_world_model/world_consolidation.py",
+      "bytes": 5748,
+      "sha256": "aed55693d5ee80b7f1811f6bdd4b993bfc4186228a2f57834c79b0ff3b279691"
+    },
+    {
+      "path": "runtime-source/theory_x/stage6_fountain/generator.py",
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+    },
+    {
+      "path": "runtime-source/theory_x/stage_world/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime-source/theory_x/stage_world/frozen_at_made.py",
+      "bytes": 6748,
+      "sha256": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+    },
+    {
+      "path": "runtime-source/theory_x/tag_protocol/writer_wrapper.py",
+      "bytes": 6994,
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+    },
+    {
+      "path": "runtime-source/voice/__init__.py",
+      "bytes": 454,
+      "sha256": "7e7164ca8a81e5903f0729b57db10e84b18514c6f74014f3c1dc69c2b3a22d63"
+    },
+    {
+      "path": "runtime-source/voice/llm.py",
+      "bytes": 13091,
+      "sha256": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92"
+    },
+    {
+      "path": "runtime-source/voice/registers.py",
+      "bytes": 2254,
+      "sha256": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09"
+    }
+  ],
+  "archive_sha256": "1c6129811909b84217c9f02deb62d90aa099cfbd1305469c163670dd0b39e800",
+  "archive_bytes": 392800,
+  "member_count": 77,
+  "member_original_bytes": 14422328,
+  "complete_member_readback_verified": true
+}
