@@ -4059,3 +4059,14 @@ Current NEX main retains `decryption/classifier.py`, whose `classify_text()` map
 Thus the opcode protocol is a meaningful semantic research map, and should be preserved as such. It is not yet a typed parser for arbitrary human input: it has no operation AST/schema, typed arguments, speaker/authority, polarity/target/time scope, capability validation, approval contract or execution receipt. The current ToolCaller is still a separate narrow incoming-prompt capability selector. Do not wire an output-template label straight into a machine action.
 
 Refined locator status: opcode taxonomy and output classifier **LOCATED**; canonical owner-authoritative inbound Sentence Code → typed operation contract **NOT LOCATED**. The next research step is to establish whether the intended Sentence Code is a formal extension/version of this opcode protocol or another owner-authored artifact, then follow its producer and consumers. No runtime/test/prompt/schema/flag/threshold/authority/frozen-spec/roadmap/backlog changes; no modification to the research repo. Gate 0 remains pending.
+
+
+# Supplement 92 — Commitment_Singular versus the current obligation ledger (30 November 2026)
+
+See INDEX §169 and `research/NEX_COMMITMENT_SUBOPCODE_VS_LEDGER_2026-11-30.md`.
+
+The historical ACTION/COMMITMENT_SINGULAR sub-opcode contains only two examples and is explicitly marked insufficient data. B7-27 is NEX's “I will adhere…” response to the user's “only DO it!” imperative; B7-48 is a present-habitual description. Both are reactive chat responses, not external operations or structured machine instructions.
+
+Current `theory_x/stage_world/commitments.py` parses statements authored by NEX (Fountain or NEX chat row). `_COMMIT` recognises “I will” forms, but a real commitment is only recorded when an explicit deadline is found; otherwise the result is an intention. Checkable discharge is limited to a thought or an NEX reply in an operator/admin session. The scanner does not parse a user's “I will” statement as a commitment; the user side only has a narrow release action against an existing NEX obligation. Commitments do not route to ToolCaller or execute actions and do not write to the belief graph.
+
+The B7-27 sentence has no explicit deadline. A source-derived comparison says current `parse()` would treat it as an intention, but it has not been replayed against a runtime/database in this pass. This is obligation tracking, not human-command compilation. Keep ACTION/COMMITMENT_SINGULAR as historical linguistic evidence, not an executable operation contract. No runtime or governance change; Gate 0 pending.
