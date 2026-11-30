@@ -322,6 +322,16 @@ class TestFountainGenerator(unittest.TestCase):
             beliefs_writer=self.writers["beliefs"],
         )
         requests = []
+        traces = []
+
+        import influence_trace
+        real_new_trace = influence_trace.new_trace
+
+        def capture_trace(*args, **kwargs):
+            trace = real_new_trace(*args, **kwargs)
+            if trace is not None:
+                traces.append(trace)
+            return trace
 
         def deterministic_model(url, request_payload):
             requests.append(request_payload)
@@ -338,13 +348,36 @@ class TestFountainGenerator(unittest.TestCase):
             world_bridge_selector=selector,
         )
 
-        with mock.patch.dict(os.environ, {"NEX5_RECONCILE": "1"}):
+        trace_path = str(Path(self.tmp) / "fountain-world-bridge-trace.jsonl")
+        with mock.patch.object(influence_trace, "new_trace", side_effect=capture_trace), \
+             mock.patch.dict(os.environ, {
+                 "NEX5_RECONCILE": "1",
+                 "NEX5_TRACE_OVERLAY": "1",
+                 "NEX5_TRACE_OVERLAY_PATH": trace_path,
+             }):
             result = gen.generate(
                 _mock_dynamic_state(hot_branch="systems", consolidation=True),
                 self.readers["beliefs"],
             )
 
         self.assertEqual(result, "a fresh generated observation")
+        self.assertEqual(len(traces), 1)
+        trace_events = list(traces[0].events)
+        prompt_ready = next(
+            event for event in trace_events
+            if event["event"] == "fountain_voice_prompt_ready"
+        )
+        prompt_metadata = prompt_ready["metadata"]["prompt"]
+        self.assertIn("sha256", prompt_metadata)
+        self.assertNotIn("A new world event", json.dumps(trace_events))
+        # The prompt has an aggregate digest, but the selector's separate
+        # world_bridge_log write has no parent-linked writer-delta event.
+        self.assertFalse(any(
+            event["stage"] == "sqlite_writer_delta"
+            and event.get("metadata", {}).get("database") == "beliefs"
+            and event.get("metadata", {}).get("table") == "world_bridge_log"
+            for event in trace_events
+        ))
         self.assertEqual(len(requests), 1)
         user_content = next(
             message["content"] for message in requests[0]["messages"]
