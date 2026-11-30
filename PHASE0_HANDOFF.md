@@ -1098,3 +1098,12 @@ OpenBeat's helper selects the previous user row but does not check whether a NEX
 A second request-local reader shares the current-user-is-newest assumption: affect_carry._openbeat_prev_message() selects the newest two same-session user rows and returns the second. If P then request A are inserted, and request B is inserted before A's delayed OpenBeat lookup, the rows are B,A; A is returned as A's supposed previous unanswered message. The direct stance_for() test is on PR #509 head 09e9462f3d220ebc20a48a0e1d61f28fc057ab77, workflow 46326243008 in progress. No result claimed yet.
 
 The route calls stance_for(session_id, prompt, writer, reader) without the current message ID. The same persisted ID candidate from §162 could serve both _recent_dialogue and OpenBeat; query previous user rows with id < current_user_message_id. ID means shared Writer FIFO persisted order, not network arrival. nex_keepalive.sh explicitly enables CHAT_MEMORY and AFFECT_CARRY; OpenBeat sub-switch is not explicitly set there, actual runtime value unknown. No production change, no backlog classification, Gate 0 pending.
+
+
+## 30 November — §164 browser display/read-aloud ordering candidate
+
+Source trace: gui/static/app.js appends each empty NEX placeholder before its /api/chat fetch. Concurrent sends are allowed; each response streams into its own placeholder, so DOM order remains submission order. latestNexText() selects the last NEX text node by DOM order without checking whether it is populated or most recently completed. The read-aloud button posts that value to /api/speech/say.
+
+Candidate: A submitted then B; if A completes while B is pending, read-aloud sees B's empty placeholder. If B completes before A and A completes later, read-aloud still selects B. Server NEX rows are inserted on completion, so DB order can differ from transcript DOM order. This is source-inspected only, not a defect verdict; the intended "latest" contract is NOT LOCATED. PR #509 does not test this browser layer. See research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md and manual Supplement 87.
+
+Test plan: deterministic browser harness with two controlled fetch promises, inspect DOM order, streaming, latestNexText(), /api/speech/say payload and persisted row order; include sequential control. No obvious browser-test framework/configuration was found in the tracked tree; external harness availability remains unknown. No runtime/UI/test/schema/prompt/flag/threshold/authority/frozen-specification change; no backlog classification. Gate 0 pending.
