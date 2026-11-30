@@ -445,3 +445,60 @@ def test_sentence_to_operation_grammar_is_explicit_and_bounded():
     ]
     for query in unsupported:
         assert caller.should_use_tool(query) is None, query
+
+
+@pytest.mark.parametrize(
+    "retry_mirror", [0.7, 0.9], ids=["equal_mirror", "worse_mirror"],
+)
+def test_fidelity_keeps_original_when_provenance_retry_is_not_better(
+        tmp_path, monkeypatch, retry_mirror):
+    """A rejected candidate must not replace final text or its trace parent."""
+    import theory_x.stage_provenance as provenance_module
+
+    provenance_reads = []
+
+    def snapshot_stub(*_args, **_kwargs):
+        return {}
+
+    def provenance_stub(reply, *_args, log=True, **_kwargs):
+        provenance_reads.append((reply, log))
+        if log:
+            return {"mirror": 0.7, "cue": "\n\ncontrolled retry cue"}
+        return {"mirror": retry_mirror, "cue": ""}
+
+    monkeypatch.setattr(provenance_module, "provenance_snapshot", snapshot_stub)
+    monkeypatch.setattr(provenance_module, "read_provenance", provenance_stub)
+
+    run = _run_turn(
+        tmp_path,
+        monkeypatch,
+        replies=["RESULT: 555", "RESULT: 554"],
+        admin=True,
+        provenance=True,
+    )
+    verification, fidelity, output = _record_test_local_verdicts(run)
+    events = list(run["trace"].events)
+    original = _one(events, stage="candidate_generation", event="voice_model_reply")
+    rejected = _one(
+        events, stage="candidate_generation", event="provenance_retry_candidate",
+    )
+    sanitised = _one(
+        events, stage="output_filter", event="chat_reply_sanitized",
+    )
+    stored = [row for row in run["messages"] if row["role"] == "nex"]
+
+    assert len(run["model_requests"]) == 2
+    assert provenance_reads == [("RESULT: 555", True), ("RESULT: 554", False)]
+    assert rejected["metadata"]["selected_as_final"] is False
+    assert rejected["metadata"]["mirror_before"] == 0.7
+    assert rejected["metadata"]["mirror_after"] == retry_mirror
+    assert rejected["metadata"]["reply"]["sha256"] == _sha("RESULT: 554")
+
+    assert run["payload"]["text"] == "RESULT: 555"
+    assert len(stored) == 1
+    assert stored[0]["content"] == "RESULT: 555"
+    assert sanitised["parent_ids"] == [original["event_id"]]
+    assert sanitised["metadata"]["reply"]["sha256"] == _sha("RESULT: 555")
+    assert output["metadata"]["sha256"] == _sha("RESULT: 555")
+    assert verification["metadata"]["decision"] == "confirmed"
+    assert fidelity["metadata"]["decision"] == "consistent"
