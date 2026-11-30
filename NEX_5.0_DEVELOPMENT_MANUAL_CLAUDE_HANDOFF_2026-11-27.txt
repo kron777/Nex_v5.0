@@ -4134,3 +4134,8 @@ Fountain's `fountain_voice_prompt_ready` trace parents are `fountain_prompt_cont
 #### §170 refinement — selection JSON drops the source sense ID
 
 The selector reads `sense_events.id` in `_pick_events()`, but `_format_selections()` rebuilds each entry from only `stream`, `formatted_text` and `timestamp`. `selected_events_json` therefore drops the source row ID before persistence. The generator also supplies no `fountain_event_id`, and the InfluenceRecord prompt-ready chain contains no WorldBridge selection parent. The current source has no explicit source sense → selected record → prompt-ready → Fountain fire join. PR #511 asserts that the seeded source ID is absent from the logged selection JSON; current exact test head `caf1d1ae7edb201600960a43e45389bee4bcb4f5`; CI pending. No runtime changes.
+
+
+#### §170 trace-test refinement — aggregate prompt trace vs WorldBridge writer
+
+Draft PR #511 now enables the trace overlay during the full-generation test. It confirms `fountain_voice_prompt_ready` records prompt digest/length and no raw selected event title, while the separate beliefs `world_bridge_log` write has no `sqlite_writer_delta` event in that trace. Thus this is not “Fountain has no trace”; it is “the WorldBridge selection/log is not linked into the existing prompt/output trace”. Current PR #511 head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending.
