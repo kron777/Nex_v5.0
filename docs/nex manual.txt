@@ -3999,3 +3999,24 @@ This is a source-inspected candidate, not a confirmed defect. The intended meani
 Characterization should use two controlled fetch promises in a browser-level harness: A then B with A resolving while B is pending; then B resolving before A. Inspect DOM order, streaming completion, latestNexText(), visible error feedback, the exact /api/speech/say body and persisted NEX row order. Include a sequential control. A repository-tree search found no obvious Playwright, Selenium, Puppeteer, jsdom or browser-test package/configuration path; external/local harness availability remains to be checked. A Python test that merely reimplements the selector would not establish browser behavior.
 
 Research note: research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md. No runtime/UI code, test, schema, prompt, flag, threshold, authority, host state or frozen specification changed. No defect classification or verified-defect backlog entry. Gate 0 remains pending.
+
+
+# Supplement 88 — Operation-result receipt versus causal trace (30 November 2026)
+
+See INDEX §165 and `research/NEX_OPERATION_RESULT_RECEIPT_BOUNDARY_2026-11-30.md`.
+
+The current route should not be described as having no trace. When explicitly enabled, the default-off InfluenceRecord overlay already links input arrival to tool execution, tool prompt injection, prompt-ready, reply candidate/retries, sanitized reply, assistant-message write and output. The parent edges establish event ancestry and sequence.
+
+The operation-specific events do not currently carry a separate structured receipt. `tool_execution` records the capability name, success and error type; `tool_prompt_injected` records the capability name and injection length. `ToolResult` is a request-local dataclass with string input/output/error and boolean success. The persisted chat message records only `tool_used` (the capability name), not normalized arguments, result or a receipt identifier.
+
+The trace's text-hashing policy is important: text-bearing metadata is represented by digest and length rather than raw prompt/reply content. `chat_prompt_ready` therefore provides a digest of the aggregate composed prompt, not a separately identifiable digest of the operation-result block. The route has causal lineage, but the present event contract does not independently identify the exact arguments/result that informed the final answer.
+
+Prompt placement: api_chat appends the plain-text tool wrapper to `belief_text`, embeds the combined block under “Your interior right now” in `voice_prompt`, and passes it as `VoiceRequest.prompt`. VoiceClient.speak() sends that as the user-role message and constructs a separate system-role message. The route passes `beliefs=None` to the system-prompt argument. Therefore the tool result is model-facing user-role context, not a separate system instruction or structured tool-result message.
+
+Existing evidence:
+- PR #474 has a route-level Flask characterization that captures the real VoiceClient payload. It tests user-role versus system-role placement and checks source URL / UNTRUSTED marking. The two missing properties are reported through imperative `pytest.xfail()`; a passing workflow does not mean the gap is fixed.
+- PR #510 has eight test-only route-level reply-fidelity cases. Its test-local observer joins the captured ToolRegistry result to the final HTTP reply after the route returns. This exposed cases where anti-repeat and provenance retries replace a correct first reply with an inconsistent final reply. It is not a production verifier or an in-request gate.
+
+Research direction only: a future privacy-preserving receipt could connect source-utterance identity/digest, capability/schema, normalized arguments or digest, execution status, typed result/digest and selected final-reply digest through existing event ancestry. Preserve raw-text hashing; do not log raw fetched pages, add a second event store, use a generic verifier score, or confer approval authority on a verifier. First keep interpretation, operation proposal, capability validation, approval, execution, effect verification and reporting distinct.
+
+No source, prompt, schema, flag, threshold, authority, host, frozen-specification or roadmap change. No new test or backlog classification. Gate 0 remains pending.
