@@ -1185,3 +1185,8 @@ The Fountain generator records `fountain_voice_prompt_ready`, but parent IDs cur
 #### §170 trace-test refinement
 
 PR #511 now runs Fountain with the default-off trace overlay enabled in the fixture. It checks `fountain_voice_prompt_ready` digest/length (no raw source text) and confirms no `sqlite_writer_delta` event for beliefs.world_bridge_log. Fountain's aggregate trace exists, but WorldBridge selection is not linked into it. Test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending. No runtime/trace schema change.
+
+
+#### §170 evidence wording correction
+
+Supersedes the earlier statement that PR #511 did not test trace ancestry. Current test enables the trace overlay, captures Fountain's TraceContext, verifies the prompt-ready digest/no raw selected title, and verifies no sqlite_writer_delta for beliefs.world_bridge_log. The test characterizes the missing WorldBridge writer edge; it does not claim no Fountain trace exists or alter schema. Test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
