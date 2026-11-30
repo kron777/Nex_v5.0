@@ -1180,3 +1180,8 @@ The Fountain generator records `fountain_voice_prompt_ready`, but parent IDs cur
 #### §170 source-ID retention refinement
 
 `_pick_events()` reads the sense row ID, but `_format_selections()` drops it when creating `selected_events_json` (only stream/formatted_text/timestamp remain). The generator omits `fountain_event_id`; prompt-ready trace also has no WorldBridge selection parent. Thus neither source ID nor output-fire ID is directly joinable in the WorldBridge record/trace. PR #511 test head `caf1d1ae7edb201600960a43e45389bee4bcb4f5` pins the source-ID loss; exact-head CI pending. No runtime change.
+
+
+#### §170 trace-test refinement
+
+PR #511 now runs Fountain with the default-off trace overlay enabled in the fixture. It checks `fountain_voice_prompt_ready` digest/length (no raw source text) and confirms no `sqlite_writer_delta` event for beliefs.world_bridge_log. Fountain's aggregate trace exists, but WorldBridge selection is not linked into it. Test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending. No runtime/trace schema change.
