@@ -1,0 +1,260 @@
+"""Phase 0: compose concurrent anti-repeat influence with a real tool result.
+
+The model transport and interleaving are controlled; the Flask route, tool,
+repeat detector, Writer and trace implementation are real. This records current
+behavior and a missing history-read edge, not an approved concurrency contract,
+production answer verifier, or evidence of a live occurrence.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import threading
+
+import pytest
+from flask import request
+
+from tests.test_influence_trace_integration import _make_trace_test_substrate
+
+_A = "calculate 15 * 37"
+_B = "describe the nearby river"
+_CORRECT = "RESULT: 555"
+_WRONG = "RESULT: 554"
+_RETRY_CUE = "Do NOT reuse your previous opening or phrasing"
+
+
+def _sha(text):
+    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _one(events, stage, event):
+    matches = [item for item in events
+               if item["stage"] == stage and item["event"] == event]
+    assert len(matches) == 1, (stage, event, matches)
+    return matches[0]
+
+
+@pytest.mark.parametrize(
+    "same_session", [True, False], ids=["same_session", "different_session"],
+)
+def test_concurrent_reply_effect_on_tool_answer_and_request_trace(
+        tmp_path, monkeypatch, same_session):
+    for key in list(os.environ):
+        if key.startswith("NEX5_"):
+            monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("NEX5_CHAT_MEMORY", "1")
+    monkeypatch.setenv("NEX5_TRACE_OVERLAY", "1")
+    monkeypatch.setenv("NEX5_TRACE_OVERLAY_CONTEXT", "fixture")
+    sink = tmp_path / "concurrent-tool-trace.jsonl"
+    monkeypatch.setenv("NEX5_TRACE_OVERLAY_PATH", str(sink))
+    writers, readers = _make_trace_test_substrate(tmp_path, monkeypatch)
+
+    import influence_trace
+    import gui.server as server
+    from theory_x.stage_capability.tool_caller import ToolCaller
+    from theory_x.stage_capability.tools import ToolRegistry
+    from voice.llm import VoiceClient
+
+    # Do not reuse process-global working memory from a previous test session.
+    monkeypatch.setattr(server, "_working_memory_by_session", {})
+    a_in_model = threading.Event()
+    release_a = threading.Event()
+    model_calls, repeat_reads, tool_calls, captures, errors = [], [], [], [], []
+    responses = {}
+    real_repeat = server._is_repeat_reply
+    real_new_trace = influence_trace.new_trace
+
+    def model_reply(_url, payload):
+        current = request.get_json()["prompt"]
+        voice_prompt = next(message["content"] for message in payload["messages"]
+                            if message["role"] == "user")
+        model_calls.append((current, voice_prompt))
+        if current == _A:
+            if _RETRY_CUE in voice_prompt:
+                return {"choices": [{"message": {"content": _WRONG}}]}
+            a_in_model.set()
+            if not release_a.wait(timeout=10):
+                errors.append("A was not released after B completed")
+                raise AssertionError(errors[-1])
+        return {"choices": [{"message": {"content": _CORRECT}}]}
+
+    def capture_trace(*args, **kwargs):
+        trace = real_new_trace(*args, **kwargs)
+        captures.append((request.get_json()["prompt"], trace))
+        return trace
+
+    def capture_repeat(text, prior):
+        repeat_reads.append((request.get_json()["prompt"], text, tuple(prior)))
+        return real_repeat(text, prior)
+
+    monkeypatch.setattr(influence_trace, "new_trace", capture_trace)
+    monkeypatch.setattr(server, "_is_repeat_reply", capture_repeat)
+    registry = ToolRegistry(beliefs_reader=readers["beliefs"])
+    real_execute = registry.execute
+
+    def capture_execute(tool_name, **kwargs):
+        result = real_execute(tool_name, **kwargs)
+        tool_calls.append((request.get_json()["prompt"], tool_name, kwargs, result))
+        return result
+
+    monkeypatch.setattr(registry, "execute", capture_execute)
+    state = server.AppState(
+        writers=writers, readers=readers,
+        voice=VoiceClient(request_fn=model_reply),
+        now_fn=lambda: 1_700_000_000,
+        tool_registry=registry, tool_caller=ToolCaller(registry),
+    )
+    session_a = "composed-tool-A"
+    session_b = session_a if same_session else "composed-tool-B"
+    for session_id in dict.fromkeys((session_a, session_b)):
+        writers["conversations"].write(
+            "INSERT INTO sessions (id, started_at, admin) VALUES (?, ?, 1)",
+            (session_id, 1_700_000_000),
+        )
+    app = server.create_app(state)
+    client_a, client_b = app.test_client(), app.test_client()
+    for client, session_id in ((client_a, session_a), (client_b, session_b)):
+        with client.session_transaction() as session:
+            session["admin"] = True
+            session["chat_session_id"] = session_id
+
+    def post_a():
+        try:
+            responses["A"] = client_a.post("/api/chat", json={"prompt": _A})
+        except BaseException as exc:
+            errors.append(exc)
+
+    thread_a = threading.Thread(target=post_a, daemon=True)
+    try:
+        thread_a.start()
+        try:
+            assert a_in_model.wait(timeout=10), "A never entered its model call"
+            responses["B"] = client_b.post("/api/chat", json={"prompt": _B})
+            assert responses["B"].status_code == 200
+            assert responses["B"].get_json()["text"] == _CORRECT
+            before_release = [dict(row) for row in readers["conversations"].read(
+                "SELECT id, session_id, role, content, tool_used "
+                "FROM messages ORDER BY id"
+            )]
+            assert [(row["session_id"], row["role"], row["content"])
+                    for row in before_release] == [
+                (session_a, "user", _A),
+                (session_b, "user", _B),
+                (session_b, "nex", _CORRECT),
+            ]
+        finally:
+            release_a.set()
+            thread_a.join(timeout=20)
+
+        assert not thread_a.is_alive(), "A did not finish"
+        assert errors == []
+        assert responses["A"].status_code == 200
+        expected_reply = _WRONG if same_session else _CORRECT
+        assert responses["A"].get_json()["text"] == expected_reply
+        assert responses["A"].get_json()["tool_used"] == "python_exec"
+        assert responses["B"].get_json()["tool_used"] is None
+        assert [current for current, _ in model_calls] == (
+            [_A, _B, _A] if same_session else [_A, _B]
+        )
+        assert _B not in model_calls[0][1]
+        assert "Tool used: python_exec\nResult: 555" in model_calls[0][1]
+        assert [prior for current, text, prior in repeat_reads
+                if current == _A and text == _CORRECT] == [
+            (_CORRECT,) if same_session else ()
+        ]
+
+        # The operation is fixture-checked directly, not verified by the route.
+        assert len(tool_calls) == 1
+        current, tool_name, kwargs, result = tool_calls[0]
+        assert (current, tool_name, kwargs) == (
+            _A, "python_exec", {"code": "print(15 * 37)"},
+        )
+        assert result.success is True
+        assert result.output == "555"
+        assert (expected_reply != "RESULT: " + result.output) is same_session
+
+        stored = [dict(row) for row in readers["conversations"].read(
+            "SELECT id, session_id, role, content, tool_used FROM messages ORDER BY id"
+        )]
+        assert stored[:-1] == before_release
+        assert (stored[-1]["session_id"], stored[-1]["role"],
+                stored[-1]["content"], stored[-1]["tool_used"]) == (
+            session_a, "nex", expected_reply, "python_exec",
+        )
+        assert len(captures) == 2
+        traces = dict(captures)
+        assert set(traces) == {_A, _B}
+        assert all(trace is not None for trace in traces.values())
+        assert traces[_A].trace_id != traces[_B].trace_id
+        events_a, events_b = list(traces[_A].events), list(traces[_B].events)
+
+        # Verify request identity using actual inputs, outputs and committed IDs.
+        # The common JSONL sink may interleave complete records from both turns.
+        persisted = [json.loads(line) for line in sink.read_text().splitlines()]
+        assert {event["trace_id"] for event in persisted} == {
+            traces[_A].trace_id, traces[_B].trace_id,
+        }
+        for prompt, events, user_row, assistant_row in (
+            (_A, events_a, before_release[0], stored[-1]),
+            (_B, events_b, before_release[1], before_release[2]),
+        ):
+            assert [event for event in persisted
+                    if event["trace_id"] == traces[prompt].trace_id] == events
+            assert _one(events, "input_arrival", "received")["metadata"]["sha256"] == _sha(prompt)
+            output = _one(events, "output", "result")
+            assert output["metadata"]["sha256"] == _sha(assistant_row["content"])
+            assert output["metadata"]["assistant_message_id"] == assistant_row["id"]
+            assert output["metadata"]["assistant_store_status"] == "committed"
+            writes = [event for event in events
+                      if event["stage"] == "sqlite_writer_delta"
+                      and event["metadata"].get("database") == "conversations"
+                      and event["metadata"].get("table") == "messages"]
+            assert [(event["metadata"]["role"], event["metadata"]["row_id"])
+                    for event in writes] == [
+                ("user", user_row["id"]), ("nex", assistant_row["id"]),
+            ]
+            assert writes[-1]["event_id"] in output["parent_ids"]
+            seen = set()
+            for event in events:
+                assert all(parent in seen for parent in event["parent_ids"])
+                assert event["evidence_level"] == "L3"
+                seen.add(event["event_id"])
+
+        execution = _one(events_a, "tool_use", "tool_execution")
+        injected = _one(events_a, "tool_use", "tool_prompt_injected")
+        assembled = _one(events_a, "prompt_assembly", "chat_prompt_ready")
+        original = _one(events_a, "candidate_generation", "voice_model_reply")
+        sanitised = _one(events_a, "output_filter", "chat_reply_sanitized")
+        assert execution["metadata"]["success"] is True
+        assert injected["parent_ids"] == [execution["event_id"]]
+        assert injected["event_id"] in assembled["parent_ids"]
+        assert original["parent_ids"] == [assembled["event_id"]]
+        assert original["metadata"]["reply"]["sha256"] == _sha(_CORRECT)
+        assert sanitised["metadata"]["reply"]["sha256"] == _sha(expected_reply)
+        retries = [event for event in events_a
+                   if event["event"] == "anti_repeat_retry_candidate"]
+        if same_session:
+            assert len(retries) == 1
+            retry = retries[0]
+            assert retry["metadata"]["selected_as_final"] is True
+            assert retry["metadata"]["reply"]["sha256"] == _sha(_WRONG)
+            assert retry["parent_ids"] == [assembled["event_id"], original["event_id"]]
+            assert sanitised["parent_ids"] == [retry["event_id"]]
+        else:
+            assert retries == []
+            assert sanitised["parent_ids"] == [original["event_id"]]
+        assert not [event for event in events_b if event["stage"] == "tool_use"]
+
+        # Current trace structure omits B's causal history-read edge even when
+        # B changed A's answer. This is an observed gap, not a desired invariant
+        # forbidding future explicit cross-request lineage.
+        b_event_ids = {event["event_id"] for event in events_b}
+        assert not b_event_ids.intersection(
+            parent for event in events_a for parent in event["parent_ids"]
+        )
+    finally:
+        release_a.set()
+        if thread_a.ident is not None:
+            thread_a.join(timeout=20)
+        state.close()
