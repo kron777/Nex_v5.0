@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-review505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/run",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "started_at": 1796050343.9392827,
+  "completed_at": 1796050345.0352702,
+  "exit_code": 0,
+  "stdout": "{\"cases\": 3, \"open_calls\": 2, \"output\": \"/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent.results.json\", \"selected_problem_ids\": [1, 1, 2], \"semantic_sha256\": \"875f431bc0ce7c63e25c0e404850a5e61999a14adbe2a3a1d1e5b150826578e7\", \"tick_calls\": 3, \"touch_calls\": 1}\n",
+  "stderr": "",
+  "script_sha256": "eb31455e5a0f2af3a6807e521f1792f55fe930310a2a2371ece28a80e5cf3946",
+  "scope": "Independent reproduction of the frozen driver; no additional runtime observation cases."
+}

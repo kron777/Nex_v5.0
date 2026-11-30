@@ -1,0 +1,2837 @@
+[
+  {
+    "path": "/all_measured_io/0/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_measured_io/0/params/2",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/0/params/3",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_self_narrative/self_narrative.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_self_narrative/self_narrative.py"
+  },
+  {
+    "path": "/all_measured_io/1/params/3",
+    "reference": 1796050201.6750603,
+    "other": 1796050403.1407533
+  },
+  {
+    "path": "/all_measured_io/2/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_measured_io/2/params/2",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/2/params/3",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/3/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_self_narrative/self_narrative.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_self_narrative/self_narrative.py"
+  },
+  {
+    "path": "/all_measured_io/3/params/3",
+    "reference": 1796050201.6761074,
+    "other": 1796050403.1418061
+  },
+  {
+    "path": "/all_measured_io/4/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/4/result/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/4/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/4/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/5/result/0/created_at",
+    "reference": 1796050201.6750603,
+    "other": 1796050403.1407533
+  },
+  {
+    "path": "/all_measured_io/5/result/1/created_at",
+    "reference": 1796050201.6761074,
+    "other": 1796050403.1418061
+  },
+  {
+    "path": "/all_measured_io/8/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/8/result/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/8/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/8/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/9/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_measured_io/9/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/10/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/all_measured_io/11/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/11/result/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/11/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/11/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/12/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/12/result/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/12/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/12/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/13/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_measured_io/13/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/14/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/all_measured_io/15/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/15/result/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/15/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/15/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/16/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/16/result/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/16/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/16/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/17/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_measured_io/17/params/0",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/all_measured_io/18/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/18/result/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/all_measured_io/18/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/18/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/19/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/19/result/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/all_measured_io/19/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/19/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/20/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_measured_io/20/result/0/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/21/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/all_measured_io/22/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_measured_io/22/result/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/all_measured_io/22/result/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_measured_io/22/result/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_source_call_records/3/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_source_call_records/4/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_source_call_records/6/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_source_call_records/7/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/all_source_call_records/11/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/12/arguments/problem/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_source_call_records/12/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/13/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/14/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/all_source_call_records/15/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/17/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/18/arguments/problem/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/all_source_call_records/18/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/19/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/20/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/all_source_call_records/21/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/24/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/25/arguments/problem/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/all_source_call_records/25/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/26/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/all_source_call_records/27/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/all_source_call_records/28/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/0/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/1/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/2/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/3/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/4/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/5/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/6/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/7/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/8/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/9/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/10/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/11/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/12/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/13/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/14/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/15/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/16/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/17/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/18/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/belief_blacklist/19/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/0/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/1/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/2/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/3/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/4/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/5/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/6/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/7/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/8/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/9/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/10/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/11/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/12/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/13/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/14/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/15/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/16/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/17/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/18/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/19/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/20/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/21/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/22/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/23/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/24/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/25/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/26/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/27/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/28/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/29/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/30/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/31/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/32/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/33/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/34/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/35/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/36/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/37/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/38/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/39/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/40/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/41/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/42/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/43/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/44/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/45/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/46/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/47/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/48/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/49/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/50/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/51/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/52/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/53/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/54/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/55/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/56/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/57/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/58/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/59/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/60/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/61/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/62/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/63/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/64/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/65/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/66/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/67/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/68/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/69/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/70/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/71/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/72/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/73/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/74/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/beliefs/75/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_after_open/beliefs/undo_log_meta/0/installed_at",
+    "reference": 1796050201.4699936,
+    "other": 1796050402.9690013
+  },
+  {
+    "path": "/canonical_logical_store_after_open/conversations/narrative_log/0/created_at",
+    "reference": 1796050201.6750603,
+    "other": 1796050403.1407533
+  },
+  {
+    "path": "/canonical_logical_store_after_open/conversations/narrative_log/1/created_at",
+    "reference": 1796050201.6761074,
+    "other": 1796050403.1418061
+  },
+  {
+    "path": "/canonical_logical_store_after_open/conversations/open_problems/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/canonical_logical_store_after_open/conversations/open_problems/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/canonical_logical_store_after_open/conversations/open_problems/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/canonical_logical_store_after_open/conversations/open_problems/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/0/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/1/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/2/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/3/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/4/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/5/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/6/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/7/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/8/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/9/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/10/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/11/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/12/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/13/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/14/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/15/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/16/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/17/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/18/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/belief_blacklist/19/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/0/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/1/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/2/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/3/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/4/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/5/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/6/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/7/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/8/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/9/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/10/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/11/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/12/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/13/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/14/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/15/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/16/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/17/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/18/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/19/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/20/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/21/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/22/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/23/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/24/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/25/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/26/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/27/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/28/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/29/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/30/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/31/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/32/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/33/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/34/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/35/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/36/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/37/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/38/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/39/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/40/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/41/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/42/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/43/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/44/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/45/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/46/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/47/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/48/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/49/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/50/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/51/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/52/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/53/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/54/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/55/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/56/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/57/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/58/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/59/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/60/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/61/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/62/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/63/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/64/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/65/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/66/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/67/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/68/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/69/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/70/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/71/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/72/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/73/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/74/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/beliefs/75/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_final/beliefs/undo_log_meta/0/installed_at",
+    "reference": 1796050201.4699936,
+    "other": 1796050402.9690013
+  },
+  {
+    "path": "/canonical_logical_store_final/conversations/narrative_log/0/created_at",
+    "reference": 1796050201.6750603,
+    "other": 1796050403.1407533
+  },
+  {
+    "path": "/canonical_logical_store_final/conversations/narrative_log/1/created_at",
+    "reference": 1796050201.6761074,
+    "other": 1796050403.1418061
+  },
+  {
+    "path": "/canonical_logical_store_final/conversations/open_problems/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/canonical_logical_store_final/conversations/open_problems/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/canonical_logical_store_final/conversations/open_problems/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/canonical_logical_store_final/conversations/open_problems/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/0/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/1/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/2/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/3/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/4/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/5/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/6/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/7/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/8/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/9/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/10/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/11/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/12/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/13/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/14/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/15/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/16/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/17/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/18/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/belief_blacklist/19/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/0/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/1/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/2/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/3/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/4/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/5/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/6/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/7/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/8/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/9/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/10/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/11/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/12/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/13/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/14/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/15/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/16/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/17/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/18/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/19/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/20/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/21/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/22/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/23/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/24/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/25/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/26/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/27/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/28/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/29/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/30/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/31/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/32/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/33/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/34/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/35/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/36/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/37/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/38/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/39/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/40/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/41/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/42/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/43/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/44/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/45/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/46/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/47/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/48/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/49/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/50/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/51/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/52/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/53/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/54/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/55/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/56/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/57/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/58/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/59/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/60/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/61/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/62/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/63/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/64/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/65/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/66/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/67/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/68/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/69/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/70/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/71/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/72/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/73/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/74/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/beliefs/75/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/canonical_logical_store_initial/beliefs/undo_log_meta/0/installed_at",
+    "reference": 1796050201.4699936,
+    "other": 1796050402.9690013
+  },
+  {
+    "path": "/cases/0/production_calls/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/0/production_calls/2/arguments/problem/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/0/production_calls/2/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/0/production_calls/3/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/0/production_calls/4/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/cases/0/production_calls/5/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/0/production_io/0/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/0/production_io/0/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/0/production_io/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/cases/0/rows_after/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/0/rows_after/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/0/rows_after/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/0/rows_after/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/0/rows_before/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/0/rows_before/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/0/rows_before/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/0/rows_before/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/1/production_calls/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/1/production_calls/2/arguments/problem/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/1/production_calls/2/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/1/production_calls/3/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/1/production_calls/4/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/cases/1/production_calls/5/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/1/production_io/0/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/1/production_io/0/result/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/1/production_io/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/cases/1/rows_after/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/1/rows_after/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/1/rows_after/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/1/rows_after/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/1/rows_before/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/1/rows_before/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/1/rows_before/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/1/rows_before/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/2/production_calls/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/2/production_calls/2/arguments/problem/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/2/production_calls/2/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/2/production_calls/3/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/2/production_calls/4/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/cases/2/production_calls/5/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/2/production_io/0/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_counterfactual/counterfactual_node.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_counterfactual/counterfactual_node.py"
+  },
+  {
+    "path": "/cases/2/production_io/0/result/0/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/2/production_io/1/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage_throw_net/time_fetch.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage_throw_net/time_fetch.py"
+  },
+  {
+    "path": "/cases/2/rows_after/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/2/rows_after/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/cases/2/rows_after/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/2/rows_after/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/2/rows_before/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/cases/2/rows_before/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/cases/2/rows_before/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/cases/2/rows_before/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/close_receipts/0/elapsed_seconds",
+    "reference": 0.0004300250000142114,
+    "other": 0.0004370550000203366
+  },
+  {
+    "path": "/close_receipts/1/elapsed_seconds",
+    "reference": 0.0030215239999051846,
+    "other": 0.0026840740001716767
+  },
+  {
+    "path": "/close_receipts/2/elapsed_seconds",
+    "reference": 0.0003110170000582002,
+    "other": 0.00034221299983983045
+  },
+  {
+    "path": "/close_receipts/3/elapsed_seconds",
+    "reference": 0.0002850379999017605,
+    "other": 0.000250275000325928
+  },
+  {
+    "path": "/close_receipts/4/elapsed_seconds",
+    "reference": 0.003229476000115028,
+    "other": 0.0035366820002309396
+  },
+  {
+    "path": "/close_receipts/5/elapsed_seconds",
+    "reference": 0.000253840999903332,
+    "other": 0.0002851070003089262
+  },
+  {
+    "path": "/closed_database_files_after_readback/beliefs/sha256",
+    "reference": "e64542ff3f4b80b7a82b7e6fd7a6ef51ab28b759961219dfab4783d8206052b9",
+    "other": "e244af17b1cc66d11150b6d311507e2a1076d44e939219c2389461fa2c73aa22"
+  },
+  {
+    "path": "/closed_database_files_after_readback/conversations/sha256",
+    "reference": "132ef8b4c964568d8ecca9b8aee7a223f268f1fc768f9189bfa9a831b5b984e6",
+    "other": "f566b5827b90a858b31cdd72f4f691a4f0e2468daeb790323f700adc57279fcc"
+  },
+  {
+    "path": "/closed_database_files_before_readback/beliefs/sha256",
+    "reference": "e64542ff3f4b80b7a82b7e6fd7a6ef51ab28b759961219dfab4783d8206052b9",
+    "other": "e244af17b1cc66d11150b6d311507e2a1076d44e939219c2389461fa2c73aa22"
+  },
+  {
+    "path": "/closed_database_files_before_readback/conversations/sha256",
+    "reference": "132ef8b4c964568d8ecca9b8aee7a223f268f1fc768f9189bfa9a831b5b984e6",
+    "other": "f566b5827b90a858b31cdd72f4f691a4f0e2468daeb790323f700adc57279fcc"
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/0/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/1/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/2/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/3/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/4/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/5/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/6/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/7/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/8/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/9/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/10/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/11/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/12/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/13/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/14/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/15/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/16/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/17/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/18/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/belief_blacklist/19/added_at",
+    "reference": 1796050201.5699809,
+    "other": 1796050403.0504296
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/0/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/1/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/2/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/3/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/4/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/5/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/6/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/7/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/8/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/9/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/10/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/11/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/12/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/13/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/14/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/15/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/16/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/17/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/18/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/19/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/20/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/21/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/22/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/23/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/24/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/25/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/26/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/27/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/28/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/29/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/30/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/31/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/32/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/33/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/34/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/35/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/36/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/37/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/38/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/39/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/40/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/41/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/42/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/43/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/44/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/45/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/46/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/47/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/48/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/49/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/50/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/51/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/52/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/53/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/54/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/55/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/56/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/57/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/58/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/59/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/60/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/61/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/62/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/63/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/64/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/65/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/66/created_at",
+    "reference": 1796050201.572327,
+    "other": 1796050403.0526884
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/67/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/68/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/69/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/70/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/71/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/72/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/73/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/74/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/beliefs/75/created_at",
+    "reference": 1796050201,
+    "other": 1796050403
+  },
+  {
+    "path": "/closed_store_readback/beliefs/undo_log_meta/0/installed_at",
+    "reference": 1796050201.4699936,
+    "other": 1796050402.9690013
+  },
+  {
+    "path": "/closed_store_readback/conversations/narrative_log/0/created_at",
+    "reference": 1796050201.6750603,
+    "other": 1796050403.1407533
+  },
+  {
+    "path": "/closed_store_readback/conversations/narrative_log/1/created_at",
+    "reference": 1796050201.6761074,
+    "other": 1796050403.1418061
+  },
+  {
+    "path": "/closed_store_readback/conversations/open_problems/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/closed_store_readback/conversations/open_problems/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/closed_store_readback/conversations/open_problems/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/closed_store_readback/conversations/open_problems/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/integrity/runtime_after_sha256",
+    "reference": "2a8ee6ce43accf4b6f31dac850a89abf99ac68838f1b3f09e41ed89783301954",
+    "other": "e3c24e58617cbb55a07cab8acb7572dbca04fd5e035a72bd7cefd696e176601f"
+  },
+  {
+    "path": "/integrity/runtime_before_sha256",
+    "reference": "2a8ee6ce43accf4b6f31dac850a89abf99ac68838f1b3f09e41ed89783301954",
+    "other": "e3c24e58617cbb55a07cab8acb7572dbca04fd5e035a72bd7cefd696e176601f"
+  },
+  {
+    "path": "/open_narrative_rows/0/created_at",
+    "reference": 1796050201.6750603,
+    "other": 1796050403.1407533
+  },
+  {
+    "path": "/open_narrative_rows/1/created_at",
+    "reference": 1796050201.6761074,
+    "other": 1796050403.1418061
+  },
+  {
+    "path": "/open_rows/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/open_rows/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/open_rows/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/open_rows/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/runtime_path",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505"
+  },
+  {
+    "path": "/touch_control/production_io/0/caller_file",
+    "reference": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505/theory_x/stage7_sustained/problem_memory.py",
+    "other": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-root505/theory_x/stage7_sustained/problem_memory.py"
+  },
+  {
+    "path": "/touch_control/production_io/0/params/0",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/touch_control/rows_after/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/touch_control/rows_after/0/last_touched_at",
+    "reference": 1796050201.8126214,
+    "other": 1796050403.271445
+  },
+  {
+    "path": "/touch_control/rows_after/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/touch_control/rows_after/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/touch_control/rows_before/0/created_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/touch_control/rows_before/0/last_touched_at",
+    "reference": 1796050201.6742723,
+    "other": 1796050403.1399672
+  },
+  {
+    "path": "/touch_control/rows_before/1/created_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  },
+  {
+    "path": "/touch_control/rows_before/1/last_touched_at",
+    "reference": 1796050201.675562,
+    "other": 1796050403.1412606
+  }
+]

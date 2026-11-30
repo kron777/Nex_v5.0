@@ -1,0 +1,162 @@
+{
+  "status": "completed_success_independently_verified",
+  "checked_utc": "2026-11-30T14:56:11Z",
+  "reviewer": "/root/two_status_review",
+  "repository": "kron777/Nex_v5.0",
+  "publication_head": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+  "publication_parent": "eed83ec4f879293af9e3b7330216df6203677f4a",
+  "publication_tree": "c9a3a44a17eb031b9c8a80ad5cdcc3b447fbf0de",
+  "publication_parent_and_tree_verified_from_git": true,
+  "workflow_run": 46442776471,
+  "job": 141931985116,
+  "workflow_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46442776471",
+  "actual_tested_merge": "ea1d7cc4f7c506ab1fda6866aee1b662b98f125a",
+  "tested_base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "pytest": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 257.52,
+    "intentional_deselections": 0
+  },
+  "sandbox": "OK",
+  "sandbox_checkout_status": "",
+  "baseline": "OK",
+  "mind_map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "warnings": [
+      "meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+      "meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+      "p13_finitude: UNBLOCK 2026-11-21 PAST DUE (two emitted warning lines, plus two unblock reminder lines)"
+    ]
+  },
+  "runner_warnings": [
+    "2026-11-30T14:53:38.9449397Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "log": {
+    "path": "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-publication-ci/job_141931985116.log",
+    "bytes": 165381,
+    "lines": 1320,
+    "sha256": "f7ff37c640ee7d6597b745906db645153c7599e9ed7ec5230889a23e0b5c5bba",
+    "encoding": "UTF-8, retaining the returned initial BOM and complete decoded content"
+  },
+  "source_lines": [
+    {
+      "line": 661,
+      "text": "2026-11-30T14:47:00.5041911Z HEAD is now at ea1d7cc4 Merge f1352fafa2e020774cf1cf8943d7c71b7afd46ea into a5648e35ba71a949259a50a898845f66ec834431"
+    },
+    {
+      "line": 663,
+      "text": "2026-11-30T14:47:00.5044677Z [command]/usr/bin/git log -1 --format=%H"
+    },
+    {
+      "line": 664,
+      "text": "2026-11-30T14:47:00.5045301Z ea1d7cc4f7c506ab1fda6866aee1b662b98f125a"
+    },
+    {
+      "line": 1250,
+      "text": "2026-11-30T14:49:15.5541876Z Sandbox checkout status: ''"
+    },
+    {
+      "line": 1251,
+      "text": "2026-11-30T14:49:15.5627738Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network"
+    },
+    {
+      "line": 1252,
+      "text": "2026-11-30T14:49:15.6958377Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run."
+    },
+    {
+      "line": 1297,
+      "text": "2026-11-30T14:53:33.9870355Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 257.52s (0:04:17)"
+    },
+    {
+      "line": 1299,
+      "text": "2026-11-30T14:53:35.9893009Z [baseline] OK — no failures outside the known-intentional set."
+    },
+    {
+      "line": 1300,
+      "text": "2026-11-30T14:53:38.5480468Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+    },
+    {
+      "line": 1301,
+      "text": "2026-11-30T14:53:38.5481030Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md"
+    },
+    {
+      "line": 1302,
+      "text": "2026-11-30T14:53:38.5481521Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt"
+    },
+    {
+      "line": 1303,
+      "text": "2026-11-30T14:53:38.5481974Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    },
+    {
+      "line": 1304,
+      "text": "2026-11-30T14:53:38.5482296Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    },
+    {
+      "line": 1320,
+      "text": "2026-11-30T14:53:38.9449397Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+    }
+  ],
+  "workflow_metadata": {
+    "id": 46442776471,
+    "name": "tests",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 3884,
+    "jobs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46442776471/jobs",
+    "logs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46442776471/logs",
+    "workflow_id": 380422033
+  },
+  "job_metadata": {
+    "id": 141931985116,
+    "name": "pytest",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46442776471,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Build disposable test image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify sandbox and run full baseline suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "scope": "Completed repository CI at the named synthetic merge. Exact publication workflow and baseline launcher were independently read. The standalone SelfModel actual two-status instrument and formatter replay are not collected as pytest tests by this CI; no inference that their CLI modes executed. No G-51 result or subsequent-head CI status is claimed. No experiment reruns, repository edits or remote writes were performed for this receipt."
+}

@@ -1,0 +1,118 @@
+{
+  "runtime_entry_count_including_ignored": 1101,
+  "runtime_unchanged": true,
+  "runtime_before_sha256": "2a8ee6ce43accf4b6f31dac850a89abf99ac68838f1b3f09e41ed89783301954",
+  "runtime_after_sha256": "2a8ee6ce43accf4b6f31dac850a89abf99ac68838f1b3f09e41ed89783301954",
+  "known_external_paths": [
+    "/tmp/nex5.pid",
+    "/tmp/nex5_behavioural_self_model.log",
+    "/tmp/nex5_conversation_memory.log",
+    "/tmp/nex5_deflection.log",
+    "/tmp/nex5_executive_control.log",
+    "/tmp/nex5_focal.log",
+    "/tmp/nex5_goal_manager.log",
+    "/tmp/nex5_harmonizer.log",
+    "/tmp/nex5_interoception.log",
+    "/tmp/nex5_last_chat_prompt.log",
+    "/tmp/nex5_metacognition.log",
+    "/tmp/nex5_novel_association.log",
+    "/tmp/nex5_problem_memory.log",
+    "/tmp/nex5_self_model.log",
+    "/tmp/nex5_working_memory.log"
+  ],
+  "external_before": {
+    "/tmp/nex5.pid": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_behavioural_self_model.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_conversation_memory.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_deflection.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_executive_control.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_focal.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_goal_manager.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_harmonizer.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_interoception.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_last_chat_prompt.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_metacognition.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_novel_association.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_problem_memory.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_self_model.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_working_memory.log": {
+      "kind": "absent"
+    }
+  },
+  "external_after": {
+    "/tmp/nex5.pid": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_behavioural_self_model.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_conversation_memory.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_deflection.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_executive_control.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_focal.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_goal_manager.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_harmonizer.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_interoception.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_last_chat_prompt.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_metacognition.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_novel_association.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_problem_memory.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_self_model.log": {
+      "kind": "absent"
+    },
+    "/tmp/nex5_working_memory.log": {
+      "kind": "absent"
+    }
+  },
+  "known_external_paths_unchanged": true
+}

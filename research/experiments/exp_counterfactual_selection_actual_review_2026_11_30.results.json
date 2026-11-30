@@ -1,0 +1,513 @@
+{
+  "status": "independent_source_reproduction_full_raw_and_closed_store_review_passed",
+  "script_sha256": "eb31455e5a0f2af3a6807e521f1792f55fe930310a2a2371ece28a80e5cf3946",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "canonical_reader_source_pins": {
+    "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+    "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+    "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+    "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+  },
+  "validator_sha256": "8f0ee43f916df732bbbcdb7d632b393f0ea23a5bcd760f9834457290cd6f90da",
+  "receipt_files": {
+    "author": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author.final.results.json",
+      "sha256": "b568a72bc201f075259189c6a1433fbace276addfc4c743dc00bf0ca5bb64c0a"
+    },
+    "independent": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent.results.json",
+      "sha256": "459f0e2328c1c2d7b87a1d1229a35a02ce245da5d28907ed6267924c5ee2fd80"
+    },
+    "root": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-root.results.json",
+      "sha256": "057c6192f5eb7417b1f73e03eb7a4df24b195d19ada60f16eb0366bf735c036e"
+    }
+  },
+  "checks": {
+    "author": {
+      "runtime_entries": 1101,
+      "source_pins": 38,
+      "imported_python_pins": 36,
+      "profiled_original_methods": 38,
+      "named_and_imported_source_union": 44,
+      "additional_imports_verified_against_exact_git_blobs": {
+        "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+        "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+        "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+        "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+        "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+      },
+      "selected_problem_ids": [
+        1,
+        1,
+        2
+      ],
+      "actual_healthy_tick_reads": 6,
+      "producer_writes": 5,
+      "read_calls_profiled_before_close": {
+        "total": 381,
+        "full_store_observers": 363,
+        "other_observers": 12,
+        "actual_tick_reads": 6
+      },
+      "actual_keyword_calls": {
+        "tick_owned": 3,
+        "eligibility_observer": 2
+      },
+      "clock_values": {
+        "problem_A_open": 1796050201.6742723,
+        "narrative_A": 1796050201.6750603,
+        "problem_B_open": 1796050201.675562,
+        "narrative_B": 1796050201.6761074,
+        "problem_A_touch": 1796050201.8126214
+      },
+      "strict_selection_order_reversal": true,
+      "all_repeated_problem_and_narrative_fields_checked": true,
+      "source_counts": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer.close": 12,
+        "Writer.write": 373,
+        "Writer.write_many": 2,
+        "Writer.submit": 375,
+        "Writer._run": 12,
+        "Reader.read": 381,
+        "Reader.read_one": 0,
+        "TaggingBeliefWriter.__init__": 1,
+        "TaggingBeliefWriter.write": 0,
+        "ProblemMemory.open": 2,
+        "ProblemMemory.touch": 1,
+        "ProblemMemory.observe": 0,
+        "ProblemMemory.update_plan": 0,
+        "ProblemMemory.close": 0,
+        "ProblemMemory.decay": 0,
+        "ProblemMemory.tick": 0,
+        "SelfNarrative.write_narrative": 2,
+        "SelfNarrative.tick": 0,
+        "tag_protocol.generate": 2,
+        "CounterfactualNode.tick": 3,
+        "CounterfactualNode._process_one": 3,
+        "CounterfactualNode.state": 3,
+        "CounterfactualNode._insert_belief": 0,
+        "CounterfactualNode._maybe_promote": 0,
+        "CounterfactualNode.start_loop": 0,
+        "_constraint_from_problem": 3,
+        "TimeFetch.fetch_from_beliefs": 3,
+        "TimeFetch._extract_keywords": 5,
+        "TimeFetch.fetch_from_problems": 0,
+        "TimeFetch.run": 0,
+        "RefinementEngine.run": 0,
+        "RefinementEngine.score": 0,
+        "CoherenceGate.check": 0,
+        "errors.record": 0,
+        "errors._to_disk": 0,
+        "errors._disk_sink": 0
+      },
+      "closed_databases": {
+        "database_count": 6,
+        "all_closed_tables_match_reported_final_store": true,
+        "closed_bytes_unchanged": true,
+        "file_hashes": {
+          "beliefs": {
+            "bytes": 503808,
+            "sha256": "e64542ff3f4b80b7a82b7e6fd7a6ef51ab28b759961219dfab4783d8206052b9"
+          },
+          "sense": {
+            "bytes": 20480,
+            "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+          },
+          "dynamic": {
+            "bytes": 339968,
+            "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+          },
+          "intel": {
+            "bytes": 32768,
+            "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+          },
+          "conversations": {
+            "bytes": 282624,
+            "sha256": "132ef8b4c964568d8ecca9b8aee7a223f268f1fc768f9189bfa9a831b5b984e6"
+          },
+          "probes": {
+            "bytes": 32768,
+            "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+          }
+        },
+        "nonempty_table_counts": {
+          "beliefs": {
+            "belief_blacklist": 20,
+            "beliefs": 76,
+            "sqlite_sequence": 2,
+            "undo_log_meta": 1
+          },
+          "sense": {},
+          "dynamic": {
+            "dynamic_cursor": 1
+          },
+          "intel": {},
+          "conversations": {
+            "narrative_log": 2,
+            "open_problems": 2,
+            "sqlite_sequence": 2
+          },
+          "probes": {}
+        }
+      }
+    },
+    "independent": {
+      "runtime_entries": 1101,
+      "source_pins": 38,
+      "imported_python_pins": 36,
+      "profiled_original_methods": 38,
+      "named_and_imported_source_union": 44,
+      "additional_imports_verified_against_exact_git_blobs": {
+        "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+        "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+        "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+        "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+        "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+      },
+      "selected_problem_ids": [
+        1,
+        1,
+        2
+      ],
+      "actual_healthy_tick_reads": 6,
+      "producer_writes": 5,
+      "read_calls_profiled_before_close": {
+        "total": 381,
+        "full_store_observers": 363,
+        "other_observers": 12,
+        "actual_tick_reads": 6
+      },
+      "actual_keyword_calls": {
+        "tick_owned": 3,
+        "eligibility_observer": 2
+      },
+      "clock_values": {
+        "problem_A_open": 1796050344.5875192,
+        "narrative_A": 1796050344.588373,
+        "problem_B_open": 1796050344.588861,
+        "narrative_B": 1796050344.58942,
+        "problem_A_touch": 1796050344.7304742
+      },
+      "strict_selection_order_reversal": true,
+      "all_repeated_problem_and_narrative_fields_checked": true,
+      "source_counts": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer.close": 12,
+        "Writer.write": 373,
+        "Writer.write_many": 2,
+        "Writer.submit": 375,
+        "Writer._run": 12,
+        "Reader.read": 381,
+        "Reader.read_one": 0,
+        "TaggingBeliefWriter.__init__": 1,
+        "TaggingBeliefWriter.write": 0,
+        "ProblemMemory.open": 2,
+        "ProblemMemory.touch": 1,
+        "ProblemMemory.observe": 0,
+        "ProblemMemory.update_plan": 0,
+        "ProblemMemory.close": 0,
+        "ProblemMemory.decay": 0,
+        "ProblemMemory.tick": 0,
+        "SelfNarrative.write_narrative": 2,
+        "SelfNarrative.tick": 0,
+        "tag_protocol.generate": 2,
+        "CounterfactualNode.tick": 3,
+        "CounterfactualNode._process_one": 3,
+        "CounterfactualNode.state": 3,
+        "CounterfactualNode._insert_belief": 0,
+        "CounterfactualNode._maybe_promote": 0,
+        "CounterfactualNode.start_loop": 0,
+        "_constraint_from_problem": 3,
+        "TimeFetch.fetch_from_beliefs": 3,
+        "TimeFetch._extract_keywords": 5,
+        "TimeFetch.fetch_from_problems": 0,
+        "TimeFetch.run": 0,
+        "RefinementEngine.run": 0,
+        "RefinementEngine.score": 0,
+        "CoherenceGate.check": 0,
+        "errors.record": 0,
+        "errors._to_disk": 0,
+        "errors._disk_sink": 0
+      },
+      "closed_databases": {
+        "database_count": 6,
+        "all_closed_tables_match_reported_final_store": true,
+        "closed_bytes_unchanged": true,
+        "file_hashes": {
+          "beliefs": {
+            "bytes": 503808,
+            "sha256": "5845b6969bcc1ee831848ef68b2cf62b78632d8933ecf09cd8c04bbd36214a07"
+          },
+          "sense": {
+            "bytes": 20480,
+            "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+          },
+          "dynamic": {
+            "bytes": 339968,
+            "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+          },
+          "intel": {
+            "bytes": 32768,
+            "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+          },
+          "conversations": {
+            "bytes": 282624,
+            "sha256": "b37dd930c1f1857d0826c6ba28ea70b61ba823b2d9df6abc99e64923996612de"
+          },
+          "probes": {
+            "bytes": 32768,
+            "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+          }
+        },
+        "nonempty_table_counts": {
+          "beliefs": {
+            "belief_blacklist": 20,
+            "beliefs": 76,
+            "sqlite_sequence": 2,
+            "undo_log_meta": 1
+          },
+          "sense": {},
+          "dynamic": {
+            "dynamic_cursor": 1
+          },
+          "intel": {},
+          "conversations": {
+            "narrative_log": 2,
+            "open_problems": 2,
+            "sqlite_sequence": 2
+          },
+          "probes": {}
+        }
+      }
+    },
+    "root": {
+      "runtime_entries": 1101,
+      "source_pins": 38,
+      "imported_python_pins": 36,
+      "profiled_original_methods": 38,
+      "named_and_imported_source_union": 44,
+      "additional_imports_verified_against_exact_git_blobs": {
+        "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+        "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+        "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+        "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+        "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+      },
+      "selected_problem_ids": [
+        1,
+        1,
+        2
+      ],
+      "actual_healthy_tick_reads": 6,
+      "producer_writes": 5,
+      "read_calls_profiled_before_close": {
+        "total": 381,
+        "full_store_observers": 363,
+        "other_observers": 12,
+        "actual_tick_reads": 6
+      },
+      "actual_keyword_calls": {
+        "tick_owned": 3,
+        "eligibility_observer": 2
+      },
+      "clock_values": {
+        "problem_A_open": 1796050403.1399672,
+        "narrative_A": 1796050403.1407533,
+        "problem_B_open": 1796050403.1412606,
+        "narrative_B": 1796050403.1418061,
+        "problem_A_touch": 1796050403.271445
+      },
+      "strict_selection_order_reversal": true,
+      "all_repeated_problem_and_narrative_fields_checked": true,
+      "source_counts": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer.close": 12,
+        "Writer.write": 373,
+        "Writer.write_many": 2,
+        "Writer.submit": 375,
+        "Writer._run": 12,
+        "Reader.read": 381,
+        "Reader.read_one": 0,
+        "TaggingBeliefWriter.__init__": 1,
+        "TaggingBeliefWriter.write": 0,
+        "ProblemMemory.open": 2,
+        "ProblemMemory.touch": 1,
+        "ProblemMemory.observe": 0,
+        "ProblemMemory.update_plan": 0,
+        "ProblemMemory.close": 0,
+        "ProblemMemory.decay": 0,
+        "ProblemMemory.tick": 0,
+        "SelfNarrative.write_narrative": 2,
+        "SelfNarrative.tick": 0,
+        "tag_protocol.generate": 2,
+        "CounterfactualNode.tick": 3,
+        "CounterfactualNode._process_one": 3,
+        "CounterfactualNode.state": 3,
+        "CounterfactualNode._insert_belief": 0,
+        "CounterfactualNode._maybe_promote": 0,
+        "CounterfactualNode.start_loop": 0,
+        "_constraint_from_problem": 3,
+        "TimeFetch.fetch_from_beliefs": 3,
+        "TimeFetch._extract_keywords": 5,
+        "TimeFetch.fetch_from_problems": 0,
+        "TimeFetch.run": 0,
+        "RefinementEngine.run": 0,
+        "RefinementEngine.score": 0,
+        "CoherenceGate.check": 0,
+        "errors.record": 0,
+        "errors._to_disk": 0,
+        "errors._disk_sink": 0
+      },
+      "closed_databases": {
+        "database_count": 6,
+        "all_closed_tables_match_reported_final_store": true,
+        "closed_bytes_unchanged": true,
+        "file_hashes": {
+          "beliefs": {
+            "bytes": 503808,
+            "sha256": "e244af17b1cc66d11150b6d311507e2a1076d44e939219c2389461fa2c73aa22"
+          },
+          "sense": {
+            "bytes": 20480,
+            "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+          },
+          "dynamic": {
+            "bytes": 339968,
+            "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+          },
+          "intel": {
+            "bytes": 32768,
+            "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+          },
+          "conversations": {
+            "bytes": 282624,
+            "sha256": "f566b5827b90a858b31cdd72f4f691a4f0e2468daeb790323f700adc57279fcc"
+          },
+          "probes": {
+            "bytes": 32768,
+            "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+          }
+        },
+        "nonempty_table_counts": {
+          "beliefs": {
+            "belief_blacklist": 20,
+            "beliefs": 76,
+            "sqlite_sequence": 2,
+            "undo_log_meta": 1
+          },
+          "sense": {},
+          "dynamic": {
+            "dynamic_cursor": 1
+          },
+          "intel": {},
+          "conversations": {
+            "narrative_log": 2,
+            "open_problems": 2,
+            "sqlite_sequence": 2
+          },
+          "probes": {}
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "independent": {
+      "raw_different_leaves": 567,
+      "different_leaves_after_literal_runtime_remap": 514,
+      "raw_diff_file": "raw-diff-author-independent.json",
+      "raw_diff_sha256": "95d46270653cc3bef692f6f9d61648076bff8c26eafeba1e7aec0e5e72bb858e",
+      "remaining_stable_differences": 0,
+      "normalized_full_sha256": "b15350ffbf9e5214a6992ca265eed3bdec054cda871cdc9febdee95186c469ef",
+      "raw_difference_top_level_counts": {
+        "all_measured_io": 59,
+        "all_source_call_records": 22,
+        "canonical_logical_store_after_open": 103,
+        "canonical_logical_store_final": 103,
+        "canonical_logical_store_initial": 97,
+        "cases": 51,
+        "close_receipts": 6,
+        "closed_database_files_after_readback": 2,
+        "closed_database_files_before_readback": 2,
+        "closed_store_readback": 103,
+        "integrity": 2,
+        "open_narrative_rows": 2,
+        "open_rows": 4,
+        "runtime_path": 1,
+        "touch_control": 10
+      }
+    },
+    "root": {
+      "raw_different_leaves": 567,
+      "different_leaves_after_literal_runtime_remap": 514,
+      "raw_diff_file": "raw-diff-author-root.json",
+      "raw_diff_sha256": "272ade7aa802e2eb04a46bcf77175888c01f0cd79c009f7f8c438bb5b614c81c",
+      "remaining_stable_differences": 0,
+      "normalized_full_sha256": "b15350ffbf9e5214a6992ca265eed3bdec054cda871cdc9febdee95186c469ef",
+      "raw_difference_top_level_counts": {
+        "all_measured_io": 59,
+        "all_source_call_records": 22,
+        "canonical_logical_store_after_open": 103,
+        "canonical_logical_store_final": 103,
+        "canonical_logical_store_initial": 97,
+        "cases": 51,
+        "close_receipts": 6,
+        "closed_database_files_after_readback": 2,
+        "closed_database_files_before_readback": 2,
+        "closed_store_readback": 103,
+        "integrity": 2,
+        "open_narrative_rows": 2,
+        "open_rows": 4,
+        "runtime_path": 1,
+        "touch_control": 10
+      }
+    }
+  },
+  "projection_sha256": "875f431bc0ce7c63e25c0e404850a5e61999a14adbe2a3a1d1e5b150826578e7",
+  "full_normalized_sha256": "b15350ffbf9e5214a6992ca265eed3bdec054cda871cdc9febdee95186c469ef",
+  "output_refusal_controls": {
+    "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/output-guards.results.json",
+    "sha256": "d74d48c1b2d88cc3f3952693b42046caccfbc265c207026db1cc5dcb944b7051",
+    "cases": 3
+  },
+  "author_execution_history": {
+    "failed_attempt": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author_attempt_1.execution.json",
+      "sha256": "c98683ada5a781192d244e1e68af14b1ffd01bda2f031a93ae664dd0fb96da8a",
+      "scope": "Failed cleanup observer accessed _thread on TaggingBeliefWriter. Retained separately and excluded from passed-run comparison."
+    },
+    "passed_attempt": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author_attempt_2.execution.json",
+      "sha256": "96249266e1c6c665e77b350d873ea8fa5a16be69919b5a1f7f70ccf11d8c35a0",
+      "scope": "Frozen instrument retains canonical Writers separately; observes their actual close state and attempts every close even if cleanup observation fails."
+    }
+  },
+  "normalization_rules": [
+    "Literal runtime-root prefix only; driver/helper paths agree exactly and remain unchanged.",
+    "Every problem, selected projection, narrative, SQL write parameter, source-call argument and duplicate case receipt is validated against its original role before only the five named problem/narrative/touch clocks are replaced.",
+    "Each run proves actual A.created=A.initial_touched < B.created=B.touched < A.after_touch_touched; narrative clocks and their write parameters also match actual persisted rows. Row effects are checked before normalization.",
+    "All four complete logical-store images retain every row/field. Only 76 belief creation times, 20 blacklist added times and one SQLite installation time per image are replaced after validating seed source groups and unchanged belief stores.",
+    "Only beliefs and conversations DB hashes in the before/after readback receipts are replaced after all six actual DB files are hashed, every table is independently read through pinned canonical Reader.connection, and unchanged main DB bytes are verified. All sizes and four remaining DB hashes stay exact.",
+    "Six finite nonnegative close durations and two recomputed worktree inventory digests are replaced. Complete runtime maps match except their literal worktree Git linkage file.",
+    "No SQL, parameters other than explicitly validated real write clocks, return value, tag order, row ordering, selection ID, source count, state counter, error value or policy statement is normalized."
+  ],
+  "scope": [
+    "Two original ProblemMemory opens, two original SelfNarrative hooks, three direct original CounterfactualNode ticks and one original explicit ProblemMemory.touch over real canonical shared owners.",
+    "The six tick-owned Reader calls succeed and return actual selected problem rows plus genuinely empty belief rows; two additional eligibility reads and complete closed beliefs store independently corroborate healthy emptiness.",
+    "381 profiled Reader.read entries include 363 full-store observers, 12 other observers and six tick-owned reads; closed-store readback occurs after profiling is restored and is separate.",
+    "The actual belief Writer wrapper is constructed but receives no writes. Gate is explicitly None and remains unexecuted on this branch. No background loop, HTTP/model, Fountain, refinement, candidate insertion or promotion path executes.",
+    "Writer.write returns cursor.lastrowid: touch returns 2 at that layer, not a two-row mutation count. ProblemMemory.touch returns None; complete before/after stores prove only A.last_touched_at changes.",
+    "Named Python profiling and socket guards are scoped instrumentation, not universal native I/O monitoring. A profile return flag alone is not a success oracle; complete expected results, actual canonical I/O exception fields, persisted rows and empty error/stderr channels are checked outside source catches.",
+    "38 named preflight source pins and 36 imported Python files overlap in 30 files, for a union of 44. The six additional imports are independently verified against the exact runtime Git blobs and complete inventories. Gate package imports define holding/resolver/transformer classes without constructing them; the world package initializer is empty, while frozen_at_made defines helpers used by original canonical schema initialization.",
+    "Repeated A then explicit-touch B establishes this bounded selection path. It does not choose a fairness policy, prove host starvation frequency, execute an alternate caller or authorize a production repair or Gate0 advance.",
+    "This historical validator requires the original runtimes and closed stores. Portable reproduction uses the frozen driver. Raw receipts and failed-attempt evidence remain unchanged."
+  ]
+}

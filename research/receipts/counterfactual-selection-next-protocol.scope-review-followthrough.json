@@ -1,0 +1,27 @@
+{
+  "status": "source_protocol_followthrough_record",
+  "recorded_utc": "2026-11-30T14:56:46.878808+00:00",
+  "author": "/root/formatter_followthrough",
+  "historical_scope_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-core-protocol/counterfactual-selection-next-protocol.scope-review.json",
+    "bytes": 4585,
+    "sha256": "6144926fcd6b3dfd5deb9131340967522b4de5c5a193cd23f6032317ad1b0c8f"
+  },
+  "historical_record_preserved": true,
+  "status_clarification": "The historical source/scope review was saved before independent review and execution. Its pending-review and no-execution fields describe that earlier stage; this follow-through records the later independent review without rewriting its bytes.",
+  "approved_protocol": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-core-protocol/NEX_COUNTERFACTUAL_SELECTION_NEXT_PROTOCOL_2026-11-30.md",
+    "bytes": 13136,
+    "sha256": "9e1073bad00025e60270080780bd0dd39bbf7b7cf891111eab55e2d9f11c52c4"
+  },
+  "independent_protocol_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-core-protocol/counterfactual-selection-next-protocol.independent-review.json",
+    "bytes": 7290,
+    "sha256": "a98bff1d9a8f199f0f1f6bc2503a37732fe68c1cb9ea970237d369d9d5f91b36"
+  },
+  "independent_protocol_outcome": "No source or scope execution blocker; all 15 runtime and 8 documentation pins verified by /root/two_status_fixture.",
+  "historical_spec_authority": "COUNTERFACTUAL_NODE_SPEC.md has a header describing a foundational specification with decisions locked with Jon, and a footer saying AMENDED DRAFT awaiting Jon review/greenlight. The final approved protocol records both. Current runtime characterization does not adjudicate the approval status, demote the historical specification, or alter the governing policy.",
+  "additional_error_oracle": "ProblemMemory.open tag-generation fallback prints to stderr and uses empty tags without errors.record. The actual instrument requires two successful original generate returns matching persisted tags and rejects fallback diagnostics outside the production catch. Persisted narrative rows and actual Writer observations independently verify the narrative hooks.",
+  "execution_receipt": "../counterfactual-selection-evidence/author-execution-manifest.json",
+  "no_new_protocol_cases": true
+}

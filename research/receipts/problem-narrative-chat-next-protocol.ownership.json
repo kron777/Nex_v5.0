@@ -1,0 +1,133 @@
+{
+  "prepared_utc": "2026-11-30T15:10:35Z",
+  "status": "source_scope_accepted_by_root_actual_implementation_separately_assigned",
+  "reviewer": "/root/two_status_review",
+  "protocol_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "current_pr_snapshot": {
+    "number": 506,
+    "title": "docs: independent verification of #503–#505, G-77 recheck and method record",
+    "url": "https://github.com/kron777/Nex_v5.0/pull/506",
+    "head": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+    "base": "a5648e35ba71a949259a50a898845f66ec834431",
+    "state": "open",
+    "merged": false,
+    "draft": true,
+    "updated_at": "2026-11-30T15:06:34Z"
+  },
+  "exact_checked_remote_ownership_marker": "<!-- active-research-work -->\n## Active research ownership — 30 November 2026\n\nWork's actual SelfModel two-status study is complete and published at `f1352fafa2e020774cf1cf8943d7c71b7afd46ea`, INDEX §197 / Supplement120, with full author/root/independent evidence. Its implementation and exact-head CI verification are complete; root and two_status_review have both read the passing completed log. Independent §196 replay is also complete and preserved. Do not duplicate completed studies.\n\n**Work is actively implementing and independently reviewing G-51 actual CounterfactualNode selection**, reserved **INDEX §198 / Supplement121**. formatter_followthrough implements; two_status_fixture independently reviews/reproduces; root reproduces and publishes. Three direct ticks retain real ProblemMemory.open/SelfNarrative, genuine empty TimeFetch retrieval and one original touch control. Strict real timestamp ordering, successful actual queries, tag-generation/stderr and persisted narrative hooks are required. Author/root/independent actual runs now reproduce A/A/B; full review is complete and root is saving the report/manual/artifacts for publication. §198/Supplement121 remain reserved until published. The saved protocol retains the historical specification's locked-design header and amended-draft footer, with approval status unresolved; no fairness/rotation policy or Gate repair is assumed.\n\nChoose a distinct unclaimed bounded question while this ownership is active; §198/Supplement121 are reserved. No production, frozen authority, browser restriction, merge or Gate 0 change.\n<!-- web-g59-boundary-20261130 -->\nWeb research: bounded G-59 stuck-state alternate injection/resume predicate audit; source-only/extracted execution if runtime unavailable. No reservation of §198/Supplement121; no production change.\n<!-- end-web-g59-boundary-20261130 -->\n<!-- end-active-research-work -->",
+  "subsequent_root_assignment": "Root has read and accepted the frozen protocol. formatter_followthrough is assigned implementation after freezing independent scope review; two_status_review is assigned independent source/instrument review and a fresh #505 reproduction/full raw review; root reproduces and publishes. No remote/docs edits or numbering assigned to this reviewer.",
+  "existing_distinct_work": [
+    "G-51 actual CounterfactualNode selection and §198/Supplement121 publication remain with root/two_status_fixture; no duplication.",
+    "Web G-59 stuck-state alternate injection/resume predicate audit remains separate."
+  ],
+  "queries": [
+    {
+      "query": "SelfNarrative",
+      "repository": "kron777/Nex_v5.0",
+      "state": "all",
+      "matched_pr_numbers": [
+        452,
+        456,
+        493,
+        450,
+        122,
+        463,
+        449,
+        447,
+        506,
+        476,
+        458,
+        457,
+        49
+      ]
+    },
+    {
+      "query": "\"current_topic\"",
+      "repository": "kron777/Nex_v5.0",
+      "state": "all",
+      "matched_pr_numbers": [
+        493
+      ]
+    },
+    {
+      "query": "\"ProblemMemory\" \"narrative\"",
+      "repository": "kron777/Nex_v5.0",
+      "state": "all",
+      "matched_pr_numbers": [
+        476,
+        447,
+        506
+      ]
+    },
+    {
+      "query": "\"narrative\" \"literal\"",
+      "repository": "kron777/Nex_v5.0",
+      "state": "all",
+      "matched_pr_numbers": [
+        493,
+        452,
+        447,
+        476,
+        506
+      ]
+    }
+  ],
+  "related_pr_snapshots": [
+    {
+      "number": 450,
+      "title": "test: trace G-83 reflection through chat prompt gate",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/450",
+      "head": "b33022cfaf47cc34dc8eec316cd583c15e6d880e",
+      "base": "18c8f06171e1de35c3210831a49b63d0e2487af0",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "updated_at": "2026-11-28T18:24:49Z"
+    },
+    {
+      "number": 493,
+      "title": "test: characterize repeated GrooveSpotter alert consumption",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/493",
+      "head": "da9b8417cf8c4d36ebb0dd0f9ad588f808fc204b",
+      "base": "b0b1171dce7757daa20ce1f417de2530b789b6cc",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "updated_at": "2026-11-29T16:12:36Z"
+    },
+    {
+      "number": 452,
+      "title": "test: characterize SelfNarrative rut-mirror tick",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/452",
+      "head": "e3e1e037f0769e66e62b84fe982abf37f49e1485",
+      "base": "18c8f06171e1de35c3210831a49b63d0e2487af0",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "updated_at": "2026-11-28T19:40:02Z"
+    },
+    {
+      "number": 449,
+      "title": "test: characterize G-83 repeated groove observations",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/449",
+      "head": "8132db2a338727e580e3269ad148277db727b0d4",
+      "base": "18c8f06171e1de35c3210831a49b63d0e2487af0",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "updated_at": "2026-11-28T18:23:48Z"
+    },
+    {
+      "number": 497,
+      "title": "test: characterize chat gap gate counting non-belief prompt text",
+      "url": "https://github.com/kron777/Nex_v5.0/pull/497",
+      "head": "961f317201396716a491984605e1669f6aefaf36",
+      "base": "b0b1171dce7757daa20ce1f417de2530b789b6cc",
+      "state": "open",
+      "merged": false,
+      "draft": true,
+      "updated_at": "2026-11-29T19:46:22Z"
+    }
+  ],
+  "limits": "Scoped available source/test/research searches and current PR marker only, not an exhaustive private-worker or all-branch inventory. Refresh ownership before execution. This receipt itself makes no remote claim or publication-number reservation."
+}
