@@ -195,7 +195,7 @@ class Clock {
       if (job.repeat) job.at += job.delay; else this.jobs.delete(job.id);
       await job.callback(); await drainMicrotasks();
     }
-    this.now = end; await drainMicrotasks();
+    this.now = end; await drainMicrotasks(); return calls;
   }
 }
 async function drainMicrotasks() { for (let i = 0; i < 8; i++) await Promise.resolve(); }
@@ -211,6 +211,7 @@ function setup() {
   for (const id of ['chat-log','chat-input-row','chat-register','chat-input','chat-send','sb-membrane'])
     assert(document.getElementById(id), `missing fixture node ${id}`);
   const clock = new Clock(), tasks = [], requests = [], speech = [], pending = new Map();
+  const suppliedResponses = [], consumedResponses = [];
   const mockFetch = (url, options = {}) => {
     const body = options.body ? JSON.parse(options.body) : null;
     requests.push({url, method: options.method || 'GET', body, at: clock.now});
@@ -254,19 +255,31 @@ function setup() {
     } else document.getElementById('chat-send').dispatch('click', {}, tasks);
     await drainMicrotasks(); assert(pending.has(prompt));
   };
-  const resolve = async (prompt, text, tool) => {
+  // Deliver the complete JSON response separately from advancing the original
+  // streamIntoDiv timers. This lets the observer distinguish response receipt
+  // from how much of that response has become visible in the DOM model.
+  const receive = async (prompt, text, tool) => {
     const callback = pending.get(prompt); assert(callback, `unknown pending ${prompt}`);
     pending.delete(prompt);
-    callback({ok: true, status: 200, json: async () => ({
+    const body = {
       text, register: 'Philosophical', voice_ok: true, tool_used: tool,
-    })});
-    await drainMicrotasks(); await clock.tick(500);
+    };
+    suppliedResponses.push({prompt, body: {...body}, at: clock.now});
+    callback({ok: true, status: 200, json: async () => {
+      consumedResponses.push({prompt, body: {...body}, at: clock.now});
+      return {...body};
+    }});
+    await drainMicrotasks();
+  };
+  const resolve = async (prompt, text, tool) => {
+    await receive(prompt, text, tool); await clock.tick(500);
   };
   const speak = async () => {
     document.getElementById('chat-speak').dispatch('click', {}, tasks);
     await drainMicrotasks();
   };
-  return {submit, resolve, speak, snapshot, pending, requests, tasks, clock};
+  return {submit, receive, resolve, speak, snapshot, pending, requests, tasks, clock,
+    suppliedResponses, consumedResponses};
 }
 
 const A = 'calculate 15 * 37', B = 'describe the nearby river';
@@ -327,10 +340,78 @@ async function runCase(name) {
     mocked_requests: h.requests, transport: 'mocked_fetch', network_monitoring: false};
 }
 
+async function runRenderCase(name) {
+  const partial = name === 'read_aloud_during_partial_render';
+  assert(partial || name === 'read_aloud_after_completed_render');
+  const h = setup(), checkpoints = [];
+  await h.submit(A);
+  await h.receive(A, 'RESULT: 555', 'python_exec');
+  assert.equal(h.pending.size, 0, 'the full response must already be delivered');
+  assert.equal(h.suppliedResponses.length, 1);
+  assert.deepEqual(h.consumedResponses, h.suppliedResponses,
+    'the original sendChat must have consumed the full response JSON');
+  checkpoints.push({stage: 'full response JSON consumed; no clock advance', ...h.snapshot()});
+
+  // Only the original streamIntoDiv interval is active at this point. Nine
+  // 14 ms callbacks expose "RESULT: 5" from the already received "RESULT: 555".
+  const callbacksBeforeClick = await h.clock.tick(partial ? 126 : 500);
+  const visibleAtClick = h.snapshot();
+  assert.equal(visibleAtClick.latest, partial ? 'RESULT: 5' : 'RESULT: 555');
+  assert.equal(visibleAtClick.transcript[1].meta,
+    partial ? null : '[Philosophical] [python_exec]');
+  if (partial) assert.equal(callbacksBeforeClick, 9);
+  checkpoints.push({stage: partial ? 'nine original stream callbacks; before click'
+    : 'render complete; before click', ...visibleAtClick});
+
+  await h.speak(); // invokes the unchanged listener installed by initSpeakButton
+  const afterClick = h.snapshot();
+  const expectedSpeech = partial ? 'RESULT: 5' : 'RESULT: 555';
+  assert.deepEqual(afterClick.speech, [expectedSpeech]);
+  const postedAtClick = h.requests.filter(r => r.url === '/api/speech/say');
+  assert.equal(postedAtClick.length, 1);
+  assert.deepEqual(postedAtClick[0].body, {text: expectedSpeech});
+  checkpoints.push({stage: 'read-aloud handler posted current visible text', ...afterClick});
+
+  // For the partial case, the next three original callbacks append the final
+  // two characters and call onDone, which appends the tool badge. The source
+  // does not replace the already-posted speech text when rendering completes.
+  const callbacksAfterClick = await h.clock.tick(partial ? 42 : 0);
+  const afterFinish = h.snapshot();
+  assert.equal(afterFinish.latest, 'RESULT: 555');
+  assert.equal(afterFinish.transcript[1].meta, '[Philosophical] [python_exec]');
+  assert.deepEqual(afterFinish.speech, [expectedSpeech]);
+  if (partial) assert.equal(callbacksAfterClick, 3);
+  checkpoints.push({stage: 'render complete; no automatic speech replacement', ...afterFinish});
+
+  await h.clock.tick(1500); // original ttsWatch sees the mocked playback complete
+  const afterStatus = h.snapshot();
+  assert.deepEqual(afterStatus.speech, [expectedSpeech]);
+  const finalPosts = h.requests.filter(r => r.url === '/api/speech/say');
+  assert.equal(finalPosts.length, 1);
+  assert.deepEqual(finalPosts[0].body, {text: expectedSpeech});
+  await Promise.all(h.tasks);
+  return {
+    name, passed: true, checkpoints,
+    supplied_response: h.suppliedResponses[0],
+    consumed_response: h.consumedResponses[0],
+    stream_callbacks_before_click: callbacksBeforeClick,
+    stream_callbacks_after_click: callbacksAfterClick,
+    visible_at_click: visibleAtClick.transcript[1],
+    after_render_finish: afterFinish.transcript[1],
+    speech_payload_at_click: postedAtClick[0].body,
+    speech_post_count_after_render: finalPosts.length,
+    speech_payload_after_render: finalPosts[0].body,
+    speech_after_playback_status: afterStatus.speech,
+    mocked_requests: h.requests, transport: 'mocked_fetch', network_monitoring: false,
+  };
+}
+
 (async () => {
   const cases = [];
   for (const name of ['reverse_completion','newest_placeholder_empty','sequential'])
     cases.push(await runCase(name));
+  for (const name of ['read_aloud_during_partial_render','read_aloud_after_completed_render'])
+    cases.push(await runRenderCase(name));
   process.stdout.write(JSON.stringify({
     probe: 'NEX chat display and read-aloud ordering',
     evidence_level: 'offline Node VM control-flow characterization with minimal DOM model',

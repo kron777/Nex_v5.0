@@ -1,12 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §175 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Current CI checkpoint:** §175 records completed CI for the first composed #509 test and prior #506 documentation heads, plus the later four-case history-consumer extension. §§171–174 retain earlier exact head/base/tested-merge receipts and the separate communication-verification probe. The result at e942226a remains historical evidence in §147.
+**Record extends through:** §177 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current CI checkpoint:** §177 qualifies the independently reviewed communication experiment; §176 adds the overlapping A-first completion control and exact CI receipts; §175 retains the four-case history-consumer extension. §§171–174 preserve earlier exact head/base/tested-merge receipts and the separate communication-verification probe. The result at e942226a remains historical evidence in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
-**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request. See manual Supplements 94–98, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
+**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims. See manual Supplements 94–100, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -293,7 +293,7 @@ When in doubt: the current source and approved governing documents win—not thi
 
 ---
 
-*Last amended: 30 November 2026 — current evidence extends through §175; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
+*Last amended: 30 November 2026 — current evidence extends through §177; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
 
 
 
@@ -4332,3 +4332,52 @@ Completed jobs passed the sandbox and baseline, with zero intentional deselectio
 A and B retain their own submission placeholders and supplied tool badges when B completes first. After A completes later, `latestNexText()` still selects B's later-positioned reply, and the mocked speech POST carries B. If B's later placeholder is empty, the function returns empty and read-aloud makes no speech POST despite A being complete. A sequential control reads A and then B. The response text/badges are supplied fixtures, so this does not independently reproduce the server calculation or imply audio output.
 
 The observer SHA-256 is `debacb588c0792ada32652b217a2625f91465b9a0f79684cd162bb8814c34578`; its recorded JSON hash is `b6b86ad335985fce64f462ee993f738d5a0a5c19c328589866d1235a0b9555c5`. It is not Python-CI-collected. A real isolated-browser replay and the intended meaning of latest reply remain open; no product policy or runtime change is selected.
+
+
+## §176 — Reverse completion while both chat requests remain in flight (30 November 2026)
+
+The fifth composed case in #509 holds both initial model calls before either reply completes. Arrival order remains A then B; the two committed rows at the barrier are A's question and B's question. The test then releases A, verifies its completed response and committed row while B remains blocked, and only then releases B. This is a completion-order control with real overlap, not a sequential-chat control. See `research/NEX_CONCURRENT_TOOL_REPLY_HISTORY_TRACE_2026-11-30.md`, manual Supplement 99 and backlog E-08.
+
+At test revision `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd`, the actual ToolCaller/ToolRegistry still execute `print(15 * 37)` once and return `555`. A has no prior assistant row when its repeat check runs, so it returns/stores `RESULT: 555` with `tool_used="python_exec"`. B's original prompt was already assembled without that answer, but its later repeat check sees A's committed `555`. B retries with the unchanged fixture, which again supplies `555`; the real detector rejects that candidate. B's sanitizer remains parented to its original model candidate. Pre-follow-up model-call order is A, B, B.
+
+The next C request receives A question, B question, A `555`, B `555` in persisted ID order. Both assistant texts are identical; only the database and request-trace assertions identify their owners. C's plain history transcript alone does not supply those identities or A's original tool receipt. Its output remains fixed, so this is transport evidence, not model-adoption evidence.
+
+The previous four outcomes are preserved under the stronger dual-entry barrier. Together they show that this fixture's change to A's answer requires the matching same-session B reply to exist at A's later repeat read. They do not establish a general concurrency policy, a deployed failure rate or a chosen remedy.
+
+### Verification and exact revision
+
+The five-case composed module passes; independent execution of the four concurrency modules plus existing chat-memory tests passes **17 tests**. Independent review found no blocker. A temporary in-memory mutation that remembers B's rejected retry as the selected trace candidate gives **1 failed / 4 passed**: only the new A-first case fails its sanitizer-parent assertion, while reply text and `selected_as_final=False` remain unchanged. The baseline and mutation runs recorded zero observed IPv4/IPv6 socket-connect attempts across ten cases, and source/test hashes were unchanged by the mutation.
+
+Test SHA-256: `7eb81e79e40a431ad4d78a7b32f0bf4e7c5933af3d9710ac72c63df7e2bfafee`. Reviewed local commit `ebcbbc2337112e80bea1d93f0e82960dde69829c` and published `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd` share Git tree `d6faaf8549f2a04f4256bd461c6f0bb4efc6f30b`; only commit metadata differs. Workflow [46366306775](https://github.com/kron777/Nex_v5.0/actions/runs/46366306775), job `141672705374`, passed **3,092 tests, 7 skipped, 5 xfailed, 86 subtests** (256.62 seconds). Actual checkout: synthetic merge `4ee8eaf2e3c884b5c48afcc852b92d3c3f308ddc` of `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map passed with zero intentional deselections and unchanged doctrine/P13 warnings.
+
+The preceding #506 docs head `670c42eb68792099aceefc04ec9b50d2a850394e` passed [workflow 46361671758](https://github.com/kron777/Nex_v5.0/actions/runs/46361671758), job `141657998116`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, on synthetic merge `c4320ef34cfacff468d1fb1009f42e4b3453111f` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox, baseline and mind-map checks passed with zero intentional deselections and the existing doctrine/P13 warnings. That receipt supersedes the then-pending §175 documentation note; it does not validate this subsequent edit. The full suite does not run the standalone Node observer or Fountain CLI modes.
+
+### Browser boundary and continuation
+
+A supported cloud Chrome surface was found, but opening an isolated local development fixture returned `ERR_CONNECTION_REFUSED`. The subsequent attempt to inspect the browser error page was denied by the browser URL policy. That path was stopped; no relay, alternate surface or indirect browser workaround was attempted. No native NEX interface, controlled-response browser fixture or audio path executed. The retained Node observer remains a source-model instrument and continues to state `browser_verified: false` and `full_app_executed: false`.
+
+The additional source-model check below measures whether a read-aloud click during frontend character animation sends the currently visible prefix of an already received full response. A native-browser reproduction remains unverified. Preserve that distinction and the separate Claude communication-verification/result-normalization and Thraine Fountain lines. This test/documentation update changes no runtime, contract, frozen specification, defect classification or Gate 0 decision. NEX is not complete; Phase 0 / Gate 0 remains pending.
+
+
+### Source-model read-aloud follow-through
+
+The unchanged chat excerpts now run in five standalone Node schedules. In the added pair, the complete response `RESULT: 555` is consumed before any display callback. After nine original 14 ms callbacks, the modeled DOM contains `RESULT: 5` without its badge; clicking read-aloud posts that prefix. After three further callbacks, the DOM and badge are complete, but the existing speech POST is not replaced. Waiting until rendering completes before clicking posts all of `RESULT: 555`. Independent reproduction matches the recorded JSON, and an in-memory atomic-render mutation fails only the partial-render checkpoint. The prior three case-result objects and production source pins are unchanged.
+
+Current observer SHA-256 `e25f40bc0a78bc13be83d1858ca4186d19f43a5f77a35b05009fa70b3490814e`; JSON `a438a83f7ba061f4b121c1fd346169fdcf180d3eba2e0ae952e14b68874ee86f`. The earlier §175 artifact hashes describe the predecessor. This is mocked source-model evidence, not native-browser, Flask speech, real-model or acoustic evidence. See the display/read-aloud research addendum.
+
+
+## §177 — Independent review of the communication checker: a false positive and corrected receipts (30 November 2026)
+
+The founder requested an assessment of C's update. See `research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md`, manual Supplement 100, and its retained helper, route and mutation receipts. C's original probe and mutation runner remain byte-identical to §174/Supplement 97, so the reviewed experiment remains reproducible.
+
+Independent execution on the exact #505 checkout `997d8dac1a2272ba2a8219f2a966a1bda84abba8` confirms **16 original tests pass and all 12 retained mutations are detected**, with all 16 original tests affected by at least one mutation. The dictionary and C's table each contain twelve entries, not the thirteen repeatedly claimed. The disposable runtime worktree is clean after restoration. This qualifies the earlier §174/Supplement 97 count; no thirteenth artifact is invented.
+
+The original real-route probe also reproduces a material research-checker failure: `python_exec` correctly produces 555 while `The result is -555.` is returned and stored; the checker strips the sign during token extraction and reports `consistent`. It likewise returns `consistent` for `Is the result 555?`, so matching a numeral is not evidence that the reply asserts the answer. These are controlled model replies, not observed deployed incidents. The checker is test-only, and this does not imply a production verifier was changed or is enforcing those verdicts.
+
+The retained helper-only review characterizes five exact replies: 555 and -555 are both labeled consistent; a question about 555 is consistent; 555.0 is inconsistent; 5.55e2 is tokenized as 5 and labeled inconsistent. Explicit `Decimal` comparisons of fixture literals establish numerical equivalence/sign without pretending to parse sentence meaning. The helper review does not execute the route; the separate JSON receipt records the two full-route adverse cases. Original source hash pins are checked before and after.
+
+C's correct distinction between execution and communication, empty-reply assertions and post-hoc trace representation remain useful. The claim that only the present narrow form is checkable without a model is too broad: deterministic numeric normalization and restricted grammars remain available research directions. The claim that natural replies mostly require abstention is unmeasured. The mutation runner also needs a hard clean-baseline/return-code check; independent inspection supplied that check in this reproduction.
+
+The prior #506 workflow 46359858414 explicitly deselected zero known-intentional tests and passed 3,079; the twenty-nine embedding-cache failures belonged to the separate historical local run, not CI exclusions. C admitted inventing the suffix of a partially checked hash, then corrected it. The corrected INDEX/mirror blob `cef44dee613f016ba849ae742d837411971bb6e5` at `04940bca` is independently verified. Exact identities must come from source/tool output; these findings do not establish motive or obstruction.
+
+Next on C's research line: reconcile the twelve-mutation inventory, add signed-value/non-assertion controls, harden the research runner, then continue explicit typed-result normalization. Keep this separate from ChatGPT Work's concurrency/history/browser-consumer line and Thraine's Fountain telemetry. No original C artifact, production policy, frozen specification, defect classification, merge authority or Gate 0 state changes through this review. A successful documentation CI or a finished fixture does not make NEX complete.

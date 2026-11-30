@@ -1,0 +1,109 @@
+{
+  "checkout": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "probe_sha256": "29c711eb80732f531130235637a71371b73e9d408b973923d3e40fca5980d8da",
+  "method": "original probe() through actual Flask route, real tool, controlled model reply; verification/check appended post-hoc",
+  "runtime_source_unchanged": true,
+  "live_model": false,
+  "cases": [
+    {
+      "reply_supplied": "The result is -555.",
+      "actual_tool_name": "python_exec",
+      "actual_tool_kwargs": {
+        "code": "print(15 * 37)"
+      },
+      "actual_tool_output": "555",
+      "actual_tool_success": true,
+      "returned_payload": {
+        "register": "Philosophical",
+        "session_id": "probe-session",
+        "text": "The result is -555.",
+        "tool_used": "python_exec",
+        "voice_ok": true
+      },
+      "stored_messages": [
+        {
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "tool_used": null
+        },
+        {
+          "role": "nex",
+          "content": "The result is -555.",
+          "tool_used": "python_exec"
+        }
+      ],
+      "verification_decision": "confirmed",
+      "communication_decision": "consistent",
+      "communication_reason": "sole_numeric_claim_matches",
+      "extracted_reply_tokens": [
+        "555"
+      ],
+      "output_trace_id": "3fcec3da926a485eaf6e42aafbf4ab68",
+      "output_event_id": "56bb5c89b4aa416bbe2563e7dfe01bd6",
+      "output_metadata": {
+        "voice_ok": true,
+        "assistant_message_id": 2,
+        "assistant_store_status": "committed",
+        "tool_used": {
+          "sha256": "sha256:e7d166cbaa42a857f509b8fdec495bce6a1254fc9da1dee8681d20dd2185d22e",
+          "length": 11,
+          "value_type": "str"
+        },
+        "sha256": "sha256:be636180ded9e77b24550f4ef456d81ce841aa38f27d9265853e2c7f9c520f3d",
+        "length": 19,
+        "output_kind": "chat_reply",
+        "status": "produced"
+      }
+    },
+    {
+      "reply_supplied": "Is the result 555?",
+      "actual_tool_name": "python_exec",
+      "actual_tool_kwargs": {
+        "code": "print(15 * 37)"
+      },
+      "actual_tool_output": "555",
+      "actual_tool_success": true,
+      "returned_payload": {
+        "register": "Philosophical",
+        "session_id": "probe-session",
+        "text": "Is the result 555?",
+        "tool_used": "python_exec",
+        "voice_ok": true
+      },
+      "stored_messages": [
+        {
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "tool_used": null
+        },
+        {
+          "role": "nex",
+          "content": "Is the result 555?",
+          "tool_used": "python_exec"
+        }
+      ],
+      "verification_decision": "confirmed",
+      "communication_decision": "consistent",
+      "communication_reason": "sole_numeric_claim_matches",
+      "extracted_reply_tokens": [
+        "555"
+      ],
+      "output_trace_id": "13af216dcb2c4fd19205d3d51c18256a",
+      "output_event_id": "11cddc2217e8435cbddf44a37ccf222c",
+      "output_metadata": {
+        "voice_ok": true,
+        "assistant_message_id": 2,
+        "assistant_store_status": "committed",
+        "tool_used": {
+          "sha256": "sha256:e7d166cbaa42a857f509b8fdec495bce6a1254fc9da1dee8681d20dd2185d22e",
+          "length": 11,
+          "value_type": "str"
+        },
+        "sha256": "sha256:800ba0280b4f381b55adb09bc3034991023dff1d39b1e431de64f362f10545c6",
+        "length": 18,
+        "output_kind": "chat_reply",
+        "status": "produced"
+      }
+    }
+  ]
+}

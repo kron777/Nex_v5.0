@@ -5,7 +5,7 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
-**Current PR evidence:** INDEX §175 / manual Supplement 98 record composed #509 and subsequent history-consumer work plus completed prior #506 CI. §§171–173 preserve earlier receipts and Fountain telemetry; §174 / Supplement 97 preserve the separate communication-verification probe. Earlier notes remain historical; the current continuation is at the end.
+**Current PR evidence:** INDEX §177 / manual Supplement 100 add the requested independent C assessment; §176 / Supplement 99 record the overlapping A-first completion control and source-model read-aloud extension; §175 / Supplement 98 retain the preceding composed/history results and receipts. §§171–173 preserve earlier receipts and Fountain telemetry; §174 / Supplement 97 preserve the separate communication-verification probe. Earlier notes remain historical; the current continuation is at the end.
 
 ## Read these together
 
@@ -1254,3 +1254,27 @@ Current work owners: ChatGPT Work continues reply-fidelity/history and browser-c
 The docs continuation is integrated onto current #506 head 04940bca41b309cb765a75781e97f2e0e7bfc75c, retaining restored files and the existing §174/Supplement 97. Its completed workflow 46359858414 / job 141652345647 passed 3,079 tests, 7 skipped, 5 xfailed, 86 subtests; actual synthetic checkout aacf7d57ba19458e41f66163c0c9bd8970c2d750 against a5648e35.
 
 Browser-code follow-through is now retained as tests/experiments/chat_ui_order_probe_2026_11_30.cjs plus recorded JSON and research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md. Three schedules passed using verbatim pinned production excerpts in a minimal Node DOM/timer model: correct placeholder/badge association, last-positioned reply selection after reverse completion, and no read-aloud POST while the newest placeholder is empty. It does not execute a browser, Flask, tools, model or audio; transport is mocked, not network-monitored. Python CI does not collect it. Next stronger evidence is a real isolated-browser replay when an executable engine is available; the intended latest-reply contract remains unresolved.
+
+
+## 30 November 2026 — completion-order control and browser boundary / INDEX §176
+
+#509 test head dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd now has five composed cases. Both initial A/B model calls are held after A/B user rows commit; the new case finishes A first while B remains blocked. A keeps the real result 555. B subsequently sees A's reply, retries with the same 555 fixture, rejects the repeated candidate and retains its original sanitizer parent. C's history follows persisted order A question, B question, A 555, B 555; database and trace IDs, not the identical transcript strings, identify the assistant owners. The prior four cases retain their outcomes.
+
+Independent focused verification: 17 passed; standalone baseline: 5 passed. A temporary rejected-B-retry lineage mutation gives 1 failed/4 passed at the new parent assertion with response text unchanged. Test SHA-256 7eb81e79e40a431ad4d78a7b32f0bf4e7c5933af3d9710ac72c63df7e2bfafee; local ebcbbc2337112e80bea1d93f0e82960dde69829c and published dc5a0825 share tree d6faaf8549f2a04f4256bd461c6f0bb4efc6f30b. Workflow [46366306775](https://github.com/kron777/Nex_v5.0/actions/runs/46366306775), job `141672705374`, passed **3,092 tests, 7 skipped, 5 xfailed, 86 subtests** (256.62 seconds). Actual checkout: synthetic merge `4ee8eaf2e3c884b5c48afcc852b92d3c3f308ddc` of `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map passed with zero intentional deselections and unchanged doctrine/P13 warnings.
+
+The previous documentation head 670c42eb passed workflow 46361671758 / job 141657998116 with 3,079 passed, 7 skipped, 5 xfailed, 86 subtests, actual synthetic merge c4320ef34cfacff468d1fb1009f42e4b3453111f against base a5648e35. This closes the predecessor's pending-CI note; it does not cover this new documentation update or imply the standalone Node/Fountain observer modes ran under Python CI.
+
+The cloud browser could not reach the isolated local fixture (ERR_CONNECTION_REFUSED); error-page inspection was then denied by browser URL policy. No alternative browser path was attempted. Native NEX browser behavior and audio remain unverified, with no new fixture artifact. Keep the retained source-model observer's browser_verified=false/full_app_executed=false. The partial-render read-aloud seam is now characterized in the five-case source model; native-browser and acoustic behavior remain unverified.
+
+NEX remains incomplete and Gate 0 pending. Continue authorized Phase 0 evidence work while preserving the actual access and authority limits. ChatGPT Work owns concurrency/history/consumer evidence; Claude retains communication verification/result normalization; Thraine retains Fountain observational telemetry. No runtime, prompt, schema, frozen-specification, defect classification or contract change is selected. See INDEX §176 / manual Supplement 99 and E-08.
+
+
+## 30 November 2026 — independent C assessment / INDEX §177
+
+The founder asked to assess C's update. Independent exact505 reproduction confirms16/16 original tests and 12/12 retained mutations (all 16 tests covered), not the reported 13. C's original checker also reports consistent for a real returned/stored -555 after actual tool output 555 and for a question about 555. Retained helper, route and mutation JSON receipts and research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md preserve this evidence; original C artifacts remain unchanged. The helper-only receipt must not be conflated with the two real-route counterexamples.
+
+C's core distinction, empty-reply assertions and corrected ancestry remain useful; its success label is not a reliable answer-assertion certificate. Correct the broad deterministic-limit/majority-abstention claims, twelve-versus-thirteen inventory, CI exclusion explanation and exact identifier reporting. Earlier 04940bca CI deselected zero and passed 3,079; the local 29 cache failures are separate. C's corrected blob cef44dee613f016ba849ae742d837411971bb6e5 is verified. No motives are inferred.
+
+The standalone Node consumer observer independently passes five schedules, including partial-visible-prefix speech submission and completed-render control. Old three case results are unchanged. Source hashes are pinned; no native browser or acoustic evidence is claimed. See §176/Supp99 continuation for current artifact hashes and source-model limits.
+
+Next C-line research: signed values and non-assertions, strict baseline/child-status checks, then explicit typed numeric normalization. Current docs/test results do not mean NEX is complete. No production fix, policy, frozen-specification change, merge or Gate 0 decision is made. Preserve existing line ownership and current evidence levels.

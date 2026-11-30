@@ -1,0 +1,128 @@
+{
+  "checkout": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "probe_sha256": "29c711eb80732f531130235637a71371b73e9d408b973923d3e40fca5980d8da",
+  "runner_sha256": "4f1a834b94683bd6995b96c040b8803c898f8d1b8b4809610f7db2b8c722c51c",
+  "baseline_tests_passed": 16,
+  "actual_mutations": 12,
+  "mutations_killed": 12,
+  "tests_killed_by_at_least_one_mutation": 16,
+  "kill_rows": [
+    {
+      "mutation": "MK1 naive substring check",
+      "failed_tests": [
+        "control_ambiguous_hedged_reply",
+        "control_both_555_and_554",
+        "control_mentions_555_but_denies_it",
+        "control_voice_failure_fallback_text",
+        "limitation_equivalent_value_in_other_format_is_false_inconsistent",
+        "limitation_number_words_are_not_numeric_claims"
+      ],
+      "count": 6,
+      "summary": "6 ['6 failed, 10 passed, 1 warning in 1.70s']"
+    },
+    {
+      "mutation": "MK2 no negation check",
+      "failed_tests": [
+        "control_mentions_555_but_denies_it"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.72s']"
+    },
+    {
+      "mutation": "MK3 no operand exclusion",
+      "failed_tests": [
+        "positive_with_restated_operands_is_consistent"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.72s']"
+    },
+    {
+      "mutation": "MK4 skip verification guard",
+      "failed_tests": [
+        "control_failed_tool_leaves_nothing_to_verify",
+        "control_missing_verification_event"
+      ],
+      "count": 2,
+      "summary": "2 ['2 failed, 14 passed, 1 warning in 1.61s']"
+    },
+    {
+      "mutation": "MK5 no hedge check",
+      "failed_tests": [
+        "control_ambiguous_hedged_reply"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.70s']"
+    },
+    {
+      "mutation": "MP1 tool returns wrong result",
+      "failed_tests": [
+        "control_ambiguous_hedged_reply",
+        "control_both_555_and_554",
+        "control_empty_model_reply",
+        "control_mentions_555_but_denies_it",
+        "control_voice_failure_fallback_text",
+        "limitation_equivalent_value_in_other_format_is_false_inconsistent",
+        "limitation_number_words_are_not_numeric_claims",
+        "negative_communicated_554_is_inconsistent",
+        "positive_verified_555_communicated_555_is_consistent",
+        "positive_with_restated_operands_is_consistent",
+        "wrong_answer_stub_with_operands_is_inconsistent"
+      ],
+      "count": 11,
+      "summary": "11 ['11 failed, 5 passed, 1 warning in 1.68s']"
+    },
+    {
+      "mutation": "MP2 route alters communicated text",
+      "failed_tests": [
+        "control_both_555_and_554",
+        "control_mentions_555_but_denies_it",
+        "positive_verified_555_communicated_555_is_consistent",
+        "positive_with_restated_operands_is_consistent"
+      ],
+      "count": 4,
+      "summary": "4 ['4 failed, 12 passed, 1 warning in 1.67s']"
+    },
+    {
+      "mutation": "MP3a text-key branch disabled",
+      "failed_tests": [
+        "numeric_claim_values_would_leak_if_stored_as_numbers"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.68s']"
+    },
+    {
+      "mutation": "MP3b plain strings written verbatim",
+      "failed_tests": [
+        "no_raw_sentence_reply_or_result_values_in_trace",
+        "numeric_claim_values_would_leak_if_stored_as_numbers"
+      ],
+      "count": 2,
+      "summary": "2 ['2 failed, 14 passed, 1 warning in 1.65s']"
+    },
+    {
+      "mutation": "MW1 check loses its output parent",
+      "failed_tests": [
+        "event_ancestry_input_execution_verification_output"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.63s']"
+    },
+    {
+      "mutation": "MW2 route detaches sanitized reply from candidate chain",
+      "failed_tests": [
+        "event_ancestry_input_execution_verification_output"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.71s']"
+    },
+    {
+      "mutation": "MP4 empty reply replaced by fallback",
+      "failed_tests": [
+        "control_empty_model_reply"
+      ],
+      "count": 1,
+      "summary": "1 ['1 failed, 15 passed, 1 warning in 1.68s']"
+    }
+  ],
+  "post_mutation_tracked_worktree_clean": true
+}

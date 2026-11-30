@@ -234,3 +234,10 @@ mkdir /tmp/probe && cp research/experiments/exp_reply_communication_probe_2026_1
 python research/experiments/exp_reply_communication_mutations_2026_11_30.py \
     --code /tmp/w505 --probe research/experiments/exp_reply_communication_probe_2026_11_29.py --workdir /tmp/mut   # SURVIVORS: none
 ```
+
+
+## Independent review qualification (30 November 2026)
+
+The original probe and mutation artifacts above remain unchanged. A subsequent founder-requested independent assessment reproduced 16/16 original tests and **12/12 retained mutations**, not 13; the original dictionary and table both contain twelve. It also reproduced two full-route counterexamples using the original probe: real tool 555 followed by returned/stored `The result is -555.` or `Is the result 555?` is labeled `consistent`. The first loses the sign during numeric tokenization; the second shows that token equality does not establish an assertion. These findings qualify the successful-check and universal-abstention claims above. They do not alter the useful execution/communication distinction or create a production verifier.
+
+See `research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md`, INDEX §177 and manual Supplement 100 for exact artifacts, corrected CI interpretation, retained receipts and bounded next work. The existing 16-test research suite and mutation runner remain separate from Python full-suite CI.

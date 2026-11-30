@@ -106,3 +106,32 @@ The subsequent consumer study covers the unchanged `sendChat()` response-placeho
 
 
 A bounded frontend source observer subsequently completed three schedules; see `research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md`. It executes the unchanged selected chat/read-aloud code in a minimal Node DOM/timer model. Its supplied response bodies are not integrated with this Python route fixture. Native-browser verification and audio delivery remain open.
+
+## Follow-through — both requests overlap, then completion order is reversed (30 November 2026)
+
+This supersedes the earlier statement that an A-finishes-before-B scheduling control had not been added. The four-case results and CI receipts above remain historical evidence for their named revisions; they do not validate the new revision retroactively.
+
+**Test revision:** `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd`
+
+**Test file SHA-256:** `7eb81e79e40a431ad4d78a7b32f0bf4e7c5933af3d9710ac72c63df7e2bfafee`
+
+**CI receipt:** Workflow [46366306775](https://github.com/kron777/Nex_v5.0/actions/runs/46366306775), job `141672705374`, passed **3,092 tests, 7 skipped, 5 xfailed, 86 subtests** (256.62 seconds). Actual checkout: synthetic merge `4ee8eaf2e3c884b5c48afcc852b92d3c3f308ddc` of `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map passed with zero intentional deselections and unchanged doctrine/P13 warnings.
+
+The extended module passes **five local cases**. It retains the four earlier cases and adds `a_finishes_before_b`. Every case now starts A and B on separate request threads and holds both initial model calls behind explicit entry/release events. Before either request is released, the test asserts that both user rows are committed and neither assistant row exists. It then releases only the chosen first request, joins that request, asserts its committed answer, and verifies that the second request remains in flight. This changes completion order while preserving overlapping requests and already-assembled initial prompts; it is not a sequential-submission substitute.
+
+| Same-session matching schedule | A's returned/stored answer | Later anti-repeat decision | C's captured history |
+|---|---|---|---|
+| B finishes before A | `RESULT: 554`, with `tool_used="python_exec"` | B finishes before A has an assistant row; A later sees B's `555` and accepts its own `554` retry. | A question, B question, then B's `555` and A's `554`. |
+| A finishes before B | `RESULT: 555`, with `tool_used="python_exec"` | B sees A's committed `555`, requests a retry, receives the fixture's repeated `555` again, and rejects that retry. | A question, B question, then two `You: RESULT: 555` lines. The committed row identities establish A's row before B's row; the identical rendered reply strings do not themselves encode that association. |
+
+The reverse-completion control also asserts that B's initial model prompt did not contain `RESULT: 555`. A's answer therefore reaches B's repeat decision through the later database read, not through B's already-assembled initial model prompt. B's trace marks its retry `selected_as_final=False` and keeps the sanitizer parent on B's original candidate. The original and rejected retry have the same reply text in this fixture, so the event-identity assertion distinguishes candidate selection even when their text hashes are equal.
+
+Independent validation reproduced **five isolated cases** and **17 focused tests** across the concurrency/history modules and existing chat-memory suite. A temporary in-memory mutation assigned B's sanitizer to its rejected retry while leaving the response text and `selected_as_final=False` unchanged. The mutation produced **one failure and four passes**, with only `a_finishes_before_b` failing its original-candidate parent assertion. This directly checks the new lineage distinction; equal response text alone would not detect it. The socket-connect guard recorded zero attempted IPv4/IPv6 connections across the five-case baseline and five mutation executions, and the production/test source hashes were unchanged by the mutation. This is bounded test-process instrumentation, not a system-wide network-isolation claim. These local receipts do not substitute for the new revision's own full CI.
+
+The narrow causal result is that the tested post-model reader can affect whichever overlapping request completes second: changing the completion schedule changes which committed reply is available to that reader. In this fixture, A's retry supplies fresh but inconsistent numeric text and is accepted; B's retry supplies the same repetitive text and is rejected. This does not establish that reversing completion always preserves correctness, that a real model would emit either retry, or that the current ordering is the intended product contract. The different-session, nonmatching-answer and C-memory-disabled controls remain separately asserted.
+
+The real arithmetic tool still runs exactly once and returns `555`. C's response remains fixed to `Acknowledged.`; its captured prompt establishes historical-text transport, not further model adoption or verification. The test continues to check committed message identities, output digests, JSONL records and request-local parent chains. The inspected traces have no cross-request parent edge for the later repeat/history reads. No production source, schema, prompt, flag, retry rule, trace field, approval authority or Gate 0 state changes.
+
+### Native-browser continuation remains blocked
+
+A subsequent cloud-browser attempt to reach a local test URL returned `ERR_CONNECTION_REFUSED`. Inspection of the resulting error page was then denied by the browser policy gate. Browser work stopped at that boundary: no alternate surface, relay, native-browser or CDP workaround was attempted. No native fixture was created or executed. At that access attempt, the retained Node observer still had three schedules and the preceding hashes. The later five-case extension is recorded in the display/read-aloud note; it remains source-model evidence with `browser_verified=false`, not validation of actual browser rendering, read-aloud dispatch or audio delivery. See the corresponding follow-through in `research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md`.

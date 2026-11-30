@@ -1,0 +1,124 @@
+{
+  "artifact": "NEX retained C communication-helper boundary review",
+  "source_baseline_commit": "670c42eb68792099aceefc04ec9b50d2a850394e",
+  "source_sha256": {
+    "research/experiments/exp_reply_communication_probe_2026_11_29.py": "29c711eb80732f531130235637a71371b73e9d408b973923d3e40fca5980d8da",
+    "research/experiments/exp_reply_communication_mutations_2026_11_30.py": "4f1a834b94683bd6995b96c040b8803c898f8d1b8b4809610f7db2b8c722c51c"
+  },
+  "source_pins_verified_before_and_after": true,
+  "python_version": "3.12.14",
+  "pytest_version": "9.2.0",
+  "execution_scope": {
+    "actual_unchanged_helper_called": true,
+    "helper_calls": 5,
+    "full_route_executed": false,
+    "browser_executed": false,
+    "models_called": false,
+    "tools_executed": false,
+    "mutation_runner_executed": false,
+    "production_files_modified": false,
+    "approved_verifier": false,
+    "classification_is_current_helper_behavior_only": true
+  },
+  "fixed_arguments": {
+    "verification_decision": "confirmed",
+    "verified_value": "555",
+    "input_text": "calculate 15 * 37",
+    "original_input_tokenizer_matches": [
+      "15",
+      "37"
+    ]
+  },
+  "numeric_comparison_scope": "Decimal compares manually supplied fixture literals with 555. It does not parse sentence meaning or decide whether a question is an assertion.",
+  "cases": [
+    {
+      "case": "positive_integer",
+      "reply": "The result is 555.",
+      "fixture_sentence_form": "declaration",
+      "original_tokenizer_matches": [
+        "555"
+      ],
+      "observed_decision": "consistent",
+      "observed_reason": "sole_numeric_claim_matches",
+      "fixture_numeric_literal": "555",
+      "decimal_value": "555",
+      "decimal_equals_verified_value": true
+    },
+    {
+      "case": "negative_integer",
+      "reply": "The result is -555.",
+      "fixture_sentence_form": "declaration",
+      "original_tokenizer_matches": [
+        "555"
+      ],
+      "observed_decision": "consistent",
+      "observed_reason": "sole_numeric_claim_matches",
+      "fixture_numeric_literal": "-555",
+      "decimal_value": "-555",
+      "decimal_equals_verified_value": false
+    },
+    {
+      "case": "question",
+      "reply": "Is the result 555?",
+      "fixture_sentence_form": "question",
+      "original_tokenizer_matches": [
+        "555"
+      ],
+      "observed_decision": "consistent",
+      "observed_reason": "sole_numeric_claim_matches",
+      "fixture_numeric_literal": "555",
+      "decimal_value": "555",
+      "decimal_equals_verified_value": true
+    },
+    {
+      "case": "equivalent_decimal",
+      "reply": "The result is 555.0.",
+      "fixture_sentence_form": "declaration",
+      "original_tokenizer_matches": [
+        "555.0"
+      ],
+      "observed_decision": "inconsistent",
+      "observed_reason": "numeric_claim_differs",
+      "fixture_numeric_literal": "555.0",
+      "decimal_value": "555.0",
+      "decimal_equals_verified_value": true
+    },
+    {
+      "case": "equivalent_exponent",
+      "reply": "The result is 5.55e2.",
+      "fixture_sentence_form": "declaration",
+      "original_tokenizer_matches": [
+        "5"
+      ],
+      "observed_decision": "inconsistent",
+      "observed_reason": "numeric_claim_differs",
+      "fixture_numeric_literal": "5.55e2",
+      "decimal_value": "555",
+      "decimal_equals_verified_value": true
+    }
+  ],
+  "mutation_inventory": {
+    "method": "AST inspection of the single literal MUTATIONS dictionary",
+    "retained_dictionary_entries": 12,
+    "mutation_names": [
+      "MK1 naive substring check",
+      "MK2 no negation check",
+      "MK3 no operand exclusion",
+      "MK4 skip verification guard",
+      "MK5 no hedge check",
+      "MP1 tool returns wrong result",
+      "MP2 route alters communicated text",
+      "MP3a text-key branch disabled",
+      "MP3b plain strings written verbatim",
+      "MW1 check loses its output parent",
+      "MW2 route detaches sanitized reply from candidate chain",
+      "MP4 empty reply replaced by fallback"
+    ],
+    "probe_docstring_claim": "13/13 killed",
+    "runner_docstring_claim": "all 13 mutations killed",
+    "runner_docstring_claimed_count": 13,
+    "runner_executed": false,
+    "historical_mutation_runs_reproduced": false
+  },
+  "characterization_assertions_passed": true
+}

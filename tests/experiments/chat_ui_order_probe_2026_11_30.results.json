@@ -362,6 +362,306 @@
       ],
       "transport": "mocked_fetch",
       "network_monitoring": false
+    },
+    {
+      "name": "read_aloud_during_partial_render",
+      "passed": true,
+      "checkpoints": [
+        {
+          "stage": "full response JSON consumed; no clock advance",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            }
+          ],
+          "latest": "",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "nine original stream callbacks; before click",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 5",
+              "meta": null
+            }
+          ],
+          "latest": "RESULT: 5",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "read-aloud handler posted current visible text",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 5",
+              "meta": null
+            }
+          ],
+          "latest": "RESULT: 5",
+          "speech": [
+            "RESULT: 5"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "render complete; no automatic speech replacement",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical] [python_exec]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [
+            "RESULT: 5"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        }
+      ],
+      "supplied_response": {
+        "prompt": "calculate 15 * 37",
+        "body": {
+          "text": "RESULT: 555",
+          "register": "Philosophical",
+          "voice_ok": true,
+          "tool_used": "python_exec"
+        },
+        "at": 0
+      },
+      "consumed_response": {
+        "prompt": "calculate 15 * 37",
+        "body": {
+          "text": "RESULT: 555",
+          "register": "Philosophical",
+          "voice_ok": true,
+          "tool_used": "python_exec"
+        },
+        "at": 0
+      },
+      "stream_callbacks_before_click": 9,
+      "stream_callbacks_after_click": 3,
+      "visible_at_click": {
+        "role": "nex",
+        "text": "RESULT: 5",
+        "meta": null
+      },
+      "after_render_finish": {
+        "role": "nex",
+        "text": "RESULT: 555",
+        "meta": "[Philosophical] [python_exec]"
+      },
+      "speech_payload_at_click": {
+        "text": "RESULT: 5"
+      },
+      "speech_post_count_after_render": 1,
+      "speech_payload_after_render": {
+        "text": "RESULT: 5"
+      },
+      "speech_after_playback_status": [
+        "RESULT: 5"
+      ],
+      "mocked_requests": [
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "calculate 15 * 37"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/speech/say",
+          "method": "POST",
+          "body": {
+            "text": "RESULT: 5"
+          },
+          "at": 126
+        },
+        {
+          "url": "/api/speech/status",
+          "method": "GET",
+          "body": null,
+          "at": 1626
+        }
+      ],
+      "transport": "mocked_fetch",
+      "network_monitoring": false
+    },
+    {
+      "name": "read_aloud_after_completed_render",
+      "passed": true,
+      "checkpoints": [
+        {
+          "stage": "full response JSON consumed; no clock advance",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            }
+          ],
+          "latest": "",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "render complete; before click",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical] [python_exec]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "read-aloud handler posted current visible text",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical] [python_exec]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [
+            "RESULT: 555"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "render complete; no automatic speech replacement",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical] [python_exec]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [
+            "RESULT: 555"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        }
+      ],
+      "supplied_response": {
+        "prompt": "calculate 15 * 37",
+        "body": {
+          "text": "RESULT: 555",
+          "register": "Philosophical",
+          "voice_ok": true,
+          "tool_used": "python_exec"
+        },
+        "at": 0
+      },
+      "consumed_response": {
+        "prompt": "calculate 15 * 37",
+        "body": {
+          "text": "RESULT: 555",
+          "register": "Philosophical",
+          "voice_ok": true,
+          "tool_used": "python_exec"
+        },
+        "at": 0
+      },
+      "stream_callbacks_before_click": 12,
+      "stream_callbacks_after_click": 0,
+      "visible_at_click": {
+        "role": "nex",
+        "text": "RESULT: 555",
+        "meta": "[Philosophical] [python_exec]"
+      },
+      "after_render_finish": {
+        "role": "nex",
+        "text": "RESULT: 555",
+        "meta": "[Philosophical] [python_exec]"
+      },
+      "speech_payload_at_click": {
+        "text": "RESULT: 555"
+      },
+      "speech_post_count_after_render": 1,
+      "speech_payload_after_render": {
+        "text": "RESULT: 555"
+      },
+      "speech_after_playback_status": [
+        "RESULT: 555"
+      ],
+      "mocked_requests": [
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "calculate 15 * 37"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/speech/say",
+          "method": "POST",
+          "body": {
+            "text": "RESULT: 555"
+          },
+          "at": 500
+        },
+        {
+          "url": "/api/speech/status",
+          "method": "GET",
+          "body": null,
+          "at": 2000
+        }
+      ],
+      "transport": "mocked_fetch",
+      "network_monitoring": false
     }
   ],
   "limits": [
