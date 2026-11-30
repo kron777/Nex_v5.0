@@ -1,6 +1,6 @@
 # NEX Phase 0 — Verified Defect and Evidence-Gap Backlog (Mainline)
 
-**Snapshot index:** `main` at `3dc434439de7423db639b22d547bc103353c29c5`  
+**Snapshot index:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Date:** 29 November 2026  
 **Purpose:** Separate confirmed documentation/source discrepancies from unknown host/runtime evidence and incomplete audits. This backlog is not approval to change cognition or policy. The header SHA is the latest repository snapshot for navigation only; each finding retains its own source/test evidence date and must be revalidated before being called current.
 
@@ -360,7 +360,15 @@ The former “no boot invocation” conclusion from main `99ae476` is superseded
 - Corroboration's read/decision/write is serialized in the canonical beliefs Writer transaction. Decay writes are conditional on the snapshot tier, unlocked state and unchanged idle cutoff; decisive contradiction performs its read/decision/write transactionally.
 - PR #270 merged as `d2a5c107019d79276879f3ade6ebefd348686e36`; run `46032636987` passed 2,624 tests, 7 skipped and 45 subtests with baseline OK. Thresholds and promotion/demotion policy are unchanged.
 
+
 **Production-wrapper correction (29 November 2026; PR #496):** the PR #270 raw-Writer atomicity closure does not cover the production `TaggingBeliefWriter` wrapper, which lacks `transaction()`. Three production consumers fail/no-op on that wrapper: corroboration, decisive contradiction and prose-statistics rebuild. PR #496's 12-case test-only characterization, including the real production World Model factory composition, passed exact-head workflow `46289206034` (3,091 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox/baseline green). Forwarding the method alone also exposes tier 8→7 after Harmonizer retirement. **Status:** raw-Writer race closed; production-wrapper contract gap OPEN, no fix authorised, host effect UNKNOWN. See `research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md`.
+
+**G-77 mutation recheck (29 November 2026):**
+- On `b2be201a`, removing the wrapper install from `run.py::main` or `gui/server.py::build_state` left all 12 cases green.
+- PR #496 `821d0be5` adds a static boot-order pin that catches both.
+- `8c026da4` removes #496's own INDEX/backlog hunk; this documentation channel carries G-77.
+- The tier-8 interaction dates from `aa0e4d56` (23 April).
+- The repair remains founder-gated.
 
 ### G-78 — Warrant survival parser did not decode stored promotion-log strings (CLOSED by PR #271)
 
@@ -575,3 +583,54 @@ The existing history tests cover beliefs and uncertainty but not the attention f
 ### Unclassified Phase-40 cadence question — 29 Nov 2026
 
 Metacognition.tick() is called from the chat route; each tick invokes _detect_drift(), and Phase-40 findings are inserted by _write_event() without an evident per-event deduplication/cooldown. PR #489 test-only head ab01cf6efce874159852b08ae400dc2bc93eab57 characterizes unchanged qualifying uncertainty history across two real ticks; workflow 46276903485 is queued. Intended event semantics (per tick, transition-only, or cooldown reminder) remain UNKNOWN. No defect ID assigned; no runtime remediation. Phase 0 / Gate 0 only.
+
+
+### Unclassified ToolCaller selection-precedence question — 29 Nov 2026
+
+**Behaviour (EXP, real `ToolCaller`):** `ToolCaller.should_use_tool()` returns `None` when a math keyword (`evaluate`, `result of`, `math`) matches but no arithmetic expression is extractable. The URL branch is never reached, so `Evaluate this article: <url>` selects no tool.
+
+**Status:** characterization only. The intended precedence contract is UNKNOWN. No change is proposed. See INDEX §140.
+
+
+### Unclassified commitment release semantics — 29 Nov 2026
+
+**Behaviour (EXP, real `scan()`/`reconcile()`):**
+- `_RELEASE` includes bare "I won't" / "I will not".
+- Release matching reuses the topic-overlap rule (≥ `min(2, |topic|)`), implemented separately from `evidence()`.
+- Consequences:
+  - an utterance can create and release its own commitment;
+  - a rhetorical negation releases;
+  - an admin operator's aside that repeats the topic releases operator-owed commitments.
+- Releases count toward the `release_rate()` canary.
+- A discharge verdict does not record its evidencing thought; a release does record its trigger.
+
+**Status:** characterization only. The intended semantics are UNKNOWN and founder-owned. No change is proposed. See INDEX §142.
+
+
+### Unclassified reconciler pass-wide failure on unregistered producers — 29 Nov 2026
+
+**Behaviour (disposable-database experiment, real `reconcile()`):**
+- `expectations.producer` is unconstrained, and `reconcile()` sends unknown producers to `_evidence_owned()`.
+- One such due row makes the entire pass raise: `OperationalError` without the owned table, `TypeError` with it.
+- Legitimate due commitments therefore stay open, and the caller's catch-and-log repeats the failure every tick.
+
+**Status:** latent. No such row is written today. No change is proposed.
+
+### Documentation discrepancy — expectations schema header (29 Nov 2026)
+
+`substrate/init_db.py:684-689` says commitment and goal are rejected on insert, and that `breached`/`released` are unreachable. The trigger rejects only `goal`, and commitments have shipped.
+
+### Evidence gap — tool failure classification (29 Nov 2026)
+
+A failed tool leaves `messages.tool_used = NULL`, the same as no tool, and trace `error_type` is `"str"` for every failure kind. Characterization only.
+
+
+### Evidence gap — causal-trace properties relevant to any operation record (29 Nov 2026)
+
+**Properties (disposable experiment, real `influence_trace.TraceContext`):**
+- `record()` accepts unvalidated `parent_ids`;
+- a second context on the same `trace_id` restarts `sequence`;
+- `_safe_metadata()` digests strings but writes numbers verbatim;
+- a disabled context or rejected sink drops events silently.
+
+**Status:** characterization only. These are not defects for an observability overlay. They matter only if the trace were made an authoritative operation record. No change is proposed.
