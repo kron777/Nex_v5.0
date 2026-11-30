@@ -1170,3 +1170,8 @@ No runtime/prompt/schema/flag/threshold/authority/host/frozen-spec/roadmap/backl
 ### §170 refinement — WorldBridge `injected` flag is intent-shaped
 
 The selector writes the caller-supplied `mark_injected=True` as `injected=1` even when formatting returns an empty selection. FountainGenerator appends the block only when the list is non-empty. An active empty-payload stream can therefore yield injected=1 / selection_count=0 / NULL fountain_event_id while contributing no prompt text. PR #511 now tests both full non-empty Fountain generation and empty-selection logging. Current test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head CI pending. No runtime fix or audit-contract decision.
+
+
+### §170 refinement — WorldBridge missing from prompt-trace ancestry
+
+The Fountain generator records `fountain_voice_prompt_ready`, but parent IDs currently include only prompt-context selection (belief manifest) and workspace selection. No WorldBridge selector event or selected sense-event IDs appear in that chain. The aggregate prompt digest cannot identify the individual WorldBridge contributor. With the WorldBridge log's NULL fire ID, the explicit join `sense_event_id → selection → prompt-ready → fountain_event_id` is missing. Fountain does have prompt trace; this specific input contributor is not linked. Preserve raw-text hashing; do not store raw prompt/page text to fill it. PR #511 does not yet test trace ancestry, only full generation/prompt insertion and log semantics.
