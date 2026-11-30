@@ -1,12 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §185 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Current evidence checkpoint:** §184 completes the actual Flask/canonical-storage two-poll late-arrival experiment; §185 adds an independently qualified v3 runner while preserving C v1/v2 and the 15-entry inventory. §183 retains the concurrent extracted-source model and its narrower execution boundary. §§179–182 preserve typed numeric, operation identity, storage/history and single-poll consumer findings. Earlier sections retain their exact source and tested-merge identities. NEX remains incomplete; Gate 0 pending.
+**Record extends through:** §187 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current evidence checkpoint:** §187 completes the actual newest-50 query-window experiment, with a precise LIMIT-51 falsifier, restored same-database control and independent reproduction. §186 preserves the separate initialization-window source model; a new independent replay agrees except for runtime-version fields. §184 covers actual two-poll late arrival and §185 the additive v3 instrument. The distinct overlap study is active, not yet completed here. Earlier source and tested-merge identities remain explicit. NEX remains incomplete; Gate 0 pending.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
-**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–173 retain earlier CI/Fountain checkpoints; §§174–178 preserve C experiments, their independent review and accepted corrections; §§179–182 cover typed numeric checking, operation ownership, assistant storage/history and the single-poll consumer; §183 is the narrower extracted-source late-arrival model; §184 is the actual Flask/canonical-storage two-poll control; §185 qualifies the separately versioned v3 runner. See manual Supplements 94–108, backlog E-08 and the latest PHASE0_HANDOFF checkpoint.
+**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–173 retain earlier CI/Fountain checkpoints; §§174–178 preserve C experiments, their independent review and corrections; §§179–182 cover typed numeric checking, operation identity, storage/history and the single-poll consumer; §§183–184 distinguish extracted versus actual late-arrival experiments; §185 qualifies the v3 runner; §186 covers the initialization-window model; §187 characterizes the actual newest-50 boundary. See manual Supplements 94–110, backlog E-08 and the latest PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -4531,3 +4531,30 @@ Two cases/four callbacks per execution, repeated twice with byte-identical JSON.
 Script SHA-256 f53c52826a796587611d737514802e9765312dff74ef3899c31643023591ac6e; complete receipt 1fcb159a386a9a1796cfef39c125509ff972b042a27a908475ebb46c03f9d403, under research/experiments/chat_initial_window_2026_11_30/. Node v22.16.0 / SQLite 3.49.1. Retained prior excerpt blobs match local bytes. Local reproduction only, not independent or CI.
 
 Publication-parent CI independently rechecked: d3c73dace31458dce344607a77264fed2b2573e7, workflow 46390048677/job 141749945422, completed actual synthetic checkout 44105b9d46d2a567cf5ca794b17b68b9288a3ae8 into a5648e35ba71a949259a50a898845f66ec834431; 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 198.49s, mind map 30/0/12/2. This is parent CI, not collection/execution of the standalone source model. See Supplement 109. Actual application initial-window characterization remains open; Work-owned newest-50 separate. No change to frozen authority, runtime or Gate 0.
+
+
+## §187 — Stored internal row versus the global newest-50 query window (30 November 2026)
+
+The separate cap task is complete in `research/NEX_CHAT_RECENT_QUERY_WINDOW_2026-11-30.md`, with Python/Node scripts, full JSON and independent output-refusal evidence under `research/experiments/exp_chat_recent_limit50*`. All rows are committed before poll one, all timestamps are distinct, and fixed browser-model time T+60 initializes the unchanged cursor at T. One internal row at T+1 is paired with 49 or 50 newer ordinary rows. This separates query capacity from late arrival, tied ordering and initialization cutoffs.
+
+| Observation | Real GET rows, polls 1 / 2 | Cumulative appends | New appends | Final cursor |
+|---|---:|---:|---:|---:|
+| Original LIMIT 50, 49 ordinary rows | 50 / 0 | 1 / 1 | 1 / 0 | T+50 |
+| Original LIMIT 50, 50 ordinary rows | 50 / 0 | 0 / 0 | 0 / 0 | T+51 |
+| Temporary LIMIT 51, 49 ordinary rows | 50 / 0 | 1 / 1 | 1 / 0 | T+50 |
+| Temporary LIMIT 51, 50 ordinary rows | 51 / 0 | 1 / 1 | 1 / 0 | T+51 |
+| Restored LIMIT 50, same overflow DB/Reader | 50 / 0 | 0 / 0 | 0 / 0 | T+51 |
+
+Five observations use four seeded canonical database fixtures and ten actual Flask GETs, with zero POST/model/tool calls. Each observation has one persistent source VM across two callbacks. Source-generated URLs, actual body bytes/hashes, callback/JSON completion, exact row properties and retained database rows are checked. The restored observation reuses the falsifier overflow DB/Reader with a fresh VM. All rows remain stored after both polls; no permanent-loss or universal-unavailability claim follows.
+
+An in-memory wrapper changes only the exact recent SQL from LIMIT 50 to LIMIT 51, intercepting exactly two intended queries per mutant and delegating other reads unchanged. Every observation, final snapshot, restoration and state cleanup completes before assessing the original-limit expectation. Four assessments pass; only the overflow falsifier raises the dedicated actual AssertionError for internal-ID inclusion and cumulative appends. Setup, transport, cleanup or other validation exceptions cannot count. The overall characterization exits 0. The cap change is a discriminator, not a selected repair.
+
+Author/root/independent complete JSON is byte-identical: `4d76857c533f7cb31be0344fad794eb41f7d1c6e47699346f312dca6447600c5`. Python SHA-256 `ffcb685553ae763a4ef5ba4619ae9f34c1368439497242a4836204c43d0a8323`; companion Node retains predecessor bytes `e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4`. Three independent CLI refusal controls preserve runtime/existing/symlink destinations before evidence creation; guard receipt `f592e863530f2cc196fd0e1013cb598dd122e39007d75f0af9fc378c474c9e98`. Source/instrument hashes, clean runtimes and successful state closure are verified. The post-seed write schedule is explicitly a source statement, not a measured Writer-call counter.
+
+Source-path review separates direct sendChat placeholder updates, ordinary-session model history and internal polling. Diagnostic/memory/metric readers can still read stored internal content; no alternate automatic chat-log recovery path or approved complete-delivery/recovery/pagination/exactly-once contract was located in the inspected evidence. Actual host state and external consumers remain unknown. Node element properties are not native-browser/full-app/real-timer evidence.
+
+The concurrent §186/458dac99 initialization model remains unchanged. Root independently replayed it on Node v24.22.3/SQLite 3.54.1, agreeing on every source/model/case value; only Node/SQLite version fields differ from its original v22.16.0/3.49.1 receipt. Separate new receipt: research/experiments/chat_initial_window_2026_11_30/independent_root.results.json, SHA-256 `e61589f3540411169f60e4eb7d205514162882bcef59a54a7e170cd2a4731ec7`. This does not turn its extracted model into actual Flask execution.
+
+Publication parent `458dac99a669645bd4845a1299d078b1b4ba1e85` passed workflow 46396739108 / job 141772560217: actual tested merge `3804dee1899616d5fccf89cb8e39d0d6659a2c0d` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`; 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 204.40 seconds; zero intentional deselections. Sandbox/baseline/mind-map pass, map 30/0/12/2 and retained doctrine/P13 warnings. This is parent CI; standalone execution and the new publication's CI remain separate.
+
+Next active task: serialized versus overlapping recent-message callbacks, one internal row, actual source-generated requests and controlled response release order. It is assigned and in progress, not measured by this cap fixture. Preserve active ownership and refresh the remote before work/publication. See Supplement 110. NEX remains incomplete; no runtime, delivery policy, frozen authority, merge or Gate 0 change.

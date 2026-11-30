@@ -706,3 +706,10 @@ A separate runner now rejects skipped/incomplete baselines and classifies actual
 ### Initialization-sensitive recent-message eligibility (30 Nov 2026; INDEX §186)
 
 research/NEX_CHAT_INITIAL_WINDOW_SOURCE_MODEL_2026-11-30.md: virtual-clock unchanged-JS/extracted-SQL model, two locally repeated cases; five stored rows, no initial request before registered interval dispatch, initial cutoff T versus T+15 produces 3 versus 2 first appends and zero new second appends. Actual application initial-window behavior and native browser remain unverified; no new defect classification, complete-delivery contract or remedy selected. Newest-50 actual fixture remains Work-owned and separate. Gate 0 pending.
+
+
+### Actual newest-50 query window (30 Nov 2026; INDEX §187)
+
+A committed internal T+1 row is included with 49 newer ordinary rows and omitted with 50, despite remaining Reader-visible. Five observations/four canonical DB fixtures/ten actual GETs exercise the two baselines, exact-query LIMIT-51 falsifier and restored same-DB overflow. The first response advances the source cursor; all second responses are empty. Fit and falsifier-overflow cumulative appends are 1/1; baseline/restored overflow are 0/0. Independent/root full receipts match byte-for-byte, with actual URLs/body hashes, completed callbacks, cleanup/restoration and output-destination guards.
+
+See research/NEX_CHAT_RECENT_QUERY_WINDOW_2026-11-30.md and Supplement 110. This closes a bounded characterization; it does not declare permanent loss, complete-delivery policy, required repair, native-browser evidence or a new production defect number. Other diagnostic/memory readers can inspect the stored rows, but no alternate automatic chat-log replay was located. The separate initialization model remains preserved, with an independent semantic replay; actual application initial-window verification remains distinct. The next assigned overlap experiment is in progress. Gate 0 unchanged.

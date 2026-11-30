@@ -1,0 +1,90 @@
+{
+  "artifact": "Independent newest-50 output-destination refusal controls",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "python_instrument_sha256": "ffcb685553ae763a4ef5ba4619ae9f34c1368439497242a4836204c43d0a8323",
+  "node_instrument_sha256": "e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4",
+  "controls_passed": 3,
+  "controls": [
+    {
+      "control": "runtime_contained",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/limit50-independent-output-guards/runtime_contained_must_not_be_created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-review505/limit50_review_output_must_not_exist.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py\", line 599, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py\", line 493, in main\n    raise RuntimeError(\"Receipt output must be outside the runtime checkout\")\nRuntimeError: Receipt output must be outside the runtime checkout\n",
+      "expected_refusal": "Receipt output must be outside the runtime checkout",
+      "evidence_workdir_created": false,
+      "runtime_destination_created": false,
+      "existing_sentinel_bytes_preserved": true,
+      "dangling_symlink_and_missing_target_preserved": true,
+      "runtime_clean_after": true
+    },
+    {
+      "control": "existing_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/limit50-independent-output-guards/existing_output_must_not_be_created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/limit50-independent-output-guards/existing_output.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py\", line 599, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py\", line 495, in main\n    raise RuntimeError(\"Receipt output must be a new path, not an existing file or symlink\")\nRuntimeError: Receipt output must be a new path, not an existing file or symlink\n",
+      "expected_refusal": "Receipt output must be a new path, not an existing file or symlink",
+      "evidence_workdir_created": false,
+      "runtime_destination_created": false,
+      "existing_sentinel_bytes_preserved": true,
+      "dangling_symlink_and_missing_target_preserved": true,
+      "runtime_clean_after": true
+    },
+    {
+      "control": "dangling_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/limit50-independent-output-guards/dangling_symlink_must_not_be_created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/limit50-independent-output-guards/dangling_output.json"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py\", line 599, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/limit50-evidence/exp_chat_recent_limit50_2026_11_30.py\", line 495, in main\n    raise RuntimeError(\"Receipt output must be a new path, not an existing file or symlink\")\nRuntimeError: Receipt output must be a new path, not an existing file or symlink\n",
+      "expected_refusal": "Receipt output must be a new path, not an existing file or symlink",
+      "evidence_workdir_created": false,
+      "runtime_destination_created": false,
+      "existing_sentinel_bytes_preserved": true,
+      "dangling_symlink_and_missing_target_preserved": true,
+      "runtime_clean_after": true
+    }
+  ],
+  "instrument_sha256_before": {
+    "exp_chat_recent_limit50_2026_11_30.py": "ffcb685553ae763a4ef5ba4619ae9f34c1368439497242a4836204c43d0a8323",
+    "exp_chat_recent_limit50_source_2026_11_30.cjs": "e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4"
+  },
+  "instrument_sha256_after": {
+    "exp_chat_recent_limit50_2026_11_30.py": "ffcb685553ae763a4ef5ba4619ae9f34c1368439497242a4836204c43d0a8323",
+    "exp_chat_recent_limit50_source_2026_11_30.cjs": "e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4"
+  },
+  "main_fixture_receipt_preserved_sha256": "4d76857c533f7cb31be0344fad794eb41f7d1c6e47699346f312dca6447600c5",
+  "existing_sentinel_sha256": "1c0b1999e4f0c70896d62ec004b62a8c824ff28dfe6bc1fb2aea0ef1ec72055d",
+  "runtime_clean_before_and_after": true,
+  "scope": "Three CLI refusals before fixture evidence-directory creation; no previous artifacts modified."
+}
