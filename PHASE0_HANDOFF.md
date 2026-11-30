@@ -5,7 +5,7 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
-**Current PR evidence:** INDEX §198 / Supplement 121 completes actual G-51 selection with three reproduced A/A/B ticks and a real touch control. §197 and all earlier evidence remain preserved. One original problem opening into parallel ProblemMemory/SelfNarrative chat consumers is assigned next; the G-59 extracted addendum is retained and the G-80 pending-overwrite audit is separately owned. Read final continuations for exact receipts and scope. Parallel G-59 extracted state/cooldown evidence is recorded in the separate addendum; actual application verification remains open.
+**Current PR evidence:** INDEX §198 / Supplement 121 completes actual G-51 selection with three reproduced A/A/B ticks and a real touch control. §197 and all earlier evidence remain preserved. One original problem opening into parallel ProblemMemory/SelfNarrative chat consumers is assigned next; the G-59 extracted addendum is retained and the G-80 pending-overwrite audit is separately owned. Read final continuations for exact receipts and scope. Parallel G-59 extracted state/cooldown evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-80 extracted pending-consumer evidence is also recorded; actual application verification remains open.
 
 ## Read these together
 
@@ -1483,3 +1483,8 @@ Next active work is original ProblemMemory.open → parallel original ProblemMem
 
 
 Next assigned source protocol: research/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md and five receipts under research/receipts are saved. Source/duplication review is complete; the actual three-request joined-producer study is assigned and in progress, with complete narrative sentence counts 1/0/1 still a prediction. The parallel ProblemMemory block must remain observed in all three requests, with actual ordinary retrieval writes retained. Earlier #449/#450/#452/#493/#497 evidence is credited. No separate publication number is reserved by this protocol.
+
+
+### Parallel G-80 extracted reanimation pending-consumer characterization (30 November 2026)
+
+See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and [complete archive](research/experiments/reanimation_pending_source_consumer_2026_11_30.tar.gz). Five sequential cases, twice executed with byte-identical full receipts: healthy wake A → [1], []; exact post-pop lookup fault/restoration and later wake B → [], [], [2]; non-cadence → [], [1]; two wakes before consumption → [2], []; serialized wake/consume → [1], [2]. All synthetic original beliefs remain; A/B marks persist in the two-wake/failure cases. Full unchanged reanimate module and exact Fountain consumer excerpt execute real source SQL against synthetic in-memory SQLite schema/adapters and module-local virtual clock. Not actual canonical runtime, scheduler ordering, full generator, model or live host evidence. G-80 delivery contract and actual fixture remain open; no repair selected. Previous publication 6b4975ff CI 46447530182/job141948836544: merge ad9829c690427c030855247b8bd4ac0bd82c24a1, 3079 passed/7 skipped/5 xfailed/86 subtests, 256.56s, zero intentional deselections, baseline/map pass. Numbered Work sections and all previous evidence preserved.
