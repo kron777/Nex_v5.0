@@ -302,7 +302,7 @@ class TestFountainGenerator(unittest.TestCase):
             "title": "A new world event",
             "summary": "A substantive report about a fresh scientific observation.",
         })
-        self.writers["sense"].write(
+        sense_event_id = self.writers["sense"].write(
             "INSERT INTO sense_events (stream, payload, provenance, timestamp) "
             "VALUES (?, ?, ?, ?)",
             ("news.test", payload, "test://world-bridge-prompt", now - 5),
@@ -360,7 +360,7 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertEqual(fire["thought"], result)
 
         logged = self.readers["beliefs"].read_one(
-            "SELECT fountain_event_id, injected, selection_count, notes "
+            "SELECT fountain_event_id, selected_events_json, injected, selection_count, notes "
             "FROM world_bridge_log ORDER BY id DESC LIMIT 1"
         )
         # The selector wrote injected=1, but the generator call did not supply
@@ -368,6 +368,14 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIsNone(logged["fountain_event_id"])
         self.assertEqual(logged["injected"], 1)
         self.assertEqual(logged["selection_count"], 1)
+        logged_selections = json.loads(logged["selected_events_json"])
+        self.assertEqual(len(logged_selections), 1)
+        self.assertEqual(logged_selections[0]["stream"], "news.test")
+        # _pick_events reads the source row ID, but _format_selections drops it
+        # before writing the selected_events_json audit record.
+        self.assertNotIn("id", logged_selections[0])
+        self.assertNotIn("sense_event_id", logged_selections[0])
+        self.assertNotIn(str(sense_event_id), logged["selected_events_json"])
 
 
     def test_world_bridge_marks_empty_formatted_selection_as_injected(self):
