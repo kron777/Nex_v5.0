@@ -3971,6 +3971,8 @@ No defect classification, production fix, schema change or Gate 0 advancement.
 
 The chat-history reader is not the only request-local consumer affected by concurrent inserts. gui/server.py calls affect_carry.stance_for() without passing the current user-message row ID. Under the optional OpenBeat path, theory_x/stage_affect/affect_carry.py::_openbeat_prev_message() selects the two newest same-session user rows and returns the second newest, relying on the newest being the current request.
 
+OpenBeat's rule calls the target a still-unanswered previous message, but the helper queries only user rows and does not check for an intervening NEX reply row. It therefore identifies the previous user message, not necessarily a message with no recorded answer. Whether "unanswered" means no reply row exists or that the emotional content was not acknowledged is unknown and needs an explicit semantic decision before any change.
+
 Controlled interleaving: P is the previous user message; request A is inserted; later request B is inserted before A reaches the OpenBeat reader. The latest two user rows are B,A, so A's delayed lookup returns A itself as its previous message, not P. The resulting OpenBeat prompt can therefore point the model back to the current request as though it were the still-unanswered previous one.
 
 PR #509 adds a direct stance_for() characterization at head 09e9462f3d220ebc20a48a0e1d61f28fc057ab77; exact-head workflow 46326243008 is in progress. This is not yet a green test result, HTTP route reproduction or live-host observation.
