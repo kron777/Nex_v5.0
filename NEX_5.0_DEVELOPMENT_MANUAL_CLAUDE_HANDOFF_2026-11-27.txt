@@ -4139,3 +4139,8 @@ The selector reads `sense_events.id` in `_pick_events()`, but `_format_selection
 #### §170 trace-test refinement — aggregate prompt trace vs WorldBridge writer
 
 Draft PR #511 now enables the trace overlay during the full-generation test. It confirms `fountain_voice_prompt_ready` records prompt digest/length and no raw selected event title, while the separate beliefs `world_bridge_log` write has no `sqlite_writer_delta` event in that trace. Thus this is not “Fountain has no trace”; it is “the WorldBridge selection/log is not linked into the existing prompt/output trace”. Current PR #511 head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending.
+
+
+### §170 evidence wording correction
+
+This supersedes the earlier sentence saying PR #511 does not test InfluenceRecord ancestry. The current test now enables the trace overlay during full Fountain generation, captures the TraceContext, verifies prompt-ready digest/length and raw-text absence, and verifies no writer-delta event exists for the separate WorldBridge log write. It characterizes that missing link; it does not claim every trace parent is absent or change trace/runtime behavior. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
