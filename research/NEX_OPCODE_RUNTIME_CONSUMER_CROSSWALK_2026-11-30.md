@@ -121,3 +121,14 @@ This is a specific instrumentation join gap:
 The current source has the first two records and the aggregate prompt digest, but not an explicit trace edge or populated WorldBridge fire ID joining them. It is not accurate to say Fountain has no prompt trace; the trace exists but omits this input contributor. No raw prompt/sense text should be added to InfluenceRecord as a shortcut; preserve hashing and use identifiers/digests under an explicit privacy-reviewed trace contract.
 
 Draft PR #511 remains test-only. The full-generation and empty-payload characterization is on test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head workflow 46331798773 is in progress. It does not yet test InfluenceRecord ancestry.
+
+
+## §170 refinement — the selected source-event ID is also discarded
+
+The raw sense query in `_pick_events()` reads `sense_events.id`, but `_format_selections()` constructs a new object with only `stream`, `formatted_text` and `timestamp`. `_log_selection()` persists this formatted list as `selected_events_json`, so the source row ID is no longer present in the audit record. The full-generation test in draft PR #511 now captures the seeded `sense_events.id` and asserts that it is absent from the logged JSON.
+
+The WorldBridge record therefore cannot directly express either endpoint of the proposed lineage:
+- source sense ID is dropped before `selected_events_json` persistence;
+- the live generator call passes no `fountain_event_id`, leaving the output-fire endpoint NULL.
+
+Together with the missing InfluenceRecord parent event, this is a three-part source→selection→prompt→fire join gap. PR #511 remains test-only at current head `caf1d1ae7edb201600960a43e45389bee4bcb4f5`; exact-head workflow must be checked before claiming verification.
