@@ -1,0 +1,199 @@
+{
+  "status": "PASS complete receipts, source-validated clocks/aliases and eighteen canonical retained-store copies",
+  "source_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "instrument_sha256": "5f261fe8dee63e601b784c91fed5f474c0443db6443fa2eedf713f94063dba61",
+  "raw_results": {
+    "author": {
+      "path": "/workspace/scratch/25c5ad78cfdc/g73-author/result.json",
+      "bytes": 6217839,
+      "sha256": "3047c7f332a54f70c1c7ea8e85184a219021c7662d8a55a6a6949bace2b23b7d"
+    },
+    "independent": {
+      "path": "/workspace/scratch/25c5ad78cfdc/g73-review/independent.results.json",
+      "bytes": 6217869,
+      "sha256": "7c8aa8e6822b805018bddf3afee35bd977d0665cf13b11fe5eb2f539f2a7c816"
+    },
+    "root": {
+      "path": "/workspace/scratch/25c5ad78cfdc/g73-root/result.json",
+      "bytes": 6207981,
+      "sha256": "4dfdf1ed2bb65da5bbbbff49ac8fe6ce9cfcb401a16d8eae3d9251c954615c19"
+    }
+  },
+  "pairwise_comparisons": [
+    {
+      "pair": [
+        "author",
+        "independent"
+      ],
+      "raw_difference_entries": 7938,
+      "after_literal_root_remapping_differing_leaves": 2987,
+      "all_differences_classified": true,
+      "unexplained_differences": 0,
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      }
+    },
+    {
+      "pair": [
+        "author",
+        "root"
+      ],
+      "raw_difference_entries": 7938,
+      "after_literal_root_remapping_differing_leaves": 2987,
+      "all_differences_classified": true,
+      "unexplained_differences": 0,
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      }
+    },
+    {
+      "pair": [
+        "root",
+        "independent"
+      ],
+      "raw_difference_entries": 7938,
+      "after_literal_root_remapping_differing_leaves": 2987,
+      "all_differences_classified": true,
+      "unexplained_differences": 0,
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      }
+    }
+  ],
+  "canonical_reviews": {
+    "author": {
+      "receipt_sha256": "d4b8e75963efcc7924d06f6773d2f4c6119a8d13d327de1d47b0caf383c5fd9c",
+      "tables": {
+        "beliefs": 38,
+        "sense": 2,
+        "dynamic": 34,
+        "intel": 4,
+        "conversations": 33,
+        "probes": 4
+      },
+      "sidecar_difference_entries": 0,
+      "all_source_evidence_bytes_still_match": true,
+      "main_database_bytes_unchanged": true
+    },
+    "independent": {
+      "receipt_sha256": "e8f28076ca44cfe64d931179437b091941027d6c7820eb916b95357eea3b792e",
+      "tables": {
+        "beliefs": 38,
+        "sense": 2,
+        "dynamic": 34,
+        "intel": 4,
+        "conversations": 33,
+        "probes": 4
+      },
+      "sidecar_difference_entries": 0,
+      "all_source_evidence_bytes_still_match": true,
+      "main_database_bytes_unchanged": true
+    },
+    "root": {
+      "receipt_sha256": "557de3fb355684767a4490917afd7c6a2974c5d5bbac067f6d44010a0680a016",
+      "tables": {
+        "beliefs": 38,
+        "sense": 2,
+        "dynamic": 34,
+        "intel": 4,
+        "conversations": 33,
+        "probes": 4
+      },
+      "sidecar_difference_entries": 0,
+      "all_source_evidence_bytes_still_match": true,
+      "main_database_bytes_unchanged": true
+    }
+  },
+  "first_checker_correction": {
+    "source": "/workspace/scratch/25c5ad78cfdc/g73-review/review_complete_g73.py",
+    "sha256": "54ceabf79338789e42e5120e5057f65993ab38f8f40492fec820c50b1c0fceee",
+    "retained_failure": "first-comparison-checker-failure.json",
+    "reason": "Original SQLite undo_log_meta initialization clock was missing from the Python-clock alias inventory.",
+    "resolution": "Exact original SQL, successful API/trace and singleton row/source-clock interval checked; every recorded alias retained and validated.",
+    "not_a_runtime_failure": true,
+    "canonical_readbacks_not_repeated": true
+  },
+  "semantic_projection": {
+    "cohort": {
+      "target_A": 77,
+      "locked_L": 1,
+      "support_C": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86
+      ]
+    },
+    "scans": [
+      1,
+      1,
+      0
+    ],
+    "picked": [
+      [
+        77
+      ],
+      [
+        77
+      ],
+      [
+        77
+      ]
+    ],
+    "target_use_counts": [
+      0,
+      1,
+      1
+    ],
+    "target_corroboration_counts": [
+      0,
+      0,
+      1
+    ],
+    "public_corroboration_returns": {
+      "target": false,
+      "locked": false
+    },
+    "transactions_committed": 2,
+    "target_updates": 1,
+    "locked_updates": 0,
+    "known_G77_raw_owner_boundary": true,
+    "store_table_counts": {
+      "beliefs": 38,
+      "sense": 2,
+      "dynamic": 34,
+      "intel": 4,
+      "conversations": 33,
+      "probes": 4
+    },
+    "all_original_seeds_retained": true,
+    "all_support_rows_unchanged": true,
+    "all_12_writer_threads_closed": true,
+    "runtime_entries_unchanged": 1101,
+    "named_outside_paths_unchanged": 15
+  },
+  "semantic_projection_sha256": "a5c93f0164beac9145d383c601f874d5a7b1a759a00da26bf0ba7f066486ad29",
+  "semantic_projection_scope": "Explicit measured relation only; no complete raw equality or full normalized digest claimed.",
+  "full_comparison_scope": "Every raw difference preserved. After only literal runtime/evidence root remapping, every remaining differing leaf classified through a validated original clock role, derived formula/alias, exact SQL-bound clock token, own Git pointer or retained database bytes. No other differences accepted.",
+  "limits": [
+    "Direct raw-owner component boundary; known G77 normal wrapper contract remains open.",
+    "No scheduler, wake, retrieval, model, native browser, host, selected policy or repair.",
+    "Original full receipts remain unequal; classification does not suppress raw values.",
+    "Canonical audits read copies so original evidence files and sidecars remain untouched.",
+    "Root-owned output refusals are reviewed separately; no additional experiment or refusal executions here."
+  ]
+}

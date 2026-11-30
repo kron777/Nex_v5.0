@@ -1,0 +1,109 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "author",
+        "independent"
+      ],
+      "files": {
+        "raw": {
+          "path": "independent/author-independent.raw-differences.json",
+          "entries": 7938,
+          "bytes": 1797781,
+          "sha256": "9c89e2dbdd32dfa8a0fa21c40d7848ec33d42be2b75a152e0b8159b2f38e607b"
+        },
+        "root_remapped": {
+          "path": "independent/author-independent.root-remapped-differences.json",
+          "entries": 2987,
+          "bytes": 729848,
+          "sha256": "ab90d22e01b251f4e7bde8de7009d066d89fb8a064e7d813433d234e05766ac7"
+        },
+        "classified": {
+          "path": "independent/author-independent.classified-differences.v2.json",
+          "entries": 2987,
+          "bytes": 5030208,
+          "sha256": "dba55c5f7f962fd5544d4a8c77019489385d66b64c54f59884ca0623ca38c3d8"
+        }
+      },
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      },
+      "unexplained": 0
+    },
+    {
+      "pair": [
+        "author",
+        "root"
+      ],
+      "files": {
+        "raw": {
+          "path": "independent/author-root.raw-differences.json",
+          "entries": 7938,
+          "bytes": 1787893,
+          "sha256": "c5ecfea596f6f2139d731f45fe2dbd27d89229e147e904106ef20ab9562d7191"
+        },
+        "root_remapped": {
+          "path": "independent/author-root.root-remapped-differences.json",
+          "entries": 2987,
+          "bytes": 729842,
+          "sha256": "d8d0840a3860d71e552c4048851880d15f09247c2e94ded0906274e80bdf4cad"
+        },
+        "classified": {
+          "path": "independent/author-root.classified-differences.v2.json",
+          "entries": 2987,
+          "bytes": 5030203,
+          "sha256": "f16aca02a8e2eff03b816d31020c71310d1a36239a0052df97869da046ad3ff1"
+        }
+      },
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      },
+      "unexplained": 0
+    },
+    {
+      "pair": [
+        "root",
+        "independent"
+      ],
+      "files": {
+        "raw": {
+          "path": "independent/root-independent.raw-differences.json",
+          "entries": 7938,
+          "bytes": 1787923,
+          "sha256": "9567209a1726dbdd8bd45fad7c15d16a38459ec0f016c4ad15759c8dd7f588c8"
+        },
+        "root_remapped": {
+          "path": "independent/root-independent.root-remapped-differences.json",
+          "entries": 2987,
+          "bytes": 729872,
+          "sha256": "8dfcbb964b09ed9a374701eaa8ce8f451ee1d11e74fc226389dbd080bfb10d8b"
+        },
+        "classified": {
+          "path": "independent/root-independent.classified-differences.v2.json",
+          "entries": 2987,
+          "bytes": 5030232,
+          "sha256": "9f2badc6bf8347cf0462f32a44f22c3822b8215443c90ffc6061fdecf23735af"
+        }
+      },
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      },
+      "unexplained": 0
+    }
+  ],
+  "all_three_complete_raw_receipts_included": true,
+  "all_six_original_databases_and_sidecars_per_run_included": true,
+  "complete_audit_history_included": true,
+  "first_checker_failure_and_both_checker_sources_included": true,
+  "no_full_receipt_byte_equality_claim": true,
+  "semantic_projection_is_explicitly_narrower_than_full_receipts": true
+}

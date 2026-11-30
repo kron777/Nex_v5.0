@@ -1,0 +1,12 @@
+{
+  "status": "APPROVED for additive implementation preparation only",
+  "runtime": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_checkpoint": "6165b8a362db868db69c697ac9e925ffbbbeba47",
+  "protocol_sha256": "b52bc8deecd4a205b493ce7c8ef39b7cdc39b0d33889ec65cee86e4854efbf7e",
+  "peer_review_sha256": "c273d34c68a0fb9ee0ef32d9b3288c0630be8ffdf5ed6cb03104716ab2e0050d",
+  "root_source_read": ["theory_x/stage_warrant/recorder.py original use_cycle, write_batch, cursor and ensure paths", "theory_x/stage_warrant/warrant.py complete compute_all, original combination, persist and WarrantPass distinction", "Complete revised protocol and peer source review"],
+  "bounded_sequence": "Two original Recorder.use_cycle calls and three original compute_all calls on one canonical state, before and after exact fixture raw retrieval removal/restoration while actual Recorder summaries remain intact.",
+  "controls": ["Two distinct declared historical input days", "One higher-ID real locked Tier-1 identity_block row remains stored but excluded", "NULL-anchor fixture event FK parents remain", "Unchanged second use_cycle", "Exact raw restoration and independently checked original per-call formulas"],
+  "required_before_execution": "Freeze additive instrument and obtain root and peer source review; preserve all source/clock/SQL/row/cleanup receipts and original inherited configuration.",
+  "limits": ["No new runtime result claimed by this approval", "No survival_cycle, persist, WarrantPass, validator, background loop, model or host execution", "No selected retention, reconciliation, eligibility, lifecycle or repair policy", "No production, schema-file, activation flag, frozen authority, merge or Gate 0 change"]
+}

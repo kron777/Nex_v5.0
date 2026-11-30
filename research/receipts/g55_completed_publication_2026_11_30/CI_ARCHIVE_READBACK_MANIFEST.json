@@ -1,0 +1,44 @@
+{
+  "archive": "g55-exact-publication-completed-ci-20261130.tar.xz",
+  "bytes": 56236,
+  "sha256": "0bf54615d3ad673d1872e31f7362f8b7de2d0e5b938f93e78b08f130a251fb57",
+  "all_members_read_and_original_inputs_unchanged": true,
+  "members": {
+    "completed-ci/CI_EVIDENCE_MANIFEST.json": {
+      "bytes": 1818,
+      "sha256": "e2dd1318ab0e0f8751f79d1013a38aac281c14c8fb61c350544e8e1d6752bf32"
+    },
+    "completed-ci/phase0_6165b8a_completed_ci_2026_11_30.json": {
+      "bytes": 6534,
+      "sha256": "99961017a466a5f9b1487883b9d9b2543c611f8908e05b1ec8e0a90e717662d5"
+    },
+    "completed-ci/pr506-initial.raw.json": {
+      "bytes": 81164,
+      "sha256": "c63c61691b9b69952e20fbc0c832794d77273ea086fb17503d01bb547bef5b35"
+    },
+    "completed-ci/pytest-job-142127833585.decoded-utf8.log": {
+      "bytes": 165608,
+      "sha256": "ca9235a8fce503e9135bdcd225ee8e37bd0d9ac97ab905a8e0cd17e4d89a7ee0"
+    },
+    "completed-ci/verify_completed_ci.py": {
+      "bytes": 5582,
+      "sha256": "9de7017daf6458bfc0cb2d13198444843a2827cf6e2e2d9904072a3902fc016a"
+    },
+    "completed-ci/workflow-job-log-tool-result.raw.json": {
+      "bytes": 167457,
+      "sha256": "63eeccf8c31f050cd245dc119a453e337d5d24e8621ac217adfa50153d6b7168"
+    },
+    "completed-ci/workflow-jobs-completed.raw.json": {
+      "bytes": 1392,
+      "sha256": "1d341b6cdb164886fbe48e1ed5ad644202a582a8cdf3d94e55d39c740ee305cd"
+    },
+    "completed-ci/workflow-runs-completed.raw.json": {
+      "bytes": 561,
+      "sha256": "0a23e361d759704503ebb559a24594e51ec02170229d53719dc068824bc79da1"
+    },
+    "completed-ci/workflow-runs-initial.raw.json": {
+      "bytes": 558,
+      "sha256": "a0817187836d11ce4ddd937b188b8887a7445863be994ad731f4d835019d880b"
+    }
+  }
+}

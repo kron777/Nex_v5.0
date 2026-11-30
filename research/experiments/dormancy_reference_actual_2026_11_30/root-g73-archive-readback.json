@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "archive_sha256": "3fba7d7df157d1f16832188911fa4da327de277c2db4c017c77a29c629623823",
+  "members": 217,
+  "original_content_bytes": 64671721,
+  "all_safe_regular_unique_members_fully_read": true,
+  "every_member_matches_peer_receipt_and_exact_payload_bytes": true,
+  "scope": "No extraction, application execution or SQLite database open."
+}

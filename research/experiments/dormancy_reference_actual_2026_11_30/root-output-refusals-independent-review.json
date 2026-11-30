@@ -1,0 +1,54 @@
+{
+  "status": "PASS source and complete root refusal receipt; no additional refusal executions",
+  "source_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "instrument_sha256": "5f261fe8dee63e601b784c91fed5f474c0443db6443fa2eedf713f94063dba61",
+  "input": {
+    "path": "/workspace/scratch/25c5ad78cfdc/g73-root/refusals/root-output-refusals.json",
+    "bytes": 326109,
+    "sha256": "9ae57805d79b4cd279fe2dc5fa97faf3280009f9f2f87934431f3604b4d9d9c8"
+  },
+  "cases": [
+    {
+      "case": "existing_receipt",
+      "exit_code": 3,
+      "expected_stdout_verified": true,
+      "stderr_empty": true,
+      "missing_helper_still_absent": true,
+      "refused_workdir_still_absent": true,
+      "source_sha256_verified": true
+    },
+    {
+      "case": "inside_runtime",
+      "exit_code": 3,
+      "expected_stdout_verified": true,
+      "stderr_empty": true,
+      "missing_helper_still_absent": true,
+      "refused_workdir_still_absent": true,
+      "source_sha256_verified": true
+    },
+    {
+      "case": "instrument_source",
+      "exit_code": 3,
+      "expected_stdout_verified": true,
+      "stderr_empty": true,
+      "missing_helper_still_absent": true,
+      "refused_workdir_still_absent": true,
+      "source_sha256_verified": true
+    }
+  ],
+  "guard_source_lines": [
+    573,
+    576
+  ],
+  "guard_precedes_helper_read_line": 582,
+  "guard_semantics": "Resolved output/workdir inside runtime, an existing destination or symlink are refused before dependency reads and workdir creation.",
+  "full_before_after_runtime_maps_equal": true,
+  "runtime_entries": 1101,
+  "current_runtime_map_independently_rechecked": true,
+  "protected_source_and_result_before_after_and_current_hashes_equal": true,
+  "source_reads_and_root_receipt_review_only": true,
+  "limits": [
+    "Root executed these three refusals; reviewer did not rerun them.",
+    "Three declared destinations were tested; no broader path-security guarantee is claimed."
+  ]
+}

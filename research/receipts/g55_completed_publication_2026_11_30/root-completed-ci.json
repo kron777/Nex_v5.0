@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "kind": "Root independent completed CI retrieval and complete decoded string comparison",
+  "repository": "kron777/Nex_v5.0",
+  "published_head": "6165b8a362db868db69c697ac9e925ffbbbeba47",
+  "actual_checked_out_merge": "aa74dcba3c201fa18d3bab25f84543de8da28b1d",
+  "base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "run_id": 46497956761,
+  "job_id": 142127833585,
+  "completed_run_response": {
+    "workflow_runs": [
+      {
+        "id": 46497956761,
+        "name": "tests",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 3899,
+        "jobs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46497956761/jobs",
+        "logs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46497956761/logs",
+        "workflow_id": 380422033
+      }
+    ]
+  },
+  "completed_jobs_response": {
+    "jobs": [
+      {
+        "id": 142127833585,
+        "name": "pytest",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46497956761,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Build disposable test image",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify sandbox and run full baseline suite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      }
+    ]
+  },
+  "full_decoded_root_tool_string_equals_independent_saved_file": true,
+  "characters": 164140,
+  "matched_log_lines": [
+    {
+      "needle": "Merge 6165b8a362db868db69c697ac9e925ffbbbeba47 into a5648e35ba71a949259a50a898845f66ec834431",
+      "lines": [
+        "2026-11-30T19:41:27.0605456Z HEAD is now at aa74dcba Merge 6165b8a362db868db69c697ac9e925ffbbbeba47 into a5648e35ba71a949259a50a898845f66ec834431"
+      ]
+    },
+    {
+      "needle": "aa74dcba3c201fa18d3bab25f84543de8da28b1d",
+      "lines": [
+        "2026-11-30T19:41:23.2122472Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +aa74dcba3c201fa18d3bab25f84543de8da28b1d:refs/remotes/pull/506/merge",
+        "2026-11-30T19:41:26.9984264Z  * [new ref]           aa74dcba3c201fa18d3bab25f84543de8da28b1d -> pull/506/merge",
+        "2026-11-30T19:41:27.0689023Z aa74dcba3c201fa18d3bab25f84543de8da28b1d",
+        "2026-11-30T19:43:02.6638800Z #14 naming to docker.io/library/nex5-test-sandbox:aa74dcba3c201fa18d3bab25f84543de8da28b1d done",
+        "2026-11-30T19:43:02.6639588Z #14 unpacking to docker.io/library/nex5-test-sandbox:aa74dcba3c201fa18d3bab25f84543de8da28b1d",
+        "2026-11-30T19:43:10.7069215Z #14 unpacking to docker.io/library/nex5-test-sandbox:aa74dcba3c201fa18d3bab25f84543de8da28b1d 8.2s done"
+      ]
+    },
+    {
+      "needle": "3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 166.49s",
+      "lines": [
+        "2026-11-30T19:46:06.6276803Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 166.49s (0:02:46)"
+      ]
+    },
+    {
+      "needle": "[baseline] deselecting 0 known-intentional",
+      "lines": [
+        "2026-11-30T19:43:19.6311823Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run."
+      ]
+    },
+    {
+      "needle": "TEST SANDBOX PROBE OK:",
+      "lines": [
+        "2026-11-30T19:43:19.5451279Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network"
+      ]
+    },
+    {
+      "needle": "[baseline] OK",
+      "lines": [
+        "2026-11-30T19:46:08.6328568Z [baseline] OK — no failures outside the known-intentional set."
+      ]
+    },
+    {
+      "needle": "30 nodes | 0 unverified | 12 dark | 2 blocked",
+      "lines": [
+        "2026-11-30T19:46:10.2985138Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+      ]
+    }
+  ],
+  "decoded_log_identity": {
+    "bytes": 165608,
+    "sha256": "ca9235a8fce503e9135bdcd225ee8e37bd0d9ac97ab905a8e0cd17e4d89a7ee0",
+    "peer_path": "../g55-publication-ci/pytest-job-142127833585.decoded-utf8.log"
+  },
+  "peer_receipt_sha256": "99961017a466a5f9b1487883b9d9b2543c611f8908e05b1ec8e0a90e717662d5",
+  "encoding_scope": "Complete UTF-8 decoded connector string including BOM and final newline, not original HTTP transport bytes.",
+  "distinction": "Full-suite merge CI is separate from standalone G55/G73 canonical research."
+}

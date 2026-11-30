@@ -1,0 +1,883 @@
+{
+  "status": "PASS",
+  "archive": {
+    "path": "/workspace/scratch/25c5ad78cfdc/g73-package/nex-dormancy-reference-canonical-actual-20261130.tar.xz",
+    "bytes": 976220,
+    "sha256": "3fba7d7df157d1f16832188911fa4da327de277c2db4c017c77a29c629623823"
+  },
+  "member_count": 217,
+  "all_members_read_to_end_and_matched": true,
+  "only_safe_regular_unique_members": true,
+  "every_member": {
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/EXCLUSIONS.json": {
+      "bytes": 23908,
+      "sha256": "abeed83b87c0aad9e85375695ff81358304e251fa21a5e0d9474735bb9c67fa4"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/MANIFEST.json": {
+      "bytes": 35355,
+      "sha256": "9038af275a3581bc8584a10145386634fcd50b1eefa32cc2fefd724b548ec40c"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/ORIGINAL_INPUTS.json": {
+      "bytes": 42280,
+      "sha256": "db6e7e6b6d4a8caf66afdf15f76935f52e91e9149404a7d5ab3e70f18eba5cab"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/RAW_DIFFERENCE_COVERAGE.json": {
+      "bytes": 3871,
+      "sha256": "a382b0cab66d1486a16a3c4d804f42cd3b3656fd43821538d0228fa1b2fe8802"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/README.md": {
+      "bytes": 2032,
+      "sha256": "f002213c8e21ccd54b7458c407a1ee447c626bf166ecdfbdd8e8b98a81744320"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/AUTHOR_RESULT_NOTES_2026-11-30.md": {
+      "bytes": 8053,
+      "sha256": "dff42d67087ee87e838ddb1462122a38234a37d9c893668de3535dcbc02df34f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/author_archive_plan.json": {
+      "bytes": 5526,
+      "sha256": "1ffaabd55f5655ba7d6e37b09b7e7476d4f3c426aa9d349887c0857d0e0e5812"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/author_result_summary.json": {
+      "bytes": 10350,
+      "sha256": "d5382a909d1a2e818c7196a271269bdb4df7832d30d0cac65071b697cc062feb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/beliefs.db": {
+      "bytes": 507904,
+      "sha256": "766a626106faa25915ab6ee6adb722ea8fdbc48e351907f99f7572ed450c42d0"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/beliefs.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/beliefs.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/conversations.db": {
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/conversations.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/conversations.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/dynamic.db": {
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/dynamic.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/dynamic.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/intel.db": {
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/intel.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/intel.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/probes.db": {
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/probes.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/probes.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/sense.db": {
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/sense.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/data/sense.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/integrity.json": {
+      "bytes": 324856,
+      "sha256": "805f68f1c081006578e34c4ce11132ca0d3f145429eadfc4f9fe93c14e954c1a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/evidence/partial_observer_records.json": {
+      "bytes": 5136092,
+      "sha256": "c52f8edd3b6eaf3da70ad5aa949395c645f9fd79461cdf852f3499c9e58e803f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/execution.json": {
+      "bytes": 1639,
+      "sha256": "808fe6c9dddef663928356f0bf8b88bfdccda81910db20e5c2c7461075acdfcc"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/exp_dormancy_reference_actual_2026_11_30.py": {
+      "bytes": 44444,
+      "sha256": "5f261fe8dee63e601b784c91fed5f474c0443db6443fa2eedf713f94063dba61"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/historical_source/exp_dormancy_reference_pre_review_9cd7d7bf.py": {
+      "bytes": 43601,
+      "sha256": "9cd7d7bf243d0fa72ef268b9d50dbaa22576971108a2148134e73f75a3bb831e"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/pre_execution_freeze_9cd7d7bf.json": {
+      "bytes": 1311,
+      "sha256": "294e4f593ccb4b46be77642b09a1ac56e629c5b52c688d20f1ee5afe9f544c06"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/pre_execution_freeze_v2.json": {
+      "bytes": 558,
+      "sha256": "6b46c9058e97e9e0834dd70cd0d3287436739c303bd2fb258f3da151cf55aa5e"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/author/result.json": {
+      "bytes": 6217839,
+      "sha256": "3047c7f332a54f70c1c7ea8e85184a219021c7662d8a55a6a6949bace2b23b7d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/README.md": {
+      "bytes": 7684,
+      "sha256": "e8e6f8a0498f2b7075962752e50f21fb0db3587fa4670763b9fe321487632c6f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author-independent.classified-differences.v2.json": {
+      "bytes": 5030208,
+      "sha256": "dba55c5f7f962fd5544d4a8c77019489385d66b64c54f59884ca0623ca38c3d8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author-independent.raw-differences.json": {
+      "bytes": 1797781,
+      "sha256": "9c89e2dbdd32dfa8a0fa21c40d7848ec33d42be2b75a152e0b8159b2f38e607b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author-independent.root-remapped-differences.json": {
+      "bytes": 729848,
+      "sha256": "ab90d22e01b251f4e7bde8de7009d066d89fb8a064e7d813433d234e05766ac7"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author-root.classified-differences.v2.json": {
+      "bytes": 5030203,
+      "sha256": "f16aca02a8e2eff03b816d31020c71310d1a36239a0052df97869da046ad3ff1"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author-root.raw-differences.json": {
+      "bytes": 1787893,
+      "sha256": "c5ecfea596f6f2139d731f45fe2dbd27d89229e147e904106ef20ab9562d7191"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author-root.root-remapped-differences.json": {
+      "bytes": 729842,
+      "sha256": "d8d0840a3860d71e552c4048851880d15f09247c2e94ded0906274e80bdf4cad"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author.canonical-retained-store-audit.json": {
+      "bytes": 9980,
+      "sha256": "d4b8e75963efcc7924d06f6773d2f4c6119a8d13d327de1d47b0caf383c5fd9c"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author.sqlite-initializer-clock-review.json": {
+      "bytes": 2528,
+      "sha256": "93ff71fa5a0c4d68670e57415e0a6f98540e3edce1128e054cd8db94d2861815"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author.validated-clock-role-values.json": {
+      "bytes": 8624,
+      "sha256": "3cde3719315fdd32cd6412cd47963878f3c1c40b46a0a51b4973ed7eab9d80cb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/author.validated-clock-role-values.v2.json": {
+      "bytes": 8694,
+      "sha256": "fa6a428a14422675604968fc9cd3c3b0c556da05f020f005ec9e8b7c0aea3d7d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/checkout-metadata-relocation.json": {
+      "bytes": 351,
+      "sha256": "9aaa3bd185b3f68f1c9e6aeae8434688df85f972daa84b20d0f980765b6be979"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/checkout-source-preflight.json": {
+      "bytes": 2138,
+      "sha256": "f558c83f21043479c089447ce0cd18810cbcb419f7a81c3f16188cf7171e54ee"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/comparison-v2-scope-check.json": {
+      "bytes": 52,
+      "sha256": "16b087a50c1497845458ef64172bd6dd37a8841f4630a3153215b054db2cb3a5"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/first-comparison-checker-failure.json": {
+      "bytes": 1211,
+      "sha256": "4b7487fba4d6e130f432d63939306a88c89d0b9c05a2ae4247a641866d3c5e8b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent-complete-review.v2.json": {
+      "bytes": 6603,
+      "sha256": "ae4d30d339c5a799027a29a95a5a664f658d71de67a9bf9f6811d0d361d7534f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent-execution.json": {
+      "bytes": 1411,
+      "sha256": "f495f03ff8965656d825d51e2dcf60e29f4b049b323c8475998dd1c4e2f788e5"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.canonical-retained-store-audit.json": {
+      "bytes": 9980,
+      "sha256": "e8f28076ca44cfe64d931179437b091941027d6c7820eb916b95357eea3b792e"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.results.json": {
+      "bytes": 6217869,
+      "sha256": "7c8aa8e6822b805018bddf3afee35bd977d0665cf13b11fe5eb2f539f2a7c816"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.sqlite-initializer-clock-review.json": {
+      "bytes": 2529,
+      "sha256": "49410f9cd1867d01718bd22c066bdd877e8656a22bf2db9577496f2f08943c1c"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.stdout": {
+      "bytes": 487,
+      "sha256": "15c1e2f2b4dac3657f7dd6217e048dd2dd25614c74892c80606d5b2f48ebf2bb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.validated-clock-role-values.json": {
+      "bytes": 8632,
+      "sha256": "c3e23f5ec4519acaba3f5f4303ae4e3e7e06447836788fcb6e6b7f5316f765b1"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/independent.validated-clock-role-values.v2.json": {
+      "bytes": 8703,
+      "sha256": "e73da9ee77c2ca853a2de0bf262375e24309e4c4321c931b1368b2c22ee70270"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/instrument-v1-v2.diff": {
+      "bytes": 2420,
+      "sha256": "401be62e4ebedfa67749c78628936f3abf38f9a041601ca99f1b577402ef7b8d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/instrument-v1.reviewed.py": {
+      "bytes": 43601,
+      "sha256": "9cd7d7bf243d0fa72ef268b9d50dbaa22576971108a2148134e73f75a3bb831e"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/instrument-v2.reviewed.py": {
+      "bytes": 44444,
+      "sha256": "5f261fe8dee63e601b784c91fed5f474c0443db6443fa2eedf713f94063dba61"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/pre-run-approval-resolution.json": {
+      "bytes": 880,
+      "sha256": "381f6f521c16bd43440ed4b0b5ae1d00d03535e2c75121e8c8be1b77694749b4"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/pre-run-review-v1.json": {
+      "bytes": 2369,
+      "sha256": "337ee8cb6c399e6451a5bcddaf9b6e6861718ec1b1e36e1d585d20225b3adfdc"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/pre-run-review-v2.json": {
+      "bytes": 1771,
+      "sha256": "3033f358c8d499cd52a9c519f14c89ce34642699db8806c507d70317ef674253"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/review_complete_g73.py": {
+      "bytes": 27885,
+      "sha256": "54ceabf79338789e42e5120e5057f65993ab38f8f40492fec820c50b1c0fceee"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/review_complete_g73_compare_v2.py": {
+      "bytes": 11422,
+      "sha256": "709b583f44600a6e273c3d20f47bae3e3aeb253fe88bd7311dab3924714cba61"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root-independent.classified-differences.v2.json": {
+      "bytes": 5030232,
+      "sha256": "9f2badc6bf8347cf0462f32a44f22c3822b8215443c90ffc6061fdecf23735af"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root-independent.raw-differences.json": {
+      "bytes": 1787923,
+      "sha256": "9567209a1726dbdd8bd45fad7c15d16a38459ec0f016c4ad15759c8dd7f588c8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root-independent.root-remapped-differences.json": {
+      "bytes": 729872,
+      "sha256": "8dfcbb964b09ed9a374701eaa8ce8f451ee1d11e74fc226389dbd080bfb10d8b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root-output-refusals-independent-review.json": {
+      "bytes": 1954,
+      "sha256": "6081b30ad0a6aef726b818e309557948ea6fbb668bcef86c7e067f204b4450c1"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root.canonical-retained-store-audit.json": {
+      "bytes": 9980,
+      "sha256": "557de3fb355684767a4490917afd7c6a2974c5d5bbac067f6d44010a0680a016"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root.sqlite-initializer-clock-review.json": {
+      "bytes": 2525,
+      "sha256": "78a3f4cb71207d2fe5adc03672e782b61f6a084c742b67e6d6efc79475f13976"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root.validated-clock-role-values.json": {
+      "bytes": 8625,
+      "sha256": "e1b42e21d49f77791ec9845c85983926892ef01e2104b775b6951ec91fa99310"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/root.validated-clock-role-values.v2.json": {
+      "bytes": 8696,
+      "sha256": "82b98e86f719ee1822ecf750f98ba0f77d83caa87502cdd571121977b693fc23"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/beliefs.db": {
+      "bytes": 507904,
+      "sha256": "f3ff056621dc4eabbfe6a265b5e678a1e85071fa2ce4826c8884fb6ba1e9dfc7"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/beliefs.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/beliefs.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/conversations.db": {
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/conversations.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/conversations.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/dynamic.db": {
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/dynamic.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/dynamic.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/intel.db": {
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/intel.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/intel.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/probes.db": {
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/probes.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/probes.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/sense.db": {
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/sense.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/data/sense.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/integrity.json": {
+      "bytes": 324856,
+      "sha256": "e763dbb9ab2234046e8e13fde92b5cc66b6322440cdb995cb80b200e5f80eae4"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/independent/run-data/partial_observer_records.json": {
+      "bytes": 5136119,
+      "sha256": "bc965e29d6e4f9ccf968e050bc9131c800c8f12dcb20f86a0ef6004a6e0d2529"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/packaging/package_complete_g73.py": {
+      "bytes": 14471,
+      "sha256": "e5427ba5f8691ed7ceb5bc9e4152fc3ba3abe08b8ef718b797282d4ff937a46a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/MANIFEST.json": {
+      "bytes": 6007,
+      "sha256": "c2ddf6a475127e3b26432888ec68fc356147944c5d90c2867cb937a2f8486b13"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/NEX_DORMANCY_REFERENCE_CANONICAL_NEXT_PROTOCOL_2026-11-30.md": {
+      "bytes": 12953,
+      "sha256": "4748f34628da9192fca7cc705c075fbef3f7c539dde656c12761b1651646ad56"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/known-g77-boundary-review.json": {
+      "bytes": 1042,
+      "sha256": "36496889b4df423f18eb67e027553518460582e0680320e284facff6663bc7ff"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/prior-coverage-search-receipt.json": {
+      "bytes": 946,
+      "sha256": "8e5e8476b3c0b4e1792ca7d3e8f571e9f51276a9052901de921acb59be895dba"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/prior-coverage-search.txt": {
+      "bytes": 2436,
+      "sha256": "32ecec9dfd06eda340cf0aeb0fe30d3fdfec8d51d6a7ce13bf56ef4baaaed1de"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/prior-evidence/NEX_DORMANCY_REFERENCE_WRITER_SOURCE_AUDIT_2026-11-30.md": {
+      "bytes": 5347,
+      "sha256": "331308762b6b20b0800aa284a20bbd16ce5f5b85ca4e2b37b5c792ab68b23139"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/prior-evidence/NEX_DORMANCY_SCAN_FRESHNESS_SOURCE_MODEL_2026-11-30.md": {
+      "bytes": 6823,
+      "sha256": "2c1ad48b031944b9ef829dc9f4c06f06477f89b259fcfb460f35f43f7312f64e"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/prior-evidence/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md": {
+      "bytes": 12292,
+      "sha256": "842e36b1221f7252c966d29147fc8e86945a477996e62ccf12dcf4e4eda23b6f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/prior-evidence-pins.json": {
+      "bytes": 1009,
+      "sha256": "e1f295d35fffb0313e92bf52a92a328011f921f78d8d205a3f91a2ceaf5995b3"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/protocol-independent-source-review.json": {
+      "bytes": 2870,
+      "sha256": "1fd2ba4640a982f05fe6bfe0a003b89816f9d435eb24b6731ab41203548e69bb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/errors.py": {
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/gui/server.py": {
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/keystone.py": {
+      "bytes": 3489,
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/run.py": {
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/blacklist_seeds.py": {
+      "bytes": 1555,
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/db.py": {
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/init_db.py": {
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/koan_seeds.py": {
+      "bytes": 30699,
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/paths.py": {
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/reader.py": {
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/schema/beliefs.sql": {
+      "bytes": 14762,
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/substrate/writer.py": {
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/tests/test_diversity.py": {
+      "bytes": 21275,
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/tests/test_promotion_atomicity.py": {
+      "bytes": 11770,
+      "sha256": "939b21093b478f67284cffaf29ebed420dc75df0c39f4ff9d149432803af7a00"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/tests/test_world_model.py": {
+      "bytes": 22245,
+      "sha256": "b8a2b02b9ff8882b4ab23259bcb66e6d5f007b674a246596ac71d89e7ea1c5e3"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/diversity/consolidation.py": {
+      "bytes": 6043,
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/diversity/dormancy.py": {
+      "bytes": 3074,
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/diversity/loop.py": {
+      "bytes": 2356,
+      "sha256": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/diversity/reanimate.py": {
+      "bytes": 1274,
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/__init__.py": {
+      "bytes": 12572,
+      "sha256": "c111f7cd6f7a07117fd62a1ba45da6f3395548cb54a4a335b0c77ed9e2cae535"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/erosion.py": {
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/pipeline_hooks.py": {
+      "bytes": 3225,
+      "sha256": "e41c96c2b06dbe9a53fe46a5b3ee212c05b4b88808cf869f6d591e257fd5f789"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/promotion.py": {
+      "bytes": 17235,
+      "sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/retrieval.py": {
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/undo_log.py": {
+      "bytes": 1566,
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage3_world_model/world_consolidation.py": {
+      "bytes": 5748,
+      "sha256": "aed55693d5ee80b7f1811f6bdd4b993bfc4186228a2f57834c79b0ff3b279691"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/stage6_fountain/generator.py": {
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source/theory_x/tag_protocol/writer_wrapper.py": {
+      "bytes": 6994,
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source-pins-expanded.json": {
+      "bytes": 6393,
+      "sha256": "82a8065873599849378c1faef52493d282f07b25185fed3abf0b6618d30e214d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/source-pins.json": {
+      "bytes": 1888,
+      "sha256": "eb8b42468f3c94ad539136581464b29efd944c106820650a0b36d29cd5466dc8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/protocol/sql-contracts.json": {
+      "bytes": 4133,
+      "sha256": "a119f55baf51cf5c51b45f62766a351e3fbdf91f0817818876e7362b8c36f97b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/beliefs.db": {
+      "bytes": 507904,
+      "sha256": "c1cb3d4471390914836ffe269da1aa211e6087a18cb75146e89ee6d473e33993"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/beliefs.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/beliefs.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/conversations.db": {
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/conversations.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/conversations.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/dynamic.db": {
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/dynamic.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/dynamic.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/intel.db": {
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/intel.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/intel.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/probes.db": {
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/probes.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/probes.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/sense.db": {
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/sense.db-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/data/sense.db-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/integrity.json": {
+      "bytes": 324856,
+      "sha256": "debbe15a052b46cbc0ca5cda22f9cf54a946d70e28d49706544ae0719f3ab327"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/evidence/partial_observer_records.json": {
+      "bytes": 5127002,
+      "sha256": "44326adf9f98da2ec2eb3addbb6c780fe8af66a7e0c02f7b0415eadcb8195bd2"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/execution.json": {
+      "bytes": 1305,
+      "sha256": "3b87ae3e1df5753b3e2d35a7dcebb61b73ed1e540fca6cb104325bd66645afee"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/g55-completed-ci-root-verification.json": {
+      "bytes": 5169,
+      "sha256": "8f1bc828ddfd1ac4cad970aad8100f1c110ad83278a0c439943b30fefb31b51b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/refusals/root-output-refusals.json": {
+      "bytes": 326109,
+      "sha256": "9ae57805d79b4cd279fe2dc5fa97faf3280009f9f2f87934431f3604b4d9d9c8"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/result.json": {
+      "bytes": 6207981,
+      "sha256": "4dfdf1ed2bb65da5bbbbff49ac8fe6ce9cfcb401a16d8eae3d9251c954615c19"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/root-complete-differences-review.json": {
+      "bytes": 3192,
+      "sha256": "d51712f1c941d75f2f08bc1394e1bc3c80f0331eb1a16fd49be90177445636ec"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/root_complete_differences_review.py": {
+      "bytes": 7248,
+      "sha256": "4427ad1830c7ccf1d666546da89e780348c7284fadb79f8353f62956814f4869"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/root/stdout.txt": {
+      "bytes": 472,
+      "sha256": "d90d39494f06b5d7b7fa363acae1e4614b70a9afff4674b43d72726b1ea3b1e9"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/dependencies/exp_chat_recent_query_failure_2026_11_30.py": {
+      "bytes": 50097,
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/alpha.py": {
+      "bytes": 1037,
+      "sha256": "6c959b36694a3c5e00a62931df7e729a3037e9a25e779df78667a59ef1132eee"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/errors.py": {
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/gui/server.py": {
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/keystone.py": {
+      "bytes": 3489,
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/run.py": {
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/__init__.py": {
+      "bytes": 853,
+      "sha256": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/blacklist_seeds.py": {
+      "bytes": 1555,
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/db.py": {
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/init_db.py": {
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/koan_seeds.py": {
+      "bytes": 30699,
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/paths.py": {
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/reader.py": {
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/schema/beliefs.sql": {
+      "bytes": 14762,
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/schema/conversations.sql": {
+      "bytes": 2748,
+      "sha256": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/schema/dynamic.sql": {
+      "bytes": 12436,
+      "sha256": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/schema/intel.sql": {
+      "bytes": 1023,
+      "sha256": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/schema/probes.sql": {
+      "bytes": 948,
+      "sha256": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/schema/sense.sql": {
+      "bytes": 477,
+      "sha256": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/source_kind.py": {
+      "bytes": 8544,
+      "sha256": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/substrate/writer.py": {
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/tests/test_diversity.py": {
+      "bytes": 21275,
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/tests/test_promotion_atomicity.py": {
+      "bytes": 11770,
+      "sha256": "939b21093b478f67284cffaf29ebed420dc75df0c39f4ff9d149432803af7a00"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/tests/test_world_model.py": {
+      "bytes": 22245,
+      "sha256": "b8a2b02b9ff8882b4ab23259bcb66e6d5f007b674a246596ac71d89e7ea1c5e3"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/__init__.py": {
+      "bytes": 2074,
+      "sha256": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/__init__.py": {
+      "bytes": 533,
+      "sha256": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/boost.py": {
+      "bytes": 2949,
+      "sha256": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/consolidation.py": {
+      "bytes": 6043,
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/dormancy.py": {
+      "bytes": 3074,
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/embeddings.py": {
+      "bytes": 1738,
+      "sha256": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/grader.py": {
+      "bytes": 3868,
+      "sha256": "e295bf9899b3ef5cc3a5f23bf58f80455ace81c7e050080b5eb134c34c1dc290"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/lineage.py": {
+      "bytes": 2226,
+      "sha256": "a1b7150a16cd3300de10d441c9ef3521efbb4ac03f99ceac9866140c55c815ad"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/loop.py": {
+      "bytes": 2356,
+      "sha256": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/diversity/reanimate.py": {
+      "bytes": 1274,
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage1_sense/internal/interoception.py": {
+      "bytes": 3321,
+      "sha256": "5b28cab0b6102145ad0cbb44e87136316de8049f4e1c85d561467ad1c0909029"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/__init__.py": {
+      "bytes": 12572,
+      "sha256": "c111f7cd6f7a07117fd62a1ba45da6f3395548cb54a4a335b0c77ed9e2cae535"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/activation.py": {
+      "bytes": 8073,
+      "sha256": "9c36d2babe4974efcc8ec864681589836cd17cf78c198f7ae86c1bca05dd8c20"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/erosion.py": {
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/harmonizer.py": {
+      "bytes": 51226,
+      "sha256": "4d1e512c7e1f4369a8cdec20878a4e38f0c65f10bc69d9451facf563c618f813"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/pipeline_hooks.py": {
+      "bytes": 3225,
+      "sha256": "e41c96c2b06dbe9a53fe46a5b3ee212c05b4b88808cf869f6d591e257fd5f789"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/promotion.py": {
+      "bytes": 17235,
+      "sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/retrieval.py": {
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/synergizer.py": {
+      "bytes": 29097,
+      "sha256": "6c287303fe962ab1c13cc2159577086f976d3c96cddba02237f73717d3279697"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/undo_log.py": {
+      "bytes": 1566,
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage3_world_model/world_consolidation.py": {
+      "bytes": 5748,
+      "sha256": "aed55693d5ee80b7f1811f6bdd4b993bfc4186228a2f57834c79b0ff3b279691"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage6_fountain/generator.py": {
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage_world/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/stage_world/frozen_at_made.py": {
+      "bytes": 6748,
+      "sha256": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/theory_x/tag_protocol/writer_wrapper.py": {
+      "bytes": 6994,
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/voice/__init__.py": {
+      "bytes": 454,
+      "sha256": "7e7164ca8a81e5903f0729b57db10e84b18514c6f74014f3c1dc69c2b3a22d63"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/voice/llm.py": {
+      "bytes": 13091,
+      "sha256": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime/voice/registers.py": {
+      "bytes": 2254,
+      "sha256": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09"
+    },
+    "NEX_DORMANCY_REFERENCE_CANONICAL_ACTUAL_2026-11-30/source/runtime-union-receipt.json": {
+      "bytes": 14474,
+      "sha256": "6b03b39f587d30cb2c761602d0bf634c49f1ba1b76c8de089771a4deecd6ade8"
+    }
+  },
+  "all_original_input_bytes_unchanged_after_archiving": true,
+  "no_SQLite_open_or_fixture_execution_during_packaging": true
+}
