@@ -4027,3 +4027,20 @@ Candidate interaction: with A submitted before B, if A completes while B's place
 This is source-inspected only, not a confirmed defect. The intended meaning of "latest reply" (latest submitted/transcript turn versus latest completed response) is NOT LOCATED. PR #509's concurrent history tests do not cover browser DOM or read-aloud selection. A browser-level deterministic test should control two independent fetch promises, inspect placeholder order and /api/speech/say payload, and compare persisted row order. A tree search found no obvious Playwright/Selenium/Puppeteer/jsdom/browser-test package/configuration path; this is not proof that no external harness exists.
 
 Research note: research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md. No UI/runtime code, test, schema, prompt, flag, threshold, authority, host state or frozen specification changed. No defect classification or verified-defect backlog entry. Gate 0 remains pending. Mind Aspects remain interpretive; the Tibetan mind map remains descriptive and non-gating.
+
+
+## §165 — Operation-result receipt versus existing causal trace (30 November 2026)
+
+Research: `research/NEX_OPERATION_RESULT_RECEIPT_BOUNDARY_2026-11-30.md`.
+
+The arithmetic chat route already has parent-linked trace ancestry when the default-off `NEX5_TRACE_OVERLAY` is explicitly enabled: input arrival → tool execution → tool prompt injection → prompt-ready → reply candidate/retries → sanitized reply → assistant-message write/output. This is meaningful lineage and must not be described as an absence of trace.
+
+The operation-specific events are narrower than a structured execution receipt. `tool_execution` records tool_name, success and error_type; `tool_prompt_injected` records tool_name and injection_length. The current `ToolResult` remains request-local with string input/output/error and boolean success. The conversations row stores tool_used, not normalized arguments, result or a receipt ID. `chat_prompt_ready` has a digest/length for the aggregate composed prompt under the trace's text-hashing policy; it is not an isolated operation-result digest. Thus the causal graph proves ancestry/sequence but does not itself verify that the final reply agrees with the actual ToolResult.
+
+Prompt placement was rechecked against current source: the route appends the text wrapper to `belief_text`, embeds it in `voice_prompt`, and passes that as `VoiceRequest.prompt`; `VoiceClient.speak()` sends it as the user-role message while building a separate system-role message. This matches the route-level characterization on PR #474, not a system-role injection claim. PR #474's test intentionally xfails while the source URL and UNTRUSTED marker are missing; successful CI is not evidence that this gap is fixed.
+
+PR #510's eight test-only reply-fidelity cases provide a post-response fixture observer over the captured ToolRegistry result and returned reply. Accepted anti-repeat/provenance retries can replace a correct initial response with an inconsistent final response. That observer is not an in-request verifier or production gate.
+
+A future, separately authorised evidence contract could join source-utterance digest, capability/schema, normalized-argument digest, execution status, typed result/digest and selected final-reply digest using existing parent ancestry and privacy-preserving hashes. This is a research direction only. No second event store, raw page-text trace, generic verifier score or new approval authority is proposed.
+
+No production code, prompt, schema, flags, thresholds, host state, frozen specification, roadmap or backlog classification changed. Phase 0 / Gate 0 only.
