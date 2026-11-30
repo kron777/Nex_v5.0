@@ -4070,3 +4070,18 @@ The historical ACTION/COMMITMENT_SINGULAR sub-opcode contains only two examples 
 Current `theory_x/stage_world/commitments.py` parses statements authored by NEX (Fountain or NEX chat row). `_COMMIT` recognises “I will” forms, but a real commitment is only recorded when an explicit deadline is found; otherwise the result is an intention. Checkable discharge is limited to a thought or an NEX reply in an operator/admin session. The scanner does not parse a user's “I will” statement as a commitment; the user side only has a narrow release action against an existing NEX obligation. Commitments do not route to ToolCaller or execute actions and do not write to the belief graph.
 
 The B7-27 sentence has no explicit deadline. A source-derived comparison says current `parse()` would treat it as an intention, but it has not been replayed against a runtime/database in this pass. This is obligation tracking, not human-command compilation. Keep ACTION/COMMITMENT_SINGULAR as historical linguistic evidence, not an executable operation contract. No runtime or governance change; Gate 0 pending.
+
+
+# Supplement 93 — Opcode family consumers and live WorldBridge injection (30 November 2026)
+
+See INDEX §170 and `research/NEX_OPCODE_RUNTIME_CONSUMER_CROSSWALK_2026-11-30.md`.
+
+The current runtime has partial functional analogues to the archived opcode families, but they are separate subsystems, not a shared output-opcode dispatcher. OBSERVE has the clearest current connection: run.py constructs WorldBridgeSelector and injects it into FountainGenerator; _build_prompt calls select_and_log(mark_injected=True) and appends the selected formatted sense events to Fountain prompt text. Yet the selector docstring and run.py comment still say Phase A is log-only. In addition, the live call omits fountain_event_id, allowing injected=1 with a NULL fire ID in world_bridge_log.
+
+PR #511 adds a test-only path through a real temporary sense DB, real WorldBridgeSelector and FountainGenerator._build_prompt. It confirms current prompt insertion and the current NULL attribution field. At the time of the note, exact-head workflow 46331233517 was in progress; do not treat it as verified until it completes. No production code or attribution contract changed.
+
+INTROSPECT has an inbound self-query analogue in Membrane QueryRouter → SelfModel snapshot. HOLD_CONTRADICTION has a belief-pair analogue in Harmonizer's semantic conflict/held-tension path. UNRESOLVE has adjacent problem persistence and ThrowNet gap recovery paths. SIMILE/TRANSLATE remains an output-side generative metaphor pattern; no typed runtime translation operator was located. These functions are not called by the post-hoc decryption classifier and do not emit one common operation representation.
+
+The archived SENSE_OBS→INTROSPECT precursor count (14 of 31 entries) and sequence classes are corpus statistics, not proof of current state-machine dispatch. Current prompt composition combines independent context sources; no current opcode transition dispatcher was located. Keep functional analogy separate from shared semantics and executable operations.
+
+No runtime, prompt, schema, flags, thresholds, authority, host state, frozen specification, roadmap or backlog classification changed. No merge or Gate 0 advancement.
