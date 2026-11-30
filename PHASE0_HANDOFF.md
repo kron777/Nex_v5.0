@@ -1107,3 +1107,14 @@ Source trace: gui/static/app.js appends each empty NEX placeholder before its /a
 Candidate: A submitted then B; if A completes while B is pending, read-aloud sees B's empty placeholder. If B completes before A and A completes later, read-aloud still selects B. Server NEX rows are inserted on completion, so DB order can differ from transcript DOM order. This is source-inspected only, not a defect verdict; the intended "latest" contract is NOT LOCATED. PR #509 does not test this browser layer. See research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md and manual Supplement 87.
 
 Test plan: deterministic browser harness with two controlled fetch promises, inspect DOM order, streaming, latestNexText(), /api/speech/say payload and persisted row order; include sequential control. No obvious browser-test framework/configuration was found in the tracked tree; external harness availability remains unknown. No runtime/UI/test/schema/prompt/flag/threshold/authority/frozen-specification change; no backlog classification. Gate 0 pending.
+
+
+## 30 November — §165 operation-result receipt vs causal trace
+
+Research note: `research/NEX_OPERATION_RESULT_RECEIPT_BOUNDARY_2026-11-30.md`; manual Supplement 88.
+
+Precision: the chat path is not untraced. With the default-off overlay explicitly enabled it links input_arrival → tool_execution → tool_prompt_injected → chat_prompt_ready → reply candidate/retries → sanitized output → assistant row/output. However, tool_execution records tool name/success/error type; tool_prompt_injected records tool name/length. ToolResult is request-local; the message row stores tool_used only. chat_prompt_ready hashes the aggregate prompt, not a separate tool-result digest. The trace establishes ancestry, not operation-result/final-reply consistency.
+
+The model-facing wrapper is appended to belief_text, then voice_prompt, and sent as VoiceRequest.prompt/user-role content. VoiceClient creates a separate system-role message; the route passes beliefs=None. This is not system-role injection. PR #474 route test establishes placement; source URL and UNTRUSTED marker checks remain imperative xfails. PR #510's eight fixture checks use a post-response test-local observer and prove that accepted retries can replace a correct initial result with an inconsistent final reply; not a production verifier.
+
+Research direction only: source utterance digest, capability/schema, normalized-argument digest, execution status, typed result/digest and final-reply digest may be joined via existing parent ancestry, retaining trace text hashing and no second store. No runtime/authority change; no backlog classification; Gate 0 pending.
