@@ -1165,3 +1165,8 @@ Five archived opcodes have partial current analogues but no shared dispatcher. O
 INTROSPECT analogue: Membrane QueryRouter→SelfModel on inbound self-inquiry. HOLD_CONTRADICTION analogue: Harmonizer belief-pair topic/polarity reconciliation. UNRESOLVE adjacent analogue: ProblemMemory open questions + ThrowNet repeated gap/reject recovery. SIMILE/TRANSLATE remains generative output metaphor; no typed translator found. These are distinct contracts, not one opcode interpreter. Archived precursor statistics do not imply current sequence dispatch; no live path calls the post-hoc decryption classifier to route operations.
 
 No runtime/prompt/schema/flag/threshold/authority/host/frozen-spec/roadmap/backlog change; Gate 0 remains pending.
+
+
+### §170 refinement — WorldBridge `injected` flag is intent-shaped
+
+The selector writes the caller-supplied `mark_injected=True` as `injected=1` even when formatting returns an empty selection. FountainGenerator appends the block only when the list is non-empty. An active empty-payload stream can therefore yield injected=1 / selection_count=0 / NULL fountain_event_id while contributing no prompt text. PR #511 now tests both full non-empty Fountain generation and empty-selection logging. Current test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head CI pending. No runtime fix or audit-contract decision.
