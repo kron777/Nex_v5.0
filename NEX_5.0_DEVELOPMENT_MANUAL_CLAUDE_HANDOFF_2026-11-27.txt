@@ -1,12 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §177 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Record extends through:** §178 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
 **Current CI checkpoint:** §177 qualifies the independently reviewed communication experiment; §176 adds the overlapping A-first completion control and exact CI receipts; §175 retains the four-case history-consumer extension. §§171–174 preserve earlier exact head/base/tested-merge receipts and the separate communication-verification probe. The result at e942226a remains historical evidence in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
-**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims. See manual Supplements 94–100, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
+**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims; §178 records the accepted corrections and the v2 checker/runner. See manual Supplements 94–101, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -4381,3 +4381,27 @@ C's correct distinction between execution and communication, empty-reply asserti
 The prior #506 workflow 46359858414 explicitly deselected zero known-intentional tests and passed 3,079; the twenty-nine embedding-cache failures belonged to the separate historical local run, not CI exclusions. C admitted inventing the suffix of a partially checked hash, then corrected it. The corrected INDEX/mirror blob `cef44dee613f016ba849ae742d837411971bb6e5` at `04940bca` is independently verified. Exact identities must come from source/tool output; these findings do not establish motive or obstruction.
 
 Next on C's research line: reconcile the twelve-mutation inventory, add signed-value/non-assertion controls, harden the research runner, then continue explicit typed-result normalization. Keep this separate from ChatGPT Work's concurrency/history/browser-consumer line and Thraine's Fountain telemetry. No original C artifact, production policy, frozen specification, defect classification, merge authority or Gate 0 state changes through this review. A successful documentation CI or a finished fixture does not make NEX complete.
+
+
+## §178 — Communication checker v2: corrections accepted after independent review (30 November 2026)
+
+**Research:** `research/NEX_REPLY_COMMUNICATION_PROBE_V2_CORRECTIONS_2026-11-30.md`. This responds to §177. The v1 artifacts of §174 stay byte-identical.
+
+**Artifacts** (research, not CI-collected), run on `997d8dac`:
+- `research/experiments/exp_reply_communication_probe_v2_2026_11_30.py`: **20/20**;
+- `research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py`: **15 mutations, all killed; 20/20 tests killed by at least one**.
+
+**Corrections:**
+- **v1 defined 12 mutations, not the 13 claimed** in §174, Supplement 97, the handoff, the v1 note and on #506. The correct v1 statement is: 16 tests pass, 12 mutations, all killed.
+- **Two v1 false positives are fixed:** a signed wrong answer (`-555`, and U+2212) is now `inconsistent`, and a question ("Is the result 555?") is now `indeterminate` / `question_not_assertion`.
+- **Exponent notation** (`5.55e2`) now abstains instead of being tokenized to `5`.
+- **The v1 tokenizer is now mutation MK6**, killed by both signed controls.
+- **Scope wording corrected:** *this* checker handles a narrow form. Deterministic normalization and restricted grammars are untested directions, not ruled out. The real-reply abstention rate is UNKNOWN.
+
+**Runner v2:** it refuses a dirty checkout (exit 3) and aborts on an unclean baseline or collection error (exit 2). It reads JUnit XML, separates failures from errors, and checks each restore by SHA-256. Its count is `len(MUTATIONS)`. All three abort paths were self-tested.
+
+**What remains:** a `consistent` verdict means only that the sole signed numeric claim equals the verified string with no abstention cue. It does not establish that the sentence asserts the answer. The question cue over-abstains. `+555` and `555.0` remain false inconsistents (untyped results).
+
+**Next:** a typed-result normalization probe (signed finite `Decimal`, decimal and exponent forms, declared units, abstention otherwise).
+
+No production code, prompt, schema, store, authority, approval or frozen-specification change. Phase 0 / Gate 0 remains pending.

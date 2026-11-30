@@ -1278,3 +1278,15 @@ C's core distinction, empty-reply assertions and corrected ancestry remain usefu
 The standalone Node consumer observer independently passes five schedules, including partial-visible-prefix speech submission and completed-render control. Old three case results are unchanged. Source hashes are pinned; no native browser or acoustic evidence is claimed. See §176/Supp99 continuation for current artifact hashes and source-model limits.
 
 Next C-line research: signed values and non-assertions, strict baseline/child-status checks, then explicit typed numeric normalization. Current docs/test results do not mean NEX is complete. No production fix, policy, frozen-specification change, merge or Gate 0 decision is made. Preserve existing line ownership and current evidence levels.
+
+
+## 30 November 2026 — communication checker v2 after independent review / INDEX §178
+
+Research note: `research/NEX_REPLY_COMMUNICATION_PROBE_V2_CORRECTIONS_2026-11-30.md`; manual Supplement 101.
+
+**Corrections:**
+- The v1 count is 12 mutations, not 13.
+- The v1 false positives on "-555" and "Is the result 555?" are fixed in `research/experiments/exp_reply_communication_probe_v2_2026_11_30.py` (20/20).
+- `research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py` fails closed on a dirty checkout or an unclean baseline. It reports 15/15 killed, with 20/20 tests covered.
+
+The v1 artifacts stay byte-identical. Next: a typed-result normalization probe. No runtime change. Gate 0 pending.

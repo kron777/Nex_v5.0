@@ -4248,3 +4248,33 @@ Retain C's useful execution-versus-communication distinction, empty-reply assert
 Correct the CI explanation: workflow 46359858414 records zero intentional deselections and 3,079 passes. The twenty-nine missing-cache failures belong to the reported local environment, not CI exclusions. C's admitted invented hash suffix was corrected; the actual INDEX/mirror blob at 04940bca is cef44dee613f016ba849ae742d837411971bb6e5. Preserve machine-derived receipts and avoid claims about motive.
 
 Next bounded C-line work is inventory correction, signed-value/non-assertion controls, runner error checks and typed-result normalization under an explicit research contract. Do not substitute a production verifier or phase advancement. Keep independent research receipts separate from full-suite CI and live-host evidence. NEX remains incomplete; Gate 0 pending.
+
+
+# Supplement 101 — Communication checker v2 after independent review (30 November 2026)
+
+See INDEX §178 and `research/NEX_REPLY_COMMUNICATION_PROBE_V2_CORRECTIONS_2026-11-30.md`. The v1 artifacts (Supplement 97) stay byte-identical; Supplement 100's review is accepted on every substantive point.
+
+**Corrections:**
+- The v1 matrix had **12** mutations, not 13.
+- The v1 checker produced **false positives** for a signed wrong answer ("The result is -555.") and for a question ("Is the result 555?").
+
+**The v2 probe** (`research/experiments/exp_reply_communication_probe_v2_2026_11_30.py`, 20/20 locally):
+- treats the sign as part of a numeric claim;
+- abstains on questions and on exponent notation;
+- keeps the 16 v1 cases.
+
+**The v2 runner** (`research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py`):
+- refuses dirty checkouts and unclean baselines;
+- reads JUnit XML and distinguishes errors from failures;
+- verifies restoration by hash;
+- derives its count from the mutation table: 15 mutations, all killed, every test killed by at least one.
+
+**Method lessons:**
+- Mutation sensitivity covers the chosen perturbations. It does not establish freedom from false positives outside the fixtures. The `-555` counterexample shows this directly.
+- Report counts from the artifact, never from memory.
+- Exact identifiers must come from tool output, or be marked as verified prefixes.
+- A research instrument's harness must fail closed on its own baseline.
+
+**Still unhandled:** number words, units, target attribution, leading `+` and `555.0`. Next: typed-result normalization.
+
+Observability research only. No production, prompt, schema, store, authority or approval change. Phase 0 / Gate 0.
