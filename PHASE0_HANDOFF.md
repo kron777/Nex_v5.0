@@ -1175,3 +1175,8 @@ The selector writes the caller-supplied `mark_injected=True` as `injected=1` eve
 ### §170 refinement — WorldBridge missing from prompt-trace ancestry
 
 The Fountain generator records `fountain_voice_prompt_ready`, but parent IDs currently include only prompt-context selection (belief manifest) and workspace selection. No WorldBridge selector event or selected sense-event IDs appear in that chain. The aggregate prompt digest cannot identify the individual WorldBridge contributor. With the WorldBridge log's NULL fire ID, the explicit join `sense_event_id → selection → prompt-ready → fountain_event_id` is missing. Fountain does have prompt trace; this specific input contributor is not linked. Preserve raw-text hashing; do not store raw prompt/page text to fill it. PR #511 does not yet test trace ancestry, only full generation/prompt insertion and log semantics.
+
+
+#### §170 source-ID retention refinement
+
+`_pick_events()` reads the sense row ID, but `_format_selections()` drops it when creating `selected_events_json` (only stream/formatted_text/timestamp remain). The generator omits `fountain_event_id`; prompt-ready trace also has no WorldBridge selection parent. Thus neither source ID nor output-fire ID is directly joinable in the WorldBridge record/trace. PR #511 test head `caf1d1ae7edb201600960a43e45389bee4bcb4f5` pins the source-ID loss; exact-head CI pending. No runtime change.
