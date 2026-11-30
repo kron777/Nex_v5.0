@@ -1,0 +1,291 @@
+{
+  "documentation_head": "f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f",
+  "runtime_comparison": "git diff exact505 -- gui/static/app.js gui/templates/index.html SPECIFICATION.md produced no diff",
+  "source_sha256": {
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3",
+    "SPECIFICATION.md": "5ce9ae4c8a393ced5495868f5ee7e6bb7c1c5bc45aaad9497ce1095ad7fa3a1e"
+  },
+  "refreshChatRecent_exact_source": "async function refreshChatRecent() {\n  try {\n    const data = await apiFetch(`/api/chat/recent?since=${lastChatTs}`);\n    if (!data || !data.messages) return;\n    for (const m of data.messages) {\n      if (m.timestamp > lastChatTs) lastChatTs = m.timestamp;\n      // Skip messages from session_id we already rendered via sendChat\n      // (those came from a direct user prompt; auto-pulled ones come from\n      // session_id 'internal_focus_loop' or similar daemon-written rows)\n      if (m.session_id && m.session_id.startsWith(\"internal_\")) {\n        appendChat(m.role, m.content, \"(unprompted: \" + (m.register || \"\") + \")\");\n      }\n    }\n  } catch (e) { /* silent */ }\n}\n",
+  "event_registrations_inspected": [
+    {
+      "file": "gui/static/app.js",
+      "line": 21,
+      "text": "    wrap.addEventListener(\"click\", () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 31,
+      "text": "  document.addEventListener(\"DOMContentLoaded\", initTheme);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 445,
+      "text": "document.getElementById(\"sb-feeds-toggle\").addEventListener(\"click\", toggleFeeds);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 446,
+      "text": "document.getElementById(\"sense-feeds-btn\")?.addEventListener(\"click\", toggleFeeds);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 450,
+      "text": "document.getElementById(\"admin-toggle-btn\").addEventListener(\"click\", () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 488,
+      "text": "document.getElementById(\"voice-mode-toggle-btn\").addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 506,
+      "text": "document.getElementById(\"admin-login-btn\").addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 522,
+      "text": "document.getElementById(\"admin-logout-btn\").addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 621,
+      "text": "  btn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 721,
+      "text": "document.getElementById(\"chat-send\").addEventListener(\"click\", sendChat);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 722,
+      "text": "document.getElementById(\"chat-input\").addEventListener(\"keydown\", e => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 749,
+      "text": "document.getElementById(\"modal-close\").addEventListener(\"click\", closeModal);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 750,
+      "text": "document.getElementById(\"modal-cancel\").addEventListener(\"click\", closeModal);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 751,
+      "text": "document.getElementById(\"strike-modal\").addEventListener(\"click\", e => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 755,
+      "text": "document.getElementById(\"modal-save\").addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 766,
+      "text": "document.getElementById(\"strike-fire-btn\").addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 846,
+      "text": "    btn.addEventListener(\"click\", async (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 938,
+      "text": "document.getElementById(\"agi-strip\")?.addEventListener(\"click\", () => _agiToggleExpand());"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 942,
+      "text": "  btn.addEventListener(\"click\", (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 949,
+      "text": "document.getElementById(\"agi-close-btn\")?.addEventListener(\"click\", (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 955,
+      "text": "document.getElementById(\"agi-copy-btn\")?.addEventListener(\"click\", (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 971,
+      "text": "document.addEventListener(\"keydown\", (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1169,
+      "text": "document.addEventListener(\"click\", async (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1222,
+      "text": "document.getElementById(\"mode-select\").addEventListener(\"change\", async (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1255,
+      "text": "document.getElementById(\"voice-select\").addEventListener(\"change\", async (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1613,
+      "text": "  btn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1630,
+      "text": "    saveBtn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1637,
+      "text": "    cancelBtn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1648,
+      "text": "    input.addEventListener(\"keydown\", async (e) => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1668,
+      "text": "    btn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1873,
+      "text": "    createBtn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1890,
+      "text": "    btn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1905,
+      "text": "document.getElementById(\"coinlab-refresh-btn\")?.addEventListener(\"click\", refreshCoinLab);"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1909,
+      "text": "document.getElementById(\"compute-pause-btn\")?.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 1973,
+      "text": "      chip.addEventListener(\"click\", () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2009,
+      "text": "      row.addEventListener(\"click\", () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2075,
+      "text": "      btn.addEventListener(\"click\", async () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2098,
+      "text": "  btn.addEventListener(\"click\", () => _decoderSetTab(btn.dataset.dtab));"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2100,
+      "text": "document.getElementById(\"decoder-word-go\")?.addEventListener(\"click\", () => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2103,
+      "text": "document.getElementById(\"decoder-word-input\")?.addEventListener(\"keydown\", e => {"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2137,
+      "text": "    b.addEventListener(\"click\", function(){"
+    },
+    {
+      "file": "gui/static/app.js",
+      "line": 2144,
+      "text": "  if(document.readyState!==\"loading\"){ init(); } else { document.addEventListener(\"DOMContentLoaded\", init); }"
+    },
+    {
+      "file": "gui/templates/index.html",
+      "line": 447,
+      "text": "  document.addEventListener('DOMContentLoaded', function() {"
+    },
+    {
+      "file": "gui/templates/index.html",
+      "line": 453,
+      "text": "    if (catSel) catSel.addEventListener('change', function() {"
+    },
+    {
+      "file": "gui/templates/index.html",
+      "line": 456,
+      "text": "    if (libSel) libSel.addEventListener('change', function() {"
+    },
+    {
+      "file": "gui/templates/index.html",
+      "line": 459,
+      "text": "    if (sendBtn) sendBtn.addEventListener('click', sendProbe);"
+    },
+    {
+      "file": "gui/templates/index.html",
+      "line": 460,
+      "text": "    if (inp) inp.addEventListener('keydown', function(e) {"
+    }
+  ],
+  "global_error_search": {
+    "pattern": "onerror|onunhandledrejection|unhandledrejection|rejectionhandled|dispatchEvent|CustomEvent",
+    "scope": "gui/",
+    "exitcode": 0,
+    "stdout": "gui/templates/index.html:406:      // or a '<script>'/'<img onerror>' in either executes in the HUD (C4).\n",
+    "stderr": "",
+    "qualification": "The sole onerror match is an HTML-escaping comment, not a handler registration."
+  },
+  "relevant_test_search": {
+    "pattern": "refreshChatRecent|appendChat|unhandledrejection|onunhandledrejection",
+    "scope": "tests/",
+    "exitcode": 1,
+    "stdout": ""
+  },
+  "findings": [
+    "The source catch around the complete body-consumption/loop/append region contains only the silent comment; no rethrow, reporting request, event dispatch or console call occurs in it.",
+    "No current global error/rejection listener was located in inspected GUI files and event registrations.",
+    "No current frontend consumer of /api/errors/recent was located; that server route is separate from this synchronous display-fault path.",
+    "The completed offline replay observes callback completion after its declared caught proxy faults; completion alone does not distinguish successful insertion from caught failure.",
+    "SPECIFICATION.md Full Observability and Graceful Degradation express general GUI error visibility intent. A specific complete-delivery/recovery/pagination/exactly-once display contract remains NOT LOCATED in inspected feature/tests/documentation evidence."
+  ],
+  "specification_lines": [
+    {
+      "line": 342,
+      "text": "### Full Observability"
+    },
+    {
+      "line": 343,
+      "text": "Every cognitive process, every database operation, every queue state, every error \u2014 visible in the web GUI dashboard. No silent behavior. Full coverage."
+    },
+    {
+      "line": 345,
+      "text": "### Graceful Degradation with Error Reporting"
+    },
+    {
+      "line": 346,
+      "text": "When components fail, the system logs the error and continues operating where possible. **Errors surface to the web GUI error tab** for Jon's visibility. NEX reports on her own failures."
+    }
+  ],
+  "limits": [
+    "Source audit and offline model only; no native browser or live error event observed.",
+    "No-diagnostic evidence is distinct from native visibility.",
+    "External clients, native browser and actual host state remain UNKNOWN."
+  ]
+}

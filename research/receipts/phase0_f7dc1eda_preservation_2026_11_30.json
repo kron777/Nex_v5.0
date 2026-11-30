@@ -1,0 +1,29 @@
+{
+  "parent": "586abfa7c78e91c6f071cbef327e16825c893785",
+  "head": "f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f",
+  "changed_paths_name_status": [
+    "M\tINDEX.md",
+    "M\tNEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+    "M\tNEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+    "M\tPHASE0_HANDOFF.md",
+    "M\tdocs/nex manual.txt",
+    "A\tresearch/NEX_CHAT_CAPTURED_BODY_SECOND_INSERTION_REPLAY_2026-11-30.md",
+    "A\tresearch/experiments/exp_chat_captured_body_second_insertion_2026_11_30.check.cjs",
+    "A\tresearch/experiments/exp_chat_captured_body_second_insertion_2026_11_30.cjs",
+    "A\tresearch/experiments/exp_chat_captured_body_second_insertion_2026_11_30.results.json",
+    "A\tresearch/experiments/exp_chat_captured_body_second_insertion_2026_11_30.review.json"
+  ],
+  "deleted_paths": [],
+  "existing_experiment_files_preserved_by_git_blob": 66,
+  "existing_experiment_blob_changes": {},
+  "new_experiment_paths": [
+    "research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.check.cjs",
+    "research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.cjs",
+    "research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.results.json",
+    "research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.review.json"
+  ],
+  "index_mirror_byte_identical": true,
+  "index_mirror_sha256": "faa131a72691fa4314e703cf025b4dbf97aaf5224d2e4f0b80dc431cd08b5652",
+  "git_diff_check_exitcode": 0,
+  "scope": "Commit preservation check. Existing experiments are preserved; five common documentation files intentionally change."
+}

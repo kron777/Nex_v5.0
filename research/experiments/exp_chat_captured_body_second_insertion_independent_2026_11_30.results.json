@@ -1,0 +1,147 @@
+{
+  "boundary": "Independent execution of the unmodified portable Node replay and checker against complete pinned source and historical receipt files; offline replay only.",
+  "documentation_head_at_execution": "f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.cjs",
+    "/workspace/scratch/2c1bbb32384d/nex-meta-preview505/gui/static/app.js",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.results.json"
+  ],
+  "checker_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.check.cjs",
+    "/workspace/scratch/2c1bbb32384d/captured-body-independent/replay.stdout.json",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.results.json"
+  ],
+  "node_version": "v24.22.3",
+  "node_options_removed_if_present": false,
+  "input_sha256": {
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.cjs": "575dced9b3d1b9623ff3423fef370bc509b8dd3437fa468f66b8ba15950b650c",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.check.cjs": "757d62c4358b5d875c24d113a5be935577e2085376145d55017275480562d036",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.results.json": "fb8a34a2faff4e70783b10cb2cef4cb9b0078d3fd7ffb02c1d6a982311dc1ba7",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_captured_body_second_insertion_2026_11_30.results.json": "eb2a74f699ae6bf1eb20f42201c141ab38682355d21b5f26f6e08e944a5c5eaf",
+    "/workspace/scratch/2c1bbb32384d/nex-meta-preview505/gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768"
+  },
+  "inputs_unchanged": true,
+  "replay_exitcode": 0,
+  "checker_exitcode": 0,
+  "replay_stderr_bytes": 0,
+  "checker_stdout": "PASS\n",
+  "checker_stderr_bytes": 0,
+  "result_exact_json_equal_to_published": true,
+  "result_byte_equal_to_published": true,
+  "replay_stdout_sha256": "eb2a74f699ae6bf1eb20f42201c141ab38682355d21b5f26f6e08e944a5c5eaf",
+  "published_receipt_sha256": "eb2a74f699ae6bf1eb20f42201c141ab38682355d21b5f26f6e08e944a5c5eaf",
+  "internal_wrapper_repetition": "The unmodified CLI executes the three cases twice and asserts exact JSON equality before emitting one receipt.",
+  "cases": [
+    {
+      "mode": "normal",
+      "final_element_ids": [
+        5,
+        4,
+        3
+      ],
+      "snapshots": [
+        {
+          "poll": 1,
+          "clock": 1700000075,
+          "cursor": 1700000074,
+          "new_ids": [
+            5,
+            4,
+            3
+          ],
+          "cumulative_ids": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "poll": 2,
+          "clock": 1700000090,
+          "cursor": 1700000074,
+          "new_ids": [],
+          "cumulative_ids": [
+            5,
+            4,
+            3
+          ]
+        }
+      ],
+      "violations": []
+    },
+    {
+      "mode": "before_second",
+      "final_element_ids": [
+        5
+      ],
+      "snapshots": [
+        {
+          "poll": 1,
+          "clock": 1700000075,
+          "cursor": 1700000074,
+          "new_ids": [
+            5
+          ],
+          "cumulative_ids": [
+            5
+          ]
+        },
+        {
+          "poll": 2,
+          "clock": 1700000090,
+          "cursor": 1700000074,
+          "new_ids": [],
+          "cumulative_ids": [
+            5
+          ]
+        }
+      ],
+      "violations": []
+    },
+    {
+      "mode": "after_second",
+      "final_element_ids": [
+        5,
+        4
+      ],
+      "snapshots": [
+        {
+          "poll": 1,
+          "clock": 1700000075,
+          "cursor": 1700000074,
+          "new_ids": [
+            5,
+            4
+          ],
+          "cumulative_ids": [
+            5,
+            4
+          ]
+        },
+        {
+          "poll": 2,
+          "clock": 1700000090,
+          "cursor": 1700000074,
+          "new_ids": [],
+          "cumulative_ids": [
+            5,
+            4
+          ]
+        }
+      ],
+      "violations": []
+    }
+  ],
+  "runtime_integrity": {
+    "entries_including_ignored": 1101,
+    "before_snapshot_sha256": "80509ee6b9bee83b1803ad03f567f20b4ef3a38346e590c938ba7f9b0885ace0",
+    "after_snapshot_sha256": "80509ee6b9bee83b1803ad03f567f20b4ef3a38346e590c938ba7f9b0885ace0",
+    "all_entries_unchanged": true,
+    "git_status_clean": true
+  },
+  "qualification": "actual_new_GETs and actual_new_database_writes in the original receipt are declared offline-execution boundaries, not universal monitored-I/O counters. No Flask, canonical storage or native browser is executed in this independent replay.",
+  "actual_host_state": "UNKNOWN"
+}
