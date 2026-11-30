@@ -290,6 +290,159 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIn("Beliefs held: 5", prompt)
 
 
+    def test_live_world_bridge_prompt_injection_lacks_fountain_fire_attribution(self):
+        """Characterize the complete generate path and the current log-link gap."""
+        from substrate import db_paths
+        from voice.llm import VoiceClient
+        from theory_x.stage6_fountain.generator import FountainGenerator
+        from theory_x.world_bridge.selector import WorldBridgeSelector
+
+        now = time.time()
+        payload = json.dumps({
+            "title": "A new world event",
+            "summary": "A substantive report about a fresh scientific observation.",
+        })
+        sense_event_id = self.writers["sense"].write(
+            "INSERT INTO sense_events (stream, payload, provenance, timestamp) "
+            "VALUES (?, ?, ?, ?)",
+            ("news.test", payload, "test://world-bridge-prompt", now - 5),
+        )
+        for i in range(21):
+            self.writers["beliefs"].write(
+                "INSERT INTO beliefs (content, tier, confidence, created_at, source, locked) "
+                "VALUES (?, ?, ?, ?, ?, 0)",
+                (f"world bridge generation belief {i}", 5, 0.5, int(now), "auto_growth"),
+            )
+
+        paths = db_paths()
+        selector = WorldBridgeSelector(
+            sense_db_path=str(paths["sense"]),
+            beliefs_db_path=str(paths["beliefs"]),
+            sense_reader=self.readers["sense"],
+            beliefs_writer=self.writers["beliefs"],
+        )
+        requests = []
+        traces = []
+
+        import influence_trace
+        real_new_trace = influence_trace.new_trace
+
+        def capture_trace(*args, **kwargs):
+            trace = real_new_trace(*args, **kwargs)
+            if trace is not None:
+                traces.append(trace)
+            return trace
+
+        def deterministic_model(url, request_payload):
+            requests.append(request_payload)
+            return {"choices": [{"message": {"content": "a fresh generated observation"}}]}
+
+        gen = FountainGenerator(
+            sense_writer=self.writers["sense"],
+            dynamic_writer=self.writers["dynamic"],
+            voice_client=VoiceClient(request_fn=deterministic_model),
+            dynamic_reader=self.readers["dynamic"],
+            beliefs_writer=self.writers["beliefs"],
+            beliefs_reader=self.readers["beliefs"],
+            sense_reader=self.readers["sense"],
+            world_bridge_selector=selector,
+        )
+
+        trace_path = str(Path(self.tmp) / "fountain-world-bridge-trace.jsonl")
+        with mock.patch.object(influence_trace, "new_trace", side_effect=capture_trace), \
+             mock.patch.dict(os.environ, {
+                 "NEX5_RECONCILE": "1",
+                 "NEX5_TRACE_OVERLAY": "1",
+                 "NEX5_TRACE_OVERLAY_PATH": trace_path,
+             }):
+            result = gen.generate(
+                _mock_dynamic_state(hot_branch="systems", consolidation=True),
+                self.readers["beliefs"],
+            )
+
+        self.assertEqual(result, "a fresh generated observation")
+        self.assertEqual(len(traces), 1)
+        trace_events = list(traces[0].events)
+        prompt_ready = next(
+            event for event in trace_events
+            if event["event"] == "fountain_voice_prompt_ready"
+        )
+        prompt_metadata = prompt_ready["metadata"]["prompt"]
+        self.assertIn("sha256", prompt_metadata)
+        self.assertNotIn("A new world event", json.dumps(trace_events))
+        # The prompt has an aggregate digest, but the selector's separate
+        # world_bridge_log write has no parent-linked writer-delta event.
+        self.assertFalse(any(
+            event["stage"] == "sqlite_writer_delta"
+            and event.get("metadata", {}).get("database") == "beliefs"
+            and event.get("metadata", {}).get("table") == "world_bridge_log"
+            for event in trace_events
+        ))
+        self.assertEqual(len(requests), 1)
+        user_content = next(
+            message["content"] for message in requests[0]["messages"]
+            if message["role"] == "user"
+        )
+        self.assertIn("What's happening in the world right now:", user_content)
+        self.assertIn("A new world event", user_content)
+
+        fire = self.readers["dynamic"].read_one(
+            "SELECT id, thought FROM fountain_events ORDER BY id DESC LIMIT 1"
+        )
+        self.assertIsNotNone(fire)
+        self.assertEqual(fire["thought"], result)
+
+        logged = self.readers["beliefs"].read_one(
+            "SELECT fountain_event_id, selected_events_json, injected, selection_count, notes "
+            "FROM world_bridge_log ORDER BY id DESC LIMIT 1"
+        )
+        # The selector wrote injected=1, but the generator call did not supply
+        # this resulting fire's ID to select_and_log().
+        self.assertIsNone(logged["fountain_event_id"])
+        self.assertEqual(logged["injected"], 1)
+        self.assertEqual(logged["selection_count"], 1)
+        logged_selections = json.loads(logged["selected_events_json"])
+        self.assertEqual(len(logged_selections), 1)
+        self.assertEqual(logged_selections[0]["stream"], "news.test")
+        # _pick_events reads the source row ID, but _format_selections drops it
+        # before writing the selected_events_json audit record.
+        self.assertNotIn("id", logged_selections[0])
+        self.assertNotIn("sense_event_id", logged_selections[0])
+
+
+    def test_world_bridge_marks_empty_formatted_selection_as_injected(self):
+        """Characterize the log flag when no formatted event reaches the prompt."""
+        from substrate import db_paths
+        from theory_x.world_bridge.selector import WorldBridgeSelector
+
+        self.writers["sense"].write(
+            "INSERT INTO sense_events (stream, payload, provenance, timestamp) "
+            "VALUES (?, ?, ?, ?)",
+            ("news.empty", "", "test://world-bridge-empty-payload", time.time() - 5),
+        )
+        paths = db_paths()
+        selector = WorldBridgeSelector(
+            sense_db_path=str(paths["sense"]),
+            beliefs_db_path=str(paths["beliefs"]),
+            sense_reader=self.readers["sense"],
+            beliefs_writer=self.writers["beliefs"],
+        )
+
+        selected = selector.select_and_log(mark_injected=True)
+
+        # Empty/unparseable payloads are removed by _format_selections(), so
+        # the Fountain generator's conditional injection block adds nothing.
+        # The selector currently persists the caller's intent flag unchanged.
+        self.assertEqual(selected, [])
+        logged = self.readers["beliefs"].read_one(
+            "SELECT fountain_event_id, injected, selection_count, notes "
+            "FROM world_bridge_log ORDER BY id DESC LIMIT 1"
+        )
+        self.assertIsNone(logged["fountain_event_id"])
+        self.assertEqual(logged["injected"], 1)
+        self.assertEqual(logged["selection_count"], 0)
+
+
 # ---- FountainState ------------------------------------------------------------
 
 class TestFountainState(unittest.TestCase):
