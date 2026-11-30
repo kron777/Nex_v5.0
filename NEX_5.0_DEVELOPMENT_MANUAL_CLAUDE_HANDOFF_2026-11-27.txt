@@ -1,12 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §178 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Current CI checkpoint:** §177 qualifies the independently reviewed communication experiment; §176 adds the overlapping A-first completion control and exact CI receipts; §175 retains the four-case history-consumer extension. §§171–174 preserve earlier exact head/base/tested-merge receipts and the separate communication-verification probe. The result at e942226a remains historical evidence in §147.
+**Record extends through:** §181 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current evidence checkpoint:** §181 follows a correct delivered reply through assistant-write failure into next-turn history; §180 separates equal numeric values from operation ownership; §179 independently rechecks C v2 and records the bounded typed numeric experiment; §178 preserves C's corrections. §177 retains the original assessment; §176 adds the overlapping A-first completion control and exact CI receipts; §175 retains the four-case history-consumer extension. Earlier receipts retain their exact source and tested-merge identities. The result at e942226a remains historical evidence in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
-**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims; §178 records the accepted corrections and the v2 checker/runner. See manual Supplements 94–101, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
+**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request; §176 reverses completion order with both turns in flight and records the five-case source observer; §177 reviews C’s communication checker and evidence claims; §178 records the accepted corrections and the v2 checker/runner; §179 adds independent v2 runner qualifications and a typed numeric/whole-reply grammar experiment. §180 records the equal-value operation-binding control; §181 characterizes assistant-write failure and next-turn history. See manual Supplements 94–104, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -293,7 +293,7 @@ When in doubt: the current source and approved governing documents win—not thi
 
 ---
 
-*Last amended: 30 November 2026 — current evidence extends through §177; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
+*Last amended: 30 November 2026 — current evidence extends through §181; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
 
 
 
@@ -4405,3 +4405,54 @@ Next on C's research line: reconcile the twelve-mutation inventory, add signed-v
 **Next:** a typed-result normalization probe (signed finite `Decimal`, decimal and exponent forms, declared units, abstention otherwise).
 
 No production code, prompt, schema, store, authority, approval or frozen-specification change. Phase 0 / Gate 0 remains pending.
+
+
+## §179 — Exact numeric values and whole-reply grammar, with independent v2 runner review (30 November 2026)
+
+The founder requested continued work and relevant persistence after the C assessment. The assessment remains in `research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md`, unchanged from `98cff6a9` through C's `a615b2ee` continuation. The new independent experiment is `research/NEX_TYPED_NUMERIC_COMMUNICATION_CONTRACT_2026-11-30.md`, with a separate script and complete JSON receipt under `research/experiments/exp_typed_numeric_claim_contract_2026_11_30.*`. C's v1/v2 artifacts are unchanged.
+
+The explicitly fixture-supplied contract is a confirmed, dimensionless, finite exact decimal and a whole reply of `The result is NUM` with an optional final period and outer ASCII whitespace. Exact Decimal comparison recognizes `+555`, `555.0` and `5.55e2` as equal to `555`; it preserves the difference in `555.0000000000000000000000000001`. It never removes input operands. Unknown type/unit/verification or invalid results prevent comparison; unsupported sentence forms abstain. The explicit exponent, coefficient, token and reply limits are research choices, not runtime policy.
+
+**Measured:** 54 helper cases, 12 in-memory falsifiers and 12 real-route cases pass. The unchanged #505 route at `997d8dac1a2272ba2a8219f2a966a1bda84abba8` executes the real Python tool once per case, which returns `555`; deterministic model replies are asserted against the HTTP and stored text. C v2 still labels the unpunctuated question, reported speech, unit suffix, ratio and second-assertion fixtures consistent; the new whole-reply grammar abstains. A reply of `15` is classified different instead of disappearing as an input operand. These are controlled observations, not a real-model error-rate estimate.
+
+Independent execution reproduced the first full receipt byte-for-byte. The final revision only clarifies two metadata keys and two falsifier labels, and adds route-case inventory assertions; final 54/12/12 results match after those metadata/label/hash adjustments. Script SHA-256: `17ed9f9d5fc45934cfc4a98fc229c8da0d6c17f7b225522e2c0ba03ed82ee219`; JSON SHA-256: `190ad9a4a65dd89873312284f9549676f447c18196654b99ad6455b36e52bfc7`. Source hashes and runtime cleanliness are checked. The check runs after response/storage and adds no verification trace event. Neither operation attribution nor production enforcement follows from a matching value.
+
+### C v2 runner: reported failures versus assertion-supported evidence
+
+The original v2 probe independently passes 20 cases. The original runner reports 15 kills and 20 tests affected, matching §178's report. Actual retained JUnit results qualify that interpretation: 43 AssertionErrors and two TypeErrors, with at least one assertion failure for 14 mutations and assertion coverage of 19/20 tests. MP3a is TypeError-only; MP3b has one assertion and one TypeError. The affected test is `test_numeric_claim_values_would_leak_if_stored_as_numbers`.
+
+Separate synthetic controls confirm dirty-checkout refusal, baseline assertion/collection aborts, and mutation-child collection errors being labeled ERROR. A call-phase RuntimeError is instead a JUnit failure and can be counted KILLED; an all-skipped baseline is accepted. Thus the guards distinguish JUnit failure from collection/setup error, not assertion failures from every execution exception or passed tests from skipped cases. Preserve the fifteen-entry inventory and distinguish these controls from the original matrix. The retained `research/experiments/exp_reply_communication_v2_runner_review_2026_11_30.py` and matching JSON document both observations; C's scripts are not rewritten. A separate in-memory prerequisite assertion makes MP3a fail explicitly on an integer output instead of through TypeError: 20-case baseline, one shape AssertionError under MP3a, zero TypeErrors. That strengthened control is outside the original matrix.
+
+### Exact predecessor CI and next seam
+
+At `a615b2ee`, workflow [46370041601](https://github.com/kron777/Nex_v5.0/actions/runs/46370041601), job `141684516975`, passed **3,079 tests, 7 skipped, 5 xfailed, 86 subtests** in 160.12 seconds. Actual checkout was synthetic merge `1c1351e26f8d728de36927164353b598874b0158` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox, baseline and mind-map passed with zero intentional deselections; existing missing-doctrine/P13 warnings remain. That CI does not invoke the standalone research experiments, and it is not a receipt for this new continuation.
+
+Next: equal-valued results from distinct operations, with deliberate post-hoc cross-wiring, to distinguish numeric equality from result-to-operation association. No production verifier, prompt/schema/store change, phase advance, merge or frozen-specification change. Gate 0 remains pending. See manual Supplement 102 and the backlog's verified-execution/communication evidence gap.
+
+
+## §180 — Equal values, different operations: post-hoc evidence association (30 November 2026)
+
+The next experiment is complete: `research/NEX_EQUAL_VALUE_OPERATION_BINDING_2026-11-30.md`, with `research/experiments/exp_reply_operation_binding_2026_11_30.py` and its JSON receipt. The unchanged #505 runtime executes two real calculations, `15 * 37` and `111 * 5`, each returning `555`. Both deterministic replies are returned/stored as `The result is 555.`. Calls are sequential, with separate temporary databases and one actual tool invocation each; all original route traces remain unchanged.
+
+After the routes finish, six evidence pairings vary only the supplied execution event and captured result. C v2's unchanged helpers report confirmed/consistent for all six: two own pairings, foreign execution, foreign capture, both foreign, and a pooled capture list whose last entry belongs to the other turn. The observer's reexpression of C's existing event-name/digest predicates also accepts all six; the original C ancestry test is not itself rerun against altered input.
+
+The fixture-owned identity observer labels the two own pairings bound and the four mismatches not_bound. B's execution ID is absent from A's output ancestry, but pairing B's capture with A's own execution preserves that ancestry. Capture ownership therefore needs separate evidence from execution/output reachability. The fixture derives its ownership labels from verified isolated single-call captures, actual arguments, ToolResult.input and input/event identities; production ToolResult has no new request/trace/execution field.
+
+A value-only identity falsifier causes **4 explicit AssertionErrors / 2 passes / 0 execution errors**; the restored observer again passes all six. Independent source/receipt review found no blocker, and root reproduction confirms the two actual tool calls and six pairings. Script SHA-256: `f691f92c582fd27f3e728c8f47234315fa01a59b8aafac73159b7754a107586c`; retained root JSON SHA-256: `1941bc4dc7416c225a350c011c6bba72d0a8cfc6a928946ab7cd6d79bdf92867`. Runtime source hashes and exact checkout cleanliness are verified; zero guarded Python socket connection attempts were observed. Receipts contain actual generated IDs/timestamps, so reproduction is semantic rather than byte-identical.
+
+These are deliberately mismatched post-hoc ownership records, not an observed wrong numeric reply or runtime cross-talk. The strict observer is fixture-only. No retries, concurrency, multiple tools in one route, model uptake, native browser or audio are measured here. Next review: reuse the existing selected/rejected retry evidence before adding any further composition case. No runtime/authority/frozen-specification change; Gate 0 pending. See manual Supplement 103 and the communication evidence gap in the backlog.
+
+
+## §181 — Correct delivery, failed assistant storage and the next history reader (30 November 2026)
+
+Review of #510 at `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b` confirmed that its equal/worse provenance-retry cases already preserve the correct original answer, rejected-candidate marker/digest and exact sanitizer parent. A duplicate composition case was therefore unnecessary. The continuation instead examines a selected correct reply whose assistant INSERT fails. See `research/NEX_CHAT_REPLY_STORAGE_HISTORY_2026-11-30.md` and `research/experiments/exp_chat_reply_store_failure_2026_11_30.py` with its complete JSON receipt.
+
+The two paired cases use unchanged exact #505 `997d8dac1a2272ba2a8219f2a966a1bda84abba8`; all six examined runtime files match #510. In each, A's actual Python tool returns 555 and its deterministic correct reply is delivered with HTTP 200 and tool_used=python_exec. The control commits the assistant row. The fault case raises only at A's assistant Writer.write entry before delegation to the real writer; that assistant row is absent. All other ordinary writes remain real.
+
+Generic output metadata.status remains produced in both. Separate assistant_store_status is committed versus failed, assistant_message_id is the actual row ID versus null, and only the control has the committed assistant-writer event in its exact output parents. The original selected candidate remains the sanitizer parent and the real tool execution remains in output ancestry in both cases. The HTTP response exposes neither store-status nor assistant-row ID.
+
+Next request C shares the session and explicitly enables memory. Its actual captured history block contains A's question and answer in the control, and only A's question after the injected failure. The captured prompt digest/UTF-8 length match the trace. C has no tool call; both its user and assistant writes commit. Its reply is fixed, so this establishes transcript transport rather than model uptake. Absence of A's original tool wrapper is separately checked across all C model messages; no broader absence claim is made about every context surface.
+
+**Measured:** two passing cases, four real route calls, two real tool executions and four deterministic model callbacks. Independent execution and root reproduction agree on semantic results. The script SHA-256 is `e80584f239a99cb8c4948d05d60382f8874f5b9b240c8fce982364589feac707`; retained root JSON SHA-256 is `fff8ef05b279765bef6389dec4ee5aeda9180b3b3775e80d17863b57ab4db4e7`. Runtime source/checkouts remain unchanged; no research trace event is added; zero guarded Python socket connection attempts were observed. Generated IDs/timestamps vary, so reproduction checks exact relationships and outcomes.
+
+This is a pre-delegation fixture exception, not an actual SQLite/disk/commit-then-error reproduction. The successful-delivery/failed-persistence contract remains unresolved. No retry, rollback, schema, HTTP-status or warning policy is selected. Next read-only seam: conversation reload/history consumers; native-browser limits remain in force. Phase 0 / Gate 0 unchanged. See manual Supplement 104 and the backlog's communication/persistence evidence entry.

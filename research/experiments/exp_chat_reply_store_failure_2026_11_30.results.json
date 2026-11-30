@@ -1,0 +1,2163 @@
+{
+  "artifact": "Chat reply assistant-store failure and next-turn history characterization",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "retry_coverage_reviewed_at": "45ecc9a3dda39e73a77a415c6d00ec52eb421d8b",
+  "script_sha256": "e80584f239a99cb8c4948d05d60382f8874f5b9b240c8fce982364589feac707",
+  "runtime_source_sha256": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+    "theory_x/stage_capability/tool_caller.py": "2e39956c939381ef1dcc09d1eb7f8ba9f3a7215d8c2105936c029f3570102bd8",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90",
+    "voice/llm.py": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92"
+  },
+  "python_version": "3.12.14",
+  "cases_passed": 2,
+  "cases": [
+    {
+      "case": "successful_store",
+      "injected_assistant_write_failure": false,
+      "fault_location": null,
+      "real_tool_calls": [
+        {
+          "turn": "A",
+          "tool_name": "python_exec",
+          "kwargs": {
+            "code": "print(15 * 37)"
+          },
+          "result": {
+            "tool_name": "python_exec",
+            "input": "print(15 * 37)",
+            "output": "555",
+            "success": true,
+            "error": ""
+          }
+        }
+      ],
+      "A": {
+        "http_status": 200,
+        "payload": {
+          "register": "Philosophical",
+          "session_id": "store-failure-session",
+          "text": "The result is 555.",
+          "tool_used": "python_exec",
+          "voice_ok": true
+        },
+        "fixture_tool_result_matches_independent_expected": true,
+        "fixed_returned_reply_is_fixture_correct": true,
+        "stored_rows_after_response": [
+          {
+            "id": 1,
+            "role": "user",
+            "content": "calculate 15 * 37",
+            "tool_used": null
+          },
+          {
+            "id": 2,
+            "role": "nex",
+            "content": "The result is 555.",
+            "tool_used": "python_exec"
+          }
+        ],
+        "output_event_id": "e81cac895e47455daa4ce4a6ac5f38ea",
+        "candidate_event_id": "8930f9aa55d84323ac8fc7ac401962ed",
+        "sanitized_event_id": "9b528bc47c754212af1616f02340a3de",
+        "assistant_store_status": "committed",
+        "assistant_message_id": 2,
+        "assistant_write_trace_event_ids": [
+          "fb0f0e1ffaa343549091e29428b78f32"
+        ],
+        "runtime_trace": [
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "fb277d4c0a3c48b7b58df91ee23ff7ff",
+            "parent_ids": [],
+            "sequence": 1,
+            "producer": "chat_turn",
+            "stage": "input_arrival",
+            "event": "received",
+            "timestamp": 1796024640.0955486,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "is_probe": false,
+              "source": "gui.server.api_chat",
+              "sha256": "sha256:94e4bff2025e863403e7d6c5cf39ecfbfeb938d37109e22b5026a0efc8370006",
+              "length": 17
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "a758254c1b6f4ee499c10510c02d8e80",
+            "parent_ids": [
+              "fb277d4c0a3c48b7b58df91ee23ff7ff"
+            ],
+            "sequence": 2,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.0961664,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "user",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 1,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "e83045a02f9f4145bf486ca4a5ed9e5e",
+            "parent_ids": [
+              "fb277d4c0a3c48b7b58df91ee23ff7ff"
+            ],
+            "sequence": 3,
+            "producer": "chat_turn",
+            "stage": "tool_use",
+            "event": "tool_execution",
+            "timestamp": 1796024640.09664,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "tool_name": "python_exec",
+              "success": true,
+              "error_type": null
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "bb01f1f06c504142b87cfe4cfaa87ad1",
+            "parent_ids": [
+              "e83045a02f9f4145bf486ca4a5ed9e5e"
+            ],
+            "sequence": 4,
+            "producer": "chat_turn",
+            "stage": "tool_use",
+            "event": "tool_prompt_injected",
+            "timestamp": 1796024640.0968926,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "tool_name": "python_exec",
+              "injection_length": 89
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "9d2294de7bb14077b39989995db11619",
+            "parent_ids": [
+              "fb277d4c0a3c48b7b58df91ee23ff7ff"
+            ],
+            "sequence": 5,
+            "producer": "chat_turn",
+            "stage": "register_arbitration",
+            "event": "register_finalised",
+            "timestamp": 1796024640.097104,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "initial_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "final_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "membrane_overrode": false
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "823deca32c9b498b82c423dcacf414d3",
+            "parent_ids": [
+              "fb277d4c0a3c48b7b58df91ee23ff7ff",
+              "9d2294de7bb14077b39989995db11619"
+            ],
+            "sequence": 6,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "candidates_selected",
+            "timestamp": 1796024640.0997374,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "pre_ablation_order": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "ablation_changed_pool": false,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_ids": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "candidate_kinds": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "candidate_count": 13
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "9def57b196274ecfb0dfc81405416e31",
+            "parent_ids": [
+              "823deca32c9b498b82c423dcacf414d3"
+            ],
+            "sequence": 7,
+            "producer": "chat_turn",
+            "stage": "salience_workspace",
+            "event": "selection_recorded",
+            "timestamp": 1796024640.1001725,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "workspace_enabled": false,
+              "block_count": 13,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "selected_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "strategy": "ordered_concatenation"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "def0be53f190479f9e138c11f3580235",
+            "parent_ids": [
+              "fb277d4c0a3c48b7b58df91ee23ff7ff",
+              "9def57b196274ecfb0dfc81405416e31",
+              "9d2294de7bb14077b39989995db11619",
+              "bb01f1f06c504142b87cfe4cfaa87ad1"
+            ],
+            "sequence": 8,
+            "producer": "chat_turn",
+            "stage": "prompt_assembly",
+            "event": "chat_prompt_ready",
+            "timestamp": 1796024640.1003983,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "prompt": {
+                "sha256": "sha256:f3610bdf1b964f127f53e2cc88f83b48f531ed765643ff2bb70d026e4104cbf1",
+                "length": 465,
+                "value_type": "str"
+              },
+              "belief_block_chars": 90,
+              "faculty_block_chars": 0
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "8930f9aa55d84323ac8fc7ac401962ed",
+            "parent_ids": [
+              "def0be53f190479f9e138c11f3580235"
+            ],
+            "sequence": 9,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "voice_model_reply",
+            "timestamp": 1796024640.100943,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+                "length": 18,
+                "value_type": "str"
+              },
+              "register": "Philosophical",
+              "voice_ok": true
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "9b528bc47c754212af1616f02340a3de",
+            "parent_ids": [
+              "8930f9aa55d84323ac8fc7ac401962ed"
+            ],
+            "sequence": 10,
+            "producer": "chat_turn",
+            "stage": "output_filter",
+            "event": "chat_reply_sanitized",
+            "timestamp": 1796024640.1012409,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+                "length": 18,
+                "value_type": "str"
+              },
+              "length": 18
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "fb0f0e1ffaa343549091e29428b78f32",
+            "parent_ids": [
+              "9b528bc47c754212af1616f02340a3de"
+            ],
+            "sequence": 11,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.1015875,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "nex",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 2,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "f4e9504134c942aab6b1b2d4a06059aa",
+            "parent_ids": [
+              "9b528bc47c754212af1616f02340a3de"
+            ],
+            "sequence": 12,
+            "producer": "chat_turn",
+            "stage": "gate",
+            "event": "decision",
+            "timestamp": 1796024640.1017892,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "gate": "chat_crystallization_gate",
+              "decision": "NOT_APPLICABLE",
+              "reason_code": "chat_reply_is_not_a_belief_write"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "27feabb1a03847d797002f68861fcf6f",
+            "event_id": "e81cac895e47455daa4ce4a6ac5f38ea",
+            "parent_ids": [
+              "9b528bc47c754212af1616f02340a3de",
+              "fb0f0e1ffaa343549091e29428b78f32",
+              "f4e9504134c942aab6b1b2d4a06059aa"
+            ],
+            "sequence": 13,
+            "producer": "chat_turn",
+            "stage": "output",
+            "event": "result",
+            "timestamp": 1796024640.102067,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "voice_ok": true,
+              "assistant_message_id": 2,
+              "assistant_store_status": "committed",
+              "tool_used": {
+                "sha256": "sha256:e7d166cbaa42a857f509b8fdec495bce6a1254fc9da1dee8681d20dd2185d22e",
+                "length": 11,
+                "value_type": "str"
+              },
+              "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+              "length": 18,
+              "output_kind": "chat_reply",
+              "status": "produced"
+            }
+          }
+        ]
+      },
+      "C": {
+        "http_status": 200,
+        "payload": {
+          "register": "Philosophical",
+          "session_id": "store-failure-session",
+          "text": "Acknowledged.",
+          "tool_used": null,
+          "voice_ok": true
+        },
+        "memory_enabled_for_admin_session": true,
+        "actual_model_request_history_lines": [
+          "  Jon: calculate 15 * 37",
+          "  You: The result is 555."
+        ],
+        "actual_model_user_prompt_digest": "sha256:cf8550662ced38957f85847596c7fdc511ba990a766f62bc6f1767e53f0a0b58",
+        "actual_model_user_prompt_utf8_bytes": 362,
+        "original_tool_wrapper_in_model_messages": false,
+        "new_tool_calls": 0,
+        "runtime_trace": [
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "a63f811d837a43bf955da106b34c4cdb",
+            "parent_ids": [],
+            "sequence": 1,
+            "producer": "chat_turn",
+            "stage": "input_arrival",
+            "event": "received",
+            "timestamp": 1796024640.1034865,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "is_probe": false,
+              "source": "gui.server.api_chat",
+              "sha256": "sha256:33a4bad5f6ea2d3eda19e55cafda755b40881af4005b37b24a5bdce10efb899b",
+              "length": 41
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "42f831f3fe1444c28f65c93ff640b2fd",
+            "parent_ids": [
+              "a63f811d837a43bf955da106b34c4cdb"
+            ],
+            "sequence": 2,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.1039288,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "user",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 3,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "788cb9127c6149ec8c69505c1eb4cbfd",
+            "parent_ids": [
+              "a63f811d837a43bf955da106b34c4cdb"
+            ],
+            "sequence": 3,
+            "producer": "chat_turn",
+            "stage": "register_arbitration",
+            "event": "register_finalised",
+            "timestamp": 1796024640.1042435,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "initial_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "final_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "membrane_overrode": false
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "3bb6f4892cf24240966edc035652eb1f",
+            "parent_ids": [
+              "a63f811d837a43bf955da106b34c4cdb",
+              "788cb9127c6149ec8c69505c1eb4cbfd"
+            ],
+            "sequence": 4,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "candidates_selected",
+            "timestamp": 1796024640.1059217,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "pre_ablation_order": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "ablation_changed_pool": false,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_ids": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "candidate_kinds": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "candidate_count": 13
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "9da1785739c34db5aeaed8081073a8c0",
+            "parent_ids": [
+              "3bb6f4892cf24240966edc035652eb1f"
+            ],
+            "sequence": 5,
+            "producer": "chat_turn",
+            "stage": "salience_workspace",
+            "event": "selection_recorded",
+            "timestamp": 1796024640.1061966,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "workspace_enabled": false,
+              "block_count": 13,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "selected_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "strategy": "ordered_concatenation"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "fa8512938d074c0abcc60a16cf82a361",
+            "parent_ids": [
+              "a63f811d837a43bf955da106b34c4cdb",
+              "9da1785739c34db5aeaed8081073a8c0",
+              "788cb9127c6149ec8c69505c1eb4cbfd"
+            ],
+            "sequence": 6,
+            "producer": "chat_turn",
+            "stage": "prompt_assembly",
+            "event": "chat_prompt_ready",
+            "timestamp": 1796024640.106429,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "prompt": {
+                "sha256": "sha256:cf8550662ced38957f85847596c7fdc511ba990a766f62bc6f1767e53f0a0b58",
+                "length": 362,
+                "value_type": "str"
+              },
+              "belief_block_chars": 0,
+              "faculty_block_chars": 319
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "dbce68e2d1ae4f75a2a1405032af01f4",
+            "parent_ids": [
+              "fa8512938d074c0abcc60a16cf82a361"
+            ],
+            "sequence": 7,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "voice_model_reply",
+            "timestamp": 1796024640.106669,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:a2542670074ea3e0c6876ad6d0f75e2dc933461c6b765c0c5fab376a498215b8",
+                "length": 13,
+                "value_type": "str"
+              },
+              "register": "Philosophical",
+              "voice_ok": true
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "7af6c1eaaee847a088124cd69f8d3721",
+            "parent_ids": [
+              "dbce68e2d1ae4f75a2a1405032af01f4"
+            ],
+            "sequence": 8,
+            "producer": "chat_turn",
+            "stage": "output_filter",
+            "event": "chat_reply_sanitized",
+            "timestamp": 1796024640.10731,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:a2542670074ea3e0c6876ad6d0f75e2dc933461c6b765c0c5fab376a498215b8",
+                "length": 13,
+                "value_type": "str"
+              },
+              "length": 13
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "4ed77621c11d42358e8bd0aa6d509d3d",
+            "parent_ids": [
+              "7af6c1eaaee847a088124cd69f8d3721"
+            ],
+            "sequence": 9,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.107743,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "nex",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 4,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "759f53b074e14248bcc39871f73c323b",
+            "parent_ids": [
+              "7af6c1eaaee847a088124cd69f8d3721"
+            ],
+            "sequence": 10,
+            "producer": "chat_turn",
+            "stage": "gate",
+            "event": "decision",
+            "timestamp": 1796024640.1079895,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "gate": "chat_crystallization_gate",
+              "decision": "NOT_APPLICABLE",
+              "reason_code": "chat_reply_is_not_a_belief_write"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "9b5d1dba4f5f446b9f41b45dedbcb24d",
+            "event_id": "0be09bdaec74497e8788a7adbc2eac0d",
+            "parent_ids": [
+              "7af6c1eaaee847a088124cd69f8d3721",
+              "4ed77621c11d42358e8bd0aa6d509d3d",
+              "759f53b074e14248bcc39871f73c323b"
+            ],
+            "sequence": 11,
+            "producer": "chat_turn",
+            "stage": "output",
+            "event": "result",
+            "timestamp": 1796024640.1081781,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "voice_ok": true,
+              "assistant_message_id": 4,
+              "assistant_store_status": "committed",
+              "tool_used": null,
+              "sha256": "sha256:a2542670074ea3e0c6876ad6d0f75e2dc933461c6b765c0c5fab376a498215b8",
+              "length": 13,
+              "output_kind": "chat_reply",
+              "status": "produced"
+            }
+          }
+        ]
+      },
+      "actual_model_calls": 2,
+      "message_write_observations": [
+        {
+          "turn": "A",
+          "role": "user",
+          "targeted_A_assistant_insert": false,
+          "delegated_to_real_writer": true,
+          "content": "calculate 15 * 37",
+          "returned_row_id": 1
+        },
+        {
+          "turn": "A",
+          "role": "nex",
+          "targeted_A_assistant_insert": true,
+          "delegated_to_real_writer": true,
+          "content": "The result is 555.",
+          "returned_row_id": 2
+        },
+        {
+          "turn": "C",
+          "role": "user",
+          "targeted_A_assistant_insert": false,
+          "delegated_to_real_writer": true,
+          "content": "Please acknowledge the previous exchange.",
+          "returned_row_id": 3
+        },
+        {
+          "turn": "C",
+          "role": "nex",
+          "targeted_A_assistant_insert": false,
+          "delegated_to_real_writer": true,
+          "content": "Acknowledged.",
+          "returned_row_id": 4
+        }
+      ],
+      "final_stored_rows": [
+        {
+          "id": 1,
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "tool_used": null
+        },
+        {
+          "id": 2,
+          "role": "nex",
+          "content": "The result is 555.",
+          "tool_used": "python_exec"
+        },
+        {
+          "id": 3,
+          "role": "user",
+          "content": "Please acknowledge the previous exchange.",
+          "tool_used": null
+        },
+        {
+          "id": 4,
+          "role": "nex",
+          "content": "Acknowledged.",
+          "tool_used": null
+        }
+      ],
+      "persisted_jsonl_equals_A_then_C_events": true,
+      "A_trace_prefix_unchanged_during_C": true,
+      "trace_sha256": "3f1292493226308eed184e73edef485b0ee4a6b8d7eca74229768f39d4e6992b"
+    },
+    {
+      "case": "assistant_insert_failure",
+      "injected_assistant_write_failure": true,
+      "fault_location": "A assistant Writer.write entry, before delegation",
+      "real_tool_calls": [
+        {
+          "turn": "A",
+          "tool_name": "python_exec",
+          "kwargs": {
+            "code": "print(15 * 37)"
+          },
+          "result": {
+            "tool_name": "python_exec",
+            "input": "print(15 * 37)",
+            "output": "555",
+            "success": true,
+            "error": ""
+          }
+        }
+      ],
+      "A": {
+        "http_status": 200,
+        "payload": {
+          "register": "Philosophical",
+          "session_id": "store-failure-session",
+          "text": "The result is 555.",
+          "tool_used": "python_exec",
+          "voice_ok": true
+        },
+        "fixture_tool_result_matches_independent_expected": true,
+        "fixed_returned_reply_is_fixture_correct": true,
+        "stored_rows_after_response": [
+          {
+            "id": 1,
+            "role": "user",
+            "content": "calculate 15 * 37",
+            "tool_used": null
+          }
+        ],
+        "output_event_id": "07d995bc94e543f59b8f2c8a1196d3ec",
+        "candidate_event_id": "5369c4955b45452f819b848a5f4b4cb4",
+        "sanitized_event_id": "a957746e3aef4083a1e9c9471a9d5616",
+        "assistant_store_status": "failed",
+        "assistant_message_id": null,
+        "assistant_write_trace_event_ids": [],
+        "runtime_trace": [
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "e2b08bd21ae34c299c363d1ee213cc22",
+            "parent_ids": [],
+            "sequence": 1,
+            "producer": "chat_turn",
+            "stage": "input_arrival",
+            "event": "received",
+            "timestamp": 1796024640.2150323,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "is_probe": false,
+              "source": "gui.server.api_chat",
+              "sha256": "sha256:94e4bff2025e863403e7d6c5cf39ecfbfeb938d37109e22b5026a0efc8370006",
+              "length": 17
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "a2beb55a0a8245e88c89447842b89cfa",
+            "parent_ids": [
+              "e2b08bd21ae34c299c363d1ee213cc22"
+            ],
+            "sequence": 2,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.2154036,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "user",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 1,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "f0f39396826a4336aa03cd3422b18b8b",
+            "parent_ids": [
+              "e2b08bd21ae34c299c363d1ee213cc22"
+            ],
+            "sequence": 3,
+            "producer": "chat_turn",
+            "stage": "tool_use",
+            "event": "tool_execution",
+            "timestamp": 1796024640.215755,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "tool_name": "python_exec",
+              "success": true,
+              "error_type": null
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "58e37cd5162f4c9f86974dd1421aa77e",
+            "parent_ids": [
+              "f0f39396826a4336aa03cd3422b18b8b"
+            ],
+            "sequence": 4,
+            "producer": "chat_turn",
+            "stage": "tool_use",
+            "event": "tool_prompt_injected",
+            "timestamp": 1796024640.2159913,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "tool_name": "python_exec",
+              "injection_length": 89
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "e57bb8d22570467bbc1db09fa744156e",
+            "parent_ids": [
+              "e2b08bd21ae34c299c363d1ee213cc22"
+            ],
+            "sequence": 5,
+            "producer": "chat_turn",
+            "stage": "register_arbitration",
+            "event": "register_finalised",
+            "timestamp": 1796024640.2161753,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "initial_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "final_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "membrane_overrode": false
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "b540c79c146e494681b97a14b826c3b3",
+            "parent_ids": [
+              "e2b08bd21ae34c299c363d1ee213cc22",
+              "e57bb8d22570467bbc1db09fa744156e"
+            ],
+            "sequence": 6,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "candidates_selected",
+            "timestamp": 1796024640.2174459,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "pre_ablation_order": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "ablation_changed_pool": false,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_ids": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "candidate_kinds": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "candidate_count": 13
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "28f20f1ed5c745eb846afb118bd92c62",
+            "parent_ids": [
+              "b540c79c146e494681b97a14b826c3b3"
+            ],
+            "sequence": 7,
+            "producer": "chat_turn",
+            "stage": "salience_workspace",
+            "event": "selection_recorded",
+            "timestamp": 1796024640.2177162,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "workspace_enabled": false,
+              "block_count": 13,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "selected_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "strategy": "ordered_concatenation"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "ea452aaee0dd45289061ff8f59bb7420",
+            "parent_ids": [
+              "e2b08bd21ae34c299c363d1ee213cc22",
+              "28f20f1ed5c745eb846afb118bd92c62",
+              "e57bb8d22570467bbc1db09fa744156e",
+              "58e37cd5162f4c9f86974dd1421aa77e"
+            ],
+            "sequence": 8,
+            "producer": "chat_turn",
+            "stage": "prompt_assembly",
+            "event": "chat_prompt_ready",
+            "timestamp": 1796024640.2179577,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "prompt": {
+                "sha256": "sha256:f3610bdf1b964f127f53e2cc88f83b48f531ed765643ff2bb70d026e4104cbf1",
+                "length": 465,
+                "value_type": "str"
+              },
+              "belief_block_chars": 90,
+              "faculty_block_chars": 0
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "5369c4955b45452f819b848a5f4b4cb4",
+            "parent_ids": [
+              "ea452aaee0dd45289061ff8f59bb7420"
+            ],
+            "sequence": 9,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "voice_model_reply",
+            "timestamp": 1796024640.2182002,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+                "length": 18,
+                "value_type": "str"
+              },
+              "register": "Philosophical",
+              "voice_ok": true
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "a957746e3aef4083a1e9c9471a9d5616",
+            "parent_ids": [
+              "5369c4955b45452f819b848a5f4b4cb4"
+            ],
+            "sequence": 10,
+            "producer": "chat_turn",
+            "stage": "output_filter",
+            "event": "chat_reply_sanitized",
+            "timestamp": 1796024640.218402,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+                "length": 18,
+                "value_type": "str"
+              },
+              "length": 18
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "d02734ae968149a68a454a3545e4f2a4",
+            "parent_ids": [
+              "a957746e3aef4083a1e9c9471a9d5616"
+            ],
+            "sequence": 11,
+            "producer": "chat_turn",
+            "stage": "gate",
+            "event": "decision",
+            "timestamp": 1796024640.2204027,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "gate": "chat_crystallization_gate",
+              "decision": "NOT_APPLICABLE",
+              "reason_code": "chat_reply_is_not_a_belief_write"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "60c4ff6124ad41cba7ec2589533cb9dc",
+            "event_id": "07d995bc94e543f59b8f2c8a1196d3ec",
+            "parent_ids": [
+              "a957746e3aef4083a1e9c9471a9d5616",
+              "d02734ae968149a68a454a3545e4f2a4"
+            ],
+            "sequence": 12,
+            "producer": "chat_turn",
+            "stage": "output",
+            "event": "result",
+            "timestamp": 1796024640.2206585,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "voice_ok": true,
+              "assistant_message_id": null,
+              "assistant_store_status": "failed",
+              "tool_used": {
+                "sha256": "sha256:e7d166cbaa42a857f509b8fdec495bce6a1254fc9da1dee8681d20dd2185d22e",
+                "length": 11,
+                "value_type": "str"
+              },
+              "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+              "length": 18,
+              "output_kind": "chat_reply",
+              "status": "produced"
+            }
+          }
+        ]
+      },
+      "C": {
+        "http_status": 200,
+        "payload": {
+          "register": "Philosophical",
+          "session_id": "store-failure-session",
+          "text": "Acknowledged.",
+          "tool_used": null,
+          "voice_ok": true
+        },
+        "memory_enabled_for_admin_session": true,
+        "actual_model_request_history_lines": [
+          "  Jon: calculate 15 * 37"
+        ],
+        "actual_model_user_prompt_digest": "sha256:16b8ff3a7e96666ca2a48b0f968ca38e46ffadbe098bc2dde6a2c96bfecb7f7e",
+        "actual_model_user_prompt_utf8_bytes": 336,
+        "original_tool_wrapper_in_model_messages": false,
+        "new_tool_calls": 0,
+        "runtime_trace": [
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "30335440727b4d8bbba572bb4e8db0b6",
+            "parent_ids": [],
+            "sequence": 1,
+            "producer": "chat_turn",
+            "stage": "input_arrival",
+            "event": "received",
+            "timestamp": 1796024640.222097,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "is_probe": false,
+              "source": "gui.server.api_chat",
+              "sha256": "sha256:33a4bad5f6ea2d3eda19e55cafda755b40881af4005b37b24a5bdce10efb899b",
+              "length": 41
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "c773f92fa84d4ff6b5cbbbc2cdafa44b",
+            "parent_ids": [
+              "30335440727b4d8bbba572bb4e8db0b6"
+            ],
+            "sequence": 2,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.2224085,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "user",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 2,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "309ed0c26f3449fe8a9fbfc3e19e5cf6",
+            "parent_ids": [
+              "30335440727b4d8bbba572bb4e8db0b6"
+            ],
+            "sequence": 3,
+            "producer": "chat_turn",
+            "stage": "register_arbitration",
+            "event": "register_finalised",
+            "timestamp": 1796024640.2226458,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "initial_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "final_register": {
+                "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+                "length": 13,
+                "value_type": "str"
+              },
+              "membrane_overrode": false
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "e5fd3d646e3c444cb81f6b838498d5e8",
+            "parent_ids": [
+              "30335440727b4d8bbba572bb4e8db0b6",
+              "309ed0c26f3449fe8a9fbfc3e19e5cf6"
+            ],
+            "sequence": 4,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "candidates_selected",
+            "timestamp": 1796024640.2242515,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "pre_ablation_order": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "ablation_changed_pool": false,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_ids": [
+                {
+                  "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                  "length": 15,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                  "length": 7,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                  "length": 10,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                  "length": 12,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                  "length": 5,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                  "length": 8,
+                  "value_type": "str"
+                },
+                {
+                  "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                  "length": 3,
+                  "value_type": "str"
+                }
+              ],
+              "candidate_kinds": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "candidate_count": 13
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "868b44241aff4e7b9fba81515e1d0071",
+            "parent_ids": [
+              "e5fd3d646e3c444cb81f6b838498d5e8"
+            ],
+            "sequence": 5,
+            "producer": "chat_turn",
+            "stage": "salience_workspace",
+            "event": "selection_recorded",
+            "timestamp": 1796024640.2245455,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "workspace_enabled": false,
+              "block_count": 13,
+              "source": "gui.server._assemble_chat_blocks",
+              "candidate_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "selected_order": [
+                "operator",
+                "operator_anchor",
+                "compassion",
+                "compass",
+                "equanimity",
+                "apramada",
+                "virya",
+                "sraddha",
+                "prasrabdhi",
+                "affect_carry",
+                "convo",
+                "spectrum",
+                "tag"
+              ],
+              "strategy": "ordered_concatenation"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "8ccc21c20ff3416d86a26b0f6bbd1285",
+            "parent_ids": [
+              "30335440727b4d8bbba572bb4e8db0b6",
+              "868b44241aff4e7b9fba81515e1d0071",
+              "309ed0c26f3449fe8a9fbfc3e19e5cf6"
+            ],
+            "sequence": 6,
+            "producer": "chat_turn",
+            "stage": "prompt_assembly",
+            "event": "chat_prompt_ready",
+            "timestamp": 1796024640.224751,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "prompt": {
+                "sha256": "sha256:16b8ff3a7e96666ca2a48b0f968ca38e46ffadbe098bc2dde6a2c96bfecb7f7e",
+                "length": 336,
+                "value_type": "str"
+              },
+              "belief_block_chars": 0,
+              "faculty_block_chars": 293
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "298d5a93615f4d60ac4c4400394cba9c",
+            "parent_ids": [
+              "8ccc21c20ff3416d86a26b0f6bbd1285"
+            ],
+            "sequence": 7,
+            "producer": "chat_turn",
+            "stage": "candidate_generation",
+            "event": "voice_model_reply",
+            "timestamp": 1796024640.2250311,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:a2542670074ea3e0c6876ad6d0f75e2dc933461c6b765c0c5fab376a498215b8",
+                "length": 13,
+                "value_type": "str"
+              },
+              "register": "Philosophical",
+              "voice_ok": true
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "8b2ae6da889648ab8cc01d50fd18938d",
+            "parent_ids": [
+              "298d5a93615f4d60ac4c4400394cba9c"
+            ],
+            "sequence": 8,
+            "producer": "chat_turn",
+            "stage": "output_filter",
+            "event": "chat_reply_sanitized",
+            "timestamp": 1796024640.225551,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "reply": {
+                "sha256": "sha256:a2542670074ea3e0c6876ad6d0f75e2dc933461c6b765c0c5fab376a498215b8",
+                "length": 13,
+                "value_type": "str"
+              },
+              "length": 13
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "8fc2af0ab4e24a3da4567b16e911b705",
+            "parent_ids": [
+              "8b2ae6da889648ab8cc01d50fd18938d"
+            ],
+            "sequence": 9,
+            "producer": "chat_turn",
+            "stage": "sqlite_writer_delta",
+            "event": "write_result",
+            "timestamp": 1796024640.2258976,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "role": "nex",
+              "database": "conversations",
+              "table": "messages",
+              "operation": "INSERT",
+              "row_id": 3,
+              "status": "committed",
+              "transaction_scope": "single_statement_single_database"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "242c7889a8ee44029052fa6f486f8eee",
+            "parent_ids": [
+              "8b2ae6da889648ab8cc01d50fd18938d"
+            ],
+            "sequence": 10,
+            "producer": "chat_turn",
+            "stage": "gate",
+            "event": "decision",
+            "timestamp": 1796024640.2261035,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "gate": "chat_crystallization_gate",
+              "decision": "NOT_APPLICABLE",
+              "reason_code": "chat_reply_is_not_a_belief_write"
+            }
+          },
+          {
+            "schema": "nex_causal_trace/v1",
+            "trace_id": "10fa003cfcf6460396d60315a54509e4",
+            "event_id": "cf0860afbc3f47708db30e7458818bba",
+            "parent_ids": [
+              "8b2ae6da889648ab8cc01d50fd18938d",
+              "8fc2af0ab4e24a3da4567b16e911b705",
+              "242c7889a8ee44029052fa6f486f8eee"
+            ],
+            "sequence": 11,
+            "producer": "chat_turn",
+            "stage": "output",
+            "event": "result",
+            "timestamp": 1796024640.2262876,
+            "evidence_level": "L3",
+            "evidence_class": "implemented",
+            "capture_context": "fixture",
+            "metadata": {
+              "voice_ok": true,
+              "assistant_message_id": 3,
+              "assistant_store_status": "committed",
+              "tool_used": null,
+              "sha256": "sha256:a2542670074ea3e0c6876ad6d0f75e2dc933461c6b765c0c5fab376a498215b8",
+              "length": 13,
+              "output_kind": "chat_reply",
+              "status": "produced"
+            }
+          }
+        ]
+      },
+      "actual_model_calls": 2,
+      "message_write_observations": [
+        {
+          "turn": "A",
+          "role": "user",
+          "targeted_A_assistant_insert": false,
+          "delegated_to_real_writer": true,
+          "content": "calculate 15 * 37",
+          "returned_row_id": 1
+        },
+        {
+          "turn": "A",
+          "role": "nex",
+          "targeted_A_assistant_insert": true,
+          "delegated_to_real_writer": false,
+          "content": "The result is 555.",
+          "injected_failure": "RuntimeError"
+        },
+        {
+          "turn": "C",
+          "role": "user",
+          "targeted_A_assistant_insert": false,
+          "delegated_to_real_writer": true,
+          "content": "Please acknowledge the previous exchange.",
+          "returned_row_id": 2
+        },
+        {
+          "turn": "C",
+          "role": "nex",
+          "targeted_A_assistant_insert": false,
+          "delegated_to_real_writer": true,
+          "content": "Acknowledged.",
+          "returned_row_id": 3
+        }
+      ],
+      "final_stored_rows": [
+        {
+          "id": 1,
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "tool_used": null
+        },
+        {
+          "id": 2,
+          "role": "user",
+          "content": "Please acknowledge the previous exchange.",
+          "tool_used": null
+        },
+        {
+          "id": 3,
+          "role": "nex",
+          "content": "Acknowledged.",
+          "tool_used": null
+        }
+      ],
+      "persisted_jsonl_equals_A_then_C_events": true,
+      "A_trace_prefix_unchanged_during_C": true,
+      "trace_sha256": "558a7e6382f678515b3152b4f86d5178fa42e300fa20a2a7c79a480b08ddb415"
+    }
+  ],
+  "real_route_calls": 4,
+  "real_tool_invocations": 2,
+  "actual_model_calls": 4,
+  "clean_runtime_before_and_after": true,
+  "runtime_sources_unchanged": true,
+  "network_connection_attempts": [],
+  "network_observation_scope": "Python socket.connect/connect_ex/create_connection guarded during fixture execution",
+  "reproduction_contract": "Semantic observations and exact-ID relationships reproduce; generated IDs/timestamps vary.",
+  "claim_boundary": {
+    "two_cases_use_separate_temporary_databases": true,
+    "A_and_C_share_one_session_and_database_within_each_case": true,
+    "assistant_failure_is_before_real_writer_delegation": true,
+    "actual_SQLite_disk_or_commit_failure_reproduced": false,
+    "all_non_targeted_writes_use_real_writer": true,
+    "new_research_trace_events_written": false,
+    "production_source_or_policy_changed": false,
+    "persistence_remedy_selected": false,
+    "real_model_uptake_measured": false,
+    "native_browser_or_audio_executed": false,
+    "ci_collected": false
+  }
+}

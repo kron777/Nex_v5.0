@@ -1,0 +1,1676 @@
+{
+  "artifact": "Equal-value operation/result association research experiment",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "docs_source_base": "a615b2eeabe07725696550f5dcb17441bd744387",
+  "script_sha256": "f691f92c582fd27f3e728c8f47234315fa01a59b8aafac73159b7754a107586c",
+  "retained_c_v2_probe_sha256": "68f63d3acfb38ac30ea5556b96381acf3a4ea6aac1e75b2fe26a03bd3482d797",
+  "runtime_source_sha256": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "voice/llm.py": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+    "theory_x/stage_capability/tool_caller.py": "2e39956c939381ef1dcc09d1eb7f8ba9f3a7215d8c2105936c029f3570102bd8",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90",
+    "tests/test_chat_turn_lineage_characterization.py": "59ccb267e28dc885d814faaff94f39a91277492b24761449130ca67566258a8f"
+  },
+  "python_version": "3.12.14",
+  "clean_runtime_before_and_after": true,
+  "runtime_sources_unchanged": true,
+  "retained_c_source_unchanged": true,
+  "real_route_calls": 2,
+  "real_tool_invocations": 2,
+  "runtime_calls_sequential": true,
+  "runtime_calls_use_separate_temporary_databases": true,
+  "one_real_tool_invocation_per_route": true,
+  "reproduction_contract": "Semantic verdicts and exact-ID relationships reproduce; generated event IDs and timestamps vary.",
+  "real_operations": [
+    {
+      "operation": "A",
+      "input_sentence": "calculate 15 * 37",
+      "capture": {
+        "fixture_owner": "A",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "input_event_id": "eaebe677eb2a43e98aa74f8dcaf825ff",
+        "input_digest": "sha256:94e4bff2025e863403e7d6c5cf39ecfbfeb938d37109e22b5026a0efc8370006",
+        "execution_event_id": "90dd49561e5b4c19a6be4e6cea853558",
+        "tool_name": "python_exec",
+        "actual_kwargs": {
+          "code": "print(15 * 37)"
+        },
+        "actual_tool_result": {
+          "tool_name": "python_exec",
+          "input": "print(15 * 37)",
+          "output": "555",
+          "success": true,
+          "error": ""
+        },
+        "ownership_origin": "isolated_single_call_harness"
+      },
+      "returned_text": "The result is 555.",
+      "stored_rows": [
+        {
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "tool_used": null
+        },
+        {
+          "role": "nex",
+          "content": "The result is 555.",
+          "tool_used": "python_exec"
+        }
+      ],
+      "runtime_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "eaebe677eb2a43e98aa74f8dcaf825ff",
+          "parent_ids": [],
+          "sequence": 1,
+          "producer": "chat_turn",
+          "stage": "input_arrival",
+          "event": "received",
+          "timestamp": 1796023950.332293,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "is_probe": false,
+            "source": "gui.server.api_chat",
+            "sha256": "sha256:94e4bff2025e863403e7d6c5cf39ecfbfeb938d37109e22b5026a0efc8370006",
+            "length": 17
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "b18253f7a5e64e40b8a9bd0b221ee5b8",
+          "parent_ids": [
+            "eaebe677eb2a43e98aa74f8dcaf825ff"
+          ],
+          "sequence": 2,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796023950.3327167,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "user",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 1,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "90dd49561e5b4c19a6be4e6cea853558",
+          "parent_ids": [
+            "eaebe677eb2a43e98aa74f8dcaf825ff"
+          ],
+          "sequence": 3,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_execution",
+          "timestamp": 1796023950.333175,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "python_exec",
+            "success": true,
+            "error_type": null
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "cb061c85b0f14f72a20797a91d8e3d33",
+          "parent_ids": [
+            "90dd49561e5b4c19a6be4e6cea853558"
+          ],
+          "sequence": 4,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_prompt_injected",
+          "timestamp": 1796023950.3333902,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "python_exec",
+            "injection_length": 89
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "c8111dff359e4616957a356d43fd102d",
+          "parent_ids": [
+            "eaebe677eb2a43e98aa74f8dcaf825ff"
+          ],
+          "sequence": 5,
+          "producer": "chat_turn",
+          "stage": "register_arbitration",
+          "event": "register_finalised",
+          "timestamp": 1796023950.3335826,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "initial_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "final_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "membrane_overrode": false
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "6fc2662c19b94dd280d78186a4adb71a",
+          "parent_ids": [
+            "eaebe677eb2a43e98aa74f8dcaf825ff",
+            "c8111dff359e4616957a356d43fd102d"
+          ],
+          "sequence": 6,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796023950.33656,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "pre_ablation_order": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "ablation_changed_pool": false,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_ids": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "candidate_kinds": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "candidate_count": 13
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "23b2e6660b7147b2b033c135b477891b",
+          "parent_ids": [
+            "6fc2662c19b94dd280d78186a4adb71a"
+          ],
+          "sequence": 7,
+          "producer": "chat_turn",
+          "stage": "salience_workspace",
+          "event": "selection_recorded",
+          "timestamp": 1796023950.3369186,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "workspace_enabled": false,
+            "block_count": 13,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "selected_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "strategy": "ordered_concatenation"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "23595f9d38d743e981f504d12e077a4d",
+          "parent_ids": [
+            "eaebe677eb2a43e98aa74f8dcaf825ff",
+            "23b2e6660b7147b2b033c135b477891b",
+            "c8111dff359e4616957a356d43fd102d",
+            "cb061c85b0f14f72a20797a91d8e3d33"
+          ],
+          "sequence": 8,
+          "producer": "chat_turn",
+          "stage": "prompt_assembly",
+          "event": "chat_prompt_ready",
+          "timestamp": 1796023950.337151,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "prompt": {
+              "sha256": "sha256:f3610bdf1b964f127f53e2cc88f83b48f531ed765643ff2bb70d026e4104cbf1",
+              "length": 465,
+              "value_type": "str"
+            },
+            "belief_block_chars": 90,
+            "faculty_block_chars": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "eb249ca17ceb41fb8395a4530c4921bd",
+          "parent_ids": [
+            "23595f9d38d743e981f504d12e077a4d"
+          ],
+          "sequence": 9,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796023950.337536,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+              "length": 18,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "634e0abc6cc54e46a53a11b116f02ebd",
+          "parent_ids": [
+            "eb249ca17ceb41fb8395a4530c4921bd"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "output_filter",
+          "event": "chat_reply_sanitized",
+          "timestamp": 1796023950.337785,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+              "length": 18,
+              "value_type": "str"
+            },
+            "length": 18
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "fe52b9b7a4704ae1aecab0cde0bf8f82",
+          "parent_ids": [
+            "634e0abc6cc54e46a53a11b116f02ebd"
+          ],
+          "sequence": 11,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796023950.3381367,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "nex",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 2,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "8ec7b19c950843e9b6722666e3eef3c2",
+          "parent_ids": [
+            "634e0abc6cc54e46a53a11b116f02ebd"
+          ],
+          "sequence": 12,
+          "producer": "chat_turn",
+          "stage": "gate",
+          "event": "decision",
+          "timestamp": 1796023950.3383343,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "gate": "chat_crystallization_gate",
+            "decision": "NOT_APPLICABLE",
+            "reason_code": "chat_reply_is_not_a_belief_write"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+          "event_id": "2c9a1f58733546618b5c11a43aa75859",
+          "parent_ids": [
+            "634e0abc6cc54e46a53a11b116f02ebd",
+            "fe52b9b7a4704ae1aecab0cde0bf8f82",
+            "8ec7b19c950843e9b6722666e3eef3c2"
+          ],
+          "sequence": 13,
+          "producer": "chat_turn",
+          "stage": "output",
+          "event": "result",
+          "timestamp": 1796023950.338517,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "voice_ok": true,
+            "assistant_message_id": 2,
+            "assistant_store_status": "committed",
+            "tool_used": {
+              "sha256": "sha256:e7d166cbaa42a857f509b8fdec495bce6a1254fc9da1dee8681d20dd2185d22e",
+              "length": 11,
+              "value_type": "str"
+            },
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "output_kind": "chat_reply",
+            "status": "produced"
+          }
+        }
+      ],
+      "output_event_id": "2c9a1f58733546618b5c11a43aa75859",
+      "selected_candidate_event_id": "eb249ca17ceb41fb8395a4530c4921bd",
+      "sanitized_event_id": "634e0abc6cc54e46a53a11b116f02ebd",
+      "original_trace_sha256": "2374ee97c2233f0b6519343d9c5342491ef48578e0bc01f83c0ada22392d51fe",
+      "runtime_trace_unchanged_after_research_events": true
+    },
+    {
+      "operation": "B",
+      "input_sentence": "calculate 111 * 5",
+      "capture": {
+        "fixture_owner": "B",
+        "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+        "input_event_id": "57b3a8a1a542472db2aa3f8a905b9f07",
+        "input_digest": "sha256:1dcdfb7826ecbddc204b88e922eadf99a050f2ef395a462e7d4481e9e67cddef",
+        "execution_event_id": "aec802deb322490ba188e33570e3dbbd",
+        "tool_name": "python_exec",
+        "actual_kwargs": {
+          "code": "print(111 * 5)"
+        },
+        "actual_tool_result": {
+          "tool_name": "python_exec",
+          "input": "print(111 * 5)",
+          "output": "555",
+          "success": true,
+          "error": ""
+        },
+        "ownership_origin": "isolated_single_call_harness"
+      },
+      "returned_text": "The result is 555.",
+      "stored_rows": [
+        {
+          "role": "user",
+          "content": "calculate 111 * 5",
+          "tool_used": null
+        },
+        {
+          "role": "nex",
+          "content": "The result is 555.",
+          "tool_used": "python_exec"
+        }
+      ],
+      "runtime_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "57b3a8a1a542472db2aa3f8a905b9f07",
+          "parent_ids": [],
+          "sequence": 1,
+          "producer": "chat_turn",
+          "stage": "input_arrival",
+          "event": "received",
+          "timestamp": 1796023950.4527247,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "is_probe": false,
+            "source": "gui.server.api_chat",
+            "sha256": "sha256:1dcdfb7826ecbddc204b88e922eadf99a050f2ef395a462e7d4481e9e67cddef",
+            "length": 17
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "a758d34a22704f2395ed5c7ffd4e4351",
+          "parent_ids": [
+            "57b3a8a1a542472db2aa3f8a905b9f07"
+          ],
+          "sequence": 2,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796023950.453247,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "user",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 1,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "aec802deb322490ba188e33570e3dbbd",
+          "parent_ids": [
+            "57b3a8a1a542472db2aa3f8a905b9f07"
+          ],
+          "sequence": 3,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_execution",
+          "timestamp": 1796023950.4535837,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "python_exec",
+            "success": true,
+            "error_type": null
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "fd7e05a04b8942478391bef1d85c217b",
+          "parent_ids": [
+            "aec802deb322490ba188e33570e3dbbd"
+          ],
+          "sequence": 4,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_prompt_injected",
+          "timestamp": 1796023950.453786,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "python_exec",
+            "injection_length": 89
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "61a4991cfcd0407c9edde5f1c102e05f",
+          "parent_ids": [
+            "57b3a8a1a542472db2aa3f8a905b9f07"
+          ],
+          "sequence": 5,
+          "producer": "chat_turn",
+          "stage": "register_arbitration",
+          "event": "register_finalised",
+          "timestamp": 1796023950.4540143,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "initial_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "final_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "membrane_overrode": false
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "9545a0b716dd49049c6fe6b2fc4f3081",
+          "parent_ids": [
+            "57b3a8a1a542472db2aa3f8a905b9f07",
+            "61a4991cfcd0407c9edde5f1c102e05f"
+          ],
+          "sequence": 6,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796023950.455438,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "pre_ablation_order": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "ablation_changed_pool": false,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_ids": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "candidate_kinds": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "candidate_count": 13
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "72d8acca2a424f5399cfd1a5a9c93823",
+          "parent_ids": [
+            "9545a0b716dd49049c6fe6b2fc4f3081"
+          ],
+          "sequence": 7,
+          "producer": "chat_turn",
+          "stage": "salience_workspace",
+          "event": "selection_recorded",
+          "timestamp": 1796023950.455746,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "workspace_enabled": false,
+            "block_count": 13,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "selected_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "strategy": "ordered_concatenation"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "8758b25997c349569e34353f0d1da657",
+          "parent_ids": [
+            "57b3a8a1a542472db2aa3f8a905b9f07",
+            "72d8acca2a424f5399cfd1a5a9c93823",
+            "61a4991cfcd0407c9edde5f1c102e05f",
+            "fd7e05a04b8942478391bef1d85c217b"
+          ],
+          "sequence": 8,
+          "producer": "chat_turn",
+          "stage": "prompt_assembly",
+          "event": "chat_prompt_ready",
+          "timestamp": 1796023950.4559872,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "prompt": {
+              "sha256": "sha256:6252b6897be04a95f45aa56ba8307f4d2561e1175224132e08caebd1fed6dfd9",
+              "length": 465,
+              "value_type": "str"
+            },
+            "belief_block_chars": 90,
+            "faculty_block_chars": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "e8a4876c60a64e9ba24041aa3d9765e1",
+          "parent_ids": [
+            "8758b25997c349569e34353f0d1da657"
+          ],
+          "sequence": 9,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796023950.4562354,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+              "length": 18,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "e377e04b570b44288474cd5d360c818f",
+          "parent_ids": [
+            "e8a4876c60a64e9ba24041aa3d9765e1"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "output_filter",
+          "event": "chat_reply_sanitized",
+          "timestamp": 1796023950.456467,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+              "length": 18,
+              "value_type": "str"
+            },
+            "length": 18
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "4a9401c649244cb0a75fa47684a92c76",
+          "parent_ids": [
+            "e377e04b570b44288474cd5d360c818f"
+          ],
+          "sequence": 11,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796023950.4567866,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "nex",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 2,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "d8a321a243c24d8a8fc8fe7e2c2eb41c",
+          "parent_ids": [
+            "e377e04b570b44288474cd5d360c818f"
+          ],
+          "sequence": 12,
+          "producer": "chat_turn",
+          "stage": "gate",
+          "event": "decision",
+          "timestamp": 1796023950.4570053,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "gate": "chat_crystallization_gate",
+            "decision": "NOT_APPLICABLE",
+            "reason_code": "chat_reply_is_not_a_belief_write"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+          "event_id": "a7f0f672d5894281a510314d2d744173",
+          "parent_ids": [
+            "e377e04b570b44288474cd5d360c818f",
+            "4a9401c649244cb0a75fa47684a92c76",
+            "d8a321a243c24d8a8fc8fe7e2c2eb41c"
+          ],
+          "sequence": 13,
+          "producer": "chat_turn",
+          "stage": "output",
+          "event": "result",
+          "timestamp": 1796023950.4571905,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "voice_ok": true,
+            "assistant_message_id": 2,
+            "assistant_store_status": "committed",
+            "tool_used": {
+              "sha256": "sha256:e7d166cbaa42a857f509b8fdec495bce6a1254fc9da1dee8681d20dd2185d22e",
+              "length": 11,
+              "value_type": "str"
+            },
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "output_kind": "chat_reply",
+            "status": "produced"
+          }
+        }
+      ],
+      "output_event_id": "a7f0f672d5894281a510314d2d744173",
+      "selected_candidate_event_id": "e8a4876c60a64e9ba24041aa3d9765e1",
+      "sanitized_event_id": "e377e04b570b44288474cd5d360c818f",
+      "original_trace_sha256": "b343126aed455dc3b9a2979eb6c1eedffc8a9149a27236cca2f5701b7895a7e9",
+      "runtime_trace_unchanged_after_research_events": true
+    }
+  ],
+  "pairing_cases_passed": 6,
+  "pairing_cases": [
+    {
+      "case": "own_A",
+      "output_owner": "A",
+      "execution_owner": "A",
+      "ordered_capture_owners": [
+        "A"
+      ],
+      "capture_selected_by_v2": "A",
+      "existing_v2_verification": "confirmed",
+      "existing_v2_communication": {
+        "decision": "consistent",
+        "reason": "sole_numeric_claim_matches"
+      },
+      "existing_v2_event_name_and_digest_predicates_pass": true,
+      "strict_fixture_binding": {
+        "decision": "bound",
+        "reasons": [],
+        "basis": "fixture_owned_identity_and_exact_event_ids"
+      },
+      "expected_fixture_binding": "bound",
+      "selected_execution_id_is_output_ancestor": true,
+      "verification_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "8560248eac884001a8351b4fbbcad0cc",
+        "parent_ids": [
+          "90dd49561e5b4c19a6be4e6cea853558"
+        ],
+        "sequence": 1,
+        "producer": "binding_probe",
+        "stage": "tool_use",
+        "event": "tool_verification",
+        "timestamp": 1796023950.466816,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "tool_name": "python_exec",
+          "decision": "confirmed",
+          "reason_code": "match",
+          "strategy": "exact_label",
+          "expected_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          },
+          "actual_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          }
+        }
+      },
+      "communication_check_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "b045cebc593341ce8a28ddaa14bde094",
+        "parent_ids": [
+          "8560248eac884001a8351b4fbbcad0cc",
+          "2c9a1f58733546618b5c11a43aa75859"
+        ],
+        "sequence": 2,
+        "producer": "binding_probe",
+        "stage": "output_verification",
+        "event": "communication_check",
+        "timestamp": 1796023950.4671693,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "decision": "consistent",
+          "reason_code": "sole_numeric_claim_matches",
+          "strategy": "deterministic_numeric_claim",
+          "reply": {
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "value_type": "str"
+          }
+        }
+      },
+      "original_runtime_streams_unchanged": true
+    },
+    {
+      "case": "own_B",
+      "output_owner": "B",
+      "execution_owner": "B",
+      "ordered_capture_owners": [
+        "B"
+      ],
+      "capture_selected_by_v2": "B",
+      "existing_v2_verification": "confirmed",
+      "existing_v2_communication": {
+        "decision": "consistent",
+        "reason": "sole_numeric_claim_matches"
+      },
+      "existing_v2_event_name_and_digest_predicates_pass": true,
+      "strict_fixture_binding": {
+        "decision": "bound",
+        "reasons": [],
+        "basis": "fixture_owned_identity_and_exact_event_ids"
+      },
+      "expected_fixture_binding": "bound",
+      "selected_execution_id_is_output_ancestor": true,
+      "verification_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+        "event_id": "8391da1b33da49dd95b2b2555e32f081",
+        "parent_ids": [
+          "aec802deb322490ba188e33570e3dbbd"
+        ],
+        "sequence": 1,
+        "producer": "binding_probe",
+        "stage": "tool_use",
+        "event": "tool_verification",
+        "timestamp": 1796023950.4677615,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "tool_name": "python_exec",
+          "decision": "confirmed",
+          "reason_code": "match",
+          "strategy": "exact_label",
+          "expected_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          },
+          "actual_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          }
+        }
+      },
+      "communication_check_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "9c85593d5b544c119d4d3268885bcbfd",
+        "event_id": "8267cf0f391b43a2aed41723811e1e26",
+        "parent_ids": [
+          "8391da1b33da49dd95b2b2555e32f081",
+          "a7f0f672d5894281a510314d2d744173"
+        ],
+        "sequence": 2,
+        "producer": "binding_probe",
+        "stage": "output_verification",
+        "event": "communication_check",
+        "timestamp": 1796023950.4680028,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "decision": "consistent",
+          "reason_code": "sole_numeric_claim_matches",
+          "strategy": "deterministic_numeric_claim",
+          "reply": {
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "value_type": "str"
+          }
+        }
+      },
+      "original_runtime_streams_unchanged": true
+    },
+    {
+      "case": "foreign_execution",
+      "output_owner": "A",
+      "execution_owner": "B",
+      "ordered_capture_owners": [
+        "A"
+      ],
+      "capture_selected_by_v2": "A",
+      "existing_v2_verification": "confirmed",
+      "existing_v2_communication": {
+        "decision": "consistent",
+        "reason": "sole_numeric_claim_matches"
+      },
+      "existing_v2_event_name_and_digest_predicates_pass": true,
+      "strict_fixture_binding": {
+        "decision": "not_bound",
+        "reasons": [
+          "execution_trace_differs_from_output",
+          "execution_id_not_in_output_ancestry",
+          "capture_owner_execution_id_differs"
+        ],
+        "basis": "fixture_owned_identity_and_exact_event_ids"
+      },
+      "expected_fixture_binding": "not_bound",
+      "selected_execution_id_is_output_ancestor": false,
+      "verification_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "e9a357f2c251471a8729c1a49b5e63a5",
+        "parent_ids": [
+          "aec802deb322490ba188e33570e3dbbd"
+        ],
+        "sequence": 1,
+        "producer": "binding_probe",
+        "stage": "tool_use",
+        "event": "tool_verification",
+        "timestamp": 1796023950.46855,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "tool_name": "python_exec",
+          "decision": "confirmed",
+          "reason_code": "match",
+          "strategy": "exact_label",
+          "expected_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          },
+          "actual_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          }
+        }
+      },
+      "communication_check_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "896047c1b36f4f06a895c72ae4947686",
+        "parent_ids": [
+          "e9a357f2c251471a8729c1a49b5e63a5",
+          "2c9a1f58733546618b5c11a43aa75859"
+        ],
+        "sequence": 2,
+        "producer": "binding_probe",
+        "stage": "output_verification",
+        "event": "communication_check",
+        "timestamp": 1796023950.4687586,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "decision": "consistent",
+          "reason_code": "sole_numeric_claim_matches",
+          "strategy": "deterministic_numeric_claim",
+          "reply": {
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "value_type": "str"
+          }
+        }
+      },
+      "original_runtime_streams_unchanged": true
+    },
+    {
+      "case": "foreign_capture",
+      "output_owner": "A",
+      "execution_owner": "A",
+      "ordered_capture_owners": [
+        "B"
+      ],
+      "capture_selected_by_v2": "B",
+      "existing_v2_verification": "confirmed",
+      "existing_v2_communication": {
+        "decision": "consistent",
+        "reason": "sole_numeric_claim_matches"
+      },
+      "existing_v2_event_name_and_digest_predicates_pass": true,
+      "strict_fixture_binding": {
+        "decision": "not_bound",
+        "reasons": [
+          "capture_owner_trace_differs_from_output",
+          "capture_owner_input_id_differs_from_output_input",
+          "capture_owner_input_digest_differs",
+          "capture_owner_execution_id_differs",
+          "captured_arguments_differ_from_fixture_operation",
+          "tool_result_input_differs_from_fixture_operation"
+        ],
+        "basis": "fixture_owned_identity_and_exact_event_ids"
+      },
+      "expected_fixture_binding": "not_bound",
+      "selected_execution_id_is_output_ancestor": true,
+      "verification_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "78ee86f231d348b2af7180886aa5a92e",
+        "parent_ids": [
+          "90dd49561e5b4c19a6be4e6cea853558"
+        ],
+        "sequence": 1,
+        "producer": "binding_probe",
+        "stage": "tool_use",
+        "event": "tool_verification",
+        "timestamp": 1796023950.469311,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "tool_name": "python_exec",
+          "decision": "confirmed",
+          "reason_code": "match",
+          "strategy": "exact_label",
+          "expected_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          },
+          "actual_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          }
+        }
+      },
+      "communication_check_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "0f5f2880bfa743e89e41ed52f9666a0a",
+        "parent_ids": [
+          "78ee86f231d348b2af7180886aa5a92e",
+          "2c9a1f58733546618b5c11a43aa75859"
+        ],
+        "sequence": 2,
+        "producer": "binding_probe",
+        "stage": "output_verification",
+        "event": "communication_check",
+        "timestamp": 1796023950.4695187,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "decision": "consistent",
+          "reason_code": "sole_numeric_claim_matches",
+          "strategy": "deterministic_numeric_claim",
+          "reply": {
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "value_type": "str"
+          }
+        }
+      },
+      "original_runtime_streams_unchanged": true
+    },
+    {
+      "case": "foreign_execution_and_capture",
+      "output_owner": "A",
+      "execution_owner": "B",
+      "ordered_capture_owners": [
+        "B"
+      ],
+      "capture_selected_by_v2": "B",
+      "existing_v2_verification": "confirmed",
+      "existing_v2_communication": {
+        "decision": "consistent",
+        "reason": "sole_numeric_claim_matches"
+      },
+      "existing_v2_event_name_and_digest_predicates_pass": true,
+      "strict_fixture_binding": {
+        "decision": "not_bound",
+        "reasons": [
+          "execution_trace_differs_from_output",
+          "execution_id_not_in_output_ancestry",
+          "capture_owner_trace_differs_from_output",
+          "capture_owner_input_id_differs_from_output_input",
+          "capture_owner_input_digest_differs",
+          "captured_arguments_differ_from_fixture_operation",
+          "tool_result_input_differs_from_fixture_operation"
+        ],
+        "basis": "fixture_owned_identity_and_exact_event_ids"
+      },
+      "expected_fixture_binding": "not_bound",
+      "selected_execution_id_is_output_ancestor": false,
+      "verification_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "108cae6b65c54bd59ef703e18ff83a35",
+        "parent_ids": [
+          "aec802deb322490ba188e33570e3dbbd"
+        ],
+        "sequence": 1,
+        "producer": "binding_probe",
+        "stage": "tool_use",
+        "event": "tool_verification",
+        "timestamp": 1796023950.4700685,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "tool_name": "python_exec",
+          "decision": "confirmed",
+          "reason_code": "match",
+          "strategy": "exact_label",
+          "expected_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          },
+          "actual_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          }
+        }
+      },
+      "communication_check_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "014b5e9d207d4a8a841800ed54a64d5f",
+        "parent_ids": [
+          "108cae6b65c54bd59ef703e18ff83a35",
+          "2c9a1f58733546618b5c11a43aa75859"
+        ],
+        "sequence": 2,
+        "producer": "binding_probe",
+        "stage": "output_verification",
+        "event": "communication_check",
+        "timestamp": 1796023950.4702792,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "decision": "consistent",
+          "reason_code": "sole_numeric_claim_matches",
+          "strategy": "deterministic_numeric_claim",
+          "reply": {
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "value_type": "str"
+          }
+        }
+      },
+      "original_runtime_streams_unchanged": true
+    },
+    {
+      "case": "pooled_captures_last_is_foreign",
+      "output_owner": "A",
+      "execution_owner": "A",
+      "ordered_capture_owners": [
+        "A",
+        "B"
+      ],
+      "capture_selected_by_v2": "B",
+      "existing_v2_verification": "confirmed",
+      "existing_v2_communication": {
+        "decision": "consistent",
+        "reason": "sole_numeric_claim_matches"
+      },
+      "existing_v2_event_name_and_digest_predicates_pass": true,
+      "strict_fixture_binding": {
+        "decision": "not_bound",
+        "reasons": [
+          "capture_count_is_not_one_for_this_turn",
+          "capture_owner_trace_differs_from_output",
+          "capture_owner_input_id_differs_from_output_input",
+          "capture_owner_input_digest_differs",
+          "capture_owner_execution_id_differs",
+          "captured_arguments_differ_from_fixture_operation",
+          "tool_result_input_differs_from_fixture_operation"
+        ],
+        "basis": "fixture_owned_identity_and_exact_event_ids"
+      },
+      "expected_fixture_binding": "not_bound",
+      "selected_execution_id_is_output_ancestor": true,
+      "verification_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "0c827c88fab5429fbc76195edade49d6",
+        "parent_ids": [
+          "90dd49561e5b4c19a6be4e6cea853558"
+        ],
+        "sequence": 1,
+        "producer": "binding_probe",
+        "stage": "tool_use",
+        "event": "tool_verification",
+        "timestamp": 1796023950.4709249,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "tool_name": "python_exec",
+          "decision": "confirmed",
+          "reason_code": "match",
+          "strategy": "exact_label",
+          "expected_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          },
+          "actual_result": {
+            "sha256": "sha256:91a73fd806ab2c005c13b4dc19130a884e909dea3f72d46e30266fe1a1f588d8",
+            "length": 3,
+            "value_type": "str"
+          }
+        }
+      },
+      "communication_check_event": {
+        "schema": "nex_causal_trace/v1",
+        "trace_id": "7d29d26c70444fb1bf2cf94e8ef34dba",
+        "event_id": "21d5f7c5a68441cfa11af692d1c71db8",
+        "parent_ids": [
+          "0c827c88fab5429fbc76195edade49d6",
+          "2c9a1f58733546618b5c11a43aa75859"
+        ],
+        "sequence": 2,
+        "producer": "binding_probe",
+        "stage": "output_verification",
+        "event": "communication_check",
+        "timestamp": 1796023950.4711556,
+        "evidence_level": "L3",
+        "evidence_class": "implemented",
+        "capture_context": "fixture",
+        "metadata": {
+          "decision": "consistent",
+          "reason_code": "sole_numeric_claim_matches",
+          "strategy": "deterministic_numeric_claim",
+          "reply": {
+            "sha256": "sha256:bef459a4c67cccb5792e3ec6803540441a2a362fb2fea6d92563aca67c2930d8",
+            "length": 18,
+            "value_type": "str"
+          }
+        }
+      },
+      "original_runtime_streams_unchanged": true
+    }
+  ],
+  "fixture_identity_falsifier": {
+    "name": "replace_fixture_identity_join_with_equal_value_join",
+    "verdict": "DETECTED_BY_ASSERTIONS",
+    "passed": 2,
+    "failed": 4,
+    "passing_cases": [
+      "own_A",
+      "own_B"
+    ],
+    "assertion_failures": [
+      {
+        "case": "foreign_execution",
+        "exception": "AssertionError",
+        "message": "foreign_execution: expected not_bound, got bound"
+      },
+      {
+        "case": "foreign_capture",
+        "exception": "AssertionError",
+        "message": "foreign_capture: expected not_bound, got bound"
+      },
+      {
+        "case": "foreign_execution_and_capture",
+        "exception": "AssertionError",
+        "message": "foreign_execution_and_capture: expected not_bound, got bound"
+      },
+      {
+        "case": "pooled_captures_last_is_foreign",
+        "exception": "AssertionError",
+        "message": "pooled_captures_last_is_foreign: expected not_bound, got bound"
+      }
+    ],
+    "errors": [],
+    "restored_binding_baseline_passed": 6,
+    "production_mutated": false
+  },
+  "network_connection_attempts": [],
+  "network_observation_scope": "Python socket.connect/connect_ex/create_connection guarded during fixture execution",
+  "claim_boundary": {
+    "runtime_trace_cross_talk_observed": false,
+    "posthoc_pairings_deliberately_cross_wired": true,
+    "runtime_trace_files_modified_by_research_writer": false,
+    "existing_c_helpers_called_unchanged": true,
+    "event_name_predicates_reexpressed_in_observer": true,
+    "strict_binding_metadata_origin": "isolated_single_call_fixture_ownership",
+    "strict_binding_is_fixture_only": true,
+    "production_receipt_or_envelope_created": false,
+    "runtime_verifier_or_gate_installed": false,
+    "retries_exercised": false,
+    "multiple_tool_calls_in_one_route": false,
+    "live_model_uptake_or_semantic_operation_attribution_established": false,
+    "browser_or_audio_executed": false,
+    "ci_collected": false
+  }
+}

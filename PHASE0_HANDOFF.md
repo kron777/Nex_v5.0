@@ -5,7 +5,7 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
-**Current PR evidence:** INDEX §177 / manual Supplement 100 add the requested independent C assessment; §176 / Supplement 99 record the overlapping A-first completion control and source-model read-aloud extension; §175 / Supplement 98 retain the preceding composed/history results and receipts. §§171–173 preserve earlier receipts and Fountain telemetry; §174 / Supplement 97 preserve the separate communication-verification probe. Earlier notes remain historical; the current continuation is at the end.
+**Current PR evidence:** INDEX §181 / manual Supplement 104 record correct reply delivery with injected assistant-write failure and next-turn history; INDEX §180 / manual Supplement 103 record the completed equal-value operation-binding control; INDEX §179 / manual Supplement 102 record the independently reproduced typed numeric experiment and v2 runner qualifications; §178 / Supplement 101 preserve C's corrections. §§175–177 retain the composed/history, completion-order, source-observer and original assessment evidence. Earlier entries retain their exact historical refs; the current continuation is at the end.
 
 ## Read these together
 
@@ -1290,3 +1290,32 @@ Research note: `research/NEX_REPLY_COMMUNICATION_PROBE_V2_CORRECTIONS_2026-11-30
 - `research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py` fails closed on a dirty checkout or an unclean baseline. It reports 15/15 killed, with 20/20 tests covered.
 
 The v1 artifacts stay byte-identical. Next: a typed-result normalization probe. No runtime change. Gate 0 pending.
+
+
+## 30 November 2026 — continuing after C's correction / INDEX §179
+
+The requested independent assessment is saved in research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md and preserved unchanged. C's newer a615b2ee work was reviewed before continuing. A separate research-only typed numeric/whole-reply grammar instrument now passes 54 helper cases, 12 in-memory falsifiers without exceptions and 12 real-route cases on unchanged #505 at its exact pinned head. The independent full reproduction matches; final metadata/inventory clarifications preserve all results. See research/NEX_TYPED_NUMERIC_COMMUNICATION_CONTRACT_2026-11-30.md and manual Supplement 102 for exact source/result hashes, contract, controls and limits.
+
+C v2's 20-case baseline and 15 reported kills reproduce, but retained JUnit reports show 14 assertion-supported mutations and 19/20 assertion-covered tests. MP3a is TypeError-only; MP3b is mixed. Synthetic controls separately expose call-phase exception classification and skipped-baseline acceptance. Do not conflate runner-reported kills, assertion evidence, standalone research and full CI.
+
+The a615b2ee documentation CI passed 3,079 tests, 7 skipped, 5 xfailed and 86 subtests on actual merge 1c1351e26f8d728de36927164353b598874b0158 into a5648e35, workflow 46370041601 / job 141684516975. Zero intentional deselections; existing warnings remain. That is the predecessor's receipt, not this continuation's.
+
+The next active experiment deliberately cross-wires post-hoc verification evidence between distinct real calculations that both return 555. It will distinguish numeric agreement from operation identity without changing production execution or trace lineage. C artifacts remain unchanged; research proceeds under existing Phase 0 authority. NEX is incomplete and Gate 0 remains pending.
+
+
+## 30 November 2026 — equal-value operation-binding continuation / INDEX §180
+
+The next experiment from §179 is complete and retained in research/NEX_EQUAL_VALUE_OPERATION_BINDING_2026-11-30.md with its script/JSON. Two sequential real operations, 15 * 37 and 111 * 5, both return 555 and identical stored/HTTP fixture replies. Six post-hoc evidence pairings are then tested; original route traces stay unchanged. Unchanged C v2 helpers and reexpressed event-name/digest predicates accept all six. Fixture-known capture ownership and exact event IDs label the two own pairings bound and four deliberate mismatches not_bound.
+
+The value-only identity falsifier gives four explicit assertion failures, two passes and zero execution errors; restoration passes six. Independent source review and root reproduction completed. Source pins, runtime cleanliness and original trace bytes are checked. The receipt retains actual event IDs and ownership reasons. This is an evidence-association limit, not an observed wrong numeric answer or production misattribution.
+
+The next active review reuses existing selected/rejected retry tests to identify whether a new composition case adds evidence. Keep numeric agreement, operation/capture identity, selected-candidate lineage and real-model behavior separate. No runtime or authority change; NEX remains incomplete and Gate 0 pending.
+
+
+## 30 November 2026 — delivery/storage/history continuation / INDEX §181
+
+The third continuation is retained in research/NEX_CHAT_REPLY_STORAGE_HISTORY_2026-11-30.md with its standalone script and root JSON. Existing #510 selected/rejected retry evidence was reused; the new paired fixture covers assistant INSERT failure before real-writer delegation. Both A routes deliver the correct real-tool result with HTTP 200. Only the control commits A's assistant row. Trace status produced is distinct from assistant_store_status committed/failed and the presence/absence of the assistant-row ID and writer parent.
+
+Next C request, in the same memory-enabled session, receives question+answer versus question-only history through the actual captured model payload. Its own writes commit and no tool runs. Two cases/four routes/two tools/four deterministic model callbacks pass, with independent reproduction and unchanged runtime sources. This is history transport and a specific pre-delegation fault; no SQLite/disk/commit ambiguity or real-model effect is measured.
+
+The next source review follows conversation reload/history consumers. Keep native-browser access limits intact. The project remains Phase 0, Gate 0 pending; no persistence, response-status, repair or warning policy is selected. See INDEX §181 / Supplement 104 for exact artifact identities.

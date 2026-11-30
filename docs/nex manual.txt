@@ -11,7 +11,7 @@ This is a portable operating reference for any AI or human assisting with NEX re
 
 Active repository: https://github.com/kron777/Nex_v5.0
 Current orientation/evidence index: INDEX.md
-Current CI/mirror checkpoint: Supplement 100/INDEX §177 adds the independent communication-checker review; Supplement 99/§176 records the overlapping A-first control and five-case source observer; Supplement 98/§175 retains preceding fidelity/history evidence. Supplements 94–96/§§171–173 retain earlier CI and Fountain telemetry; Supplement 97/§174 preserves the separate communication-verification probe. Earlier pending notes retain their historical snapshot meaning.
+Current evidence/mirror checkpoint: Supplement 104/INDEX §181 follows assistant-write failure into next-turn history; Supplement 103/INDEX §180 separates operation ownership from equal numeric values; Supplement 102/INDEX §179 records the bounded typed numeric experiment and independently qualified v2 runner results; Supplement 101/§178 preserves C's corrections. Supplements 99–100/§§176–177 retain completion-order, source-observer and original assessment evidence. Earlier notes retain their historical source and CI scope.
 Treat INDEX.md as an evidence index and orientation document, not as the authority that creates requirements.
 
 Governance hierarchy:
@@ -4278,3 +4278,46 @@ See INDEX §178 and `research/NEX_REPLY_COMMUNICATION_PROBE_V2_CORRECTIONS_2026-
 **Still unhandled:** number words, units, target attribution, leading `+` and `555.0`. Next: typed-result normalization.
 
 Observability research only. No production, prompt, schema, store, authority or approval change. Phase 0 / Gate 0.
+
+
+# Supplement 102 — Typed numeric values, accepted sentence forms and runner evidence (30 November 2026)
+
+See INDEX §179 and research/NEX_TYPED_NUMERIC_COMMUNICATION_CONTRACT_2026-11-30.md. The independent C assessment is preserved in the research directory and linked from the manual; work continues from C's a615b2ee correction rather than recreating its signed-value controls. C's original and v2 scripts remain unchanged.
+
+The separate research fixture supplies an exact-decimal type, dimensionless unit and confirmed verification. It accepts the whole sentence The result is NUM, with an optional final period and ASCII outer whitespace. Direct Decimal equality handles +555, 555.0 and 5.55e2 without float conversion or rounding-based normalization. The long near-555 decimal remains different. Input operands are never subtracted: an answer of 15 remains a wrong numeric answer to the 555 fixture, and a correct 555 survives its appearance in input text.
+
+Measured result: 54 helper cases, 12 in-memory falsifiers without exceptions, and 12 real-route cases. The actual tool executes print(15 * 37) once per real-route case and yields 555; returned/stored text equals the deterministic model fixture. Unsupported questions, reported speech, units, ratios, compound answers and extra prose abstain. Missing type/unit/verification or invalid result values prevent comparison. Explicit length/digit/exponent limits are fixture bounds, not approved production policy.
+
+Independent full reproduction was byte-identical before two metadata-key and two falsifier-label clarifications and route-inventory guards. The final run repeats 54/12/12 and has matching case/results content. The script and JSON hashes are recorded in §179 and the note. The observer runs after the response and adds no verification trace events. Fixture-supplied typing does not establish a production typed-result contract, and numeric equality does not prove attribution to a particular operation.
+
+C v2 independently reproduces 20 baseline passes and 15 runner-reported kills. Actual JUnit records contain 43 AssertionErrors and 2 TypeErrors: 14 mutations have assertion evidence; 19 of 20 tests have assertion-based coverage. MP3a is TypeError-only, while MP3b mixes one assertion with one TypeError. Separate runner controls confirm dirty-checkout/baseline/collection refusal, but also show that a call-phase exception can be counted KILLED and that a skipped baseline can be accepted. Report those categories separately; do not promote JUnit failure counts to universal assertion/error discrimination. The retained exp_reply_communication_v2_runner_review_2026_11_30.py and JSON under research/experiments reproduce those controls. A separate in-memory output-shape prerequisite makes MP3a produce one explicit assertion failure after a 20-pass baseline, without altering the original matrix or C source.
+
+Predecessor a615b2ee CI: workflow 46370041601 / job 141684516975, actual synthetic merge 1c1351e26f8d728de36927164353b598874b0158 into documentation base a5648e35; 3,079 passed, 7 skipped, 5 xfailed, 86 subtests, zero intentional deselections. Standalone research modes are not CI-collected. Current continuation needs its own receipt.
+
+Continue with two distinct operations that have the same result, and test post-hoc result/execution association explicitly. This is independent research support for the communication line, not a production verifier or changed ownership/authority. Gate 0 remains pending; native-browser, acoustic, live-host and real-model effects remain unverified.
+
+
+# Supplement 103 — Operation ownership when numeric values are equal (30 November 2026)
+
+See INDEX §180 and research/NEX_EQUAL_VALUE_OPERATION_BINDING_2026-11-30.md. The continuation executes two distinct real operations on exact #505: 15 * 37 and 111 * 5, both yielding 555. Their deterministic replies are identical, but their inputs, captures, trace IDs and event IDs are distinct. Calls are sequential in separate temporary databases, with one real tool per route.
+
+Only after those routes finish, the observer varies six execution/capture pairings. Unchanged C v2 helpers report confirmed/consistent for all six, including four deliberately mismatched pairings. Reexpressed event-name/digest predicates also pass. Fixture-owned exact-ID and capture-ownership checks distinguish two own pairings from four mismatches. A foreign execution can be detected through trace and exact ancestor identity; a foreign capture may retain correct execution/output ancestry and therefore needs its own ownership evidence.
+
+The fixture labels come from isolated single-call capture, verified arguments, ToolResult.input, input digests and exact event IDs. They are not production receipt fields. Both numeric answers remain correct. A not_bound result means an ownership-evidence mismatch introduced in research, not observed runtime misattribution.
+
+Verification: six pairing cases; a value-only identity falsifier produces four actual assertion failures, two own-pair passes and zero execution errors; restoration returns all six passes. Independent source review and root reproduction completed. Exact artifact hashes are in §180 and the note. Runtime source/checkouts and original trace streams remain unchanged. Only copied research streams receive new events. Actual event IDs/timestamps vary, so reproduce invariant relationships and verdicts rather than expecting identical JSON bytes.
+
+Continue by reviewing selected-versus-rejected retry evidence before constructing another composition case. No production verifier, prompt, schema, store, trace contract, policy or phase change. Gate 0 remains pending; the standalone research mode is separate from full CI.
+
+
+# Supplement 104 — Correct response versus committed conversational memory (30 November 2026)
+
+See INDEX §181 and research/NEX_CHAT_REPLY_STORAGE_HISTORY_2026-11-30.md. The preceding retry review found that #510 already discriminates a rejected wrong candidate from the selected correct reply. The new paired fixture covers a different boundary: A's assistant INSERT fails after the correct reply is selected, before the real writer is called.
+
+Two cases pass, with four real routes, two real Python tools and four deterministic model callbacks. Both A replies are correct and delivered with HTTP 200/tool_used=python_exec. The successful-store control commits the assistant row; the injected failure leaves only A's user row. Generic trace output status is produced in both, while assistant_store_status is committed versus failed and assistant_message_id is the actual row ID versus null. Only the committed case has its assistant-writer event among the exact output parents. Candidate/tool lineage remains intact in both. The response body contains neither persistence field.
+
+With memory enabled for C in the same admin session, the actual model-request history contains A's question and answer in the control, but only the question after failure. C's own writes still commit, no new tool runs, and the original tool wrapper is absent from C's messages. The captured history lines and prompt digest/byte length are checked; C's answer is fixed, so model uptake is unmeasured.
+
+Independent review/execution and root reproduction agree. Exact source/result hashes are in §181 and the note. Real canonical writes are preserved except for the one explicitly intercepted assistant call; no source is edited, no research trace event is added, and the disposable checkout remains clean. The injected failure does not reproduce a SQLite, disk, timeout or commit-then-error condition.
+
+Correct numeric communication, delivered HTTP text, committed assistant storage and later history transport are separate observations. No persistence remedy or API/UI policy is chosen. Continue with the conversation reload consumer at the available source/fixture level. Gate 0 remains pending; standalone research results are separate from full CI.

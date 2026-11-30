@@ -655,3 +655,26 @@ A failed tool leaves `messages.tool_used = NULL`, the same as no tool, and trace
 - `_safe_metadata()` writes numbers verbatim unless they sit under a `_TEXT_KEYS` key. This refines the causal-trace properties entry above.
 
 **Status:** characterization only. The intended contracts for reply fidelity, empty replies and result typing are UNKNOWN. No change is proposed.
+
+
+### Independent typed-result experiment and v2 runner qualification (30 Nov 2026; INDEX §179)
+
+The execution/communication evidence gap remains open. A separate research-only exact-decimal and whole-sentence fixture passes 54 helper cases, 12 in-memory falsifiers and 12 real-route cases. It recognizes equivalent signed/decimal/scientific forms, preserves a near-equal value beyond 28-digit normalization precision, avoids operand deletion, and abstains outside its declared grammar. Typing/units/verification are fixture supplied; no production result type, answer-verification contract or runtime remedy is selected. See research/NEX_TYPED_NUMERIC_COMMUNICATION_CONTRACT_2026-11-30.md and manual Supplement 102.
+
+C v2 independently passes 20 baseline cases and reports 15 mutation kills. Actual JUnit records support assertion failures for 14 mutations and 19 tests; MP3a is a TypeError-only failure and MP3b is mixed. Synthetic controls show call-phase exceptions may be counted killed and an all-skipped baseline may proceed. This qualifies the research instrument, not a new production defect classification. Original C sources and the independent assessment remain preserved.
+
+Result-to-operation association remains a separate evidence question: distinct operations can share the same numeric output. The next bounded experiment varies post-hoc evidence pairing while leaving runtime execution and trace ancestry unchanged. Gate 0/Phase 0 and all frozen authority constraints remain unchanged.
+
+
+### Equal-value operation-binding control (30 Nov 2026; INDEX §180)
+
+The operation-association question now has a bounded observation: two real, isolated calculations both yield 555; six deliberately constructed post-hoc execution/capture pairings all receive confirmed/consistent from C v2's unchanged helpers. Exact-ID ancestry and independently established fixture capture ownership distinguish two own pairings from four mismatches. A value-only identity falsifier produces four assertion failures/two passes, with no execution errors. See research/NEX_EQUAL_VALUE_OPERATION_BINDING_2026-11-30.md and manual Supplement 103.
+
+Both actual numeric replies remain correct; original runtime streams are unchanged. This is a research-instrument association limit, not a new production misattribution defect. Fixture ownership fields do not establish a production receipt contract. Selected/rejected retry composition is the next evidence review; existing concurrency/history findings retain their separate scope. Gate 0 remains pending.
+
+
+### Correct delivery with assistant-write failure and next-turn history (30 Nov 2026; INDEX §181)
+
+A paired exact-#505 fixture now follows a correct real-tool reply across a targeted assistant INSERT failure before Writer delegation. Both routes return HTTP 200 and the correct 555 reply; only the control commits the assistant row. Generic output status produced remains distinct from assistant_store_status committed/failed, assistant-row identity and the committed writer edge. C's actual memory-enabled model-request history contains question+answer versus question-only; C's writes remain real/committed. Two cases, four routes and two real tools pass with independent reproduction.
+
+See research/NEX_CHAT_REPLY_STORAGE_HISTORY_2026-11-30.md and manual Supplement 104. This is a bounded pre-delegation fixture exception, not an actual SQLite/disk/ambiguous-commit fault or a measured model effect. The intended successful-delivery/failed-persistence contract remains unresolved; no production fix or policy is selected. Next source consumer is conversation reload/history. Gate 0 unchanged.

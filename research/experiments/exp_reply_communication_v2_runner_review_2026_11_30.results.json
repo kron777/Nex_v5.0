@@ -1,0 +1,661 @@
+{
+  "artifact": "Independent v2 communication-runner review",
+  "instrument_sha256": "fc97b22833a7cda11072971655dcf45d70729e7408cd2348d60d45bd812cedb7",
+  "source_baseline_commit": "a615b2eeabe07725696550f5dcb17441bd744387",
+  "runtime_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "python_version": "3.12.14",
+  "pytest_version": "9.2.0",
+  "source_sha256_before": {
+    "research/experiments/exp_reply_communication_probe_v2_2026_11_30.py": "68f63d3acfb38ac30ea5556b96381acf3a4ea6aac1e75b2fe26a03bd3482d797",
+    "research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py": "452dffe4c912005ef6c776a78cbbabcf1294e1335fdc84ffbeed81d59a0a99af",
+    "research/experiments/exp_reply_communication_probe_2026_11_29.py": "29c711eb80732f531130235637a71371b73e9d408b973923d3e40fca5980d8da",
+    "research/experiments/exp_reply_communication_mutations_2026_11_30.py": "4f1a834b94683bd6995b96c040b8803c898f8d1b8b4809610f7db2b8c722c51c"
+  },
+  "source_sha256_after": {
+    "research/experiments/exp_reply_communication_probe_v2_2026_11_30.py": "68f63d3acfb38ac30ea5556b96381acf3a4ea6aac1e75b2fe26a03bd3482d797",
+    "research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py": "452dffe4c912005ef6c776a78cbbabcf1294e1335fdc84ffbeed81d59a0a99af",
+    "research/experiments/exp_reply_communication_probe_2026_11_29.py": "29c711eb80732f531130235637a71371b73e9d408b973923d3e40fca5980d8da",
+    "research/experiments/exp_reply_communication_mutations_2026_11_30.py": "4f1a834b94683bd6995b96c040b8803c898f8d1b8b4809610f7db2b8c722c51c"
+  },
+  "runtime_sha256_before": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+  },
+  "runtime_sha256_after": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+  },
+  "runtime_clean_before_and_after": true,
+  "execution_scope": {
+    "retained_v1_v2_source_files_changed": false,
+    "runtime_files_restored_after_temporary_mutations": true,
+    "browser_executed": false,
+    "network_monitoring": false,
+    "approved_verifier": false,
+    "original_matrix_executed": true,
+    "synthetic_guards_are_not_original_mutations": true,
+    "original_matrix_uses_real_route_with_deterministic_model_stub": true,
+    "strengthened_control_is_separate_in_memory_probe_change": true
+  },
+  "exception_classification_method": "Terminal exception type in copied pytest JUnit traceback; the JUnit failure/error tag is recorded separately.",
+  "original_matrix": {
+    "runner_returncode": 0,
+    "baseline": {
+      "name": "BASELINE",
+      "returncode": 0,
+      "reported_testcases": 20,
+      "failed_names": [],
+      "errored_names": [],
+      "junit_path": "original_matrix/run_00.junit.xml",
+      "junit_sha256": "80d33a4cfe2a4102d37836de53776dadb28fa89f2a886f11d5dbb457262d5a3f",
+      "junit": {
+        "testcases": 20,
+        "passed": 20,
+        "skipped": [],
+        "errors": [],
+        "failures": []
+      }
+    },
+    "runner_reported_killed": 15,
+    "assertion_supported_mutations": 14,
+    "failure_type_counts": {
+      "AssertionError": 43,
+      "TypeError": 2
+    },
+    "failure_messages_by_type": {
+      "AssertionError": {
+        "AssertionError: assert ('inconsisten...laim_differs') == ('indetermina...umeric_claim')\n  \n  At index 0 diff: 'inconsistent' != 'indeterminate'\n  Use -v to get more diff": 2,
+        "AssertionError: assert ('consistent'...laim_matches') == ('indetermina...es_semantics')\n  \n  At index 0 diff: 'consistent' != 'indeterminate'\n  Use -v to get more diff": 4,
+        "AssertionError: assert ('consistent'...laim_matches') == ('indetermina...meric_claims')\n  \n  At index 0 diff: 'consistent' != 'indeterminate'\n  Use -v to get more diff": 1,
+        "AssertionError: assert ('consistent'...laim_matches') == ('inconsisten...laim_differs')\n  \n  At index 0 diff: 'consistent' != 'inconsistent'\n  Use -v to get more diff": 5,
+        "AssertionError: assert ('consistent'...laim_matches') == ('indetermina...ot_assertion')\n  \n  At index 0 diff: 'consistent' != 'indeterminate'\n  Use -v to get more diff": 2,
+        "AssertionError: assert ('inconsisten...laim_differs') == ('indetermina...numeric_form')\n  \n  At index 0 diff: 'inconsistent' != 'indeterminate'\n  Use -v to get more diff": 2,
+        "AssertionError: assert ('indetermina...meric_claims') == ('consistent'...laim_matches')\n  \n  At index 0 diff: 'indeterminate' != 'consistent'\n  Use -v to get more diff": 1,
+        "AssertionError: assert ('consistent'...laim_matches') == ('not_assessa...ot_confirmed')\n  \n  At index 0 diff: 'consistent' != 'not_assessable'\n  Use -v to get more diff": 2,
+        "AssertionError: assert 'violated' == 'confirmed'\n  \n  - confirmed\n  + violated": 4,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('consistent'...laim_matches')\n  \n  At index 0 diff: 'not_assessable' != 'consistent'\n  Use -v to get more diff": 1,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('inconsisten...laim_differs')\n  \n  At index 0 diff: 'not_assessable' != 'inconsistent'\n  Use -v to get more diff": 3,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('indetermina...umeric_claim')\n  \n  At index 0 diff: 'not_assessable' != 'indeterminate'\n  Use -v to get more diff": 2,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('indetermina...es_semantics')\n  \n  At index 0 diff: 'not_assessable' != 'indeterminate'\n  Use -v to get more diff": 2,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('indetermina...meric_claims')\n  \n  At index 0 diff: 'not_assessable' != 'indeterminate'\n  Use -v to get more diff": 1,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('indetermina...ot_assertion')\n  \n  At index 0 diff: 'not_assessable' != 'indeterminate'\n  Use -v to get more diff": 1,
+        "AssertionError: assert ('not_assessa...ot_confirmed') == ('indetermina...numeric_form')\n  \n  At index 0 diff: 'not_assessable' != 'indeterminate'\n  Use -v to get more diff": 1,
+        "AssertionError: assert ('inconsisten...laim_differs') == ('consistent'...laim_matches')\n  \n  At index 0 diff: 'inconsistent' != 'consistent'\n  Use -v to get more diff": 2,
+        "AssertionError: assert '555' in 'It is not 554.'": 1,
+        "AssertionError: assert ('inconsisten...laim_differs') == ('indetermina...meric_claims')\n  \n  At index 0 diff: 'inconsistent' != 'indeterminate'\n  Use -v to get more diff": 1,
+        "AssertionError: assert 'The result is -554.' == 'The result is -555.'\n  \n  - The result is -555.\n  ?                  ^\n  + The result is -554.\n  ?                  ^": 1,
+        "AssertionError: assert ('555' not in ['nex_causal_trace/v1', 'f87ed0ac9e3547d08be414b99e1009a1', '264b956123fe451288e8907b265a6ea0', 1, 'chat_turn', 'input_arrival', ...])": 1,
+        "assert \"I can't reac...ce right now.\" == ''\n  \n  + I can't reach my voice right now.": 1,
+        "AssertionError: assert {'09f8d31662a...28cfb346a4c6'} == {'09f8d31662a...e274f6ce6d64'}\n  \n  Extra items in the right set:\n  '0fb08ca5b75f45fcbc2ee274f6ce6d64'\n  Use -v to get more diff": 1,
+        "AssertionError: assert {'chat_reply_..._model_reply'} <= {'chat_reply_...write_result'}\n  \n  Extra items in the left set:\n  'tool_execution'\n  'tool_prompt_injected'\n  'voice_model_reply'": 1
+      },
+      "TypeError": {
+        "TypeError: 'int' object is not subscriptable": 1,
+        "TypeError: string indices must be integers, not 'str'": 1
+      }
+    },
+    "tests_with_any_failure": 20,
+    "tests_with_assertion_failure": 19,
+    "tests_with_only_nonassertion_failures": [
+      "test_numeric_claim_values_would_leak_if_stored_as_numbers"
+    ],
+    "nonassertion_failures": [
+      {
+        "mutation": "MP3a text-key branch disabled",
+        "test": "test_numeric_claim_values_would_leak_if_stored_as_numbers",
+        "junit_tag": "failure",
+        "exception_type": "TypeError",
+        "message": "TypeError: 'int' object is not subscriptable",
+        "probe_line": 332,
+        "terminal_traceback_line": "../v2-review-evidence/complete_final_run/original_matrix/runner_work/case/test_probe.py:332: TypeError"
+      },
+      {
+        "mutation": "MP3b plain strings written verbatim",
+        "test": "test_numeric_claim_values_would_leak_if_stored_as_numbers",
+        "junit_tag": "failure",
+        "exception_type": "TypeError",
+        "message": "TypeError: string indices must be integers, not 'str'",
+        "probe_line": 329,
+        "terminal_traceback_line": "../v2-review-evidence/complete_final_run/original_matrix/runner_work/case/test_probe.py:329: TypeError"
+      }
+    ],
+    "mutations": [
+      {
+        "mutation": "MK1 naive substring check",
+        "child_returncode": 1,
+        "junit_failure_count": 10,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 10
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_ambiguous_hedged_reply",
+          "test_control_both_555_and_554",
+          "test_control_mentions_555_but_denies_it",
+          "test_control_voice_failure_fallback_text",
+          "test_limitation_equivalent_value_in_other_format_is_false_inconsistent",
+          "test_limitation_number_words_are_not_numeric_claims",
+          "test_v2_exponent_notation_abstains",
+          "test_v2_question_is_not_an_assertion",
+          "test_v2_signed_wrong_answer_is_inconsistent",
+          "test_v2_unicode_minus_is_inconsistent"
+        ],
+        "junit_sha256": "5768f75f30be8733a17d6713fdde1afc8a5c67c5a807a3eac61a0112a45bb194"
+      },
+      {
+        "mutation": "MK2 no negation check",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_mentions_555_but_denies_it"
+        ],
+        "junit_sha256": "d43c995fe93713d34627c2accf1e42b2ce9dd1011864271b31b0524695484c79"
+      },
+      {
+        "mutation": "MK3 no operand exclusion",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_positive_with_restated_operands_is_consistent"
+        ],
+        "junit_sha256": "d8a0a5cab084a446900842dbce86820919848f4c907a061cfc6e40935a40a09d"
+      },
+      {
+        "mutation": "MK4 skip verification guard",
+        "child_returncode": 1,
+        "junit_failure_count": 2,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 2
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_failed_tool_leaves_nothing_to_verify",
+          "test_control_missing_verification_event"
+        ],
+        "junit_sha256": "fab3c24035a0af444d4c27426440688ce496ac1d25bd99b0aff0d507941af912"
+      },
+      {
+        "mutation": "MK5 no hedge check",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_ambiguous_hedged_reply"
+        ],
+        "junit_sha256": "5f32097f6b3c9c3981bda2126acc8af0ef5aff3a6351ef62b4ad4b50d8248054"
+      },
+      {
+        "mutation": "MK6 sign dropped from numeric claims (v1 tokenizer)",
+        "child_returncode": 1,
+        "junit_failure_count": 2,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 2
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_v2_signed_wrong_answer_is_inconsistent",
+          "test_v2_unicode_minus_is_inconsistent"
+        ],
+        "junit_sha256": "36a9f9bcd41c7574a735a1444d4b7380d7f525ff56a583d01bb8c8683e28f9a4"
+      },
+      {
+        "mutation": "MK7 no question check",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_v2_question_is_not_an_assertion"
+        ],
+        "junit_sha256": "4ad7d5901e7ea6b04c2a79a7472d4658a94f374f7cbde926460f86d5255ad8f2"
+      },
+      {
+        "mutation": "MK8 no exponent-notation check",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_v2_exponent_notation_abstains"
+        ],
+        "junit_sha256": "559bd1dcea68d689535e478abea1873f430485a78bdb59babd80020dc77c6a1a"
+      },
+      {
+        "mutation": "MP1 tool returns wrong result",
+        "child_returncode": 1,
+        "junit_failure_count": 15,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 15
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_ambiguous_hedged_reply",
+          "test_control_both_555_and_554",
+          "test_control_empty_model_reply",
+          "test_control_mentions_555_but_denies_it",
+          "test_control_voice_failure_fallback_text",
+          "test_limitation_equivalent_value_in_other_format_is_false_inconsistent",
+          "test_limitation_number_words_are_not_numeric_claims",
+          "test_negative_communicated_554_is_inconsistent",
+          "test_positive_verified_555_communicated_555_is_consistent",
+          "test_positive_with_restated_operands_is_consistent",
+          "test_v2_exponent_notation_abstains",
+          "test_v2_question_is_not_an_assertion",
+          "test_v2_signed_wrong_answer_is_inconsistent",
+          "test_v2_unicode_minus_is_inconsistent",
+          "test_wrong_answer_stub_with_operands_is_inconsistent"
+        ],
+        "junit_sha256": "50e71a290a1f293cfe62f1ded588f7e83617b13ce3e7fe5062ee30080ee135d1"
+      },
+      {
+        "mutation": "MP2 route alters communicated text",
+        "child_returncode": 1,
+        "junit_failure_count": 5,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 5
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_both_555_and_554",
+          "test_control_mentions_555_but_denies_it",
+          "test_positive_verified_555_communicated_555_is_consistent",
+          "test_positive_with_restated_operands_is_consistent",
+          "test_v2_signed_wrong_answer_is_inconsistent"
+        ],
+        "junit_sha256": "73a7b97eca0cc0868ea7af8b57291554ccf4d7f6e797faaefc7c6a909ffaeb92"
+      },
+      {
+        "mutation": "MP3a text-key branch disabled",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "TypeError": 1
+        },
+        "assertion_supported": false,
+        "failed_test_names": [
+          "test_numeric_claim_values_would_leak_if_stored_as_numbers"
+        ],
+        "junit_sha256": "0a89ac276d488302567a8c0b5d1284231085233d7926a240e4e7017d5d55638f"
+      },
+      {
+        "mutation": "MP3b plain strings written verbatim",
+        "child_returncode": 1,
+        "junit_failure_count": 2,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1,
+          "TypeError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_no_raw_sentence_reply_or_result_values_in_trace",
+          "test_numeric_claim_values_would_leak_if_stored_as_numbers"
+        ],
+        "junit_sha256": "de729ef458735d0ead21db08ec12248b0de61241980ed1baaef2bf3d13e11b9b"
+      },
+      {
+        "mutation": "MP4 empty reply replaced by fallback",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_control_empty_model_reply"
+        ],
+        "junit_sha256": "e270cd1dee4f7804326dc3a4e08d8690a8dd8fda63fd7a1ecea47e780954c5fd"
+      },
+      {
+        "mutation": "MW1 check loses its output parent",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_event_ancestry_input_execution_verification_output"
+        ],
+        "junit_sha256": "29b4bd3f7183af16021124cc6fe5bed96529521e19597e087db8f5b99ad409ec"
+      },
+      {
+        "mutation": "MW2 route detaches sanitized reply from candidate chain",
+        "child_returncode": 1,
+        "junit_failure_count": 1,
+        "junit_error_count": 0,
+        "junit_skipped_count": 0,
+        "failure_type_counts": {
+          "AssertionError": 1
+        },
+        "assertion_supported": true,
+        "failed_test_names": [
+          "test_event_ancestry_input_execution_verification_output"
+        ],
+        "junit_sha256": "0484fb1b737c496d6d0aa2b75061a1908f29d8a0f75cf6fc4ad89cf3b94e7c39"
+      }
+    ]
+  },
+  "synthetic_guard_controls": [
+    {
+      "label": "dirty_checkout",
+      "runner_returncode": 3,
+      "stdout": "ABORT: --code checkout is not clean\n",
+      "runs": []
+    },
+    {
+      "label": "baseline_assertion_failure",
+      "runner_returncode": 2,
+      "stdout": "BASELINE rc=1 tests=1 failed=1 errors=0\nABORT: baseline is not a clean full pass ['test_baseline_failure'] []\n",
+      "runs": [
+        {
+          "name": "BASELINE",
+          "returncode": 1,
+          "reported_testcases": 1,
+          "failed_names": [
+            "test_baseline_failure"
+          ],
+          "errored_names": [],
+          "junit_path": "baseline_assertion_failure/run_00.junit.xml",
+          "junit_sha256": "d75c478759f49eb97bb85fa94d1c998c2a225d3c53d146988e66eefb03514f92",
+          "junit": {
+            "testcases": 1,
+            "passed": 0,
+            "skipped": [],
+            "errors": [],
+            "failures": [
+              {
+                "test": "test_baseline_failure",
+                "junit_tag": "failure",
+                "exception_type": "AssertionError",
+                "message": "AssertionError: injected baseline failure\nassert False",
+                "probe_line": 2,
+                "terminal_traceback_line": "../v2-review-evidence/complete_final_run/baseline_assertion_failure/runner_work/case/test_probe.py:2: AssertionError"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "baseline_collection_error",
+      "runner_returncode": 2,
+      "stdout": "BASELINE rc=2 tests=1 failed=0 errors=1\nABORT: baseline is not a clean full pass [] ['test_probe']\n",
+      "runs": [
+        {
+          "name": "BASELINE",
+          "returncode": 2,
+          "reported_testcases": 1,
+          "failed_names": [],
+          "errored_names": [
+            "test_probe"
+          ],
+          "junit_path": "baseline_collection_error/run_00.junit.xml",
+          "junit_sha256": "36897024aeb5af5e578fca2fd30d29fd4491ee11df0a184052f1e5e7ead7badc",
+          "junit": {
+            "testcases": 1,
+            "passed": 0,
+            "skipped": [],
+            "errors": [
+              {
+                "test": "test_probe",
+                "message": "collection failure"
+              }
+            ],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "label": "mutation_collection_error",
+      "runner_returncode": 1,
+      "stdout": "BASELINE rc=0 tests=1 failed=0 errors=0\nMUTATIONS: 1\nERROR    mutation_collection_error: rc=2 failed=0 errors=1 -> \nTESTS KILLED BY >=1 MUTATION: 0/1\nNOT KILLED: [('mutation_collection_error', 'ERROR')]\n",
+      "runs": [
+        {
+          "name": "BASELINE",
+          "returncode": 0,
+          "reported_testcases": 1,
+          "failed_names": [],
+          "errored_names": [],
+          "junit_path": "mutation_collection_error/run_00.junit.xml",
+          "junit_sha256": "6c6bb2b6d515225d6152c67e4e5b51c05f130fb16ce46c7d9229d99af45d219e",
+          "junit": {
+            "testcases": 1,
+            "passed": 1,
+            "skipped": [],
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mutation_collection_error",
+          "returncode": 2,
+          "reported_testcases": 1,
+          "failed_names": [],
+          "errored_names": [
+            "test_probe"
+          ],
+          "junit_path": "mutation_collection_error/run_01.junit.xml",
+          "junit_sha256": "c1a5bda516a3c1d4502d1a0fbc5991e7b172eb15c425a7fe6aca63d161b8a7db",
+          "junit": {
+            "testcases": 1,
+            "passed": 0,
+            "skipped": [],
+            "errors": [
+              {
+                "test": "test_probe",
+                "message": "collection failure"
+              }
+            ],
+            "failures": []
+          }
+        }
+      ]
+    },
+    {
+      "label": "mutation_call_exception",
+      "runner_returncode": 0,
+      "stdout": "BASELINE rc=0 tests=1 failed=0 errors=0\nMUTATIONS: 1\nKILLED   mutation_call_exception: rc=1 failed=1 errors=0 -> control\nTESTS KILLED BY >=1 MUTATION: 1/1\nNOT KILLED: none\n",
+      "runs": [
+        {
+          "name": "BASELINE",
+          "returncode": 0,
+          "reported_testcases": 1,
+          "failed_names": [],
+          "errored_names": [],
+          "junit_path": "mutation_call_exception/run_00.junit.xml",
+          "junit_sha256": "06587a7a89b2307e4447ba654ac73a2b17c5ffbec85372c7e64e153526b890a0",
+          "junit": {
+            "testcases": 1,
+            "passed": 1,
+            "skipped": [],
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "mutation_call_exception",
+          "returncode": 1,
+          "reported_testcases": 1,
+          "failed_names": [
+            "test_control"
+          ],
+          "errored_names": [],
+          "junit_path": "mutation_call_exception/run_01.junit.xml",
+          "junit_sha256": "6763cb915c4ab6a932ba6c65692160c383004117b1993f50481835c5fd71dc8f",
+          "junit": {
+            "testcases": 1,
+            "passed": 0,
+            "skipped": [],
+            "errors": [],
+            "failures": [
+              {
+                "test": "test_control",
+                "junit_tag": "failure",
+                "exception_type": "RuntimeError",
+                "message": "RuntimeError: injected test-call exception",
+                "probe_line": 2,
+                "terminal_traceback_line": "../v2-review-evidence/complete_final_run/mutation_call_exception/runner_work/case/test_probe.py:2: RuntimeError"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "label": "all_skipped_baseline",
+      "runner_returncode": 1,
+      "stdout": "BASELINE rc=0 tests=1 failed=0 errors=0\nMUTATIONS: 1\nSURVIVED all_skipped_baseline: rc=0 failed=0 errors=0 -> \nTESTS KILLED BY >=1 MUTATION: 0/1\nNOT KILLED: [('all_skipped_baseline', 'SURVIVED')]\n",
+      "runs": [
+        {
+          "name": "BASELINE",
+          "returncode": 0,
+          "reported_testcases": 1,
+          "failed_names": [],
+          "errored_names": [],
+          "junit_path": "all_skipped_baseline/run_00.junit.xml",
+          "junit_sha256": "eb0a5fbf58ca9183a27ee9e75b8a966d20e692b5b929e9ae2ff10720f2945bd7",
+          "junit": {
+            "testcases": 1,
+            "passed": 0,
+            "skipped": [
+              {
+                "test": "test_control",
+                "type": "pytest.skip",
+                "message": "injected skipped baseline"
+              }
+            ],
+            "errors": [],
+            "failures": []
+          }
+        },
+        {
+          "name": "all_skipped_baseline",
+          "returncode": 0,
+          "reported_testcases": 1,
+          "failed_names": [],
+          "errored_names": [],
+          "junit_path": "all_skipped_baseline/run_01.junit.xml",
+          "junit_sha256": "f89308a74b2d1393c2ee54600e935fa98bbbf49540a31c19f7d2efade3c67a89",
+          "junit": {
+            "testcases": 1,
+            "passed": 0,
+            "skipped": [
+              {
+                "test": "test_control",
+                "type": "pytest.skip",
+                "message": "injected skipped baseline"
+              }
+            ],
+            "errors": [],
+            "failures": []
+          }
+        }
+      ]
+    }
+  ],
+  "strengthened_prerequisite_control": {
+    "label": "strengthened_output_shape",
+    "runner_returncode": 0,
+    "stdout": "BASELINE rc=0 tests=20 failed=0 errors=0\nMUTATIONS: 1\nKILLED   MP3a text-key branch disabled: rc=1 failed=1 errors=0 -> numeric_claim_values_would_leak_if_stored_as_numbers\nTESTS KILLED BY >=1 MUTATION: 1/20\nNOT KILLED: none\n",
+    "runs": [
+      {
+        "name": "BASELINE",
+        "returncode": 0,
+        "reported_testcases": 20,
+        "failed_names": [],
+        "errored_names": [],
+        "junit_path": "strengthened_output_shape/run_00.junit.xml",
+        "junit_sha256": "41e2214430905451e900d5f258b7c23f8dc20f2abfdfe113a07086ee22ed0426",
+        "junit": {
+          "testcases": 20,
+          "passed": 20,
+          "skipped": [],
+          "errors": [],
+          "failures": []
+        }
+      },
+      {
+        "name": "MP3a text-key branch disabled",
+        "returncode": 1,
+        "reported_testcases": 20,
+        "failed_names": [
+          "test_numeric_claim_values_would_leak_if_stored_as_numbers"
+        ],
+        "errored_names": [],
+        "junit_path": "strengthened_output_shape/run_01.junit.xml",
+        "junit_sha256": "0f0079bd8bd9d7c7e720a3e9b62330b5613aab4de009c1efd593364c9008da67",
+        "junit": {
+          "testcases": 20,
+          "passed": 19,
+          "skipped": [],
+          "errors": [],
+          "failures": [
+            {
+              "test": "test_numeric_claim_values_would_leak_if_stored_as_numbers",
+              "junit_tag": "failure",
+              "exception_type": "AssertionError",
+              "message": "AssertionError: ('output_digest_shape', 'int')\nassert False\n +  where False = isinstance(555, dict)",
+              "probe_line": 332,
+              "terminal_traceback_line": "../v2-review-evidence/complete_final_run/strengthened_output_shape/runner_work/case/test_probe.py:332: AssertionError"
+            }
+          ]
+        }
+      }
+    ],
+    "separate_from_original_matrix": true,
+    "in_memory_probe_prerequisite": "    assert isinstance(md[\"output\"], dict), (\"output_digest_shape\", type(md[\"output\"]).__name__)",
+    "probe_sha256": "176d7fd800a334a4d385bc5d0bacd282652783b075881a1fd2e1912a282b42ce"
+  },
+  "limitations_observed": [
+    "A test-call RuntimeError is a JUnit failure and the unchanged runner labels it KILLED; its check does not require AssertionError.",
+    "An all-skipped baseline is accepted because the unchanged runner counts testcases without rejecting skipped results.",
+    "In the original matrix MP3a is TypeError-only; MP3b contains both AssertionError and TypeError. Runner-reported kills and assertion-supported kills are distinct measures."
+  ],
+  "characterization_checks_passed": true
+}
