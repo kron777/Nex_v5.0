@@ -1118,3 +1118,10 @@ Precision: the chat path is not untraced. With the default-off overlay explicitl
 The model-facing wrapper is appended to belief_text, then voice_prompt, and sent as VoiceRequest.prompt/user-role content. VoiceClient creates a separate system-role message; the route passes beliefs=None. This is not system-role injection. PR #474 route test establishes placement; source URL and UNTRUSTED marker checks remain imperative xfails. PR #510's eight fixture checks use a post-response test-local observer and prove that accepted retries can replace a correct initial result with an inconsistent final reply; not a production verifier.
 
 Research direction only: source utterance digest, capability/schema, normalized-argument digest, execution status, typed result/digest and final-reply digest may be joined via existing parent ancestry, retaining trace text hashing and no second store. No runtime/authority change; no backlog classification; Gate 0 pending.
+
+
+## 30 November — §166 Sentience_5.5 cross-repository locator
+
+Read-only reference: separate `kron777/Sentience_5.5` current main `1767acf1fdb321d046261eb3c3059084c85fc0c8`. Its `NEX_REVIEW.md` §7 (review artifact pinned to old `61adb34`) maps Attention, Memory, Judgement, Uncertainty, Restraint and Corrigibility to computational forms. Useful conceptual reference, but not a canonical owner-authored Sentence Code grammar/schema or Founder Sign-Off.
+
+Selected current interfaces are generic Signal/content Any, JSON directive payloads, LLM action dictionaries, dictionary-based ActionExecution with placeholder execution, and keyword-prefix conversation commands. No dedicated Sentence Code file/grammar/parser/OperationIntent spec was located in the 127-path tree. Do not conflate repositories or import Sentience_5.5's relevance threshold as NEX gating. Canonical owner-authored Sentence Code remains NOT LOCATED. See manual Supplement 89 and research note. No Sentience_5.5 change; no NEX runtime/governance change.
