@@ -4104,3 +4104,8 @@ The direct missing join is `sense_event_id → WorldBridge selection → prompt-
 #### Supplement 93 addendum — selected source ID is dropped before audit persistence
 
 `WorldBridgeSelector._pick_events()` retrieves the original `sense_events.id`, but `_format_selections()` constructs new dictionaries with only stream, formatted text and timestamp. The `world_bridge_log.selected_events_json` field therefore cannot identify the source sense row. The active Fountain caller also omits `fountain_event_id`, while the InfluenceRecord `fountain_voice_prompt_ready` event has no WorldBridge selection parent. The full-generation test in PR #511 now asserts that the source row ID is missing from the persisted selection JSON. Current test head `caf1d1ae7edb201600960a43e45389bee4bcb4f5`; exact-head CI pending. No fix selected or runtime change.
+
+
+#### Supplement 93 addendum — trace capture tests the missing WorldBridge writer event
+
+PR #511 now captures the full Fountain TraceContext with the default-off overlay explicitly enabled in the fixture. The test confirms `fountain_voice_prompt_ready` exists with prompt SHA-256/length metadata and no raw selected event title, but no `sqlite_writer_delta` represents the separate beliefs `world_bridge_log` write. This preserves the distinction between an existing aggregate Fountain prompt/output trace and the missing WorldBridge selection event edge. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending. No trace schema or runtime behavior changed.
