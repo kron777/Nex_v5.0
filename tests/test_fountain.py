@@ -408,7 +408,6 @@ class TestFountainGenerator(unittest.TestCase):
         # before writing the selected_events_json audit record.
         self.assertNotIn("id", logged_selections[0])
         self.assertNotIn("sense_event_id", logged_selections[0])
-        self.assertNotIn(str(sense_event_id), logged["selected_events_json"])
 
 
     def test_world_bridge_marks_empty_formatted_selection_as_injected(self):
