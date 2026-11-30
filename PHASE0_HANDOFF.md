@@ -1125,3 +1125,14 @@ Research direction only: source utterance digest, capability/schema, normalized-
 Read-only reference: separate `kron777/Sentience_5.5` current main `1767acf1fdb321d046261eb3c3059084c85fc0c8`. Its `NEX_REVIEW.md` §7 (review artifact pinned to old `61adb34`) maps Attention, Memory, Judgement, Uncertainty, Restraint and Corrigibility to computational forms. Useful conceptual reference, but not a canonical owner-authored Sentence Code grammar/schema or Founder Sign-Off.
 
 Selected current interfaces are generic Signal/content Any, JSON directive payloads, LLM action dictionaries, dictionary-based ActionExecution with placeholder execution, and keyword-prefix conversation commands. No dedicated Sentence Code file/grammar/parser/OperationIntent spec was located in the 127-path tree. Do not conflate repositories or import Sentience_5.5's relevance threshold as NEX gating. Canonical owner-authored Sentence Code remains NOT LOCATED. See manual Supplement 89 and research note. No Sentience_5.5 change; no NEX runtime/governance change.
+
+
+## 30 November — §167 Sentence Code locator follow-up
+
+Research note: `research/NEX_SENTENCE_CODE_THOUGHTPACKET_RDO_CROSSWALK_2026-11-30.md`; manual Supplement 90.
+
+A read-only census covered all 273 `theory_x/**/*.py` modules and 252 tracked Markdown/text/YAML/JSON files. The actual `ThoughtPacket` class is belief-admission/provenance for generated thoughts (content/source_node/confidence/branch/metadata), with producers in Stage 2, Synergizer, BSM, Fountain, CounterfactualNode and ThrowNet. It is not Sentence Code.
+
+The `gui/server.py` chat route sends the raw human prompt to ToolCaller/ToolRegistry. No ThoughtPacket creation or direct CoherenceGate.check() is present for the incoming chat sentence; Mind Aspect blocks are composed separately and not passed to ToolCaller as a typed operation. RDO's `rdo.objective.v1` and Recursive Extrapolator are external advisory development planning on structured Obligation seeds, not runtime sentence compilation. Theory X ReshapeTransformer restates held thoughts, also not code synthesis.
+
+Canonical owner-authored Sentence Code path/schema/producer/consumer remains NOT LOCATED. Next is identity-based source tracing, not replacement design. No runtime/test/schema/prompt/flag/authority/frozen-specification/roadmap/backlog change; Gate 0 pending.
