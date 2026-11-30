@@ -5,6 +5,8 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
+**Current PR evidence:** `INDEX.md` §171 and manual Supplement 94 record the 30 November 2026, 06:59 SAST (UTC+02; 04:59 UTC) checkpoint for #506/#509/#510/#511, including successful CI and the actual synthetic merge commits tested. §172/Supplement 95 record subsequent #509/#510 test additions and new-head CI; §173/Supplement 96 record the independently reproduced Fountain telemetry observer. Older pending-status notes below remain historical; the current continuation is at the end of this file.
+
 ## Read these together
 
 - `NEX_REPOSITORY_REALITY_REPORT.md` — mainline source/CI reality and host/runtime unknowns.
@@ -1192,9 +1194,41 @@ PR #511 now runs Fountain with the default-off trace overlay enabled in the fixt
 Supersedes the earlier statement that PR #511 did not test trace ancestry. Current test enables the trace overlay, captures Fountain's TraceContext, verifies the prompt-ready digest/no raw selected title, and verifies no sqlite_writer_delta for beliefs.world_bridge_log. The test characterizes the missing WorldBridge writer edge; it does not claim no Fountain trace exists or alter schema. Test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
 
 
-## 30 November — §171 verified execution versus verified communication
+## 30 November 2026 — current CI and mirror checkpoint / INDEX §171
 
-Research note: `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.md`; manual Supplement 94. Artifacts: `research/experiments/exp_reply_communication_probe_2026_11_29.py` (16/16 on `997d8dac`) and `research/experiments/exp_reply_communication_mutations_2026_11_30.py` (13/13 killed). Both are local research artifacts with no CI coverage of their own.
+PR #511 head `c705ff79b61892326f886b489eee0797de9b2bf2` has successful workflow [46353782155](https://github.com/kron777/Nex_v5.0/actions/runs/46353782155): **3,081 passed, 7 skipped, 5 xfailed, 86 subtests**. Its checkout was synthetic merge `39ed2645a336adf66c6f0db38305a6f5a5d72f13` against main `b0b1171dce7757daa20ce1f417de2530b789b6cc`, not the bare head. The sandbox probe, baseline and mind-map checks succeeded; existing doctrine/P13 warnings remain. The corrected test uses structural missing-ID assertions and captures the aggregate prompt trace without asserting prompt length or claiming all ancestry is absent. No attribution fix or live-host result is established.
+
+The inspected #509 head `09e9462f` and #510 head `b097915f` also have successful workflows `46326243008` and `46323124617` (3,085 and 3,087 passed respectively). #506 head `2a545574` passed workflow `46333008923` (3,079 passed) against its separate documentation base. All were draft/unmerged at the 06:59 SAST (04:59 UTC) inspection. INDEX §171 records full head/base/tested-merge identities and explains why these results do not validate subsequent edits.
+
+The exact plain-text mirror is `NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt`; its whole-file Git blob and INDEX's were both `33bf8ad7443eac4cba6557be6e040931a0aec9b2` at that #506 head. Preserve byte equality when updating them. This is a documentation checkpoint; Gate 0 remains pending founder review.
+
+
+## 30 November 2026 — parallel retry/concurrency follow-up / INDEX §172
+
+After the §171 checkpoint (06:59 SAST / 04:59 UTC), #510 published test head `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b`. Its reply-fidelity module passed 10 local cases, up from eight. Equal/worse provenance retry rejection retains the correct returned/stored answer, hashes and original sanitizer parent. The equal-score case detects a relaxed-comparator mutation; both cases detect rejected-candidate lineage. Production behavior was already correct; this is coverage of the rejection branch, with the same post-response test-local observer limits.
+
+#509 published test head: `0d7640f7aff7dceeddd98f2ab30c22afb29f7ddf`. The new `tests/test_chat_antirepeat_concurrency_characterization.py` contributes two event-controlled same/different-session cases; four focused modules pass 12/12 locally. The real in-process admin route uses temporary SQLite and deterministic model replies, with chat memory enabled and provenance/trace disabled. B is absent from A's initial prompt, but a later persisted same-session B reply reaches A's post-generation anti-repeat reader and causes an additional model call and changed returned response. B's persistence is asserted; A's final persisted row is not. The different-session control has no effect. An in-memory message-ID-cutoff reader mutation changes only the same-session result (expected probe outcome: 1 failed, 1 passed); no runtime source was changed or cutoff contract approved. Independent cross-review found no blocker.
+
+**Completed full CI, separate from the local focused runs:**
+
+- #510 workflow `46356808090` / job `141642701458`: **3,089 passed, 7 skipped, 5 xfailed, 86 subtests**. Tested synthetic merge `2b80d9165df3db398eeed4e37094fe48fdbd383c` of `45ecc9a3` into main `b0b1171d`.
+- #509 workflow `46357074801` / job `141643548702`: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**. Tested synthetic merge `96c50c05ca07d4369e32297b5b0e67c10a18b627` of `0d7640f7` into main `b0b1171d`.
+
+Both passed the sandbox probe and baseline with zero intentional deselections. Mind-map verification succeeded with 30 nodes, 0 unverified, 12 dark and 2 blocked; the existing doctrine/P13 warnings remain. These receipts are distinct from the ten-case/twelve-case local runs and from the older green snapshots in §171. Both PRs remain existing drafts, unmerged. The method observation is independent review → controlled characterization → targeted mutation → cross-review → exact-ref CI, with attention to readers after generation. This is process evidence, not new governance; Phase 0 / Gate 0 remains pending. See INDEX §172 and manual Supplement 95.
+
+
+## 30 November 2026 — independently reproduced Fountain telemetry / INDEX §173
+
+Thraine's [evidence page](https://chatgpt.com/space/page_6e52bd25d484819199952e75b59d461c) and companion script were independently reviewed/reproduced. The retained byte-identical observer is `tests/experiments/fountain_attribution_probe_2026_11_30.py`, SHA-256 `12e915ac80a3c38c9d0227ce5fed0d273fd4a78c8d38e5425a1543e015fe0db4`. Run its `isolated` and `full` modes by absolute script path from detached #511 head `c705ff79b61892326f886b489eee0797de9b2bf2`; full mode requires that pin's source/fixtures. INDEX §173 provides the commands. The generator blob is `26061914b1dd80858c3568217cd1ef0c49ce2c51`, identical to main `b0b1171d`.
+
+Six isolated counts reproduced as **1, 2, 1, 1, 1, 1**. In the paired full-generation fixture, a recent matching different-stream row with `injected=0` / fire `999` raises corroboration **1 → 2** while its marker remains absent from every model message; the primary marker is present. Equal stored outputs follow from the deterministic transport stub and do not establish real-model causal equivalence. The source reads the `now-600..now+1` window and distinct lexical matches without injected/fire filters. It explicitly treats these values as observational; repository Python search found no shadow-table read consumer, only schema/initialization/write sites.
+
+The independent baseline #511 fixture passed (one test), followed by all six isolated and both full cases; zero network attempts/live-data violations were recorded. Environment versions differed from Thraine's. The retained script also passed the existing one-pen compliance check (one test) at its test-owned path, with the guard unchanged. No new full CI for the script or docs refresh, no runtime source change, and no attribution contract or Gate 0 change. See manual Supplement 96.
+
+
+## 30 November — §174 verified execution versus verified communication
+
+Research note: `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.md`; manual Supplement 97. Artifacts: `research/experiments/exp_reply_communication_probe_2026_11_29.py` (16/16 on `997d8dac`) and `research/experiments/exp_reply_communication_mutations_2026_11_30.py` (13/13 killed). Both are local research artifacts with no CI coverage of their own.
 
 **Findings:**
 - A confirmed operation can be followed by a wrong communicated answer.

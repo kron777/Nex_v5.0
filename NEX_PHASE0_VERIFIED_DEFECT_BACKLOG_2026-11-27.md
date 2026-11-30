@@ -638,7 +638,7 @@ A failed tool leaves `messages.tool_used = NULL`, the same as no tool, and trace
 
 ### Evidence gap — verified execution is not verified communication (30 Nov 2026)
 
-**Behaviour (disposable route experiment: real `/api/chat`, ToolCaller, ToolRegistry and TraceContext; deterministic model; INDEX §171):**
+**Behaviour (disposable route experiment: real `/api/chat`, ToolCaller, ToolRegistry and TraceContext; deterministic model; INDEX §174):**
 - With the arithmetic result confirmed against a fixture expectation, the route returns whatever final text the model produced. No production step compares that text with the result.
 - An **empty model reply** after a confirmed operation is returned as `''` with HTTP 200 and stored as an empty NEX row. The fallback sentence is used only when `speak()` raises.
 - `ToolResult.output` is an untyped string, so equivalent values in other formats (`555.0`) compare unequal, and no contract defines equivalence.

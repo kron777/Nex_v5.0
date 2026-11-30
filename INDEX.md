@@ -1,10 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §148 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Latest verified code/test commit:** e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: 3,087 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections. Sandbox and mind-map checks exited successfully; warnings are recorded in §147.
+**Record extends through:** §174 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current CI checkpoint:** §171 records the earlier PR heads, base commits, tested synthetic merge commits and completed workflows; §172 records subsequent test additions and their new-head CI status. The reply-fidelity result at e942226a9977e9317e79ce2939d7a2e11165dd04 remains historical evidence in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
+
+**Current lookup:** §§155–163 cover the concurrency/reply-fidelity investigations; §170 covers WorldBridge; §171 reconciles the earlier CI status and identifies the exact plain-text mirror; §172 records the parallel test follow-up; §173 records independently reproduced Fountain attribution telemetry; §174 records the reply-accuracy probe (verified execution versus verified communication). See also manual Supplements 94–97 and the current checkpoint in `PHASE0_HANDOFF.md`.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -4146,7 +4148,109 @@ Draft PR #511 now enables the trace overlay during the full-generation test. It 
 This supersedes the earlier sentence saying PR #511 does not test InfluenceRecord ancestry. The current test now enables the trace overlay during full Fountain generation, captures the TraceContext, verifies prompt-ready digest/length and raw-text absence, and verifies no writer-delta event exists for the separate WorldBridge log write. It characterizes that missing link; it does not claim every trace parent is absent or change trace/runtime behavior. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
 
 
-## §171 — Verified execution versus verified communication: reply-accuracy probe (30 November 2026)
+## §171 — Current PR CI and mirror checkpoint (30 November 2026)
+
+**Inspection:** 30 November 2026, 06:59 SAST (UTC+02; 04:59 UTC). PRs #506, #509, #510 and #511 were open, draft and unmerged. Earlier pending/in-progress statements in this record describe their named historical snapshots; this checkpoint supplies the later results. Subsequent #509/#510 test additions are recorded separately in §172.
+
+The workflows below are associated with the exact PR heads shown. Their checkout logs explicitly use `refs/pull/<number>/merge`: the suites ran against GitHub's synthetic merge commits, not the bare branch heads. #506 targets `docs/phase0-followthrough-current2-2026-11-29` at `a5648e35ba71a949259a50a898845f66ec834431`; #509–#511 target `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+| PR | Inspected head | Tested synthetic merge | Successful workflow | Passed |
+|---|---|---|---|---:|
+| #506 | `2a545574c96b57a4548c247e1b7fd1886655d188` | `823416e109ab2e370986b0bd1efa91c49a6dd402` | [46333008923](https://github.com/kron777/Nex_v5.0/actions/runs/46333008923) | 3,079 |
+| #509 | `09e9462f3d220ebc20a48a0e1d61f28fc057ab77` | `72cf1e9e7fb5c9b4dc7a1010a6ea59502e54acb4` | [46326243008](https://github.com/kron777/Nex_v5.0/actions/runs/46326243008) | 3,085 |
+| #510 | `b097915f9f328f6868d955066a2e78de9cff46cc` | `1746c6f3726b09c4b3f81e5de44c0a9b30dcc6de` | [46323124617](https://github.com/kron777/Nex_v5.0/actions/runs/46323124617) | 3,087 |
+| #511 | `c705ff79b61892326f886b489eee0797de9b2bf2` | `39ed2645a336adf66c6f0db38305a6f5a5d72f13` | [46353782155](https://github.com/kron777/Nex_v5.0/actions/runs/46353782155) | 3,081 |
+
+All four logged **7 skipped, 5 xfailed and 86 subtests passed**, zero known-intentional deselections, a successful disposable sandbox probe and baseline OK. The mind-map checks exited successfully with 30 nodes, 0 unverified, 12 dark and 2 blocked; the two missing doctrine references and past-due `p13_finitude` marker remain warnings. The #506 result covers the listed pre-refresh tree, not subsequent documentation edits.
+
+### PR #511: verified scope and remaining boundary
+
+The one-file test change in `tests/test_fountain.py` characterizes full Fountain generation with the real selector and a temporary database, plus an empty formatted selection. The non-empty case reaches the mocked model request and persists a Fountain fire while `world_bridge_log.fountain_event_id` remains NULL; the selected-event object lacks both `id` and `sense_event_id`. The empty case returns no selection but logs `injected=1` and `selection_count=0`.
+
+The full-generation fixture explicitly enables the trace overlay, asserts prompt SHA-256 metadata and absence of the raw selected title, and finds no `sqlite_writer_delta` for `beliefs.world_bridge_log`. It does not directly assert the prompt-length field or prove that all Fountain trace ancestry is absent. The corrected head removes the numeric-ID substring assertion, which could match unrelated serialized values such as a timestamp; the structural missing-key assertions remain. These are controlled characterization results, not a production attribution repair, approved correlation contract or live-host observation.
+
+### Exact Claude handoff mirror
+
+The tracked mirror is `NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt`. At the inspected #506 head `2a545574c96b57a4548c247e1b7fd1886655d188`, it and `INDEX.md` both resolve to Git blob `33bf8ad7443eac4cba6557be6e040931a0aec9b2`, establishing whole-file byte identity. Preserve that whole-file equality on every refresh; `docs/nex manual.txt` is a separate companion manual, not this mirror.
+
+This checkpoint changes documentation only. Phase 0 / Gate 0 remains pending founder review; no runtime behavior, schema, prompt, feature flag, frozen specification or approval authority changes.
+
+
+## §172 — Parallel retry and concurrency characterization (30 November 2026)
+
+This follow-up extends the §171 checkpoint of **06:59 SAST (UTC+02; 04:59 UTC)**. Its new test heads are separate evidence snapshots; the older successful full-suite workflows in §171 do not validate them. The changes stay on the existing draft PRs, with no merge or production-source change.
+
+### PR #510: rejected provenance retries retain the accepted answer and lineage
+
+Published test head: `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b`. `tests/test_chat_reply_fidelity_characterization.py` now has **10 passing local cases**, up from eight. Two parameterized cases give the retry an equal or worse provenance mirror score than the original. Both retain the correct original `RESULT: 555` in the HTTP response and stored NEX row, preserve its output hashes and sanitizer parent, and mark the incorrect `RESULT: 554` retry as unselected.
+
+The implementation already behaved correctly on this rejection branch; the change closes a coverage gap. A targeted comparator mutation allowing equality was detected by the equal-score case. A separate mutation assigning the rejected candidate as sanitizer parent was detected by both cases. These checks establish sensitivity to the particular acceptance/lineage regressions, not a general natural-language correctness verifier. The observer remains test-local and post-response.
+
+**Full-CI receipt:** new-head workflow [46356808090](https://github.com/kron777/Nex_v5.0/actions/runs/46356808090), job `141642701458`, completed successfully: **3,089 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The checkout log identifies synthetic merge `2b80d9165df3db398eeed4e37094fe48fdbd383c`, combining head `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b` with main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. The disposable sandbox probe and baseline passed with zero known-intentional deselections. The mind-map check exited successfully: 30 nodes, 0 unverified, 12 dark, 2 blocked; the same two missing-doctrine references and past-due P13 marker remain warnings. This full-suite result is distinct from the ten-case local module run. Workflow `46323124617` remains evidence for the older `b097915f` snapshot only.
+
+### PR #509: a later reply reaches an earlier request through a post-generation reader
+
+Published test head: `0d7640f7aff7dceeddd98f2ab30c22afb29f7ddf`. New file: `tests/test_chat_antirepeat_concurrency_characterization.py`. The local focused suite passed **12/12 cases across four modules**, up from ten; two new event-controlled cases exercise the real in-process route through two Flask clients, temporary SQLite and deterministic model replies. The clients are admin-authenticated, chat memory is enabled, and provenance and trace are disabled. Independent cross-review found no blocker in this bounded test change.
+
+Request A enters its model call before B is submitted. Assertions establish that neither B's prompt nor its eventual reply was in A's original model prompt. B then completes and persists a reply while A remains blocked; the test asserts B's stored row. When both requests share a session, A's later anti-repeat read sees B's reply, triggers one extra model call and changes A's returned response. With different sessions, the same ordering produces no such retry or replacement. A's final persisted row is not asserted by this test. This locates a second temporal boundary after prompt assembly: request-local context can change when a later reader runs.
+
+A diagnostic in-memory reader mutation that imposes a current-message ID cutoff flips the same-session behavior: the two-case probe reports **1 failed, 1 passed**, as expected, with the different-session control still passing. This is evidence that the later read mediates the observed effect; it is not a production cutoff implementation or an approved concurrency contract. No live-host occurrence, intended ordering rule or remediation is established.
+
+**Full-CI receipt:** new-head workflow [46357074801](https://github.com/kron777/Nex_v5.0/actions/runs/46357074801), job `141643548702`, completed successfully: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The checkout log identifies synthetic merge `96c50c05ca07d4369e32297b5b0e67c10a18b627`, combining head `0d7640f7aff7dceeddd98f2ab30c22afb29f7ddf` with main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. The disposable sandbox probe and baseline passed with zero known-intentional deselections. The mind-map check exited successfully: 30 nodes, 0 unverified, 12 dark, 2 blocked; the existing doctrine/P13 warnings remain. This full-suite result is distinct from the 12-case local focused run. Workflow `46326243008` remains evidence for the older `09e9462f` snapshot only.
+
+### Development-method observation
+
+The parallel work used independent source review → deterministic characterization with controls → targeted mutation → cross-review → exact-ref CI. It exposed both an already-correct rejection path lacking coverage and a later reader that changes an in-flight response. A source-to-consumer trace must therefore include readers after generation, not stop when the initial prompt is assembled. Record the actual CI checkout identity, including a synthetic merge when used, before calling the new ref verified.
+
+This is a supported process observation, not new governance or authority to change production behavior. The frozen specifications and Phase 0 / Gate 0 boundary remain unchanged. See manual Supplement 95 and the handoff continuation.
+
+
+## §173 — Fountain corroboration telemetry and prompt participation (30 November 2026)
+
+Thraine's [Fountain attribution evidence page](https://chatgpt.com/space/page_6e52bd25d484819199952e75b59d461c) was independently reviewed and reproduced. The source under inspection is `FountainGenerator._record_rare_dwell_telemetry()` in `theory_x/stage6_fountain/generator.py`. Main `b0b1171dce7757daa20ce1f417de2530b789b6cc` and pinned #511 head `c705ff79b61892326f886b489eee0797de9b2bf2` have the same generator blob, `26061914b1dd80858c3568217cd1ef0c49ce2c51`.
+
+The method reads `world_bridge_log` rows with timestamps between `now - 600` and `now + 1`. It applies lexical matching to selected-event text and counts distinct `stream` values. It does not filter on `injected` or `fountain_event_id`. This establishes a nearby lexical-channel count; the count alone cannot establish that each channel contributed to this fire's model prompt.
+
+### Isolated method cases
+
+The independent in-memory SQLite probe reproduced all six expected counts:
+
+| Case | `corroboration_channel_count` |
+|---|---:|
+| Primary matching stream only | 1 |
+| Add recent matching, non-injected row from a different stream/fire | 2 |
+| Add matching row outside the time window | 1 |
+| Add nearby unrelated text | 1 |
+| Add matching row from the same stream | 1 |
+| Non-injected matching row only | 1 |
+
+### Paired full-generation fixture
+
+Two fresh temporary substrates exercise the real selector and Fountain generation with a deterministic model transport. The fixture enables reconciliation, shadow telemetry and the trace overlay, and pins wide-mode/explain focal selection. Adding a recent matching row from `news.nearby`, with `injected=0` and `fountain_event_id=999`, changes the stored count **1 → 2**. The primary selected event's marker appears in the model prompt; the nearby row's marker is absent from every model message. The test also verifies the stored fire and its focal item.
+
+Both runs store the same output because the model transport is deliberately stubbed to return that output. That equality is expected fixture behavior, not causal evidence that a real model's response would remain unchanged. The discriminating observation is the changed telemetry count alongside the nearby marker's absence from the captured model request.
+
+Source comments explicitly describe this telemetry as observational. A repository Python search found the shadow table's schema/initialization/write sites but no read consumer of its recorded values. This is a source-search result at the inspected snapshots, not a claim about external readers or live-host behavior. No runtime attribution repair, telemetry-contract change or new causal authority follows from the probe.
+
+### Retained evidence and reproduction
+
+The reviewed companion script is retained byte-for-byte at `tests/experiments/fountain_attribution_probe_2026_11_30.py`, SHA-256 `12e915ac80a3c38c9d0227ce5fed0d273fd4a78c8d38e5425a1543e015fe0db4`. It is an executable test observer, outside runtime imports. Its test-owned location preserves the existing one-pen architecture boundary without modifying the guard.
+
+Use the prepared isolated test environment with project test dependencies. Replace the example absolute paths with the actual repository/docs checkouts; keep the observer script outside the pinned checkout and invoke it by its absolute path:
+
+```sh
+git -C /absolute/path/to/Nex_v5.0 worktree add --detach /absolute/path/to/nex-511 c705ff79b61892326f886b489eee0797de9b2bf2
+cd /absolute/path/to/nex-511
+python /absolute/path/to/nex-docs/tests/experiments/fountain_attribution_probe_2026_11_30.py isolated
+python /absolute/path/to/nex-docs/tests/experiments/fountain_attribution_probe_2026_11_30.py full
+```
+
+The full probe asserts the exact pinned HEAD and requires that version's source and `tests.test_fountain` fixtures. The isolated probe extracts the method from main `b0b1171d` through `git show`, so that commit object must also be available. Do not silently run this evidence script against another revision.
+
+Independent reproduction passed the baseline #511 fixture (one test), all six isolated cases and both full paired cases, with zero network attempts or live-data violations recorded. Environment versions differed from Thraine's; this was an independent reproduction, not an identical-environment rerun. After retaining the script, the focused `TestFountainCompliance.test_no_direct_sqlite3_outside_substrate` check passed (one test). No new full CI is claimed for this observer artifact or the documentation refresh; the earlier #511 workflow did not include it. Phase 0 / Gate 0 remains pending. See manual Supplement 96 and the handoff continuation.
+
+
+## §174 — Verified execution versus verified communication: reply-accuracy probe (30 November 2026)
 
 **Research:** `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.md`.
 
