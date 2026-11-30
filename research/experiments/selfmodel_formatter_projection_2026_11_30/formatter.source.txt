@@ -1,0 +1,58 @@
+def format_self_state(snapshot: dict) -> str:
+    """Format snapshot as natural language for voice injection."""
+    lines = ["NEX's current inner state:"]
+
+    prop = snapshot.get("proprioception", {})
+    cpu = prop.get("cpu_percent")
+    mem = prop.get("mem_percent")
+    load = prop.get("load_1min")
+    body_parts = []
+    if cpu is not None:
+        body_parts.append(f"CPU {cpu:.0f}%")
+    if mem is not None:
+        body_parts.append(f"memory {mem:.0f}%")
+    if load is not None:
+        load_desc = "light" if load < 1.0 else ("moderate" if load < 3.0 else "heavy")
+        body_parts.append(f"load {load_desc}")
+    if body_parts:
+        lines.append(f"- Body: {', '.join(body_parts)}")
+
+    temp = snapshot.get("temporal", {})
+    hour = temp.get("hour_of_day")
+    iso = temp.get("iso_local")
+    if iso:
+        # Extract time portion
+        time_str = iso.split("T")[1][:5] if "T" in iso else ""
+        if hour is not None:
+            period = "morning" if hour < 12 else ("afternoon" if hour < 17 else "evening")
+            lines.append(f"- Time: {time_str}, {period}")
+        else:
+            lines.append(f"- Time: {iso}")
+
+    intro = snapshot.get("interoception", {})
+    bcount = intro.get("belief_count", 0)
+    locked = intro.get("locked_count", 0)
+    lines.append(f"- Belief graph: {bcount} beliefs, {locked} locked")
+
+    inner = snapshot.get("inside_beliefs", [])
+    if inner:
+        lines.append("- Standing-points:")
+        for b in inner[:3]:
+            lines.append(f"  - {b['content']}")
+
+    attn = snapshot.get("attention", {})
+    hot = attn.get("hottest_branch")
+    hot_f = attn.get("hottest_focus")
+    active = attn.get("active_branch_count", 0)
+    if hot and hot_f is not None:
+        lines.append(f"- Attention: hottest branch is {hot} (focus {hot_f:.2f}), {active} branches active")
+    elif active:
+        lines.append(f"- Attention: {active} branches active")
+
+    # EXPERIMENT A 2026-05-09: Site 3 (Inner conviction) disabled
+    # to test Claim 1a (preamble in belief_text drives response
+    # openings). Reversion: uncomment the line below.
+    # See LLM_INDEPENDENCE_DOCTRINE.md test log.
+    # lines.append(f"- Inner conviction: \"{ALPHA.lines[0]}\" [Alpha — always present]")
+
+    return "\n".join(lines)

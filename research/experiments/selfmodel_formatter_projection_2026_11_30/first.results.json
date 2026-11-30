@@ -1,0 +1,715 @@
+{
+  "scope": "historical snapshot replay and synthetic formatter inputs only; no SelfModel.status, real Bonsai, canonical Reader, HTTP, model or native browser execution",
+  "pins": {
+    "formatter.source.txt": "2609faf26530adf010a81e5418335f29d6756129",
+    "captured_snapshots.json": "d27dd2dd1ee0c4527e09dfd84ec5cb38177a5f87"
+  },
+  "source_sha256": {
+    "formatter.source.txt": "8605b55cf0fb67921c8815b8f2b7bf4a1c139884952335ec6248d53020d59b35",
+    "captured_snapshots.json": "2f12842a30de1c7f79f87e805a4836227832e874fcfdf790e07967211bb5c63d"
+  },
+  "python": "3.13.5",
+  "instrument_sha256": "c5438ed624c53fcddbefad6097422073807c95d2e858fb703ece075fe7d0c106",
+  "observations": [
+    {
+      "name": "recent_sample",
+      "kind": "historical captured snapshot",
+      "changes": [],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "retained_older_sample",
+      "kind": "historical captured snapshot",
+      "changes": [],
+      "snapshot": {
+        "timestamp": 1700003600,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "new_count_sample",
+      "kind": "historical captured snapshot",
+      "changes": [],
+      "snapshot": {
+        "timestamp": 1700003600,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 77,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 1,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 77 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 77 beliefs, 76 locked"
+    },
+    {
+      "name": "meta_active_zero",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "meta_awareness",
+          "active_branches",
+          null,
+          0
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": 0,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "meta_active_one",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "meta_awareness",
+          "active_branches",
+          null,
+          1
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": 1,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "meta_pipeline",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "meta_awareness",
+          "pipeline_runs",
+          null,
+          17
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": 17,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "meta_consolidation",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "meta_awareness",
+          "consolidation_active",
+          null,
+          true
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": true
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "texture_only",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "attention",
+          "aggregate_texture",
+          null,
+          "e"
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 0,
+          "aggregate_texture": "e"
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked"
+    },
+    {
+      "name": "attention_count_only",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "attention",
+          "active_branch_count",
+          0,
+          1
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": null,
+          "hottest_focus": null,
+          "active_branch_count": 1,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: 1 branches active",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: 1 branches active"
+    },
+    {
+      "name": "mixed_counts",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "meta_awareness",
+          "active_branches",
+          null,
+          0
+        ],
+        [
+          "attention",
+          "hottest_branch",
+          null,
+          "ai_research"
+        ],
+        [
+          "attention",
+          "hottest_focus",
+          null,
+          0.1
+        ],
+        [
+          "attention",
+          "active_branch_count",
+          0,
+          1
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": 0,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": "ai_research",
+          "hottest_focus": 0.1,
+          "active_branch_count": 1,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: hottest branch is ai_research (focus 0.10), 1 branches active",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: hottest branch is ai_research (focus 0.10), 1 branches active"
+    },
+    {
+      "name": "matched_counts",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "meta_awareness",
+          "active_branches",
+          null,
+          1
+        ],
+        [
+          "attention",
+          "hottest_branch",
+          null,
+          "ai_research"
+        ],
+        [
+          "attention",
+          "hottest_focus",
+          null,
+          0.1
+        ],
+        [
+          "attention",
+          "active_branch_count",
+          0,
+          1
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": 1,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": "ai_research",
+          "hottest_focus": 0.1,
+          "active_branch_count": 1,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: hottest branch is ai_research (focus 0.10), 1 branches active",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: hottest branch is ai_research (focus 0.10), 1 branches active"
+    },
+    {
+      "name": "hottest_focus_control",
+      "kind": "synthetic field perturbation of historical snapshot",
+      "changes": [
+        [
+          "attention",
+          "hottest_branch",
+          null,
+          "ai_research"
+        ],
+        [
+          "attention",
+          "hottest_focus",
+          null,
+          0.2
+        ],
+        [
+          "attention",
+          "active_branch_count",
+          0,
+          1
+        ]
+      ],
+      "snapshot": {
+        "timestamp": 1700000000,
+        "membrane_side": "INSIDE",
+        "proprioception": {
+          "cpu_percent": null,
+          "mem_percent": null,
+          "load_1min": null,
+          "thermal": null
+        },
+        "temporal": {
+          "hour_of_day": null,
+          "day_of_week": null,
+          "iso_local": null
+        },
+        "interoception": {
+          "belief_count": 76,
+          "tier_distribution": {
+            "0": 0,
+            "1": 76,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "locked_count": 76
+        },
+        "meta_awareness": {
+          "pipeline_runs": null,
+          "active_branches": null,
+          "consolidation_active": null
+        },
+        "attention": {
+          "hottest_branch": "ai_research",
+          "hottest_focus": 0.2,
+          "active_branch_count": 1,
+          "aggregate_texture": null
+        },
+        "inside_beliefs": []
+      },
+      "formatted": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: hottest branch is ai_research (focus 0.20), 1 branches active",
+      "expected": "NEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n- Attention: hottest branch is ai_research (focus 0.20), 1 branches active"
+    }
+  ],
+  "passed": 12
+}
