@@ -370,6 +370,39 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertEqual(logged["selection_count"], 1)
 
 
+    def test_world_bridge_marks_empty_formatted_selection_as_injected(self):
+        """Characterize the log flag when no formatted event reaches the prompt."""
+        from substrate import db_paths
+        from theory_x.world_bridge.selector import WorldBridgeSelector
+
+        self.writers["sense"].write(
+            "INSERT INTO sense_events (stream, payload, provenance, timestamp) "
+            "VALUES (?, ?, ?, ?)",
+            ("news.empty", "", "test://world-bridge-empty-payload", time.time() - 5),
+        )
+        paths = db_paths()
+        selector = WorldBridgeSelector(
+            sense_db_path=str(paths["sense"]),
+            beliefs_db_path=str(paths["beliefs"]),
+            sense_reader=self.readers["sense"],
+            beliefs_writer=self.writers["beliefs"],
+        )
+
+        selected = selector.select_and_log(mark_injected=True)
+
+        # Empty/unparseable payloads are removed by _format_selections(), so
+        # the Fountain generator's conditional injection block adds nothing.
+        # The selector currently persists the caller's intent flag unchanged.
+        self.assertEqual(selected, [])
+        logged = self.readers["beliefs"].read_one(
+            "SELECT fountain_event_id, injected, selection_count, notes "
+            "FROM world_bridge_log ORDER BY id DESC LIMIT 1"
+        )
+        self.assertIsNone(logged["fountain_event_id"])
+        self.assertEqual(logged["injected"], 1)
+        self.assertEqual(logged["selection_count"], 0)
+
+
 # ---- FountainState ------------------------------------------------------------
 
 class TestFountainState(unittest.TestCase):
