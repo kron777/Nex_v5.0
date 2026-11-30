@@ -1,0 +1,80 @@
+{
+  "status": "PASS source protocol; implementation and all actual observations NOT EXECUTED",
+  "protocol_sha256": "4748f34628da9192fca7cc705c075fbef3f7c539dde656c12761b1651646ad56",
+  "source_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_head": "a509f2666c550e1ae995468552cc8e1eea7980a6",
+  "source_pin_count": 28,
+  "sql_contract_count": 10,
+  "minimum_scanner_rows": 10,
+  "cohort": {
+    "target_count": 1,
+    "recent_behavioural_support_count": 9,
+    "real_locked_tier1_seed_control_count": 1,
+    "original_seed_rows_retained": true
+  },
+  "intended_original_calls": {
+    "DormancyScanner.scan_incremental": 3,
+    "DormancyScanner._average_gap": 3,
+    "DormancyScanner.pick_dormant": 3,
+    "ProvenanceErosion.record_use": 1,
+    "ProvenanceErosion._erosion_check": 1,
+    "BeliefPromoter.corroborate": 2,
+    "Writer.transaction_for_corroboration": 2
+  },
+  "predictions_not_results": {
+    "scan_returns": [
+      1,
+      1,
+      0
+    ],
+    "picker_target_membership": [
+      true,
+      true,
+      true
+    ],
+    "target_use_count": [
+      0,
+      1,
+      1
+    ],
+    "target_reference_timestamp": [
+      null,
+      null,
+      "original integer corroborate clock"
+    ],
+    "target_corroboration_count": [
+      0,
+      0,
+      1
+    ],
+    "target_tier": [
+      6,
+      6,
+      6
+    ],
+    "target_erosion_stage": [
+      "external",
+      "external",
+      "external"
+    ],
+    "locked_seed_corroborate": "False with successful read and no change",
+    "post_corrob_dormant_row": "equals complete observation-B stored row"
+  },
+  "known_boundaries": [
+    "G77 production wrapper lacks transaction; direct raw owner explicitly disclosed, no fix or boot-equivalence claim",
+    "G76 failure/retriever threshold lane remains separate; no injected faults or reinforce transition",
+    "G73 50-row selection and virtual wake/pop are already characterized and not repeated",
+    "physical clocks remain original; seed historical ages are declared fixture inputs",
+    "no schema patch, background loop, factory start, full retrieval, wake, model, browser or host execution"
+  ],
+  "source_review_pitfalls_resolved": [
+    "one target alone fails MIN10",
+    "gap pool uses two sources but scanner uses three; deliberate n1 fallback recorded",
+    "False can mean committed below-threshold update or no-op locked control",
+    "record_use swallows failures, so healthy query/writer evidence is required",
+    "scan after use can change flagged_at; only final skipped scan requires exact dormant-row preservation",
+    "clock equality may occur; no fabricated strict elapsed gap",
+    "real seed initialization and caught migration probes retained; no blanket empty-error-ring assertion"
+  ],
+  "frozen_instrument_status": "not yet implemented; peer review and root acceptance required before fixture execution"
+}

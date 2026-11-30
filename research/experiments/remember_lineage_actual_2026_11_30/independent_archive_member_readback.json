@@ -1,0 +1,50 @@
+{
+  "verification": "separate full tar readback after archive construction; no extraction or runtime execution",
+  "archives": [
+    {
+      "archive": "nex_g55_actual_complete_evidence_2026_11_30.tar.xz",
+      "archive_sha256": "430ec1198c9f1d44028d90555c35c8b974910db1d6e6f6fb6f9bb53d26c9940c",
+      "member_count": 32,
+      "every_member_bytes_equal_original_and_manifest": true,
+      "every_member_original_mtime_and_mode_preserved": true,
+      "manifest_sha256": "1fa0c77400bac0fab63242f9215d58bcd59ba2a44052df047f8847b4955af43c"
+    },
+    {
+      "archive": "nex_g55_canonical_stores_2026_11_30.tar.xz",
+      "archive_sha256": "42c4229c053efb9e1843dc62c5e74b9e24717abc319539dea39176208c6ede37",
+      "member_count": 66,
+      "every_member_bytes_equal_original_and_manifest": true,
+      "every_member_original_mtime_and_mode_preserved": true,
+      "manifest_sha256": "a66019d65af31aa0795b69e726d083e223941ffd3a998948124893abed29aa5e"
+    },
+    {
+      "archive": "nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz",
+      "archive_sha256": "f12c46155ba8aacd843989d9583c3e92a131e8c3a0746f31425364d1f4ae9c95",
+      "member_count": 44,
+      "every_member_bytes_equal_original_and_manifest": true,
+      "every_member_original_mtime_and_mode_preserved": true,
+      "manifest_sha256": "c867c255bb1a90a34d8d2c25a33fc8dcd204445a99e95262e0929ae837bef6c2"
+    },
+    {
+      "archive": "nex_g55_source_history_2026_11_30.tar.xz",
+      "archive_sha256": "d17dfb5df5cce4f22694124d3c658c7db8470e73a49450f2fa52dc79da6798fb",
+      "member_count": 18,
+      "every_member_bytes_equal_original_and_manifest": true,
+      "every_member_original_mtime_and_mode_preserved": true,
+      "manifest_sha256": "fcf93427bc3215753eea1eecac3b8b2a1ad5d93736244833202609e4b7fce994"
+    }
+  ],
+  "members_checked": 160,
+  "total_raw_member_bytes": 60948466,
+  "every_original_path_length_hash_matches": true,
+  "member_set_complete_and_nonduplicated": true,
+  "all_source_bytes_preserved": true,
+  "new_g73_task_artifacts_excluded": true,
+  "runtime_checkouts_and_private_git_excluded": true,
+  "canonical_store_files": {
+    "success": 54,
+    "failed": 12
+  },
+  "selected_original_members_sha256": "bf3dbb1930b38f9337c2854966efb6df6d851335d947503e816c1f0c541ff8d2",
+  "verifier_source_sha256": "286ae793e83e2a93df4d83620ec9ae543b1385097b5e572aa382fe642a015dfe"
+}

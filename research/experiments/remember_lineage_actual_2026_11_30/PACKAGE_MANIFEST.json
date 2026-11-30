@@ -1,0 +1,61 @@
+{
+  "package_files": {
+    "README.md": {
+      "bytes": 5258,
+      "sha256": "51457d6d8489a4515c873c9b3a33c98a19b8e9f5aae0e57367fc326cf4331e19"
+    },
+    "archive_build_receipt.json": {
+      "bytes": 1401,
+      "sha256": "6ebcc45a3ec92c05eb1f01993de24cecef5f0e4803428bdbc54de07b0e4a8321"
+    },
+    "build_g55_evidence_archives.py": {
+      "bytes": 5889,
+      "sha256": "963da5832520a6d048112f669476412d17b9e60e175dd919e18ea9853201f792"
+    },
+    "independent_archive_member_readback.json": {
+      "bytes": 2366,
+      "sha256": "e2578cd69361964fb90d9e1b04e5103c5bbc5a32eac3b2b217f53a2660798f29"
+    },
+    "nex_g55_actual_complete_evidence_2026_11_30.tar.xz": {
+      "bytes": 308336,
+      "sha256": "430ec1198c9f1d44028d90555c35c8b974910db1d6e6f6fb6f9bb53d26c9940c"
+    },
+    "nex_g55_actual_complete_evidence_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 12896,
+      "sha256": "1fa0c77400bac0fab63242f9215d58bcd59ba2a44052df047f8847b4955af43c"
+    },
+    "nex_g55_canonical_stores_2026_11_30.tar.xz": {
+      "bytes": 32772,
+      "sha256": "42c4229c053efb9e1843dc62c5e74b9e24717abc319539dea39176208c6ede37"
+    },
+    "nex_g55_canonical_stores_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 25976,
+      "sha256": "a66019d65af31aa0795b69e726d083e223941ffd3a998948124893abed29aa5e"
+    },
+    "nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz": {
+      "bytes": 509460,
+      "sha256": "f12c46155ba8aacd843989d9583c3e92a131e8c3a0746f31425364d1f4ae9c95"
+    },
+    "nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 19293,
+      "sha256": "c867c255bb1a90a34d8d2c25a33fc8dcd204445a99e95262e0929ae837bef6c2"
+    },
+    "nex_g55_source_history_2026_11_30.tar.xz": {
+      "bytes": 39932,
+      "sha256": "d17dfb5df5cce4f22694124d3c658c7db8470e73a49450f2fa52dc79da6798fb"
+    },
+    "nex_g55_source_history_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 7921,
+      "sha256": "fcf93427bc3215753eea1eecac3b8b2a1ad5d93736244833202609e4b7fce994"
+    },
+    "selected_original_members.json": {
+      "bytes": 65062,
+      "sha256": "bf3dbb1930b38f9337c2854966efb6df6d851335d947503e816c1f0c541ff8d2"
+    },
+    "verify_g55_archive_members.py": {
+      "bytes": 2981,
+      "sha256": "286ae793e83e2a93df4d83620ec9ae543b1385097b5e572aa382fe642a015dfe"
+    }
+  },
+  "own_manifest_omitted_to_avoid_self_hash": true
+}
