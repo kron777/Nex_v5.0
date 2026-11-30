@@ -4044,3 +4044,16 @@ PR #510's eight test-only reply-fidelity cases provide a post-response fixture o
 A future, separately authorised evidence contract could join source-utterance digest, capability/schema, normalized-argument digest, execution status, typed result/digest and selected final-reply digest using existing parent ancestry and privacy-preserving hashes. This is a research direction only. No second event store, raw page-text trace, generic verifier score or new approval authority is proposed.
 
 No production code, prompt, schema, flags, thresholds, host state, frozen specification, roadmap or backlog classification changed. Phase 0 / Gate 0 only.
+
+
+## §166 — Cross-repository locator: Sentience_5.5 mapping is not Sentence Code (30 November 2026)
+
+Research: `research/NEX_SENTIENCE55_SENTENCECODE_CROSSREPO_LOCATOR_2026-11-30.md`.
+
+The separate public `kron777/Sentience_5.5` main tree at `1767acf1fdb321d046261eb3c3059084c85fc0c8` contains a useful conceptual map in `NEX_REVIEW.md` §7, “Human aspects expressed as machine code”: Attention, Memory, Judgement, Uncertainty, Restraint and Corrigibility are each mapped to computational forms. The review artifact itself is pinned to older commit `61adb34` and was authored as an AI code-review artifact, not identified as Founder Sign-Off or a canonical Sentence Code specification.
+
+The current tree has no path clearly named Sentence Code, sentence grammar, semantic parser or operation-intent specification. Selected interfaces include a generic `Signal(origin, content: Any, context)` in `The_Central_Column.py`, JSON cognitive directives in `Cognitive_Reasoning_Node.py`, LLM-produced action dictionaries in `Behavior_Execution_Node.py`, dictionary-based action input with placeholder execution in `Action_Execution_Node.py`, and keyword-prefix special cases in `Conversational_Intelligence_Node.py`. These are partial interface patterns, not evidence of a validated natural-language-to-operation compiler.
+
+Do not conflate repositories or import architecture by name. Sentience_5.5's node-relevance selection threshold is its own workspace mechanism; it must not become a NEX Mind Aspect or Tibetan mind-map gate. Its code, doctrine, review artefacts and security findings do not become NEX authority. The locator was read-only; no Sentience_5.5 files were modified. Canonical owner-authored Sentence Code grammar/schema remains NOT LOCATED.
+
+No NEX runtime, prompt, schema, flags, thresholds, authority, frozen specification, roadmap or backlog classification changed. Phase 0 / Gate 0 only.
