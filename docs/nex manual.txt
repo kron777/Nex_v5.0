@@ -4085,3 +4085,10 @@ INTROSPECT has an inbound self-query analogue in Membrane QueryRouter → SelfMo
 The archived SENSE_OBS→INTROSPECT precursor count (14 of 31 entries) and sequence classes are corpus statistics, not proof of current state-machine dispatch. Current prompt composition combines independent context sources; no current opcode transition dispatcher was located. Keep functional analogy separate from shared semantics and executable operations.
 
 No runtime, prompt, schema, flags, thresholds, authority, host state, frozen specification, roadmap or backlog classification changed. No merge or Gate 0 advancement.
+
+
+#### Supplement 93 addendum — injected means requested, not necessarily inserted
+
+A final source cross-check found a second interpretation problem in the WorldBridge `injected` field. `select_and_log(mark_injected=True)` passes that boolean to the logging method even when formatting returns no events. FountainGenerator appends the WorldBridge block only if the returned list is non-empty. A fresh stream with an empty/unusable payload can therefore leave a log row with `injected=1`, `selection_count=0`, and no fire ID, while no text reaches the prompt.
+
+PR #511 now characterizes (a) a full Fountain generate path with an actual non-empty selected event, model request and persisted fire; and (b) the empty-payload case where the log still says injected but selection_count is zero. Current test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head CI pending. These are test-only observations, not an approved new definition for `injected`. No runtime changes or remediation selected.
