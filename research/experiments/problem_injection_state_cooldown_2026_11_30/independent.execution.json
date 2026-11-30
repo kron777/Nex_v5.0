@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-B",
+    "/workspace/scratch/2c1bbb32384d/g59-extracted-independent/probe.py"
+  ],
+  "started_utc": "2026-11-30T15:20:53.512181+00:00",
+  "finished_utc": "2026-11-30T15:20:53.552052+00:00",
+  "exit_code": 0,
+  "stdout_bytes": 34321,
+  "stdout_sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8",
+  "stderr": "",
+  "first_equal": true,
+  "second_equal": true,
+  "scope": "One independent execution of the unchanged portable extracted-source probe; no actual NEX runtime/storage/generator execution."
+}

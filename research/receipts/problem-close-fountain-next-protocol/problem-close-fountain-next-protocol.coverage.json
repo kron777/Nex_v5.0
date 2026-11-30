@@ -1,0 +1,106 @@
+{
+  "kind": "bounded source/history coverage review, no tests rerun",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_head": "ddf46769502f3b2cb8a425cd3ae8caacd7a64802",
+  "test_scan": {
+    "command": [
+      "rg",
+      "-n",
+      "select_for_injection|_last_problem_injection_ts|_pending_problem_injection|problem_injection",
+      "tests",
+      "--glob",
+      "*.py"
+    ],
+    "exit_code": 0,
+    "stdout": "tests/test_budgie_break.py:125:            # select_for_injection requires >= _INJECTION_MIN_POOL (3) real,\n",
+    "stderr": ""
+  },
+  "research_scan": {
+    "command": [
+      "rg",
+      "-l",
+      "G-59|G59|closed.*inject|resume.*inject",
+      "research",
+      "--glob",
+      "*.md"
+    ],
+    "exit_code": 0,
+    "stdout": "research/NEX_COUNTERFACTUAL_SELECTION_ACTUAL_2026-11-30.md\nresearch/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md\nresearch/NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md\nresearch/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md\nresearch/NEX_PROBLEM_NARRATIVE_CHAT_ACTUAL_2026-11-30.md\nresearch/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md\n",
+    "stderr": ""
+  },
+  "test_source_pins": [
+    {
+      "path": "tests/test_budgie_break.py",
+      "bytes": 10538,
+      "sha256": "f4333290f945e2a1110993b4f8c6472db1edcb46dd3250b7c286468262cf7177",
+      "git_blob": "8952e98d7111c644cf8b6116bc1d03e50e796a98",
+      "documentation_head_sha256": "f4333290f945e2a1110993b4f8c6472db1edcb46dd3250b7c286468262cf7177",
+      "documentation_head_git_blob": "8952e98d7111c644cf8b6116bc1d03e50e796a98",
+      "runtime_and_documentation_head_bytes_equal": true
+    },
+    {
+      "path": "tests/test_focus_loop.py",
+      "bytes": 4153,
+      "sha256": "2115374a4715a3b116fc65ce211045fc7a3c535c1d96615888dba09abd1d1303",
+      "git_blob": "92a323e6149c6b5f3999632d18d33bdd39fde72f",
+      "documentation_head_sha256": "2115374a4715a3b116fc65ce211045fc7a3c535c1d96615888dba09abd1d1303",
+      "documentation_head_git_blob": "92a323e6149c6b5f3999632d18d33bdd39fde72f",
+      "runtime_and_documentation_head_bytes_equal": true
+    },
+    {
+      "path": "tests/test_fountain.py",
+      "bytes": 19288,
+      "sha256": "caa6e8b48270b876c8aacdc6328f20b8c7bbfddc5c58e24cf0b169012d139f88",
+      "git_blob": "b2ce8d082552101d155a9810e2c162713a555d7f",
+      "documentation_head_sha256": "caa6e8b48270b876c8aacdc6328f20b8c7bbfddc5c58e24cf0b169012d139f88",
+      "documentation_head_git_blob": "b2ce8d082552101d155a9810e2c162713a555d7f",
+      "runtime_and_documentation_head_bytes_equal": true
+    },
+    {
+      "path": "tests/test_problem_memory.py",
+      "bytes": 13386,
+      "sha256": "a88f39dcb4da0e1012069813758a1fed3d58d571f3b55bc1322cba8e5fa7e5e8",
+      "git_blob": "9497aebd0e8d9abcf1d694364939c52ad1ed3d0f",
+      "documentation_head_sha256": "a88f39dcb4da0e1012069813758a1fed3d58d571f3b55bc1322cba8e5fa7e5e8",
+      "documentation_head_git_blob": "9497aebd0e8d9abcf1d694364939c52ad1ed3d0f",
+      "runtime_and_documentation_head_bytes_equal": true
+    },
+    {
+      "path": "tests/test_world_bridge_one_pen.py",
+      "bytes": 2720,
+      "sha256": "70f2f24e5b4bb429f12990b18836150af82724f654db4072a0c0ca5c8403afe5",
+      "git_blob": "f2f05922d6a9d0f3e80a73a4d865ae084560f28e",
+      "documentation_head_sha256": "70f2f24e5b4bb429f12990b18836150af82724f654db4072a0c0ca5c8403afe5",
+      "documentation_head_git_blob": "f2f05922d6a9d0f3e80a73a4d865ae084560f28e",
+      "runtime_and_documentation_head_bytes_equal": true
+    }
+  ],
+  "credited_existing_cases": [
+    {
+      "source": "tests/test_problem_memory.py",
+      "cases": [
+        "test_close_sets_state",
+        "test_list_open_excludes_closed",
+        "test_find_matching_keyword_overlap",
+        "test_find_matching_empty_query",
+        "test_format_for_prompt_contains_title",
+        "test_resume_nonexistent_returns_none"
+      ],
+      "scope": "Original canonical PM method behavior; close then resume and normal exclusion already covered."
+    },
+    {
+      "source": "tests/test_budgie_break.py",
+      "cases": [
+        "test_open_problem_appears_in_prompt",
+        "test_no_open_problems_uses_closing_question"
+      ],
+      "scope": "Actual Fountain open-positive prompt assembly and no-problem fallback; no WorldBridge owner, unused VoiceClient.__new__."
+    },
+    {
+      "source": "research/NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md",
+      "scope": "Six exact-excerpt synthetic state/text cases with full raw deterministic receipts. Complete real producer/generator/storage/worldbridge integration was explicitly unexecuted."
+    }
+  ],
+  "distinct_next_question": "Original close and resume on the first actual selected row, joined to actual full Fountain prompt assembly and actual normal matching on shared canonical stores, including real WorldBridge healthy-empty selection and classifier. It is a partial real closed-state boundary, not the complete G-59 lifecycle/cooldown question.",
+  "limits": "Searches are bounded to the named exact runtime tests and current local research Markdown. They do not prove no historical or external duplicate exists; peer scoped PR/history review is separate."
+}

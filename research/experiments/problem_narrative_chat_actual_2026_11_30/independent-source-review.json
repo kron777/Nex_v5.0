@@ -1,0 +1,159 @@
+{
+  "prepared_utc": "2026-11-30T15:14:32.719372+00:00",
+  "reviewer": "/root/two_status_review",
+  "phase": "pre_instrument_source_review_no_runtime_execution",
+  "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-narrative-review505",
+  "head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "source_receipt_sha256": "62357db1401c6f60152bede3b4d3c25f72ca65606101854368bb63225f6abb22",
+  "runtime_pin_count": 33,
+  "all_pins_match": true,
+  "protocol_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "independently_reviewed_originals": {
+    "theory_x/stage7_sustained/problem_memory.py": [
+      {
+        "name": "__init__",
+        "first_line": 60,
+        "last_line": 68,
+        "source_sha256": "786da79ce0afad08fb7d1256eb8f9a808a8f7f934af6922928117c136e32dd6e"
+      },
+      {
+        "name": "open",
+        "first_line": 107,
+        "last_line": 136,
+        "source_sha256": "3e26c5ca2438b6b21d8f333158b61150936b24ab5da9201c9fbfce820785c634"
+      },
+      {
+        "name": "format_for_prompt",
+        "first_line": 266,
+        "last_line": 283,
+        "source_sha256": "0b26e19bd088b4bc90ab8086f6e3d1124e46640f08d5a94bc04e94a24e8e49b2"
+      },
+      {
+        "name": "find_matching",
+        "first_line": 285,
+        "last_line": 302,
+        "source_sha256": "8bfa7cfad87ffa659f56f7d2b7d3e23dedce5b0400bb22e14a652c3d2125ddda"
+      }
+    ],
+    "theory_x/stage_self_narrative/self_narrative.py": [
+      {
+        "name": "__init__",
+        "first_line": 49,
+        "last_line": 55,
+        "source_sha256": "edb892b38ca3d02605b9cbf5b1fb80a86606ccb747771f3a2fd5f1c37856cf0b"
+      },
+      {
+        "name": "write_narrative",
+        "first_line": 59,
+        "last_line": 76,
+        "source_sha256": "ed1706085b55e9a649f738594ae5e92ba035ffd60c99832e389dad69bd9f237f"
+      },
+      {
+        "name": "format_for_prompt",
+        "first_line": 78,
+        "last_line": 115,
+        "source_sha256": "f5b08a887d323b98af02d888c09870c432cb99d595ce35b7cb1af370c59f2545"
+      }
+    ],
+    "voice/llm.py": [
+      {
+        "name": "speak",
+        "first_line": 292,
+        "last_line": 322,
+        "source_sha256": "964b9e13524cfdb293464246c10b02050190417b3edcee59a4ec48d923053e2c"
+      }
+    ],
+    "gui/server.py": [
+      {
+        "name": "_assemble_chat_blocks",
+        "first_line": 204,
+        "last_line": 338,
+        "source_sha256": "eeacca275a47d51eec8f0b9dc6c6c6fbd1bbe856e959ff86ab13be30352dcedb"
+      },
+      {
+        "name": "_chat_memory_active",
+        "first_line": 372,
+        "last_line": 378,
+        "source_sha256": "45cfbeecf4e86ad41cbc550d45c5144b3bc5171897e6aa26535968307213f46e"
+      },
+      {
+        "name": "create_app",
+        "first_line": 1176,
+        "last_line": 4729,
+        "source_sha256": "bf7abb4e8a98df67d95d7130f2041f70d674a88a3d70006acea1681945d47a4e"
+      },
+      {
+        "name": "api_chat",
+        "first_line": 1463,
+        "last_line": 2792,
+        "source_sha256": "428c6224ea020436fbb49d86db57fc6528c18dcc23f9944911e2bac5d4c701ae"
+      }
+    ],
+    "substrate/reader.py": [
+      {
+        "name": "connection",
+        "first_line": 41,
+        "last_line": 46,
+        "source_sha256": "937dd88c14f499b866a0c480a09fbae09e50e3ef230a2d55dc13877703c73ac0"
+      },
+      {
+        "name": "read",
+        "first_line": 48,
+        "last_line": 50,
+        "source_sha256": "4fab9952669a0ff63b9969976de5ca1f696f6afb5c6b0207a48e5524acf85fa3"
+      },
+      {
+        "name": "read_one",
+        "first_line": 52,
+        "last_line": 56,
+        "source_sha256": "fe4fe944bb9d6a51f7805bdb61aa5f2157aeb0c06fe56506bfb1093d4534d60d"
+      }
+    ],
+    "substrate/writer.py": [
+      {
+        "name": "__init__",
+        "first_line": 61,
+        "last_line": 83,
+        "source_sha256": "0b7ab327fdd98321b129f32bac6b71c49045c9c87626ec8d09e687ca14f339cc"
+      },
+      {
+        "name": "close",
+        "first_line": 159,
+        "last_line": 191,
+        "source_sha256": "ed35d5ab745dd90c321864211f27c149ce771b010b9b6bcef375e4925f68871b"
+      },
+      {
+        "name": "write",
+        "first_line": 202,
+        "last_line": 206,
+        "source_sha256": "3d15d8f7892df9b88b3f13adaf1481e829994fe1ba36221b67c0956990397f50"
+      },
+      {
+        "name": "write_many",
+        "first_line": 208,
+        "last_line": 212,
+        "source_sha256": "5f373b47a6cb0ae4cb06f8a443ea2835aff3309a6b752008175a627083e9ccaa"
+      },
+      {
+        "name": "_run",
+        "first_line": 267,
+        "last_line": 320,
+        "source_sha256": "84feae862a42997a8f754cee0346245c4b5b430eff5de20586b5726b496c46db"
+      }
+    ]
+  },
+  "critical_source_findings": [
+    "Normal run.py shares one conversations Reader/Writer and SelfNarrative among producer and chat consumer; alternate create_default_state omits the narrative hook.",
+    "Original PM.open invokes real deterministic tags then synchronous canonical Writer and configured real narrative hook; catches require stderr/return/row evidence.",
+    "Original narrative query uses actual full trimmed prompt[:100] in unescaped LOWER/LIKE parameter; chosen short ASCII inputs exclude wildcard/truncation questions.",
+    "PM matcher uses word overlap and independent problem formatter before narrative block; title presence alone cannot distinguish these routes.",
+    "Chat default Philosophical permits thin belief composition; absent VoiceEngine is an explicit fixture boundary, not host evidence.",
+    "Original VoiceClient builds separate system and user messages; complete marker counts must be checked by role.",
+    "Fresh non-admin sessions and disabled optional memory/provenance modes preclude retries/history copying; original payload counts still required.",
+    "Original ordinary/focal retrieval can increment belief use_count even for locked/protected seed rows; measured store must retain those deltas.",
+    "No clocks or seed rows should be patched; raw age text can vary across restored controls.",
+    "Imported helper error execution flag denotes preserved bindings, not proof of calls; actual named original-code entry evidence is required.",
+    "Read/write/format wrappers need explicit class-resolution restoration and exception records; caught [] or empty formatter output alone is insufficient."
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "status": "accepted_author_execution_with_separate_failed_instrument_attempt",
+  "recorded_utc": "2026-11-30T15:27:44.671916+00:00",
+  "author": "/root/formatter_followthrough",
+  "protocol_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "accepted_driver": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/exp_problem_narrative_chat_actual_2026_11_30.py",
+    "bytes": 58093,
+    "sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c"
+  },
+  "accepted_raw_receipt": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.final.results.json",
+    "bytes": 3081657,
+    "sha256": "73caceb69029f57203feac4ae9831b9c61fac8aa872f8f2cc52f3cc5007aebca"
+  },
+  "accepted_execution": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt2.execution.json",
+    "bytes": 1231,
+    "sha256": "dfb966438668f1c2e6e4b4c1191a4fd8575f6760e826925a0b1095b9c3bd75da"
+  },
+  "accepted_command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/exp_problem_narrative_chat_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-problem-narrative505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.final.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "accepted_started_utc": "2026-11-30T15:25:25.809810+00:00",
+  "accepted_finished_utc": "2026-11-30T15:25:28.334578+00:00",
+  "accepted_returncode": 0,
+  "semantic_projection_sha256": "ccc48bd67463905e02bf3a94aaff9b5b0501c73e05b9a8282720f7f6f1998911",
+  "observations": [
+    {
+      "case": "exact_title",
+      "prompt": "your attention continuity",
+      "selected_problem_ids": [
+        1
+      ],
+      "actual_narrative_pattern": [
+        "%your attention continuity%",
+        5
+      ],
+      "narrative_query_rows": 1,
+      "narrative_sentence_user_count": 1,
+      "narrative_sentence_system_count": 0,
+      "problem_block_user_count": 1,
+      "ordinary_and_focal_retrievals": [
+        {
+          "kwargs": {
+            "query": "your attention continuity",
+            "branch_hints": [
+              "systems"
+            ],
+            "limit": 5,
+            "side_filter": "INSIDE"
+          },
+          "ids": [
+            6
+          ]
+        },
+        {
+          "kwargs": {
+            "query": "your attention continuity",
+            "limit": 10
+          },
+          "ids": [
+            6,
+            65,
+            74,
+            11,
+            15,
+            16,
+            17,
+            22,
+            27,
+            29
+          ]
+        }
+      ],
+      "use_count_increment_total": 11,
+      "use_count_increments": {
+        "6": 2,
+        "11": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "22": 1,
+        "27": 1,
+        "29": 1,
+        "65": 1,
+        "74": 1
+      },
+      "user_payload_utf8_bytes": 861,
+      "user_payload_utf8_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+      "problem_row_unchanged": true,
+      "narrative_row_unchanged": true
+    },
+    {
+      "case": "prefixed",
+      "prompt": "Tell me about your attention continuity",
+      "selected_problem_ids": [
+        1
+      ],
+      "actual_narrative_pattern": [
+        "%Tell me about your attention continuity%",
+        5
+      ],
+      "narrative_query_rows": 0,
+      "narrative_sentence_user_count": 0,
+      "narrative_sentence_system_count": 0,
+      "problem_block_user_count": 1,
+      "ordinary_and_focal_retrievals": [
+        {
+          "kwargs": {
+            "query": "Tell me about your attention continuity",
+            "branch_hints": [
+              "systems"
+            ],
+            "limit": 5,
+            "side_filter": "INSIDE"
+          },
+          "ids": [
+            9,
+            6
+          ]
+        },
+        {
+          "kwargs": {
+            "query": "Tell me about your attention continuity",
+            "limit": 10
+          },
+          "ids": [
+            65,
+            30,
+            40,
+            6,
+            9,
+            74,
+            11,
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "use_count_increment_total": 12,
+      "use_count_increments": {
+        "6": 2,
+        "9": 2,
+        "11": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "30": 1,
+        "40": 1,
+        "65": 1,
+        "74": 1
+      },
+      "user_payload_utf8_bytes": 1011,
+      "user_payload_utf8_sha256": "0e13e7be8c48d93292f8e7692f923164429890fad2534c64ab179d9b55d0bea8",
+      "problem_row_unchanged": true,
+      "narrative_row_unchanged": true
+    },
+    {
+      "case": "restored_title",
+      "prompt": "your attention continuity",
+      "selected_problem_ids": [
+        1
+      ],
+      "actual_narrative_pattern": [
+        "%your attention continuity%",
+        5
+      ],
+      "narrative_query_rows": 1,
+      "narrative_sentence_user_count": 1,
+      "narrative_sentence_system_count": 0,
+      "problem_block_user_count": 1,
+      "ordinary_and_focal_retrievals": [
+        {
+          "kwargs": {
+            "query": "your attention continuity",
+            "branch_hints": [
+              "systems"
+            ],
+            "limit": 5,
+            "side_filter": "INSIDE"
+          },
+          "ids": [
+            6
+          ]
+        },
+        {
+          "kwargs": {
+            "query": "your attention continuity",
+            "limit": 10
+          },
+          "ids": [
+            6,
+            65,
+            74,
+            11,
+            15,
+            16,
+            17,
+            22,
+            27,
+            29
+          ]
+        }
+      ],
+      "use_count_increment_total": 11,
+      "use_count_increments": {
+        "6": 2,
+        "11": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "22": 1,
+        "27": 1,
+        "29": 1,
+        "65": 1,
+        "74": 1
+      },
+      "user_payload_utf8_bytes": 861,
+      "user_payload_utf8_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+      "problem_row_unchanged": true,
+      "narrative_row_unchanged": true
+    }
+  ],
+  "scope": "One original PM.open and original problem_opened hook feed both actual PM and Stage-SelfNarrative consumers on three fresh-session original Flask/VoiceClient requests. Marker counts 1/0/1 coexist with an actual PM block in all three user messages. Stored source rows remain unchanged. No provider/model adoption, general memory loss, new defect or relevance-policy claim.",
+  "raw_counts": {
+    "init_all": 1,
+    "Writer.__init__": 12,
+    "Writer._run": 12,
+    "Writer.close": 12,
+    "Writer.submit": 415,
+    "Writer.write": 413,
+    "Writer.write_many": 2,
+    "Reader.read": 626,
+    "Reader.read_one": 64,
+    "TaggingBeliefWriter.__init__": 1,
+    "TaggingBeliefWriter.write": 34,
+    "tag_protocol.generate": 1,
+    "SelfNarrative._age_str": 2,
+    "AppState.close": 1,
+    "create_app": 1,
+    "VoiceClient.speak": 3,
+    "MembraneClassifier.classify_query": 3,
+    "MembraneState.route": 3,
+    "QueryRouter.route": 3,
+    "QueryRouter._inside_route": 3,
+    "QueryRouter._outside_route": 0,
+    "BeliefRetriever.retrieve": 6,
+    "ProvenanceErosion.record_use": 34,
+    "ProvenanceErosion._erosion_check": 34,
+    "ActivationEngine.activate": 6,
+    "ToolRegistry.execute": 0,
+    "ToolCaller.should_use_tool": 3,
+    "SelfModel.snapshot": 3,
+    "SelfModel.tick": 0,
+    "BehaviouralSelfModel.tick": 3,
+    "BehaviouralSelfModel.observe": 1,
+    "BehaviouralSelfModel.format_for_prompt": 3,
+    "Harmonizer.tick": 3,
+    "Harmonizer.format_for_prompt": 0,
+    "FocalSet.update": 3,
+    "WorkingMemory.add": 12,
+    "WorldModelState.get_disturbance": 3,
+    "errors.record": 0,
+    "errors._to_disk": 0,
+    "errors._disk_sink": 0,
+    "ProblemMemory.open": 1,
+    "ProblemMemory.find_matching": 3,
+    "ProblemMemory.format_for_prompt": 3,
+    "ProblemMemory.list_open": 3,
+    "ProblemMemory.resume": 3,
+    "ProblemMemory.touch": 0,
+    "ProblemMemory.observe": 0,
+    "ProblemMemory.update_plan": 0,
+    "ProblemMemory.close": 0,
+    "ProblemMemory.tick": 0,
+    "ProblemMemory.decay": 0,
+    "SelfNarrative.write_narrative": 1,
+    "SelfNarrative.format_for_prompt": 3,
+    "SelfNarrative.tick": 0,
+    "SelfNarrative.decay": 0,
+    "api_chat": 3
+  },
+  "observed_writer_api_calls_by_phase": {
+    "canonical_initialization": {
+      "write": 368,
+      "write_many": 2
+    },
+    "producer_open": {
+      "write": 2
+    },
+    "exact_title": {
+      "write": 14
+    },
+    "prefixed": {
+      "write": 15
+    },
+    "restored_title": {
+      "write": 14
+    }
+  },
+  "write_scope": "413 original Writer.write calls include 368 canonical-initialization writes plus 45 later writes: 2 producer writes, 34 actual belief use_count increments and 9 session/message writes. Original write_many=2 and submit=415. Reader/Writer API observations are not universal direct connect/connection SQL observation.",
+  "real_retrieval_scope": "Six actual retrieve calls: INSIDE limits5 returned 1/2/1 rows, FocalSet limit10 returned10/10/10. All underlying returned rows and scores are raw. The prefix changes other retrieval context, so this does not claim complete prompt invariance or that narrative absence is the only whole-payload difference.",
+  "source_scope": {
+    "named_preflight_pins": 60,
+    "actual_imported_runtime_python_sources": 73,
+    "union_count": 85,
+    "all_observed_imported_runtime_sources_checked_against_exact_git_blobs": true,
+    "named_pins_not_claimed_exhaustive": true
+  },
+  "cleanup": {
+    "appstate_close_report": {
+      "success": true,
+      "started_monotonic": 4036.656828079,
+      "deadline_monotonic": 4048.656828079,
+      "elapsed_s": 0.007333273999847734,
+      "remaining_s": 11.992666726000152,
+      "deadline_exceeded": false,
+      "producer_threads_alive": [],
+      "producer_errors": [],
+      "scheduler_errors": [],
+      "writer_errors": [],
+      "writer_threads_alive": []
+    },
+    "canonical_writer_receipts": [
+      {
+        "db": "beliefs",
+        "queue_pending": 0,
+        "worker_reference_cleared": true
+      },
+      {
+        "db": "sense",
+        "queue_pending": 0,
+        "worker_reference_cleared": true
+      },
+      {
+        "db": "dynamic",
+        "queue_pending": 0,
+        "worker_reference_cleared": true
+      },
+      {
+        "db": "intel",
+        "queue_pending": 0,
+        "worker_reference_cleared": true
+      },
+      {
+        "db": "conversations",
+        "queue_pending": 0,
+        "worker_reference_cleared": true
+      },
+      {
+        "db": "probes",
+        "queue_pending": 0,
+        "worker_reference_cleared": true
+      }
+    ],
+    "restoration": {
+      "environment": true,
+      "profile_main": true,
+      "profile_threads": true,
+      "observer_bindings": true,
+      "shared_time_function": true,
+      "secret_provider": true,
+      "focal_global": true,
+      "working_global": true,
+      "registry_identity": true,
+      "embedding_guard": true,
+      "server_open_binding": true,
+      "server_log_paths": true,
+      "new_threads_absent": true
+    },
+    "original_writer_lifecycle_counts": {
+      "Writer.__init__": 12,
+      "Writer._run": 12,
+      "Writer.close": 12
+    },
+    "closed_store_readback_equal": true,
+    "main_db_bytes_unchanged_by_closed_readback": true
+  },
+  "containment": {
+    "runtime_entries_including_ignored": 1101,
+    "runtime_unchanged": true,
+    "known_external_path_count": 15,
+    "known_external_paths_unchanged": true,
+    "error_ring_empty": true,
+    "stderr_empty": true,
+    "named_socket_attempts": [],
+    "embedding_entry_attempts": [],
+    "error_scope": "Actual named original error methods have zero calls in the post-import through cleanup profile interval; inherited helper flags mean binding preservation, not proof of invocation or universal I/O absence."
+  },
+  "revision_history": [
+    {
+      "stage": "pre_run_independently_reviewed_candidate",
+      "source_sha256": "c94d13b1fff3ee5944b7a1645d00b996e8e9dfb3ba8fecd0235f8744cae1f28e",
+      "source_archive": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/pre_run_reviewed_candidate.source.json",
+        "bytes": 60488,
+        "sha256": "5986d25942da6e90141c0acfc3fa98a3910dd17a540cddfbe234f7da4f0ed4d9"
+      },
+      "status": "not_executed",
+      "archive_provenance": "Reconstructed by reversing only the two documented result-key/scope-wording changes from the preserved failed a3e05c1a source; byte identity verified against the independently reviewed c94d13b1 hash."
+    },
+    {
+      "stage": "first_executed_attempt",
+      "source_sha256": "a3e05c1a7ed11fdcd357138c2a5cefc086af80267b3cfcb7c99b0521cdca97e0",
+      "execution": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt1.execution.json",
+        "bytes": 1668,
+        "sha256": "a753f643c600878afe8254d4e5764c7ab2ebeebcaa9ae590e2ebb230fc75de37"
+      },
+      "source_archive": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt1.source.json",
+        "bytes": 60385,
+        "sha256": "6a42bc92dd527aaaae5f0b60e79e18c349e43415d3b6abd1a6b0e5c611f7cd67"
+      },
+      "reviewed_candidate_to_execution_diff": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/reviewed_to_attempt1.diff",
+        "bytes": 2463,
+        "sha256": "260348b20c1c43ea74cf3860c49d49837e7d55e769597da776a417168c9ef876"
+      },
+      "changes_since_review": "Only result key renamed to all_observed_canonical_io and API-scope wording qualified. No observation logic changed. Peer was informed before execution.",
+      "status": "failed_instrument_assertion_not_an_accepted_observation",
+      "returncode": 1,
+      "failure": "Original trace metadata.prompt is a sanitized dict, but instrument compared it to the full user-text string. Direct actual VoiceRequest/payload equality and marker/PM-block assertions had already been evaluated; no complete accepted receipt exists for attempt1.",
+      "trace_fact": "Pinned influence_trace._safe_metadata uses SHA256 of UTF-8 bytes, byte length and value_type=str for a text-bearing prompt key. The failed trace has the valid projected shape, not a production trace error.",
+      "first_request_only_before_abort": true,
+      "runtime_and_known_external_paths_unchanged": true,
+      "accepted_case_count_contribution": 0
+    },
+    {
+      "stage": "corrected_frozen_accepted_attempt",
+      "source_sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c",
+      "freeze_receipt": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/instrument-freeze-corrected.json",
+        "bytes": 1849,
+        "sha256": "a07e3677d2056b79d89bd561bb9b73557464709fd09f3b0fbd0a6f6825fa03e6"
+      },
+      "oracle_correction_diff": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/attempt1_to_corrected.diff",
+        "bytes": 1167,
+        "sha256": "2bb70169bab5de25e72ba86055ef8a07a8168a8ff3cf746a51f762a3e83b24db"
+      },
+      "changes": "Only compare the trace prompt projection to independently computed full captured UTF-8 hash/byte length/type. Direct VoiceRequest text equality and role-specific 1/0/1 marker assertions remain unchanged. Same exact three request variants; fresh workdir.",
+      "status": "exit0_complete_accepted_author_receipt"
+    }
+  ],
+  "review_followthrough": "Independent reviewer confirmed the original trace-projection semantics and acknowledged the pre-run assertion miss; final independent reproduction/full raw audit remains a separate receipt, not asserted by this author manifest.",
+  "private_failed_attempt_files": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/_ec_log.jsonl",
+      "bytes": 390,
+      "sha256": "6a91ac533514f614209af17bb960df6cae458481da63fa10e67a6453013cf33f"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/_focal_log.jsonl",
+      "bytes": 371,
+      "sha256": "ba7421fb3a02f0a1a21267503faff03e623a93a22586e5e2f941d322800dd5b1"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/_harmonizer_log.jsonl",
+      "bytes": 158,
+      "sha256": "ba84c5f7eae4837494ac5c92309a38e54d661137f71228fde0e308fef411c68f"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/_pm_log.jsonl",
+      "bytes": 160,
+      "sha256": "89f18a8a475dcd01c159f4e8d28ca23c6de821f4d245e12719260a2fbadd0b80"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/_sm_log.jsonl",
+      "bytes": 180,
+      "sha256": "084117486a57de3c8b86537928df52ed3fad86521a9ee6405698293005e3417c"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/_wm_log.jsonl",
+      "bytes": 430,
+      "sha256": "ad599f8f6e2d844f439ddcfdaf9f7cbd0eb3054d337a71425cbde811c953c0dd"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/data/beliefs.db",
+      "bytes": 503808,
+      "sha256": "67a27210b29baca174cdd7c8b4661577573791ec006d5c980fdbce1bd531c7a2"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "d7db254c5064a5b8afa9de4e65b44da36b300a2a3a11fe146ced346cd283eb8f"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/data/dynamic.db",
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/exact_title/trace.jsonl",
+      "bytes": 11450,
+      "sha256": "a3313454d48a68eb9d2c6c606398719bd33708bc7a1570a54bda5f6056c1ed39"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/integrity.json",
+      "bytes": 2920,
+      "sha256": "7604ebdd09e48b569597915b5611b827c0e74ea3876cc25547c066d489276d17"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/nex5_last_chat_prompt.log",
+      "bytes": 1012,
+      "sha256": "ff4ac386aa40b3b0062f7aa67a6763662bb9ca5d6d68721ca9ead1af44d3b609"
+    }
+  ],
+  "private_accepted_run_files": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/_ec_log.jsonl",
+      "bytes": 1181,
+      "sha256": "50fe220cc7926dfce0c1eb88bb2abdaa4f09c0bf458be927812e7fd758e40ae6"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/_focal_log.jsonl",
+      "bytes": 1127,
+      "sha256": "8e687fcd1b4357d17ab4b40761de858b93463f640e594aa37ff0f88bf80ce233"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/_harmonizer_log.jsonl",
+      "bytes": 477,
+      "sha256": "95cd5bb22457aca91c8470c608bcc5ebc37ef933d8aa333d50c7e7fba6c8bc3f"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/_pm_log.jsonl",
+      "bytes": 493,
+      "sha256": "6072a1a4b59adf361c2cb2b4aa43d033bdbec89a4ff808019c56e5e71a259c66"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/_sm_log.jsonl",
+      "bytes": 539,
+      "sha256": "b27cc3e7d06642086200ba79eb9466e347d9b886d0dbe01bf5f57948c830378b"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/_wm_log.jsonl",
+      "bytes": 1304,
+      "sha256": "0f87374401122d778f10b61f72ec1f3e561d8efed99644268e061a1ce38c48ba"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/beliefs.db",
+      "bytes": 503808,
+      "sha256": "117d125cbd445a2169da61d073d07146a793f6e0b7ee472d52a92feb76267955"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "328fbc4daf93cf8dfd4371708ea750d150155c2f6b64f1d4e0c9193ad943c2ac"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/dynamic.db",
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/exact_title/observation.json",
+      "bytes": 274912,
+      "sha256": "7e54f2af5de904f4fbac669472697f8b50e74d72a7a7e731a22d2f0c537f078f"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/exact_title/trace.jsonl",
+      "bytes": 11454,
+      "sha256": "08b4d708c8d05bbbd729ce321122887dbe77b289d7a6d09833bd14207f065510"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/integrity.json",
+      "bytes": 2920,
+      "sha256": "7604ebdd09e48b569597915b5611b827c0e74ea3876cc25547c066d489276d17"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/nex5_last_chat_prompt.log",
+      "bytes": 1014,
+      "sha256": "cdf6c3317e9b43ce091aa21292f3b17d36850287ea85b4b472a211e8d5956402"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/prefixed/observation.json",
+      "bytes": 291420,
+      "sha256": "a797b0b28777e643991af42364146d5f8e2185471d1b63d92aa63c90adf542cf"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/prefixed/trace.jsonl",
+      "bytes": 11460,
+      "sha256": "222c28b9ffd53f4408aafe08489e0c30ad59c0e9c5f0f57978f1f45a28598b8e"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/restored_title/observation.json",
+      "bytes": 306598,
+      "sha256": "f22b85eb0a8e8b7560500577726fc4e43bde1ee179f9bf8c78b32b217e995b27"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run-final/restored_title/trace.jsonl",
+      "bytes": 11455,
+      "sha256": "b1873db384e8afd311bdd2c93c6eae1c6d2e718c8e140450dd2a9a36597f6318"
+    }
+  ],
+  "no_raw_identity_claim_from_semantic_digest": true,
+  "no_runtime_or_repository_edits": true
+}

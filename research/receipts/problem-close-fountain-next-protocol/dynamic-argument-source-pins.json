@@ -1,0 +1,85 @@
+{
+  "finding": "BonsaiTree.init_tree creates the real ten seed branches and physical timestamps. DynamicState.status reads original tree snapshot, Membrane aperture, own counters and physical uptime. It does not read its required crystallizer/drive_detector fields; their declared absent values are sufficient for this status-only bounded graph. build_dynamic starts eight loops and is excluded. The exact Fountain caller count/tier queries are verified in the pinned generator.",
+  "kind": "supplemental_source_inspection_only",
+  "no_fixture_or_test_execution": true,
+  "runtime": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "sources": [
+    {
+      "bytes": 30964,
+      "git_blob": "b1740d7957953ca06b54133f67af821bdc76200e",
+      "path": "theory_x/stage2_dynamic/__init__.py",
+      "sha256": "b6209f7bd69e68079e49fa3ac01c6bbcc6cb5eae7429ec06d077edeb495d8909",
+      "source_scopes": [
+        {
+          "end_line": 75,
+          "line": 51,
+          "name": "DynamicState"
+        },
+        {
+          "end_line": 736,
+          "line": 473,
+          "name": "build_dynamic"
+        },
+        {
+          "end_line": 75,
+          "line": 63,
+          "name": "status"
+        }
+      ]
+    },
+    {
+      "bytes": 14271,
+      "git_blob": "d0389d6036deecf27dcf636771ef817c685b1e7c",
+      "path": "theory_x/stage2_dynamic/bonsai.py",
+      "sha256": "9c84e3be7c0431a5ad7e8e7b4c8dd6894b6ed307600975aefd9a05898f5d0eb4",
+      "source_scopes": [
+        {
+          "end_line": 326,
+          "line": 181,
+          "name": "BonsaiTree"
+        },
+        {
+          "end_line": 195,
+          "line": 191,
+          "name": "init_tree"
+        },
+        {
+          "end_line": 326,
+          "line": 305,
+          "name": "snapshot"
+        }
+      ]
+    },
+    {
+      "bytes": 2792,
+      "git_blob": "650f3a62f41726424a77220d696ed9a24d3173e7",
+      "path": "theory_x/stage2_dynamic/membrane.py",
+      "sha256": "f28f7d21015012cbc3abdfd524cc06c021121ade91106060e3ccb64334fdce51",
+      "source_scopes": [
+        {
+          "end_line": 82,
+          "line": 26,
+          "name": "Membrane"
+        },
+        {
+          "end_line": 82,
+          "line": 77,
+          "name": "status"
+        }
+      ]
+    },
+    {
+      "bytes": 7190,
+      "git_blob": "fa11251590a346c802cfb79659e2eb000b186849",
+      "path": "substrate/db.py",
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+      "source_scopes": [
+        {
+          "end_line": 196,
+          "line": 135,
+          "name": "connect"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1651 @@
+{
+  "status": "independent_reproduction_and_complete_raw_review_passed_with_explicit_retained_variation",
+  "instrument_sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c",
+  "protocol_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "reviews": {
+    "author": {
+      "result_file": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.final.results.json",
+      "result_sha256": "73caceb69029f57203feac4ae9831b9c61fac8aa872f8f2cc52f3cc5007aebca",
+      "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-narrative505",
+      "source_pins_verified": 60,
+      "imported_source_paths_verified": 73,
+      "union_pins_verified_against_git_blobs": 85,
+      "source_profile_counts_recomputed": {
+        "TaggingBeliefWriter.__init__": 1,
+        "Writer.__init__": 12,
+        "Writer._run": 12,
+        "Writer.close": 12,
+        "Writer.submit": 415,
+        "Writer.write": 413,
+        "Writer.write_many": 2,
+        "init_all": 1,
+        "AppState.close": 1,
+        "create_app": 1,
+        "ActivationEngine.activate": 6,
+        "BehaviouralSelfModel.format_for_prompt": 3,
+        "BehaviouralSelfModel.observe": 1,
+        "BehaviouralSelfModel.tick": 3,
+        "BeliefRetriever.retrieve": 6,
+        "FocalSet.update": 3,
+        "Harmonizer.tick": 3,
+        "MembraneClassifier.classify_query": 3,
+        "MembraneState.route": 3,
+        "ProblemMemory.find_matching": 3,
+        "ProblemMemory.format_for_prompt": 3,
+        "ProblemMemory.list_open": 3,
+        "ProblemMemory.resume": 3,
+        "ProvenanceErosion._erosion_check": 34,
+        "ProvenanceErosion.record_use": 34,
+        "QueryRouter._inside_route": 3,
+        "QueryRouter.route": 3,
+        "Reader.read": 626,
+        "Reader.read_one": 64,
+        "SelfModel.snapshot": 3,
+        "SelfNarrative._age_str": 2,
+        "SelfNarrative.format_for_prompt": 3,
+        "TaggingBeliefWriter.write": 34,
+        "ToolCaller.should_use_tool": 3,
+        "VoiceClient.speak": 3,
+        "WorkingMemory.add": 12,
+        "WorldModelState.get_disturbance": 3,
+        "api_chat": 3,
+        "ProblemMemory.open": 1,
+        "SelfNarrative.write_narrative": 1,
+        "tag_protocol.generate": 1
+      },
+      "observed_original_calls": 82,
+      "canonical_api_observations": 1105,
+      "canonical_api_observation_counts": {
+        "write": 413,
+        "write_many": 2,
+        "read": 626,
+        "read_one": 64
+      },
+      "original_writer_calls_by_phase": [
+        {
+          "phase": "canonical_initialization",
+          "method": "write",
+          "count": 368
+        },
+        {
+          "phase": "canonical_initialization",
+          "method": "write_many",
+          "count": 2
+        },
+        {
+          "phase": "producer_open",
+          "method": "write",
+          "count": 2
+        },
+        {
+          "phase": "exact_title",
+          "method": "write",
+          "count": 14
+        },
+        {
+          "phase": "prefixed",
+          "method": "write",
+          "count": 15
+        },
+        {
+          "phase": "restored_title",
+          "method": "write",
+          "count": 14
+        }
+      ],
+      "cases": [
+        {
+          "case": "exact_title",
+          "prompt": "your attention continuity",
+          "narrative_query_rows": 1,
+          "actual_narrative_text": "- Beginning to track open problem: 'your attention continuity' (0m ago)",
+          "actual_age_strings": [
+            "0m ago"
+          ],
+          "user_message_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+          "user_message_bytes": 861,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                6,
+                65,
+                74,
+                11,
+                15,
+                16,
+                17,
+                22,
+                27,
+                29
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "6": 2,
+            "65": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "22": 1,
+            "27": 1,
+            "29": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "11",
+              "74",
+              "6",
+              "65"
+            ],
+            "last_shift_tick": 1,
+            "tick": 1
+          },
+          "working_memory_observer": {
+            "f58f33086c274833ba4bc0b7609bc3be": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "prefixed",
+          "prompt": "Tell me about your attention continuity",
+          "narrative_query_rows": 0,
+          "actual_narrative_text": "",
+          "actual_age_strings": [],
+          "user_message_sha256": "0e13e7be8c48d93292f8e7692f923164429890fad2534c64ab179d9b55d0bea8",
+          "user_message_bytes": 1011,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "Tell me about your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                9,
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "Tell me about your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                65,
+                30,
+                40,
+                6,
+                9,
+                74,
+                11,
+                15,
+                16,
+                17
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "9": 2,
+            "6": 2,
+            "65": 1,
+            "30": 1,
+            "40": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "74",
+              "6",
+              "11",
+              "65"
+            ],
+            "last_shift_tick": 1,
+            "tick": 2
+          },
+          "working_memory_observer": {
+            "f58f33086c274833ba4bc0b7609bc3be": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                }
+              ]
+            },
+            "f4aba0d6ac14423d90d14f61991ca23c": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "restored_title",
+          "prompt": "your attention continuity",
+          "narrative_query_rows": 1,
+          "actual_narrative_text": "- Beginning to track open problem: 'your attention continuity' (0m ago)",
+          "actual_age_strings": [
+            "0m ago"
+          ],
+          "user_message_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+          "user_message_bytes": 861,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                6,
+                65,
+                74,
+                11,
+                15,
+                16,
+                17,
+                22,
+                27,
+                29
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "6": 2,
+            "65": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "22": 1,
+            "27": 1,
+            "29": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "11",
+              "74",
+              "6",
+              "65"
+            ],
+            "last_shift_tick": 1,
+            "tick": 3
+          },
+          "working_memory_observer": {
+            "f58f33086c274833ba4bc0b7609bc3be": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9976,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9976,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9976,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9976,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                }
+              ]
+            },
+            "f4aba0d6ac14423d90d14f61991ca23c": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                }
+              ]
+            },
+            "b9c403e9d9eb4dbc9f4da746b5ca262b": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "all_assertions_passed": true
+    },
+    "independent": {
+      "result_file": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent.results.json",
+      "result_sha256": "75e46f0d3d9b35fcc77c915584dc950cc73b4c8b61efdf5061898d307a180eba",
+      "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-narrative-review505",
+      "source_pins_verified": 60,
+      "imported_source_paths_verified": 73,
+      "union_pins_verified_against_git_blobs": 85,
+      "source_profile_counts_recomputed": {
+        "TaggingBeliefWriter.__init__": 1,
+        "Writer.__init__": 12,
+        "Writer._run": 12,
+        "Writer.close": 12,
+        "Writer.submit": 415,
+        "Writer.write": 413,
+        "Writer.write_many": 2,
+        "init_all": 1,
+        "AppState.close": 1,
+        "create_app": 1,
+        "ActivationEngine.activate": 6,
+        "BehaviouralSelfModel.format_for_prompt": 3,
+        "BehaviouralSelfModel.observe": 1,
+        "BehaviouralSelfModel.tick": 3,
+        "BeliefRetriever.retrieve": 6,
+        "FocalSet.update": 3,
+        "Harmonizer.tick": 3,
+        "MembraneClassifier.classify_query": 3,
+        "MembraneState.route": 3,
+        "ProblemMemory.find_matching": 3,
+        "ProblemMemory.format_for_prompt": 3,
+        "ProblemMemory.list_open": 3,
+        "ProblemMemory.resume": 3,
+        "ProvenanceErosion._erosion_check": 34,
+        "ProvenanceErosion.record_use": 34,
+        "QueryRouter._inside_route": 3,
+        "QueryRouter.route": 3,
+        "Reader.read": 626,
+        "Reader.read_one": 64,
+        "SelfModel.snapshot": 3,
+        "SelfNarrative._age_str": 2,
+        "SelfNarrative.format_for_prompt": 3,
+        "TaggingBeliefWriter.write": 34,
+        "ToolCaller.should_use_tool": 3,
+        "VoiceClient.speak": 3,
+        "WorkingMemory.add": 12,
+        "WorldModelState.get_disturbance": 3,
+        "api_chat": 3,
+        "ProblemMemory.open": 1,
+        "SelfNarrative.write_narrative": 1,
+        "tag_protocol.generate": 1
+      },
+      "observed_original_calls": 82,
+      "canonical_api_observations": 1105,
+      "canonical_api_observation_counts": {
+        "write": 413,
+        "write_many": 2,
+        "read": 626,
+        "read_one": 64
+      },
+      "original_writer_calls_by_phase": [
+        {
+          "phase": "canonical_initialization",
+          "method": "write",
+          "count": 368
+        },
+        {
+          "phase": "canonical_initialization",
+          "method": "write_many",
+          "count": 2
+        },
+        {
+          "phase": "producer_open",
+          "method": "write",
+          "count": 2
+        },
+        {
+          "phase": "exact_title",
+          "method": "write",
+          "count": 14
+        },
+        {
+          "phase": "prefixed",
+          "method": "write",
+          "count": 15
+        },
+        {
+          "phase": "restored_title",
+          "method": "write",
+          "count": 14
+        }
+      ],
+      "cases": [
+        {
+          "case": "exact_title",
+          "prompt": "your attention continuity",
+          "narrative_query_rows": 1,
+          "actual_narrative_text": "- Beginning to track open problem: 'your attention continuity' (0m ago)",
+          "actual_age_strings": [
+            "0m ago"
+          ],
+          "user_message_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+          "user_message_bytes": 861,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                6,
+                65,
+                74,
+                11,
+                15,
+                16,
+                17,
+                22,
+                27,
+                29
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "6": 2,
+            "65": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "22": 1,
+            "27": 1,
+            "29": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "11",
+              "74",
+              "65",
+              "6"
+            ],
+            "last_shift_tick": 1,
+            "tick": 1
+          },
+          "working_memory_observer": {
+            "92c6109142204ad5b03f6b1a1d1efc80": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "prefixed",
+          "prompt": "Tell me about your attention continuity",
+          "narrative_query_rows": 0,
+          "actual_narrative_text": "",
+          "actual_age_strings": [],
+          "user_message_sha256": "0e13e7be8c48d93292f8e7692f923164429890fad2534c64ab179d9b55d0bea8",
+          "user_message_bytes": 1011,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "Tell me about your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                9,
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "Tell me about your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                65,
+                30,
+                40,
+                6,
+                9,
+                74,
+                11,
+                15,
+                16,
+                17
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "9": 2,
+            "6": 2,
+            "65": 1,
+            "30": 1,
+            "40": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "11",
+              "74",
+              "65",
+              "6"
+            ],
+            "last_shift_tick": 1,
+            "tick": 2
+          },
+          "working_memory_observer": {
+            "92c6109142204ad5b03f6b1a1d1efc80": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                }
+              ]
+            },
+            "ccc5c7f19dab42e28fa2fd7047f47da6": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "restored_title",
+          "prompt": "your attention continuity",
+          "narrative_query_rows": 1,
+          "actual_narrative_text": "- Beginning to track open problem: 'your attention continuity' (0m ago)",
+          "actual_age_strings": [
+            "0m ago"
+          ],
+          "user_message_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+          "user_message_bytes": 861,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                6,
+                65,
+                74,
+                11,
+                15,
+                16,
+                17,
+                22,
+                27,
+                29
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "6": 2,
+            "65": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "22": 1,
+            "27": 1,
+            "29": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "11",
+              "74",
+              "65",
+              "6"
+            ],
+            "last_shift_tick": 1,
+            "tick": 3
+          },
+          "working_memory_observer": {
+            "92c6109142204ad5b03f6b1a1d1efc80": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9975,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9975,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9975,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9975,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                }
+              ]
+            },
+            "ccc5c7f19dab42e28fa2fd7047f47da6": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9986,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                }
+              ]
+            },
+            "0b6344dfe2804923981d9853fed90d8b": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9997,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "all_assertions_passed": true
+    },
+    "root": {
+      "result_file": "/workspace/scratch/2c1bbb32384d/problem-narrative-root.results.json",
+      "result_sha256": "18d3e1f145f46dbc69f3f54d1cee8b8b73f5c87d786df6717db9d06d66578b60",
+      "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-narrative-root505",
+      "source_pins_verified": 60,
+      "imported_source_paths_verified": 73,
+      "union_pins_verified_against_git_blobs": 85,
+      "source_profile_counts_recomputed": {
+        "TaggingBeliefWriter.__init__": 1,
+        "Writer.__init__": 12,
+        "Writer._run": 12,
+        "Writer.close": 12,
+        "Writer.submit": 415,
+        "Writer.write": 413,
+        "Writer.write_many": 2,
+        "init_all": 1,
+        "AppState.close": 1,
+        "create_app": 1,
+        "ActivationEngine.activate": 6,
+        "BehaviouralSelfModel.format_for_prompt": 3,
+        "BehaviouralSelfModel.observe": 1,
+        "BehaviouralSelfModel.tick": 3,
+        "BeliefRetriever.retrieve": 6,
+        "FocalSet.update": 3,
+        "Harmonizer.tick": 3,
+        "MembraneClassifier.classify_query": 3,
+        "MembraneState.route": 3,
+        "ProblemMemory.find_matching": 3,
+        "ProblemMemory.format_for_prompt": 3,
+        "ProblemMemory.list_open": 3,
+        "ProblemMemory.resume": 3,
+        "ProvenanceErosion._erosion_check": 34,
+        "ProvenanceErosion.record_use": 34,
+        "QueryRouter._inside_route": 3,
+        "QueryRouter.route": 3,
+        "Reader.read": 626,
+        "Reader.read_one": 64,
+        "SelfModel.snapshot": 3,
+        "SelfNarrative._age_str": 2,
+        "SelfNarrative.format_for_prompt": 3,
+        "TaggingBeliefWriter.write": 34,
+        "ToolCaller.should_use_tool": 3,
+        "VoiceClient.speak": 3,
+        "WorkingMemory.add": 12,
+        "WorldModelState.get_disturbance": 3,
+        "api_chat": 3,
+        "ProblemMemory.open": 1,
+        "SelfNarrative.write_narrative": 1,
+        "tag_protocol.generate": 1
+      },
+      "observed_original_calls": 82,
+      "canonical_api_observations": 1105,
+      "canonical_api_observation_counts": {
+        "write": 413,
+        "write_many": 2,
+        "read": 626,
+        "read_one": 64
+      },
+      "original_writer_calls_by_phase": [
+        {
+          "phase": "canonical_initialization",
+          "method": "write",
+          "count": 368
+        },
+        {
+          "phase": "canonical_initialization",
+          "method": "write_many",
+          "count": 2
+        },
+        {
+          "phase": "producer_open",
+          "method": "write",
+          "count": 2
+        },
+        {
+          "phase": "exact_title",
+          "method": "write",
+          "count": 14
+        },
+        {
+          "phase": "prefixed",
+          "method": "write",
+          "count": 15
+        },
+        {
+          "phase": "restored_title",
+          "method": "write",
+          "count": 14
+        }
+      ],
+      "cases": [
+        {
+          "case": "exact_title",
+          "prompt": "your attention continuity",
+          "narrative_query_rows": 1,
+          "actual_narrative_text": "- Beginning to track open problem: 'your attention continuity' (0m ago)",
+          "actual_age_strings": [
+            "0m ago"
+          ],
+          "user_message_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+          "user_message_bytes": 861,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                6,
+                65,
+                74,
+                11,
+                15,
+                16,
+                17,
+                22,
+                27,
+                29
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "6": 2,
+            "65": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "22": 1,
+            "27": 1,
+            "29": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "6",
+              "74",
+              "11",
+              "65"
+            ],
+            "last_shift_tick": 1,
+            "tick": 1
+          },
+          "working_memory_observer": {
+            "363ae2554f4b4a159e59e7644d36a5fb": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "prefixed",
+          "prompt": "Tell me about your attention continuity",
+          "narrative_query_rows": 0,
+          "actual_narrative_text": "",
+          "actual_age_strings": [],
+          "user_message_sha256": "0e13e7be8c48d93292f8e7692f923164429890fad2534c64ab179d9b55d0bea8",
+          "user_message_bytes": 1011,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "Tell me about your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                9,
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "Tell me about your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                65,
+                30,
+                40,
+                6,
+                9,
+                74,
+                11,
+                15,
+                16,
+                17
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "9": 2,
+            "6": 2,
+            "65": 1,
+            "30": 1,
+            "40": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "6",
+              "74",
+              "11",
+              "65"
+            ],
+            "last_shift_tick": 1,
+            "tick": 2
+          },
+          "working_memory_observer": {
+            "363ae2554f4b4a159e59e7644d36a5fb": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                }
+              ]
+            },
+            "627824275f5c45188b8f82efc81c102c": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "case": "restored_title",
+          "prompt": "your attention continuity",
+          "narrative_query_rows": 1,
+          "actual_narrative_text": "- Beginning to track open problem: 'your attention continuity' (0m ago)",
+          "actual_age_strings": [
+            "0m ago"
+          ],
+          "user_message_sha256": "fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+          "user_message_bytes": 861,
+          "actual_retrievals": [
+            {
+              "caller": "_inside_route",
+              "kwargs": {
+                "query": "your attention continuity",
+                "branch_hints": [
+                  "systems"
+                ],
+                "limit": 5,
+                "side_filter": "INSIDE"
+              },
+              "ids": [
+                6
+              ]
+            },
+            {
+              "caller": "api_chat",
+              "kwargs": {
+                "query": "your attention continuity",
+                "limit": 10
+              },
+              "ids": [
+                6,
+                65,
+                74,
+                11,
+                15,
+                16,
+                17,
+                22,
+                27,
+                29
+              ]
+            }
+          ],
+          "use_count_increments": {
+            "6": 2,
+            "65": 1,
+            "74": 1,
+            "11": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "22": 1,
+            "27": 1,
+            "29": 1
+          },
+          "focal_observer": {
+            "name": "focal_set",
+            "mode": "focused",
+            "k": 4,
+            "focal_size": 4,
+            "focal_ids": [
+              "6",
+              "74",
+              "11",
+              "65"
+            ],
+            "last_shift_tick": 1,
+            "tick": 3
+          },
+          "working_memory_observer": {
+            "363ae2554f4b4a159e59e7644d36a5fb": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9977,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9977,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9977,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9977,
+                  "refresh_count": 0,
+                  "last_seen": 0.7
+                }
+              ]
+            },
+            "627824275f5c45188b8f82efc81c102c": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9987,
+                  "refresh_count": 0,
+                  "last_seen": 0.4
+                }
+              ]
+            },
+            "d6786cd11b3f4e4b8440f690a0294d41": {
+              "size": 4,
+              "items": [
+                {
+                  "belief_id": "6",
+                  "content": "My beliefs precipitate from attention, not installation.",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "74",
+                  "content": "When you are thinking, your mind and my mind are different. ",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "11",
+                  "content": "A monk said to Jo Ju: 'I have just entered the monastery. Pl",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                },
+                {
+                  "belief_id": "65",
+                  "content": "Laozi said to Confucius: 'Put away your proud air and many d",
+                  "activation": 0.9998,
+                  "refresh_count": 0,
+                  "last_seen": 0.1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "all_assertions_passed": true
+    }
+  },
+  "pairwise_complete_comparisons": [
+    {
+      "left": "author",
+      "right": "independent",
+      "raw_difference_count": 4480,
+      "only_runtime_remapped_difference_count": 3688,
+      "path_and_identity_mapped_difference_count": 2179,
+      "retained_category_counts": {
+        "retained_original_clock_fields": 1699,
+        "retained_original_age_formatter_clock_arguments": 8,
+        "retained_behavioural_cache_age": 2,
+        "retained_canonical_initializer_timestamp_parameters": 29,
+        "retained_original_timestamp_insert_parameters": 176,
+        "retained_thirteen_member_inside_source_set_parameter_order": 144,
+        "retained_original_logical_table_row_order_after_session_remapping": 8,
+        "retained_focal_set_iteration_order": 8,
+        "retained_full_diagnostic_text_or_derived_hash": 48,
+        "retained_hash_of_original_trace": 3,
+        "retained_working_memory_order_and_decay": 44,
+        "retained_close_clock_and_duration": 4,
+        "retained_hash_of_original_database_bytes": 4,
+        "retained_runtime_inventory_digest_including_unique_git_pointer": 2
+      },
+      "full_receipts_equal": false,
+      "differences_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author-vs-independent.identity-mapped-differences.json",
+        "sha256": "ad0950f798cef0a19b495afe674f22f57c68e57ec35b61a87532e0e8043ace00",
+        "bytes": 674634
+      }
+    },
+    {
+      "left": "author",
+      "right": "root",
+      "raw_difference_count": 4488,
+      "only_runtime_remapped_difference_count": 3696,
+      "path_and_identity_mapped_difference_count": 2179,
+      "retained_category_counts": {
+        "retained_original_clock_fields": 1699,
+        "retained_original_age_formatter_clock_arguments": 8,
+        "retained_canonical_initializer_timestamp_parameters": 29,
+        "retained_original_timestamp_insert_parameters": 176,
+        "retained_thirteen_member_inside_source_set_parameter_order": 156,
+        "retained_original_logical_table_row_order_after_session_remapping": 8,
+        "retained_focal_set_iteration_order": 6,
+        "retained_full_diagnostic_text_or_derived_hash": 48,
+        "retained_hash_of_original_trace": 3,
+        "retained_working_memory_order_and_decay": 36,
+        "retained_close_clock_and_duration": 4,
+        "retained_hash_of_original_database_bytes": 4,
+        "retained_runtime_inventory_digest_including_unique_git_pointer": 2
+      },
+      "full_receipts_equal": false,
+      "differences_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author-vs-root.identity-mapped-differences.json",
+        "sha256": "e088feb9ad3e7359ef4c50cd907077e7225c14dc9249f3f890689e2be4e95ca6",
+        "bytes": 673549
+      }
+    },
+    {
+      "left": "independent",
+      "right": "root",
+      "raw_difference_count": 4481,
+      "only_runtime_remapped_difference_count": 3689,
+      "path_and_identity_mapped_difference_count": 2193,
+      "retained_category_counts": {
+        "retained_original_clock_fields": 1699,
+        "retained_original_age_formatter_clock_arguments": 8,
+        "retained_behavioural_cache_age": 2,
+        "retained_canonical_initializer_timestamp_parameters": 29,
+        "retained_original_timestamp_insert_parameters": 176,
+        "retained_thirteen_member_inside_source_set_parameter_order": 144,
+        "retained_original_logical_table_row_order_after_session_remapping": 9,
+        "retained_focal_set_iteration_order": 9,
+        "retained_full_diagnostic_text_or_derived_hash": 48,
+        "retained_hash_of_original_trace": 3,
+        "retained_working_memory_order_and_decay": 56,
+        "retained_close_clock_and_duration": 4,
+        "retained_hash_of_original_database_bytes": 4,
+        "retained_runtime_inventory_digest_including_unique_git_pointer": 2
+      },
+      "full_receipts_equal": false,
+      "differences_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-vs-root.identity-mapped-differences.json",
+        "sha256": "5bc87c33ffc2c9c517c91a526670435619c0b4a115e3648b9682dc19be4114ee",
+        "bytes": 678644
+      }
+    }
+  ],
+  "all_actual_full_model_request_arrays_equal_across_three_runs": true,
+  "all_six_actual_retrieval_result_arrays_equal_across_three_runs": true,
+  "semantic_projection_sha256": "ccc48bd67463905e02bf3a94aaff9b5b0501c73e05b9a8282720f7f6f1998911",
+  "normalized_logical_store_scope": "Only named timestamp columns in seven tables are replaced with explicit clock-column markers; validated session IDs are mapped by case; logical table rows are re-sorted after mapping. Actual SQL return order and all raw stores remain retained. This is not full receipt equality.",
+  "normalized_logical_store_sha256": "986f1db7e8514c6e80e7578e659c413cf8ffb906a8d2448ac8cba48e622a60d1",
+  "normalized_logical_stores_equal_across_runs": true,
+  "no_full_normalized_receipt_equality_claim": true,
+  "remaining_limits": [
+    "The semantic projection and equal payloads for these three controlled reproductions do not establish universal paraphrase, elapsed-time, ordering or provider/model behavior.",
+    "The healthy original prefixed narrative SQL read returns []; the same real source row is preserved and reaches the separate original ProblemMemory block in all three user messages.",
+    "Raw _INSIDE_SOURCES SQL parameter order varies because original SelfModel converts a set to a tuple. Membership and actual results agree.",
+    "Raw FocalSet state lists a set; WorkingMemory order and rounded activation/cache ages differ under original clocks. These are retained, not erased as harmless volatility.",
+    "The exact-title and prefixed requests return different real INSIDE and Focal retrieval sets; all 34 real belief-use increments are retained.",
+    "Only named original Python methods after imports through AppState.close are profiled. Reader.read/read_one and Writer.write/write_many observations do not cover every direct canonical connection internal.",
+    "VoiceEngine is absent, optional memory/provenance retries are off, sessions are fresh non-admin, and the transport reply is controlled. No external model use or benefit is measured.",
+    "The failed first author instrument attempt is preserved separately and is not counted as a successful trio."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "reviewed_utc": "2026-11-30T15:23:26.084523+00:00",
+  "reviewer": "/root/two_status_review",
+  "frozen_script_sha256": "a3e05c1a7ed11fdcd357138c2a5cefc086af80267b3cfcb7c99b0521cdca97e0",
+  "prior_reviewed_script_sha256": "c94d13b1fff3ee5944b7a1645d00b996e8e9dfb3ba8fecd0235f8744cae1f28e",
+  "exact_reverse_transform_matches_previous_bytes": true,
+  "only_changes": [
+    "Result key all_canonical_io renamed all_observed_canonical_io.",
+    "construction.io description now explicitly limits observation to Reader.read/read_one and Writer.write/write_many and excludes a universal internal SQL/I/O claim."
+  ],
+  "execution_logic_changed": false,
+  "author_freeze_receipt_sha256": "377a8d8fdbe84b6fe20c0110b109a3bb101121bd2a69008bd4da4839bd5c09f9",
+  "decision": "Original source review applies to frozen bytes; ready for one independent execution of the same three cases."
+}

@@ -1,0 +1,33 @@
+{
+  "prepared_utc": "2026-11-30T15:22:03.226932+00:00",
+  "reviewer": "/root/two_status_review",
+  "status": "source_review_pass_no_execution_yet",
+  "script": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/exp_problem_narrative_chat_actual_2026_11_30.py",
+    "sha256": "c94d13b1fff3ee5944b7a1645d00b996e8e9dfb3ba8fecd0235f8744cae1f28e",
+    "bytes": 57653
+  },
+  "protocol_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "named_source_pins_verified": 60,
+  "containment_helper": {
+    "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py",
+    "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+  },
+  "observed_source_properties": [
+    "CLI output/workdir refusal checks precede helper read/import and workdir creation.",
+    "No direct SQLite imports in instrument; original canonical Reader/Writer class methods and six live handles retained.",
+    "Actual source graph retains original PM, Stage-SelfNarrative, Membrane/WorldModel/retriever/erosion/focal consumers and original VoiceClient payload builder.",
+    "TaggingBeliefWriter wraps original beliefs Writer; canonical inner references retained for cleanup inspection.",
+    "No source/query/result/seed/clock substitution; fixed model response plus separately declared containment substitutions.",
+    "Original entry profiler begins after imports and includes subsequently created Writer threads through close; final canonical closed-store reads are explicit and outside that interval.",
+    "Argument/result observers retain actual values and exceptions; route object arguments are encoded only as ownership booleans plus query to avoid inventing serialized owner behavior.",
+    "Required original producer calls, exact narrative SQL/params/healthy rows, same source ID, complete PM block and role-specific marker counts are asserted outside production catches.",
+    "Three fresh non-admin sessions, one VoiceClient speak and transport payload each, neutral marker-free reply and preserved original default voice_mode with absent VoiceEngine.",
+    "Surrounding real retrieval results and use_count increments are captured and explained against complete stores; target problem/narrative values remain immutable.",
+    "Observer-created instance attributes are removed on cleanup; original class methods, class bindings and profiles restored after original AppState cleanup.",
+    "No known error-call execution inferred solely from inherited helper flags; actual named original-code counts plus ring/sink/stderr are retained.",
+    "Semantic digest is explicitly a narrow projection; full raw receipts/stores/logs remain available for independent comparison."
+  ],
+  "remaining_checks": "Freeze unchanged bytes, execute exact three cases once per owner, review actual outputs and every raw difference, perform canonical closed-store audit and exactly the three authorized preflight refusal controls. This source review alone is not an execution pass."
+}

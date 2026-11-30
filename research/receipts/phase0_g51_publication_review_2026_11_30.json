@@ -1,0 +1,410 @@
+{
+  "status": "final_integrated_publication_review_passed_no_blocker",
+  "reviewer": "/root/two_status_fixture",
+  "publication_parent": "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53",
+  "reviewed_staged_tree": "bd5b6ab0e0943ba90b95b357a144dceed4e61cc8",
+  "prior_complete_content_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/publication-content-review.results.json",
+    "sha256": "1d6eeff89b99b5a63a1beb4ba45c98c0a13a46eeb26df32f60de7e3f32aa5f05",
+    "tree": "22274680263ba83d2b13087fc905cef06ae731a1"
+  },
+  "changes": {
+    "new_research_files": 30,
+    "modified_documentation_files": [
+      "INDEX.md",
+      "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "PHASE0_HANDOFF.md",
+      "docs/nex manual.txt"
+    ],
+    "deleted_paths": 0
+  },
+  "preservation": {
+    "parent_paths_present": 1222,
+    "parent_paths_byte_unchanged": 1217,
+    "permitted_documentation_updates": 5,
+    "prior_research_byte_unchanged": 250,
+    "all_historical_documentation_bodies_preserved": true,
+    "all_five_g59_addenda_preserved_verbatim": true,
+    "g59_research_files": [
+      {
+        "path": "research/NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md",
+        "sha256": "68739c05921582a99701d2f6bf8e21136f7270cbd5d2a51045c7325375ef0ac7",
+        "bytes": 7360,
+        "parent_and_integrated_identical": true
+      },
+      {
+        "path": "research/experiments/problem_injection_state_cooldown_2026_11_30.tar.gz",
+        "sha256": "a4c9ed629f0a92286a49ad28cea586efe9a2c940b207ae9ca8bf3d4d832c886d",
+        "bytes": 5837,
+        "parent_and_integrated_identical": true
+      }
+    ]
+  },
+  "copied_evidence": {
+    "unchanged_new_research_artifacts_from_prior_review": 29,
+    "previous_exact_private_copies_still_valid": 26,
+    "only_new_research_file_changed_during_integration": "research/NEX_COUNTERFACTUAL_SELECTION_ACTUAL_2026-11-30.md",
+    "report_changes": "Study baseline separated from actual concurrent publication parent; earlier-head CI qualified; G-59 retained and current separately owned G-80 work named."
+  },
+  "all_changed_file_identities": {
+    "INDEX.md": {
+      "bytes": 618723,
+      "sha256": "6b3b7c67d359c32a1558d9da3838025b5ea8776f15c4f862e6ccc440ac8ae214",
+      "git_tree_entry": "100644 blob c6f67dcdc7151ecbd1f80698898c19dc6ce5120b"
+    },
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt": {
+      "bytes": 618723,
+      "sha256": "6b3b7c67d359c32a1558d9da3838025b5ea8776f15c4f862e6ccc440ac8ae214",
+      "git_tree_entry": "100644 blob c6f67dcdc7151ecbd1f80698898c19dc6ce5120b"
+    },
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md": {
+      "bytes": 123620,
+      "sha256": "807416a411510fe0283d88d0b3c8a9686d38786a8746b5ff91ae4f2eb11fa0b7",
+      "git_tree_entry": "100644 blob effb2838fdf648e5b3e3e240c636f2eeb35b2a0a"
+    },
+    "PHASE0_HANDOFF.md": {
+      "bytes": 208615,
+      "sha256": "b038786c5e0d0cdffc47acb7dc9cfd76aff595c6e6e22ca06edf8155d54b4b39",
+      "git_tree_entry": "100644 blob 144bcc3f6b08e0326a8d3d6e0d04666b99b14b76"
+    },
+    "docs/nex manual.txt": {
+      "bytes": 362196,
+      "sha256": "6dad917eaead46f6c7238e2c2fd1424eb6a79de4bbae9c9104a187a362008c88",
+      "git_tree_entry": "100644 blob a6d6e1ef82af26bacdd9f5cb865d176615728524"
+    },
+    "research/NEX_COUNTERFACTUAL_SELECTION_ACTUAL_2026-11-30.md": {
+      "bytes": 17719,
+      "sha256": "f27b73a6f44352f3a4c22ec3a8b23387a93c10074a58bb47645ddba63852c5f4",
+      "git_tree_entry": "100644 blob 44bdfb69228237ed9e6c9e88c29aac2870bb20b2"
+    },
+    "research/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md": {
+      "bytes": 17079,
+      "sha256": "16c819d1978997f49a85ca0f212c33ddd19e8931ecb43e5c585207402dcb160c",
+      "git_tree_entry": "100644 blob 1443f6011ea78430acfe1c7033738aafa3a3e0ee"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_2026_11_30.py": {
+      "bytes": 42372,
+      "sha256": "eb31455e5a0f2af3a6807e521f1792f55fe930310a2a2371ece28a80e5cf3946",
+      "git_tree_entry": "100644 blob e73303a9d2b51a2aa3760c66f432cb86b1b6c773"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_2026_11_30.results.json": {
+      "bytes": 482547,
+      "sha256": "b568a72bc201f075259189c6a1433fbace276addfc4c743dc00bf0ca5bb64c0a",
+      "git_tree_entry": "100644 blob a62ef84b0168eff67183b960a27be9c6717d48ce"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_audit_execution_2026_11_30.json": {
+      "bytes": 1067,
+      "sha256": "1ae8d92bedf5e9990c1fefaec6359646fd81c6af98a953bb6e4ef96bbfc00d33",
+      "git_tree_entry": "100644 blob 4a7deac5be015a033785482c849db30bbab96756"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_author_execution_2026_11_30.json": {
+      "bytes": 1249,
+      "sha256": "96249266e1c6c665e77b350d873ea8fa5a16be69919b5a1f7f70ccf11d8c35a0",
+      "git_tree_entry": "100644 blob d019fc5603e9eb3bc7b0720b1eadd0709e67af5a"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_author_independent_diff_2026_11_30.json": {
+      "bytes": 94418,
+      "sha256": "95d46270653cc3bef692f6f9d61648076bff8c26eafeba1e7aec0e5e72bb858e",
+      "git_tree_entry": "100644 blob 5a0bce31f5232158a03d1c104f68c451273e2f39"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_author_integrity_2026_11_30.json": {
+      "bytes": 2920,
+      "sha256": "d68c5b4f36ff90caaefa7f0557fc7bdf9e3d97c2d305aa364a00461e8f1bcfe1",
+      "git_tree_entry": "100644 blob 8ed5d98054c5b8a180e4d1e65b83841aaab995db"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_author_manifest_2026_11_30.json": {
+      "bytes": 16841,
+      "sha256": "92bcc53ddee000ebbcdf0407ba0a928abdca24ab99d0fa73d16a1065c59d0259",
+      "git_tree_entry": "100644 blob 709ab37aa360dbbf32c59f674251b72671fc3a7b"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_author_root_diff_2026_11_30.json": {
+      "bytes": 94372,
+      "sha256": "272ade7aa802e2eb04a46bcf77175888c01f0cd79c009f7f8c438bb5b614c81c",
+      "git_tree_entry": "100644 blob 623268d5ea78085432b0a9c801cf15cc12942bb5"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_failed_attempt_2026_11_30.json": {
+      "bytes": 1723,
+      "sha256": "c98683ada5a781192d244e1e68af14b1ffd01bda2f031a93ae664dd0fb96da8a",
+      "git_tree_entry": "100644 blob e2f6e6960e86200089ef5d33bf75d02fbad7265d"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_failed_source_2026_11_30.json": {
+      "bytes": 43839,
+      "sha256": "bd19262aeba089f900a7899585836f0d113c50d21c01c9baba1e9cc7e0495ac7",
+      "git_tree_entry": "100644 blob 69fe8199e4a4ea86d1d37251186b2f012e245067"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_historical_guards_2026_11_30.py": {
+      "bytes": 3436,
+      "sha256": "b72fae2f941c3fd531a3fc3559eb0f95e38f4c73cfdf0f73aeda658b4d08a7d3",
+      "git_tree_entry": "100644 blob 76b31fa1a9502da36ce993046f1296de0a1a66fe"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_historical_review_2026_11_30.py": {
+      "bytes": 36600,
+      "sha256": "8f0ee43f916df732bbbcdb7d632b393f0ea23a5bcd760f9834457290cd6f90da",
+      "git_tree_entry": "100644 blob b070a0c0df4741826f95efa9f5c60ae0b5b3dfe1"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_independent_2026_11_30.results.json": {
+      "bytes": 483166,
+      "sha256": "459f0e2328c1c2d7b87a1d1229a35a02ce245da5d28907ed6267924c5ee2fd80",
+      "git_tree_entry": "100644 blob 604e34021d2f1c4a6e78101514852c9d9d9c7301"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_independent_execution_2026_11_30.json": {
+      "bytes": 1290,
+      "sha256": "085520698cfdabfa48300838be1cad62cab93aef396d29c9f1a10f508502e858",
+      "git_tree_entry": "100644 blob 10091625ce5d639840bf0efdd3e618d2b88a2b85"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_independent_manifest_2026_11_30.json": {
+      "bytes": 3194,
+      "sha256": "ac5144bd1f7c87d08eadafd373eecc157fc058a29c7cf4dfbf2f076258a035e9",
+      "git_tree_entry": "100644 blob d0b2cd9254537e9e70e3329602ba23f5eee601ce"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_output_guards_2026_11_30.results.json": {
+      "bytes": 3762,
+      "sha256": "d74d48c1b2d88cc3f3952693b42046caccfbc265c207026db1cc5dcb944b7051",
+      "git_tree_entry": "100644 blob 2eacf450092819e74471bd5993b01381e1a9829c"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_review_2026_11_30.results.json": {
+      "bytes": 22766,
+      "sha256": "7669d5dec58fbe202f1be0242063680608eca3bfa179d83f33b24e502b2544ce",
+      "git_tree_entry": "100644 blob 00e7ac327c11f1d358509d888399b3c5c7d9b2e2"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_root_2026_11_30.results.json": {
+      "bytes": 483120,
+      "sha256": "057c6192f5eb7417b1f73e03eb7a4df24b195d19ada60f16eb0366bf735c036e",
+      "git_tree_entry": "100644 blob 350b5b06f98592ae3cce21f249076ee321aac364"
+    },
+    "research/experiments/exp_counterfactual_selection_actual_root_execution_2026_11_30.json": {
+      "bytes": 1088,
+      "sha256": "277c8a67d666f230814da0cbe360fdb597a3c385f4664b45c1f6a9c99003a7d7",
+      "git_tree_entry": "100644 blob a9f9d28de26a207ba365b749a0ff478c4b1b629e"
+    },
+    "research/receipts/counterfactual-selection-next-protocol.scope-review-followthrough.json": {
+      "bytes": 2317,
+      "sha256": "51f7e2f7f9410089c9f584448e927ecf8d2b0a2b36cab9d7097416bb7afe3b79",
+      "git_tree_entry": "100644 blob d9a32f87e4df90f8bb9558e80b50135fcaed3a8d"
+    },
+    "research/receipts/phase0_f1352faf_ci_2026_11_30.json": {
+      "bytes": 6106,
+      "sha256": "180d564e75d9f5bd115d8f5f20c8cd91d215888d4fb697c753c42373c7c2ed24",
+      "git_tree_entry": "100644 blob 5e20c4ff66be35d968f3d3f2b9c980d03b88c963"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.history-and-pr-evidence.json": {
+      "bytes": 86618,
+      "sha256": "dbcccfa713e1bcca5097889351b7ff142217a54d03c2be75de46146337ece7a0",
+      "git_tree_entry": "100644 blob df6d8e7b0d732c99ddf1260d983d383f368c30e1"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.independent-review.json": {
+      "bytes": 11842,
+      "sha256": "a0144d8a2bb2015ba85dd83c0e8a7726a8b7f9b32eaff3a5396b85bf76c9cdcc",
+      "git_tree_entry": "100644 blob adcae2bb7a3a9c5e9be3e77644007026ec83fc89"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.original-markdown.json": {
+      "bytes": 17367,
+      "sha256": "6b74d9c92490e7336c65ced5c3590eb9d5aae9f63776eec05f28f366d4e2838a",
+      "git_tree_entry": "100644 blob c410bad633ccee7c10366ac8db76f6c710cfac3d"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.ownership.json": {
+      "bytes": 6466,
+      "sha256": "4e9784281ffd3a93a093a8de260824d4b4e78fee876eeb7afcd632d215b16090",
+      "git_tree_entry": "100644 blob 344bd461b893b0211e2263fb1342dc27bc2a734b"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.publication-formatting.json": {
+      "bytes": 886,
+      "sha256": "81a29fe1039f0e04feefbb5220bbab6c099f4c3791ed15188e635c3c16b69326",
+      "git_tree_entry": "100644 blob 4c02055622dceabf848cc89adbd53c2d57a319a6"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.scope-review.json": {
+      "bytes": 5395,
+      "sha256": "0791744b49f7bb90fbf40220d986d36e2c1c46a8b704a89351ff294acb88ebec",
+      "git_tree_entry": "100644 blob 8e56e1638dd1b7b05933917697031b7f55a7317a"
+    },
+    "research/receipts/problem-narrative-chat-next-protocol.sources.json": {
+      "bytes": 12292,
+      "sha256": "62357db1401c6f60152bede3b4d3c25f72ca65606101854368bb63225f6abb22",
+      "git_tree_entry": "100644 blob 3cee56b6400f1b2177bd4031bea2b310734bbe69"
+    }
+  },
+  "document_edit_spans": {
+    "INDEX.md": [
+      {
+        "operation": "replace",
+        "original_span": [
+          3,
+          5
+        ],
+        "integrated_span": [
+          3,
+          5
+        ]
+      },
+      {
+        "operation": "replace",
+        "original_span": [
+          8,
+          9
+        ],
+        "integrated_span": [
+          8,
+          9
+        ]
+      },
+      {
+        "operation": "insert",
+        "original_span": [
+          4718,
+          4718
+        ],
+        "integrated_span": [
+          4718,
+          4738
+        ]
+      }
+    ],
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt": [
+      {
+        "operation": "replace",
+        "original_span": [
+          3,
+          5
+        ],
+        "integrated_span": [
+          3,
+          5
+        ]
+      },
+      {
+        "operation": "replace",
+        "original_span": [
+          8,
+          9
+        ],
+        "integrated_span": [
+          8,
+          9
+        ]
+      },
+      {
+        "operation": "insert",
+        "original_span": [
+          4718,
+          4718
+        ],
+        "integrated_span": [
+          4718,
+          4738
+        ]
+      }
+    ],
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md": [
+      {
+        "operation": "insert",
+        "original_span": [
+          786,
+          786
+        ],
+        "integrated_span": [
+          786,
+          795
+        ]
+      }
+    ],
+    "PHASE0_HANDOFF.md": [
+      {
+        "operation": "replace",
+        "original_span": [
+          7,
+          8
+        ],
+        "integrated_span": [
+          7,
+          8
+        ]
+      },
+      {
+        "operation": "insert",
+        "original_span": [
+          1469,
+          1469
+        ],
+        "integrated_span": [
+          1469,
+          1485
+        ]
+      }
+    ],
+    "docs/nex manual.txt": [
+      {
+        "operation": "replace",
+        "original_span": [
+          13,
+          14
+        ],
+        "integrated_span": [
+          13,
+          14
+        ]
+      },
+      {
+        "operation": "insert",
+        "original_span": [
+          4532,
+          4532
+        ],
+        "integrated_span": [
+          4532,
+          4552
+        ]
+      }
+    ]
+  },
+  "g59_addenda": {
+    "INDEX.md": {
+      "bytes": 1411,
+      "sha256": "ddc287a2e0cafa108cea4b42d2532524c3cf25ccf301a45dbe7c18cb74dc561b",
+      "preserved_verbatim": true
+    },
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt": {
+      "bytes": 1411,
+      "sha256": "ddc287a2e0cafa108cea4b42d2532524c3cf25ccf301a45dbe7c18cb74dc561b",
+      "preserved_verbatim": true
+    },
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md": {
+      "bytes": 1411,
+      "sha256": "ddc287a2e0cafa108cea4b42d2532524c3cf25ccf301a45dbe7c18cb74dc561b",
+      "preserved_verbatim": true
+    },
+    "PHASE0_HANDOFF.md": {
+      "bytes": 1411,
+      "sha256": "ddc287a2e0cafa108cea4b42d2532524c3cf25ccf301a45dbe7c18cb74dc561b",
+      "preserved_verbatim": true
+    },
+    "docs/nex manual.txt": {
+      "bytes": 1411,
+      "sha256": "ddc287a2e0cafa108cea4b42d2532524c3cf25ccf301a45dbe7c18cb74dc561b",
+      "preserved_verbatim": true
+    }
+  },
+  "index_mirror": {
+    "byte_identical": true,
+    "sha256": "6b3b7c67d359c32a1558d9da3838025b5ea8776f15c4f862e6ccc440ac8ae214"
+  },
+  "integrated_document_diff": {
+    "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/publication-integrated-five-document.diff",
+    "sha256": "92465bb1a229f3ae6165862d6d4b366e0fe1724e26caf5df2835610b99a6c9e9",
+    "bytes": 39176
+  },
+  "content_checks": [
+    "The completed G-51 A/A/B result and its full source/count/timestamp/failure/lastrowid qualifications from the prior review remain intact.",
+    "Earlier f1352faf CI evidence is not represented as CI for the new 6b4975ff publication parent or the forthcoming commit.",
+    "The two concurrent G-59 research files and all five addenda retain their exact original bytes, including the extracted/synthetic scope and open actual-application verification.",
+    "The next narrative protocol, its reviewed original archive and formatting receipt, and all experiment receipts/archives/validators/manifests retain their prior-reviewed hashes.",
+    "Next narrative 1/0/1 remains explicitly predicted; active implementation and separate G-80 ownership do not add an unmeasured runtime result.",
+    "No production, schema, prompt, authority, defect-policy, deployment, merge or Gate 0 change is introduced."
+  ],
+  "diff_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "scope": "Read-only final staged-tree, navigation, evidence-hash and preservation review with private receipt only. No new fixture, tests, G-59 archive execution, live CI verification, repository edits or remote writes."
+}
