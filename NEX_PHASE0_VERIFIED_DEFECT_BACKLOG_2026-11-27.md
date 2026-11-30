@@ -701,3 +701,8 @@ This closes that bounded characterization, not the intended delivery-completenes
 ### V3 research-runner qualifications (30 Nov 2026; INDEX §185)
 
 A separate runner now rejects skipped/incomplete baselines and classifies actual exception objects/phases while preserving original C v1/v2 and the 15-entry inventory. The original baseline passes 20 tests; the matrix gives 13 clean kills / 1 mixed / 1 error, exit 1; 43 AssertionErrors and 2 TypeErrors, 14 mutations with assertions across 19 tests. The separate qualification exits 0 for 15 process, five report and four CLI controls, independently reproduced. Output integrity now includes pre-execution destination refusal. See research/NEX_REPLY_COMMUNICATION_V3_RUNNER_2026-11-30.md and Supplement 108. This is an instrument correction, not a production answer-verification contract or runtime change.
+
+
+### Initialization-sensitive recent-message eligibility (30 Nov 2026; INDEX §186)
+
+research/NEX_CHAT_INITIAL_WINDOW_SOURCE_MODEL_2026-11-30.md: virtual-clock unchanged-JS/extracted-SQL model, two locally repeated cases; five stored rows, no initial request before registered interval dispatch, initial cutoff T versus T+15 produces 3 versus 2 first appends and zero new second appends. Actual application initial-window behavior and native browser remain unverified; no new defect classification, complete-delivery contract or remedy selected. Newest-50 actual fixture remains Work-owned and separate. Gate 0 pending.
