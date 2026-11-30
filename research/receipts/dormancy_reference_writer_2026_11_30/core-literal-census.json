@@ -1,0 +1,127 @@
+{
+  "ref": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "scope": "explicit named paths, direct literal census, not global proof",
+  "rows": [
+    {
+      "path": "substrate/init_db.py",
+      "sha": "494d0a86d2fc42053fd3005d6a6b4e19c376d262",
+      "lines": 1248,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "substrate/writer.py",
+      "sha": "788e7da09d3790a56317afa1f9a084a0e0d080fc",
+      "lines": 376,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "substrate/spectrumizer_process.py",
+      "sha": "2f5c6340d530afc28c8012b9537c32720c9a37fd",
+      "lines": 255,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "theory_x/stage3_world_model/retrieval.py",
+      "sha": "aa3eeb15c9a4a19a24a6d328bc370cd0a4438cf3",
+      "lines": 321,
+      "hits": [],
+      "related": [
+        {
+          "line": 316,
+          "text": "                    self._erosion.record_use(b[\"id\"])"
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "sha": "93a80b9105d7510c58f793e40cecbb1364832d5b",
+      "lines": 175,
+      "hits": [],
+      "related": [
+        {
+          "line": 46,
+          "text": "    def record_use(self, belief_id: int) -> None:"
+        },
+        {
+          "line": 50,
+          "text": "                \"UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?\","
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/activation.py",
+      "sha": "509a021671c7f698fb740086dfffa170d2543b84",
+      "lines": 216,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "sha": "035f89c34d0bd9391bc531107f7689f14a529042",
+      "lines": 391,
+      "hits": [
+        {
+          "line": 154,
+          "text": "                    \"last_promoted_at = ?, last_referenced_at = ?, \"",
+          "context": "                conn.execute(\n                    \"UPDATE beliefs SET tier = ?, corroboration_count = 0, \"\n                    \"last_promoted_at = ?, last_referenced_at = ?, \"\n                    \"promotion_log = json_insert(promotion_log, '$[#]', ?) \"\n                    \"WHERE id = ?\","
+        },
+        {
+          "line": 163,
+          "text": "                \"UPDATE beliefs SET corroboration_count = ?, last_referenced_at = ? WHERE id = ?\",",
+          "context": "                return (tier, new_tier, content)\n            conn.execute(\n                \"UPDATE beliefs SET corroboration_count = ?, last_referenced_at = ? WHERE id = ?\",\n                (new_count, now, belief_id),\n            )"
+        },
+        {
+          "line": 227,
+          "text": "        2026-07-26 fix: was `last_referenced_at IS NULL OR last_referenced_at",
+          "context": "        \"\"\"Demote Tier 5-7 beliefs idle for > DECAY_IDLE_HOURS. Returns demotion count.\n\n        2026-07-26 fix: was `last_referenced_at IS NULL OR last_referenced_at\n        < cutoff` -- the IS NULL clause bypassed the idle-hours check entirely,\n        so a never-referenced belief (the default state, ~74.5% of T7 at time"
+        },
+        {
+          "line": 232,
+          "text": "        revisited. Now measures from COALESCE(last_referenced_at, created_at)",
+          "context": "        of fix) qualified on the very next hourly tick regardless of age, not\n        after 48h. Original single-commit code (aa0e4d5, 2026-04-23), never\n        revisited. Now measures from COALESCE(last_referenced_at, created_at)\n        -- a never-referenced belief is aged from its own creation instead of\n        treated as infinitely idle. No other stable birth timestamp exists in"
+        },
+        {
+          "line": 252,
+          "text": "            \"AND COALESCE(last_referenced_at, created_at) < ?\"",
+          "context": "            \"SELECT id, tier FROM beliefs \"\n            \"WHERE tier BETWEEN 5 AND 7 AND locked = 0 \"\n            \"AND COALESCE(last_referenced_at, created_at) < ?\"\n        )\n        _params: tuple = (cutoff,)"
+        },
+        {
+          "line": 258,
+          "text": "        # only RETRIEVAL stamps last_referenced_at — so a synthesis that never got",
+          "context": "        # tier<=6 retrieval pool. Measured 2026-09-22: 6,061 of 6,778 synergized\n        # beliefs (89%) had decayed to tier 7, because decay runs on idle time and\n        # only RETRIEVAL stamps last_referenced_at — so a synthesis that never got\n        # retrieved was guaranteed to fall below the line that would have let it be\n        # retrieved. Held at tier 6; anything already at 7 still decays normally."
+        },
+        {
+          "line": 269,
+          "text": "                \"(tier IN (5, 7) AND COALESCE(last_referenced_at, created_at) < ?) \"",
+          "context": "            _sql = (\n                \"SELECT id, tier FROM beliefs WHERE locked = 0 AND (\"\n                \"(tier IN (5, 7) AND COALESCE(last_referenced_at, created_at) < ?) \"\n                \"OR (tier = 6 AND COALESCE(last_referenced_at, created_at) < ?))\"\n            )"
+        },
+        {
+          "line": 270,
+          "text": "                \"OR (tier = 6 AND COALESCE(last_referenced_at, created_at) < ?))\"",
+          "context": "                \"SELECT id, tier FROM beliefs WHERE locked = 0 AND (\"\n                \"(tier IN (5, 7) AND COALESCE(last_referenced_at, created_at) < ?) \"\n                \"OR (tier = 6 AND COALESCE(last_referenced_at, created_at) < ?))\"\n            )\n            if _synth_keep:"
+        },
+        {
+          "line": 289,
+          "text": "            # last_referenced_at in between. Demote only if the row still has",
+          "context": "            # The batch above is one snapshot; each row's write lands later.\n            # corroborate() (other threads) can promote a belief and stamp\n            # last_referenced_at in between. Demote only if the row still has\n            # the snapshot tier, is still unlocked and is still idle under the\n            # same cutoff -- otherwise this would overwrite a newer transition"
+        },
+        {
+          "line": 299,
+          "text": "                    \"AND COALESCE(last_referenced_at, created_at) < ?\",",
+          "context": "                    \"promotion_log = json_insert(promotion_log, '$[#]', ?) \"\n                    \"WHERE id = ? AND tier = ? AND locked = 0 \"\n                    \"AND COALESCE(last_referenced_at, created_at) < ?\",\n                    (new_tier, now,\n                     json.dumps({\"event\": \"decay\", \"from\": row[\"tier\"], \"to\": new_tier, \"ts\": now}),"
+        }
+      ],
+      "related": []
+    },
+    {
+      "path": "theory_x/stage3_world_model/harmonizer.py",
+      "sha": "e72008ec21ad91e20cbdcfc73bacf14263e34382",
+      "lines": 1062,
+      "hits": [],
+      "related": []
+    }
+  ]
+}
