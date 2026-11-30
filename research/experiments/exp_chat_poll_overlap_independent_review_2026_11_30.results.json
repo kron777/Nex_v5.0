@@ -1,0 +1,262 @@
+{
+  "artifact": "Independent source review, full reproduction and output-preflight controls for polling overlap",
+  "review_result": "no blocker",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "instrument_sha256": {
+    "exp_chat_poll_overlap_2026_11_30.py": "1c3a9d15f8f6e64f6f6b88d5383b86086960753f7c5b0833dc039154a88f4f15",
+    "exp_chat_poll_overlap_source_2026_11_30.cjs": "3ebcb1fe0fda20fc709ff141b5c927198ebc876fbf6c19e124e89de02efca7be"
+  },
+  "reference_and_independent_receipt_sha256": "887151dcf00357173815e6d4212e717731d73a31e440d15c8ba38a460df080d7",
+  "full_receipt_byte_identical": true,
+  "independent_receipt": "/workspace/scratch/2c1bbb32384d/overlap-independent-evidence/overlap.independent.results.json",
+  "source_sha256_before_guards": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3",
+    "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+    "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+    "substrate/schema/conversations.sql": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+    "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+  },
+  "source_sha256_after_guards": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3",
+    "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+    "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+    "substrate/schema/conversations.sql": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+    "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+  },
+  "cases_passed": 3,
+  "actual_GET_calls": 6,
+  "chat_POST_calls": 0,
+  "model_request_fn_calls": 0,
+  "tool_registry_execute_calls": 0,
+  "observations": [
+    {
+      "case": "serialized",
+      "source_urls": [
+        "/api/chat/recent?since=1700000000",
+        "/api/chat/recent?since=1700000001"
+      ],
+      "returned_message_ids": [
+        [
+          1
+        ],
+        []
+      ],
+      "body_hashes": [
+        "a542adde427aa198e45909cedd6d3c170196179e2ab734a529c46573b735520e",
+        "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3"
+      ],
+      "callback_completion_order": [
+        1,
+        2
+      ],
+      "cumulative_appends": [
+        1,
+        1
+      ],
+      "new_appends_per_completion": [
+        1,
+        0
+      ],
+      "final_cursor": 1700000001,
+      "element_callback_owners": [
+        1
+      ],
+      "stored_rows_final": 1,
+      "state_closed": true,
+      "bridge_closed": true
+    },
+    {
+      "case": "overlap_request_order",
+      "source_urls": [
+        "/api/chat/recent?since=1700000000",
+        "/api/chat/recent?since=1700000000"
+      ],
+      "returned_message_ids": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "body_hashes": [
+        "a542adde427aa198e45909cedd6d3c170196179e2ab734a529c46573b735520e",
+        "a542adde427aa198e45909cedd6d3c170196179e2ab734a529c46573b735520e"
+      ],
+      "callback_completion_order": [
+        1,
+        2
+      ],
+      "cumulative_appends": [
+        1,
+        2
+      ],
+      "new_appends_per_completion": [
+        1,
+        1
+      ],
+      "final_cursor": 1700000001,
+      "element_callback_owners": [
+        1,
+        2
+      ],
+      "stored_rows_final": 1,
+      "state_closed": true,
+      "bridge_closed": true
+    },
+    {
+      "case": "overlap_reverse_order",
+      "source_urls": [
+        "/api/chat/recent?since=1700000000",
+        "/api/chat/recent?since=1700000000"
+      ],
+      "returned_message_ids": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "body_hashes": [
+        "a542adde427aa198e45909cedd6d3c170196179e2ab734a529c46573b735520e",
+        "a542adde427aa198e45909cedd6d3c170196179e2ab734a529c46573b735520e"
+      ],
+      "callback_completion_order": [
+        2,
+        1
+      ],
+      "cumulative_appends": [
+        1,
+        2
+      ],
+      "new_appends_per_completion": [
+        1,
+        1
+      ],
+      "final_cursor": 1700000001,
+      "element_callback_owners": [
+        2,
+        1
+      ],
+      "stored_rows_final": 1,
+      "state_closed": true,
+      "bridge_closed": true
+    }
+  ],
+  "output_preflight_controls": [
+    {
+      "control": "runtime_contained_new_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/overlap-evidence/exp_chat_poll_overlap_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-poll-overlap-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/overlap-independent-evidence/output-guards/runtime_contained_new_output-must-not-be-created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-poll-overlap-review505/review-receipt-must-not-exist.json"
+      ],
+      "returncode": 3,
+      "stdout": {
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_inside_runtime",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "stderr": "",
+      "evidence_workdir_created": false,
+      "runtime_target_created": false,
+      "sentinel_sha256_before": "9b2651d65172aca921adca5606de8c9ad0dd502996738fe3717e39e03b554233",
+      "sentinel_sha256_after": "9b2651d65172aca921adca5606de8c9ad0dd502996738fe3717e39e03b554233",
+      "dangling_link_preserved": true,
+      "dangling_link_target_created": false,
+      "runtime_clean_after_refusal": true
+    },
+    {
+      "control": "existing_sentinel_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/overlap-evidence/exp_chat_poll_overlap_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-poll-overlap-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/overlap-independent-evidence/output-guards/existing_sentinel_output-must-not-be-created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/overlap-independent-evidence/output-guards/existing-sentinel.json"
+      ],
+      "returncode": 3,
+      "stdout": {
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "stderr": "",
+      "evidence_workdir_created": false,
+      "runtime_target_created": false,
+      "sentinel_sha256_before": "9b2651d65172aca921adca5606de8c9ad0dd502996738fe3717e39e03b554233",
+      "sentinel_sha256_after": "9b2651d65172aca921adca5606de8c9ad0dd502996738fe3717e39e03b554233",
+      "dangling_link_preserved": true,
+      "dangling_link_target_created": false,
+      "runtime_clean_after_refusal": true
+    },
+    {
+      "control": "dangling_output_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/overlap-evidence/exp_chat_poll_overlap_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-poll-overlap-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/overlap-independent-evidence/output-guards/dangling_output_symlink-must-not-be-created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/overlap-independent-evidence/output-guards/dangling-output.json"
+      ],
+      "returncode": 3,
+      "stdout": {
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "stderr": "",
+      "evidence_workdir_created": false,
+      "runtime_target_created": false,
+      "sentinel_sha256_before": "9b2651d65172aca921adca5606de8c9ad0dd502996738fe3717e39e03b554233",
+      "sentinel_sha256_after": "9b2651d65172aca921adca5606de8c9ad0dd502996738fe3717e39e03b554233",
+      "dangling_link_preserved": true,
+      "dangling_link_target_created": false,
+      "runtime_clean_after_refusal": true
+    }
+  ],
+  "output_preflight_controls_passed": 3,
+  "runtime_clean_after_full_run_and_guards": true,
+  "review_findings": [
+    "In both overlap schedules, the held checkpoint has both source requests pending and no response/body release, JSON invocation/consumption, append or callback completion.",
+    "Actual source-generated URLs drive sequential real Flask GETs; exact returned UTF-8 bodies and SHA256 values are supplied to the owned pending request.",
+    "Body release is separate from parsing/consumption in the json() promise continuation; callback ownership and complete event order are asserted.",
+    "The serialized second GET returns no rows and appends nothing; both overlapping requests return the same one committed row and append separate modeled elements.",
+    "Reverse release produces callback and element ownership order 2 then 1, with one unchanged lexical cursor and one VM per case.",
+    "Completion checks are outside the source silent catch; positive appends, exact bodies, pending-state exhaustion, process exit, trailing stdout and stderr checks exclude a silent harness failure.",
+    "All three unsafe output destinations are rejected with exit 3 before fixture workdir creation, preserving sentinel and dangling symlink target state."
+  ],
+  "claim_boundaries": [
+    "This independently reproduces an extracted-source element-property model, not a native browser, native DOM or full application.",
+    "The schedules invoke actual registered callbacks manually; no real 15-second wait, live latency or concurrent Flask processing is tested.",
+    "Callback/element IDs and AsyncLocalStorage labels are instrument-owned attribution, not production trace or network identifiers.",
+    "No delivery contract, deduplication remedy, newest-50 or initial-window conclusion is established by this separate fixture."
+  ],
+  "browser_verified": false,
+  "full_app_executed": false,
+  "network_monitoring": false
+}
