@@ -1147,3 +1147,10 @@ Located the NEX opcode research archive `kron777/Nex_v5.0_research`: output-temp
 Current NEX `decryption/classifier.py` is post-hoc: `classify_text()` labels one generated Fountain output using regex and `probe_runner.py` stores the label in probes.db after the output exists. decryption README says it does not drive the live fire loop. run.py, gui/server.py and FountainGenerator do not reference it. ACTION in the archive is largely reactive declaration/negation; not executable machine action. TRANSLATE is SIMILE in the corpus, not a separate class.
 
 Located = opcode taxonomy/output classifier. NOT LOCATED = owner-authoritative inbound human Sentence Code grammar/schema that emits typed operations and joins capability validation/execution receipts. Next: establish whether that intended artefact is an extension of this protocol or a separate source/version, then trace producers/consumers. No runtime/governance change; Gate 0 pending.
+
+
+## 30 November — §169 Commitment_Singular versus current ledger
+
+Research note: `research/NEX_COMMITMENT_SUBOPCODE_VS_LEDGER_2026-11-30.md`; manual Supplement 92.
+
+Historical `COMMITMENT_SINGULAR` has two cases only: one “I will adhere” reply to a user imperative and one present-habitual “actions I take” description; archive calls evidence insufficient. Current commitments.py parses NEX-authored utterances, requires an explicit deadline for `kind=commitment`, otherwise records intention; checkable discharge is thought or NEX speech. User rows are not parsed as commitments, except a narrow release of an existing NEX commitment. No ToolCaller operation or execution is produced. B7-27 has no deadline; current parse would yield intention (source-derived, not replayed). Do not turn ledger or ACTION label into a command router. No runtime change; Gate 0 pending.
