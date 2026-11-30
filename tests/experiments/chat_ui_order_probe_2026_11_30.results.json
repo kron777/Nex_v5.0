@@ -1,0 +1,375 @@
+{
+  "probe": "NEX chat display and read-aloud ordering",
+  "evidence_level": "offline Node VM control-flow characterization with minimal DOM model",
+  "browser_verified": false,
+  "full_app_executed": false,
+  "node_version": "v24.22.3",
+  "source": {
+    "source_commit": "b0b1171dce7757daa20ce1f417de2530b789b6cc",
+    "app_sha256": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "template_sha256": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+  },
+  "executed_excerpts": [
+    {
+      "sha256": "6ea74c9324860ac2ef76c79e9b0664c1a48498dd3969cc621359de6f9fbe9f3e",
+      "start_line": 44,
+      "end_line": 53
+    },
+    {
+      "sha256": "ce9df43041803312fc84a973e6abbf3e2a591d023547dc19b536ce02c0320f5f",
+      "start_line": 557,
+      "end_line": 725
+    }
+  ],
+  "fixture_markup_sha256": "83944e37b1ad682a8e0cefd12bf2d9e83daf3f2562aab8e9700768ad4627d9a7",
+  "production_functions_reimplemented": false,
+  "cases": [
+    {
+      "name": "reverse_completion",
+      "passed": true,
+      "checkpoints": [
+        {
+          "stage": "both requests pending",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            }
+          ],
+          "latest": "",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "B completed, A pending",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "both complete; read aloud clicked",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 554",
+              "meta": "[Philosophical] [python_exec]"
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [
+            "RESULT: 555"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        }
+      ],
+      "mocked_requests": [
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "calculate 15 * 37"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "describe the nearby river"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/speech/say",
+          "method": "POST",
+          "body": {
+            "text": "RESULT: 555"
+          },
+          "at": 1000
+        }
+      ],
+      "transport": "mocked_fetch",
+      "network_monitoring": false
+    },
+    {
+      "name": "newest_placeholder_empty",
+      "passed": true,
+      "checkpoints": [
+        {
+          "stage": "both requests pending",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            }
+          ],
+          "latest": "",
+          "speech": [],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "A complete, B empty; read aloud clicked",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 554",
+              "meta": "[Philosophical] [python_exec]"
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "",
+              "meta": null
+            }
+          ],
+          "latest": "",
+          "speech": [],
+          "read_aloud_label": "No reply to read yet"
+        },
+        {
+          "stage": "both complete; read aloud clicked",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 554",
+              "meta": "[Philosophical] [python_exec]"
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [
+            "RESULT: 555"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        }
+      ],
+      "mocked_requests": [
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "calculate 15 * 37"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "describe the nearby river"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/speech/say",
+          "method": "POST",
+          "body": {
+            "text": "RESULT: 555"
+          },
+          "at": 1000
+        }
+      ],
+      "transport": "mocked_fetch",
+      "network_monitoring": false
+    },
+    {
+      "name": "sequential",
+      "passed": true,
+      "checkpoints": [
+        {
+          "stage": "A completed before B submission; read aloud clicked",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 554",
+              "meta": "[Philosophical] [python_exec]"
+            }
+          ],
+          "latest": "RESULT: 554",
+          "speech": [
+            "RESULT: 554"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        },
+        {
+          "stage": "both complete; read aloud clicked",
+          "transcript": [
+            {
+              "role": "user",
+              "text": "calculate 15 * 37",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 554",
+              "meta": "[Philosophical] [python_exec]"
+            },
+            {
+              "role": "user",
+              "text": "describe the nearby river",
+              "meta": null
+            },
+            {
+              "role": "nex",
+              "text": "RESULT: 555",
+              "meta": "[Philosophical]"
+            }
+          ],
+          "latest": "RESULT: 555",
+          "speech": [
+            "RESULT: 554",
+            "RESULT: 555"
+          ],
+          "read_aloud_label": "Read the latest reply aloud"
+        }
+      ],
+      "mocked_requests": [
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "calculate 15 * 37"
+          },
+          "at": 0
+        },
+        {
+          "url": "/api/speech/say",
+          "method": "POST",
+          "body": {
+            "text": "RESULT: 554"
+          },
+          "at": 500
+        },
+        {
+          "url": "/api/speech/status",
+          "method": "GET",
+          "body": null,
+          "at": 2000
+        },
+        {
+          "url": "/api/chat",
+          "method": "POST",
+          "body": {
+            "prompt": "describe the nearby river"
+          },
+          "at": 2000
+        },
+        {
+          "url": "/api/speech/say",
+          "method": "POST",
+          "body": {
+            "text": "RESULT: 555"
+          },
+          "at": 2500
+        }
+      ],
+      "transport": "mocked_fetch",
+      "network_monitoring": false
+    }
+  ],
+  "limits": [
+    "The DOM and timers are explicit fixture models, not a browser engine.",
+    "Only the pinned esc() helper and complete chat/read-aloud excerpt execute.",
+    "The HTML fixture uses the pinned chat pane and membrane markup only.",
+    "Controlled fetch response bodies are supplied; Flask, databases and tool execution are not run.",
+    "No live model, host, network, speech synthesis or acoustic output is exercised.",
+    "No expected concurrent-ordering or meaning-of-latest contract is selected."
+  ]
+}

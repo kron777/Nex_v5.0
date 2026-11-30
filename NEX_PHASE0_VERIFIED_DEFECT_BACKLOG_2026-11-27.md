@@ -1,7 +1,7 @@
 # NEX Phase 0 — Verified Defect and Evidence-Gap Backlog (Mainline)
 
 **Snapshot index:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
-**Date:** 29 November 2026  
+**Date:** 30 November 2026
 **Purpose:** Separate confirmed documentation/source discrepancies from unknown host/runtime evidence and incomplete audits. This backlog is not approval to change cognition or policy. The header SHA is the latest repository snapshot for navigation only; each finding retains its own source/test evidence date and must be revalidated before being called current.
 
 ## A. Confirmed documentation discrepancies
@@ -71,6 +71,12 @@ M0.5 currently has L3 synthetic fixtures and paired test evidence. No authorised
 ### E-07 — V2.1 / doctrine authority boundary
 
 Roadmap v3.0 M0.5 (technical causal trace) is distinct from V2.1 M0.5 (six doctrine questions). This backlog does not claim the six doctrine questions are answered, does not recreate a missing Frozen V2.1 source, and does not alter the frozen S-01–S-25 register.
+
+### E-08 — Tool-answer fidelity, concurrent history and attribution contract (OPEN / fixture evidence; contract unresolved)
+
+At production source `b0b1171d`, draft #509 test revision `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` composes a real successful `python_exec` result `555`, a later same-session matching reply, an accepted anti-repeat answer `554`, final storage, and a subsequent chat request receiving that stored statement as history. Different-session and nonmatching-reply controls preserve `555`; disabling memory only before the final request removes the history from its model prompt while retaining the incorrect stored row. Four local cases and the 16-test focused suite pass; workflow `46360586092` / job `141654611733` passed **3,091 tests, 7 skipped, 5 xfailed, 86 subtests** on synthetic merge `cbb21fa35cb76bbab7a2023ee53831fc07e4c159` against main `b0b1171d`. The earlier two-case head `a64ca25a` passed workflow `46359379696` with 3,089 passed, 7 skipped, 5 xfailed and 86 subtests, testing synthetic merge `98d425d123e05494af14b0306985be02c4197422` against main `b0b1171d`.
+
+The current retry metadata has no influencing-history row ID; inspected request traces have no cross-request history parent edge. The next history reader selects role/content without the original tool receipt. The badge's located historical purpose is tool-use attribution, not answer verification; transcript replay is not itself proof of a contract violation. Concurrent snapshot timing, persisted turn pairing and the intended answer-fidelity/history receipt contract remain UNKNOWN. No new verified-defect ID or production remedy is assigned. See INDEX §175 and `research/NEX_CONCURRENT_TOOL_REPLY_HISTORY_TRACE_2026-11-30.md`. No live-model adoption, host occurrence or Gate 0 advancement is claimed.
 
 ## D. Test / CI evidence
 

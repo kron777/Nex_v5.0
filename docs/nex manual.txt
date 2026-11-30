@@ -11,7 +11,7 @@ This is a portable operating reference for any AI or human assisting with NEX re
 
 Active repository: https://github.com/kron777/Nex_v5.0
 Current orientation/evidence index: INDEX.md
-Current CI/mirror checkpoint: Supplement 94 and INDEX.md §171 (30 November 2026, 06:59 SAST / 04:59 UTC); Supplement 95/§172 record later test additions and new-head CI; Supplement 96/§173 record the independently reproduced Fountain telemetry observer. Earlier pending-status notes retain their historical snapshot meaning.
+Current CI/mirror checkpoint: Supplement 98 and INDEX.md §175 record composed reply-fidelity/history evidence and current CI. Supplements 94–96/§§171–173 retain earlier CI and Fountain telemetry; Supplement 97/§174 preserves the separate communication-verification probe. Earlier pending notes retain their historical snapshot meaning.
 Treat INDEX.md as an evidence index and orientation document, not as the authority that creates requirements.
 
 Governance hierarchy:
@@ -4189,3 +4189,27 @@ Limits: the check is post-hoc and needs the plaintext in process; the trace is d
 **Method note.** Mutation survivors are information. The first sanitizer mutation was equivalent for strings, and investigating it produced the key-dependent numeric rule. The first ancestry assertion was satisfiable through the probe's own edge, and it was strengthened to check route-only ancestry.
 
 Observability experiment only. Nothing reads its verdicts. No production, prompt, schema, store, authority or approval change. No frozen-specification change. Phase 0 / Gate 0.
+
+
+# Supplement 98 — Follow the altered tool answer into the next chat request (30 November 2026)
+
+INDEX §175 and `research/NEX_CONCURRENT_TOOL_REPLY_HISTORY_TRACE_2026-11-30.md` extend the earlier retry/concurrency evidence through final storage and the next history reader. The production source remains main b0b1171d; the work is Phase 0 characterization.
+
+At #509 head a64ca25ac715471d285eb828f4b7dfa43d05b2b1, real python_exec returns 555. A pauses in its first model call; B commits a matching same-session reply; A's later anti-repeat read accepts a controlled 554 retry. A returns/stores 554 with tool_used=python_exec. Its request trace remains separate from B and names its own committed rows, but the retry has no B event-parent edge. Workflow 46359379696 / job 141650843726 passed 3,089 tests, 7 skipped, 5 xfailed and 86 subtests on synthetic merge 98d425d123e05494af14b0306985be02c4197422 against main b0b1171d.
+
+The follow-through head 2bd4ac3c9fdb956cc3f608cfc677caa338316c6b adds a same-session nonmatching control and a later C request. Matching B causes the replacement; different-session or nonmatching B preserves 555. With memory enabled, C's actual model payload receives the stored answer as transcript text, without A's original tool-result receipt. With memory disabled only before C, the wrong A row remains stored but no history block reaches C. C executes no tool and has a fixed output: transport is measured, real-model adoption is not.
+
+The four-case module and the 16-test focused suite pass. Independent review and three temporary mutations validate the history transport, memory gate and narrow missing retry-metadata field claims. New-head workflow 46360586092 / job 141654611733 passed 3,091 tests, 7 skipped, 5 xfailed and 86 subtests on synthetic merge cbb21fa35cb76bbab7a2023ee53831fc07e4c159 into main b0b1171d; sandbox, baseline and mind-map checks passed, with zero intentional deselections and existing warnings. Existing aggregate prompt/faculty tracing is present; the missing cross-request parent edges do not mean all tracing is absent. A selected `convo` label can describe an empty block, so use actual captured model messages and the memory-off control as evidence.
+
+Historical source describes tool_used/the badge as use attribution, not an answer-accuracy verdict. History is an authoritative transcript of what was said, not a correctness guarantee. Concurrent history timing, turn pairing and the intended receipt/fidelity contract remain unresolved under backlog E-08; no production fix is selected. This preserves the distinction between interpreting a sentence, executing a capability, delivering an answer and verifying that answer.
+
+The prior #506 observer/docs head 84c67fec14645f218aae832045aee5302c13b6e8 passed workflow 46358234775 / job 141647236478: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests, synthetic merge e343cfc9f343da091e1ba986ecb5e6ed2c619762 against documentation base a5648e35ba71a949259a50a898845f66ec834431. That supersedes the older pending note, but does not mean the suite invoked the Fountain observer's manual modes. Keep Fountain telemetry and active reply/history evidence separate.
+
+Development lesson: follow a value through candidate replacement, storage and its next consumer; check which receipt and identity survive each transition. Next source/test work targets actual browser placeholders, tool badges and read-aloud selection under controlled completion order. No live-host or model-effect claim, runtime change, frozen-specification change, Sentence Code substitute or Gate 0 advancement.
+
+
+Supplement 98 continuation — source-model display/read-aloud check
+
+The additive documentation continuation starts from #506 head 04940bca41b309cb765a75781e97f2e0e7bfc75c and preserves its restored files plus §174/Supplement 97. That prior head passed workflow 46359858414 / job 141652345647 with 3,079 passed, 7 skipped, 5 xfailed and 86 subtests, on synthetic merge aacf7d57ba19458e41f66163c0c9bd8970c2d750 into a5648e35. No deletion is part of this update.
+
+A retained standalone Node observer executes the pinned unchanged chat/read-aloud JavaScript in a minimal DOM/timer model. Three schedules pass: reverse completion keeps each answer/badge with its submission placeholder but read-aloud selects the last-positioned B; an empty newest B placeholder yields no speech request even when A is complete; sequential A then B selection works. These are source-model observations with mocked responses/transport, not native-browser, real-server, model or audio results. The source files are hash-pinned; checkout HEAD is not enforced. No network-monitoring result is claimed. The observer and recorded JSON live under tests/experiments; see research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md and INDEX §175. Python suite CI does not execute it. The actual browser replay and intended latest-reply semantics remain open.

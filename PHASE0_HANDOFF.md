@@ -5,7 +5,7 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
-**Current PR evidence:** `INDEX.md` §171 and manual Supplement 94 record the 30 November 2026, 06:59 SAST (UTC+02; 04:59 UTC) checkpoint for #506/#509/#510/#511, including successful CI and the actual synthetic merge commits tested. §172/Supplement 95 record subsequent #509/#510 test additions and new-head CI; §173/Supplement 96 record the independently reproduced Fountain telemetry observer. Older pending-status notes below remain historical; the current continuation is at the end of this file.
+**Current PR evidence:** INDEX §175 / manual Supplement 98 record composed #509 and subsequent history-consumer work plus completed prior #506 CI. §§171–173 preserve earlier receipts and Fountain telemetry; §174 / Supplement 97 preserve the separate communication-verification probe. Earlier notes remain historical; the current continuation is at the end.
 
 ## Read these together
 
@@ -1238,3 +1238,19 @@ Research note: `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.m
 - The existing trace can represent the full chain without modification. That representation is post-hoc and in-process only.
 
 This complements #510 (narrow grammar, retries). Next: a typed-result normalization probe. No runtime change. Gate 0 pending.
+
+
+## 30 November 2026 — composed tool fidelity and next-turn history / INDEX §175
+
+#509 first composed head `a64ca25ac715471d285eb828f4b7dfa43d05b2b1` passed workflow `46359379696` / job `141650843726`: **3,089 passed, 7 skipped, 5 xfailed, 86 subtests**, on synthetic merge `98d425d123e05494af14b0306985be02c4197422` against main `b0b1171d`. It proves the fixture's real result 555 → late matching same-session reply → accepted 554 retry → returned/stored 554, while request identities and own-row trace attribution remain distinct. This supersedes only the older statement that A's persisted row/concurrent traces were not tested.
+
+Follow-through head `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` extends the module to four controlled cases. The same-session nonmatching control preserves 555. A subsequent request C receives the stored answer through real history without the original tool receipt; disabling memory only before C suppresses that transport while retaining the stored wrong row. C executes no tool and returns a fixed answer, so model adoption is not measured. The module passes four cases; five focused modules pass 16. Independent review and three discriminating in-memory mutations completed. Workflow [46360586092](https://github.com/kron777/Nex_v5.0/actions/runs/46360586092), job `141654611733`, passed **3,091 tests, 7 skipped, 5 xfailed, 86 subtests**. The actual checkout was synthetic merge `cbb21fa35cb76bbab7a2023ee53831fc07e4c159` of `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map checks passed with zero intentional deselections and the existing doctrine/P13 warnings.
+
+#506 prior docs/observer head `84c67fec14645f218aae832045aee5302c13b6e8` passed workflow `46358234775` / job `141647236478`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, synthetic merge `e343cfc9f343da091e1ba986ecb5e6ed2c619762` against documentation base `a5648e35`. The full suite did not run the Fountain observer's manual modes. This documentation refresh itself has no new full-CI result yet.
+
+Current work owners: ChatGPT Work continues reply-fidelity/history and browser-consumer characterization; Claude retains the separate communication-verification/result-normalization line in §174/Supplement 97. Thraine's independently reproduced Fountain observer remains the separate observational evidence line. The new test-head CI and controlled browser-source observer are now complete at their stated evidence levels. Next: preserve these exact receipts and obtain a real isolated-browser replay before claiming native browser behavior. See research note, INDEX §175, Supplement 98 and backlog E-08. Do not choose a concurrent snapshot/receipt/answer-verification remedy from these tests alone. All PRs remain drafts; Gate 0 pending; host/runtime/model-effect evidence remains UNKNOWN.
+
+
+The docs continuation is integrated onto current #506 head 04940bca41b309cb765a75781e97f2e0e7bfc75c, retaining restored files and the existing §174/Supplement 97. Its completed workflow 46359858414 / job 141652345647 passed 3,079 tests, 7 skipped, 5 xfailed, 86 subtests; actual synthetic checkout aacf7d57ba19458e41f66163c0c9bd8970c2d750 against a5648e35.
+
+Browser-code follow-through is now retained as tests/experiments/chat_ui_order_probe_2026_11_30.cjs plus recorded JSON and research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md. Three schedules passed using verbatim pinned production excerpts in a minimal Node DOM/timer model: correct placeholder/badge association, last-positioned reply selection after reverse completion, and no read-aloud POST while the newest placeholder is empty. It does not execute a browser, Flask, tools, model or audio; transport is mocked, not network-monitored. Python CI does not collect it. Next stronger evidence is a real isolated-browser replay when an executable engine is available; the intended latest-reply contract remains unresolved.

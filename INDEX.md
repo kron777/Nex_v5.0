@@ -1,12 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
 **Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
-**Record extends through:** §174 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
-**Current CI checkpoint:** §171 records the earlier PR heads, base commits, tested synthetic merge commits and completed workflows; §172 records subsequent test additions and their new-head CI status. The reply-fidelity result at e942226a9977e9317e79ce2939d7a2e11165dd04 remains historical evidence in §147.
+**Record extends through:** §175 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current CI checkpoint:** §175 records completed CI for the first composed #509 test and prior #506 documentation heads, plus the later four-case history-consumer extension. §§171–174 retain earlier exact head/base/tested-merge receipts and the separate communication-verification probe. The result at e942226a remains historical evidence in §147.
 **Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
 
-**Current lookup:** §§155–163 cover the concurrency/reply-fidelity investigations; §170 covers WorldBridge; §171 reconciles the earlier CI status and identifies the exact plain-text mirror; §172 records the parallel test follow-up; §173 records independently reproduced Fountain attribution telemetry; §174 records the reply-accuracy probe (verified execution versus verified communication). See also manual Supplements 94–97 and the current checkpoint in `PHASE0_HANDOFF.md`.
+**Current lookup:** §§155–163 cover concurrency/reply fidelity; §170 covers WorldBridge; §§171–172 retain earlier CI checkpoints; §173 records Fountain telemetry; §174 records the separate reply-accuracy probe; §175 follows concurrent answer replacement through storage into the next model request. See manual Supplements 94–98, backlog E-08 and the current PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -293,7 +293,7 @@ When in doubt: the current source and approved governing documents win—not thi
 
 ---
 
-*Last amended: 28 November 2026 — records Sentience 5.5/NEX cognitive wire trace (§46), self-binding shared-Writer correction and open semantic edges (§47), and current RDO/Watcher progress; Gate 0 boundaries remain.*
+*Last amended: 30 November 2026 — current evidence extends through §175; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*
 
 
 
@@ -4289,3 +4289,46 @@ Independent reproduction passed the baseline #511 fixture (one test), all six is
 **Next:** a typed-result normalization probe ("555" / "555.0" / "5.55e2").
 
 No production code, prompt, schema, flag, threshold, authority, approval mechanism, store or frozen-specification change. No defect classification. Phase 0 / Gate 0 remains pending.
+
+
+## §175 — Concurrent tool-answer replacement reaches later conversation history (30 November 2026)
+
+See `research/NEX_CONCURRENT_TOOL_REPLY_HISTORY_TRACE_2026-11-30.md`, manual Supplement 98 and backlog E-08. Production source remains main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; all inspected PRs remain draft/unmerged.
+
+### Composed proof and next consumer
+
+The real route executes `print(15 * 37)` and obtains `555`. A's first controlled model reply is `RESULT: 555`. While A is paused in generation, B completes and commits a matching same-session reply. A's later anti-repeat reader sees that row and accepts the controlled `RESULT: 554` retry. The returned and stored A answer changes while `tool_used` still records the successful `python_exec` operation. Request traces remain distinct and correctly identify their own inputs, outputs and committed message IDs; A's retry lacks a B event-parent edge.
+
+The first two-case composed module was published in #509 at `a64ca25ac715471d285eb828f4b7dfa43d05b2b1`. Workflow [46359379696](https://github.com/kron777/Nex_v5.0/actions/runs/46359379696), job `141650843726`, passed **3,089 tests, 7 skipped, 5 xfailed, 86 subtests**. Its actual checkout was synthetic merge `98d425d123e05494af14b0306985be02c4197422` against main `b0b1171d`. This strengthens the older §172 result by asserting A's stored row and both request traces.
+
+The follow-through at `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` extends the same retained module to four cases and a later request C:
+
+| Controlled condition | A stored answer | C's actual model request |
+|---|---|---|
+| Same-session matching B | `RESULT: 554` | Includes B's `555` and A's `554` as transcript history |
+| Different-session matching B | `RESULT: 555` | Includes A's answer; excludes B's question |
+| Same-session nonmatching B | `RESULT: 555` | Includes the unrelated B exchange and A's answer |
+| Disable memory only before C | `RESULT: 554` remains stored | No conversation-history block |
+
+C executes no tool. Its captured system/user messages lack A's original `Tool used: python_exec\nResult: 555` receipt block. Its aggregate prompt hash/length match the actual model request, but no A/B event is a parent in C's trace. A `convo` faculty label alone is insufficient evidence of transported history because the selector can name an empty block. C's output is deliberately fixed; no claim of model adoption or another wrong answer follows.
+
+All four cases pass locally; the four concurrency modules plus the existing chat-memory tests pass **16/16**. Independent review passed. Three temporary mutations discriminate C-history suppression (3 fail/1 pass), adding B's real committed row ID to retry metadata (2 fail/2 pass), and forcing memory on only for C (1 fail/3 pass). The previously surviving metadata mutation is now detected by the exact retry metadata-shape assertion. These checks characterize current omissions rather than forbidding future attribution. Workflow [46360586092](https://github.com/kron777/Nex_v5.0/actions/runs/46360586092), job `141654611733`, passed **3,091 tests, 7 skipped, 5 xfailed, 86 subtests**. The actual checkout was synthetic merge `cbb21fa35cb76bbab7a2023ee53831fc07e4c159` of `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map checks passed with zero intentional deselections and the existing doctrine/P13 warnings.
+
+### Intent, evidence limits and documentation CI
+
+The origin commits `e464978de49f49ca6f995ac10710932e46d1a3b2` (chat memory/anti-repeat) and `a91372f476c2ea3114709486d74e19a8d36fa82f` (tools/badge) were read alongside current source. They support sequential current-turn exclusion and tool-use attribution, but do not establish concurrent snapshot timing or final-answer verification. History's authoritative-record wording describes what was said. The intended concurrency/fidelity/receipt contract remains unresolved; no cutoff, lock, verifier, schema, badge change or new trace field is chosen.
+
+#506 head `84c67fec14645f218aae832045aee5302c13b6e8` now has successful workflow [46358234775](https://github.com/kron777/Nex_v5.0/actions/runs/46358234775), job `141647236478`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. Checkout was synthetic merge `e343cfc9f343da091e1ba986ecb5e6ed2c619762` against documentation base `a5648e35ba71a949259a50a898845f66ec834431`. This supersedes §173's then-pending refresh CI, but the full suite did not invoke the Fountain observer's manual modes. The newly edited documentation has no full-CI receipt yet.
+
+#506 head `04940bca41b309cb765a75781e97f2e0e7bfc75c` separately passed workflow [46359858414](https://github.com/kron777/Nex_v5.0/actions/runs/46359858414), job `141652345647`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. Actual checkout: synthetic merge `aacf7d57ba19458e41f66163c0c9bd8970c2d750` against documentation base `a5648e35ba71a949259a50a898845f66ec834431`. This additive continuation is based on that head, preserving its restored files and the separate §174/Supplement 97 communication-verification work. No files are deleted. Its manually invoked probe/mutation modes remain distinct from full-suite CI.
+
+Completed jobs passed the sandbox and baseline, with zero intentional deselections; the mind-map check passed while retaining missing-doctrine/P13 warnings. Fountain observational telemetry remains distinct from the reply/history investigation. The source-model browser-consumer follow-through is recorded below; native-browser replay remains open. No production, host, frozen specification, roadmap or Gate 0 change; canonical Sentence Code remains a separate locator task.
+
+
+### Browser-code consumer follow-through: controlled source harness
+
+`research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md` and the retained `tests/experiments/chat_ui_order_probe_2026_11_30.cjs` characterize the next consumer using unchanged source excerpts, controlled response promises and an explicit Node DOM/timer model. All three schedules pass, including independent reproduction. This is **source control-flow evidence, not browser/full-app verification**; all fetch transport is mocked and no operating-system network monitoring is claimed. Source-file hashes are enforced, not checkout HEAD.
+
+A and B retain their own submission placeholders and supplied tool badges when B completes first. After A completes later, `latestNexText()` still selects B's later-positioned reply, and the mocked speech POST carries B. If B's later placeholder is empty, the function returns empty and read-aloud makes no speech POST despite A being complete. A sequential control reads A and then B. The response text/badges are supplied fixtures, so this does not independently reproduce the server calculation or imply audio output.
+
+The observer SHA-256 is `debacb588c0792ada32652b217a2625f91465b9a0f79684cd162bb8814c34578`; its recorded JSON hash is `b6b86ad335985fce64f462ee993f738d5a0a5c19c328589866d1235a0b9555c5`. It is not Python-CI-collected. A real isolated-browser replay and the intended meaning of latest reply remain open; no product policy or runtime change is selected.
