@@ -11,7 +11,7 @@ This is a portable operating reference for any AI or human assisting with NEX re
 
 Active repository: https://github.com/kron777/Nex_v5.0
 Current orientation/evidence index: INDEX.md
-Current evidence/mirror checkpoint: Supplement 105/INDEX §182 follows actual recent-message GET bodies into unchanged polling source; Supplement 104/INDEX §181 follows assistant-write failure into next-turn history; Supplement 103/INDEX §180 separates operation ownership from equal numeric values; Supplement 102/INDEX §179 records the bounded typed numeric experiment and independently qualified v2 runner results; Supplement 101/§178 preserves C's corrections. Supplements 99–100/§§176–177 retain completion-order, source-observer and original assessment evidence. Earlier notes retain their historical source and CI scope.
+Current evidence/mirror checkpoint: Supplement 107/INDEX §184 completes the actual Flask/canonical-storage two-poll late-arrival fixture; Supplement 108/§185 qualifies the additive v3 mutation runner without changing C v1/v2. Supplement 106/§183 preserves the concurrent extracted-source model and its execution limit. Supplements 102–105/§§179–182 retain numeric, operation-binding, storage/history and single-poll evidence. Historical entries retain their exact source and CI scope.
 Treat INDEX.md as an evidence index and orientation document, not as the authority that creates requirements.
 
 Governance hierarchy:
@@ -4339,3 +4339,27 @@ Predecessor 39cccfd CI passed 3,079 tests, 7 skipped, 5 xfailed and 86 subtests 
 # Supplement 106 — Late equal timestamps: model versus actual application (30 November 2026)
 
 research/NEX_CHAT_LATE_ARRIVAL_EXTRACTED_SOURCE_MODEL_2026-11-30.md; INDEX §183. Three extracted-source cases confirm the strict timestamp behavior under real temporary SQLite with explicit adapters. A late equal row is stored but omitted from the second modeled payload; T+1 appends, and an equal row present in the initial batch appends. Do not conflate this with the actual NEX Flask/canonical Writer/Reader experiment, which remains pending because a fresh checkout and Flask were unavailable. Keep source hashes and three controls; preserve the full runtime and native-browser boundaries. No new authority or remedy.
+
+
+# Supplement 107 — A committed late row versus the actual next GET (30 November 2026)
+
+See INDEX §184 and research/NEX_CHAT_CURSOR_LATE_ARRIVAL_2026-11-30.md. The actual application fixture now completes the task that Supplement 106 correctly left open. It preserves the concurrent extracted-source model and executes the real Flask GET with canonical temporary Readers/Writers, while unchanged polling excerpts run in one persistent Node context per case.
+
+Three controls/six GETs pass, with no chat POST/model/tool execution. After an ordinary row advances the first cursor to T, a late committed internal row at T remains in the database but is absent from the next GET and append. The paired T+1 row is returned/appended. An equal-T internal row present before the first poll is returned/appended then, with no second append. GET counts are 1/0, 1/1 and 2/0; cumulative append counts are 0/0, 0/1 and 1/1. Do not label cumulative values as per-poll additions.
+
+The source-generated URL drives each actual GET. The first completed-callback checkpoint precedes the late write, real Writer return and separate Reader confirmation. Exact body hashes, row-ID sets, cursor state and out-of-catch assertions prevent simulated-cursor or silent-error false passes. Root/independent JSON is byte-identical; hashes and full receipts are retained in §184. Native browser/full-app/live producer frequency/network isolation remain unverified. No permanent-loss or all-tie-order claim follows.
+
+Producer review locates focus_loop and daily_life internal sessions with integer-second timestamps before Writer delegation. Ordinary rows share the query window; other messages readers use separate queries. The next test is a distinct newest-50 boundary: one internal T+1 row and 49 versus 50 newer ordinary rows, with actual GET/source consumption and no tied ordering. A precise LIMIT-51 falsifier can diagnose the cap without choosing it as a repair. No delivery guarantee or production defect policy is invented. Gate 0 remains pending.
+
+
+# Supplement 108 — Study the instrument as well as the wire (30 November 2026)
+
+See INDEX §185 and research/NEX_REPLY_COMMUNICATION_V3_RUNNER_2026-11-30.md. Preserving original experiments means keeping their identities reproducible; it does not prohibit an additive, separately versioned instrument. C's v1/v2 files and original 15-entry inventory remain unchanged. The typed-numeric experiment already exists, so the new work closes runner classification gaps instead of repeating that study.
+
+V3 uses actual pytest exception objects and phase reports. Its complete baseline is 20 passes. The original matrix is 13 clean assertion kills, one mixed assertion/TypeError and one TypeError-only error; exit 1 is correct. The 43 assertion failures and two TypeErrors support 14 mutations/19 tests, while a raw assertion-present flag is not a valid-run or clean-kill verdict. Empty, skipped, partly skipped, xfailed and malformed baselines are refused; mutant inventory and all phases are checked.
+
+Root and independent reproduction pass 15 synthetic process controls, five direct report-fault controls and four real command-line preflight controls. The qualification exits 0; the unchanged matrix separately exits 1. Runtime restoration and original source hashes remain exact. Output destinations are checked before execution so a later report write cannot dirty/overwrite the runtime or an existing artifact after integrity was declared. The same discovered boundary was corrected in the new cursor observer; earlier artifacts remain preserved.
+
+When to study again: when a result depends on a label standing for an event (JUnit failure versus actual exception), a handoff loses identity/order (stored row versus query window/cursor/display), or concurrent work changes the source checkpoint. Inspect that assumption, add a discriminating control, then record the precise resulting evidence level. Do not make the desired verdict the test oracle. Refresh remote ownership and preserve parallel work; agreement between an extracted model and an actual route is useful but does not erase their different execution boundaries.
+
+Publication parent 9b284490 passed CI 46387437273 / job 141741204740 on actual merge 0850e9ff1eeae041de318d96c9168534746db3a3 into a5648e35: 3,079 passed, 7 skipped, 5 xfailed and 86 subtests, 172.00 seconds, zero intentional deselections; sandbox/baseline/mind-map passed with existing doctrine/P13 warnings. The additive continuation requires its own CI receipt. Standalone research CLI results remain separate from that suite. No production verifier, response policy, runtime/frozen-specification change or Gate 0 advancement.

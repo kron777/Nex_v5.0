@@ -690,3 +690,14 @@ See research/NEX_CHAT_RECENT_SOURCE_CONSUMER_2026-11-30.md and manual Supplement
 ### Late-arrival cursor model (30 Nov 2026; INDEX §183)
 
 research/NEX_CHAT_LATE_ARRIVAL_EXTRACTED_SOURCE_MODEL_2026-11-30.md: extracted handler SQL and unchanged frontend excerpts reproduced the late-equal versus T+1 and preexisting equal-timestamp controls with temporary SQLite and adapters. This is additional source-model evidence, not a verified production defect or actual Flask/canonical-storage reproduction. Do not promote the backlog classification; full two-poll experiment remains pending, producer/alternate readers unresolved. No cursor or recovery policy selected.
+
+
+### Actual two-poll late-arrival characterization (30 Nov 2026; INDEX §184)
+
+The actual Flask/canonical-storage task left open by §183 is now executed. Three controls/six GETs show a late internal row at the first poll's timestamp T remaining stored but absent from poll 2, while T+1 is returned/appended and an equal-T row present before poll 1 appends then. Same-batch cumulative appends 1/1 mean one initial append and no new second append. Real Writer return/Reader confirmation, actual source-generated URLs, raw body hashes and one persistent VM are checked; independent/root JSON matches exactly. See research/NEX_CHAT_CURSOR_LATE_ARRIVAL_2026-11-30.md and Supplement 107.
+
+This closes that bounded characterization, not the intended delivery-completeness contract. No permanent-loss, all-tie-order, native-browser or live-frequency claim. The extracted-source model and earlier artifacts are unchanged. The next separate evidence question is the newest-50 global window, with 49 versus 50 newer ordinary rows and distinct timestamps; still unexecuted here. No new production defect number or remedy is assigned; Gate 0 remains pending.
+
+### V3 research-runner qualifications (30 Nov 2026; INDEX §185)
+
+A separate runner now rejects skipped/incomplete baselines and classifies actual exception objects/phases while preserving original C v1/v2 and the 15-entry inventory. The original baseline passes 20 tests; the matrix gives 13 clean kills / 1 mixed / 1 error, exit 1; 43 AssertionErrors and 2 TypeErrors, 14 mutations with assertions across 19 tests. The separate qualification exits 0 for 15 process, five report and four CLI controls, independently reproduced. Output integrity now includes pre-execution destination refusal. See research/NEX_REPLY_COMMUNICATION_V3_RUNNER_2026-11-30.md and Supplement 108. This is an instrument correction, not a production answer-verification contract or runtime change.

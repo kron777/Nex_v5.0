@@ -5,7 +5,7 @@
 **Evidence snapshot:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`  
 **Gate 0:** **PENDING — founder review required**
 
-**Current PR evidence:** INDEX §182 / manual Supplement 105 record the three-control recent-message GET/source-consumer experiment and the exact completed predecessor CI; INDEX §181 / manual Supplement 104 record correct reply delivery with injected assistant-write failure and next-turn history; INDEX §180 / manual Supplement 103 record the completed equal-value operation-binding control; INDEX §179 / manual Supplement 102 record the independently reproduced typed numeric experiment and v2 runner qualifications; §178 / Supplement 101 preserve C's corrections. §§175–177 retain the composed/history, completion-order, source-observer and original assessment evidence. Earlier entries retain their exact historical refs; the current continuation is at the end.
+**Current PR evidence:** INDEX §184/manual Supplement 107 complete the actual Flask/canonical-storage two-poll late-arrival task; §185/Supplement 108 qualify the additive v3 runner, preserving C v1/v2 and its 15-entry inventory. §183/Supplement 106 retain the concurrent extracted-source model with its narrower execution boundary. §§179–182 retain numeric, ownership, storage/history and single-poll studies. Latest source/CI identities and next work are in the final continuation below.
 
 ## Read these together
 
@@ -1335,3 +1335,14 @@ No cursor, replay, response-status, recovery or production policy is selected. P
 ## 30 November 2026 — extracted-source two-poll model / INDEX §183
 
 research/NEX_CHAT_LATE_ARRIVAL_EXTRACTED_SOURCE_MODEL_2026-11-30.md. Partial continuation: three model cases passed twice, with strict equal-timestamp late omission, T+1 positive append, and equal-already-in-batch positive append. Canonical Writer/Reader and actual Flask GET unavailable; actual queued two-poll reproduction remains open and should reuse these three controls, with real source-generated request URLs. Inspect producer and alternate readers in the clean checkout. LIMIT-50 remains a separate task. No production change, Gate 0 pending.
+
+
+## 30 November 2026 — actual two-poll completion and additive v3 runner / INDEX §§184–185
+
+The concurrent publication `9b284490` is preserved, including all extracted-source model files. Its environment could not run Flask/canonical storage and explicitly left the actual route task open. That task is now completed in research/NEX_CHAT_CURSOR_LATE_ARRIVAL_2026-11-30.md: three controls/six actual GETs, one persistent source context per case, real Writer/Reader sequencing, source-generated second URL and actual response-body consumption. A late internal row at T is stored but absent from poll 2; a late T+1 row is returned/appended; an equal-T row already in poll 1 appends once. Cumulative append counts are 0/0, 0/1 and 1/1; no all-tie-order or permanent-loss claim. Root/independent full receipts are byte-identical. Native-browser/full-app/live-frequency evidence remains open.
+
+research/NEX_REPLY_COMMUNICATION_V3_RUNNER_2026-11-30.md implements the accepted runner qualifications additively. The original baseline passes 20 tests. Its immutable 15-entry matrix gives 13 KILLED / 1 MIXED / 1 ERROR and expected exit 1; 43 AssertionErrors / 2 TypeErrors, 14 assertion-supported mutations and 19 tests with assertions. The independent qualification run passes 15 process controls, five report controls and four CLI controls, and exits 0. Keep these two exit meanings distinct. Source/inventory preservation and runtime restoration are verified; unsafe report destinations are refused before execution.
+
+Parent `9b284490` CI 46387437273 / job 141741204740 passed 3,079 tests, with 7 skipped, 5 xfailed and 86 subtests in 172.00 seconds; zero intentional deselections. Actual tested merge: `0850e9ff1eeae041de318d96c9168534746db3a3` into documentation base `a5648e35`. Sandbox/baseline/mind-map checks passed, with 30/0/12/2 map counts and retained warnings. This is the parent's CI; standalone new experiments have their independent/local receipts and the new publication needs its own CI.
+
+Next uncompleted task: the newest-50 boundary with distinct timestamps. Use one internal row at T+1 and 49 versus 50 newer ordinary rows, two callbacks, actual database/GET/source consumer, and a narrowly targeted LIMIT-51 falsifier. Do not duplicate the completed two-poll or typed-numeric probes. Refresh latest PR head and active ownership before work, preserve other continuations and use expected-head fast-forward publication. Keep delivery-contract/repair decisions separate. NEX remains incomplete; Phase 0 / Gate 0 and all frozen/browser boundaries are unchanged.
