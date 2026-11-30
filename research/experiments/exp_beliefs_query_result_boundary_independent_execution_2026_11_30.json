@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-beliefs-query-review505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/run",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/exp_beliefs_query_result_boundary_2026_11_30.independent.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "returncode": 0,
+  "stdout": "{\"cases\": 4, \"faults\": 1, \"model_requests\": 4, \"output\": \"/workspace/scratch/2c1bbb32384d/beliefs-query-independent/exp_beliefs_query_result_boundary_2026_11_30.independent.results.json\", \"semantic_sha256\": \"3a28f876d1c890fb557f41becd9bc8416010bd172ab00a7b43b64899e904d018\"}\n",
+  "stderr": "",
+  "outside_log_paths_checked": 14,
+  "outside_log_snapshot_unchanged": true
+}

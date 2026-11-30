@@ -1,0 +1,78 @@
+{
+  "instrument_hashes": {
+    "/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py": "f93891ff39d23e0e9160346237b7172dd915021cb0dcd46ff3824a65aaecccd2",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+  },
+  "cases": [
+    {
+      "case": "inside_runtime",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-beliefs-query-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/workdir-inside_runtime",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-beliefs-query-review505/must-not-create-review-output.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/missing-helper.py"
+      ],
+      "returncode": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_inside_runtime\"}\n",
+      "stderr": "",
+      "no_workdir_created": true,
+      "missing_helper_not_accessed": true,
+      "runtime_and_known_external_paths_unchanged": true,
+      "sentinel_and_dangling_symlink_preserved": true
+    },
+    {
+      "case": "existing_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-beliefs-query-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/workdir-existing_output",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/existing.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/missing-helper.py"
+      ],
+      "returncode": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "no_workdir_created": true,
+      "missing_helper_not_accessed": true,
+      "runtime_and_known_external_paths_unchanged": true,
+      "sentinel_and_dangling_symlink_preserved": true
+    },
+    {
+      "case": "dangling_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-beliefs-query-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/workdir-dangling_symlink",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/dangling.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-independent/output-guards/missing-helper.py"
+      ],
+      "returncode": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "no_workdir_created": true,
+      "missing_helper_not_accessed": true,
+      "runtime_and_known_external_paths_unchanged": true,
+      "sentinel_and_dangling_symlink_preserved": true
+    }
+  ],
+  "runtime_entry_count": 1101,
+  "external_paths_count": 14,
+  "sentinel_sha256": "ad5fe2d1d3a9c16aca67d90d1ac709615163be42802d06b27cb54f4c3cc39b3b",
+  "all_controls_passed": true
+}

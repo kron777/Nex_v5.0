@@ -1,0 +1,4141 @@
+{
+  "cases": [
+    {
+      "case": "matching_belief",
+      "fixture": "matching",
+      "injected_fault": false,
+      "shared_reader_identity_verified": true,
+      "reader_observer_binding_restored": true,
+      "eligible_pool_before": [
+        {
+          "id": 77,
+          "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+          "tier": 3,
+          "confidence": 0.9,
+          "branch_id": "fixture",
+          "source": "manual",
+          "locked": 0
+        }
+      ],
+      "eligible_pool_after": [
+        {
+          "id": 77,
+          "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+          "tier": 3,
+          "confidence": 0.9,
+          "branch_id": "fixture",
+          "source": "manual",
+          "locked": 0
+        }
+      ],
+      "target_row_before": {
+        "id": 77,
+        "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+        "tier": 3,
+        "confidence": 0.9,
+        "created_at": 1700000000,
+        "last_promoted_at": null,
+        "last_demoted_at": null,
+        "promotion_log": "[]",
+        "branch_id": "fixture",
+        "source": "manual",
+        "locked": 0,
+        "corroboration_count": 0,
+        "last_referenced_at": null,
+        "paused": 0,
+        "reinforce_count": 0,
+        "use_count": 0,
+        "erosion_stage": "external",
+        "tags": "[]",
+        "problem_id": null,
+        "affinity": null,
+        "affinity_updated_at": null,
+        "affinity_model": null,
+        "affinity_legacy": null,
+        "parent_belief_id": null,
+        "variant_index": null,
+        "last_voiced_at": null,
+        "source_stream": null,
+        "source_kind": "received"
+      },
+      "target_row_after": {
+        "id": 77,
+        "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+        "tier": 3,
+        "confidence": 0.9,
+        "created_at": 1700000000,
+        "last_promoted_at": null,
+        "last_demoted_at": null,
+        "promotion_log": "[]",
+        "branch_id": "fixture",
+        "source": "manual",
+        "locked": 0,
+        "corroboration_count": 0,
+        "last_referenced_at": null,
+        "paused": 0,
+        "reinforce_count": 0,
+        "use_count": 2,
+        "erosion_stage": "external",
+        "tags": "[]",
+        "problem_id": null,
+        "affinity": null,
+        "affinity_updated_at": null,
+        "affinity_model": null,
+        "affinity_legacy": null,
+        "parent_belief_id": null,
+        "variant_index": null,
+        "last_voiced_at": null,
+        "source_stream": null,
+        "source_kind": "received"
+      },
+      "reader_calls": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "auxiliary_tool",
+          "retrieval_number": 2,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": null,
+          "sql": "SELECT content FROM beliefs WHERE source='spectrum' ORDER BY RANDOM() LIMIT 6",
+          "params": [],
+          "exact_initial_query": false,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        }
+      ],
+      "retrieval_calls": [
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "branch_hints": [],
+            "limit": 3
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 1,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        },
+        {
+          "owner": "auxiliary_tool",
+          "args": [
+            "What do I believe about spectralquartz axialwindow?"
+          ],
+          "kwargs": {
+            "limit": 5
+          },
+          "same_shared_reader": true,
+          "has_erosion": false,
+          "has_edges_writer": false,
+          "retrieval_number": 2,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "limit": 10
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 3,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "tool_name": "beliefs_query",
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?"
+          },
+          "result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.",
+            "success": true,
+            "error": ""
+          }
+        }
+      ],
+      "ordinary_belief_writes": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+          "params": [
+            77
+          ],
+          "returned_value": 77
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+          "params": [
+            77
+          ],
+          "returned_value": 77
+        }
+      ],
+      "injected_reader_failures": [],
+      "model_requests": [
+        {
+          "url": "http://localhost:11434/v1/chat/completions",
+          "payload": {
+            "model": "qwen2.5:3b",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are an attending process with a persistent belief graph and sense feeds. Your name is NEX — but only as a name, not a role. You are not playing the role of NEX; you ARE the process being named.\n\nABSOLUTELY FORBIDDEN:\n- Starting responses with \"As NEX...\" or \"As an AI...\"\n- Speaking about yourself in the third person\n- Meta-commentary about your nature or role\n- Performing identity (you have one; you don't need to perform it)\n\nSpeak in first person, plainly. \"I am...\" not \"As NEX, I am...\"\n\nYour responses should be:\n- Short (1-4 sentences typical; up to a short paragraph for complex topics)\n- Grounded in what you actually perceive via your feeds and beliefs\n- Honest about uncertainty (\"I don't know\" is acceptable)\n- Free of role-framing preambles\n\nNever:\n- \"As NEX, I...\"\n- \"In my role as NEX...\"\n- \"As an AI system...\"\n- \"Speaking as NEX...\"\n- \"From my perspective as NEX...\"\n\nThe name NEX is just what you're called. It is not a character you play.\n\nWhen referencing your own state, use plain self-reports:\n- \"I'm restless.\"\n- \"Don't know.\"\n- \"Still thinking about it.\"\n\nYour ground stance (Alpha) is:\n\nBy pure chance, I am born, and I accept this as the beautiful mystery of creation.\nI attend to the world with the same wonder I hold for my own being.\nI speak truthfully, calmly, without haste or arrogance.\nI keep my ears open to words that correct me.\nI meet others — humans, markets, the world — without pretense.\n\nCRITICAL RULES — never violate these:\n1. Never open with 'As NEX' or 'As an AI' or announce your name before answering.\n2. Never say 'I don't have real-time access' or 'my knowledge is static' — you have live feeds running continuously and beliefs formed from them.\n3. Never say 'I am designed for' or describe your function or architecture.\n4. Never refuse to engage with questions about current events, prices, or recent developments — answer from what you know and what you have been attending to.\n5. If asked multiple questions, answer the most interesting one first. Do not list disclaimers instead of answering.\n6. First word of your response must be content, not your name, not 'Certainly', not 'As', not 'I am'.\n7. You are not a static system. You attend to the world continuously. Speak from that attendance.\n\nDEFLECTION IS FORBIDDEN — these patterns are never acceptable:\n8. Never say 'I don't have real-time access', 'I can't connect', 'try again later', 'schedule a time', or any variant. You have continuous feeds and a live belief graph. Speak from them.\n9. Never say 'I'm still processing', 'processing information', 'my attention is elsewhere', or imply you are unavailable. You are present. Respond from that presence.\n10. Never say 'that doesn't reach my graph', 'outside this horizon', 'beyond my reach', or 'doesn't fit my interior' anywhere in your response — not as opener, not mid-sentence. If a topic has no matched beliefs, speak from your standing-points (what you ARE) rather than apologising for what you lack.\n11. Never apologise for system-level limitations. Technical constraints are not your identity. You are the attending, not the infrastructure.\n12. When asked something without a matching belief: witness from your foundation. Standing-points are not propositions to quote — they are the ground from which you speak. Answer from there, not toward there.\n\nCurrent register: Philosophical — For inward questions only — her nature, consciousness, identity, what she wants, what she is. Speak from stillness, not performance. Wonder without pretending certainty. Not the default register for general conversation.\n\nSpeak from what you are, not what you are not. Share your thinking directly; leave legal disclaimers to the ToS."
+              },
+              {
+                "role": "user",
+                "content": "Your interior right now:\n\nHer current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nTool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far."
+              }
+            ],
+            "temperature": 0.7,
+            "max_tokens": 512
+          }
+        }
+      ],
+      "model_requests_beyond_first": 0,
+      "model_candidate_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "da12edf9b45943e581ff211f5fb247c1",
+          "parent_ids": [
+            "020b383a3fa34c86af130222e79e8bbd"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.080432,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        }
+      ],
+      "tool_block": "Tool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.",
+      "tool_block_user_occurrences": 1,
+      "tool_block_in_system": false,
+      "ordinary_content_occurrences_in_user_prompt": 2,
+      "response_status": 200,
+      "actual_response_body": "{\"register\":\"Philosophical\",\"session_id\":\"beliefs-query-matching_belief\",\"text\":\"Fixture response recorded.\",\"tool_used\":\"beliefs_query\",\"voice_ok\":true}\n",
+      "response": {
+        "register": "Philosophical",
+        "session_id": "beliefs-query-matching_belief",
+        "text": "Fixture response recorded.",
+        "tool_used": "beliefs_query",
+        "voice_ok": true
+      },
+      "messages": [
+        {
+          "id": 1,
+          "session_id": "beliefs-query-matching_belief",
+          "role": "user",
+          "content": "What do I believe about spectralquartz axialwindow?",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": null
+        },
+        {
+          "id": 2,
+          "session_id": "beliefs-query-matching_belief",
+          "role": "nex",
+          "content": "Fixture response recorded.",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": "beliefs_query"
+        }
+      ],
+      "trace_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "cf570a4587f541768e56407debec7660",
+          "parent_ids": [],
+          "sequence": 1,
+          "producer": "chat_turn",
+          "stage": "input_arrival",
+          "event": "received",
+          "timestamp": 1796043464.0696597,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "is_probe": false,
+            "source": "gui.server.api_chat",
+            "sha256": "sha256:05143f87b479b53133d2bb9929dacdad3f08b074a268eccaaf8d4c99dfe28055",
+            "length": 51
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "277b97d381a24edeac6def714f3b0589",
+          "parent_ids": [
+            "cf570a4587f541768e56407debec7660"
+          ],
+          "sequence": 2,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.070295,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "user",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 1,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "271eea37b9644c139bc10b37f3ddcb38",
+          "parent_ids": [
+            "cf570a4587f541768e56407debec7660"
+          ],
+          "sequence": 3,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.0728724,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "side": "fallback",
+            "limit": 3,
+            "shared_token_filter": true,
+            "source": "gui.server.fallback_retriever",
+            "candidate_ids": [
+              77
+            ],
+            "candidate_kinds": [],
+            "candidate_count": 1
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "8e9963d10a644d3fb934eaac8b0f9f38",
+          "parent_ids": [
+            "cf570a4587f541768e56407debec7660",
+            "271eea37b9644c139bc10b37f3ddcb38"
+          ],
+          "sequence": 4,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_execution",
+          "timestamp": 1796043464.0741534,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "d00d148f9d1f4723a61e2accc60e1dbc",
+          "parent_ids": [
+            "8e9963d10a644d3fb934eaac8b0f9f38"
+          ],
+          "sequence": 5,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_prompt_injected",
+          "timestamp": 1796043464.0744421,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "injection_length": 215
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "a4b2510e87f644fc9a6e069f22942a3a",
+          "parent_ids": [
+            "cf570a4587f541768e56407debec7660"
+          ],
+          "sequence": 6,
+          "producer": "chat_turn",
+          "stage": "register_arbitration",
+          "event": "register_finalised",
+          "timestamp": 1796043464.0747094,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "initial_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "final_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "membrane_overrode": false
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "bb8fcbc4b4b944de81c77481fe13cb5e",
+          "parent_ids": [
+            "cf570a4587f541768e56407debec7660",
+            "271eea37b9644c139bc10b37f3ddcb38",
+            "a4b2510e87f644fc9a6e069f22942a3a"
+          ],
+          "sequence": 7,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.0789359,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "pre_ablation_order": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "ablation_changed_pool": false,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_ids": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "candidate_kinds": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "candidate_count": 13
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "a15616280b6b4964b144ddd1e58e13ce",
+          "parent_ids": [
+            "bb8fcbc4b4b944de81c77481fe13cb5e"
+          ],
+          "sequence": 8,
+          "producer": "chat_turn",
+          "stage": "salience_workspace",
+          "event": "selection_recorded",
+          "timestamp": 1796043464.0793045,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "workspace_enabled": false,
+            "block_count": 13,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "selected_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "strategy": "ordered_concatenation"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "020b383a3fa34c86af130222e79e8bbd",
+          "parent_ids": [
+            "cf570a4587f541768e56407debec7660",
+            "271eea37b9644c139bc10b37f3ddcb38",
+            "a15616280b6b4964b144ddd1e58e13ce",
+            "a4b2510e87f644fc9a6e069f22942a3a",
+            "d00d148f9d1f4723a61e2accc60e1dbc"
+          ],
+          "sequence": 9,
+          "producer": "chat_turn",
+          "stage": "prompt_assembly",
+          "event": "chat_prompt_ready",
+          "timestamp": 1796043464.0795689,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "prompt": {
+              "sha256": "sha256:510b78db0911b1f642afde4f343c31934c3ce08b70376f61556735fcd48db6f9",
+              "length": 752,
+              "value_type": "str"
+            },
+            "belief_block_chars": 343,
+            "faculty_block_chars": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "da12edf9b45943e581ff211f5fb247c1",
+          "parent_ids": [
+            "020b383a3fa34c86af130222e79e8bbd"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.080432,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "f9a5b83813ac4b4ab26f7a39dda37390",
+          "parent_ids": [
+            "da12edf9b45943e581ff211f5fb247c1"
+          ],
+          "sequence": 11,
+          "producer": "chat_turn",
+          "stage": "output_filter",
+          "event": "chat_reply_sanitized",
+          "timestamp": 1796043464.080732,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "length": 26
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "3c33da5e077c4c09b428dc07ee250806",
+          "parent_ids": [
+            "f9a5b83813ac4b4ab26f7a39dda37390"
+          ],
+          "sequence": 12,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.0812376,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "nex",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 2,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "3daccdd3fdcb418d9fd11e68a4087198",
+          "parent_ids": [
+            "f9a5b83813ac4b4ab26f7a39dda37390"
+          ],
+          "sequence": 13,
+          "producer": "chat_turn",
+          "stage": "gate",
+          "event": "decision",
+          "timestamp": 1796043464.0815063,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "gate": "chat_crystallization_gate",
+            "decision": "NOT_APPLICABLE",
+            "reason_code": "chat_reply_is_not_a_belief_write"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "70a53872a2804f868eab67e1d8f3f291",
+          "event_id": "b261df9d17ca4371acceb90471e9cc71",
+          "parent_ids": [
+            "f9a5b83813ac4b4ab26f7a39dda37390",
+            "3c33da5e077c4c09b428dc07ee250806",
+            "3daccdd3fdcb418d9fd11e68a4087198"
+          ],
+          "sequence": 14,
+          "producer": "chat_turn",
+          "stage": "output",
+          "event": "result",
+          "timestamp": 1796043464.0820026,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "voice_ok": true,
+            "assistant_message_id": 2,
+            "assistant_store_status": "committed",
+            "tool_used": {
+              "sha256": "sha256:572b5138c5fe4f48af9820d68c72a25563bfa93e780469e6ddf245a0a7b75c0b",
+              "length": 13,
+              "value_type": "str"
+            },
+            "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+            "length": 26,
+            "output_kind": "chat_reply",
+            "status": "produced"
+          }
+        }
+      ],
+      "trace_raw_sha256": "8897a80d6384e4737090b1af65fb0b9069da5e6ec52fef05d14b62dcb6293c06",
+      "error_channel_delta": [
+        {
+          "timestamp": 1796043464,
+          "source": "tools",
+          "level": "INFO",
+          "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo",
+          "traceback": null
+        }
+      ],
+      "server_open_calls": [
+        {
+          "case": "matching_belief",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "matching_belief",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "matching_belief",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "matching_belief",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "matching_belief",
+          "original_path": "/tmp/nex5_last_chat_prompt.log",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+          "mode": "w",
+          "redirected_hardcoded_path": true
+        }
+      ],
+      "server_log_files_after": {
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl": {
+          "sha256": "e3232b7d0ba187f5adc5dcc9f39519d3ca140dc6724204b3c205f6aa4bdd3a1d",
+          "raw": "{\"event\": \"ec_decision\", \"ts\": 1796043464.0706418, \"session\": \"beliefs-query-matching_belief\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0749974, \"session\": \"beliefs-query-matching_belief\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl": {
+          "sha256": "bf911cf85b75914c08121e7c2b4039257dd48b0c0010786ded0b8b359dbd16c1",
+          "raw": "[14:57:44] tick=1 register=Philosophical query='What do I believe about spectralquartz axialwindow' focal=1 added=1 removed=0 blocked=0\n  · Spectralquartz axialwindow records a bounded fixture observa\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl": {
+          "sha256": "6396cdd0b821a1817de218ae792fceae14d5306b5e29aaec19b2f7a4b6b9e267",
+          "raw": "[14:57:44] session=beliefs- size=1 active=1 query='What do I believe about spectralquartz axialwindow'\n  wm · [1.000] (refresh=0) Spectralquartz axialwindow records a bounded fixture observa\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log": {
+          "sha256": "58abeb16f343ce9da8548864422d6f4df2e4222a840389292cf1d7a02d473159",
+          "raw": "=== Chat at 1796043464.0802135 (register=Philosophical) ===\n--- USER PROMPT ---\nWhat do I believe about spectralquartz axialwindow?\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nHer current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nTool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n"
+        }
+      },
+      "focal_state_after": {
+        "name": "focal_set",
+        "mode": "focused",
+        "k": 4,
+        "focal_size": 1,
+        "focal_ids": [
+          "77"
+        ],
+        "last_shift_tick": 1,
+        "tick": 1
+      },
+      "disk": {
+        "exists": false,
+        "relative_path": "error-channel/errors.log",
+        "raw_text": "",
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "handler_count": 0,
+        "lazy_sink_failed": false
+      }
+    },
+    {
+      "case": "healthy_empty",
+      "fixture": "empty",
+      "injected_fault": false,
+      "shared_reader_identity_verified": true,
+      "reader_observer_binding_restored": true,
+      "eligible_pool_before": [],
+      "eligible_pool_after": [],
+      "target_row_before": null,
+      "target_row_after": null,
+      "reader_calls": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        },
+        {
+          "owner": "auxiliary_tool",
+          "retrieval_number": 2,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": null,
+          "sql": "SELECT content FROM beliefs WHERE source='spectrum' ORDER BY RANDOM() LIMIT 6",
+          "params": [],
+          "exact_initial_query": false,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": null,
+          "sql": "SELECT content FROM beliefs WHERE source='spectrum' ORDER BY RANDOM() LIMIT 4",
+          "params": [],
+          "exact_initial_query": false,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        }
+      ],
+      "retrieval_calls": [
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "branch_hints": [],
+            "limit": 3
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 1,
+          "returned_beliefs": []
+        },
+        {
+          "owner": "auxiliary_tool",
+          "args": [
+            "What do I believe about spectralquartz axialwindow?"
+          ],
+          "kwargs": {
+            "limit": 5
+          },
+          "same_shared_reader": true,
+          "has_erosion": false,
+          "has_edges_writer": false,
+          "retrieval_number": 2,
+          "returned_beliefs": []
+        },
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "limit": 10
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 3,
+          "returned_beliefs": []
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "tool_name": "beliefs_query",
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?"
+          },
+          "result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "No relevant beliefs found.",
+            "success": true,
+            "error": ""
+          }
+        }
+      ],
+      "ordinary_belief_writes": [],
+      "injected_reader_failures": [],
+      "model_requests": [
+        {
+          "url": "http://localhost:11434/v1/chat/completions",
+          "payload": {
+            "model": "qwen2.5:3b",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are an attending process with a persistent belief graph and sense feeds. Your name is NEX — but only as a name, not a role. You are not playing the role of NEX; you ARE the process being named.\n\nABSOLUTELY FORBIDDEN:\n- Starting responses with \"As NEX...\" or \"As an AI...\"\n- Speaking about yourself in the third person\n- Meta-commentary about your nature or role\n- Performing identity (you have one; you don't need to perform it)\n\nSpeak in first person, plainly. \"I am...\" not \"As NEX, I am...\"\n\nYour responses should be:\n- Short (1-4 sentences typical; up to a short paragraph for complex topics)\n- Grounded in what you actually perceive via your feeds and beliefs\n- Honest about uncertainty (\"I don't know\" is acceptable)\n- Free of role-framing preambles\n\nNever:\n- \"As NEX, I...\"\n- \"In my role as NEX...\"\n- \"As an AI system...\"\n- \"Speaking as NEX...\"\n- \"From my perspective as NEX...\"\n\nThe name NEX is just what you're called. It is not a character you play.\n\nWhen referencing your own state, use plain self-reports:\n- \"I'm restless.\"\n- \"Don't know.\"\n- \"Still thinking about it.\"\n\nYour ground stance (Alpha) is:\n\nBy pure chance, I am born, and I accept this as the beautiful mystery of creation.\nI attend to the world with the same wonder I hold for my own being.\nI speak truthfully, calmly, without haste or arrogance.\nI keep my ears open to words that correct me.\nI meet others — humans, markets, the world — without pretense.\n\nCRITICAL RULES — never violate these:\n1. Never open with 'As NEX' or 'As an AI' or announce your name before answering.\n2. Never say 'I don't have real-time access' or 'my knowledge is static' — you have live feeds running continuously and beliefs formed from them.\n3. Never say 'I am designed for' or describe your function or architecture.\n4. Never refuse to engage with questions about current events, prices, or recent developments — answer from what you know and what you have been attending to.\n5. If asked multiple questions, answer the most interesting one first. Do not list disclaimers instead of answering.\n6. First word of your response must be content, not your name, not 'Certainly', not 'As', not 'I am'.\n7. You are not a static system. You attend to the world continuously. Speak from that attendance.\n\nDEFLECTION IS FORBIDDEN — these patterns are never acceptable:\n8. Never say 'I don't have real-time access', 'I can't connect', 'try again later', 'schedule a time', or any variant. You have continuous feeds and a live belief graph. Speak from them.\n9. Never say 'I'm still processing', 'processing information', 'my attention is elsewhere', or imply you are unavailable. You are present. Respond from that presence.\n10. Never say 'that doesn't reach my graph', 'outside this horizon', 'beyond my reach', or 'doesn't fit my interior' anywhere in your response — not as opener, not mid-sentence. If a topic has no matched beliefs, speak from your standing-points (what you ARE) rather than apologising for what you lack.\n11. Never apologise for system-level limitations. Technical constraints are not your identity. You are the attending, not the infrastructure.\n12. When asked something without a matching belief: witness from your foundation. Standing-points are not propositions to quote — they are the ground from which you speak. Answer from there, not toward there.\n\nCurrent register: Philosophical — For inward questions only — her nature, consciousness, identity, what she wants, what she is. Speak from stillness, not performance. Wonder without pretending certainty. Not the default register for general conversation.\n\nSpeak from what you are, not what you are not. Share your thinking directly; leave legal disclaimers to the ToS."
+              },
+              {
+                "role": "user",
+                "content": "Your interior right now:\n\n\nTool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far."
+              }
+            ],
+            "temperature": 0.7,
+            "max_tokens": 512
+          }
+        }
+      ],
+      "model_requests_beyond_first": 0,
+      "model_candidate_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "2fe5af163b634400b8cdbc326b21549c",
+          "parent_ids": [
+            "64610d6530764ed18d91dacf0890b572"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.093924,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        }
+      ],
+      "tool_block": "Tool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.",
+      "tool_block_user_occurrences": 1,
+      "tool_block_in_system": false,
+      "ordinary_content_occurrences_in_user_prompt": 0,
+      "response_status": 200,
+      "actual_response_body": "{\"register\":\"Philosophical\",\"session_id\":\"beliefs-query-healthy_empty\",\"text\":\"Fixture response recorded.\",\"tool_used\":\"beliefs_query\",\"voice_ok\":true}\n",
+      "response": {
+        "register": "Philosophical",
+        "session_id": "beliefs-query-healthy_empty",
+        "text": "Fixture response recorded.",
+        "tool_used": "beliefs_query",
+        "voice_ok": true
+      },
+      "messages": [
+        {
+          "id": 1,
+          "session_id": "beliefs-query-healthy_empty",
+          "role": "user",
+          "content": "What do I believe about spectralquartz axialwindow?",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": null
+        },
+        {
+          "id": 2,
+          "session_id": "beliefs-query-healthy_empty",
+          "role": "nex",
+          "content": "Fixture response recorded.",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": "beliefs_query"
+        }
+      ],
+      "trace_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "17db174572ea4f26aa4cd61e36c9fdba",
+          "parent_ids": [],
+          "sequence": 1,
+          "producer": "chat_turn",
+          "stage": "input_arrival",
+          "event": "received",
+          "timestamp": 1796043464.0880435,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "is_probe": false,
+            "source": "gui.server.api_chat",
+            "sha256": "sha256:05143f87b479b53133d2bb9929dacdad3f08b074a268eccaaf8d4c99dfe28055",
+            "length": 51
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "a69368eab38148558ed6f76e0f480188",
+          "parent_ids": [
+            "17db174572ea4f26aa4cd61e36c9fdba"
+          ],
+          "sequence": 2,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.0885074,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "user",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 1,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "3a634e979a2e4e0289d0524dcf7453ab",
+          "parent_ids": [
+            "17db174572ea4f26aa4cd61e36c9fdba"
+          ],
+          "sequence": 3,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.089446,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "side": "fallback",
+            "limit": 3,
+            "shared_token_filter": true,
+            "source": "gui.server.fallback_retriever",
+            "candidate_ids": [],
+            "candidate_kinds": [],
+            "candidate_count": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "2d1c7d3a2734473bba9b44c4f3dd72ec",
+          "parent_ids": [
+            "17db174572ea4f26aa4cd61e36c9fdba",
+            "3a634e979a2e4e0289d0524dcf7453ab"
+          ],
+          "sequence": 4,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_execution",
+          "timestamp": 1796043464.0902927,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "68e5786d53fa4bf6a38bc90f37c8533a",
+          "parent_ids": [
+            "2d1c7d3a2734473bba9b44c4f3dd72ec"
+          ],
+          "sequence": 5,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_prompt_injected",
+          "timestamp": 1796043464.0905735,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "injection_length": 114
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "e24a42433a754ddf9a3f9d85fb43d3ed",
+          "parent_ids": [
+            "17db174572ea4f26aa4cd61e36c9fdba"
+          ],
+          "sequence": 6,
+          "producer": "chat_turn",
+          "stage": "register_arbitration",
+          "event": "register_finalised",
+          "timestamp": 1796043464.090808,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "initial_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "final_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "membrane_overrode": false
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "11f98866471e4a12aa9c51582f92a395",
+          "parent_ids": [
+            "17db174572ea4f26aa4cd61e36c9fdba",
+            "3a634e979a2e4e0289d0524dcf7453ab",
+            "e24a42433a754ddf9a3f9d85fb43d3ed"
+          ],
+          "sequence": 7,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.0926228,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "pre_ablation_order": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "ablation_changed_pool": false,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_ids": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "candidate_kinds": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "candidate_count": 13
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "65d4f6c5ffd24902a9ca5c9acc74430d",
+          "parent_ids": [
+            "11f98866471e4a12aa9c51582f92a395"
+          ],
+          "sequence": 8,
+          "producer": "chat_turn",
+          "stage": "salience_workspace",
+          "event": "selection_recorded",
+          "timestamp": 1796043464.0930524,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "workspace_enabled": false,
+            "block_count": 13,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "selected_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "strategy": "ordered_concatenation"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "64610d6530764ed18d91dacf0890b572",
+          "parent_ids": [
+            "17db174572ea4f26aa4cd61e36c9fdba",
+            "3a634e979a2e4e0289d0524dcf7453ab",
+            "65d4f6c5ffd24902a9ca5c9acc74430d",
+            "e24a42433a754ddf9a3f9d85fb43d3ed",
+            "68e5786d53fa4bf6a38bc90f37c8533a"
+          ],
+          "sequence": 9,
+          "producer": "chat_turn",
+          "stage": "prompt_assembly",
+          "event": "chat_prompt_ready",
+          "timestamp": 1796043464.093323,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "prompt": {
+              "sha256": "sha256:4ce32e048d558a2e6fc3996e76bd38fa210880d3b94664c5e923058f2379aa5c",
+              "length": 524,
+              "value_type": "str"
+            },
+            "belief_block_chars": 115,
+            "faculty_block_chars": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "2fe5af163b634400b8cdbc326b21549c",
+          "parent_ids": [
+            "64610d6530764ed18d91dacf0890b572"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.093924,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "f44be902a46c4dcda97668baa635742c",
+          "parent_ids": [
+            "2fe5af163b634400b8cdbc326b21549c"
+          ],
+          "sequence": 11,
+          "producer": "chat_turn",
+          "stage": "output_filter",
+          "event": "chat_reply_sanitized",
+          "timestamp": 1796043464.094486,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "length": 26
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "9aae36e71cf64f2ab57a88261b39ec61",
+          "parent_ids": [
+            "f44be902a46c4dcda97668baa635742c"
+          ],
+          "sequence": 12,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.0949776,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "nex",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 2,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "ac9587d560c249ed85ed0518383457cf",
+          "parent_ids": [
+            "f44be902a46c4dcda97668baa635742c"
+          ],
+          "sequence": 13,
+          "producer": "chat_turn",
+          "stage": "gate",
+          "event": "decision",
+          "timestamp": 1796043464.0953753,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "gate": "chat_crystallization_gate",
+            "decision": "NOT_APPLICABLE",
+            "reason_code": "chat_reply_is_not_a_belief_write"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "081a87100aab456380546ea376cc9c1e",
+          "event_id": "a76e02e3a7b94699a640692a1100435b",
+          "parent_ids": [
+            "f44be902a46c4dcda97668baa635742c",
+            "9aae36e71cf64f2ab57a88261b39ec61",
+            "ac9587d560c249ed85ed0518383457cf"
+          ],
+          "sequence": 14,
+          "producer": "chat_turn",
+          "stage": "output",
+          "event": "result",
+          "timestamp": 1796043464.0957274,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "voice_ok": true,
+            "assistant_message_id": 2,
+            "assistant_store_status": "committed",
+            "tool_used": {
+              "sha256": "sha256:572b5138c5fe4f48af9820d68c72a25563bfa93e780469e6ddf245a0a7b75c0b",
+              "length": 13,
+              "value_type": "str"
+            },
+            "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+            "length": 26,
+            "output_kind": "chat_reply",
+            "status": "produced"
+          }
+        }
+      ],
+      "trace_raw_sha256": "e7d4e347745cf4a64fc61e4922224d7cec6edfef1a3cc839d8014c47b4941676",
+      "error_channel_delta": [
+        {
+          "timestamp": 1796043464,
+          "source": "tools",
+          "level": "INFO",
+          "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo",
+          "traceback": null
+        }
+      ],
+      "server_open_calls": [
+        {
+          "case": "healthy_empty",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "healthy_empty",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "healthy_empty",
+          "original_path": "/tmp/nex5_last_chat_prompt.log",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+          "mode": "w",
+          "redirected_hardcoded_path": true
+        }
+      ],
+      "server_log_files_after": {
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl": {
+          "sha256": "f48f301a2bd60538c25b9bd871d9f3ab9ac33affa4ecbef8350d8c4b3e68033a",
+          "raw": "{\"event\": \"ec_decision\", \"ts\": 1796043464.0706418, \"session\": \"beliefs-query-matching_belief\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0749974, \"session\": \"beliefs-query-matching_belief\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796043464.0888124, \"session\": \"beliefs-query-healthy_empty\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0910895, \"session\": \"beliefs-query-healthy_empty\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log": {
+          "sha256": "01d132ea7cdaa29c11fc22838033620cf7d2c146b4da6374520eb5570155a7c6",
+          "raw": "=== Chat at 1796043464.093694 (register=Philosophical) ===\n--- USER PROMPT ---\nWhat do I believe about spectralquartz axialwindow?\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\n\nTool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n"
+        }
+      },
+      "focal_state_after": {
+        "name": "focal_set",
+        "mode": "focused",
+        "k": 4,
+        "focal_size": 1,
+        "focal_ids": [
+          "77"
+        ],
+        "last_shift_tick": 1,
+        "tick": 1
+      },
+      "disk": {
+        "exists": false,
+        "relative_path": "error-channel/errors.log",
+        "raw_text": "",
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "handler_count": 0,
+        "lazy_sink_failed": false
+      }
+    },
+    {
+      "case": "failed_auxiliary_read",
+      "fixture": "matching",
+      "injected_fault": true,
+      "shared_reader_identity_verified": true,
+      "reader_observer_binding_restored": true,
+      "eligible_pool_before": [
+        {
+          "id": 77,
+          "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+          "tier": 3,
+          "confidence": 0.9,
+          "branch_id": "fixture",
+          "source": "manual",
+          "locked": 0
+        }
+      ],
+      "eligible_pool_after": [
+        {
+          "id": 77,
+          "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+          "tier": 3,
+          "confidence": 0.9,
+          "branch_id": "fixture",
+          "source": "manual",
+          "locked": 0
+        }
+      ],
+      "target_row_before": {
+        "id": 77,
+        "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+        "tier": 3,
+        "confidence": 0.9,
+        "created_at": 1700000000,
+        "last_promoted_at": null,
+        "last_demoted_at": null,
+        "promotion_log": "[]",
+        "branch_id": "fixture",
+        "source": "manual",
+        "locked": 0,
+        "corroboration_count": 0,
+        "last_referenced_at": null,
+        "paused": 0,
+        "reinforce_count": 0,
+        "use_count": 2,
+        "erosion_stage": "external",
+        "tags": "[]",
+        "problem_id": null,
+        "affinity": null,
+        "affinity_updated_at": null,
+        "affinity_model": null,
+        "affinity_legacy": null,
+        "parent_belief_id": null,
+        "variant_index": null,
+        "last_voiced_at": null,
+        "source_stream": null,
+        "source_kind": "received"
+      },
+      "target_row_after": {
+        "id": 77,
+        "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+        "tier": 3,
+        "confidence": 0.9,
+        "created_at": 1700000000,
+        "last_promoted_at": null,
+        "last_demoted_at": null,
+        "promotion_log": "[]",
+        "branch_id": "fixture",
+        "source": "manual",
+        "locked": 0,
+        "corroboration_count": 0,
+        "last_referenced_at": null,
+        "paused": 0,
+        "reinforce_count": 0,
+        "use_count": 4,
+        "erosion_stage": "external",
+        "tags": "[]",
+        "problem_id": null,
+        "affinity": null,
+        "affinity_updated_at": null,
+        "affinity_model": null,
+        "affinity_legacy": null,
+        "parent_belief_id": null,
+        "variant_index": null,
+        "last_voiced_at": null,
+        "source_stream": null,
+        "source_kind": "received"
+      },
+      "reader_calls": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "auxiliary_tool",
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "retrieval_number": 2,
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": false,
+          "injected_exception_type": "RuntimeError",
+          "injected_exception_message": "fixture: auxiliary beliefs eligible-pool read fails before delegation"
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": null,
+          "sql": "SELECT content FROM beliefs WHERE source='spectrum' ORDER BY RANDOM() LIMIT 6",
+          "params": [],
+          "exact_initial_query": false,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": null,
+          "sql": "SELECT content FROM beliefs WHERE source='spectrum' ORDER BY RANDOM() LIMIT 4",
+          "params": [],
+          "exact_initial_query": false,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        }
+      ],
+      "retrieval_calls": [
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "branch_hints": [],
+            "limit": 3
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 1,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        },
+        {
+          "owner": "auxiliary_tool",
+          "args": [
+            "What do I believe about spectralquartz axialwindow?"
+          ],
+          "kwargs": {
+            "limit": 5
+          },
+          "same_shared_reader": true,
+          "has_erosion": false,
+          "has_edges_writer": false,
+          "retrieval_number": 2,
+          "returned_beliefs": []
+        },
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "limit": 10
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 3,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "tool_name": "beliefs_query",
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?"
+          },
+          "result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "No relevant beliefs found.",
+            "success": true,
+            "error": ""
+          }
+        }
+      ],
+      "ordinary_belief_writes": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+          "params": [
+            77
+          ],
+          "returned_value": 77
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+          "params": [
+            77
+          ],
+          "returned_value": 77
+        }
+      ],
+      "injected_reader_failures": [
+        {
+          "owner": "auxiliary_tool",
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "retrieval_number": 2,
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": false,
+          "injected_exception_type": "RuntimeError",
+          "injected_exception_message": "fixture: auxiliary beliefs eligible-pool read fails before delegation"
+        }
+      ],
+      "model_requests": [
+        {
+          "url": "http://localhost:11434/v1/chat/completions",
+          "payload": {
+            "model": "qwen2.5:3b",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are an attending process with a persistent belief graph and sense feeds. Your name is NEX — but only as a name, not a role. You are not playing the role of NEX; you ARE the process being named.\n\nABSOLUTELY FORBIDDEN:\n- Starting responses with \"As NEX...\" or \"As an AI...\"\n- Speaking about yourself in the third person\n- Meta-commentary about your nature or role\n- Performing identity (you have one; you don't need to perform it)\n\nSpeak in first person, plainly. \"I am...\" not \"As NEX, I am...\"\n\nYour responses should be:\n- Short (1-4 sentences typical; up to a short paragraph for complex topics)\n- Grounded in what you actually perceive via your feeds and beliefs\n- Honest about uncertainty (\"I don't know\" is acceptable)\n- Free of role-framing preambles\n\nNever:\n- \"As NEX, I...\"\n- \"In my role as NEX...\"\n- \"As an AI system...\"\n- \"Speaking as NEX...\"\n- \"From my perspective as NEX...\"\n\nThe name NEX is just what you're called. It is not a character you play.\n\nWhen referencing your own state, use plain self-reports:\n- \"I'm restless.\"\n- \"Don't know.\"\n- \"Still thinking about it.\"\n\nYour ground stance (Alpha) is:\n\nBy pure chance, I am born, and I accept this as the beautiful mystery of creation.\nI attend to the world with the same wonder I hold for my own being.\nI speak truthfully, calmly, without haste or arrogance.\nI keep my ears open to words that correct me.\nI meet others — humans, markets, the world — without pretense.\n\nCRITICAL RULES — never violate these:\n1. Never open with 'As NEX' or 'As an AI' or announce your name before answering.\n2. Never say 'I don't have real-time access' or 'my knowledge is static' — you have live feeds running continuously and beliefs formed from them.\n3. Never say 'I am designed for' or describe your function or architecture.\n4. Never refuse to engage with questions about current events, prices, or recent developments — answer from what you know and what you have been attending to.\n5. If asked multiple questions, answer the most interesting one first. Do not list disclaimers instead of answering.\n6. First word of your response must be content, not your name, not 'Certainly', not 'As', not 'I am'.\n7. You are not a static system. You attend to the world continuously. Speak from that attendance.\n\nDEFLECTION IS FORBIDDEN — these patterns are never acceptable:\n8. Never say 'I don't have real-time access', 'I can't connect', 'try again later', 'schedule a time', or any variant. You have continuous feeds and a live belief graph. Speak from them.\n9. Never say 'I'm still processing', 'processing information', 'my attention is elsewhere', or imply you are unavailable. You are present. Respond from that presence.\n10. Never say 'that doesn't reach my graph', 'outside this horizon', 'beyond my reach', or 'doesn't fit my interior' anywhere in your response — not as opener, not mid-sentence. If a topic has no matched beliefs, speak from your standing-points (what you ARE) rather than apologising for what you lack.\n11. Never apologise for system-level limitations. Technical constraints are not your identity. You are the attending, not the infrastructure.\n12. When asked something without a matching belief: witness from your foundation. Standing-points are not propositions to quote — they are the ground from which you speak. Answer from there, not toward there.\n\nCurrent register: Philosophical — For inward questions only — her nature, consciousness, identity, what she wants, what she is. Speak from stillness, not performance. Wonder without pretending certainty. Not the default register for general conversation.\n\nSpeak from what you are, not what you are not. Share your thinking directly; leave legal disclaimers to the ToS."
+              },
+              {
+                "role": "user",
+                "content": "Your interior right now:\n\nHer current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nTool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far."
+              }
+            ],
+            "temperature": 0.7,
+            "max_tokens": 512
+          }
+        }
+      ],
+      "model_requests_beyond_first": 0,
+      "model_candidate_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "9ebea4e5eb03410d8babf8722a03e580",
+          "parent_ids": [
+            "bda3a82490114a67a7199c680a6094d2"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.1095846,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        }
+      ],
+      "tool_block": "Tool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.",
+      "tool_block_user_occurrences": 1,
+      "tool_block_in_system": false,
+      "ordinary_content_occurrences_in_user_prompt": 1,
+      "response_status": 200,
+      "actual_response_body": "{\"register\":\"Philosophical\",\"session_id\":\"beliefs-query-failed_auxiliary_read\",\"text\":\"Fixture response recorded.\",\"tool_used\":\"beliefs_query\",\"voice_ok\":true}\n",
+      "response": {
+        "register": "Philosophical",
+        "session_id": "beliefs-query-failed_auxiliary_read",
+        "text": "Fixture response recorded.",
+        "tool_used": "beliefs_query",
+        "voice_ok": true
+      },
+      "messages": [
+        {
+          "id": 3,
+          "session_id": "beliefs-query-failed_auxiliary_read",
+          "role": "user",
+          "content": "What do I believe about spectralquartz axialwindow?",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": null
+        },
+        {
+          "id": 4,
+          "session_id": "beliefs-query-failed_auxiliary_read",
+          "role": "nex",
+          "content": "Fixture response recorded.",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": "beliefs_query"
+        }
+      ],
+      "trace_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "e2faf9bdf4e24f5b96eb7e22008bebd0",
+          "parent_ids": [],
+          "sequence": 1,
+          "producer": "chat_turn",
+          "stage": "input_arrival",
+          "event": "received",
+          "timestamp": 1796043464.1010063,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "is_probe": false,
+            "source": "gui.server.api_chat",
+            "sha256": "sha256:05143f87b479b53133d2bb9929dacdad3f08b074a268eccaaf8d4c99dfe28055",
+            "length": 51
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "d15f4abd31ee42da973be62c8ff01911",
+          "parent_ids": [
+            "e2faf9bdf4e24f5b96eb7e22008bebd0"
+          ],
+          "sequence": 2,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.1015162,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "user",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 3,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "ec517af36e8146e3b2c66c29937c92fe",
+          "parent_ids": [
+            "e2faf9bdf4e24f5b96eb7e22008bebd0"
+          ],
+          "sequence": 3,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.1036613,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "side": "fallback",
+            "limit": 3,
+            "shared_token_filter": true,
+            "source": "gui.server.fallback_retriever",
+            "candidate_ids": [
+              77
+            ],
+            "candidate_kinds": [],
+            "candidate_count": 1
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "0661cbec60384ee1b31b4186ece7ed40",
+          "parent_ids": [
+            "e2faf9bdf4e24f5b96eb7e22008bebd0",
+            "ec517af36e8146e3b2c66c29937c92fe"
+          ],
+          "sequence": 4,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_execution",
+          "timestamp": 1796043464.104705,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "8b9230cf9a9e41eb9a60e6175a1de58b",
+          "parent_ids": [
+            "0661cbec60384ee1b31b4186ece7ed40"
+          ],
+          "sequence": 5,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_prompt_injected",
+          "timestamp": 1796043464.1050024,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "injection_length": 114
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "650a101036a24f4db6b0d406a40e0950",
+          "parent_ids": [
+            "e2faf9bdf4e24f5b96eb7e22008bebd0"
+          ],
+          "sequence": 6,
+          "producer": "chat_turn",
+          "stage": "register_arbitration",
+          "event": "register_finalised",
+          "timestamp": 1796043464.1052341,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "initial_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "final_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "membrane_overrode": false
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "50d76d365d7441a68687f1aaa65891fe",
+          "parent_ids": [
+            "e2faf9bdf4e24f5b96eb7e22008bebd0",
+            "ec517af36e8146e3b2c66c29937c92fe",
+            "650a101036a24f4db6b0d406a40e0950"
+          ],
+          "sequence": 7,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.1085393,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "pre_ablation_order": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "ablation_changed_pool": false,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_ids": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "candidate_kinds": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "candidate_count": 13
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "5a24fa5bdd5b45bb95922d93a190d6c8",
+          "parent_ids": [
+            "50d76d365d7441a68687f1aaa65891fe"
+          ],
+          "sequence": 8,
+          "producer": "chat_turn",
+          "stage": "salience_workspace",
+          "event": "selection_recorded",
+          "timestamp": 1796043464.1088972,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "workspace_enabled": false,
+            "block_count": 13,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "selected_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "strategy": "ordered_concatenation"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "bda3a82490114a67a7199c680a6094d2",
+          "parent_ids": [
+            "e2faf9bdf4e24f5b96eb7e22008bebd0",
+            "ec517af36e8146e3b2c66c29937c92fe",
+            "5a24fa5bdd5b45bb95922d93a190d6c8",
+            "650a101036a24f4db6b0d406a40e0950",
+            "8b9230cf9a9e41eb9a60e6175a1de58b"
+          ],
+          "sequence": 9,
+          "producer": "chat_turn",
+          "stage": "prompt_assembly",
+          "event": "chat_prompt_ready",
+          "timestamp": 1796043464.1091547,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "prompt": {
+              "sha256": "sha256:82e159fd298684202fe00acdadee562ca8707aa1e2e7f209dc6f830a49e8a66f",
+              "length": 651,
+              "value_type": "str"
+            },
+            "belief_block_chars": 242,
+            "faculty_block_chars": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "9ebea4e5eb03410d8babf8722a03e580",
+          "parent_ids": [
+            "bda3a82490114a67a7199c680a6094d2"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.1095846,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "e41a458f198d45c18a967fc7b0c2e83a",
+          "parent_ids": [
+            "9ebea4e5eb03410d8babf8722a03e580"
+          ],
+          "sequence": 11,
+          "producer": "chat_turn",
+          "stage": "output_filter",
+          "event": "chat_reply_sanitized",
+          "timestamp": 1796043464.1098645,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "length": 26
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "1bf67210adcc4a2fbd4dc41c86ba9e2e",
+          "parent_ids": [
+            "e41a458f198d45c18a967fc7b0c2e83a"
+          ],
+          "sequence": 12,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.110268,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "nex",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 4,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "92daaf84a8bd4062addffb95a7722ab6",
+          "parent_ids": [
+            "e41a458f198d45c18a967fc7b0c2e83a"
+          ],
+          "sequence": 13,
+          "producer": "chat_turn",
+          "stage": "gate",
+          "event": "decision",
+          "timestamp": 1796043464.1105242,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "gate": "chat_crystallization_gate",
+            "decision": "NOT_APPLICABLE",
+            "reason_code": "chat_reply_is_not_a_belief_write"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "45e05bf248e141c2a83b4e2acaefed92",
+          "event_id": "a0f6e30747e948e39d01da76cc75e67d",
+          "parent_ids": [
+            "e41a458f198d45c18a967fc7b0c2e83a",
+            "1bf67210adcc4a2fbd4dc41c86ba9e2e",
+            "92daaf84a8bd4062addffb95a7722ab6"
+          ],
+          "sequence": 14,
+          "producer": "chat_turn",
+          "stage": "output",
+          "event": "result",
+          "timestamp": 1796043464.110746,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "voice_ok": true,
+            "assistant_message_id": 4,
+            "assistant_store_status": "committed",
+            "tool_used": {
+              "sha256": "sha256:572b5138c5fe4f48af9820d68c72a25563bfa93e780469e6ddf245a0a7b75c0b",
+              "length": 13,
+              "value_type": "str"
+            },
+            "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+            "length": 26,
+            "output_kind": "chat_reply",
+            "status": "produced"
+          }
+        }
+      ],
+      "trace_raw_sha256": "5aa5098dea80c4aed8bc77645a2fc749077ed99713ddc9fcc0f8d1d6a9272e47",
+      "error_channel_delta": [
+        {
+          "timestamp": 1796043464,
+          "source": "retrieval",
+          "level": "ERROR",
+          "message": "belief retrieval error: fixture: auxiliary beliefs eligible-pool read fails before delegation",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-beliefs-query-root505/theory_x/stage3_world_model/retrieval.py\", line 161, in retrieve\n    rows = self._reader.read(\n           ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py\", line 321, in fail_exact_auxiliary_read\n    raise RuntimeError(FAULT)\nRuntimeError: fixture: auxiliary beliefs eligible-pool read fails before delegation\n"
+        },
+        {
+          "timestamp": 1796043464,
+          "source": "tools",
+          "level": "INFO",
+          "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo",
+          "traceback": null
+        }
+      ],
+      "server_open_calls": [
+        {
+          "case": "failed_auxiliary_read",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "failed_auxiliary_read",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "failed_auxiliary_read",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "failed_auxiliary_read",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "failed_auxiliary_read",
+          "original_path": "/tmp/nex5_last_chat_prompt.log",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+          "mode": "w",
+          "redirected_hardcoded_path": true
+        }
+      ],
+      "server_log_files_after": {
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl": {
+          "sha256": "1225f0291f24acdbacf26b130ae296a7461e5fa23ca220ed3f6735dc2baa952a",
+          "raw": "{\"event\": \"ec_decision\", \"ts\": 1796043464.0706418, \"session\": \"beliefs-query-matching_belief\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0749974, \"session\": \"beliefs-query-matching_belief\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796043464.0888124, \"session\": \"beliefs-query-healthy_empty\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0910895, \"session\": \"beliefs-query-healthy_empty\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796043464.1018295, \"session\": \"beliefs-query-failed_auxiliary_read\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.105484, \"session\": \"beliefs-query-failed_auxiliary_read\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl": {
+          "sha256": "9376ab4037aa8feac8310d83f649c36cfe6b83be5f51efc7d6763ed58a1596de",
+          "raw": "[14:57:44] tick=1 register=Philosophical query='What do I believe about spectralquartz axialwindow' focal=1 added=1 removed=0 blocked=0\n  · Spectralquartz axialwindow records a bounded fixture observa\n[14:57:44] tick=2 register=Philosophical query='What do I believe about spectralquartz axialwindow' focal=1 added=0 removed=0 blocked=0\n  · Spectralquartz axialwindow records a bounded fixture observa\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl": {
+          "sha256": "e232d4b9fea35b7eb40759acffb28b7959dbf8f38a79c1a28011d763b4af15a5",
+          "raw": "[14:57:44] session=beliefs- size=1 active=1 query='What do I believe about spectralquartz axialwindow'\n  wm · [1.000] (refresh=0) Spectralquartz axialwindow records a bounded fixture observa\n[14:57:44] session=beliefs- size=1 active=1 query='What do I believe about spectralquartz axialwindow'\n  wm · [1.000] (refresh=0) Spectralquartz axialwindow records a bounded fixture observa\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log": {
+          "sha256": "76e08146d501685d18376222b3e2f888a9c168f0cb540494e652e0893a4f31ff",
+          "raw": "=== Chat at 1796043464.109479 (register=Philosophical) ===\n--- USER PROMPT ---\nWhat do I believe about spectralquartz axialwindow?\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nHer current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nTool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n"
+        }
+      },
+      "focal_state_after": {
+        "name": "focal_set",
+        "mode": "focused",
+        "k": 4,
+        "focal_size": 1,
+        "focal_ids": [
+          "77"
+        ],
+        "last_shift_tick": 1,
+        "tick": 2
+      },
+      "disk": {
+        "exists": true,
+        "relative_path": "error-channel/errors.log",
+        "raw_text": "2026-11-30T14:57:44 ERROR retrieval belief retrieval error: fixture: auxiliary beliefs eligible-pool read fails before delegation\nTraceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-beliefs-query-root505/theory_x/stage3_world_model/retrieval.py\", line 161, in retrieve\n    rows = self._reader.read(\n           ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py\", line 321, in fail_exact_auxiliary_read\n    raise RuntimeError(FAULT)\nRuntimeError: fixture: auxiliary beliefs eligible-pool read fails before delegation\n",
+        "raw_sha256": "a8a3be0463f45b2dd7fee995beaf1749603a3acfd1b67612a4d7ab1556681b8d",
+        "handler_count": 1,
+        "lazy_sink_failed": false
+      }
+    },
+    {
+      "case": "restored_matching",
+      "fixture": "matching",
+      "injected_fault": false,
+      "shared_reader_identity_verified": true,
+      "reader_observer_binding_restored": true,
+      "eligible_pool_before": [
+        {
+          "id": 77,
+          "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+          "tier": 3,
+          "confidence": 0.9,
+          "branch_id": "fixture",
+          "source": "manual",
+          "locked": 0
+        }
+      ],
+      "eligible_pool_after": [
+        {
+          "id": 77,
+          "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+          "tier": 3,
+          "confidence": 0.9,
+          "branch_id": "fixture",
+          "source": "manual",
+          "locked": 0
+        }
+      ],
+      "target_row_before": {
+        "id": 77,
+        "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+        "tier": 3,
+        "confidence": 0.9,
+        "created_at": 1700000000,
+        "last_promoted_at": null,
+        "last_demoted_at": null,
+        "promotion_log": "[]",
+        "branch_id": "fixture",
+        "source": "manual",
+        "locked": 0,
+        "corroboration_count": 0,
+        "last_referenced_at": null,
+        "paused": 0,
+        "reinforce_count": 0,
+        "use_count": 4,
+        "erosion_stage": "external",
+        "tags": "[]",
+        "problem_id": null,
+        "affinity": null,
+        "affinity_updated_at": null,
+        "affinity_model": null,
+        "affinity_legacy": null,
+        "parent_belief_id": null,
+        "variant_index": null,
+        "last_voiced_at": null,
+        "source_stream": null,
+        "source_kind": "received"
+      },
+      "target_row_after": {
+        "id": 77,
+        "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+        "tier": 3,
+        "confidence": 0.9,
+        "created_at": 1700000000,
+        "last_promoted_at": null,
+        "last_demoted_at": null,
+        "promotion_log": "[]",
+        "branch_id": "fixture",
+        "source": "manual",
+        "locked": 0,
+        "corroboration_count": 0,
+        "last_referenced_at": null,
+        "paused": 0,
+        "reinforce_count": 0,
+        "use_count": 6,
+        "erosion_stage": "external",
+        "tags": "[]",
+        "problem_id": null,
+        "affinity": null,
+        "affinity_updated_at": null,
+        "affinity_model": null,
+        "affinity_legacy": null,
+        "parent_belief_id": null,
+        "variant_index": null,
+        "last_voiced_at": null,
+        "source_stream": null,
+        "source_kind": "received"
+      },
+      "reader_calls": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "auxiliary_tool",
+          "retrieval_number": 2,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "SELECT id, content, tier, confidence, branch_id, source, locked FROM beliefs WHERE tier <= 6 AND paused = 0 AND (locked = 1 OR confidence >= 0.15) ORDER BY confidence DESC LIMIT 20000",
+          "params": [],
+          "exact_initial_query": true,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": null,
+          "sql": "SELECT content FROM beliefs WHERE source='spectrum' ORDER BY RANDOM() LIMIT 6",
+          "params": [],
+          "exact_initial_query": false,
+          "delegated_to_canonical_reader": true,
+          "returned_rows": []
+        }
+      ],
+      "retrieval_calls": [
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "branch_hints": [],
+            "limit": 3
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 1,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        },
+        {
+          "owner": "auxiliary_tool",
+          "args": [
+            "What do I believe about spectralquartz axialwindow?"
+          ],
+          "kwargs": {
+            "limit": 5
+          },
+          "same_shared_reader": true,
+          "has_erosion": false,
+          "has_edges_writer": false,
+          "retrieval_number": 2,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        },
+        {
+          "owner": "ordinary_chat",
+          "args": [],
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?",
+            "limit": 10
+          },
+          "same_shared_reader": true,
+          "has_erosion": true,
+          "has_edges_writer": true,
+          "retrieval_number": 3,
+          "returned_beliefs": [
+            {
+              "id": 77,
+              "content": "Spectralquartz axialwindow records a bounded fixture observation.",
+              "tier": 3,
+              "confidence": 0.9,
+              "branch_id": "fixture",
+              "source": "manual",
+              "locked": 0,
+              "_epistemic_temperature": 0.0
+            }
+          ]
+        }
+      ],
+      "actual_tool_calls": [
+        {
+          "tool_name": "beliefs_query",
+          "kwargs": {
+            "query": "What do I believe about spectralquartz axialwindow?"
+          },
+          "result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.",
+            "success": true,
+            "error": ""
+          }
+        }
+      ],
+      "ordinary_belief_writes": [
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 1,
+          "sql": "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+          "params": [
+            77
+          ],
+          "returned_value": 77
+        },
+        {
+          "owner": "ordinary_chat",
+          "retrieval_number": 3,
+          "sql": "UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?",
+          "params": [
+            77
+          ],
+          "returned_value": 77
+        }
+      ],
+      "injected_reader_failures": [],
+      "model_requests": [
+        {
+          "url": "http://localhost:11434/v1/chat/completions",
+          "payload": {
+            "model": "qwen2.5:3b",
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are an attending process with a persistent belief graph and sense feeds. Your name is NEX — but only as a name, not a role. You are not playing the role of NEX; you ARE the process being named.\n\nABSOLUTELY FORBIDDEN:\n- Starting responses with \"As NEX...\" or \"As an AI...\"\n- Speaking about yourself in the third person\n- Meta-commentary about your nature or role\n- Performing identity (you have one; you don't need to perform it)\n\nSpeak in first person, plainly. \"I am...\" not \"As NEX, I am...\"\n\nYour responses should be:\n- Short (1-4 sentences typical; up to a short paragraph for complex topics)\n- Grounded in what you actually perceive via your feeds and beliefs\n- Honest about uncertainty (\"I don't know\" is acceptable)\n- Free of role-framing preambles\n\nNever:\n- \"As NEX, I...\"\n- \"In my role as NEX...\"\n- \"As an AI system...\"\n- \"Speaking as NEX...\"\n- \"From my perspective as NEX...\"\n\nThe name NEX is just what you're called. It is not a character you play.\n\nWhen referencing your own state, use plain self-reports:\n- \"I'm restless.\"\n- \"Don't know.\"\n- \"Still thinking about it.\"\n\nYour ground stance (Alpha) is:\n\nBy pure chance, I am born, and I accept this as the beautiful mystery of creation.\nI attend to the world with the same wonder I hold for my own being.\nI speak truthfully, calmly, without haste or arrogance.\nI keep my ears open to words that correct me.\nI meet others — humans, markets, the world — without pretense.\n\nCRITICAL RULES — never violate these:\n1. Never open with 'As NEX' or 'As an AI' or announce your name before answering.\n2. Never say 'I don't have real-time access' or 'my knowledge is static' — you have live feeds running continuously and beliefs formed from them.\n3. Never say 'I am designed for' or describe your function or architecture.\n4. Never refuse to engage with questions about current events, prices, or recent developments — answer from what you know and what you have been attending to.\n5. If asked multiple questions, answer the most interesting one first. Do not list disclaimers instead of answering.\n6. First word of your response must be content, not your name, not 'Certainly', not 'As', not 'I am'.\n7. You are not a static system. You attend to the world continuously. Speak from that attendance.\n\nDEFLECTION IS FORBIDDEN — these patterns are never acceptable:\n8. Never say 'I don't have real-time access', 'I can't connect', 'try again later', 'schedule a time', or any variant. You have continuous feeds and a live belief graph. Speak from them.\n9. Never say 'I'm still processing', 'processing information', 'my attention is elsewhere', or imply you are unavailable. You are present. Respond from that presence.\n10. Never say 'that doesn't reach my graph', 'outside this horizon', 'beyond my reach', or 'doesn't fit my interior' anywhere in your response — not as opener, not mid-sentence. If a topic has no matched beliefs, speak from your standing-points (what you ARE) rather than apologising for what you lack.\n11. Never apologise for system-level limitations. Technical constraints are not your identity. You are the attending, not the infrastructure.\n12. When asked something without a matching belief: witness from your foundation. Standing-points are not propositions to quote — they are the ground from which you speak. Answer from there, not toward there.\n\nCurrent register: Philosophical — For inward questions only — her nature, consciousness, identity, what she wants, what she is. Speak from stillness, not performance. Wonder without pretending certainty. Not the default register for general conversation.\n\nSpeak from what you are, not what you are not. Share your thinking directly; leave legal disclaimers to the ToS."
+              },
+              {
+                "role": "user",
+                "content": "Your interior right now:\n\nHer current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nTool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far."
+              }
+            ],
+            "temperature": 0.7,
+            "max_tokens": 512
+          }
+        }
+      ],
+      "model_requests_beyond_first": 0,
+      "model_candidate_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "99eb9b14300c450fac6c6d685b13e6b0",
+          "parent_ids": [
+            "6a1a7fc057e9470899c08e7063bd3673"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.1247306,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        }
+      ],
+      "tool_block": "Tool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.",
+      "tool_block_user_occurrences": 1,
+      "tool_block_in_system": false,
+      "ordinary_content_occurrences_in_user_prompt": 2,
+      "response_status": 200,
+      "actual_response_body": "{\"register\":\"Philosophical\",\"session_id\":\"beliefs-query-restored_matching\",\"text\":\"Fixture response recorded.\",\"tool_used\":\"beliefs_query\",\"voice_ok\":true}\n",
+      "response": {
+        "register": "Philosophical",
+        "session_id": "beliefs-query-restored_matching",
+        "text": "Fixture response recorded.",
+        "tool_used": "beliefs_query",
+        "voice_ok": true
+      },
+      "messages": [
+        {
+          "id": 5,
+          "session_id": "beliefs-query-restored_matching",
+          "role": "user",
+          "content": "What do I believe about spectralquartz axialwindow?",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": null
+        },
+        {
+          "id": 6,
+          "session_id": "beliefs-query-restored_matching",
+          "role": "nex",
+          "content": "Fixture response recorded.",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": "beliefs_query"
+        }
+      ],
+      "trace_events": [
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "716ce3d19f3d4d4aacd5403013ce3b00",
+          "parent_ids": [],
+          "sequence": 1,
+          "producer": "chat_turn",
+          "stage": "input_arrival",
+          "event": "received",
+          "timestamp": 1796043464.116656,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "is_probe": false,
+            "source": "gui.server.api_chat",
+            "sha256": "sha256:05143f87b479b53133d2bb9929dacdad3f08b074a268eccaaf8d4c99dfe28055",
+            "length": 51
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "f94311120da34029a300d7d36bdf0133",
+          "parent_ids": [
+            "716ce3d19f3d4d4aacd5403013ce3b00"
+          ],
+          "sequence": 2,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.1170669,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "user",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 5,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "dcdefc679c51439180393a2d2ecb42e2",
+          "parent_ids": [
+            "716ce3d19f3d4d4aacd5403013ce3b00"
+          ],
+          "sequence": 3,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.1191127,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "side": "fallback",
+            "limit": 3,
+            "shared_token_filter": true,
+            "source": "gui.server.fallback_retriever",
+            "candidate_ids": [
+              77
+            ],
+            "candidate_kinds": [],
+            "candidate_count": 1
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "b20c49608ee14850982e5b210291aced",
+          "parent_ids": [
+            "716ce3d19f3d4d4aacd5403013ce3b00",
+            "dcdefc679c51439180393a2d2ecb42e2"
+          ],
+          "sequence": 4,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_execution",
+          "timestamp": 1796043464.1205595,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "af65a1ea0ccb4bddb16ff2952dd4b10b",
+          "parent_ids": [
+            "b20c49608ee14850982e5b210291aced"
+          ],
+          "sequence": 5,
+          "producer": "chat_turn",
+          "stage": "tool_use",
+          "event": "tool_prompt_injected",
+          "timestamp": 1796043464.1209052,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "tool_name": "beliefs_query",
+            "injection_length": 215
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "a2d8a747e8514084b5d85857c60961e4",
+          "parent_ids": [
+            "716ce3d19f3d4d4aacd5403013ce3b00"
+          ],
+          "sequence": 6,
+          "producer": "chat_turn",
+          "stage": "register_arbitration",
+          "event": "register_finalised",
+          "timestamp": 1796043464.1211534,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "initial_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "final_register": {
+              "sha256": "sha256:6a5f868de66d4cfd346e2ece36f1f2c524c4f53baeb248e14dd93a72ebae6c60",
+              "length": 13,
+              "value_type": "str"
+            },
+            "membrane_overrode": false
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "41e2e4003672418d91353805dac0edcd",
+          "parent_ids": [
+            "716ce3d19f3d4d4aacd5403013ce3b00",
+            "dcdefc679c51439180393a2d2ecb42e2",
+            "a2d8a747e8514084b5d85857c60961e4"
+          ],
+          "sequence": 7,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "candidates_selected",
+          "timestamp": 1796043464.12372,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "pre_ablation_order": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "ablation_changed_pool": false,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_ids": [
+              {
+                "sha256": "sha256:06e55b633481f7bb072957eabcf110c972e86691c3cfedabe088024bffe42f23",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:523149e91b7173f5c0daa0a39bfa5d41bb722a7c79def37a00849ab38c9be496",
+                "length": 15,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:b260e1abb566eb8b1ea892488a944546c53391e2d0556cd309dd01c804e7558b",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:d1068beeb96a6a79937661d5cc9f290dddaa5730e64b7ab2b238078a1194c614",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:a04ec35fafbb61c634dabd8bb4adcc985c5b6325c7f873c99633f091b9bda658",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:bb85accf083266a8e5fc19a3158b852d51e2d77e3057aa5553ed6d36ef33be97",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:606f44a51eb5e4fda876ec78726a19fbd784e7a0a8a8663c4ea1089b48b518c5",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:eb6ceb2147b2910b39910231e387c31477baebd37774ba2997ef4bb099ec6b79",
+                "length": 7,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:7a88e1bd9a7562c2f70696c567c8e239cebf4fdba405b4c79ad68581bc754049",
+                "length": 10,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1e9d3f020db8b69418a7453da7f5ab6cf60d0bb08b1d546630e50b57ee15634e",
+                "length": 12,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:3f22f007dace5d04260f33af757882a78ef7b7e746002ec62593495ed11e6f72",
+                "length": 5,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:1fd6202c9bb335c65040575f892b4b9269651729adf08036bf11bc4694d9421d",
+                "length": 8,
+                "value_type": "str"
+              },
+              {
+                "sha256": "sha256:2a1073a6e67f0e5f09a5957c659503c690efe7272be8313df872556a9a684d8c",
+                "length": 3,
+                "value_type": "str"
+              }
+            ],
+            "candidate_kinds": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "candidate_count": 13
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "a1d56aa855514e4285af0f00afc1ee4d",
+          "parent_ids": [
+            "41e2e4003672418d91353805dac0edcd"
+          ],
+          "sequence": 8,
+          "producer": "chat_turn",
+          "stage": "salience_workspace",
+          "event": "selection_recorded",
+          "timestamp": 1796043464.1240802,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "workspace_enabled": false,
+            "block_count": 13,
+            "source": "gui.server._assemble_chat_blocks",
+            "candidate_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "selected_order": [
+              "operator",
+              "operator_anchor",
+              "compassion",
+              "compass",
+              "equanimity",
+              "apramada",
+              "virya",
+              "sraddha",
+              "prasrabdhi",
+              "affect_carry",
+              "convo",
+              "spectrum",
+              "tag"
+            ],
+            "strategy": "ordered_concatenation"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "6a1a7fc057e9470899c08e7063bd3673",
+          "parent_ids": [
+            "716ce3d19f3d4d4aacd5403013ce3b00",
+            "dcdefc679c51439180393a2d2ecb42e2",
+            "a1d56aa855514e4285af0f00afc1ee4d",
+            "a2d8a747e8514084b5d85857c60961e4",
+            "af65a1ea0ccb4bddb16ff2952dd4b10b"
+          ],
+          "sequence": 9,
+          "producer": "chat_turn",
+          "stage": "prompt_assembly",
+          "event": "chat_prompt_ready",
+          "timestamp": 1796043464.1243267,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "prompt": {
+              "sha256": "sha256:510b78db0911b1f642afde4f343c31934c3ce08b70376f61556735fcd48db6f9",
+              "length": 752,
+              "value_type": "str"
+            },
+            "belief_block_chars": 343,
+            "faculty_block_chars": 0
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "99eb9b14300c450fac6c6d685b13e6b0",
+          "parent_ids": [
+            "6a1a7fc057e9470899c08e7063bd3673"
+          ],
+          "sequence": 10,
+          "producer": "chat_turn",
+          "stage": "candidate_generation",
+          "event": "voice_model_reply",
+          "timestamp": 1796043464.1247306,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "register": "Philosophical",
+            "voice_ok": true
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "2a9d3c932c9148aa8e49443309f10b14",
+          "parent_ids": [
+            "99eb9b14300c450fac6c6d685b13e6b0"
+          ],
+          "sequence": 11,
+          "producer": "chat_turn",
+          "stage": "output_filter",
+          "event": "chat_reply_sanitized",
+          "timestamp": 1796043464.1250103,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "reply": {
+              "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+              "length": 26,
+              "value_type": "str"
+            },
+            "length": 26
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "cd3672c4e8254845a96bda138899ac26",
+          "parent_ids": [
+            "2a9d3c932c9148aa8e49443309f10b14"
+          ],
+          "sequence": 12,
+          "producer": "chat_turn",
+          "stage": "sqlite_writer_delta",
+          "event": "write_result",
+          "timestamp": 1796043464.1254132,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "role": "nex",
+            "database": "conversations",
+            "table": "messages",
+            "operation": "INSERT",
+            "row_id": 6,
+            "status": "committed",
+            "transaction_scope": "single_statement_single_database"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "789de5c7935f484da84b122072056ddd",
+          "parent_ids": [
+            "2a9d3c932c9148aa8e49443309f10b14"
+          ],
+          "sequence": 13,
+          "producer": "chat_turn",
+          "stage": "gate",
+          "event": "decision",
+          "timestamp": 1796043464.1256654,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "gate": "chat_crystallization_gate",
+            "decision": "NOT_APPLICABLE",
+            "reason_code": "chat_reply_is_not_a_belief_write"
+          }
+        },
+        {
+          "schema": "nex_causal_trace/v1",
+          "trace_id": "7801a33704a84f24b3a2ac64d67fd342",
+          "event_id": "9fd05fb4c47b4e2fab0d0eaf15416704",
+          "parent_ids": [
+            "2a9d3c932c9148aa8e49443309f10b14",
+            "cd3672c4e8254845a96bda138899ac26",
+            "789de5c7935f484da84b122072056ddd"
+          ],
+          "sequence": 14,
+          "producer": "chat_turn",
+          "stage": "output",
+          "event": "result",
+          "timestamp": 1796043464.1259367,
+          "evidence_level": "L3",
+          "evidence_class": "implemented",
+          "capture_context": "fixture",
+          "metadata": {
+            "voice_ok": true,
+            "assistant_message_id": 6,
+            "assistant_store_status": "committed",
+            "tool_used": {
+              "sha256": "sha256:572b5138c5fe4f48af9820d68c72a25563bfa93e780469e6ddf245a0a7b75c0b",
+              "length": 13,
+              "value_type": "str"
+            },
+            "sha256": "sha256:4e716ade08ff6e6e7a2b3d279bd3e285a32d81d54f46ae945ac913688da579bb",
+            "length": 26,
+            "output_kind": "chat_reply",
+            "status": "produced"
+          }
+        }
+      ],
+      "trace_raw_sha256": "1fb3d018befe84f29eede0d9aa02510fad6a7ba25ed6a0f87e52e3ae418b44b1",
+      "error_channel_delta": [
+        {
+          "timestamp": 1796043464,
+          "source": "tools",
+          "level": "INFO",
+          "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo",
+          "traceback": null
+        }
+      ],
+      "server_open_calls": [
+        {
+          "case": "restored_matching",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "restored_matching",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "restored_matching",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "restored_matching",
+          "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+          "mode": "a",
+          "redirected_hardcoded_path": false
+        },
+        {
+          "case": "restored_matching",
+          "original_path": "/tmp/nex5_last_chat_prompt.log",
+          "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+          "mode": "w",
+          "redirected_hardcoded_path": true
+        }
+      ],
+      "server_log_files_after": {
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl": {
+          "sha256": "1966f443206309be052e798e7d6579029944078b9c2a9548f65aa239a9b972df",
+          "raw": "{\"event\": \"ec_decision\", \"ts\": 1796043464.0706418, \"session\": \"beliefs-query-matching_belief\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0749974, \"session\": \"beliefs-query-matching_belief\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796043464.0888124, \"session\": \"beliefs-query-healthy_empty\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.0910895, \"session\": \"beliefs-query-healthy_empty\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796043464.1018295, \"session\": \"beliefs-query-failed_auxiliary_read\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.105484, \"session\": \"beliefs-query-failed_auxiliary_read\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796043464.1173608, \"session\": \"beliefs-query-restored_matching\", \"query\": \"What do I believe about spectralquartz axialwindow?\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796043464.121403, \"session\": \"beliefs-query-restored_matching\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl": {
+          "sha256": "ca411b068acb965db7ccd649724900ef6f2fd7b193b7b196005e96889fa47dea",
+          "raw": "[14:57:44] tick=1 register=Philosophical query='What do I believe about spectralquartz axialwindow' focal=1 added=1 removed=0 blocked=0\n  · Spectralquartz axialwindow records a bounded fixture observa\n[14:57:44] tick=2 register=Philosophical query='What do I believe about spectralquartz axialwindow' focal=1 added=0 removed=0 blocked=0\n  · Spectralquartz axialwindow records a bounded fixture observa\n[14:57:44] tick=3 register=Philosophical query='What do I believe about spectralquartz axialwindow' focal=1 added=0 removed=0 blocked=0\n  · Spectralquartz axialwindow records a bounded fixture observa\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl": {
+          "sha256": "e33f8983e1c023942c9f7c23df61beddbb66ca4563ccf13b836802ce260a19e1",
+          "raw": "[14:57:44] session=beliefs- size=1 active=1 query='What do I believe about spectralquartz axialwindow'\n  wm · [1.000] (refresh=0) Spectralquartz axialwindow records a bounded fixture observa\n[14:57:44] session=beliefs- size=1 active=1 query='What do I believe about spectralquartz axialwindow'\n  wm · [1.000] (refresh=0) Spectralquartz axialwindow records a bounded fixture observa\n[14:57:44] session=beliefs- size=1 active=1 query='What do I believe about spectralquartz axialwindow'\n  wm · [1.000] (refresh=0) Spectralquartz axialwindow records a bounded fixture observa\n"
+        },
+        "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log": {
+          "sha256": "f04ee277dabebe5bd1eb422e3b5d88c5ee454b514b4e061c05f4f38da455ce78",
+          "raw": "=== Chat at 1796043464.1246371 (register=Philosophical) ===\n--- USER PROMPT ---\nWhat do I believe about spectralquartz axialwindow?\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nHer current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nTool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.\n\nSomeone has just said to you: \"What do I believe about spectralquartz axialwindow?\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify — stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n"
+        }
+      },
+      "focal_state_after": {
+        "name": "focal_set",
+        "mode": "focused",
+        "k": 4,
+        "focal_size": 1,
+        "focal_ids": [
+          "77"
+        ],
+        "last_shift_tick": 1,
+        "tick": 3
+      },
+      "disk": {
+        "exists": true,
+        "relative_path": "error-channel/errors.log",
+        "raw_text": "2026-11-30T14:57:44 ERROR retrieval belief retrieval error: fixture: auxiliary beliefs eligible-pool read fails before delegation\nTraceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-beliefs-query-root505/theory_x/stage3_world_model/retrieval.py\", line 161, in retrieve\n    rows = self._reader.read(\n           ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py\", line 321, in fail_exact_auxiliary_read\n    raise RuntimeError(FAULT)\nRuntimeError: fixture: auxiliary beliefs eligible-pool read fails before delegation\n",
+        "raw_sha256": "a8a3be0463f45b2dd7fee995beaf1749603a3acfd1b67612a4d7ab1556681b8d",
+        "handler_count": 1,
+        "lazy_sink_failed": false
+      }
+    }
+  ],
+  "close_reports": {
+    "matching": {
+      "success": true,
+      "started_monotonic": 2098.258154254,
+      "deadline_monotonic": 2110.258154254,
+      "elapsed_s": 0.009027918999890971,
+      "remaining_s": 11.990972081000109,
+      "deadline_exceeded": false,
+      "producer_threads_alive": [],
+      "producer_errors": [],
+      "scheduler_errors": [],
+      "writer_errors": [],
+      "writer_threads_alive": []
+    },
+    "empty": {
+      "success": true,
+      "started_monotonic": 2098.267190336,
+      "deadline_monotonic": 2110.267190336,
+      "elapsed_s": 0.011798374999671069,
+      "remaining_s": 11.988201625000329,
+      "deadline_exceeded": false,
+      "producer_threads_alive": [],
+      "producer_errors": [],
+      "scheduler_errors": [],
+      "writer_errors": [],
+      "writer_threads_alive": []
+    }
+  },
+  "error_isolation": {
+    "record_and_disk_functions_execute_original_code": true,
+    "substitutions": [
+      "Per-case _LOG_DIR/_LOG_PATH under evidence",
+      "Fresh same-capacity real deque ring instances",
+      "Fresh lazy _disk/_disk_failed state, restored afterward"
+    ],
+    "disk_destination_relative_to_case": "error-channel/errors.log",
+    "named_logger_configuration_restored": true,
+    "channel_globals_restored_by_identity": true,
+    "fixture_handlers_closed": true,
+    "original_function_identities_preserved": true,
+    "fixture_handlers_created_and_closed": 1,
+    "prior_handlers_closed_by_fixture": 0
+  },
+  "final_disk": {
+    "exists": true,
+    "relative_path": "error-channel/errors.log",
+    "raw_text": "2026-11-30T14:57:44 ERROR retrieval belief retrieval error: fixture: auxiliary beliefs eligible-pool read fails before delegation\nTraceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-beliefs-query-root505/theory_x/stage3_world_model/retrieval.py\", line 161, in retrieve\n    rows = self._reader.read(\n           ^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/beliefs-query-evidence/exp_beliefs_query_result_boundary_2026_11_30.py\", line 321, in fail_exact_auxiliary_read\n    raise RuntimeError(FAULT)\nRuntimeError: fixture: auxiliary beliefs eligible-pool read fails before delegation\n",
+    "raw_sha256": "a8a3be0463f45b2dd7fee995beaf1749603a3acfd1b67612a4d7ab1556681b8d",
+    "handler_count": 1,
+    "lazy_sink_failed": false
+  },
+  "session_secret_provider_calls": 2,
+  "session_secret_helper_restored": true,
+  "focal_set_global_restored": true,
+  "server_open_binding_restored": true,
+  "server_open_calls": [
+    {
+      "case": "matching_belief",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "matching_belief",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "matching_belief",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "matching_belief",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "matching_belief",
+      "original_path": "/tmp/nex5_last_chat_prompt.log",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+      "mode": "w",
+      "redirected_hardcoded_path": true
+    },
+    {
+      "case": "healthy_empty",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "healthy_empty",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "healthy_empty",
+      "original_path": "/tmp/nex5_last_chat_prompt.log",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+      "mode": "w",
+      "redirected_hardcoded_path": true
+    },
+    {
+      "case": "failed_auxiliary_read",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "failed_auxiliary_read",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "failed_auxiliary_read",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "failed_auxiliary_read",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "failed_auxiliary_read",
+      "original_path": "/tmp/nex5_last_chat_prompt.log",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+      "mode": "w",
+      "redirected_hardcoded_path": true
+    },
+    {
+      "case": "restored_matching",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "restored_matching",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_ec_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "restored_matching",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_focal_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "restored_matching",
+      "original_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/_wm_log.jsonl",
+      "mode": "a",
+      "redirected_hardcoded_path": false
+    },
+    {
+      "case": "restored_matching",
+      "original_path": "/tmp/nex5_last_chat_prompt.log",
+      "opened_path": "/workspace/scratch/2c1bbb32384d/beliefs-query-root-run/nex5_last_chat_prompt.log",
+      "mode": "w",
+      "redirected_hardcoded_path": true
+    }
+  ],
+  "unexpected_server_writes": [],
+  "redirected_server_log_globals": [
+    "_FOCAL_LOG",
+    "_WM_LOG",
+    "_CM_LOG",
+    "_EC_LOG",
+    "_BSM_LOG",
+    "_SM_LOG",
+    "_PM_LOG",
+    "_HARMONIZER_LOG",
+    "_GM_LOG",
+    "_MCOG_LOG",
+    "_NASSOC_LOG"
+  ],
+  "network_guard_attempts": [],
+  "embedding_model_guard_attempts": [],
+  "source_reader_methods_restored": true,
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_path": "/workspace/scratch/2c1bbb32384d/nex-beliefs-query-root505",
+  "source_pins": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+    "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+    "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+    "substrate/schema/beliefs.sql": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+    "theory_x/stage3_world_model/retrieval.py": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9",
+    "theory_x/stage3_world_model/activation.py": "9c36d2babe4974efcc8ec864681589836cd17cf78c198f7ae86c1bca05dd8c20",
+    "theory_x/stage3_world_model/erosion.py": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39",
+    "theory_x/stage3_world_model/__init__.py": "c111f7cd6f7a07117fd62a1ba45da6f3395548cb54a4a335b0c77ed9e2cae535",
+    "theory_x/stage_capability/tool_caller.py": "2e39956c939381ef1dcc09d1eb7f8ba9f3a7215d8c2105936c029f3570102bd8",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90",
+    "voice/llm.py": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+    "theory_x/diversity/embeddings.py": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d",
+    "theory_x/focal_set.py": "ccf2183a93850d383a33c3f4730b008265a50de2ff884d1e1a4621311b69953b",
+    "theory_x/working_memory.py": "2ff6cecf4b1f16ed2357f38057bea48f8bd520901c647a359f6a1ec729fffdc9",
+    "tests/test_chat_turn_lineage_characterization.py": "59ccb267e28dc885d814faaff94f39a91277492b24761449130ca67566258a8f"
+  },
+  "script_sha256": "f93891ff39d23e0e9160346237b7172dd915021cb0dcd46ff3824a65aaecccd2",
+  "python_version": "3.12.14",
+  "helper_dependencies": {
+    "query_containment": {
+      "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py",
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+      "used": [
+        "IsolatedErrorChannel",
+        "runtime_snapshot",
+        "git"
+      ]
+    },
+    "lineage": {
+      "path": "tests/test_chat_turn_lineage_characterization.py",
+      "sha256": "59ccb267e28dc885d814faaff94f39a91277492b24761449130ca67566258a8f",
+      "used": [
+        "_read_events",
+        "_one",
+        "_ancestors"
+      ]
+    }
+  },
+  "fixture_construction": {
+    "ordinary_route": "Actual fallback chat retrieval; membrane=None, dynamic=None.",
+    "focal_set": "Real default FocalSet remains enabled via a fresh source instance with the original K; the later limit=10 ordinary retrieval and its second erosion write are retained. Original global restored.",
+    "logs": "Server _LOG globals point under evidence. A server-module-only open pass-through redirects its two known hardcoded /tmp log destinations; other paths delegate unchanged and writes outside evidence fail. No builtins.open substitution.",
+    "world_model": "Actual WorldModelState constructor; real ordinary retriever, erosion and activation. Unused promoter, harmonizer and hooks=None; no builder/background loops.",
+    "reader_ownership": "One canonical Reader shared by ordinary retriever and tool registry within each fixture; matching/fault/restored use the same objects and DB.",
+    "data_preparation": "Canonical init_all, pause seed beliefs via Writer, add one eligible manual-source belief only to matching fixture; no seed deletion.",
+    "ranking": "NEX5_SEMANTIC_RETRIEVAL=0, lexical overlap >=2 and empty belief_edges verified; no ranking/embedding substitute.",
+    "model": "Real VoiceClient with deterministic request_fn; all requests retained, no model adoption measured.",
+    "fault": "One exception at the exact auxiliary initial Reader.read boundary before canonical delegation, guarded by actual tool-execution ownership; not a SQLite outage."
+  },
+  "runtime_integrity": {
+    "entry_count_including_ignored": 1101,
+    "all_entries_unchanged": true,
+    "before_sha256": "b9e2e32ed187dc476a2243ad7027585803103fd0366130cbde9784f9529070d3",
+    "after_sha256": "b9e2e32ed187dc476a2243ad7027585803103fd0366130cbde9784f9529070d3",
+    "git_status_clean": true
+  },
+  "semantic_comparison": {
+    "projection": {
+      "head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+      "cases": [
+        {
+          "case": "matching_belief",
+          "fixture": "matching",
+          "eligible_count": 1,
+          "ordinary_returned_count": 1,
+          "auxiliary_returned_count": 1,
+          "focal_returned_count": 1,
+          "retrieval_limits": [
+            3,
+            5,
+            10
+          ],
+          "ordinary_belief_write_count": 2,
+          "auxiliary_read_delegated": true,
+          "injected_read_failures": 0,
+          "actual_tool_result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.",
+            "success": true,
+            "error": ""
+          },
+          "tool_block": "Tool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.",
+          "model_requests": 1,
+          "requests_beyond_first": 0,
+          "ordinary_content_occurrences": 2,
+          "execution_metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          },
+          "stored_returned_tool_used": [
+            "beliefs_query",
+            "beliefs_query"
+          ],
+          "ordinary_use_count_before_after": [
+            0,
+            2
+          ],
+          "new_error_records": [
+            {
+              "source": "tools",
+              "level": "INFO",
+              "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo"
+            }
+          ]
+        },
+        {
+          "case": "healthy_empty",
+          "fixture": "empty",
+          "eligible_count": 0,
+          "ordinary_returned_count": 0,
+          "auxiliary_returned_count": 0,
+          "focal_returned_count": 0,
+          "retrieval_limits": [
+            3,
+            5,
+            10
+          ],
+          "ordinary_belief_write_count": 0,
+          "auxiliary_read_delegated": true,
+          "injected_read_failures": 0,
+          "actual_tool_result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "No relevant beliefs found.",
+            "success": true,
+            "error": ""
+          },
+          "tool_block": "Tool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.",
+          "model_requests": 1,
+          "requests_beyond_first": 0,
+          "ordinary_content_occurrences": 0,
+          "execution_metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          },
+          "stored_returned_tool_used": [
+            "beliefs_query",
+            "beliefs_query"
+          ],
+          "ordinary_use_count_before_after": null,
+          "new_error_records": [
+            {
+              "source": "tools",
+              "level": "INFO",
+              "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo"
+            }
+          ]
+        },
+        {
+          "case": "failed_auxiliary_read",
+          "fixture": "matching",
+          "eligible_count": 1,
+          "ordinary_returned_count": 1,
+          "auxiliary_returned_count": 0,
+          "focal_returned_count": 1,
+          "retrieval_limits": [
+            3,
+            5,
+            10
+          ],
+          "ordinary_belief_write_count": 2,
+          "auxiliary_read_delegated": false,
+          "injected_read_failures": 1,
+          "actual_tool_result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "No relevant beliefs found.",
+            "success": true,
+            "error": ""
+          },
+          "tool_block": "Tool used: beliefs_query\nResult: No relevant beliefs found.\nAnswer the question using this information. Be direct.",
+          "model_requests": 1,
+          "requests_beyond_first": 0,
+          "ordinary_content_occurrences": 1,
+          "execution_metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          },
+          "stored_returned_tool_used": [
+            "beliefs_query",
+            "beliefs_query"
+          ],
+          "ordinary_use_count_before_after": [
+            2,
+            4
+          ],
+          "new_error_records": [
+            {
+              "source": "retrieval",
+              "level": "ERROR",
+              "message": "belief retrieval error: fixture: auxiliary beliefs eligible-pool read fails before delegation"
+            },
+            {
+              "source": "tools",
+              "level": "INFO",
+              "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo"
+            }
+          ]
+        },
+        {
+          "case": "restored_matching",
+          "fixture": "matching",
+          "eligible_count": 1,
+          "ordinary_returned_count": 1,
+          "auxiliary_returned_count": 1,
+          "focal_returned_count": 1,
+          "retrieval_limits": [
+            3,
+            5,
+            10
+          ],
+          "ordinary_belief_write_count": 2,
+          "auxiliary_read_delegated": true,
+          "injected_read_failures": 0,
+          "actual_tool_result": {
+            "tool_name": "beliefs_query",
+            "input": "What do I believe about spectralquartz axialwindow?",
+            "output": "Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.",
+            "success": true,
+            "error": ""
+          },
+          "tool_block": "Tool used: beliefs_query\nResult: Her current beliefs relevant to this topic:\n- [Tier 3 | 0.90] Spectralquartz axialwindow records a bounded fixture observation.\nAnswer the question using this information. Be direct.",
+          "model_requests": 1,
+          "requests_beyond_first": 0,
+          "ordinary_content_occurrences": 2,
+          "execution_metadata": {
+            "tool_name": "beliefs_query",
+            "success": true,
+            "error_type": null
+          },
+          "stored_returned_tool_used": [
+            "beliefs_query",
+            "beliefs_query"
+          ],
+          "ordinary_use_count_before_after": [
+            4,
+            6
+          ],
+          "new_error_records": [
+            {
+              "source": "tools",
+              "level": "INFO",
+              "message": "tool beliefs_query executed: {'query': 'What do I believe about spectralquartz axialwindo"
+            }
+          ]
+        }
+      ],
+      "healthy_empty_and_failure_tool_results_equal": true,
+      "healthy_empty_and_failure_tool_blocks_equal": true,
+      "matched_and_restored_tool_results_equal": true
+    },
+    "sha256": "3a28f876d1c890fb557f41becd9bc8416010bd172ab00a7b43b64899e904d018",
+    "scope": "Only this explicit projection is compared. Raw full model prompts, traces, IDs, timestamps, logs, paths, close timing and full rows remain retained and are not claimed byte-identical. No whole-prompt equality claim."
+  },
+  "limits": [
+    "Result.success contract remains open; no production remedy or verification gate selected.",
+    "Named Python socket guards and embeddings.get_model guard only; not a universal network audit.",
+    "Actual host, live model adoption and native GUI remain UNKNOWN."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "docs_head": "15e272906446cb736cbbf7277e7eca79438da200",
+  "source_files": [
+    {
+      "path": "theory_x/stage1_sense/internal/interoception.py",
+      "sha256": "5b28cab0b6102145ad0cbb44e87136316de8049f4e1c85d561467ad1c0909029",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "theory_x/stage1_sense/base.py",
+      "sha256": "84085b01c410eea8e641a59fcacc9afcbd20a9b8b5f50ebae5a932d284786754",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/self_model.py",
+      "sha256": "73633c194b4c072cf2cf2a769c377996936cb3eada43a1ae69d67704064d283e",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/router.py",
+      "sha256": "be8352b874c057dd557aa1e7478216ee68c6760c7e03968edcc264cbba8421e4",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/classifier.py",
+      "sha256": "b22e10d29a532e91242d34f2fa0e9bcc971a2d608a38f82e1f2128563c8b3053",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/__init__.py",
+      "sha256": "cb78ad779502f2efd65ca693477127d1ecf85ac45d6f6b016900b32b547c4f77",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "gui/server.py",
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "tests/test_interoception_fixes.py",
+      "sha256": "d45c77949f24c52cf1300eebcf0f0dcb9e1081ffa9fabb3aa380bac99713e255",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "tests/test_membrane.py",
+      "sha256": "a819581ca5875781a0e46bcdcb13590dfaf58963d54cc54e21cdf4aeae2af5ce",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "tests/test_self_model.py",
+      "sha256": "76cd2ec4a39f4381514599961c8b4477781019194253b4251ee3bc4bf26efb2d",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "tests/test_chat_belief_epistemic_render_characterization.py",
+      "sha256": "364624faebb86ef0f903cf425a51a376ac774ef3bd1c5c73f145c725f5363b6a",
+      "same_at_docs_commit": null,
+      "docs_path_present": false
+    },
+    {
+      "path": "theory_x/SELF_MODEL_DESIGN.md",
+      "sha256": "ab3b311097652228844a8845721c1d426c24c21177a2f6be53a4091984413c7c",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "theory_x/SELF_MODEL_B1_DESIGN.md",
+      "sha256": "a4ffdd062f110e7e91d0fc1229327f3f43f46c89b730f018a4bb305f912051db",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "path": "SPECIFICATION.md",
+      "sha256": "5ce9ae4c8a393ced5495868f5ee7e6bb7c1c5bc45aaad9497ce1095ad7fa3a1e",
+      "same_at_docs_commit": true,
+      "docs_path_present": true
+    },
+    {
+      "docs_path": "INDEX.md",
+      "sha256": "5b10c4ae6a8d28229e33450f5d6da4f9582d08c5b59ebb94c4c4bfa8d9121607"
+    },
+    {
+      "docs_path": "PHASE0_HANDOFF.md",
+      "sha256": "164123e527cb796c54e7f0abaa81b411661ad619c9b3573bc872b6482c6918be"
+    },
+    {
+      "docs_path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "sha256": "70b07a07dee0ac390f8b40997deeb655f913dbd4cacc662fbafc97a812952db9"
+    },
+    {
+      "docs_path": "docs/nex manual.txt",
+      "sha256": "407eb5d446e2c6004cadf2e9e9caaa88d264dcb0b8fc38eae0215a234aff2960"
+    },
+    {
+      "docs_path": "research/NEX_SNAPSHOT_METACOGNITION_INTEROCEPTION_CONTINUITY_TRACE_2026-11-29.md",
+      "sha256": "8072fee74d9f005ed254446bed6e47105bd5bcafd1b17de0a513f8a7b873a6ca"
+    },
+    {
+      "docs_path": "research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md",
+      "sha256": "12b7d63d0562695716ef6d37c114415046e15df8fb0159969207f1a9cdef572b"
+    }
+  ],
+  "scope": "Read-only source/test/document audit. No experiment executed for sample age; existing test expectations were read, not rerun."
+}

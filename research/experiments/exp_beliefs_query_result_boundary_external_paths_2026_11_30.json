@@ -1,0 +1,72 @@
+{
+  "/tmp/nex5.pid": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_behavioural_self_model.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_conversation_memory.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_deflection.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_executive_control.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_focal.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_goal_manager.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_harmonizer.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_last_chat_prompt.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_metacognition.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_novel_association.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_problem_memory.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_self_model.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  },
+  "/tmp/nex5_working_memory.log": {
+    "exists": false,
+    "symlink_target": null,
+    "sha256": null
+  }
+}
