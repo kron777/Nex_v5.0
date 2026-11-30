@@ -1,0 +1,170 @@
+{
+  "checked_utc": "2026-11-30 14:35:00 UTC",
+  "repository": "kron777/Nex_v5.0",
+  "pr_number": 506,
+  "head": "eed83ec4f879293af9e3b7330216df6203677f4a",
+  "reported_updated_at": "2026-11-30T14:28:00Z",
+  "active_work_marker": "<!-- active-research-work -->\n## Active research ownership — 30 November 2026\n\nWork is implementing and independently reviewing the **actual Bonsai attendance between SelfModel's two original status reads**, from research/NEX_SELFMODEL_TWO_STATUS_NEXT_PROTOCOL_2026-11-30.md. Provisionally reserve **INDEX §197 / Supplement 120**, subject to a fresh remote numbering check. The three direct observations preserve one real shared DynamicState/Bonsai tree, six original status returns captured by value, one original attendance, complete snapshots and exact formatter strings. Canonical temporary Readers/Writers remain real; no HTTP/model call, clock patch, fabricated status or background faculty loop is needed. Source predictions 0/0, 0/1 and 1/1 are not yet measured. The formatter omits meta-awareness; no contradictory model text or atomicity requirement is assumed.\n\nRoot owns documentation/publication; two_status_fixture implements, two_status_review independently reviews/reproduces. formatter_followthrough separately verifies eed83ec4 CI and independently replays the already-published §196 formatter artifact. Do not duplicate these tasks while this marker is active. The completed §193–196 studies and all previous artifacts remain preserved.\n\nNo production, frozen authority, browser restriction, merge or Gate 0 change.\n<!-- end-active-research-work -->",
+  "local_task_owner": "/root/formatter_followthrough",
+  "task_scope": "Source-only next-question protocol; no fixture, repository edit or remote implementation claim",
+  "root_authority": "Root selects and assigns implementation after current result review",
+  "scoped_pr_searches": [
+    {
+      "query": "counterfactual",
+      "state": "all",
+      "repository_full_name": "kron777/Nex_v5.0",
+      "topn": 20,
+      "result": {
+        "issues": [
+          {
+            "id": null,
+            "url": "https://github.com/kron777/Nex_v5.0/pull/416",
+            "title": "Complete cooperative producer shutdown validation",
+            "issue_number": 416,
+            "body": "## Summary\n- Cooperative stop-aware checkpoints across active producer paths, including Fountain generation, SelfMindView, AffectState, PredictiveSubstrate, DriveEmergence, CompetingDrives, Counterfactual, Diversity, EdgeGenerator, SignalLoop, decoder, GeniusTagger, WarrantRecorder, SelfMaintainShadow and SpeechQueueConsumer.\n- Deterministic regressions for stop boundaries and Writer submit/close races (single submitter and eight concurrent submitters).\n- Source research records for ownership census, shutdown ordering and the voice-request timeout boundary.\n\n## Integration reconciliation\nThis branch was reconstructed on current `main` using a merge commit (`2f926ad874294f6333d88c6c17b9515f47f1cf50`) with current main as first parent and the original candidate as second parent. Comparison found no overlapping non-INDEX paths between the PR changes and the six commits that had advanced main. The INDEX history sections 54–56 were inserted into the current manual without discarding sections 57–58. The plain-text manual mirror was then synchronized to the same candidate index.\n\n## Validation\nThe original source PR's exact-head CI passed at its earlier revision (3,045 passed, 7 skipped, 86 subtests). That is historical evidence only. The reconciled candidate has a new exact head and requires a fresh full baseline CI run before merge. No current-head pass is claimed.\n\n## Boundaries\nCooperative quiescence is not forced cancellation. No shutdown budget, voice timeout, feature flag, schema, cognitive/action authority boundary, frozen S-01–S-25/M1.8 content, Master Roadmap or Gate 0/Phase 1 authority is changed.",
+            "state": null,
+            "user": null,
+            "assignees": null,
+            "labels": null,
+            "milestone": null,
+            "state_reason": null,
+            "comments": null,
+            "created_at": null,
+            "updated_at": null,
+            "closed_at": null,
+            "display_url": "https://github.com/kron777/Nex_v5.0/pull/416",
+            "display_title": "Complete cooperative producer shutdown validation"
+          },
+          {
+            "id": null,
+            "url": "https://github.com/kron777/Nex_v5.0/pull/43",
+            "title": "Learning guards G1–G4 + attribution subtraction (dark); pin timing and the ownership wall",
+            "issue_number": 43,
+            "body": "Beam's revised ruling: learning stays on. This PR is built after a Phase-1 investigation of the tree, reported and approved before any edits. The learning factor and the valence formula are unchanged.\n\n**Guards**\n\n- **G1, per-belief cap** (`NEX5_LEARN_CAP`, off).\n  - Before an external-basis delta *d* reaches a belief whose kind is authored or self, it is skipped whole if cumulative + |*d*| > 0.02. No clipping, no partial apply.\n  - Cumulative is the live signed sum of that belief's external deltas plus its subtractions; there is no separate accumulator.\n  - Skips are logged as no-op rows that replay ignores. The finding is deduplicated, and `over_cap()` reports at flip.\n  - This is a backstop: the largest per-belief cumulative today is 0.003.\n- **G2, two tiers.**\n  - Observational: external > owned. Always shown; reads **3.3×** now.\n  - Action (`NEX5_LEARN_RATIO_SUBTRACT`, off): ≥2× at every tick across a covered 24h, with ticks now recorded each reconciler pass. The window's external contribution is then subtracted **exactly**, marked review-required, reversible, and idempotent per window. It writes no undo event, no valence and no resolution (tested).\n- **G3, sign symmetry.** Up/down split plus current run length. Ratchet = 7 days, n ≥ 50, span ≥ 3 days, ≥95% one sign, run ≥ 50. Reads **245/0 with run 245**, but the span is only 0.14 days.\n- **G4, composition.** Frozen snapshots per producer, plus the surprise **sampling pool** at each tick. Skew = 3 daily readings ≥ 0.6. Surprise snapshots read **0.61**, the pool 0.5.\n\n**Subtraction rule** (`NEX5_LEARN_ATTRIBUTION_SUBTRACT`, off).\n- Per belief over a trailing 24h: the belief's net external movement is greater than ε while its net owned movement is at most ε. ε is half the smallest owned step observed, currently 0.00026.\n- **28 of 49** learning beliefs would be subtracted at first flip.\n- The counterfactual reconstruction flags MATERIAL only when removing external contributions crosses a confidence threshold the code actually decides on: **0.15, 0.4, 0.5, 0.6**. Three of Beam's four listed comparisons read tier or keywords, not confidence; this is enumerated in the module.\n\n**Pins**\n- Both verdicts resolve only at horizon.\n- Erosion never writes `source_kind`, and `ownership()` ignores `erosion_stage`.\n- **`source_kind` is immutable once set**, enforced by a trigger. Its only writers are D's insert stamping and its NULL-fill backfill, and live there are 0 sensed-origin rows labelled authored. The trigger uses RAISE only: calling `nex_guard()` there would make every beliefs INSERT depend on a registered function, which I found when the static-SQL test broke.\n\n**Smaller**\n- The bucket is renamed \"known-undone (censored)\".\n- The §7 band qualifier is completed with Beam's full text.\n\nTests: 17 new, each guard with a positive and a negative control. Full suite 1879 passed. Rehearsed on a snapshot of her store.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+            "state": null,
+            "user": null,
+            "assignees": null,
+            "labels": null,
+            "milestone": null,
+            "state_reason": null,
+            "comments": null,
+            "created_at": null,
+            "updated_at": null,
+            "closed_at": null,
+            "display_url": "https://github.com/kron777/Nex_v5.0/pull/43",
+            "display_title": "Learning guards G1–G4 + attribution subtraction (dark); pin timing and the ownership wall"
+          },
+          {
+            "id": null,
+            "url": "https://github.com/kron777/Nex_v5.0/pull/30",
+            "title": "Build D: source_kind — per-stream provenance at every write boundary (dark by default)",
+            "issue_number": 30,
+            "body": "## Why\nThe provenance scorer tiered a belief by its producer **name**. All external sense streams collapsed into `precipitated_from_sense`, and the stream that produced a belief was dropped at crystallization. A stream that was never recorded can't be reconstructed later, so this is the one fix that is irreversible if deferred.\n\n## What\n- **`substrate/source_kind.py`:** a single rules table (stream→kind and source→kind), rendered into both Python and SQL. A test pins that the two renderings agree.\n  - Kinds: `authored`, `self`, `seeded`, `world`, `other_mind`, `received`.\n- **Every write boundary:**\n  - Migrations add `beliefs.source_stream`, `beliefs.source_kind` and `sense_events.source_kind`.\n  - AFTER INSERT triggers stamp each row, whichever producer wrote it.\n  - A verbatim copy (e.g. `counterfactual_node` re-inserting a headline under a problem) inherits the stream of the row it copied, which removes the cross-band class wholesale.\n  - The triggers are recreated on every init, so they always carry the current rules.\n- **Crystallization:**\n  - The sense distiller writes `source_stream` plus `classify_stream(stream)`.\n  - The stage-2 crystallizer carries the stream when its content *is* a sensed title. Sustained-attention notes stay `self`.\n- **Scorer:** `KIND_BASE` reuses `_AUTHORED`/`_WITNESSED`/`_RECEIVED`.\n  - `NEX5_SOURCE_KIND=1` tiers by `source_kind` first; **off (the default) is the by-name behaviour exactly.**\n  - Every named source keeps its band (tested). The one deliberate move is `grounded_scorecard:*` (received→self); it is tier 1, so affinity never scores it.\n- **Backfill:** `source_identity.py --backfill [--apply]` re-derives sense titles to recover streams, inherits streams for copies, and stamps every remaining row by name. It is idempotent.\n- **Nightly audit:** runs at daily_life 03:00 and writes to `source_kind_audit_log`.\n  - Tier check: the stored band against the band recomputed from the producing stream, plus a count of unstamped rows.\n  - Identity-claim floor: claims in her voice may rest only on authored or seeded rows.\n\n## Evidence\n- **Positive control:** the same audit reads **0** on a correctly stamped store and **2** on seeded pre-fix rows (a sense row wearing `authored`, and a headline copied under `counterfactual_node`). The floor fires on an \"I am nex, the intelligence\" headline.\n  - Mutation check: an audit blind to the stream fails the control test, and removing inheritance fails 3 tests.\n- **Snapshot of her live store** (a backup copy; the live files were not touched):\n  - Before backfill: 556 rows, all unstamped, and the audit flags them.\n  - After `--apply`: 274/274 sense rows recovered exactly, and 11 `counterfactual_node` rows turned out to be verbatim headlines, now `world`/`other_mind`.\n  - Result: **0 mismatches, 0 unstamped**, schema tripwire silent.\n- Full suite: 1767 passed, 5 skipped.\n\nApplies at the next deliberate restart: init (migrations + triggers), then `--backfill --apply`, then the flag on.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+            "state": null,
+            "user": null,
+            "assignees": null,
+            "labels": null,
+            "milestone": null,
+            "state_reason": null,
+            "comments": null,
+            "created_at": null,
+            "updated_at": null,
+            "closed_at": null,
+            "display_url": "https://github.com/kron777/Nex_v5.0/pull/30",
+            "display_title": "Build D: source_kind — per-stream provenance at every write boundary (dark by default)"
+          },
+          {
+            "id": null,
+            "url": "https://github.com/kron777/Nex_v5.0/pull/15",
+            "title": "tools: self/world source-boundary check (r11 item 2 bug hunt)",
+            "issue_number": 15,
+            "body": "Round 11, item 2 — self/world source discrimination, elevated to a reusable read-only instrument.\n\nA boundary failure = a belief whose **content** crossed the self/world line while its **source** did not. Measured on exact content, direction by `created_at` order.\n\n**Live result (`data/beliefs.db`):**\n- **A. authored → received (Beam's primary concern): 0 — CLEAN.** The distiller excludes `internal.%` and `external.other_mind` streams (`stage2_dynamic/__init__.py:220`), so self-authored content (fountain insights, chat/persona replies) is never re-ingested as `precipitated_from_sense`. Self-talk is **not** inflating the received band; the next standing-voice re-measure is not threatened by this.\n- **B. received → authored (inverse): 17**, all into `counterfactual_node` — external arxiv/news titles copied verbatim into an authored-tier (0.60) source. 0.1% of the ~17k authored pool; a real but minor opposite-sign boundary issue.\n\n**Follow-up filed (non-blocking):** `counterfactual_node` either shouldn't be authored-tier, or shouldn't carry external content verbatim — tiering/quoting decision, separate from this diagnostic.\n\nRead-only tool, no behaviour change. `PYTHONPATH=. python tools/check_source_boundary.py`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+            "state": null,
+            "user": null,
+            "assignees": null,
+            "labels": null,
+            "milestone": null,
+            "state_reason": null,
+            "comments": null,
+            "created_at": null,
+            "updated_at": null,
+            "closed_at": null,
+            "display_url": "https://github.com/kron777/Nex_v5.0/pull/15",
+            "display_title": "tools: self/world source-boundary check (r11 item 2 bug hunt)"
+          }
+        ]
+      }
+    },
+    {
+      "query": "\"G-51\"",
+      "state": "all",
+      "repository_full_name": "kron777/Nex_v5.0",
+      "topn": 20,
+      "result": {
+        "issues": [
+          {
+            "id": null,
+            "url": "https://github.com/kron777/Nex_v5.0/pull/144",
+            "title": "Phase 0: reconcile Warrant, lineage and graph producer evidence",
+            "issue_number": 144,
+            "body": "## Stack position\n\nThis is a documentation-only follow-on to [PR #142](https://github.com/kron777/Nex_v5.0/pull/142), which records G-51. It targets the G-51 evidence branch so the verified defect register remains sequential.\n\n## Warrant: G-52–G-54 and §87\n\n**G-52 — timestamp-only use-day cursors.** WarrantRecorder's `belief_lineage` and `arc_members` scans page by `created_at` / `joined_at` only, with strict-greater-than cursors and a 20,000-row batch. Equal-timestamp rows straddling a page boundary can be skipped. `record_synergy()` writes both lineage parents with one shared timestamp; ArcReader similarly stamps members with one timestamp, though ArcLoop is not started in normal boot.\n\n**G-53 — missing walk-anchor source.** WarrantPass sustain scoring includes `substrate_snapshots.walk_anchor_id`, but WarrantRecorder does not read that table. Fountain can populate it through substrate_voice, but that producer requires `NEX5_RECONCILE != '1'`; tracked keepalive sets `NEX5_RECONCILE=1` and also `NEX5_WARRANT_RECORD=1`, so that tracked configuration enables recording but suppresses the specific walk-anchor producer.\n\n**G-54 — retired marker.** WarrantPass selects unpaused rows at or below Tier 7, and WarrantRecorder survival selects unlocked/unpaused T3/T5–6/T7; neither filters the independent `erosion_stage='retired'` marker. Normal Harmonizer retirement writes Tier 8; no normal writer or live lower-tier retired rows were established. This remains a policy/eligibility question.\n\n**§87 — Warrant boot boundary.** Normal `run.py` constructs WarrantRecorder only behind `NEX5_WARRANT_RECORD=1`; tracked keepalive explicitly sets it. It does not set `NEX5_WARRANT`. No normal boot construction/start for WarrantPass was found despite its class docstring; `tools/warrant_validate.py` does one-shot `compute_all()`. The known keepalive path blocker and uninspected user systemd unit mean host-effective flags/process state remain UNKNOWN.\n\n## Lineage and graph topology: G-56–G-58 and §§89–91\n\n**G-56 — RememberLoop parentage.** RememberLoop picks an old/recent pair, composes a linking sentence, and inserts a Tier-6 child, but does not preserve the child ID or either parent ID in `belief_lineage`. Synergizer records two parents, but its `synergy` label may not be the right meaning for temporal recall; the canonical relationship label is unresolved. This is separate from G-25's Gate bypass and G-27's tagging path.\n\n**G-57 — two graph producers share an admission surface.** Stage-2 Diversity EdgeBuilder runs every 60 seconds and writes generic `cross_domain` edges from a broad source and comparison pool. Stage-3 EdgeGenerator runs every 30 minutes but selects only `fountain_insight`/`synergized` beliefs with no edge in either direction. A Stage-2 edge can therefore remove a belief from Stage-3's queue before typed `supports`, `refines` or `opposes` classification. This may be intentional early saturation; no live graph or actual coverage loss was measured.\n\n**G-58 — cumulative edge-builder metric.** Stage-2 EdgeBuilder increments `wrote` based on `cx.total_changes > 0`, which is connection-cumulative. After one successful insert, later ignored duplicates can still increment the counter. This affects log/stat accuracy only, not persisted edges. A per-statement cursor `rowcount` and a duplicate-edge fixture are the bounded future correction.\n\n**§88 — Dormancy ownership.** DiversityLoop has its own 60-second DormancyScanner and its ClockRunner owns a second scanner on the 20-fire fast boundary. Both touch the same population/table with independent cursors. This dual path predates PR #102 and may be intentional; runtime work rate is unmeasured.\n\n## Changes\n\n- Add G-52–G-58 to the existing defect backlog.\n- Add trace §§84–91 with source paths, conditions, coverage gaps and policy boundaries.\n- Update the durable Phase 0 handoff.\n\n## Scope\n\nDocumentation only. No NEX source, tests, schema, cursor, database, edge, flag, service, experiment, baseline, tripwire or frozen specification changed. No local tests were run. These are source-level evidence, lineage, metric or scheduling findings; no live incident or host activation is claimed. Gate 0 remains pending.",
+            "state": null,
+            "user": null,
+            "assignees": null,
+            "labels": null,
+            "milestone": null,
+            "state_reason": null,
+            "comments": null,
+            "created_at": null,
+            "updated_at": null,
+            "closed_at": null,
+            "display_url": "https://github.com/kron777/Nex_v5.0/pull/144",
+            "display_title": "Phase 0: reconcile Warrant, lineage and graph producer evidence"
+          },
+          {
+            "id": null,
+            "url": "https://github.com/kron777/Nex_v5.0/pull/142",
+            "title": "Phase 0: record CounterfactualNode selection-progress gap",
+            "issue_number": 142,
+            "body": "## Purpose\n\nRecord a newly verified source-level problem-selection progress question in the existing Phase 0 evidence set.\n\n## Finding\n\nCounterfactualNode selects one open problem by `last_touched_at ASC LIMIT 1` and runs on a default 300-second loop. Its `_process_one()` path does not update `last_touched_at` or call `ProblemMemory.touch()` after empty retrieval, non-buildable results, Gate rejection, or ACCEPT. Unless another component changes the selected row, it remains the oldest candidate and can be selected again on the next tick. Newer open problems may consequently receive no turn.\n\nThe finding is conditional: no live problem rows or loop history were inspected, and the intended policy (persistent focus versus LRU rotation) is not established.\n\n## Changes\n\n- Add G-51 to the existing verified defect backlog.\n- Extend the open-problem lifecycle audit with the source path and test-coverage gap.\n- Add the finding to the durable Phase 0 handoff.\n\n## Scope and evidence\n\n- Documentation only; no NEX source, tests, schema, flags, data, services, experiments, baselines or tripwires changed.\n- Existing `ProblemMemory.touch()` is noted as a possible reuse point, not prescribed as an approved fix.\n- No local tests were run; this PR records static-source evidence only.\n- Gate 0 remains pending. No behaviour remediation is included.",
+            "state": null,
+            "user": null,
+            "assignees": null,
+            "labels": null,
+            "milestone": null,
+            "state_reason": null,
+            "comments": null,
+            "created_at": null,
+            "updated_at": null,
+            "closed_at": null,
+            "display_url": "https://github.com/kron777/Nex_v5.0/pull/142",
+            "display_title": "Phase 0: record CounterfactualNode selection-progress gap"
+          }
+        ]
+      }
+    }
+  ],
+  "relevant_historical_pr_snapshots": [
+    {
+      "number": 142,
+      "title": "Phase 0: record CounterfactualNode selection-progress gap",
+      "head": "9f41b9c138379ec061985712aa538ae58923a9e1",
+      "state": "closed",
+      "merged": false,
+      "draft": true,
+      "updated_at": "2026-11-27T14:32:40Z",
+      "body": "## Purpose\n\nRecord a newly verified source-level problem-selection progress question in the existing Phase 0 evidence set.\n\n## Finding\n\nCounterfactualNode selects one open problem by `last_touched_at ASC LIMIT 1` and runs on a default 300-second loop. Its `_process_one()` path does not update `last_touched_at` or call `ProblemMemory.touch()` after empty retrieval, non-buildable results, Gate rejection, or ACCEPT. Unless another component changes the selected row, it remains the oldest candidate and can be selected again on the next tick. Newer open problems may consequently receive no turn.\n\nThe finding is conditional: no live problem rows or loop history were inspected, and the intended policy (persistent focus versus LRU rotation) is not established.\n\n## Changes\n\n- Add G-51 to the existing verified defect backlog.\n- Extend the open-problem lifecycle audit with the source path and test-coverage gap.\n- Add the finding to the durable Phase 0 handoff.\n\n## Scope and evidence\n\n- Documentation only; no NEX source, tests, schema, flags, data, services, experiments, baselines or tripwires changed.\n- Existing `ProblemMemory.touch()` is noted as a possible reuse point, not prescribed as an approved fix.\n- No local tests were run; this PR records static-source evidence only.\n- Gate 0 remains pending. No behaviour remediation is included."
+    },
+    {
+      "number": 416,
+      "title": "Complete cooperative producer shutdown validation",
+      "head": "e6d19453e0ec63447d0f0b7fca85ffcd3eef1d1a",
+      "state": "closed",
+      "merged": true,
+      "draft": false,
+      "updated_at": "2026-11-28T11:43:17Z",
+      "body": "## Summary\n- Cooperative stop-aware checkpoints across active producer paths, including Fountain generation, SelfMindView, AffectState, PredictiveSubstrate, DriveEmergence, CompetingDrives, Counterfactual, Diversity, EdgeGenerator, SignalLoop, decoder, GeniusTagger, WarrantRecorder, SelfMaintainShadow and SpeechQueueConsumer.\n- Deterministic regressions for stop boundaries and Writer submit/close races (single submitter and eight concurrent submitters).\n- Source research records for ownership census, shutdown ordering and the voice-request timeout boundary.\n\n## Integration reconciliation\nThis branch was reconstructed on current `main` using a merge commit (`2f926ad874294f6333d88c6c17b9515f47f1cf50`) with current main as first parent and the original candidate as second parent. Comparison found no overlapping non-INDEX paths between the PR changes and the six commits that had advanced main. The INDEX history sections 54–56 were inserted into the current manual without discarding sections 57–58. The plain-text manual mirror was then synchronized to the same candidate index.\n\n## Validation\nThe original source PR's exact-head CI passed at its earlier revision (3,045 passed, 7 skipped, 86 subtests). That is historical evidence only. The reconciled candidate has a new exact head and requires a fresh full baseline CI run before merge. No current-head pass is claimed.\n\n## Boundaries\nCooperative quiescence is not forced cancellation. No shutdown budget, voice timeout, feature flag, schema, cognitive/action authority boundary, frozen S-01–S-25/M1.8 content, Master Roadmap or Gate 0/Phase 1 authority is changed."
+    }
+  ],
+  "limitations": "Scoped title/body searches and current #506 marker. No exhaustive private-worker/branch inventory; refresh ownership before implementation."
+}

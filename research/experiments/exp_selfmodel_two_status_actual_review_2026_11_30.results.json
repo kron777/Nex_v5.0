@@ -1,0 +1,328 @@
+{
+  "status": "independent_source_reproduction_full_raw_and_closed_store_review_passed",
+  "script_sha256": "9f3619fe2d8817b54d1339ba539ef649fde12e7723d9924b4449c21aadc64fdb",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "canonical_reader_source_pins": {
+    "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+    "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+    "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+    "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+  },
+  "receipt_files": {
+    "author": {
+      "path": "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/author.results.json",
+      "sha256": "c92d843adb2a9456bc84f0fa7ceba01e5cd7b069394aba41fd0e7d6922681d24"
+    },
+    "independent": {
+      "path": "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/independent.results.json",
+      "sha256": "c360d98f0e9888a4d9f022669897a1de81ef2282670b4b51d9c5ee96264dc8c1"
+    },
+    "root": {
+      "path": "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-root.results.json",
+      "sha256": "4b17f85d5005a21ccb3640135484e296b331db551dce988163d895656c8c2203"
+    }
+  },
+  "checks": {
+    "author": {
+      "runtime_entries": 1101,
+      "source_pins": 36,
+      "imported_python_pins": 28,
+      "uptime_preserved_exact": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inside_query_snapshot_formatted_counts": [
+        8,
+        5,
+        3
+      ],
+      "source_counts": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer.close": 12,
+        "Writer.write": 368,
+        "Writer.write_many": 2,
+        "Writer.submit": 370,
+        "Writer._run": 12,
+        "BonsaiTree.init_tree": 1,
+        "BonsaiTree.snapshot": 7,
+        "BonsaiTree.attend": 1,
+        "DynamicState.status": 6,
+        "SelfModel.snapshot": 3,
+        "SelfModel.tick": 0,
+        "SelfModel.state": 0,
+        "format_self_state": 3,
+        "build_dynamic": 0,
+        "build_membrane": 0,
+        "run_pipeline": 0,
+        "step_F": 0,
+        "errors.record": 0,
+        "errors._to_disk": 0,
+        "errors._disk_sink": 0
+      },
+      "closed_databases": {
+        "database_count": 6,
+        "closed_bytes_unchanged": true,
+        "all_tables_equal_before_after_closed": true,
+        "file_hashes": {
+          "beliefs": {
+            "bytes": 503808,
+            "sha256": "6e4338595db3a87a366b72a0beb447866f1dd2eaa84e9a5daba8ff2afc9f26e4"
+          },
+          "sense": {
+            "bytes": 20480,
+            "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+          },
+          "dynamic": {
+            "bytes": 339968,
+            "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+          },
+          "intel": {
+            "bytes": 32768,
+            "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+          },
+          "conversations": {
+            "bytes": 282624,
+            "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+          },
+          "probes": {
+            "bytes": 32768,
+            "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+          }
+        },
+        "nonempty_table_counts": {
+          "beliefs": {
+            "belief_blacklist": 20,
+            "beliefs": 76,
+            "sqlite_sequence": 2,
+            "undo_log_meta": 1
+          },
+          "sense": {},
+          "dynamic": {
+            "dynamic_cursor": 1
+          },
+          "intel": {},
+          "conversations": {},
+          "probes": {}
+        }
+      }
+    },
+    "independent": {
+      "runtime_entries": 1101,
+      "source_pins": 36,
+      "imported_python_pins": 28,
+      "uptime_preserved_exact": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inside_query_snapshot_formatted_counts": [
+        8,
+        5,
+        3
+      ],
+      "source_counts": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer.close": 12,
+        "Writer.write": 368,
+        "Writer.write_many": 2,
+        "Writer.submit": 370,
+        "Writer._run": 12,
+        "BonsaiTree.init_tree": 1,
+        "BonsaiTree.snapshot": 7,
+        "BonsaiTree.attend": 1,
+        "DynamicState.status": 6,
+        "SelfModel.snapshot": 3,
+        "SelfModel.tick": 0,
+        "SelfModel.state": 0,
+        "format_self_state": 3,
+        "build_dynamic": 0,
+        "build_membrane": 0,
+        "run_pipeline": 0,
+        "step_F": 0,
+        "errors.record": 0,
+        "errors._to_disk": 0,
+        "errors._disk_sink": 0
+      },
+      "closed_databases": {
+        "database_count": 6,
+        "closed_bytes_unchanged": true,
+        "all_tables_equal_before_after_closed": true,
+        "file_hashes": {
+          "beliefs": {
+            "bytes": 503808,
+            "sha256": "7e8bf396f3c9755c6cd919a8e3c6da1b0011d010d76738f2398a3bb99ffa62ba"
+          },
+          "sense": {
+            "bytes": 20480,
+            "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+          },
+          "dynamic": {
+            "bytes": 339968,
+            "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+          },
+          "intel": {
+            "bytes": 32768,
+            "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+          },
+          "conversations": {
+            "bytes": 282624,
+            "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+          },
+          "probes": {
+            "bytes": 32768,
+            "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+          }
+        },
+        "nonempty_table_counts": {
+          "beliefs": {
+            "belief_blacklist": 20,
+            "beliefs": 76,
+            "sqlite_sequence": 2,
+            "undo_log_meta": 1
+          },
+          "sense": {},
+          "dynamic": {
+            "dynamic_cursor": 1
+          },
+          "intel": {},
+          "conversations": {},
+          "probes": {}
+        }
+      }
+    },
+    "root": {
+      "runtime_entries": 1101,
+      "source_pins": 36,
+      "imported_python_pins": 28,
+      "uptime_preserved_exact": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "inside_query_snapshot_formatted_counts": [
+        8,
+        5,
+        3
+      ],
+      "source_counts": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer.close": 12,
+        "Writer.write": 368,
+        "Writer.write_many": 2,
+        "Writer.submit": 370,
+        "Writer._run": 12,
+        "BonsaiTree.init_tree": 1,
+        "BonsaiTree.snapshot": 7,
+        "BonsaiTree.attend": 1,
+        "DynamicState.status": 6,
+        "SelfModel.snapshot": 3,
+        "SelfModel.tick": 0,
+        "SelfModel.state": 0,
+        "format_self_state": 3,
+        "build_dynamic": 0,
+        "build_membrane": 0,
+        "run_pipeline": 0,
+        "step_F": 0,
+        "errors.record": 0,
+        "errors._to_disk": 0,
+        "errors._disk_sink": 0
+      },
+      "closed_databases": {
+        "database_count": 6,
+        "closed_bytes_unchanged": true,
+        "all_tables_equal_before_after_closed": true,
+        "file_hashes": {
+          "beliefs": {
+            "bytes": 503808,
+            "sha256": "2661ee305114663473fbac03d13c517ca48b025232440dc323f1ea3d5c0d080b"
+          },
+          "sense": {
+            "bytes": 20480,
+            "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+          },
+          "dynamic": {
+            "bytes": 339968,
+            "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+          },
+          "intel": {
+            "bytes": 32768,
+            "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+          },
+          "conversations": {
+            "bytes": 282624,
+            "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+          },
+          "probes": {
+            "bytes": 32768,
+            "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+          }
+        },
+        "nonempty_table_counts": {
+          "beliefs": {
+            "belief_blacklist": 20,
+            "beliefs": 76,
+            "sqlite_sequence": 2,
+            "undo_log_meta": 1
+          },
+          "sense": {},
+          "dynamic": {
+            "dynamic_cursor": 1
+          },
+          "intel": {},
+          "conversations": {},
+          "probes": {}
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "independent": {
+      "raw_different_leaves": 477,
+      "different_leaves_after_literal_runtime_remap": 464,
+      "raw_diff_file": "raw-diff-author-independent.json",
+      "raw_diff_sha256": "696e3f148b6dfaa539c38b0353714ddcbb5604f6a25430e45f49630f07c9dc27",
+      "remaining_stable_differences": 0,
+      "normalized_full_sha256": "391053b61de88ae94536890cdbcbd9385c49faef27972cacee7b3b15d2eb904d"
+    },
+    "root": {
+      "raw_different_leaves": 477,
+      "different_leaves_after_literal_runtime_remap": 464,
+      "raw_diff_file": "raw-diff-author-root.json",
+      "raw_diff_sha256": "135aaa9b401589786ac78dfa25aa1859bce9638c857288048ca3182899a507fa",
+      "remaining_stable_differences": 0,
+      "normalized_full_sha256": "391053b61de88ae94536890cdbcbd9385c49faef27972cacee7b3b15d2eb904d"
+    }
+  },
+  "projection_sha256": "8355a4aab7313c5e251007c022a531342a7904d6aa5c412bfc3d0f277b99ed57",
+  "full_normalized_sha256": "391053b61de88ae94536890cdbcbd9385c49faef27972cacee7b3b15d2eb904d",
+  "normalization_rules": [
+    "Literal runtime-root prefix only; driver/helper paths already agree and remain exact.",
+    "Six source-owned branch lists, the first-status retained copy, final tree, mutation node records, three snapshot clocks and dynamic start are validated as repeated real-time relationships before replacing only their named timestamps.",
+    "All six integer uptimes remain exactly0 in every run and are NOT normalized in the full comparison.",
+    "Exactly the three measured inside-source parameter lists plus their complete-call-list copies are sorted only after exact SQL, thirteen unique members, real8-row results and canonical closed-store query agreement verify.",
+    "All three complete logical-store images retain every row/field; only76 belief created_at values,20 blacklist added_at values and one SQLite installed_at value are replaced after validating original seed source groups and per-run before/after/closed equality.",
+    "Only the closed beliefs DB hash is replaced after all6 actual files are hash-checked, all tables read through canonical Reader, and unchanged database bytes verified. Other DB hashes and every size remain exact.",
+    "Six finite nonnegative close durations and two recomputed worktree inventory digests are replaced. Full runtime maps agree across worktrees except their literal .git linkage file."
+  ],
+  "scope": [
+    "One deliberately scheduled original Bonsai attendance, not an observed host race or within-status atomicity test.",
+    "Actual canonical initialization and direct SelfModel/formatter with real unchanged seed data; no HTTP/model/pipeline/faculty execution.",
+    "Named main/new-worker-thread source profiling begins after imports and ends after Writer cleanup; it is not universal I/O monitoring.",
+    "Historical validator requires original closed stores and runtime paths. Portable reproduction uses the separately frozen driver.",
+    "No cross-field atomicity contract, production remedy, model uptake, native visibility or Gate0 advancement is established."
+  ]
+}

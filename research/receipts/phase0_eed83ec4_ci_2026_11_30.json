@@ -1,0 +1,57 @@
+{
+  "status": "completed_success_independently_verified",
+  "checked_utc": "2026-11-30T14:25:42.170594+00:00",
+  "reviewer": "/root/formatter_followthrough",
+  "repository": "kron777/Nex_v5.0",
+  "publication_head": "eed83ec4f879293af9e3b7330216df6203677f4a",
+  "publication_parent": "29d0d31c16132c1e9aa839176b7cb75ad6c7f1b4",
+  "workflow_run": 46434779138,
+  "job": 141903720412,
+  "workflow_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46434779138",
+  "actual_tested_merge": "e0753f6e24decee87444ee38af2c6e938c1cbf64",
+  "tested_base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "pytest": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 260.88,
+    "intentional_deselections": 0
+  },
+  "sandbox": "OK",
+  "baseline": "OK",
+  "mind_map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "warnings": [
+      "meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+      "meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+      "p13_finitude: UNBLOCK 2026-11-21 PAST DUE (two emitted lines)"
+    ]
+  },
+  "log": {
+    "path": "/workspace/scratch/2c1bbb32384d/formatter-publication-ci/job_141903720412.log",
+    "bytes": 165396,
+    "lines": 1320,
+    "sha256": "10da88181e48811678fa6eed80286683d9b0434a6c37650ab47ab0ff46cfba6b"
+  },
+  "source_lines": [
+    "2026-11-30T14:03:44.0350955Z HEAD is now at e0753f6e Merge eed83ec4f879293af9e3b7330216df6203677f4a into a5648e35ba71a949259a50a898845f66ec834431",
+    "2026-11-30T14:03:44.0421599Z [command]/usr/bin/git log -1 --format=%H",
+    "2026-11-30T14:03:44.0449353Z e0753f6e24decee87444ee38af2c6e938c1cbf64",
+    "2026-11-30T14:05:58.2996941Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network",
+    "2026-11-30T14:05:58.4358640Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run.",
+    "2026-11-30T14:10:20.1045693Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 260.88s (0:04:20)",
+    "2026-11-30T14:10:21.9819099Z [baseline] OK \u2014 no failures outside the known-intentional set.",
+    "2026-11-30T14:10:24.5368359Z 30 nodes | 0 unverified | 12 dark | 2 blocked",
+    "2026-11-30T14:10:24.5368837Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+    "2026-11-30T14:10:24.5369656Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+    "2026-11-30T14:10:24.5370412Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+    "2026-11-30T14:10:24.5370796Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+  ],
+  "scope": "Completed repository CI at the named synthetic merge. The standalone research replay and actual two-status protocol are not collected by this CI; no inference that they executed.",
+  "publication_tree": "47132bc784629838e045c7c0f1d7488389f72182",
+  "publication_parent_verified_from_git": true
+}

@@ -1,0 +1,120 @@
+{
+  "status": "independent_replay_passed",
+  "reviewer": "/root/formatter_followthrough",
+  "checked_utc": "2026-11-30T14:25:21.005707+00:00",
+  "publication_head": "eed83ec4f879293af9e3b7330216df6203677f4a",
+  "publication_parent": "29d0d31c16132c1e9aa839176b7cb75ad6c7f1b4",
+  "publication_tree": "47132bc784629838e045c7c0f1d7488389f72182",
+  "runtime_pin": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "source_verification": {
+    "complete_formatter_exact_to_runtime": true,
+    "runtime_source_git_blob": "c3646242ee244d7434228fcabf0550ebd0d37947",
+    "formatter_excerpt_git_blob": "2609faf26530adf010a81e5418335f29d6756129",
+    "captured_input_exact_projection_of_three_historical_cases": true,
+    "historical_receipt_git_blob": "b048cb06c48f42e570fa640926f8b008e7d48090"
+  },
+  "preservation": {
+    "parent_paths_retained": 1190,
+    "current_paths": 1197,
+    "missing_paths": [],
+    "prior_research_byte_identical": 218,
+    "only_existing_changed": [
+      "INDEX.md",
+      "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "PHASE0_HANDOFF.md",
+      "docs/nex manual.txt"
+    ],
+    "parent_modes_unchanged": true,
+    "added_paths": [
+      "research/NEX_SELFMODEL_FORMATTER_PROJECTION_REPLAY_2026-11-30.md",
+      "research/experiments/selfmodel_formatter_projection_2026_11_30/captured_snapshots.json",
+      "research/experiments/selfmodel_formatter_projection_2026_11_30/execution.json",
+      "research/experiments/selfmodel_formatter_projection_2026_11_30/first.results.json",
+      "research/experiments/selfmodel_formatter_projection_2026_11_30/formatter.source.txt",
+      "research/experiments/selfmodel_formatter_projection_2026_11_30/projection.py",
+      "research/experiments/selfmodel_formatter_projection_2026_11_30/second.results.json"
+    ],
+    "index_mirror_same_blob": "2077584da4492638065df03c2491e777e890ca7e",
+    "published_replay_artifacts_unchanged_by_execution": true,
+    "private_copied_artifacts_unchanged": true,
+    "unexpected_private_instrument_files": []
+  },
+  "published_files": {
+    "research/experiments/selfmodel_formatter_projection_2026_11_30/captured_snapshots.json": {
+      "git_blob": "d27dd2dd1ee0c4527e09dfd84ec5cb38177a5f87",
+      "sha256": "2f12842a30de1c7f79f87e805a4836227832e874fcfdf790e07967211bb5c63d",
+      "bytes": 3819
+    },
+    "research/experiments/selfmodel_formatter_projection_2026_11_30/execution.json": {
+      "git_blob": "67af1f60373ea4ccfe19701feabf4c391d077b0a",
+      "sha256": "9f4aea743051dcc3ba7e5d6979aa8fbece1744814ffb851dd3e4dd0ef16c7059",
+      "bytes": 3038
+    },
+    "research/experiments/selfmodel_formatter_projection_2026_11_30/first.results.json": {
+      "git_blob": "c1fcef42c76b965417f6cacea1902d3599ca861e",
+      "sha256": "8be023088018a53cbe54780a007e44234dd90b972487b027e03f4e1d3957fd00",
+      "bytes": 19313
+    },
+    "research/experiments/selfmodel_formatter_projection_2026_11_30/formatter.source.txt": {
+      "git_blob": "2609faf26530adf010a81e5418335f29d6756129",
+      "sha256": "8605b55cf0fb67921c8815b8f2b7bf4a1c139884952335ec6248d53020d59b35",
+      "bytes": 2273
+    },
+    "research/experiments/selfmodel_formatter_projection_2026_11_30/projection.py": {
+      "git_blob": "914ba1ee0daec903b3f19701247ac138f5667797",
+      "sha256": "c5438ed624c53fcddbefad6097422073807c95d2e858fb703ece075fe7d0c106",
+      "bytes": 4466
+    },
+    "research/experiments/selfmodel_formatter_projection_2026_11_30/second.results.json": {
+      "git_blob": "c1fcef42c76b965417f6cacea1902d3599ca861e",
+      "sha256": "8be023088018a53cbe54780a007e44234dd90b972487b027e03f4e1d3957fd00",
+      "bytes": 19313
+    }
+  },
+  "execution": {
+    "command": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "/workspace/scratch/2c1bbb32384d/formatter-independent/instrument/projection.py",
+      "/workspace/scratch/2c1bbb32384d/formatter-independent/independent.results.json"
+    ],
+    "cwd": "/workspace/scratch/2c1bbb32384d/formatter-independent/instrument",
+    "started_utc": "2026-11-30T14:25:20.959242+00:00",
+    "finished_utc": "2026-11-30T14:25:21.005707+00:00",
+    "returncode": 0,
+    "stdout": "12 observations passed\n",
+    "stderr": "",
+    "bytecode_disabled": true,
+    "destination": "/workspace/scratch/2c1bbb32384d/formatter-independent/independent.results.json",
+    "new_exclusive_destination_outside_instrument_and_runtime": true
+  },
+  "result": {
+    "passed": 12,
+    "historical_observations": 3,
+    "synthetic_observations": 9,
+    "published_receipt_sha256": "8be023088018a53cbe54780a007e44234dd90b972487b027e03f4e1d3957fd00",
+    "independent_receipt_sha256": "1b2fa23c4278a43b9fd910d1bc83eab3459433050e01bd7c1e7290a44001a321",
+    "raw_receipts_byte_identical": false,
+    "complete_raw_differences": [
+      {
+        "path": "$.python",
+        "published": "3.13.5",
+        "independent": "3.12.14"
+      }
+    ],
+    "comparison_after_removing_only_python_version": {
+      "equal": true,
+      "canonical_json_sha256": "a3eac297e22caf88dba09b90ad1611ecca03080b4b04cb5ffafec0685ec72c12",
+      "no_other_fields_removed": true
+    }
+  },
+  "scope": [
+    "One independent execution of the unchanged portable formatter wrapper and unchanged pinned inputs.",
+    "Real source formatter only, three historical captured snapshots and nine explicitly synthetic field perturbations.",
+    "No real Bonsai/DynamicState/status/snapshot/canonical storage/HTTP/model/native GUI execution.",
+    "The original three output refusal controls were inspected in the saved execution record but not independently rerun.",
+    "The original docstring phrase no host activity must be read narrowly: this CLI does ordinary local Python/file I/O; no runtime-host sensing or activity is established.",
+    "The original receipt scope says no SelfModel.status; the relevant unexecuted production method is SelfModel.snapshot. No result is changed by this naming imprecision.",
+    "The actual queued two-status protocol remains separate; this replay cannot establish that a mixed dictionary occurs."
+  ]
+}

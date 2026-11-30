@@ -1,0 +1,164 @@
+{
+  "prepared_utc": "2026-11-30T14:34:07.835818+00:00",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_head": "eed83ec4f879293af9e3b7330216df6203677f4a",
+  "source_scope": "Named inspected source/test/doc files, not exhaustive transitive dependencies. No new runtime execution.",
+  "runtime_sources": [
+    {
+      "path": "run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+      "git_blob": "8ebe33c251e874b16107428eb4e92cf6301a4621",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_counterfactual/counterfactual_node.py",
+      "bytes": 10116,
+      "sha256": "5cbc770b3045346d1e78f7a3b18c0fc1ffbbc5a12d22561491237033ba2312e9",
+      "git_blob": "f833fcd9ecd914478bb7d0c156493ac238082aba",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage7_sustained/problem_memory.py",
+      "bytes": 15268,
+      "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3",
+      "git_blob": "720ff939062ffbe52ff36da926f7aff71eb701ec",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_throw_net/time_fetch.py",
+      "bytes": 10284,
+      "sha256": "32fb33742d3d9eeb24c5b8cf54f016a6529674f1bd7167e3661a4a69c0832919",
+      "git_blob": "7a97a76a48eb54d621d1a436fc5c64d5f6ddfd7b",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_throw_net/refinement_engine.py",
+      "bytes": 8788,
+      "sha256": "5257190accb297129501c7aa523623e91ec6a1583e0c139e331f13aadf4d222d",
+      "git_blob": "f58c28ddade6ee8230dd474585d064b3404a9b2d",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_self_narrative/self_narrative.py",
+      "bytes": 7351,
+      "sha256": "7dfe3adbc9e98627a1ddc8dfa8c7b97a06c13ee5f171633bc28fe4e2a4c155f2",
+      "git_blob": "15d8c1dd1de8332b3d12e06a096aac2c0b2b2cb3",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/tag_protocol/tag_ops.py",
+      "bytes": 10940,
+      "sha256": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead",
+      "git_blob": "d12b8d82767a22fae03b65484c34163fc99b48f7",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/sustained/focus_loop.py",
+      "bytes": 12673,
+      "sha256": "5b6451dcaf809529f58d60ae157685b590f06909e8803dff08d1575ad4637e15",
+      "git_blob": "7096072a3d347cef5844ee4d7934b62ac86fbe85",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "git_blob": "ecaa6982544e883a50dbf85c5de1e10f74180c67",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_counterfactual_node.py",
+      "bytes": 20808,
+      "sha256": "07b63dea1e108985afc5072c5319ae4a677ca43d1883daa84bc59dbd6075af29",
+      "git_blob": "1cd15a6a5c0bfe115791eec9a3aae4b4d088a3f8",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_counterfactual_shutdown.py",
+      "bytes": 3721,
+      "sha256": "a9353499ff57547fb8b77383f356d3fdd7081f2eb9357636da6e685cc1465586",
+      "git_blob": "7ee5141ca519ac1e3fbb70fb611dadfe7e7be9ee",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_problem_memory.py",
+      "bytes": 13386,
+      "sha256": "a88f39dcb4da0e1012069813758a1fed3d58d571f3b55bc1322cba8e5fa7e5e8",
+      "git_blob": "9497aebd0e8d9abcf1d694364939c52ad1ed3d0f",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_focus_loop.py",
+      "bytes": 4153,
+      "sha256": "2115374a4715a3b116fc65ce211045fc7a3c535c1d96615888dba09abd1d1303",
+      "git_blob": "92a323e6149c6b5f3999632d18d33bdd39fde72f",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_throw_net_time_fetch.py",
+      "bytes": 18108,
+      "sha256": "9c2cb500a87ec48b9b2605cb327e04020e36f265b44c3d1c1613032851f2e9ee",
+      "git_blob": "b8d48de2340210a62c14745090a0332045d49562",
+      "same_bytes_at_documentation_head": true
+    }
+  ],
+  "documentation_sources": [
+    {
+      "path": "INDEX.md",
+      "bytes": 607134,
+      "sha256": "92cf4ba1b71503348ced5258e19eb41c3abd67248aa05c51d7fa28e583f43303",
+      "git_blob": "2077584da4492638065df03c2491e777e890ca7e"
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "bytes": 118784,
+      "sha256": "69cc0ef33be84b98482a388bc252bbb887599d115c2eefd02131c5b032a1240f",
+      "git_blob": "8d8693cf17ecf1fe9b40acc245f6e65cbcfa3093"
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "bytes": 199220,
+      "sha256": "b7f253c2ad1c94d9ef58e7c5da284fed0f3b9bed952245096e092c593c24a320",
+      "git_blob": "f548e9aa8af481b5b0b7f0109677be971113a30b"
+    },
+    {
+      "path": "docs/nex manual.txt",
+      "bytes": 351767,
+      "sha256": "d78597a52a75dc596fa708e79d19250d7164b28516142de26ac1c49af04582e3",
+      "git_blob": "b031aa586342183755c3392f50822ef8be1257b2"
+    },
+    {
+      "path": "theory_x/COUNTERFACTUAL_NODE_SPEC.md",
+      "bytes": 17999,
+      "sha256": "2fea913f09cffc65afb6166bb70fb6cd32e78a01ddde6569186f695b989f5f25",
+      "git_blob": "927eb4ee3d63c0d70ecfafef379fedeaef9fd02b"
+    },
+    {
+      "path": "research/COUNTERFACTUAL_STOP_AWARE_SHUTDOWN_2026-11-28.md",
+      "bytes": 2828,
+      "sha256": "99e1436a5b34fd961b397bd2a3f4ef13bad2dea265ccfcdd362e3da5fcdcb8fe",
+      "git_blob": "bae52351ef54b3347d5612035a8946c143c4e63a"
+    },
+    {
+      "path": "research/NEX_CONTINUITY_MECHANISMS_CROSSWALK_2026-11-29.md",
+      "bytes": 13703,
+      "sha256": "12b7d63d0562695716ef6d37c114415046e15df8fb0159969207f1a9cdef572b",
+      "git_blob": "4e4212b099a5609302a38aff12d2303c457e1e0c"
+    },
+    {
+      "path": "research/NEX_SENTENCE_TO_OPERATION_BOUNDARY_REFRESH_2026-11-29.md",
+      "bytes": 12770,
+      "sha256": "4d51a52b1cadf094826fd82d912dca884ed77e03e89326c6098f9e132631dae1",
+      "git_blob": "344b2633d6a8c55f98e55cc8dc105b39b988de18"
+    }
+  ],
+  "local_history_shallow": true
+}

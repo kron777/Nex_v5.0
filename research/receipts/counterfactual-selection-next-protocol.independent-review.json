@@ -1,0 +1,52 @@
+{
+  "status": "independent_source_scope_review_passed",
+  "reviewer": "/root/two_status_fixture",
+  "recorded_utc": "2026-11-30T14:39:04.393059+00:00",
+  "execution_scope": "Read-only source, documentation, ownership and duplicate-evidence review. No Counterfactual fixture or tests executed.",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_head": "eed83ec4f879293af9e3b7330216df6203677f4a",
+  "protocol_sha256": "9e1073bad00025e60270080780bd0dd39bbf7b7cf891111eab55e2d9f11c52c4",
+  "source_receipt_sha256": "784434e5af7e1ef45faac8f7a1b1ff7c4d6974085304cd8d600afcf0d5ca0a1a",
+  "verified_runtime_pins": 15,
+  "verified_committed_documentation_pins": 8,
+  "runtime_clean": true,
+  "ownership": {
+    "checked_pr_head": "eed83ec4f879293af9e3b7330216df6203677f4a",
+    "checked_pr_updated_at": "2026-11-30T14:36:30Z",
+    "checked_active_marker": "<!-- active-research-work -->\n## Active research ownership — 30 November 2026\n\nWork is implementing and independently reviewing the **actual Bonsai attendance between SelfModel's two original status reads**, from research/NEX_SELFMODEL_TWO_STATUS_NEXT_PROTOCOL_2026-11-30.md. Provisionally reserve **INDEX §197 / Supplement 120**, subject to a fresh remote numbering check. The three direct observations preserve one real shared DynamicState/Bonsai tree, six original status returns captured by value, one original attendance, complete snapshots and exact formatter strings. Canonical temporary Readers/Writers remain real; no HTTP/model call, clock patch, fabricated status or background faculty loop is needed. Source predictions 0/0, 0/1 and 1/1 are not yet measured. The formatter omits meta-awareness; no contradictory model text or atomicity requirement is assumed.\n\nRoot owns documentation/publication; two_status_fixture implements, two_status_review independently reviews/reproduces. formatter_followthrough separately verifies eed83ec4 CI and independently replays the already-published §196 formatter artifact. Do not duplicate these tasks while this marker is active. The completed §193–196 studies and all previous artifacts remain preserved.\n\nThe next distinct core task is also assigned to Work: **G-51 actual CounterfactualNode selection with two open problems, genuine empty TimeFetch retrieval and one explicit ProblemMemory.touch control**, provisionally **INDEX §198 / Supplement 121**. formatter_followthrough is preparing the source-pinned protocol and then implementing it after two_status_fixture's independent scope review; root will reproduce and two_status_fixture will independently validate the frozen instrument. Predictions A/A then B remain unmeasured. Real ProblemMemory/SelfNarrative hooks and canonical Owners are retained; no fairness/rotation policy, Gate repair, scheduling change or host starvation claim is authorized. Do not duplicate this assigned task.\n\nNo production, frozen authority, browser restriction, merge or Gate 0 change.\n<!-- end-active-research-work -->"
+  },
+  "decision": "A useful distinct bounded characterization of the existing G-51 empty-retrieval branch and its dependency on another writer. No execution blocker.",
+  "source_confirmations": [
+    "ProblemMemory.open produces actual tags, two time fields from one real clock read, and a canonical problem INSERT; its configured real SelfNarrative hook adds a separate persisted problem_opened row.",
+    "run.py passes the shared conversations/beliefs owners, the same ProblemMemory, original TimeFetch and RefinementEngine into CounterfactualNode.",
+    "Actual selection is state=open ordered by last_touched_at ASC LIMIT1, with no secondary tie-breaker.",
+    "Actual TimeFetch.fetch_from_beliefs extracts nonempty keywords and reads confidence>0.4, content length>30 matches with limit10; a healthy zero-row result exits before refinement/Gate.",
+    "The tick counter advances after a caught processing exception; TimeFetch can also catch a read error and return an empty list. Neither counter nor empty list alone proves healthy execution.",
+    "ProblemMemory.touch changes only the named row last_touched_at; no Counterfactual touch occurs on the selected path.",
+    "A real Fountain RECONCILE writeback conditionally calls touch; ProblemMemory observe/update_plan/close/decay and FocusLoop observation writes also change touched time, and GUI unflag can reinsert with a fresh touched time. No global forever-unchanged claim follows.",
+    "Current direct tick has no interval guard; start_loop owns the300second wait. The historical spec differs on ordering, direct guard, full TimeFetch sweep and promotion."
+  ],
+  "required_oracles": [
+    "Exactly2actual opens with successful original tag generation, stored matching tags, and2persisted original narrative hooks.",
+    "Capture stderr and reject the tag-generation fallback diagnostic: ProblemMemory.open prints the exception and substitutes[] without errors.record.",
+    "Strict actual A.created/touched<B.created/touched; after exactly1original touch(A), require committed A.touched>B.touched. Reject ties/reversed setup; no timestamp rewrites or clock patches.",
+    "Exactly3original tick/process/selection/fetch completions; actual successful SQL returns and independent nonempty-keyword empty-pool confirmation.",
+    "All checks outside production catches; retain instrumentation exceptions and fail rather than treat them as empty-result success.",
+    "No refinement/Gate/promotion/belief insertion on this branch; distinguish dynamic observation from declarations.",
+    "Preserve both complete rows after every action, and require only the explicit touch changes A.last_touched_at.",
+    "Retain all raw measured timestamp relations; no blanket normalization of the fields driving selection."
+  ],
+  "duplicate_review": {
+    "inspected": "Counterfactual unit tests, cooperative shutdown tests, AppState producer-close tests, ProblemMemory/FocusLoop/TimeFetch tests, current G-51 backlog and named crosswalk/shutdown/ownership research.",
+    "found_same_actual_two_problem_progression": false,
+    "existing_tests": "Single-problem behavior uses mocked retrieval/refinement/Gate. Shutdown/owner-close tests cover other boundaries. No same actual A/A/B sequence located in inspected source/research.",
+    "limits": "Scoped search and shallow local history; not an exhaustive statement about every private branch or old experiment."
+  },
+  "historical_authority_note": "The historical specification header records locked design sessions with Jon; its footer calls the document AMENDED DRAFT awaiting review. Preserve both statements. This review does not adjudicate governing approval or infer a fairness requirement.",
+  "review_correction": "An initial header-only comment questioned the draft label; full-file search found the explicit draft footer. Reviewer corrected that incomplete comment before finalization; current protocol accurately records both statements.",
+  "limits": [
+    "No new experiment executed by this review.",
+    "No host cadence/starvation/frequency, Fountain execution/effective flags, fairness contract, repair or Gate0 advancement is established.",
+    "Only healthy empty-retrieval selection is assigned; nonbuildable/Gate/lifecycle branches remain outside scope."
+  ]
+}

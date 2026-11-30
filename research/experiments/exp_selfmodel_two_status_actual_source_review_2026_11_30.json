@@ -1,0 +1,147 @@
+{
+  "scope": "Independent static source, constructor and prior-test review; experiment not yet run",
+  "reviewed_utc": "2026-11-30T14:24:14.351820+00:00",
+  "runtime": "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "protocol_sha256": "42255f45568d67679a70e222d3a817aba4d3baf395d7e02a31300c1aef62b66d",
+  "runtime_pins": [
+    {
+      "path": "run.py",
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+      "bytes": 47102
+    },
+    {
+      "path": "theory_x/stage2_dynamic/__init__.py",
+      "sha256": "b6209f7bd69e68079e49fa3ac01c6bbcc6cb5eae7429ec06d077edeb495d8909",
+      "bytes": 30964
+    },
+    {
+      "path": "theory_x/stage2_dynamic/bonsai.py",
+      "sha256": "9c84e3be7c0431a5ad7e8e7b4c8dd6894b6ed307600975aefd9a05898f5d0eb4",
+      "bytes": 14271
+    },
+    {
+      "path": "theory_x/stage2_dynamic/membrane.py",
+      "sha256": "f28f7d21015012cbc3abdfd524cc06c021121ade91106060e3ccb64334fdce51",
+      "bytes": 2792
+    },
+    {
+      "path": "theory_x/stage2_dynamic/pipeline.py",
+      "sha256": "b1fc232cf582e25553f0a5609236f9dd6038cce5ac82b1291f6062d579119095",
+      "bytes": 5649
+    },
+    {
+      "path": "theory_x/stage4_membrane/self_model.py",
+      "sha256": "73633c194b4c072cf2cf2a769c377996936cb3eada43a1ae69d67704064d283e",
+      "bytes": 10813
+    },
+    {
+      "path": "theory_x/stage4_membrane/router.py",
+      "sha256": "be8352b874c057dd557aa1e7478216ee68c6760c7e03968edcc264cbba8421e4",
+      "bytes": 5202
+    },
+    {
+      "path": "theory_x/stage4_membrane/__init__.py",
+      "sha256": "cb78ad779502f2efd65ca693477127d1ecf85ac45d6f6b016900b32b547c4f77",
+      "bytes": 4639
+    },
+    {
+      "path": "gui/server.py",
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "bytes": 224786
+    },
+    {
+      "path": "gui/static/app.js",
+      "sha256": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+      "bytes": 87706
+    },
+    {
+      "path": "tests/test_meta_awareness_wire_characterization.py",
+      "sha256": "22fe1716ec7333fb5bc72aa909f65481df301fdb1ef2ab91d8104a01c16d39f1",
+      "bytes": 3077
+    },
+    {
+      "path": "tests/test_self_model.py",
+      "sha256": "76cd2ec4a39f4381514599961c8b4477781019194253b4251ee3bc4bf26efb2d",
+      "bytes": 10233
+    },
+    {
+      "path": "tests/test_membrane.py",
+      "sha256": "a819581ca5875781a0e46bcdcb13590dfaf58963d54cc54e21cdf4aeae2af5ce",
+      "bytes": 18007
+    },
+    {
+      "path": "tests/test_dynamic.py",
+      "sha256": "5ec5272621d3f31eef7db52910dc4085aef06fcae4e7eae5651f4808a74bec01",
+      "bytes": 28074
+    },
+    {
+      "path": "tests/test_dynamic_concurrency_characterization.py",
+      "sha256": "8a94fc3493270810399a8c62c69ce040c4dfb3600317da4f0d1c3588ed6a8140",
+      "bytes": 7952
+    },
+    {
+      "path": "theory_x/SELF_MODEL_DESIGN.md",
+      "sha256": "ab3b311097652228844a8845721c1d426c24c21177a2f6be53a4091984413c7c",
+      "bytes": 17115
+    },
+    {
+      "path": "theory_x/SELF_MODEL_B1_DESIGN.md",
+      "sha256": "a4ffdd062f110e7e91d0fc1229327f3f43f46c89b730f018a4bb305f912051db",
+      "bytes": 10524
+    }
+  ],
+  "historical_docs_head": "f90e8f47abe340768998ee6dd563d0133c8410ba",
+  "historical_documentation_pins": [
+    {
+      "path": "INDEX.md",
+      "sha256": "14460690ac77fee05da84b49b1ff9b0e1ea06510b8991d0e6ccc1e33a711426b",
+      "bytes": 600379
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "sha256": "ff1ee0999df09f3bfcacf2657948b00e12c2920f178c7096a391b0caa1859d16",
+      "bytes": 194921
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "sha256": "14460690ac77fee05da84b49b1ff9b0e1ea06510b8991d0e6ccc1e33a711426b",
+      "bytes": 600379
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "sha256": "95267ed04dc6fc317ed29c6e2758b25c558b11c43a26c47eae7b27e8a46d27f6",
+      "bytes": 116825
+    },
+    {
+      "path": "research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md",
+      "sha256": "e06b5ec894214542c0ed5c16b2da21d2ad2dad9b647dc1e983afe5125d36f903",
+      "bytes": 5894
+    },
+    {
+      "path": "research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md",
+      "sha256": "13f4fa71c858712fed9db97ffe3aa1f7dcebedf56b0bff0501adfebf3258c750",
+      "bytes": 9377
+    },
+    {
+      "path": "research/NEX_BONSAI_FOUNTAIN_WORKSPACE_TRACE_2026-11-28.md",
+      "sha256": "a4db084ae95fbb55b5d55c0ddba6a605c3e49847e2ce4269f1340e6920f632d1",
+      "bytes": 6562
+    }
+  ],
+  "findings": [
+    "SelfModel.snapshot makes two independent status calls inside two separate broad exception catches; post-return validation is required to distinguish swallowed instrumentation failures.",
+    "DynamicState.status delegates to a real BonsaiTree.snapshot and returns its full branch list and active count, alongside aperture, pipeline/consolidation fields and physical-clock-derived uptime.",
+    "BonsaiTree.snapshot uses focus>0.05; SelfModel attention uses the same predicate. The real ai_research attend magnitude1 with curiosity_weight1 produces focus0.1, texture0.03 and a real last_attended_at timestamp.",
+    "Direct DynamicState dataclass, BonsaiTree, Stage2 Membrane and SelfModel construction starts no faculty worker. Canonical substrate Writer initialization/close is separate and remains real.",
+    "Production run.py passes one DynamicState to build_membrane, which assigns the same object to SelfModel; builders remain source-only in this bounded execution.",
+    "Step_F uses tree.attend but also adds accumulator/log effects; the proposed direct attendance omits pipeline selection, logs and worker pipeline counter increments.",
+    "format_self_state renders attention and does not access meta_awareness; static fake-status tests are not a real between-read transition.",
+    "Bonsai seed timestamps, real attendance timestamp, DynamicState start/uptime and SelfModel snapshot timestamps must remain in complete raw evidence; no clock patch or blanket numeric normalization is justified."
+  ],
+  "remaining_limits": [
+    "No explicit atomic cross-field contract located by the protocol; current source behavior is the characterization target.",
+    "This schedule is deliberately controlled and does not measure occurrence/frequency of a host race.",
+    "Within-status reads, HTTP/GUI/model execution and any repair remain outside this experiment."
+  ]
+}
