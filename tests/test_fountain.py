@@ -290,6 +290,57 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIn("Beliefs held: 5", prompt)
 
 
+    def test_live_world_bridge_events_are_prompt_injected_and_logged_without_fire_id(self):
+        """Characterize the current live prompt path; not the intended log-link contract."""
+        from substrate import db_paths
+        from theory_x.stage6_fountain.generator import FountainGenerator
+        from theory_x.world_bridge.selector import WorldBridgeSelector
+
+        now = time.time()
+        payload = json.dumps({
+            "title": "A new world event",
+            "summary": "A substantive report about a fresh scientific observation.",
+        })
+        self.writers["sense"].write(
+            "INSERT INTO sense_events (stream, payload, provenance, timestamp) "
+            "VALUES (?, ?, ?, ?)",
+            ("news.test", payload, "test://world-bridge-prompt", now - 5),
+        )
+
+        paths = db_paths()
+        selector = WorldBridgeSelector(
+            sense_db_path=str(paths["sense"]),
+            beliefs_db_path=str(paths["beliefs"]),
+            sense_reader=self.readers["sense"],
+            beliefs_writer=self.writers["beliefs"],
+        )
+        gen = FountainGenerator(
+            sense_writer=self.writers["sense"],
+            dynamic_writer=self.writers["dynamic"],
+            voice_client=_mock_voice_client(),
+            dynamic_reader=self.readers["dynamic"],
+            world_bridge_selector=selector,
+        )
+
+        prompt, _ = gen._build_prompt(
+            _mock_dynamic_state().status(), 5, {"5": 5},
+        )
+
+        self.assertIn("What's happening in the world right now:", prompt)
+        self.assertIn("A new world event", prompt)
+
+        # The current generator calls select_and_log(mark_injected=True) but
+        # does not supply fountain_event_id. This pins current source behavior;
+        # it does not decide whether a future per-fire link is required.
+        logged = self.readers["beliefs"].read_one(
+            "SELECT fountain_event_id, injected, selection_count, notes "
+            "FROM world_bridge_log ORDER BY id DESC LIMIT 1"
+        )
+        self.assertIsNone(logged["fountain_event_id"])
+        self.assertEqual(logged["injected"], 1)
+        self.assertEqual(logged["selection_count"], 1)
+
+
 # ---- FountainState ------------------------------------------------------------
 
 class TestFountainState(unittest.TestCase):
