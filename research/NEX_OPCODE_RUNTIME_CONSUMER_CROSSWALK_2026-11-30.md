@@ -141,3 +141,8 @@ PR #511 now enables the default-off overlay for the full Fountain generation and
 This is a useful precision correction: Fountain does have a prompt-level causal trace and an output writer-delta chain, but the WorldBridge selector write is outside that trace. The aggregate prompt digest cannot identify the individual sense row; the selector's persisted selection JSON drops the source ID; the live caller omits the Fountain fire ID. The current tests do not introduce raw prompt/source text into the trace or modify trace policy.
 
 Current PR #511 test head: `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`. Exact-head workflow must complete before calling the characterization test-verified.
+
+
+### §170 evidence wording correction — PR #511 trace coverage supersedes earlier note
+
+This correction supersedes the earlier sentence in this section saying PR #511 does not test InfluenceRecord ancestry. After that sentence was authored, PR #511 was extended to enable the trace overlay during the full Fountain generation and inspect the captured TraceContext. The current test now verifies the prompt-ready event carries a digest/length, raw selected title is absent, and no `sqlite_writer_delta` records the WorldBridge log write. It therefore characterizes the missing WorldBridge writer edge at the trace level. It does **not** assert that every trace parent relation is absent, nor does it change the trace schema or runtime behavior. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending.
