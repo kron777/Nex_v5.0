@@ -1088,3 +1088,11 @@ run.py constructs ToolRegistry + ToolCaller in its “12. Tool use” block, ass
 The SQL prototype at `241fba6ee5e9b70716b195a89a917d04fedb104c` passed workflow `46325020526`: 3,084 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox probe and baseline passed. A wording-only follow-up `0f1b12d36bf147a1bfdce000b1a0d05ed577d80e` renames the test to say persisted insert order rather than request arrival; exact-head workflow `46325547753` is running. No behavior changed.
 
 PR #509's affect-state cases are direct concurrent faculty-function tests, not HTTP route tests. The separate two-client history test's first run failed only on a missing test import; the import and current-prompt capture helper have both been corrected. The two-client HTTP history test passed on `c10d879d0a2e5ce749db80175f16fc901be0f9d4`, workflow `46324397288`: 3,083 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox probe passed. The SQL ID-cutoff prototype then passed on `241fba6ee5e9b70716b195a89a917d04fedb104c`, workflow `46325020526`: 3,084 passed, 7 skipped, 5 xfailed, 86 subtests; sandbox probe passed. These are controlled test fixtures, not live-host observations or proof of a production occurrence. See INDEX §162 and manual Supplement 85.
+
+
+
+## 30 November — §163 OpenBeat cross-reader finding
+
+A second request-local reader shares the current-user-is-newest assumption: affect_carry._openbeat_prev_message() selects the newest two same-session user rows and returns the second. If P then request A are inserted, and request B is inserted before A's delayed OpenBeat lookup, the rows are B,A; A is returned as A's supposed previous unanswered message. The direct stance_for() test is on PR #509 head 09e9462f3d220ebc20a48a0e1d61f28fc057ab77, workflow 46326243008 in progress. No result claimed yet.
+
+The route calls stance_for(session_id, prompt, writer, reader) without the current message ID. The same persisted ID candidate from §162 could serve both _recent_dialogue and OpenBeat; query previous user rows with id < current_user_message_id. ID means shared Writer FIFO persisted order, not network arrival. nex_keepalive.sh explicitly enables CHAT_MEMORY and AFFECT_CARRY; OpenBeat sub-switch is not explicitly set there, actual runtime value unknown. No production change, no backlog classification, Gate 0 pending.
