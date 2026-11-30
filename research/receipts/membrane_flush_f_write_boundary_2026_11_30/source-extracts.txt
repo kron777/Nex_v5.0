@@ -1,0 +1,147 @@
+class Membrane:
+    def __init__(self) -> None:
+        self._aperture: float = 0.5
+        # accumulator: list of (branch_id, source, weight)
+        self._accumulator: list[dict] = []
+        self._total_weight: float = 0.0
+
+    @property
+    def aperture(self) -> float:
+        return self._aperture
+
+    def recalc_aperture(self, aggregate_texture_num: float) -> float:
+        """Adjust aperture away from rough texture (overwhelm dampening)."""
+        # High texture → close aperture; low texture → open aperture
+        target = _APERTURE_MAX - aggregate_texture_num * (_APERTURE_MAX - _APERTURE_MIN)
+        if self._aperture < target:
+            self._aperture = min(target, self._aperture + _APERTURE_STEP)
+        else:
+            self._aperture = max(target, self._aperture - _APERTURE_STEP)
+        return self._aperture
+
+    def add_to_accumulator(self, branch_id: str, source: str, weight: float) -> None:
+        self._accumulator.append({
+            "branch_id": branch_id,
+            "source": source,
+            "weight": weight,
+            "ts": time.time(),
+        })
+        self._total_weight += weight
+
+    def decay_accumulator(self) -> None:
+        """Decay all accumulator weights; remove entries that fall to zero."""
+        remaining = []
+        total = 0.0
+        for entry in self._accumulator:
+            entry["weight"] *= (1 - _ACCUM_DECAY)
+            if entry["weight"] > 0.001:
+                remaining.append(entry)
+                total += entry["weight"]
+        self._accumulator = remaining
+        self._total_weight = total
+
+    def flush_accumulator(self) -> list[dict]:
+        """Return accumulated entries and reset if above threshold."""
+        if self._total_weight < _FLUSH_THRESHOLD:
+            return []
+        flushed = list(self._accumulator)
+        self._accumulator = []
+        self._total_weight = 0.0
+        return flushed
+
+    def status(self) -> dict:
+        return {
+            "aperture": self._aperture,
+            "accumulator_size": len(self._accumulator),
+            "accumulator_total_weight": self._total_weight,
+        }
+def _log_event(writer: Writer, step: str, sensation_source: str,
+               branch_id: Optional[str], magnitude: Optional[float],
+               valence: Optional[str], meta: Optional[dict]) -> None:
+    writer.write(
+        "INSERT INTO pipeline_events "
+        "(ts, step, sensation_source, branch_id, magnitude, valence, meta) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (
+            time.time(), step, sensation_source,
+            branch_id, magnitude, valence,
+            json.dumps(meta) if meta else None,
+        ),
+    )
+def step_F(tree: BonsaiTree, membrane: Membrane, writer: Writer,
+           stream: str, provenance: str,
+           valenced: list[tuple[str, float, str]]) -> int:
+    """Attend tree, add to accumulator, log events. Returns count logged."""
+    count = 0
+    for branch_id, mag, valence in valenced:
+        if mag < 0.001:
+            continue
+        tree.attend(branch_id, mag)
+        membrane.add_to_accumulator(branch_id, provenance, mag)
+        _log_event(writer, "F", provenance or stream, branch_id, mag, valence,
+                   {"stream": stream})
+        count += 1
+    return count
+def run_pipeline(row: dict, tree: BonsaiTree, membrane: Membrane,
+                 writer: Writer, hook=None) -> int:
+    """Full A-F pipeline for one sense_events row. Returns branch hits.
+
+    hook: optional callable(event_dict) called after step F for each logged event.
+    """
+    try:
+        stream, value, provenance = step_A(row)
+        matches = step_B(stream, value)
+        if not matches:
+            return 0
+        for branch_id, _ in matches:
+            _log_event(writer, "B", stream, branch_id, 0.0, None, None)
+        magnitudes = step_C(stream, value, matches)
+        gated = step_D(magnitudes, membrane.aperture)
+        for branch_id, mag in gated:
+            _log_event(writer, "D", provenance or stream, branch_id, mag, None, None)
+        valenced = step_E(tree, gated, value)
+        for branch_id, mag, valence in valenced:
+            _log_event(writer, "E", provenance or stream, branch_id, mag, valence, None)
+        hits = step_F(tree, membrane, writer, stream, provenance, valenced)
+        if hook is not None and hits > 0:
+            for branch_id, mag, valence in valenced:
+                if mag >= 0.001:
+                    try:
+                        hook({
+                            "sensation_source": provenance or stream,
+                            "branch_id": branch_id,
+                            "magnitude": mag,
+                            "valence": valence,
+                        })
+                    except Exception:
+                        pass
+        return hits
+    except Exception as exc:
+        errors.record(
+            f"pipeline error on row id={row.get('id')}: {exc}",
+            source=_LOG_SOURCE,
+            exc=exc,
+        )
+        return 0
+def _accumulator_loop(state: DynamicState, stop: threading.Event) -> None:
+    _tick = 0
+    while not stop.is_set():
+        try:
+            _tick += 1
+            # Refresh cadence immediately on tick 1, then every ~60th tick
+            # (~30min) -- cheap read-only sense_events query, not run every
+            # 30s tick alongside decay_pass itself.
+            if _tick == 1 or _tick % _CADENCE_REFRESH_TICKS == 0:
+                state.tree.refresh_cadence()
+            state.tree.decay_pass()
+            state.membrane.decay_accumulator()
+            flushed = state.membrane.flush_accumulator()
+            if flushed:
+                errors.record(
+                    f"accumulator flushed {len(flushed)} entries",
+                    source=_LOG_SOURCE,
+                    level="INFO",
+                )
+        except Exception as exc:
+            errors.record(f"accumulator_loop error: {exc}", source=_LOG_SOURCE, exc=exc)
+        stop.wait(30.0)
