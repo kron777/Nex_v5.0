@@ -290,9 +290,10 @@ class TestFountainGenerator(unittest.TestCase):
         self.assertIn("Beliefs held: 5", prompt)
 
 
-    def test_live_world_bridge_events_are_prompt_injected_and_logged_without_fire_id(self):
-        """Characterize the current live prompt path; not the intended log-link contract."""
+    def test_live_world_bridge_prompt_injection_lacks_fountain_fire_attribution(self):
+        """Characterize the complete generate path and the current log-link gap."""
         from substrate import db_paths
+        from voice.llm import VoiceClient
         from theory_x.stage6_fountain.generator import FountainGenerator
         from theory_x.world_bridge.selector import WorldBridgeSelector
 
@@ -306,6 +307,12 @@ class TestFountainGenerator(unittest.TestCase):
             "VALUES (?, ?, ?, ?)",
             ("news.test", payload, "test://world-bridge-prompt", now - 5),
         )
+        for i in range(21):
+            self.writers["beliefs"].write(
+                "INSERT INTO beliefs (content, tier, confidence, created_at, source, locked) "
+                "VALUES (?, ?, ?, ?, ?, 0)",
+                (f"world bridge generation belief {i}", 5, 0.5, int(now), "auto_growth"),
+            )
 
         paths = db_paths()
         selector = WorldBridgeSelector(
@@ -314,28 +321,50 @@ class TestFountainGenerator(unittest.TestCase):
             sense_reader=self.readers["sense"],
             beliefs_writer=self.writers["beliefs"],
         )
+        requests = []
+
+        def deterministic_model(url, request_payload):
+            requests.append(request_payload)
+            return {"choices": [{"message": {"content": "a fresh generated observation"}}]}
+
         gen = FountainGenerator(
             sense_writer=self.writers["sense"],
             dynamic_writer=self.writers["dynamic"],
-            voice_client=_mock_voice_client(),
+            voice_client=VoiceClient(request_fn=deterministic_model),
             dynamic_reader=self.readers["dynamic"],
+            beliefs_writer=self.writers["beliefs"],
+            beliefs_reader=self.readers["beliefs"],
+            sense_reader=self.readers["sense"],
             world_bridge_selector=selector,
         )
 
-        prompt, _ = gen._build_prompt(
-            _mock_dynamic_state().status(), 5, {"5": 5},
+        with mock.patch.dict(os.environ, {"NEX5_RECONCILE": "1"}):
+            result = gen.generate(
+                _mock_dynamic_state(hot_branch="systems", consolidation=True),
+                self.readers["beliefs"],
+            )
+
+        self.assertEqual(result, "a fresh generated observation")
+        self.assertEqual(len(requests), 1)
+        user_content = next(
+            message["content"] for message in requests[0]["messages"]
+            if message["role"] == "user"
         )
+        self.assertIn("What's happening in the world right now:", user_content)
+        self.assertIn("A new world event", user_content)
 
-        self.assertIn("What's happening in the world right now:", prompt)
-        self.assertIn("A new world event", prompt)
+        fire = self.readers["dynamic"].read_one(
+            "SELECT id, thought FROM fountain_events ORDER BY id DESC LIMIT 1"
+        )
+        self.assertIsNotNone(fire)
+        self.assertEqual(fire["thought"], result)
 
-        # The current generator calls select_and_log(mark_injected=True) but
-        # does not supply fountain_event_id. This pins current source behavior;
-        # it does not decide whether a future per-fire link is required.
         logged = self.readers["beliefs"].read_one(
             "SELECT fountain_event_id, injected, selection_count, notes "
             "FROM world_bridge_log ORDER BY id DESC LIMIT 1"
         )
+        # The selector wrote injected=1, but the generator call did not supply
+        # this resulting fire's ID to select_and_log().
         self.assertIsNone(logged["fountain_event_id"])
         self.assertEqual(logged["injected"], 1)
         self.assertEqual(logged["selection_count"], 1)
