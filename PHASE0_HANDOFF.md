@@ -1330,3 +1330,8 @@ Predecessor 39cccfd passed CI 46376697662 / job 141705789232, 3,079 passed/7 ski
 Next concrete task: two-poll late-arrival control. In one unchanged source context, poll an ordinary row at T; then commit an internal row after that poll at T. Compare an otherwise identical internal row at T+1. Check real DB presence, the source's actual resulting since value, the next real GET payload and modeled append. Keep equal-timestamp rows already in a returned batch distinct from late rows; do not claim all ties are dropped. A newest-50 boundary is a later separate test with distinct timestamps. The prediction remains source-supported until executed.
 
 No cursor, replay, response-status, recovery or production policy is selected. Preserve original artifacts and exact manual mirror. NEX remains incomplete; Phase 0/Gate 0 and the recorded browser boundary remain unchanged.
+
+
+## 30 November 2026 — extracted-source two-poll model / INDEX §183
+
+research/NEX_CHAT_LATE_ARRIVAL_EXTRACTED_SOURCE_MODEL_2026-11-30.md. Partial continuation: three model cases passed twice, with strict equal-timestamp late omission, T+1 positive append, and equal-already-in-batch positive append. Canonical Writer/Reader and actual Flask GET unavailable; actual queued two-poll reproduction remains open and should reuse these three controls, with real source-generated request URLs. Inspect producer and alternate readers in the clean checkout. LIMIT-50 remains a separate task. No production change, Gate 0 pending.

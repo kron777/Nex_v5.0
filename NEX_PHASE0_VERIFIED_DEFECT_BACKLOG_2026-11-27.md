@@ -685,3 +685,8 @@ See research/NEX_CHAT_REPLY_STORAGE_HISTORY_2026-11-30.md and manual Supplement 
 Three controls now follow real committed rows through GET /api/chat/recent into unchanged polling/append source under a minimal Node model. Ordinary successful storage, ordinary failed assistant storage and a seeded internal row give actual GET counts 2/1/1 and modeled append counts 0/0/1. The successful ordinary control limits causal attribution to the failed write. Fresh server GET HTML has an empty chat-log, but native reload/session restoration/full-app behavior remains unverified. Actual body hashes, matching clock/cursor values, the internal positive append and unexpected-operation checks are retained; independent/root JSON receipts are identical.
 
 See research/NEX_CHAT_RECENT_SOURCE_CONSUMER_2026-11-30.md and manual Supplement 105. The next two-poll same-second late-arrival versus T+1 control is a source-supported hypothesis, not a measured omission. Equal-timestamp rows already in one returned batch are not excluded by the append condition. Newest-50 completeness is separate. No new production defect classification, replay guarantee or cursor remedy is selected. Gate 0 unchanged.
+
+
+### Late-arrival cursor model (30 Nov 2026; INDEX §183)
+
+research/NEX_CHAT_LATE_ARRIVAL_EXTRACTED_SOURCE_MODEL_2026-11-30.md: extracted handler SQL and unchanged frontend excerpts reproduced the late-equal versus T+1 and preexisting equal-timestamp controls with temporary SQLite and adapters. This is additional source-model evidence, not a verified production defect or actual Flask/canonical-storage reproduction. Do not promote the backlog classification; full two-poll experiment remains pending, producer/alternate readers unresolved. No cursor or recovery policy selected.
