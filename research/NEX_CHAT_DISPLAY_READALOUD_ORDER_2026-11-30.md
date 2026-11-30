@@ -24,7 +24,7 @@ In `gui/server.py`:
 - Each completed request stores its NEX row after reply sanitation. Concurrent response completion can therefore differ from request insertion order.
 - The route returns the same sanitized text that it stores; this is separate from the browser's DOM placement policy.
 
-## Boun​ded candidate interaction
+## Bounded candidate interaction
 
 For A submitted first and B submitted second:
 
