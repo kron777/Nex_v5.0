@@ -1,0 +1,197 @@
+{
+  "artifact": "Independent review, reproduction, narrow semantic comparison, and output-refusal receipt",
+  "verdict": "PASS within the declared canonical-storage/Flask-test-client/extracted-source model scope",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "reproduction_command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-query-failure-review505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/query-failure-independent/run-final",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/query-failure-independent/independent-results-final.json"
+  ],
+  "reproduction_exit_code_observed": 0,
+  "source_pins_independently_matched_to_committed_runtime": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3",
+    "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+    "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+    "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+    "substrate/schema/conversations.sql": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+    "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+    "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+  },
+  "files_sha256": {
+    "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+    "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_source_2026_11_30.cjs": "81a9b01d092dbba34e733af415fdc64c8f20ad93ff4b0a3ac259482e7468b13d",
+    "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_final_2026_11_30.json": "fb8a34a2faff4e70783b10cb2cef4cb9b0078d3fd7ffb02c1d6a982311dc1ba7",
+    "/workspace/scratch/2c1bbb32384d/query-failure-independent/independent-results-final.json": "d38fe9bb7df40c794bab54f9104e3a08469b3645cb7a19f1766b6d3a0ae5b54f",
+    "/workspace/scratch/2c1bbb32384d/query-failure-root.results.json": "dbf6ae87f46f6dc13971a6859da7f2ad7f46b5e31fef808ea2875aba351e18b8",
+    "/workspace/scratch/2c1bbb32384d/query-failure-independent/raw-comparison-final.json": "b2d1706f8c1a5e2a3b08b9839488336020baf6b00d79c4a0adbc9517c35c2b68",
+    "/workspace/scratch/2c1bbb32384d/query-failure-independent/root-raw-comparison-final.json": "0699817e6ebef3191351699554b1b1fbfc62d050c7280eedc9c8638c3047f083",
+    "/workspace/scratch/2c1bbb32384d/query-failure-independent/output-refusals-final.json": "c40512e08db4e6d46aa3f28428364c0d4dfac4d1e580be9fed27592f795c883e"
+  },
+  "behavior": [
+    {
+      "case": "successful_baseline",
+      "status": [
+        200,
+        200
+      ],
+      "request_cursors": [
+        1700000000,
+        1700000074
+      ],
+      "response_message_ids": [
+        [
+          5,
+          4,
+          3
+        ],
+        []
+      ],
+      "source_json_calls": [
+        1,
+        1
+      ],
+      "cursors_after": [
+        1700000074,
+        1700000074
+      ],
+      "cumulative_appends": [
+        3,
+        3
+      ],
+      "diagnostic_event_count": 0,
+      "poll_response_sha256": [
+        "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23",
+        "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3"
+      ]
+    },
+    {
+      "case": "failed_query_then_restored",
+      "status": [
+        500,
+        200
+      ],
+      "request_cursors": [
+        1700000000,
+        1700000000
+      ],
+      "response_message_ids": [
+        [],
+        [
+          5,
+          4,
+          3
+        ]
+      ],
+      "source_json_calls": [
+        0,
+        1
+      ],
+      "cursors_after": [
+        1700000000,
+        1700000074
+      ],
+      "cumulative_appends": [
+        0,
+        3
+      ],
+      "diagnostic_event_count": 1,
+      "poll_response_sha256": [
+        "98b39ad2598b193a8d77b2d356a159f78facf9c2073a3a4961faf6204e18dc45",
+        "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23"
+      ]
+    }
+  ],
+  "actual_polling_GETs": 4,
+  "actual_observer_diagnostic_GETs": 2,
+  "total_actual_GETs": 6,
+  "zero_observed_POST_model_tool_calls": true,
+  "raw_receipts_byte_identical": false,
+  "raw_differing_leaf_count": 8,
+  "root_vs_author_raw_differing_leaf_count": 8,
+  "raw_differing_leaf_allowlist": {
+    "/cases/1/diagnostic_GET/body": "Exact raw JSON serialization of the verified event; only event timestamp/runtime traceback path varies.",
+    "/cases/1/diagnostic_GET/body_sha256": "Recomputed SHA256 of the verified raw diagnostic body.",
+    "/cases/1/diagnostic_GET/payload/events/0/timestamp": "Actual positive integer wall-clock event timestamp.",
+    "/cases/1/diagnostic_GET/payload/events/0/traceback": "Exact runtime absolute prefix in the verified two-frame traceback.",
+    "/cases/1/error_channel/disk/raw_sha256": "Recomputed SHA256 of the verified disk log text.",
+    "/cases/1/error_channel/disk/raw_text": "Actual ISO-second log timestamp and the same verified traceback runtime prefix.",
+    "/cases/1/error_channel/raw_events/0/timestamp": "Same actual event timestamp as diagnostic payload.",
+    "/cases/1/error_channel/raw_events/0/traceback": "Same verified two-frame traceback as diagnostic payload."
+  },
+  "author_independent_and_root_receipts_all_semantically_equal": true,
+  "all_other_raw_fields_exactly_equal": true,
+  "narrow_projection_keeps_all_keys_and_recomputes_derived_raw_fields": true,
+  "independent_narrow_projection_sha256": "1d5d95566d0ddf7e5586bfd6b46ac15b4b2313c550e4d3bc4fe12430ae4c0981",
+  "independently_recomputed_author_semantic_sha256": "3a632aa6aff21b7df68a12eac95f5e15895aeda46847d24b8ed377d1021f1309",
+  "raw_diagnostic_serialization_and_hash_verified": true,
+  "raw_log_hash_and_exact_event_trace_membership_verified": true,
+  "event_count_source_level_message_and_exact_two_frame_trace_verified": true,
+  "event_timestamp_converted_using_default_localtime_equals_disk_ISO_second_in_all_three_runs": true,
+  "raw_log_prefix_timezone": "logging.Formatter default localtime; raw prefixes must not be labelled UTC",
+  "source_non_OK_path_distinguished_from_JSON_and_transport_failure": {
+    "real_test_client_response_status": 500,
+    "intended_route_error_body": {
+      "error": "research fixture: one exact recent-query delegation fails"
+    },
+    "source_observed_ok": false,
+    "source_observed_status": 500,
+    "original_apiFetch_promise_rejection_name": "Error",
+    "original_apiFetch_promise_rejection_message": "/api/chat/recent?since=1700000000 → 500",
+    "first_failed_callback_fetches": 1,
+    "first_failed_callback_json_calls": 0,
+    "first_failed_callback_json_consumptions": 0,
+    "first_failed_callback_appends": 0,
+    "error_body_observed_by": "Python test client only; Node receives status and raw-body hash metadata but no body"
+  },
+  "identity_observation_boundaries": {
+    "captured_bound_Reader_same_receiver_function_code": "Direct assertions after callback one, before callback two.",
+    "original_apiFetch_promise": "Tap returns the same original promise; no rethrow/await replacement.",
+    "apiFetch_error": "Actual original promise rejection object checked as VM Error with exact name/message; catch variable not inspected.",
+    "Python_injected_exception": "Wrapper raises captured RuntimeError; pinned route source passes caught e to original record(exc=e). No direct argument-identity observer.",
+    "error_channel": "Original record, _to_disk, _disk_sink, recent bindings preserved; actual ring/disk/diagnostic evidence checked.",
+    "VM_creation_count": "Final CJS initializes counter to zero and increments after the successful createContext call; ready/terminal report one."
+  },
+  "runtime_after_reproduction_and_refusals": {
+    "head_and_checkout_clean": true,
+    "regular_files_including_ignored_compared": 1009,
+    "directories_compared": 91,
+    "symlinks_compared": 0,
+    "all_unchanged_from_independent_initial_snapshot": true,
+    "runtime_logs_directory_absent_before_and_after": true,
+    "note": "Independent snapshot excludes the .git worktree pointer; fixture snapshot also checks it (1010 files, 1101 entries)."
+  },
+  "refusal_controls_passed": [
+    "runtime-contained new output",
+    "existing output sentinel",
+    "dangling output symlink"
+  ],
+  "refusal_control_exit_codes": [
+    3,
+    3,
+    3
+  ],
+  "refusal_targets_instruments_and_runtime_unchanged": true,
+  "refusals_precede_evidence_workdir_creation": true,
+  "reviewed_substitutions": [
+    "Exact-query pre-delegation failure for first callback only",
+    "apiFetch binding tap returning original promise",
+    "Minimal frontend element/fetch/clock model and manually dispatched registered callbacks",
+    "Fresh real error ring deques, evidence disk paths, restored disk cache/logger fields",
+    "Fixture session-secret provider restored after each case"
+  ],
+  "scope_limits": [
+    "Injected delegation exception does not demonstrate a native SQLite outage.",
+    "No direct Python record(exc) argument identity measurement or polling catch-variable inspection.",
+    "Diagnostic GET proves existing API event transport; current GUI display is not established.",
+    "No native browser, native DOM, actual network transport, live clock waiting, automatic retry or full-delivery guarantee.",
+    "No production edit, selected repair, CI coverage, merge, or Gate 0 completion is claimed."
+  ],
+  "earlier_v1_artifacts_preserved_and_superseded": true
+}

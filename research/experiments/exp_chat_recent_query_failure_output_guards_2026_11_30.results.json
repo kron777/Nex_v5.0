@@ -1,0 +1,108 @@
+{
+  "artifact": "Independent query-failure CLI output-refusal controls",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "controls_passed": 3,
+  "controls": [
+    {
+      "control": "runtime_contained",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-query-failure-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/query-failure-independent/refusal-work-final/runtime_contained-evidence-must-not-exist",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-query-failure-review505/independent-query-failure-output-must-not-exist.json"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_inside_runtime\", \"exitcode\": 3, \"receipt_written\": false}\n",
+      "stderr": "",
+      "parsed_refusal": {
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_inside_runtime",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "evidence_workdir_created": false,
+      "forbidden_output_created": false,
+      "existing_bytes_preserved": true,
+      "dangling_link_and_missing_target_preserved": true,
+      "all_runtime_regular_file_contents_preserved": true,
+      "runtime_clean": true
+    },
+    {
+      "control": "existing_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-query-failure-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/query-failure-independent/refusal-work-final/existing_output-evidence-must-not-exist",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/query-failure-independent/refusal-work-final/existing-report.json"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\", \"exitcode\": 3, \"receipt_written\": false}\n",
+      "stderr": "",
+      "parsed_refusal": {
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "evidence_workdir_created": false,
+      "forbidden_output_created": false,
+      "existing_bytes_preserved": true,
+      "dangling_link_and_missing_target_preserved": true,
+      "all_runtime_regular_file_contents_preserved": true,
+      "runtime_clean": true
+    },
+    {
+      "control": "dangling_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-query-failure-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/query-failure-independent/refusal-work-final/dangling_symlink-evidence-must-not-exist",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/query-failure-independent/refusal-work-final/dangling-report.json"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\", \"exitcode\": 3, \"receipt_written\": false}\n",
+      "stderr": "",
+      "parsed_refusal": {
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "evidence_workdir_created": false,
+      "forbidden_output_created": false,
+      "existing_bytes_preserved": true,
+      "dangling_link_and_missing_target_preserved": true,
+      "all_runtime_regular_file_contents_preserved": true,
+      "runtime_clean": true
+    }
+  ],
+  "instrument_sha256_before": {
+    "exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+    "exp_chat_recent_query_failure_source_2026_11_30.cjs": "81a9b01d092dbba34e733af415fdc64c8f20ad93ff4b0a3ac259482e7468b13d"
+  },
+  "instrument_sha256_after": {
+    "exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+    "exp_chat_recent_query_failure_source_2026_11_30.cjs": "81a9b01d092dbba34e733af415fdc64c8f20ad93ff4b0a3ac259482e7468b13d"
+  },
+  "runtime_regular_files_checked": 1009,
+  "runtime_directories_checked": 91,
+  "no_runtime_directory_created_or_removed": true,
+  "runtime_file_snapshot_sha256": "913c1d562f15c8d5db16a07b228abd35c66b3ac48d0c49a5f5c3cb1caecf015d",
+  "sentinel_sha256": "77152cf4b4636ad8bf18de04ec13cddc2cae293e471c0e31bce3b9ce72845aab",
+  "scope": "Three actual CLI refusals before fixture setup; filesystem scan includes ignored regular files."
+}

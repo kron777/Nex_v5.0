@@ -1,0 +1,34 @@
+{
+  "artifact": "Independent root execution of the previously published post-cursor display-failure wrapper",
+  "publication_commit": "7661926d34e31f176d36058580619305905284aa",
+  "runtime_checkout": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "command": [
+    "node",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_post_cursor_display_failure_source_2026_11_30.cjs",
+    "/workspace/scratch/2c1bbb32384d/nex-query-failure-root505/gui/static/app.js"
+  ],
+  "observed_exit_code": 0,
+  "node_version": "v24.22.3",
+  "script_sha256": "b7de2a98734403adfffc15c2c2c85331452ae7464d8fef70f9ed688ffbad4464",
+  "app_js_sha256": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+  "published_raw_receipt_sha256": "ffd4500483f1bbc07d1bd19fad5a78095addcbb3ea37223548839a9ca2e8d9fa",
+  "root_raw_receipt_sha256": "ffd4500483f1bbc07d1bd19fad5a78095addcbb3ea37223548839a9ca2e8d9fa",
+  "complete_output_byte_identical": true,
+  "wrapper_execution_details": "The wrapper internally executes all three cases twice and compares both outputs before printing one complete receipt.",
+  "case_final_modeled_element_ids": {
+    "normal": [
+      2,
+      1,
+      3
+    ],
+    "before_append": [
+      3
+    ],
+    "after_append": [
+      2,
+      3
+    ]
+  },
+  "boundary": "Exact pinned frontend source functions in a lexical JavaScript fixture, synthetic fetch, in-memory rows and minimal elements; no actual HTTP, SQL or native browser. Original report, wrapper and receipt remain byte-identical.",
+  "metadata_note": "The unchanged wrapper retains source_commit=0bed696e in its output. This root execution supplies app.js from exact505, whose checked Git blob and SHA256 match the published source."
+}

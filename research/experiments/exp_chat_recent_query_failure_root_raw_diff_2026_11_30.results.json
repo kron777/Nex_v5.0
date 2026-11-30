@@ -1,0 +1,58 @@
+{
+  "artifact": "Independent complete raw-receipt comparison before normalization",
+  "reference_sha256": "fb8a34a2faff4e70783b10cb2cef4cb9b0078d3fd7ffb02c1d6a982311dc1ba7",
+  "independent_sha256": "dbf6ae87f46f6dc13971a6859da7f2ad7f46b5e31fef808ea2875aba351e18b8",
+  "byte_identical": false,
+  "raw_field_difference_count": 8,
+  "raw_field_differences": [
+    {
+      "path": "/cases/1/diagnostic_GET/body",
+      "kind": "value",
+      "reference": "{\"events\":[{\"level\":\"ERROR\",\"message\":\"chat recent read failed: research fixture: one exact recent-query delegation fails\",\"source\":\"gui.server\",\"timestamp\":1796037273,\"traceback\":\"Traceback (most recent call last):\\n  File \\\"/workspace/scratch/2c1bbb32384d/nex-query-failure505/gui/server.py\\\", line 4076, in api_chat_recent\\n    rows = reader.read(\\n           ^^^^^^^^^^^^\\n  File \\\"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\\\", line 360, in fail_exact_query_once\\n    raise injected_exception\\nRuntimeError: research fixture: one exact recent-query delegation fails\\n\"}]}\n",
+      "independent": "{\"events\":[{\"level\":\"ERROR\",\"message\":\"chat recent read failed: research fixture: one exact recent-query delegation fails\",\"source\":\"gui.server\",\"timestamp\":1796037346,\"traceback\":\"Traceback (most recent call last):\\n  File \\\"/workspace/scratch/2c1bbb32384d/nex-query-failure-root505/gui/server.py\\\", line 4076, in api_chat_recent\\n    rows = reader.read(\\n           ^^^^^^^^^^^^\\n  File \\\"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\\\", line 360, in fail_exact_query_once\\n    raise injected_exception\\nRuntimeError: research fixture: one exact recent-query delegation fails\\n\"}]}\n"
+    },
+    {
+      "path": "/cases/1/diagnostic_GET/body_sha256",
+      "kind": "value",
+      "reference": "c628743523fb1223603dbb7eee3c439f9814f2c104b2d48fcb9acd507ff021fd",
+      "independent": "29021e553f59a9c672d98a38605b6c8fb67f7c6ac785cad2188758120ee6f26c"
+    },
+    {
+      "path": "/cases/1/diagnostic_GET/payload/events/0/timestamp",
+      "kind": "value",
+      "reference": 1796037273,
+      "independent": 1796037346
+    },
+    {
+      "path": "/cases/1/diagnostic_GET/payload/events/0/traceback",
+      "kind": "value",
+      "reference": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-query-failure505/gui/server.py\", line 4076, in api_chat_recent\n    rows = reader.read(\n           ^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\", line 360, in fail_exact_query_once\n    raise injected_exception\nRuntimeError: research fixture: one exact recent-query delegation fails\n",
+      "independent": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-query-failure-root505/gui/server.py\", line 4076, in api_chat_recent\n    rows = reader.read(\n           ^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\", line 360, in fail_exact_query_once\n    raise injected_exception\nRuntimeError: research fixture: one exact recent-query delegation fails\n"
+    },
+    {
+      "path": "/cases/1/error_channel/disk/raw_sha256",
+      "kind": "value",
+      "reference": "efb55a94a5e0500af6eb241165c99adb847945978033be9ba6c62f3c524419bf",
+      "independent": "96a539da6da162e5f53d51476864e7182d49e930666775c62f429a1e8937e1a8"
+    },
+    {
+      "path": "/cases/1/error_channel/disk/raw_text",
+      "kind": "value",
+      "reference": "2026-11-30T13:14:33 ERROR gui.server chat recent read failed: research fixture: one exact recent-query delegation fails\nTraceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-query-failure505/gui/server.py\", line 4076, in api_chat_recent\n    rows = reader.read(\n           ^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\", line 360, in fail_exact_query_once\n    raise injected_exception\nRuntimeError: research fixture: one exact recent-query delegation fails\n",
+      "independent": "2026-11-30T13:15:46 ERROR gui.server chat recent read failed: research fixture: one exact recent-query delegation fails\nTraceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-query-failure-root505/gui/server.py\", line 4076, in api_chat_recent\n    rows = reader.read(\n           ^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\", line 360, in fail_exact_query_once\n    raise injected_exception\nRuntimeError: research fixture: one exact recent-query delegation fails\n"
+    },
+    {
+      "path": "/cases/1/error_channel/raw_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796037273,
+      "independent": 1796037346
+    },
+    {
+      "path": "/cases/1/error_channel/raw_events/0/traceback",
+      "kind": "value",
+      "reference": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-query-failure505/gui/server.py\", line 4076, in api_chat_recent\n    rows = reader.read(\n           ^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\", line 360, in fail_exact_query_once\n    raise injected_exception\nRuntimeError: research fixture: one exact recent-query delegation fails\n",
+      "independent": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/nex-query-failure-root505/gui/server.py\", line 4076, in api_chat_recent\n    rows = reader.read(\n           ^^^^^^^^^^^^\n  File \"/workspace/scratch/2c1bbb32384d/query-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py\", line 360, in fail_exact_query_once\n    raise injected_exception\nRuntimeError: research fixture: one exact recent-query delegation fails\n"
+    }
+  ],
+  "scope": "No fields excluded or normalized; this inventory does not itself claim semantic agreement."
+}
