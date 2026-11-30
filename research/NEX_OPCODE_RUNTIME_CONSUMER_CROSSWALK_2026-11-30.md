@@ -97,3 +97,14 @@ Do not wire the post-hoc output classifier directly to ToolCaller or ToolRegistr
 ## Evidence and boundaries
 
 This is source inspection and a test-design follow-up, not a live host measurement. `WorldBridgeSelector` being called by the tracked generator establishes source reachability, not current process activation or actual event frequency. PR #511 is test-only and CI was pending at documentation time. No runtime source, prompt, schema, feature flag, threshold, host state, frozen specification, roadmap or verified-defect backlog classification changed. No merge or Gate 0 advancement.
+
+
+## §170 refinement — the WorldBridge injected flag is not proof of insertion
+
+The selector's source distinguishes two different facts but currently records only a caller-supplied boolean. `select_and_log(mark_injected=True)` passes `injected=True` to `_log_selection()` after formatting, even when the formatted list is empty. The Fountain generator only appends the section when the returned list is truthy. Therefore an active stream with an empty/unusable payload can produce a log row with `injected=1`, `selection_count=0`, and NULL `fountain_event_id`, despite adding no text to the prompt.
+
+Draft PR #511 now characterizes both sides:
+1. Full `FountainGenerator.generate()` path with a non-empty event: the selected event appears in the actual model request, a Fountain fire is persisted, and the WorldBridge row remains `injected=1` with NULL fire ID.
+2. Empty-payload selector case: returned selection list is empty, but the log still records `injected=1` and count 0.
+
+Current test-only head: `f83ad27da5077fc5300796f6f5d645471b135033`. Exact-head workflow must be checked on this SHA; older in-progress run 46331643151 targets the superseded head `b96c8118e280bb8fa3eb9fad5afd53b20ef4ac68`. No runtime fix or intended audit-field contract is selected.
