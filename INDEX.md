@@ -4100,3 +4100,22 @@ The current `theory_x/stage_world/commitments.py` contract is separate. It parse
 Static comparison: historical B7-27 contains “I will” but no explicit deadline. Under the current source rules it would be an intention, not a commitment; this was inferred from source and not replayed as a runtime experiment. The commitment ledger is therefore an adjacent typed obligation/reconciliation precedent, not a parser from human imperative to ToolCaller operation.
 
 Do not widen the parser to human commands or treat ACTION/COMMITMENT labels as capabilities. Preserve separate semantics for speech-act interpretation, operation proposal, capability validation, approval, execution, effect verification and obligation tracking. No runtime/schema/prompt/flag/threshold/authority/host/backlog change. Gate 0 remains pending.
+
+
+## §170 — Opcode-to-runtime consumer crosswalk and WorldBridge injection boundary (30 November 2026)
+
+Research: `research/NEX_OPCODE_RUNTIME_CONSUMER_CROSSWALK_2026-11-30.md`.
+
+The five archived output-side opcode families have partial current-runtime analogues but no shared opcode dispatcher:
+
+- **OBSERVE:** a real source-reachable path exists: `run.py` constructs WorldBridgeSelector → FountainGenerator._build_prompt() calls `select_and_log(mark_injected=True)` → selected sense events are appended to the prompt. The selector/class docstring and run.py wiring comment still describe Phase A as log-only/future injection; current implementation already injects. The live call does not pass `fountain_event_id`, so `world_bridge_log` can show `injected=1` with a NULL fire ID. Draft PR #511 adds test-only characterization of this exact prompt+log behavior; workflow 46331233517 was pending at test head `152a06a453a40ee7fcb8c01e3e35970652aa28d1` when this note was drafted. No runtime fix or attribution contract selected.
+- **INTROSPECT:** current Membrane classifier/QueryRouter routes inbound self-inquiry to SelfModel snapshot and inside-belief retrieval, but this is separate from the archived ABSTRACT_NOMINAL output label; it is not a typed operation.
+- **SIMILE/TRANSLATE:** archive establishes these are the same output-side source→target metaphor operation; no typed runtime translator/operation consumer was located.
+- **DIALECTICAL/HOLD_CONTRADICTION:** Harmonizer compares persisted belief pairs using topic similarity and polarity/negation; not the same as regex classification of generated text and not human-sentence action authority.
+- **QUESTION/UNRESOLVE:** ProblemMemory stores/resurfaces NEX-authored open questions; TriggerDetector/ThrowNet performs repeated-gap/rejection recovery. Neither is the archive's question-mark output classifier or an inbound operation compiler.
+
+The archive's SENSE_OBS→INTROSPECT precursor statistics (14/31 entries; 45%) and sequence classes (REGISTER, INTERRUPT, REACTIVE, REG-SATURATING, EPISODIC-ARC) are corpus findings. Current Fountain composition combines context sources, but no source-level opcode transition dispatcher was found. Current main run.py, gui/server.py and FountainGenerator do not call `decryption.classifier`, `classify_text()`, `classify_batch()` or dispatch on archived output labels.
+
+The correct conclusion is “functional analogues, separate contracts”, not “the opcodes are absent” and not “Sentence Code is complete”. The missing bridge is a shared inbound semantic contract and its producer/consumer: speaker/authority, speech act, polarity, target/time scope, typed operation arguments, capability validation, approval, execution receipt and result/effect verification. Do not wire post-hoc output labels directly to ToolCaller/ToolRegistry.
+
+No runtime, prompt, schema, flag, threshold, authority, host, frozen specification, roadmap or backlog classification changed. PR #511 is test-only; no merge or Gate 0 advancement.
