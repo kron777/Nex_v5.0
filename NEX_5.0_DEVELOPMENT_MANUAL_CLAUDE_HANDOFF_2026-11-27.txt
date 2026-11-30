@@ -4144,3 +4144,44 @@ Draft PR #511 now enables the trace overlay during the full-generation test. It 
 ### §170 evidence wording correction
 
 This supersedes the earlier sentence saying PR #511 does not test InfluenceRecord ancestry. The current test now enables the trace overlay during full Fountain generation, captures the TraceContext, verifies prompt-ready digest/length and raw-text absence, and verifies no writer-delta event exists for the separate WorldBridge log write. It characterizes that missing link; it does not claim every trace parent is absent or change trace/runtime behavior. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
+
+
+## §171 — Verified execution versus verified communication: reply-accuracy probe (30 November 2026)
+
+**Research:** `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.md`.
+
+**Artifacts** (local research, not CI-collected): `research/experiments/exp_reply_communication_probe_2026_11_29.py` (16/16) and `research/experiments/exp_reply_communication_mutations_2026_11_30.py` (13/13 mutations killed). They run on the #505 head `997d8dac`, which carries #491's harness. The runtime blobs exercised are identical to `main` `b0b1171d`.
+
+**Question:** can NEX show, with evidence, that the answer communicated to the human is consistent with an independently verified operation result?
+
+**Method:**
+- The real `/api/chat`, ToolCaller, ToolRegistry and TraceContext; a deterministic model reply; the expected value `"555"` is a fixture constant.
+- After the route returns (**post-hoc**), a test-only `tool_verification` event is parented to the route's `tool_execution`.
+- A test-only deterministic `communication_check` is parented to both `tool_verification` and `output/result`. It extracts numeric claims, excludes restated operands, and **abstains** (`indeterminate`) on negation, hedging or conflicting values.
+- This complements #510's narrow `RESULT: <integer>` grammar and its retry cases. The probe covers free-text controls; it does not cover retries.
+
+**Results (TEST-VERIFIED local):**
+- **Consistent:** 555 → 555, and "15 * 37 = 555".
+- **Inconsistent:** 554, and the wrong-answer stub. In both, the operation was confirmed.
+- **Not assessable:** missing verification, failed tool, empty reply.
+- **Indeterminate:** hedge, **denial ("It is not 555", which substring presence would call consistent)**, both 555 and 554, number words, and the voice-failure fallback.
+- **False inconsistent:** "555.0", because results are untyped strings.
+
+**Further findings:**
+- **Ancestry:** the check descends from `received`, `tool_execution`, `tool_verification`, `chat_reply_sanitized` and `result`. The route's own output descends from `tool_execution` without the probe's edge. The check's reply digest equals `output/result.sha256`.
+- **Empty reply:** a confirmed operation followed by an empty model reply is returned as `''` with HTTP 200 and stored as `''`. The fallback sentence appears only on a `speak()` exception.
+- **Sanitizer refinement:** numbers are written verbatim **unless under a `_TEXT_KEYS` key**; `{"output": 555}` is digested.
+- **Mutations:** 13 applied singly (checker, runtime, sanitizer and wiring), all killed. Two first-round survivors exposed an equivalent mutant and a weak ancestry assertion; both were fixed.
+
+**Trace representability:** yes, without modification, for representation. The limits:
+- no after-the-fact reconstruction, because the plaintext is needed in process;
+- key-dependent numeric digesting;
+- unvalidated parents and sequence reuse;
+- default-off and fail-silent;
+- non-atomic with the stored row;
+- untyped results;
+- post-hoc ordering only.
+
+**Next:** a typed-result normalization probe ("555" / "555.0" / "5.55e2").
+
+No production code, prompt, schema, flag, threshold, authority, approval mechanism, store or frozen-specification change. No defect classification. Phase 0 / Gate 0 remains pending.

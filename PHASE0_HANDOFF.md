@@ -1190,3 +1190,17 @@ PR #511 now runs Fountain with the default-off trace overlay enabled in the fixt
 #### §170 evidence wording correction
 
 Supersedes the earlier statement that PR #511 did not test trace ancestry. Current test enables the trace overlay, captures Fountain's TraceContext, verifies the prompt-ready digest/no raw selected title, and verifies no sqlite_writer_delta for beliefs.world_bridge_log. The test characterizes the missing WorldBridge writer edge; it does not claim no Fountain trace exists or alter schema. Test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
+
+
+## 30 November — §171 verified execution versus verified communication
+
+Research note: `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.md`; manual Supplement 94. Artifacts: `research/experiments/exp_reply_communication_probe_2026_11_29.py` (16/16 on `997d8dac`) and `research/experiments/exp_reply_communication_mutations_2026_11_30.py` (13/13 killed). Both are local research artifacts with no CI coverage of their own.
+
+**Findings:**
+- A confirmed operation can be followed by a wrong communicated answer.
+- A deterministic numeric-claim check is sound only where it abstains on negation, hedging, conflicting values, number words and formats.
+- An empty model reply is delivered and stored as `''` after a confirmed operation.
+- The trace sanitizer writes numbers verbatim except under text keys.
+- The existing trace can represent the full chain without modification. That representation is post-hoc and in-process only.
+
+This complements #510 (narrow grammar, retries). Next: a typed-result normalization probe. No runtime change. Gate 0 pending.
