@@ -132,3 +132,12 @@ The WorldBridge record therefore cannot directly express either endpoint of the 
 - the live generator call passes no `fountain_event_id`, leaving the output-fire endpoint NULL.
 
 Together with the missing InfluenceRecord parent event, this is a three-part source→selection→prompt→fire join gap. PR #511 remains test-only at current head `caf1d1ae7edb201600960a43e45389bee4bcb4f5`; exact-head workflow must be checked before claiming verification.
+
+
+## §170 refinement — test-only trace capture confirms aggregate prompt but no WorldBridge write event
+
+PR #511 now enables the default-off overlay for the full Fountain generation and captures its TraceContext. The test asserts that `fountain_voice_prompt_ready` exists; its prompt metadata is represented by SHA-256 and length, and the selected source title is not present as raw text in the trace events. It also asserts that no `sqlite_writer_delta` event records the separate beliefs `world_bridge_log` write.
+
+This is a useful precision correction: Fountain does have a prompt-level causal trace and an output writer-delta chain, but the WorldBridge selector write is outside that trace. The aggregate prompt digest cannot identify the individual sense row; the selector's persisted selection JSON drops the source ID; the live caller omits the Fountain fire ID. The current tests do not introduce raw prompt/source text into the trace or modify trace policy.
+
+Current PR #511 test head: `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`. Exact-head workflow must complete before calling the characterization test-verified.
