@@ -4057,3 +4057,18 @@ The current tree has no path clearly named Sentence Code, sentence grammar, sema
 Do not conflate repositories or import architecture by name. Sentience_5.5's node-relevance selection threshold is its own workspace mechanism; it must not become a NEX Mind Aspect or Tibetan mind-map gate. Its code, doctrine, review artefacts and security findings do not become NEX authority. The locator was read-only; no Sentience_5.5 files were modified. Canonical owner-authored Sentence Code grammar/schema remains NOT LOCATED.
 
 No NEX runtime, prompt, schema, flags, thresholds, authority, frozen specification, roadmap or backlog classification changed. Phase 0 / Gate 0 only.
+
+
+## §167 — Sentence Code locator follow-up: ThoughtPacket, chat route and RDO are separate (30 November 2026)
+
+Research: `research/NEX_SENTENCE_CODE_THOUGHTPACKET_RDO_CROSSWALK_2026-11-30.md`.
+
+A read-only census covered all 252 tracked Markdown/text/YAML/JSON files and all 273 `theory_x/**/*.py` files in current main. No canonical `SentenceCode`/`sentence_code` identifier, sentence compiler or operation-intent schema was located in those Theory X sources. This remains **NOT LOCATED**, not a claim that the user-supplied existing artifact does not exist elsewhere.
+
+A real typed near-match is `theory_x.stage_gate.coherence_gate.ThoughtPacket`: `content`, `source_node`, `confidence`, optional `branch_id`, `metadata`. Its concrete producers are Stage-2 crystallization and emergent drives, Synergizer, BSM, Fountain crystallizer/drive probe, CounterfactualNode and ThrowNet. The gate evaluates generated thoughts against the belief substrate; HoldingZone/Resolver/ReshapeTransformer handle HOLD/RESHAPE. This is belief-admission/provenance, not a natural-language-to-operation compiler, approval authority or execution receipt. Do not relabel it as Sentence Code.
+
+The current `gui/server.py` chat path stores the user sentence and sends that raw prompt to ToolCaller → ToolRegistry → ToolResult → prompt composition. It contains no ThoughtPacket construction or direct CoherenceGate.check() for the incoming chat sentence. The Mind Aspect prompt blocks are assembled separately and do not reach ToolCaller as a shared typed operation representation. Thus the first missing join remains between human-sentence interpretation and a typed operation proposal; the narrow arithmetic/retrieval/fetch capability path is not general sentence compilation.
+
+The located `rdo.objective.v1` intake preserves `original_text` and caller-submitted `intent` inside a structured objective with seed obligations and bounded depth. Its Recursive Extrapolator accepts already structured `Obligation` seeds and expands a development work graph. RDO is advisory, external development tooling; it does not parse runtime chat sentences or change NEX. Theory X's `ReshapeTransformer` is a separate LLM restatement of held ThoughtPackets, not the RDO Recursive Extrapolator and not code synthesis.
+
+This tightens the source locator without inventing a replacement: canonical Sentence Code producer/path/schema/version/consumer remains NOT LOCATED. Next action is to locate its exact owner-authored source identity or references and trace that existing object through current Mind Aspect and execution consumers. No production code, tests, prompts, schema, flags, thresholds, authority, host state, frozen specification, roadmap or backlog changed. Gate 0 remains pending.
