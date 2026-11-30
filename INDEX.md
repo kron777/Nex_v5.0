@@ -4087,3 +4087,16 @@ This explains why the opcode research should be preserved: it names meaningful c
 The locator conclusion is refined: **located** = NEX opcode research taxonomy, generated-sentence skeleton corpus and a current post-hoc classifier/probe harness; **NOT LOCATED** = an owner-authoritative, machine-readable Sentence Code contract that parses arbitrary incoming human sentences into typed operation proposals and links them to capability validation, approval, execution receipts and result verification. Do not throw away or rewrite the opcode taxonomy; do not wire its output labels directly to tool execution. The next research target is whether the owner's intended Sentence Code is a formal extension of this research protocol or a separate artefact/version, then trace its actual producer/consumer.
 
 No runtime, prompts, schema, flags, thresholds, authority, host state, frozen specification, roadmap or backlog status changed. No Sentience_5.5 / research-repo files were modified. Phase 0 / Gate 0 only.
+
+
+## §169 — ACTION/COMMITMENT_SINGULAR is not a user-command execution bridge (30 November 2026)
+
+Research: `research/NEX_COMMITMENT_SUBOPCODE_VS_LEDGER_2026-11-30.md`.
+
+The historical `Phase2_COMMITMENT_SINGULAR.txt` records only two ACTION-family examples and explicitly says the sample is insufficient for a robust structural verdict. One is NEX's “I will adhere…” response to the user's “only DO it!” imperative; the other is a present-habitual “what actions I take” clause. Both are reactive linguistic outputs, not machine operations or execution receipts.
+
+The current `theory_x/stage_world/commitments.py` contract is separate. It parses only NEX-authored Fountain/chat statements, requires an explicit deadline to create `kind="commitment"`, and otherwise records an `intention`. Checkable discharge is limited to a qualifying thought or NEX speech in an operator session; other discharge is uncheckable/learning-only. The scanner calls `parse()` only for role='nex'; user/admin utterances are limited to a narrow counterparty-release action against an existing NEX commitment. Commitments never authorize an external operation or write to the belief graph. These source facts agree with the earlier §160 census.
+
+Static comparison: historical B7-27 contains “I will” but no explicit deadline. Under the current source rules it would be an intention, not a commitment; this was inferred from source and not replayed as a runtime experiment. The commitment ledger is therefore an adjacent typed obligation/reconciliation precedent, not a parser from human imperative to ToolCaller operation.
+
+Do not widen the parser to human commands or treat ACTION/COMMITMENT labels as capabilities. Preserve separate semantics for speech-act interpretation, operation proposal, capability validation, approval, execution, effect verification and obligation tracking. No runtime/schema/prompt/flag/threshold/authority/host/backlog change. Gate 0 remains pending.
