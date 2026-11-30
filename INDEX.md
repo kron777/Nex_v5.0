@@ -4119,3 +4119,8 @@ The archive's SENSE_OBS→INTROSPECT precursor statistics (14/31 entries; 45%) a
 The correct conclusion is “functional analogues, separate contracts”, not “the opcodes are absent” and not “Sentence Code is complete”. The missing bridge is a shared inbound semantic contract and its producer/consumer: speaker/authority, speech act, polarity, target/time scope, typed operation arguments, capability validation, approval, execution receipt and result/effect verification. Do not wire post-hoc output labels directly to ToolCaller/ToolRegistry.
 
 No runtime, prompt, schema, flag, threshold, authority, host, frozen specification, roadmap or backlog classification changed. PR #511 is test-only; no merge or Gate 0 advancement.
+
+
+### §170 supplemental evidence — injected flag semantics
+
+A second source/test boundary is now explicit. `WorldBridgeSelector.select_and_log(mark_injected=True)` logs the passed boolean even if event formatting produces an empty list. The Fountain generator appends prompt text only when the returned list is non-empty. Thus `injected=1` can mean the caller requested the injected path, not that text was actually inserted. An active stream with an empty payload can leave `selection_count=0`, `injected=1` and NULL fire ID. Draft PR #511 now has a full-generation non-empty case and this empty-payload characterization. Current test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head CI result is pending. See research §170 refinement above. No runtime or log-contract change.
