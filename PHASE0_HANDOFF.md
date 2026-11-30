@@ -1093,6 +1093,8 @@ PR #509's affect-state cases are direct concurrent faculty-function tests, not H
 
 ## 30 November — §163 OpenBeat cross-reader finding
 
+OpenBeat's helper selects the previous user row but does not check whether a NEX reply row already follows it. The frozen test rule calls this "still-unanswered"; whether this means no recorded reply or unacknowledged emotional content remains unknown. Do not infer this from the row query.
+
 A second request-local reader shares the current-user-is-newest assumption: affect_carry._openbeat_prev_message() selects the newest two same-session user rows and returns the second. If P then request A are inserted, and request B is inserted before A's delayed OpenBeat lookup, the rows are B,A; A is returned as A's supposed previous unanswered message. The direct stance_for() test is on PR #509 head 09e9462f3d220ebc20a48a0e1d61f28fc057ab77, workflow 46326243008 in progress. No result claimed yet.
 
 The route calls stance_for(session_id, prompt, writer, reader) without the current message ID. The same persisted ID candidate from §162 could serve both _recent_dialogue and OpenBeat; query previous user rows with id < current_user_message_id. ID means shared Writer FIFO persisted order, not network arrival. nex_keepalive.sh explicitly enables CHAT_MEMORY and AFFECT_CARRY; OpenBeat sub-switch is not explicitly set there, actual runtime value unknown. No production change, no backlog classification, Gate 0 pending.
