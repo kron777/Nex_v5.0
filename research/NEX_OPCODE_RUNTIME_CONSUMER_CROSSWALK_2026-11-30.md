@@ -108,3 +108,16 @@ Draft PR #511 now characterizes both sides:
 2. Empty-payload selector case: returned selection list is empty, but the log still records `injected=1` and count 0.
 
 Current test-only head: `f83ad27da5077fc5300796f6f5d645471b135033`. Exact-head workflow must be checked on this SHA; older in-progress run 46331643151 targets the superseded head `b96c8118e280bb8fa3eb9fad5afd53b20ef4ac68`. No runtime fix or intended audit-field contract is selected.
+
+
+## §170 refinement — InfluenceRecord has no WorldBridge selection edge
+
+The Fountain prompt trace has an explicit event: `fountain_voice_prompt_ready`. Its current `parent_ids` include `fountain_prompt_context_selection` and `fountain_workspace_selection`. The prompt-context selection event (`belief_manifest_recorded`) is built from the belief retrieval manifest and its parents; neither event records the WorldBridge selection or selected sense-event IDs.
+
+The prompt-ready record includes the aggregate prompt metadata, but InfluenceRecord's text-handling policy hashes text-bearing values. This aggregate digest cannot identify which sense event contributed a phrase, and it does not establish the selector-to-fire relation. Separately, WorldBridgeSelector writes `world_bridge_log` with selected event JSON and optional `fountain_event_id`, but the live caller passes no fire ID, and the selector result is not emitted as a parent-linked InfluenceRecord event.
+
+This is a specific instrumentation join gap:
+`sense_event_id(s) → WorldBridge selection/log row → prompt-ready → fountain_event_id`
+The current source has the first two records and the aggregate prompt digest, but not an explicit trace edge or populated WorldBridge fire ID joining them. It is not accurate to say Fountain has no prompt trace; the trace exists but omits this input contributor. No raw prompt/sense text should be added to InfluenceRecord as a shortcut; preserve hashing and use identifiers/digests under an explicit privacy-reviewed trace contract.
+
+Draft PR #511 remains test-only. The full-generation and empty-payload characterization is on test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head workflow 46331798773 is in progress. It does not yet test InfluenceRecord ancestry.
