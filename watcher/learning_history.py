@@ -13,10 +13,9 @@ import json
 import os
 from pathlib import Path
 import re
-import sqlite3
 import stat
 
-from .safety import guard_sql, read_only_connect
+from .safety import DatabaseError, guard_sql, read_only_connect
 
 
 class _Refused(Exception):
@@ -106,7 +105,7 @@ def inspect_learning_snapshot(offline_copy, expected_sha256):
             raise _Refused("COPY_CHANGED")
     except _Refused as exc:
         return {**result, "status": "UNAVAILABLE", "reason": str(exc)}
-    except (OSError, sqlite3.Error, ValueError, TypeError):
+    except (OSError, DatabaseError, ValueError, TypeError):
         return {**result, "status": "UNAVAILABLE", "reason": "COPY_READ_UNAVAILABLE"}
     return {**result, "status": "OBSERVED_COPY", "sha256": digest, "counts": totals,
             "interpretation": "Recorded nonzero unskipped deltas, not current activation, independent effects or changed choices."}
