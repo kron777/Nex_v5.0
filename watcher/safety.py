@@ -18,6 +18,9 @@ import sqlite3
 from pathlib import Path
 from typing import Iterable
 
+# Consumers handle database failures without importing the SQLite driver.
+DatabaseError = sqlite3.Error
+
 _MUTATING = re.compile(
     r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE|VACUUM|ATTACH|REINDEX|"
     r"PRAGMA\s+\w+\s*=)\b",
