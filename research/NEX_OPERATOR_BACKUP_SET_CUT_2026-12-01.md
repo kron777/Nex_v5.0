@@ -1,0 +1,41 @@
+# NEX operator backup-set coverage and observation cut — 1 December 2026
+
+## Bounded Phase 0 question and advance prediction
+
+BACKUP-SET-06 follows PROBE-BACKUP-04 ([prior report](NEX_OPERATOR_PROBE_BACKUP_READBACK_BOUNDARY_2026-12-01.md)) and INDEX §197's sequential-read counterexample. Actor: scheduled Phase 0 researcher, one disposable three-case check. Founder direction: "Keep production and hardware untouched during Phase 0"; "If a tool is unavailable, keep the affected verification open." Decision: may an operator infer complete coverage or a common observation cut from a successful backup CLI status and filename listing? A differentiated failure exit or explicit verified cut would change the recommendation. Existing per-store recovery evidence is reused, not repeated.
+
+Prediction saved in the shared ledger before execution: six healthy copies, five copies with sense absent, six mixed-cut copies; original CLI main returns zero in each, missing sense prints SKIPPED. After original beliefs backup, commit fixture beliefs=1 then sense=1 using original Writers, holding four other stores fixed. Predicted copied pair 0/1 despite committed source sequence 0/0 → 1/0 → 1/1. Stop after these cases and closed-copy readback.
+
+## A–C. Trace, connection, effect
+
+Exact #505 runtime pin 997d8dac1a2272ba2a8219f2a966a1bda84abba8. Original nex_db_backup.py blob ccead8d27a97cf9c735ec1a7e60672be9dd0b407, substrate/paths.py ee3b010443c9cc4d9788e86c304098ae51075329. Original canonical Writer, Reader, db, paths and Watcher ledger/evidence from prior sealed archive verified against all ten source pins in raw receipt (one retained schema not executed). No complete application schema: only synthetic fixture_epoch(id,epoch) tables. Explicit isolated NEX5_DATA_DIR/NEX5_BACKUP_DIR; no live path, feature flag or hardware access. Original backup implementation itself uses SQLite directly, whereas fixture writes and readbacks use canonical owners.
+
+Producer: original Writer commit → per-file backup_all/backup_db → original main/list_backups output → copied file Reader readback. Main called directly in process with controlled argv/stdout/stderr, not a shell subprocess or supervisor. All three cohorts use identical pass-through timing/return tap around backup_db. Only mixed cohort schedules real commits after first original copy returns. Real clocks unchanged, no suppression of timestamps.
+
+| Case | Original main return | Original list return | Actual copies | Individual integrity | Copied beliefs/sense |
+|---|---:|---:|---:|---|---|
+| Healthy | 0 | 0 | 6 | 6/6 pass | 0/0 |
+| Missing sense | 0 | 0 | 5 | 5/5 pass | 0/absent |
+| Mixed cut | 0 | 0 | 6 | 6/6 pass | 0/1 |
+
+Missing sense explicitly prints `sense: SKIPPED (missing or integrity failure)`. This does not establish an actual integrity-failure outcome. Complete healthy and mixed listings contain the same six timestamped basenames, all with real second stamp 20261201-155940; directories differ. Same timestamp does not establish common observation point. The mixed source snapshots are 0/0 initially, 1/0 after original beliefs commit, 1/1 after original sense commit, 1/1 at final read. No intervening writers are present in fixture. Reader on the copied stores returns 0/1, a state absent from the controlled source history. This establishes a controlled counterexample, not a natural host race. Individual backup consistency is not disputed.
+
+17 backups and corresponding 17 closed source stores rechecked on separate copied DB+sidecar sets: 34/34 integrity and epoch readbacks pass, retained artifacts unchanged. Original source hashes unchanged; argv, env and backup_db binding restored. First verifier retains original paths; separate portable verifier remaps by cohort/basename and produces identical readback output in the same environment. No independent investigator or full app replay claimed.
+
+## D–E. Learning, remedy, propagation
+
+Before: expected sequential backup may preserve per-store evidence without a common cut; uncertain whether operator output differentiates. After: missing coverage is visible in stdout but not return status; six successful copies and equal timestamp basenames do not prove common cut. The counterfactual healthy case preserves 0/0. Benefits confirmed are decision-quality and reproducible audit evidence, not deployed behavior or beneficial execution change. Do not infer that current design requires an atomic cross-store recovery point. Need governing recovery intent, real consumers and authority before any remedy. Open: does deployed orchestration retain and evaluate the per-store output or a separate manifest? Would a coordinated restore require common cut? Host read-only evidence and approved contract would settle those questions.
+
+Source coverage: default-branch search for backup_all, nex_db_backup, verify_backup, restore_db returned zero, not exhaustive. Full text of ten additional pinned candidate files scanned for literal backup_all/nex_db_backup/list_backups/backup_root/restore_db/NEX5_BACKUP_DIR: README.md, nex_keepalive.sh, power_switch.py, run.py, gui/server.py, tools/nex_vitals.py, tools/nex-vitals.service, tools/NEX_VITALS_CRON.md, deploy/systemd/README.md, .github/workflows/tests.yml; zero literal matches. Prior reaper and existing backup tests inspected separately. No separately verified receiving manifest/status reader in those paths; original main/list is the actual operator-facing readout. No claim of complete repository absence or installed scheduler.
+
+Three-tool criterion: original Integration Watcher ledger recorded DECLARED, SOURCE_CONFIRMED, TEST_WRITTEN then TEST_PASSED for output coverage and TEST_FAILED for the falsified common-cut sufficiency claim (characterization execution passed). Native RDO objective intake and Extrapolator execution OPEN: named workspace checkouts/test venv missing, git ls-remote DNS failed, prior archives contain no RDO module sources. Pinned RDO README, CLI, objective intake and extrapolator source inspected; local pre-card/dependency analysis is not native tool linkage. Native criterion remains OPEN. Live evidence UNKNOWN.
+
+## Receipts and publication
+
+Archive nex-backup-set-evidence-20261201.tar.xz, 28,064 bytes SHA256 8a768390c920db61a9ed36bc5f6654e04ed3a952fc88542c6f6d69d81b3ae21d, attached separately to continuation. Full raw results/receipt.json SHA256 64441400fb0c7b9af1878b838619ac3b2cb9dc2efef9730574f1f5cca7c720b0; verify.stdout SHA256 769a6597dee5ab7fc35ac884ccd21c5e37d676cae80ef0868b845d9d53edffc4. Original instruments, source pins, prior receipt, real timestamps, complete database copies, Watcher transitions, both verifiers and advance card retained. New report only, no numbered section reservation, no modification of shared owner docs. Full repo scans unavailable in this environment; exact parent/new tree comparison required before nonforce expected-head publication.
+
+Previous exact head e36a1d8ba571a4329d2af546d0b5bf8cc7be16f8 completed [CI 46674651437](https://github.com/kron777/Nex_v5.0/actions/runs/46674651437), job 142739047717, actual checkout 14859752881d897915ef87522a763823d5c76941 into a5648e35ba71a949259a50a898845f66ec834431: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 176.19s; zero deselections, baseline/map 30/0/12/2. This is prior publication CI, distinct from the disposable fixture; new-head CI remains unverified.
+
+## Manual-owner wording (pending integration)
+
+Backup success records per-store results, not a verified common observation cut. Original CLI returns zero with a missing store explicitly skipped. Under a controlled between-copy original Writer intervention, individually valid backups preserve beliefs/sense 0/1 although committed source sequence was 0/0, 1/0, 1/1. All six filenames share a second-resolution timestamp. Fixture partial schemas, no host incidence or contract. RDO/Extrapolator criterion OPEN; no repair or phase advancement. Preserve INDEX/Claude mirror and all prior evidence. Close this source/fixture lane; next distinct read-only question: what durable task evidence is exposed by existing goal-status readout, against founder-approved explicit goal-status lookup? Do not repeat named-goal chat experiments. Gate 0 pending.
