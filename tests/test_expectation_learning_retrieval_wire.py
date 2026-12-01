@@ -388,3 +388,198 @@ def test_original_owned_belief_producer_and_demotion_reach_retrieval(tmp_path):
     watcher.record(cid, "TEST_PASSED", evidence_refs=[test_ref],
                    note="Three canonical fixture cohorts; no host or detector observation")
     assert ConnectionLedger(ledger_path).current_state(cid) == "TEST_PASSED"
+
+
+def _run_prediction_tick_case(*, producer_on, reconciler_on, caplog):
+    """Run two original SelfPredictionLoop ticks with shared boot-like owners.
+
+    Unrelated fire/authored/self-description prediction work is substituted.
+    Owned-belief due/selection, ledger ingestion/resolution, counted Writer
+    update, and retrieval run unmodified. A controlled clock advances without
+    sleeping. This is not factory construction, natural cadence or host proof.
+    """
+    from contextlib import ExitStack
+    import logging
+    import types
+    from unittest import mock
+    from theory_x.stage_world import owned_belief, self_prediction as SP
+    from theory_x.tag_protocol.writer_wrapper import TaggingBeliefWriter
+
+    store = _Store()
+    store.setUp()
+    try:
+        for flag, enabled in {
+            "NEX5_OWNED_BELIEF": producer_on,
+            "NEX5_RECONCILER": reconciler_on,
+            "NEX5_EXPECT_LEARN": True,
+            "NEX5_COMMITMENTS": False,
+            "NEX5_SEMANTIC_RETRIEVAL": False,
+            "NEX5_RETRIEVAL_DEBOILER": False,
+        }.items():
+            os.environ[flag] = "1" if enabled else "0"
+
+        target = store._belief(_QUERY + " inspection", "wonder_loop",
+                               conf=0.149, tier=4)
+        competitor = store._belief(_QUERY + " reference", "fetch_loop",
+                                   conf=0.1505, tier=4)
+        br, cr, dr = Reader(store.bel), Reader(store.conv), Reader(store.dyn)
+        assert owned_belief.eligible_ids(beliefs_reader=br) == [target]
+        cw = Writer(store.conv, name="tick-learning-conversations")
+        bw = TaggingBeliefWriter(Writer(store.bel, name="tick-learning-beliefs"))
+        clock = [T0]
+
+        def selected():
+            return [r["id"] for r in BeliefRetriever(br).retrieve(_QUERY)]
+
+        def target_row():
+            return dict(br.read_one(
+                "SELECT confidence, tier, paused, locked FROM beliefs WHERE id=?", (target,)))
+
+        def raw_claims():
+            return [dict(r) for r in cr.read(
+                "SELECT id, belief_id, made_at, resolve_at, state FROM "
+                "owned_belief_expectations ORDER BY id")]
+
+        def headers():
+            return [dict(r) for r in cr.read(
+                "SELECT id, producer_row_id, state, coverage FROM expectations "
+                "WHERE producer='owned_belief_expectations' ORDER BY id")]
+
+        before = target_row()
+        assert selected() == [competitor]
+        assert raw_claims() == [] and headers() == []
+        loop = SP.SelfPredictionLoop(
+            conversations_writer=cw, beliefs_writer=bw,
+            conversations_reader=cr, beliefs_reader=br, dynamic_reader=dr)
+        try:
+            with ExitStack() as stack:
+                stack.enter_context(mock.patch.object(
+                    owned_belief, "time", types.SimpleNamespace(time=lambda: clock[0])))
+                stack.enter_context(mock.patch.object(
+                    X, "time", types.SimpleNamespace(time=lambda: clock[0])))
+                for name in ("resolve_due", "adapt_threshold", "resolve_authored",
+                             "make_authored_prediction", "resolve_selfdesc",
+                             "make_selfdesc_prediction"):
+                    stack.enter_context(mock.patch.object(SP, name, return_value=None))
+                stack.enter_context(mock.patch.object(
+                    SP, "make_self_prediction", return_value={"error": "unrelated fixture path"}))
+                with caplog.at_level(logging.WARNING, logger=SP.logger.name):
+                    loop.tick()
+                    first_raw, first_headers = raw_claims(), headers()
+                    assert len(first_raw) == int(producer_on)
+                    assert len(first_headers) == int(producer_on and reconciler_on)
+                    if producer_on:
+                        assert first_raw[0]["belief_id"] == target
+                        assert first_raw[0]["state"] == "open"
+                        assert first_raw[0]["made_at"] == T0
+                        assert first_raw[0]["resolve_at"] == T0 + owned_belief.HORIZON_S
+                    if first_headers:
+                        assert first_headers[0]["producer_row_id"] == first_raw[0]["id"]
+                        assert first_headers[0]["state"] == "open"
+                    assert target_row() == before
+                    assert selected() == [competitor]
+                    assert cr.read("SELECT id FROM expectation_learning_log") == []
+
+                    clock[0] += owned_belief.HORIZON_S + 1
+                    loop.tick()
+                assert not any(
+                    "self_pred owned_belief error" in r.getMessage()
+                    or "self_pred reconciler error" in r.getMessage()
+                    for r in caplog.records)
+        finally:
+            bw.close()
+            cw.close()
+
+        final_raw, final_headers = raw_claims(), headers()
+        assert len(final_raw) == int(producer_on)
+        assert len(final_headers) == int(producer_on and reconciler_on)
+        after = target_row()
+        assert (after["tier"], after["paused"], after["locked"]) == (
+            before["tier"], before["paused"], before["locked"])
+        assert br.read_one(
+            "SELECT confidence FROM beliefs WHERE id=?", (competitor,))["confidence"] == 0.1505
+        rows = cr.read(
+            "SELECT belief_id, before, after, factor, COALESCE(skipped,0) AS skipped "
+            "FROM expectation_learning_log")
+        if producer_on and reconciler_on:
+            assert final_raw[0]["id"] == first_raw[0]["id"]
+            assert final_raw[0]["state"] == "confirmed"
+            assert final_headers[0]["id"] == first_headers[0]["id"]
+            assert (final_headers[0]["state"], final_headers[0]["coverage"]) == ("confirmed", "full")
+            assert len(rows) == 1
+            log = rows[0]
+            assert (log["belief_id"], log["skipped"]) == (target, 0)
+            assert log["before"] == pytest.approx(0.149)
+            assert log["factor"] == pytest.approx(1 + X.LEARN_CONFIRM)
+            assert after["confidence"] == pytest.approx(log["after"])
+            assert after["confidence"] == pytest.approx(0.149 * (1 + X.LEARN_CONFIRM))
+            assert selected() == [target, competitor]
+        else:
+            if producer_on:
+                assert final_raw == first_raw
+            assert rows == []
+            assert after == before
+            assert selected() == [competitor]
+    finally:
+        store.tearDown()
+
+
+def test_prediction_tick_carries_learning_to_retrieval_through_tagging_writer(tmp_path, caplog):
+    """Separate actual tick reachability from known isolated producer effects."""
+    root = Path(__file__).resolve().parents[1]
+    objective = _objective()
+    objective.update(
+        objective_id="prediction-tick-learning-retrieval-boundary",
+        original_text="Trace the original prediction tick into learning and later retrieval.",
+        intent="Determine whether the real gated tick reaches the existing learning-to-retrieval relationship using the boot-like wrapped beliefs Writer.",
+    )
+    objective["scope"]["affected_paths"].extend([
+        "theory_x/stage_world/self_prediction.py",
+        "theory_x/stage_world/owned_belief.py",
+        "theory_x/tag_protocol/writer_wrapper.py",
+    ])
+    objective["assumptions"].append(
+        "Unrelated prediction tasks substituted; explicit virtual clock; no factory or daemon start")
+    objective["acceptance_criteria"] = [
+        "Two original ticks with both gates enabled create then resolve one producer claim "
+        "and a real counted confidence transition; either relevant gate off prevents retrieval admission."
+    ]
+    objective["reconciliation_signatures"]["learning_wire"].extend([
+        {"pattern": "class SelfPredictionLoop",
+         "path": "theory_x/stage_world/self_prediction.py", "label": "original tick owner"},
+        {"pattern": "def make_owned_belief_expectation",
+         "path": "theory_x/stage_world/owned_belief.py", "label": "original producer"},
+        {"pattern": "def write_many_with_counts",
+         "path": "theory_x/tag_protocol/writer_wrapper.py", "label": "wrapped counted update"},
+    ])
+    result = submit_objective(objective, repo_dir=str(root),
+                              workdir=str(tmp_path / "cycles"))
+    assert result["status"] == "created"
+    assert any(o["kind"] == "runtime_verification" for o in result["cycle"]["obligations"])
+    assert Path(result["persisted_to"]).is_file()
+
+    sha = result["repository_revision"]
+    cid = "self_prediction_tick->owned_expectation->wrapped_learning->retrieval"
+    ledger_path = str(tmp_path / "connection.jsonl")
+    watcher = ConnectionLedger(ledger_path)
+    watcher.record(cid, "DECLARED", note="Existing boot-like tick path")
+    watcher.record(cid, "SOURCE_CONFIRMED", evidence_refs=[
+        f"{sha}:run.py:SelfPredictionLoop",
+        f"{sha}:theory_x/stage_world/self_prediction.py:SelfPredictionLoop.tick",
+        f"{sha}:theory_x/tag_protocol/writer_wrapper.py:write_many_with_counts",
+        f"{sha}:theory_x/stage_world/expectations.py:reconcile/_learn",
+        f"{sha}:theory_x/stage3_world_model/retrieval.py:BeliefRetriever.retrieve",
+    ])
+    test_ref = f"{sha}:tests/test_expectation_learning_retrieval_wire.py"
+    watcher.record(cid, "TEST_WRITTEN", evidence_refs=[test_ref])
+    try:
+        _run_prediction_tick_case(producer_on=True, reconciler_on=True, caplog=caplog)
+        _run_prediction_tick_case(producer_on=True, reconciler_on=False, caplog=caplog)
+        _run_prediction_tick_case(producer_on=False, reconciler_on=True, caplog=caplog)
+    except Exception:
+        watcher.record(cid, "TEST_FAILED", evidence_refs=[test_ref],
+                       note="One or more tick-to-retrieval assertions failed")
+        raise
+    watcher.record(cid, "TEST_PASSED", evidence_refs=[test_ref],
+                   note="Six direct ticks in three canonical fixture cohorts; host UNKNOWN")
+    assert ConnectionLedger(ledger_path).current_state(cid) == "TEST_PASSED"
