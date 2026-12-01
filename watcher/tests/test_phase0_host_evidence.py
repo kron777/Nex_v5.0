@@ -511,3 +511,9 @@ def test_learning_flags_inaccessible_is_not_unset_or_zero(monkeypatch, capsys):
     assert "candidate_learning_flag_census pid=4321 status=UNAVAILABLE_ENVIRONMENT" in out
     assert "candidate_learning_flag pid=" not in out
     assert "learning_flag_census=UNAVAILABLE_NO_PROCESS_CANDIDATE" in _commands("runtime_identity")
+
+
+def test_learning_flags_empty_process_environment_is_unavailable(monkeypatch, capsys):
+    out = _run_runtime_environment_fixture(monkeypatch, capsys, b"")
+    assert "candidate_learning_flag_census pid=4321 status=UNAVAILABLE_ENVIRONMENT" in out
+    assert "candidate_learning_flag pid=" not in out
