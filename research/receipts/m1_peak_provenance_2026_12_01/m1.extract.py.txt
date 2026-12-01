@@ -1,0 +1,86 @@
+def _collect_salience_peaks(
+    convo_reader: Reader, dynamic_reader: Reader, window_start: float, window_end: float,
+) -> list[dict]:
+    """meta_cognition_events (any severity, this is already a rare/curated
+    stream) + surprise_events above _SURPRISE_THRESHOLD, both within the
+    window, time-ordered. Each item: {kind, ts, text, score}."""
+    peaks: list[dict] = []
+    for row in convo_reader.read(
+        "SELECT event_type, description, severity, created_at "
+        "FROM meta_cognition_events WHERE created_at > ? AND created_at <= ? "
+        "ORDER BY created_at",
+        (window_start, window_end),
+    ):
+        peaks.append({
+            "kind": f"meta_cognition:{row['event_type']}",
+            "ts": row["created_at"],
+            "text": row["description"],
+            "score": row["severity"],
+        })
+    for row in dynamic_reader.read(
+        "SELECT prediction_type, surprise_score, predicted_content, actual_content, "
+        "triggered_at FROM surprise_events WHERE triggered_at > ? AND triggered_at <= ? "
+        "AND surprise_score > ? ORDER BY triggered_at",
+        (window_start, window_end, _SURPRISE_THRESHOLD),
+    ):
+        text = row["actual_content"] or row["predicted_content"] or ""
+        peaks.append({
+            "kind": f"surprise:{row['prediction_type']}",
+            "ts": row["triggered_at"],
+            "text": str(text)[:300],
+            "score": row["surprise_score"],
+        })
+    peaks.sort(key=lambda p: p["ts"])
+    return peaks
+
+
+def _build_reflection_prompt(peaks: list[dict]) -> str:
+    lines = [_REFLECTION_PREAMBLE, ""]
+    for p in peaks:
+        when = time.strftime("%Y-%m-%d %H:%M", time.localtime(p["ts"]))
+        lines.append(f"- [{when}] ({p['kind']}, score={p['score']:.2f}) {p['text']}")
+    return "\n".join(lines)
+
+
+def _run_reflection(client: VoiceClient, prompt: str) -> str:
+    resp = client.speak(VoiceRequest(prompt=prompt, register=PHILOSOPHICAL,
+                                      self_report_examples=False, max_tokens=200))
+    return resp.text.strip()
+
+
+def _store_summary(writer: Writer, window_start: float, window_end: float,
+                    peak_count: int, reflective_text: str, model: str) -> None:
+    writer.write(
+        "INSERT INTO metacog_summaries "
+        "(created_at, window_start, window_end, peak_count, reflective_text, model) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (time.time(), window_start, window_end, peak_count, reflective_text, model),
+    )
+
+
+def run_once(
+    convo_reader: Reader, dynamic_reader: Reader, writer: Writer,
+    client: Optional[VoiceClient] = None, lookback_h: float = _DEFAULT_LOOKBACK_H,
+    now: Optional[float] = None,
+) -> Optional[dict]:
+    """The whole mechanism. Returns None (and does nothing) if the flag is
+    unset, or if the window has zero salience peaks (nothing to reflect on
+    -- a degenerate call would just make the model free-associate, which is
+    not what Beam's spec asked for). Otherwise returns what was stored."""
+    if os.environ.get(_FLAG) != "1":
+        return None
+    now = now if now is not None else time.time()
+    window_start = now - lookback_h * 3600
+    peaks = _collect_salience_peaks(convo_reader, dynamic_reader, window_start, now)
+    if not peaks:
+        return None
+    client = client or VoiceClient()
+    prompt = _build_reflection_prompt(peaks)
+    text = _run_reflection(client, prompt)
+    _store_summary(writer, window_start, now, len(peaks), text, client.model)
+    return {
+        "window_start": window_start, "window_end": now,
+        "peak_count": len(peaks), "reflective_text": text, "model": client.model,
+    }
+
+
