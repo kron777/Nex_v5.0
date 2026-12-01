@@ -81,6 +81,38 @@ def _objective():
     }
 
 
+def _observe_nightly_canaries(cw, bw, br, cr, now):
+    """Run the existing nightly activity, without unrelated daily activities.
+
+    This is the original scheduled activity function, not a new detector.
+    Its two time consumers see the same explicit fixture time. Subtraction
+    flags remain off; the observation must not change confidence.
+    """
+    import time
+    import types
+    from unittest import mock
+    from theory_x.life import daily_life
+    from theory_x.stage_world import learning_guards as G
+
+    for name in ("NEX5_LEARN_RATIO_SUBTRACT", "NEX5_LEARN_ATTRIBUTION_SUBTRACT",
+                 "NEX5_LEARN_CAP"):
+        os.environ[name] = "0"
+    virtual_time = types.SimpleNamespace(
+        time=lambda: now, strftime=time.strftime, gmtime=time.gmtime)
+    with mock.patch.object(X, "time", virtual_time), \
+         mock.patch.object(G, "time", virtual_time):
+        msg = daily_life._activity_expectation_canaries(
+            time.strftime("%Y-%m-%d", time.gmtime(now)),
+            readers={"beliefs": br, "conversations": cr},
+            writers={"beliefs": bw, "conversations": cw})
+    persisted = [dict(row) for row in cr.read(
+        "SELECT ts, name, value, n, flag, detail FROM expectation_canary_log "
+        "ORDER BY id")]
+    assert persisted and all(row["ts"] == now for row in persisted)
+    assert len({row["name"] for row in persisted}) == len(persisted)
+    return {"rows": {row["name"]: row for row in persisted}, "summary": msg}
+
+
 def _run_case(*, refuse):
     store = _Store()
     store.setUp()
@@ -198,7 +230,13 @@ def _run_case(*, refuse):
                     "reconstructable": True,
                     "confidence": pytest.approx(once if refuse else _START),
                     "deltas": 1, "subtracted": 1}
-                return final[0]["confidence"], replay["confidence"], final[6][0] == target
+                # Only after all of the already verified retry assertions:
+                # observe the actual existing nightly consumer, with no new
+                # evidence, no subtraction, and no repeated learning call.
+                canaries = _observe_nightly_canaries(cw, bw, br, cr, due + 1)
+                assert snapshot() == final
+                return (final[0]["confidence"], replay["confidence"],
+                        final[6][0] == target, canaries)
             finally:
                 bw.close()
         finally:
@@ -216,6 +254,36 @@ def test_single_learning_ledger_refusal_can_repeat_influence_on_retry(tmp_path):
     assert Path(result["persisted_to"]).is_file()
     assert any(o["kind"] == "runtime_verification" for o in result["cycle"]["obligations"])
 
+    canary_objective = _objective()
+    canary_objective.update(
+        objective_id="learning-retry-nightly-canary-boundary",
+        original_text="Trace the confirmed learning-retry split into the existing nightly canary activity.",
+        intent="Determine whether the existing canary record flags a duplicated influence, separately from numeric confidence and logged deltas.",
+    )
+    canary_objective["scope"]["affected_paths"].extend([
+        "theory_x/life/daily_life.py",
+        "theory_x/stage_world/learning_guards.py",
+    ])
+    canary_objective["constraints"].append(
+        "Run one original canary activity after each completed cohort; do not change belief state")
+    canary_objective["acceptance_criteria"] = [
+        "Compare all stored canary flags, observed learning count, and numeric confidence and attributed delta readouts against the known different histories."
+    ]
+    canary_objective["reconciliation_signatures"]["learning_retry_wire"].extend([
+        {"pattern": "def _activity_expectation_canaries",
+         "path": "theory_x/life/daily_life.py", "label": "original daily activity"},
+        {"pattern": "def record_canaries",
+         "path": "theory_x/stage_world/expectations.py", "label": "persisted canary writer"},
+        {"pattern": "def canary_rows",
+         "path": "theory_x/stage_world/learning_guards.py", "label": "learning guard readers"},
+    ])
+    canary_plan = submit_objective(canary_objective, repo_dir=str(root),
+                                   workdir=str(tmp_path / "cycles"))
+    assert canary_plan["status"] == "created"
+    assert Path(canary_plan["persisted_to"]).is_file()
+    assert canary_plan["repository_revision"] == result["repository_revision"]
+    assert any(o["kind"] == "runtime_verification" for o in canary_plan["cycle"]["obligations"])
+
     sha = result["repository_revision"]
     ledger_path = str(tmp_path / "connection.jsonl")
     ledger = ConnectionLedger(ledger_path)
@@ -227,24 +295,66 @@ def test_single_learning_ledger_refusal_can_repeat_influence_on_retry(tmp_path):
         f"{sha}:theory_x/stage3_world_model/retrieval.py:BeliefRetriever.retrieve",
     ]
     test_ref = f"{sha}:tests/test_expectation_learning_ledger_retry.py"
-    for key in (cid, unique):
+    canary_edge = "learning_retry->nightly_canary_readout"
+    detects = "nightly_canary_flags->distinguish_duplicated_learning"
+    canary_refs = refs + [
+        f"{sha}:theory_x/life/daily_life.py:_activity_expectation_canaries",
+        f"{sha}:theory_x/stage_world/expectations.py:record_canaries/ever_fired",
+        f"{sha}:theory_x/stage_world/learning_guards.py:canary_rows",
+    ]
+    for key in (cid, unique, canary_edge, detects):
         ledger.record(key, "DECLARED")
-        ledger.record(key, "SOURCE_CONFIRMED", evidence_refs=refs)
+        ledger.record(key, "SOURCE_CONFIRMED",
+                      evidence_refs=canary_refs if key in (canary_edge, detects) else refs)
         ledger.record(key, "TEST_WRITTEN", evidence_refs=[test_ref])
     try:
         healthy = _run_case(refuse=False)
         fault = _run_case(refuse=True)
         assert fault[0] > healthy[0] and fault[1] > healthy[1]
         assert healthy[2] is False and fault[2] is True
+        import json
+        h, f = healthy[3]["rows"], fault[3]["rows"]
+        assert h.keys() == f.keys()
+        assert {name: row["flag"] for name, row in h.items()} == {
+            name: row["flag"] for name, row in f.items()}
+        assert not any(row["flag"] for row in h.values())
+        assert " -- CANARY:" not in healthy[3]["summary"]
+        assert " -- CANARY:" not in fault[3]["summary"]
+        for rows in (h, f):
+            assert (rows["ever_fired.learning_owned_basis"]["value"],
+                    rows["ever_fired.learning_owned_basis"]["n"],
+                    rows["ever_fired.learning_owned_basis"]["flag"]) == (1.0, 1, 0)
+            assert (rows["overall_confirmation_rate"]["value"],
+                    rows["overall_confirmation_rate"]["n"]) == (1.0, 1)
+            assert rows["falsifiability"]["n"] == 0
+            assert rows["counterfactual_material"]["n"] == 0
+        # The activity is not globally blind: numerical confidence and the
+        # recorded second delta differ. They do not identify the missing
+        # application or raise a flag in these isolated one-window cases.
+        assert f["confidence_drift"]["value"] > h["confidence_drift"]["value"]
+        hd = json.loads(h["external_drift"]["detail"])
+        fd = json.loads(f["external_drift"]["detail"])
+        assert hd["rows"] == fd["rows"] == 1
+        assert hd["external"] == fd["external"] == 0.0
+        assert hd["owned"] == pytest.approx(0.002235)
+        assert fd["owned"] == pytest.approx(0.002269)
     except Exception:
         ledger.record(cid, "TEST_FAILED", evidence_refs=[test_ref],
                       note="Fixture assertion failed; causal prediction not established")
         ledger.record(unique, "BLOCKED", note="No completed matched causal comparison")
+        ledger.record(canary_edge, "BLOCKED", note="No completed nightly comparison")
+        ledger.record(detects, "BLOCKED", note="No completed nightly comparison")
         raise
     ledger.record(cid, "TEST_PASSED", evidence_refs=[test_ref],
                   note="Matched isolated characterization; host UNKNOWN")
     ledger.record(unique, "TEST_FAILED", evidence_refs=[test_ref],
                   note="Same expectation applied twice after refusal; only the retry has a log row")
+    ledger.record(canary_edge, "TEST_PASSED", evidence_refs=[test_ref],
+                  note="Original nightly activity persisted numerical differences and counts")
+    ledger.record(detects, "TEST_FAILED", evidence_refs=[test_ref],
+                  note="Identical unflagged canaries in these two controlled histories")
     readback = ConnectionLedger(ledger_path)
     assert readback.current_state(cid) == "TEST_PASSED"
     assert readback.current_state(unique) == "TEST_FAILED"
+    assert readback.current_state(canary_edge) == "TEST_PASSED"
+    assert readback.current_state(detects) == "TEST_FAILED"
