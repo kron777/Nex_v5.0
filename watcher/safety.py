@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
+from pathlib import Path
 from typing import Iterable
 
 _MUTATING = re.compile(
@@ -52,13 +53,16 @@ def _ro_authorizer(action, *_args):
     return sqlite3.SQLITE_DENY if action in _DENY_ACTIONS else sqlite3.SQLITE_OK
 
 
-def read_only_connect(db_path) -> sqlite3.Connection:
+def read_only_connect(db_path, *, immutable_snapshot=False) -> sqlite3.Connection:
     """Open `db_path` strictly read-only, with a write-denying authorizer.
 
     Raises sqlite3.OperationalError if the file cannot be opened read-only
     (e.g. missing). It is never opened read-write.
     """
-    uri = f"file:{db_path}?mode=ro"
+    # Only for independently acquired, detached immutable copies. SQLite's
+    # immutable hint does not freeze a file and must not be used on live DBs.
+    uri = (Path(db_path).absolute().as_uri() + "?mode=ro&immutable=1"
+           if immutable_snapshot else f"file:{db_path}?mode=ro")
     con = sqlite3.connect(uri, uri=True, timeout=5)
     con.row_factory = sqlite3.Row
     con.set_authorizer(_ro_authorizer)
