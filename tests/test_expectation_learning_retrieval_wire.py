@@ -202,3 +202,189 @@ def test_expectation_learning_reaches_actual_retrieval_with_native_development_t
     watcher.record(_CID, "TEST_PASSED", evidence_refs=[test_ref],
                    note="Four canonical fixture cohorts; host behavior UNKNOWN")
     assert ConnectionLedger(ledger_path).current_state(_CID) == "TEST_PASSED"
+
+
+def _run_native_producer_case(*, contradiction, learning):
+    """Use the original owned-belief producer, not a supplied claim row.
+
+    An explicit fixture invocation of decisive_contradiction exercises the
+    real tier-transition/undo writer, not the upstream contradiction detector.
+    Tier 4 -> 6 remains retrieval-eligible until learning lowers confidence.
+    """
+    import random
+    import types
+    from unittest import mock
+    from theory_x.stage_world import owned_belief
+    from theory_x.stage3_world_model import promotion
+
+    store = _Store()
+    store.setUp()
+    try:
+        os.environ["NEX5_EXPECT_LEARN"] = "1" if learning else "0"
+        os.environ["NEX5_SEMANTIC_RETRIEVAL"] = "0"
+        os.environ["NEX5_RETRIEVAL_DEBOILER"] = "0"
+        starting_confidence = 0.151 if contradiction else 0.149
+        target = store._belief(_QUERY + " inspection", "wonder_loop",
+                               conf=starting_confidence, tier=4)
+        competitor = store._belief(_QUERY + " reference", "synergized",
+                                   conf=0.1505, tier=4)
+        br, cr = Reader(store.bel), Reader(store.conv)
+        cw = Writer(store.conv, name="native-learning-wire-conversations")
+        bw = Writer(store.bel, name="native-learning-wire-beliefs")
+
+        class PickTarget(random.Random):
+            def choice(self, candidates):
+                assert target in candidates
+                return target
+
+        def selected():
+            return [row["id"] for row in BeliefRetriever(br).retrieve(_QUERY)]
+
+        def belief(bid):
+            return dict(br.read_one(
+                "SELECT tier, paused, locked, confidence, source_kind FROM beliefs WHERE id=?",
+                (bid,)))
+
+        try:
+            # Historical use_count is an explicit fixture precondition, not
+            # evidence of previous natural retrieval of the below-floor row.
+            assert target in owned_belief.eligible_ids(beliefs_reader=br)
+            assert belief(target)["source_kind"] == "authored"
+            before = belief(target)
+            before_ids = selected()
+            peer = belief(competitor)
+            assert before_ids == ([target, competitor] if contradiction else [competitor])
+
+            made = owned_belief.make_owned_belief_expectation(
+                rng=PickTarget(), now=T0, conversations_writer=cw,
+                conversations_reader=cr, beliefs_reader=br)
+            assert made["belief_id"] == target
+            claim = cr.read_one(
+                "SELECT confidence, cost_band, basis_snapshot, resolve_at "
+                "FROM owned_belief_expectations WHERE id=?", (made["id"],))
+            import json
+            assert json.loads(claim["basis_snapshot"]) == [
+                {"belief_id": target, "source_kind": "authored",
+                 "confidence": starting_confidence}]
+            assert claim["cost_band"] == 4
+            assert claim["confidence"] == pytest.approx(starting_confidence)
+
+            if contradiction:
+                # Explicit caller-selected transition; control only the
+                # promotion module's clock, preserving undo provenance.
+                with mock.patch.object(promotion, "time",
+                                       types.SimpleNamespace(time=lambda: T0 + 60)):
+                    assert promotion.BeliefPromoter(bw, br).decisive_contradiction(target)
+                demoted = belief(target)
+                assert demoted == {**before, "tier": 6}
+                assert selected() == before_ids
+                undo = br.read(
+                    "SELECT kind, at, cause_ref FROM undo_events WHERE belief_id=?",
+                    (target,))
+                assert [(r["kind"], r["at"], r["cause_ref"]) for r in undo] == [
+                    ("demoted", T0 + 60, "decisive_contradiction:4->6")]
+            assert not br.read(
+                "SELECT id FROM belief_edges WHERE source_id IN (?,?) OR target_id IN (?,?)",
+                (target, competitor, target, competitor))
+
+            stats = X.reconcile(now=claim["resolve_at"] + 1,
+                                conversations_writer=cw, beliefs_writer=bw)
+        finally:
+            bw.close()
+            cw.close()
+
+        e = cr.read_one(
+            "SELECT id, state, coverage, undo_eligible FROM expectations "
+            "WHERE producer='owned_belief_expectations' AND producer_row_id=?", (made["id"],))
+        expected_state = "violated" if contradiction else "confirmed"
+        assert e["state"] == expected_state and e["coverage"] == "full"
+        assert stats[expected_state] == 1
+        assert e["undo_eligible"] == int(contradiction)
+        v = cr.read_one(
+            "SELECT admitted, valence, reason FROM event_valence WHERE expectation_id=?",
+            (e["id"],))
+        assert (v["admitted"], v["valence"], v["reason"]) == (
+            0, 0.0, "confidence_not_admitted")
+        rows = cr.read(
+            "SELECT before, after, factor, COALESCE(skipped,0) AS skipped "
+            "FROM expectation_learning_log WHERE expectation_id=? AND belief_id=?",
+            (e["id"], target))
+        actual = belief(target)
+        assert actual["tier"] == (6 if contradiction else 4)
+        assert actual["paused"] == actual["locked"] == 0
+        assert belief(competitor) == peer
+        if learning:
+            factor = 1 - X.LEARN_VIOLATE if contradiction else 1 + X.LEARN_CONFIRM
+            expected = starting_confidence * factor
+            assert len(rows) == 1 and rows[0]["skipped"] == 0
+            assert rows[0]["before"] == pytest.approx(starting_confidence)
+            assert rows[0]["after"] == pytest.approx(expected)
+            assert rows[0]["factor"] == pytest.approx(factor)
+            assert actual["confidence"] == pytest.approx(expected)
+            assert selected() == ([competitor] if contradiction else [target, competitor])
+        else:
+            assert rows == []
+            assert actual["confidence"] == pytest.approx(starting_confidence)
+            assert selected() == before_ids
+    finally:
+        store.tearDown()
+
+
+def test_original_owned_belief_producer_and_demotion_reach_retrieval(tmp_path):
+    """Producer reachability and a discriminating real transition.
+
+    A structural confirmation is not independent truth evidence. A direct
+    demotion invocation is not proof of natural contradiction detection.
+    Neither case is a live host observation or an approved policy change.
+    """
+    root = Path(__file__).resolve().parents[1]
+    objective = _objective()
+    objective.update(
+        objective_id="owned-belief-producer-retrieval-boundary",
+        original_text="Trace the original owned-belief producer and real tier transition to retrieval.",
+        intent="Determine whether the natural producer admits a low-confidence basis and whether an explicit real demotion changes retrieval only via subsequent learning.",
+    )
+    objective["scope"]["affected_paths"].extend([
+        "theory_x/stage_world/owned_belief.py",
+        "theory_x/stage3_world_model/promotion.py",
+    ])
+    objective["acceptance_criteria"] = [
+        "The original producer admits an eligible near-floor authored belief; "
+        "confirmation or a recorded tier-4-to-6 contradiction changes membership "
+        "only through an applied learning step, with zero event valence at low confidence."
+    ]
+    objective["reconciliation_signatures"]["learning_wire"].extend([
+        {"pattern": "def make_owned_belief_expectation",
+         "path": "theory_x/stage_world/owned_belief.py", "label": "original producer"},
+        {"pattern": "def decisive_contradiction",
+         "path": "theory_x/stage3_world_model/promotion.py", "label": "actual tier transition"},
+    ])
+    result = submit_objective(objective, repo_dir=str(root),
+                              workdir=str(tmp_path / "cycles"))
+    assert result["status"] == "created"
+    assert any(o["kind"] == "runtime_verification" for o in result["cycle"]["obligations"])
+    assert Path(result["persisted_to"]).is_file()
+    sha = result["repository_revision"]
+    cid = "owned_belief_producer->reconcile->retrieval_threshold"
+    ledger_path = str(tmp_path / "connection.jsonl")
+    watcher = ConnectionLedger(ledger_path)
+    watcher.record(cid, "DECLARED", note="Bounded producer/consumer question")
+    watcher.record(cid, "SOURCE_CONFIRMED", evidence_refs=[
+        f"{sha}:theory_x/stage_world/owned_belief.py:make_owned_belief_expectation",
+        f"{sha}:theory_x/stage3_world_model/promotion.py:decisive_contradiction",
+        f"{sha}:theory_x/stage_world/expectations.py:reconcile/_learn",
+        f"{sha}:theory_x/stage3_world_model/retrieval.py:BeliefRetriever.retrieve",
+    ])
+    test_ref = f"{sha}:tests/test_expectation_learning_retrieval_wire.py"
+    watcher.record(cid, "TEST_WRITTEN", evidence_refs=[test_ref])
+    try:
+        _run_native_producer_case(contradiction=False, learning=True)
+        _run_native_producer_case(contradiction=True, learning=True)
+        _run_native_producer_case(contradiction=True, learning=False)
+    except Exception:
+        watcher.record(cid, "TEST_FAILED", evidence_refs=[test_ref],
+                       note="At least one isolated producer/consumer assertion failed")
+        raise
+    watcher.record(cid, "TEST_PASSED", evidence_refs=[test_ref],
+                   note="Three canonical fixture cohorts; no host or detector observation")
+    assert ConnectionLedger(ledger_path).current_state(cid) == "TEST_PASSED"
