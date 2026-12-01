@@ -329,7 +329,11 @@ def genius_authority_audit(repo_dir: str, signal: str = "genius") -> dict:
     GENERIC tension.assess_signal_authority distinguishes read/behavioural, direct/indirect,
     conditional/unconditional, magnitude, safeguards and evidence class, and flags the
     material/unconditional path(s) + self-reinforcement risk rather than the raw file count.
-    (Moved here from the generic orchestrator so the driver stays domain-free.)"""
+    (Moved here from the generic orchestrator so the driver stays domain-free.)
+    Only the genius consumer table is grounded here; other signals must be
+    rejected rather than assigned its evidence."""
+    if signal != "genius":
+        raise ValueError("unsupported influence signal; only 'genius' has a grounded consumer table")
     from . import tension
     from .reconcile import _grep
     consumers = genius_consumers()

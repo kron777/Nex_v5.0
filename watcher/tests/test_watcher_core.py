@@ -149,10 +149,10 @@ def test_git_empty_success_is_measured_but_failure_is_unknown(monkeypatch):
 def test_runtime_graph_edges_have_scoped_source_and_test_evidence():
     graph = build_runtime_graph()
     evidence = runtime_graph_evidence(graph)
-    assert len(evidence.data["edges"]) == 14
-    assert len(graph.edges) == 14  # thirteen source-backed edges + one remaining hypothesis
+    assert len(evidence.data["edges"]) == 16
+    assert len(graph.edges) == 16  # fifteen source-backed edges + one remaining hypothesis
     source_edges = [edge for edge in graph.edges if edge.source_implemented]
-    assert len(source_edges) == 13
+    assert len(source_edges) == 15
     assert all(edge.source_ref and edge.claim and edge.scope and edge.caveat
                for edge in source_edges)
     from pathlib import Path
@@ -215,7 +215,7 @@ def test_runtime_graph_edges_have_scoped_source_and_test_evidence():
     assert "upstream ownership derivation" in ownership_gate.scope
     # Bundled producer claims are narrowed to the evidence actually asserted.
     producer = next(edge for edge in source_edges
-                    if edge.src == "beliefs.confidence")
+                    if edge.src == "beliefs.confidence" and edge.dst == "producers")
     assert producer.dst == "producers"
     assert "Internal-surprise" in producer.caveat
     affect_prompt = next(edge for edge in graph.edges
@@ -280,3 +280,28 @@ def test_runtime_graph_cycle_output_is_stable_when_edge_order_changes():
         return graph.find_cycles()
 
     assert build(records) == build(list(reversed(records)))
+
+def test_grounded_consumer_edges_do_not_claim_a_live_feedback_loop():
+    graph = build_runtime_graph()
+    retrieval = next(e for e in graph.edges
+                     if e.src == "beliefs.confidence" and e.dst == "belief_retrieval")
+    arousal = next(e for e in graph.edges
+                   if e.src == "surprise_events" and e.dst == "affect_state.arousal")
+    for edge in (retrieval, arousal):
+        assert edge.source_implemented and edge.test_verified
+        assert edge.level == "test_verified"
+        assert edge.runtime_observed is False
+        assert not edge.runtime_ref and edge.runtime_origin is None
+        assert edge.claim and edge.scope and edge.caveat
+    assert "test_confidence_multiplies_relevance_ordering" in retrieval.test_ref
+    assert "No upstream learning execution" in retrieval.caveat
+    assert "Mock dynamic-reader" in arousal.scope
+    assert "not a real-database test" in arousal.caveat
+    # Field-specific terminal nodes avoid fabricating a path from arousal to
+    # the valence-only prompt formatter, or from retrieval to a model decision.
+    assert not any(e.src in {"belief_retrieval", "affect_state.arousal"}
+                   for e in graph.edges)
+    assert all("belief_retrieval" not in c["cycle"]
+               and "affect_state.arousal" not in c["cycle"]
+               for c in graph.find_cycles())
+

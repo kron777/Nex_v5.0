@@ -8,8 +8,8 @@ temporary fixture; `handoff-verify` is source/path-only and never runs tests.
         run the full cycle on the real genius-tagger objective; print the six
         demonstration outputs as JSON.
 
-  python -m rdo influence [--repo .] [--signal genius] [--subtree theory_x]
-        audit how many subsystems consume a signal (capability != authority).
+  python -m rdo influence [--repo .] [--signal genius]
+        audit the grounded genius consumer table (capability != authority).
 
   python -m rdo failure-propagation --cycle-id <id> --failed-key <key> [--dir rdo/.cycles]
         trace potential dependents via depends_on edges; no runtime propagation is inferred.
@@ -536,9 +536,9 @@ def main(argv=None) -> int:
     ra.add_argument("--out", default="rdo/.cycles")
     ra.set_defaults(fn=_run_all)
 
-    i = sub.add_parser("influence", help="audit a signal's influence authority (capability != authority)")
+    i = sub.add_parser("influence", help="audit the grounded genius influence authority")
     i.add_argument("--repo", default=".")
-    i.add_argument("--signal", default="genius")
+    i.add_argument("--signal", default="genius", choices=("genius",))
     i.set_defaults(fn=_influence)
 
     s2 = sub.add_parser("stage2", help="RDO v1.3 §16 Stage-2 Extrapolator MVP (belief-decay objective)")
