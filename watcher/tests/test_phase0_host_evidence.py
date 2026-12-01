@@ -460,3 +460,60 @@ def test_multiple_process_candidates_fall_back_to_named_historical_roots(tmp_pat
     assert "pid=1111" not in output
     assert "pid=2222" not in output
 
+
+def _run_runtime_environment_fixture(monkeypatch, capsys, payload=None, unavailable=False):
+    """Execute only the actual embedded environment reader, never host discovery."""
+    import sys
+
+    blocks = re.findall(r"<<'PY'\n(.*?)\nPY(?:\n|$)", _commands("runtime_identity"), re.DOTALL)
+    assert len(blocks) == 1
+    monkeypatch.setattr(sys, "argv", ["-", "4321"])
+
+    def fake_read(path):
+        assert path == pathlib.Path("/proc", "4321", "environ")
+        if unavailable:
+            raise PermissionError("fixture")
+        return payload
+
+    monkeypatch.setattr(pathlib.Path, "read_bytes", fake_read)
+    exec(compile(blocks[0], "embedded_runtime_environment_fixture", "exec"), {})
+    return capsys.readouterr().out
+
+
+def test_learning_flags_candidate_values_are_redacted(monkeypatch, capsys):
+    out = _run_runtime_environment_fixture(
+        monkeypatch, capsys,
+        b"NEX5_SELF_PRED=1\0NEX5_RECONCILER=0\0"
+        b"NEX5_EXPECT_LEARN=secret-like-unexpected-value\0"
+        b"NEX5_OTHER_SECRET=must-not-appear\0",
+    )
+    assert "candidate_learning_flag_census pid=4321 status=OBSERVED_ENVIRONMENT_UNVERIFIED_CANDIDATE" in out
+    assert "candidate_learning_flag pid=4321 NEX5_SELF_PRED=1" in out
+    assert "candidate_learning_flag pid=4321 NEX5_RECONCILER=0" in out
+    assert "candidate_learning_flag pid=4321 NEX5_EXPECT_LEARN=other" in out
+    assert "secret-like-unexpected-value" not in out
+    assert "NEX5_OTHER_SECRET" not in out
+    assert "must-not-appear" not in out
+
+
+def test_learning_flags_unset_empty_and_duplicate_are_distinct(monkeypatch, capsys):
+    out = _run_runtime_environment_fixture(
+        monkeypatch, capsys, b"NEX5_RECONCILER=\0NEX5_EXPECT_LEARN=0\0NEX5_EXPECT_LEARN=1\0",
+    )
+    assert "candidate_learning_flag pid=4321 NEX5_SELF_PRED=unset" in out
+    assert "candidate_learning_flag pid=4321 NEX5_RECONCILER=other" in out
+    assert "candidate_learning_flag pid=4321 NEX5_EXPECT_LEARN=other" in out
+    assert out.count("candidate_learning_flag pid=") == 3
+
+
+def test_learning_flags_inaccessible_is_not_unset_or_zero(monkeypatch, capsys):
+    out = _run_runtime_environment_fixture(monkeypatch, capsys, unavailable=True)
+    assert "candidate_learning_flag_census pid=4321 status=UNAVAILABLE_ENVIRONMENT" in out
+    assert "candidate_learning_flag pid=" not in out
+    assert "learning_flag_census=UNAVAILABLE_NO_PROCESS_CANDIDATE" in _commands("runtime_identity")
+
+
+def test_learning_flags_empty_process_environment_is_unavailable(monkeypatch, capsys):
+    out = _run_runtime_environment_fixture(monkeypatch, capsys, b"")
+    assert "candidate_learning_flag_census pid=4321 status=UNAVAILABLE_ENVIRONMENT" in out
+    assert "candidate_learning_flag pid=" not in out
