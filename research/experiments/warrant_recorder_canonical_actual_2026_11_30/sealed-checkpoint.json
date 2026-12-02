@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "scope": "All included evidence bytes sealed and every archive member reread against its original source; no application or database execution.",
+  "source_runtime": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "frozen_instrument_sha256": "5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b",
+  "archives": [
+    {
+      "archive": "author-evidence.tar.xz",
+      "archive_bytes": 225768,
+      "archive_sha256": "4b53e4e2cf18c05e33e57e7bfb02ab12518ecf1d462f3f47dc32327e9218d72e",
+      "member_count": 30,
+      "original_bytes": 17966747,
+      "all_source_bytes_still_match": true
+    },
+    {
+      "archive": "root-evidence.tar.xz",
+      "archive_bytes": 216048,
+      "archive_sha256": "d2d6318c6df23f1a1997ab640034d7cff665637a8934bf8c1fd343ba1ee83975",
+      "member_count": 32,
+      "original_bytes": 18211435,
+      "all_source_bytes_still_match": true
+    },
+    {
+      "archive": "independent-evidence.tar.xz",
+      "archive_bytes": 503356,
+      "archive_sha256": "b74d4e2b1122ad49f466f535007663169f61e7716cd2123e71a033651c647194",
+      "member_count": 117,
+      "original_bytes": 54112829,
+      "all_source_bytes_still_match": true
+    },
+    {
+      "archive": "source-protocol-and-approvals.tar.xz",
+      "archive_bytes": 219080,
+      "archive_sha256": "4f4e9549b69d6e73f788c943e46e9ebefb33c003311b7a2289de0bc49a6b2087",
+      "member_count": 56,
+      "original_bytes": 1101808,
+      "all_source_bytes_still_match": true
+    },
+    {
+      "archive": "recovery-review.tar.xz",
+      "archive_bytes": 111032,
+      "archive_sha256": "1be6d4a332345462653b69d6b2b75ea6cd3f4229935f6508e8988d9ac8a49d4e",
+      "member_count": 11,
+      "original_bytes": 12562727,
+      "all_source_bytes_still_match": true
+    },
+    {
+      "archive": "prior-g73-cancelled-ci.tar.xz",
+      "archive_bytes": 32200,
+      "archive_sha256": "29227aba97104e881bac6359bf028ef1610f87009fe817470698a14a83460f41",
+      "member_count": 7,
+      "original_bytes": 337760,
+      "all_source_bytes_still_match": true
+    }
+  ],
+  "member_count": 253,
+  "original_bytes": 104293306,
+  "excluded": [
+    "__pycache__",
+    "runtime",
+    "runtime-git",
+    "runtime.git"
+  ],
+  "application_executions": 3,
+  "packaging_source_sha256": "5a5085b6c9deb3050aa7fb2f79344d9dcd2713e15ba1c028b01cfc1be6ce348d"
+}

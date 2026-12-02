@@ -1,0 +1,129 @@
+{
+  "schema": "nex.phase0.section200-publication-review-addendum.v1",
+  "reviewed_at_utc": "2026-11-30T18:25:45.899790+00:00",
+  "reviewer": "/root/recover_latest_nex",
+  "verdict": "ONE_FACTUAL_REPORT_CORRECTION_AND_ONE_OLD_FRESHNESS_MARKER_REQUIRED",
+  "scope": "Additional read-only source and saved receipt inspection. No experiment or test rerun, no old worktree edit. This refines the preceding three-item review; underlying central outcomes are unchanged.",
+  "prior_review_sha256": "ad632b3db5283c9a9345efaa88dce5f57b1d138833579388759e49b4b0bf575d",
+  "issues": [
+    {
+      "id": "S200-REVIEW-4",
+      "kind": "preexisting_orientation_freshness",
+      "path": "INDEX.md and exact mirror",
+      "finding": "Living-document protocol footer still states current evidence extends through section182 despite current header200.",
+      "recommendation": "Point this duplicated marker at current header instead of maintaining another stale section number."
+    },
+    {
+      "id": "S200-REVIEW-5",
+      "kind": "factual_query_projection",
+      "path": "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+      "finding": "Report says PM selection query projected only ID/title/description. Original source and preserved raw returns include observations as fourth query field. It is the final select_for_injection return that projects three fields. State is absent from both and is correctly evidenced separately.",
+      "recommendation": "Distinguish four-column query return from three-field final method return; preserve state snapshot explanation."
+    }
+  ],
+  "source": {
+    "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-root505",
+    "head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+    "path": "theory_x/stage7_sustained/problem_memory.py",
+    "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3"
+  },
+  "raw_root_receipt": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-root.results.json",
+    "sha256": "3897132cb996cf8e6cc8cf04444ed3681156ef68eeebc91b405403d4349194d3"
+  },
+  "all_three_preserved_selection_query_returns": [
+    {
+      "stage": "open",
+      "sql": "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+      "returned": true,
+      "exception": null,
+      "result": [
+        {
+          "id": 1,
+          "title": "Quartz orbit 17",
+          "description": "Why does quartz orbit 17 recur?",
+          "observations": "[]"
+        },
+        {
+          "id": 2,
+          "title": "Cobalt river 29",
+          "description": "Why does cobalt river 29 drift?",
+          "observations": "[]"
+        },
+        {
+          "id": 3,
+          "title": "Velvet signal 43",
+          "description": "Why does velvet signal 43 repeat?",
+          "observations": "[]"
+        }
+      ],
+      "final_method_return": {
+        "id": 1,
+        "title": "Quartz orbit 17",
+        "description": "Why does quartz orbit 17 recur?"
+      }
+    },
+    {
+      "stage": "closed",
+      "sql": "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+      "returned": true,
+      "exception": null,
+      "result": [
+        {
+          "id": 1,
+          "title": "Quartz orbit 17",
+          "description": "Why does quartz orbit 17 recur?",
+          "observations": "[]"
+        },
+        {
+          "id": 2,
+          "title": "Cobalt river 29",
+          "description": "Why does cobalt river 29 drift?",
+          "observations": "[]"
+        },
+        {
+          "id": 3,
+          "title": "Velvet signal 43",
+          "description": "Why does velvet signal 43 repeat?",
+          "observations": "[]"
+        }
+      ],
+      "final_method_return": {
+        "id": 1,
+        "title": "Quartz orbit 17",
+        "description": "Why does quartz orbit 17 recur?"
+      }
+    },
+    {
+      "stage": "resumed",
+      "sql": "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+      "returned": true,
+      "exception": null,
+      "result": [
+        {
+          "id": 1,
+          "title": "Quartz orbit 17",
+          "description": "Why does quartz orbit 17 recur?",
+          "observations": "[]"
+        },
+        {
+          "id": 2,
+          "title": "Cobalt river 29",
+          "description": "Why does cobalt river 29 drift?",
+          "observations": "[]"
+        },
+        {
+          "id": 3,
+          "title": "Velvet signal 43",
+          "description": "Why does velvet signal 43 repeat?",
+          "observations": "[]"
+        }
+      ],
+      "final_method_return": {
+        "id": 1,
+        "title": "Quartz orbit 17",
+        "description": "Why does quartz orbit 17 recur?"
+      }
+    }
+  ]
+}

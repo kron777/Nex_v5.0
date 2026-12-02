@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-30 13:05:15 UTC",
+  "pr_number": 506,
+  "pr_url": "https://github.com/kron777/Nex_v5.0/pull/506",
+  "pr_title": "docs: independent verification of #503–#505, G-77 recheck and method record",
+  "active_marker": "<!-- active-research-work -->\n## Active research ownership — 30 November 2026\n\nThe actual display-failure study and independent §192 replay are now published at `15e272906446cb736cbbf7277e7eca79438da200`, INDEX §193 / Supplement116. Do not duplicate them.\n\nWork is implementing and independently reviewing the beliefs_query result-state characterization: real matched retrieval, independently empty eligible pool, one fault confined to the exact auxiliary initial Reader query with matching rows retained, then same-Reader/database restoration. A first author execution is complete and under independent/root review; no final accepted result is claimed here. Shared Reader ownership, both ordinary retrievals (including FocalSet), real erosion writes, all tool/model/trace/storage observations and isolated logs are retained. **Provisionally reserve INDEX §194 / Supplement117**, subject to fresh remote numbering.\n\nFuture workers should select a distinct unclaimed bounded Phase0 task while this ownership is active. No production, frozen authority, browser restriction, merge or Gate0 change.\n<!-- end-active-research-work -->",
+  "scoped_pr_searches": [
+    {
+      "query": "interoception",
+      "state": "all",
+      "results": [
+        {
+          "number": 17,
+          "title": "chat assembly: NEX5_CHAT_ABLATE block-drop instrument (sentience round, step 0)",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/17"
+        }
+      ]
+    },
+    {
+      "query": "freshness",
+      "state": "open",
+      "results": [
+        {
+          "number": 476,
+          "title": "docs: add portable NEX AI development manual",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/476"
+        }
+      ]
+    }
+  ],
+  "scope": "These keyword searches and the current PR marker did not locate another active owner of this exact sample-age experiment; this is not proof that every external worker or branch was enumerated."
+}

@@ -1,0 +1,386 @@
+{
+  "status": "PASS_independent_unchanged_five_case_replay_with_one_environment_field_difference",
+  "reviewer": "/root/two_status_review",
+  "recorded_utc": "2026-11-30T16:09:24.404896+00:00",
+  "pre_execution_source_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.pre-execution-review.json",
+    "sha256": "f3550972111266fe8490d6280986aa0d3a272f1af643fc2e3d9535b04e78dc83",
+    "bytes": 6480
+  },
+  "independent_execution": {
+    "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.execution.json",
+    "sha256": "6ab430f98fc2d7333f63f64688bfdb3f7f9775663dded0b9691bf127f8105469",
+    "bytes": 2489
+  },
+  "independent_raw_receipt": {
+    "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.results.json",
+    "sha256": "da7c8eb0800d75c85db30f61bec08eeab151a1fdea0b2099c6238e7f16676fd5",
+    "bytes": 39751
+  },
+  "complete_comparison": {
+    "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.full-raw-comparison.json",
+    "sha256": "4b5e7b3cfffb4e7b177acaf4adeff5f5bf9dfcf814d181c8be385729abb62757",
+    "bytes": 656
+  },
+  "source_pin_summary": {
+    "theory_x/diversity/reanimate.py": {
+      "git_blob": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+      "bytes": 1274,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18"
+      }
+    },
+    "theory_x/diversity/consolidation.py": {
+      "git_blob": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e",
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436",
+      "bytes": 6043,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e"
+      }
+    },
+    "tests/test_diversity.py": {
+      "git_blob": "276312eec7163fcadbe40901fff1f1448994378d",
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a",
+      "bytes": 21275,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "276312eec7163fcadbe40901fff1f1448994378d",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "276312eec7163fcadbe40901fff1f1448994378d"
+      }
+    },
+    "theory_x/diversity/dormancy.py": {
+      "git_blob": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3",
+      "bytes": 3074,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0"
+      }
+    },
+    "theory_x/stage6_fountain/generator.py": {
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "bytes": 267416,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "26061914b1dd80858c3568217cd1ef0c49ce2c51"
+      }
+    }
+  },
+  "full_archived_probe_and_source_reviewed_before_execution": true,
+  "original_archive_and_report_preserved": true,
+  "case_summaries": [
+    {
+      "case": "healthy",
+      "consumer_result_ids_in_order": [
+        [
+          1
+        ],
+        []
+      ],
+      "final_reanimated_at": [
+        100.0,
+        null
+      ],
+      "all_belief_snapshots_unchanged": true,
+      "counts": {
+        "wake_event_count": 1,
+        "consumer_event_count": 2,
+        "adapter_read_attempts": 2,
+        "adapter_writes": 1,
+        "injected_pre_delegation_faults": 0
+      },
+      "actual_pending_sequence": [
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 1,
+              "content": "A"
+            },
+            "after": null
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": null,
+            "after": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "post_pop_failure",
+      "consumer_result_ids_in_order": [
+        [],
+        [],
+        [
+          2
+        ]
+      ],
+      "final_reanimated_at": [
+        100.0,
+        101.0
+      ],
+      "all_belief_snapshots_unchanged": true,
+      "counts": {
+        "wake_event_count": 2,
+        "consumer_event_count": 3,
+        "adapter_read_attempts": 4,
+        "adapter_writes": 2,
+        "injected_pre_delegation_faults": 1
+      },
+      "actual_pending_sequence": [
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 1,
+              "content": "A"
+            },
+            "after": null
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": null,
+            "after": null
+          }
+        },
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 2,
+            "content": "B"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 2,
+              "content": "B"
+            },
+            "after": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "non_cadence",
+      "consumer_result_ids_in_order": [
+        [],
+        [
+          1
+        ]
+      ],
+      "final_reanimated_at": [
+        100.0,
+        null
+      ],
+      "all_belief_snapshots_unchanged": true,
+      "counts": {
+        "wake_event_count": 1,
+        "consumer_event_count": 2,
+        "adapter_read_attempts": 2,
+        "adapter_writes": 1,
+        "injected_pre_delegation_faults": 0
+      },
+      "actual_pending_sequence": [
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 1,
+              "content": "A"
+            },
+            "after": {
+              "belief_id": 1,
+              "content": "A"
+            }
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 1,
+              "content": "A"
+            },
+            "after": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "overwrite",
+      "consumer_result_ids_in_order": [
+        [
+          2
+        ],
+        []
+      ],
+      "final_reanimated_at": [
+        100.0,
+        101.0
+      ],
+      "all_belief_snapshots_unchanged": true,
+      "counts": {
+        "wake_event_count": 2,
+        "consumer_event_count": 2,
+        "adapter_read_attempts": 3,
+        "adapter_writes": 2,
+        "injected_pre_delegation_faults": 0
+      },
+      "actual_pending_sequence": [
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 2,
+            "content": "B"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 2,
+              "content": "B"
+            },
+            "after": null
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": null,
+            "after": null
+          }
+        }
+      ]
+    },
+    {
+      "case": "serialized",
+      "consumer_result_ids_in_order": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "final_reanimated_at": [
+        100.0,
+        101.0
+      ],
+      "all_belief_snapshots_unchanged": true,
+      "counts": {
+        "wake_event_count": 2,
+        "consumer_event_count": 2,
+        "adapter_read_attempts": 4,
+        "adapter_writes": 2,
+        "injected_pre_delegation_faults": 0
+      },
+      "actual_pending_sequence": [
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 1,
+            "content": "A"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 1,
+              "content": "A"
+            },
+            "after": null
+          }
+        },
+        {
+          "kind": "wake",
+          "pending": {
+            "belief_id": 2,
+            "content": "B"
+          }
+        },
+        {
+          "kind": "consume",
+          "pending": {
+            "before": {
+              "belief_id": 2,
+              "content": "B"
+            },
+            "after": null
+          }
+        }
+      ]
+    }
+  ],
+  "aggregate_adapter_trace_counts": {
+    "wake_event_count": 8,
+    "consumer_event_count": 11,
+    "adapter_read_attempts": 15,
+    "adapter_writes": 8,
+    "injected_pre_delegation_faults": 1
+  },
+  "trace_scope": "These counts cover the synthetic adapters and the one precisely injected pre-delegation fault. The two-table schema initialization and direct snapshot SELECTs are not entries in full_sql_trace. Full initial/intermediate/final row snapshots remain in every complete case record. These are not universal SQL, canonical API or application profiling counts.",
+  "comparison_conclusion": "All five complete case records, source identities, SQL-adapter records, pending snapshots and virtual timestamps match the original two identical receipts exactly. The complete independent receipt differs only at sqlite_version: 3.46.1 versus 3.53.1. No field was suppressed or normalized.",
+  "additive_report_correction": {
+    "original_report": {
+      "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md",
+      "sha256": "df59d2848382bfa72e398b9ff3089be17686a3aabc8a893bc7659950da3a28d1",
+      "bytes": 4988
+    },
+    "reported_name": "DormancyScanner.top_dormant",
+    "correct_name": "DormancyScanner.pick_dormant",
+    "verified_class": "DormancyScanner",
+    "source_file": "theory_x/diversity/dormancy.py",
+    "exact_505_git_blob": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+    "method_start_line": 72,
+    "method_end_line": 80,
+    "actual_predicate": "WHERE d.reanimated_at IS NULL",
+    "relevance": "The reported unmarked-row predicate is correct, but its method name is wrong. The five-case replay does not call this method, so its observations are unaffected. Preserve the historical report and correct this additively."
+  },
+  "limits": [
+    "This runs the exact complete archived reanimate module and one exact extracted Fountain consumer block with synthetic SQL adapters, schema, two-row cohort, fire counts, cadence and module-local virtual clock.",
+    "The same-process loss of a pending append after a chosen failure and the sequential overwrite are modeled outcomes. They do not prove ordinary scheduler ordering, host frequency, restart behavior, permanent belief loss, general retrieval loss, or an approved delivery contract.",
+    "Ordinary context retrieval, complete Fountain prompt construction, ClockRunner scheduling, governor cadence selection, canonical Writer/Reader/schema behavior, model delivery and uptake remain unexecuted.",
+    "No new case, new repair, production change, actual Fountain upgrade, original-source rewrite, remote action or G-80 ownership change occurred."
+  ],
+  "no_material_blocker_to_publishing_this_additive_replay": true
+}

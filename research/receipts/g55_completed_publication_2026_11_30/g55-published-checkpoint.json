@@ -1,0 +1,17 @@
+{
+  "published_head": "6165b8a362db868db69c697ac9e925ffbbbeba47",
+  "parent": "a509f2666c550e1ae995468552cc8e1eea7980a6",
+  "tree": "fcfa3f2fd7556e0fe393d4d3ed488957dfac1a20",
+  "expected_head_fast_forward": true,
+  "force": false,
+  "postpublish_pr": {
+    "head": "6165b8a362db868db69c697ac9e925ffbbbeba47",
+    "base": "a5648e35ba71a949259a50a898845f66ec834431",
+    "draft": true,
+    "merged": false
+  },
+  "ownership_cleared_only": "work-g55-canonical-lineage-25c5ad78-20261130",
+  "next_active_marker": "work-g73-canonical-reference-25c5ad78-20261130",
+  "review_sha256": "339056303705bef7fe2cac4831f2024cd30914a9ed0810c18553309fdb7a02f6",
+  "ci": "not yet verified"
+}

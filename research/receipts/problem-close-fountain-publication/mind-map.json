@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "mind_map/mind_map.py",
+    "--check"
+  ],
+  "cwd": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs",
+  "start_unix": 1796057211.3777997,
+  "end_unix": 1796057212.2357528,
+  "exit_code": 0,
+  "log_bytes": 516,
+  "log_sha256": "b4a34184930b13321f40d4f5d05b7d99b65c1c17f7ce82c59117ee25b2a2e6fe",
+  "prior_invocation": "The initial invocation used unsupported positional check and exited2 at argument parsing. The correct --check invocation is recorded here."
+}

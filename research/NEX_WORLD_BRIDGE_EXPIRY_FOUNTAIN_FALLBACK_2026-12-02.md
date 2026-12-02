@@ -1,0 +1,21 @@
+# WorldBridge expiry and Fountain fallback — SF56
+
+2 December 2026, Cycle7 DEV4/5, Phase0. Advance ledger sequence606, block cf317488-6ce7-40f3-b35e-ab2f9bb7b478. Runtime #505 997d8dac1a2272ba2a8219f2a966a1bda84abba8. No runtime change.
+
+## A/B trace and connection
+Source: run.py L753–762 constructs and passes WorldBridge; generator.py L1045–1049 binds selector and sense reader; L1952/1956 calls _build_prompt; L4713–4763 exact selected branch calls selector, renders nonempty result or, if no pending problem, calls _recent_sense_sample (L3213–3254). Selector L145–223 uses cadence-scaled freshness (single event default 600 seconds); fallback SQL has ORDER BY timestamp DESC LIMIT, no age bound. Original title extractor blob 59e9a2d7ef06458eb69af6a26c0dff596600dee6. Prior DEV43 measured same-value suppression; §195 sampled count age and §200 problem injection are distinct. Named test_fountain.py had no matched terms; not exhaustive. Ownership refreshed before test.
+
+Question: does one expired external observation re-enter the selected prompt branch? Same stored row ID1, same title/payload, clock age600 vs601, fresh selector instances (no dedup history), no problem memory/pending injection (explicit fixture condition). Prediction fresh WorldBridge result at inclusive boundary, no active stream at 601 but older title rendered by fallback; reverse would distinguish absent/qualified old input. Stop after two cases and canonical readback.
+
+## C measured effects
+| Age (s) | Selected count | Log notes/injected | Selected branch text |
+|---:|---:|---|---|
+|600|1|ok / 1|What's happening in the world right now: / [news] Fixture observation: inspection complete|
+|601|0|no_active_streams / 0|Recent input: / [news.fixture] Fixture observation: inspection complete|
+
+Two same-environment executions; four original full selector calls, four selected branch calls, two actual fallback calls, twelve query-call observations, four closed DB integrity/readback checks. Same exact source row survives both cases. Timestamp remains in fresh selector log and stale fallback Reader result but neither selected text gives source age. Full receipt.json identical SHA256 5a8b51966612ce45c9a5ec4801adf427887084684d9bbf22002ac5c273a324dd; real Watcher journals not claimed identical. Zero central error records at sampled end. Full original selector, title module, canonical Reader/Writer, original Watcher local SF56-C1 TEST_PASSED. Two exact copied generator spans verified against connector source (1891 chars FNV 31b24791; 2582 chars c37e9fa); original noise stream regex copied. Ten full source blob checks including inherited archive files, before/after. Partial schemas, fixture external observation, module-local clock, minimal class and exact branch only; no full application, real adapter/scheduler, actual _build_prompt, problem-memory selection, model request, independent replay or host. Native RDO/Extrapolator blocked by absent checkout and DNS; no approved age or labeling policy.
+
+## D/E remedy and propagation
+None authorized. Freshness eligibility is local to selection, not a universal expiry guarantee. The separate fallback deliberately supplies context; the measured finding is the age-unqualified title at this branch, not proof NEX believes it is a fresh measurement. Does a real receiver need distinction between historical context and current observation? Full original prompt/model-input trace and governing intent would settle; avoid duplicating §200 or DEV43. Manual-owner wording: selected fallback may re-render the same external row after WorldBridge rejects it by age, with source timestamp retained at SQL boundary but absent from rendered fallback text. Keep open full runtime and operator interpretation; do not change fallback behavior or invent expiry thresholds. Benefit: demonstrates local selection boundary and avoids mistaken universal freshness inference; no deployed behavioral improvement. Gate0 pending.
+
+Archive nex-cycle7-dev4-56.tar.gz, SHA256 fe74d91e78cc0480419166324b789ace6217d6f4b880007ee30f8c323a354129, 36 verified manifest entries. Extract into fresh directory, verify manifest and run PYTHONDONTWRITEBYTECODE=1 python probe.py fresh-run. No complete checkout or repo-wide scans. Manual integration pending.

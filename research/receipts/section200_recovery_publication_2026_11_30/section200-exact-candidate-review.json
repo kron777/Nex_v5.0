@@ -1,0 +1,1127 @@
+{
+  "schema": "nex.phase0.section200-exact-candidate-review.v1",
+  "reviewer": "/root/recover_latest_nex",
+  "reviewed_at_utc": "2026-11-30T18:29:24.157788+00:00",
+  "verdict": "PASS_FOR_ADDITIVE_RESEARCH_AND_DOCUMENTATION_PUBLICATION",
+  "candidate_tree": "9f12d83c95f656e21e699918e02905eab66c68b9",
+  "parent_commit": "83f38985c850f9d4f981c6411be680a32137d4cf",
+  "parent_tree": "05ec3270dcb62b3d37c5fa6ab3d4af4fa4c2ee82",
+  "scope": "Read-only Git/index/tree/content/hash review against saved complete remote API tree. No experiment, application, test-suite or research observer rerun. Review files saved outside candidate; index/worktree not edited. Not authority for merge/deploy, runtime activation, policy or Gate0. Does not establish live remote head beyond saved retrieval.",
+  "remote_snapshot_retrieved_at": "2026-11-30T18:23:02.576Z",
+  "remote_tree_response_sha_qualification": "Top-level tree response SHA equals the requested commit. Actual commit.tree SHA and all complete tree entries match the local reconstructed parent.",
+  "remote_tree_equals_local_parent": true,
+  "staged_index_equals_candidate_tree": true,
+  "worktree_equals_staged": true,
+  "whitespace_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "preservation": {
+    "prior_paths": 1323,
+    "candidate_paths": 1421,
+    "retained": 1323,
+    "deleted": [],
+    "modified_existing": [
+      "INDEX.md",
+      "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "PHASE0_HANDOFF.md",
+      "docs/nex manual.txt"
+    ],
+    "added_research_paths": [
+      "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+      "research/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-artifact-manifest.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.complete-call-and-clock-audit.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.execution.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.full-raw-comparison.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.pre-execution-review.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.results.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.stderr.txt",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent_review_audit.py.txt",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.execution.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.reproduced.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.stderr.txt",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/remote-fetch-evidence.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/compare.py.txt",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/comparison.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/driver.py.txt",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/erosion.py.txt",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/first.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/second.json",
+      "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/undo_log.py.txt",
+      "research/experiments/exp_problem_close_fountain_actual_2026_11_30.py",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-artifact-manifest.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.execution.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.full-raw-comparison.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.pre-execution-review.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.results.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.stderr.txt",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.successful-call-audit.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/crystallizer_slice.py.txt",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/driver.py.txt",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/first.json",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/metacog_slice.py.txt",
+      "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/second.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/archive_readback_audit.py",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/author-execution-manifest.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/author.attempt1.execution.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.manifest.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.tar.xz",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/closed-store-audit.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/closed_store_audit.py",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/full-raw-audit.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/full_raw_audit.py",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/independent-evidence-publication-locations.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-manifest.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-review.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.manifest.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.tar.xz",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/independent.execution.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/instrument-freeze.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/lazy-connect-alias-restoration-qualification.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/pre-execution-source-notes.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/pre-run-source-review.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/preflight-refusals.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/publication-evidence-placement.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/publication-placement-readback.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/publication-run-archives-audit.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.manifest.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.tar.xz",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.manifest.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.tar.xz",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/root.execution.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/root.preflight.json",
+      "research/experiments/problem_close_fountain_actual_2026_11_30/runtime-preflight.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/independent-source-pin-verification.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/older-eligibility-pr-diffs.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/ownership-and-remote-scope.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/prior-coverage-and-scope-review.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-bound-method-refinement.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-pre-review-candidate.source.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-review-refinements.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-static-self-check.json",
+      "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/source-pins-and-anchors.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-artifact-manifest.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-source-and-full-raw-review.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.execution.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.full-raw-comparison.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.pre-execution-review.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.results.json",
+      "research/experiments/reanimation_pending_source_consumer_2026_11_30/root-read-and-full-raw-recheck.json",
+      "research/receipts/phase0_1e3dd15d_ci_2026_11_30.json",
+      "research/receipts/phase0_1e3dd15d_ci_independent_2026_11_30.json",
+      "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.manifest.json",
+      "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+      "research/receipts/phase0_2dd30209_ci_2026_11_30.json",
+      "research/receipts/phase0_2dd30209_ci_independent_2026_11_30.json",
+      "research/receipts/phase0_ae34b1c6_ci_2026_11_30.json",
+      "research/receipts/phase0_ae34b1c6_ci_independent_2026_11_30.json",
+      "research/receipts/phase0_pr506_description_before_section200_2026_11_30.json",
+      "research/receipts/phase0_problem_narrative_publication_content_review_2026_11_30.json",
+      "research/receipts/phase0_problem_narrative_publication_review_2026_11_30.json",
+      "research/receipts/phase0_section200_prior_evidence_locations_2026_11_30.json",
+      "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.json",
+      "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.log",
+      "research/receipts/problem-close-fountain-publication/mind-map.json",
+      "research/receipts/problem-close-fountain-publication/mind-map.log"
+    ],
+    "all_other_prior_blobs_and_modes_unchanged": true
+  },
+  "immutable_manifest_files": [
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-artifact-manifest.json",
+      "bytes": 3446,
+      "sha256": "88f16bb4147a3ad00d805b8479317cfb84a1ed7c0db87be3fa149550f2afd52f",
+      "git_blob": "8bb2208748fe1a2577904d3f03233c501897ffb3"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+      "bytes": 17664,
+      "sha256": "c170a08c457c214ede6ae1fa447d82c6c740e6f4dd54bee1cacf3b91fb142858",
+      "git_blob": "d3506706e273cbe91ee5bb7050dcc4c0f1ee70a1"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.complete-call-and-clock-audit.json",
+      "bytes": 30435,
+      "sha256": "47c9f6f67691e0e39af7874c705c97c1913d7024c1c1a5a2398e54dd738a520a",
+      "git_blob": "7f504822b4de053a511a5f8805036976790e673c"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.execution.json",
+      "bytes": 1682,
+      "sha256": "0156263c48da4402a7adae14b6541bb49290d0b0e295b84d5e659806beaed5b0",
+      "git_blob": "9b8476026caf89c5f2885a7fe504c5dd9dd810ef"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.full-raw-comparison.json",
+      "bytes": 21290,
+      "sha256": "0d1809a27ade31e2f97c5c79d6fe757094bf15f5db82987fa3b2cd29282d0af6",
+      "git_blob": "7823a59e61e68da529aab80860662ad2e417f34c"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.pre-execution-review.json",
+      "bytes": 7439,
+      "sha256": "6a65d58b3cf047fdafc83b6ea302e65cca9436262400ed2f4533e1276577a3f9",
+      "git_blob": "54c5496789bc350043db0ad0d6b0f3baab649b9f"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.results.json",
+      "bytes": 37857,
+      "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c",
+      "git_blob": "f6bc75d859ca6d7d02dda150e0ba9d0b6c966e1a"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent_review_audit.py.txt",
+      "bytes": 12565,
+      "sha256": "32bed0df351d0e3c330d4ee30dd5beb0de5bd11f807d38e16ee0b31a39e9183c",
+      "git_blob": "26625b762ffa3f5ca09e67a93b2e4c9b9f5f4af3"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.execution.json",
+      "bytes": 939,
+      "sha256": "05b688997dc5f7c5a9b757fe9fc2123c9d2d020f5141dfe8ad7a4858cf6e5858",
+      "git_blob": "356b8a518b922ec2810a2d5b2c16e678e5f4d527"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.reproduced.json",
+      "bytes": 5232,
+      "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa",
+      "git_blob": "c5a45e12082a353c060d342f708cfe8b3dc8ae9f"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/remote-fetch-evidence.json",
+      "bytes": 19314,
+      "sha256": "9a326aa48827824efae966cc3652dfc95949f1cf1faebe2c09ae4fab062a0267",
+      "git_blob": "c8b4210e1adae2560f9caa979a1c6f1c768917c3"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/compare.py.txt",
+      "bytes": 1062,
+      "sha256": "747f2b5376e4a7802b9cc26b656ed00fdd43c5e11b1b09f6caa33b6b592751c6",
+      "git_blob": "374e68dc2f7bbd34711c0b5caf3b5203dad82bde"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/comparison.json",
+      "bytes": 5232,
+      "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa",
+      "git_blob": "c5a45e12082a353c060d342f708cfe8b3dc8ae9f"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/driver.py.txt",
+      "bytes": 4730,
+      "sha256": "6fb3ff5e9ecc78c6eafc0fcf318166e4092a6f346607ba57e10552131bc9a027",
+      "git_blob": "6e33a4be66c4d5b833364deb22c3807745e529bf"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/erosion.py.txt",
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39",
+      "git_blob": "93a80b9105d7510c58f793e40cecbb1364832d5b"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/first.json",
+      "bytes": 37851,
+      "sha256": "8c9f1d24812bd62b8aff365161f6f833d97e3ebc0d3388d874b40da88cef55c3",
+      "git_blob": "f220e633a202dba854126921d773c4a484dafdab"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/second.json",
+      "bytes": 37855,
+      "sha256": "3b60d4fd73056ab4766fb6b9d13684d7bf20c3ecd13b83f670a4d2c514739925",
+      "git_blob": "d13c964b7c6e39e382624ab615bf314b8601dcfb"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/undo_log.py.txt",
+      "bytes": 1566,
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159",
+      "git_blob": "53186fdd3305f79b72c0a65775618964431f96d9"
+    },
+    {
+      "path": "research/experiments/exp_problem_close_fountain_actual_2026_11_30.py",
+      "bytes": 78155,
+      "sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+      "git_blob": "8b09e4f1595cd1a9d02c0c23736253bf2b1e277a"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-artifact-manifest.json",
+      "bytes": 2277,
+      "sha256": "138d5c67976c7b63e6f84a379f83f451b5b6b7d2a9dcbf366f6cf5622b433bdb",
+      "git_blob": "f10a2bb120abef1b1e97f15afeaac45ae3deaec3"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+      "bytes": 14048,
+      "sha256": "4bfb3a63bb3b9b18cf320917ac1b82e01086f347e1d4f45875dd384791b3c451",
+      "git_blob": "29a0e44d209b18e30812045e8df25838e4850983"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.execution.json",
+      "bytes": 1240,
+      "sha256": "6019c0e408d4e319e629c0e03a29837de7944a0c73a9f70c7bdb31a7f8432d74",
+      "git_blob": "d2561f88867f7a5e38f30aca39401b536c181b16"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.full-raw-comparison.json",
+      "bytes": 2619,
+      "sha256": "f4b3d91b021a7033f3b48582a3be7448f7dd735b8779ee2318c1f905b6c78325",
+      "git_blob": "8507cb2387fa87284d23305a75f5e4b1dbb26994"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.pre-execution-review.json",
+      "bytes": 9115,
+      "sha256": "d6952160b1eee5b6677c3278e32a4feb963d43996f02fe9cd9803c7f6fd613f5",
+      "git_blob": "cccbffd027129e25d7557dcff806156cff0de16d"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.results.json",
+      "bytes": 98565,
+      "sha256": "d617c125ab39525b94028582af3158b593ebe433cd821f4648bdeef0293b5b48",
+      "git_blob": "5bc96059db5478342c2ea4120abbc9b4c07d5e67"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.successful-call-audit.json",
+      "bytes": 13210,
+      "sha256": "c4329850b83c91089c2b78de62ebf9828c27a6c335a6a86c0a95614626b8a2de",
+      "git_blob": "69957aef5ce86fc86226c690c3e2b212ff59befa"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/crystallizer_slice.py.txt",
+      "bytes": 1677,
+      "sha256": "e081250964567cfed1a58be372c1d93c65a8a0397362677fda81ff084a504d19",
+      "git_blob": "a7caab0041decae4b2dc0d88b9141b02a3c37bc8"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/driver.py.txt",
+      "bytes": 7993,
+      "sha256": "2190f7285deae729dc8751c4057aefd2b37427c850a03f43157edc3fb1bfd916",
+      "git_blob": "8795273ad6caf89e2e1dabe63962807ef868aae2"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/first.json",
+      "bytes": 98561,
+      "sha256": "8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1",
+      "git_blob": "6cfd45dd43575c88f705f8e70d15a50920e2a6bb"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/metacog_slice.py.txt",
+      "bytes": 5729,
+      "sha256": "a27a5bac0915e13e934c3840edc64ba72c804075f03827977f49d7fe3d7ef9b8",
+      "git_blob": "1891f120322ae8608244932dcc7597b6c91637e4"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/second.json",
+      "bytes": 98561,
+      "sha256": "8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1",
+      "git_blob": "6cfd45dd43575c88f705f8e70d15a50920e2a6bb"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/archive_readback_audit.py",
+      "bytes": 3097,
+      "sha256": "51c374d9aa543d4c3be84366fc6822e4d37eaf796a28bf2b6532575fef898d6e",
+      "git_blob": "ad325b38b2bc0cab143f4f2104ef7412e9f9302b"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author-execution-manifest.json",
+      "bytes": 23614,
+      "sha256": "32b635ee206c79fa9ce638e409f7f154d8d2725fdd8bf84cf11033f8a1acb44a",
+      "git_blob": "4b05d7b1e8b5ef2159bc22098c8937dc794f372b"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author.attempt1.execution.json",
+      "bytes": 1325,
+      "sha256": "9a88bb06f6ce5b8be6fa054f853f6b98d80050e17f942caa2b7e4dd90681af92",
+      "git_blob": "a6df02b0c3469d05ebbcba269cfaba06396aadc1"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.manifest.json",
+      "bytes": 11106,
+      "sha256": "4fbaa6dc0bac8b1711092053b98d13ed6f326079f415b867de6b40474b053e21",
+      "git_blob": "961cdf31330753eb6d9523d17ea61eb6c79e7ab8"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.tar.xz",
+      "bytes": 161776,
+      "sha256": "8e55d00cd14cfce450b1f1018387563c77c9707c4bdaec0d56d6f1eb800de597",
+      "git_blob": "07354bf99ff6f6eb177e35618a4681680c3c480e"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/closed-store-audit.json",
+      "bytes": 34954,
+      "sha256": "947d92d0b39cd18d702a8794b6668d67c8e297e7e23b526ecb2fa503de4eba07",
+      "git_blob": "73a2a635af597e28c66c9d2a7c3200e57e95a9ba"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/closed_store_audit.py",
+      "bytes": 4871,
+      "sha256": "bee02c6ea7734f86e1a67e77b4f8cc0747f2bff307a6dd19e404fcc39d7d046c",
+      "git_blob": "57f0ff9e381cd344b614fd0a65aac0224ce48f06"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/full-raw-audit.json",
+      "bytes": 74654,
+      "sha256": "34bcef552071e4e01396a69fa7f5142c7c36ef926140c6007df6dfa6d6c98765",
+      "git_blob": "cd8f076617492260f03c5c2b99511fc5730e1181"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/full_raw_audit.py",
+      "bytes": 40218,
+      "sha256": "7417467d0d28707a58760e76a777829eb1d37167e16586e1b0daf2151342f08c",
+      "git_blob": "042f726497fcd789cd8f3da0799218adbd7f6f36"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent-evidence-publication-locations.json",
+      "bytes": 5757,
+      "sha256": "f485cf4814f26f1cba1ee461a52b59044ed0a88f0bfa3e68704f17297d43f490",
+      "git_blob": "963ac3c74b8a3af8751e7289df9d9069570d5684"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-manifest.json",
+      "bytes": 4572,
+      "sha256": "6b9799e9d654e67564fba451ee90869350647cf1ac50430a4e800bfec690f0e7",
+      "git_blob": "3418cd7c0218c76f31c4650eb6243cc176158e20"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-review.json",
+      "bytes": 6481,
+      "sha256": "9562ba74e0b460ab26291a490439e5d2c2710edfa27d1d47598fd32844710c9a",
+      "git_blob": "3a9dae22e014d582ccc377878117fd1a8eb575ef"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.manifest.json",
+      "bytes": 11919,
+      "sha256": "d0abe4aa5cde5c71f64d47a83637f688e1039fbe1ff56771803e2ebaa71d3997",
+      "git_blob": "81ba57e4308eb72ac7bb7c38d206f314f340d480"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.tar.xz",
+      "bytes": 193436,
+      "sha256": "8a39113f1c0414877f6a05f11c1c790f5d76cd995f2e1903393abb1883997df7",
+      "git_blob": "89ffcfa5cb0e03557d9644e2b3156e9bab04f9fa"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent.execution.json",
+      "bytes": 1318,
+      "sha256": "24c3bfe87e1dfd1db6afe3fb478de2cae9612f7d39c30708a21a0e023abb67bf",
+      "git_blob": "eae82576cb99df38d6f028fa776f6803c3a7389a"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/instrument-freeze.json",
+      "bytes": 1046,
+      "sha256": "8e9703c6c05bfe175197fa4c1f749f27256b82ea90a8df74d5d6e5a32497d9fe",
+      "git_blob": "f860f6a65a5ae96378067a52684867dbbc55cdaa"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/lazy-connect-alias-restoration-qualification.json",
+      "bytes": 10632,
+      "sha256": "89c53592042d7c71c3d8488550fe50dc425633721d9fba65bdf8f112924c9924",
+      "git_blob": "63f722738f3605a4e8fbd4e0eb12033d2c3933e1"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/pre-execution-source-notes.json",
+      "bytes": 4008,
+      "sha256": "e4ae87781ab41c9d0d3f99fbaeff59ddd5d5c36a3c8b9716e2429a898e6c15c4",
+      "git_blob": "a06d441e382c0f3ed662c434fbc3f9ddea2e673e"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/pre-run-source-review.json",
+      "bytes": 4700,
+      "sha256": "601215a9d7c54884d65bc5cc327cb2e0233540ebd25ce96e2290b407741c926b",
+      "git_blob": "936fe3f431af40a82d91daade582b9a7cb1b2fa5"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/preflight-refusals.json",
+      "bytes": 3726,
+      "sha256": "6c1e9623f4aeffc4aa7423908b7d498a6e7f7f9e330e78bcd9ef65e9c109f3a7",
+      "git_blob": "1d09d68c3685b001564a0f03899621ee9fbd0a1b"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/publication-evidence-placement.json",
+      "bytes": 36407,
+      "sha256": "03423c1139e0a9a0bca9e3fb52795ac91b85e2d189269038584f748507008548",
+      "git_blob": "33d12950172cf7bb4e9dec57ca84680aaa4aee8f"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/publication-placement-readback.json",
+      "bytes": 5366,
+      "sha256": "95589ce6e22b30ff94fcfe4988e012cb8083b80164f0415c54728e1550ab3c1e",
+      "git_blob": "6189e38bb18b84308bedb1a190469699f3cb4144"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/publication-run-archives-audit.json",
+      "bytes": 22930,
+      "sha256": "3e2a5432277645a44a59f628695fdbf250180adad2bc84c0bb1b3a05d0cbe46c",
+      "git_blob": "2102e090444db29437fec4c1ea873d00fc84383a"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.manifest.json",
+      "bytes": 1326,
+      "sha256": "afe1358bf31edb81ce7047eba322ec2adcdd9495669962da6ed07e4689634974",
+      "git_blob": "f5050892bdd6c712ba04462ba260c8d388fd9659"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.tar.xz",
+      "bytes": 165436,
+      "sha256": "694e1c4e087a6a894511b1341c2e0997f1902ff1ccf1f0c1cd095426cdf95fe9",
+      "git_blob": "98f6d27b2f04b802956d2c7273c6d54b0a1f0523"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.manifest.json",
+      "bytes": 9888,
+      "sha256": "2055c8e0d7493f47798e2edc126a3a0e30296d857da55f400ec47420a9dab6e9",
+      "git_blob": "670e5e86d6f658df23f81e0e726b71db3df3f40d"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.tar.xz",
+      "bytes": 176508,
+      "sha256": "876b6f2d1f4470c3c81a35274e4e2be31c4380b75b6b006611ade2412eb9bea4",
+      "git_blob": "ae0a4c332cc49779fb820a2e446306d4f1b2b3aa"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.execution.json",
+      "bytes": 1553,
+      "sha256": "5f03d13b081e503bc9ba01dfa24fa2e03da4ad17953e47771b1d624e792b2046",
+      "git_blob": "df2ff2735435f86526a3884a19196dab16cdafc7"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.preflight.json",
+      "bytes": 705,
+      "sha256": "77975b05bc35f92ebb8751413f300a38d9e64c8e7be7e95c85a2684515cbd3cc",
+      "git_blob": "e90c4db9c42e6c60336f7f28f75e619bfb03e433"
+    },
+    {
+      "path": "research/experiments/problem_close_fountain_actual_2026_11_30/runtime-preflight.json",
+      "bytes": 562,
+      "sha256": "f097b42547062d9a4add68217c96071e460d87ec93fd941487949ad1d968d200",
+      "git_blob": "247d680321135a15850235283644b0ae404876ed"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-artifact-manifest.json",
+      "bytes": 2186,
+      "sha256": "725b73b8ffdcba0561d83ad035404d82d196deff3e6a27511b67560c974abce6",
+      "git_blob": "7c5bc7a1f76e4f941a895d2d66028582a3935c64"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-source-and-full-raw-review.json",
+      "bytes": 12107,
+      "sha256": "0ca6c16d28d6a42c60ac523685da2ddffa90f447c4b22971329acfc6484ccb98",
+      "git_blob": "d6db90d9d8b4ca48975fc02ab927524050c0e914"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.execution.json",
+      "bytes": 2489,
+      "sha256": "6ab430f98fc2d7333f63f64688bfdb3f7f9775663dded0b9691bf127f8105469",
+      "git_blob": "0643c34df09c745c55ff670e099135ea898bfe14"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.full-raw-comparison.json",
+      "bytes": 656,
+      "sha256": "4b5e7b3cfffb4e7b177acaf4adeff5f5bf9dfcf814d181c8be385729abb62757",
+      "git_blob": "c49f97376a7b5189108b5af4c1fa81d07475424c"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.pre-execution-review.json",
+      "bytes": 6480,
+      "sha256": "f3550972111266fe8490d6280986aa0d3a272f1af643fc2e3d9535b04e78dc83",
+      "git_blob": "fff4aa02e1b2d0dbd0c88114035708124fb309c8"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.results.json",
+      "bytes": 39751,
+      "sha256": "da7c8eb0800d75c85db30f61bec08eeab151a1fdea0b2099c6238e7f16676fd5",
+      "git_blob": "10e45b51ed04f8769a46eead36904ebe77cdb6a5"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/root-read-and-full-raw-recheck.json",
+      "bytes": 723,
+      "sha256": "8564f5cc11102e9d009ac9802712f3eee05a5f891ce034b1dc02ae78ef44c1d7",
+      "git_blob": "4810dee54e1939c4581ebdd43e78fe7099bc200c"
+    },
+    {
+      "path": "research/receipts/phase0_1e3dd15d_ci_2026_11_30.json",
+      "bytes": 1752,
+      "sha256": "4cb9e11cc56a117baa3a31d4335b1ec213b4ac101d770438c5b88e37b200e961",
+      "git_blob": "d01fb5f28b2415bd3831993af3c21d793649db48"
+    },
+    {
+      "path": "research/receipts/phase0_1e3dd15d_ci_independent_2026_11_30.json",
+      "bytes": 5142,
+      "sha256": "7b48dfe381204b2fd4490b90929df7d58836bba4bd0b7cb08cafd2ab5e80be6f",
+      "git_blob": "1f9173577cb331549495628eb220744202ce2185"
+    },
+    {
+      "path": "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.manifest.json",
+      "bytes": 5317,
+      "sha256": "43f763d00d5d85fce5427a00e292a9ccf880bbdf6a911d43a6566d9de80840b7",
+      "git_blob": "91a9300b4bca7e0bca68abf789d45599037eccc2"
+    },
+    {
+      "path": "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+      "bytes": 61376,
+      "sha256": "693fe8de4952977a356965f7eeffe30dbfc380df1109e46dab07c9f90e856c68",
+      "git_blob": "73c0aadbb0feffe5188a33439bf772ca2c8c1029"
+    },
+    {
+      "path": "research/receipts/phase0_2dd30209_ci_2026_11_30.json",
+      "bytes": 1959,
+      "sha256": "7283b972439069eabd9260fa57d0a9dbc024f6b6dac7a0c8a5c81b0d2ad58587",
+      "git_blob": "aca74f9b1df22aac361224c86ce8f989585efeb5"
+    },
+    {
+      "path": "research/receipts/phase0_2dd30209_ci_independent_2026_11_30.json",
+      "bytes": 8304,
+      "sha256": "1151f58ddb1bfa28fb4934f596630ed98aaa2b9bab7ebe2c93aaabca16f4b997",
+      "git_blob": "5259c2ac365000675271bceab1d4e36b136de978"
+    },
+    {
+      "path": "research/receipts/phase0_ae34b1c6_ci_2026_11_30.json",
+      "bytes": 1760,
+      "sha256": "80e57737b545dd3cd0a55399a43e49ad85c0eede462e228bde8552db9b1fbf01",
+      "git_blob": "40a29aa1d8c348a3b72ec6c6e05aa3bedcce7671"
+    },
+    {
+      "path": "research/receipts/phase0_ae34b1c6_ci_independent_2026_11_30.json",
+      "bytes": 5032,
+      "sha256": "e2b321d9fea461b647fd2fa4f45cd7d32ab771b03211294d6657064ba9703e90",
+      "git_blob": "0f4c64d9e8a18026d44941f22c77ac79c98c9a5d"
+    },
+    {
+      "path": "research/receipts/phase0_pr506_description_before_section200_2026_11_30.json",
+      "bytes": 61874,
+      "sha256": "949ed3a0c925cae27dc6331899e6cb87ff74d00d9fd01c9db797cc5e44a62fa3",
+      "git_blob": "ade5171f340d8b900679f5855713c52ae0aaa932"
+    },
+    {
+      "path": "research/receipts/phase0_problem_narrative_publication_content_review_2026_11_30.json",
+      "bytes": 42666,
+      "sha256": "62effcb6860517967671a610c2501c4d410c2bc5f5014a9511af711542a9e3c6",
+      "git_blob": "b55d34369116c51ee6e5042995c0ad59d67eb5b5"
+    },
+    {
+      "path": "research/receipts/phase0_problem_narrative_publication_review_2026_11_30.json",
+      "bytes": 9557,
+      "sha256": "cbc15f89cf9f677f23d5f618301efa6950a95ae4110bc8442980699bc8256b81",
+      "git_blob": "5522b518d7a683171b3bf8f3bd2e0f05584955f9"
+    },
+    {
+      "path": "research/receipts/phase0_section200_prior_evidence_locations_2026_11_30.json",
+      "bytes": 3423,
+      "sha256": "4a9c13ea094120e2078e56c3069481c665f6ba08d76dad2fa939519095ab0c8a",
+      "git_blob": "f639ff9682e0bdff24956c2605f5d054a8b9e0d6"
+    },
+    {
+      "path": "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.json",
+      "bytes": 963,
+      "sha256": "2f26c1640f22ff6b3dd4dca164164f1f71a91f6756069111bf7f51b3211abe1a",
+      "git_blob": "fdb0b44f3a957bb8e9237c4d4093f46f8d9c272f"
+    },
+    {
+      "path": "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.log",
+      "bytes": 803,
+      "sha256": "35675e782fbc395c35fdb91a3a6c88725f0144308b3f95a61d46b6296944648c",
+      "git_blob": "3e56c18afa0592a4fc7de158a8ba6a11406d3359"
+    },
+    {
+      "path": "research/receipts/problem-close-fountain-publication/mind-map.json",
+      "bytes": 546,
+      "sha256": "083c8749729826052e2c64303b0d57ee941baf3131ca45a4891a546e9887da2c",
+      "git_blob": "2a61a18a348cf148f24448d34a20d28b799e6079"
+    },
+    {
+      "path": "research/receipts/problem-close-fountain-publication/mind-map.log",
+      "bytes": 516,
+      "sha256": "b4a34184930b13321f40d4f5d05b7d99b65c1c17f7ce82c59117ee25b2a2e6fe",
+      "git_blob": "4714a57e685dbcbd2e8bbc6ec34128ba22de8bf8"
+    }
+  ],
+  "all87_manifest_files_exact": true,
+  "mirror_exact": true,
+  "mirror_git_blob": "371b1faa5467bba6199ba08361e753fb2644f1de",
+  "manual_integration_audits": [
+    {
+      "path": "INDEX.md",
+      "before_sha256": "c6a657aee75e525ab402f190e2b9030e540df3729b3e42a368cd64c7a2e10f24",
+      "after_sha256": "8108ebd0c3515cd34e4e7a5384c19b49e633f1e16709de7b9ea0c738d05b8714",
+      "complete_change_blocks": [
+        {
+          "operation": "replace",
+          "prior_lines": [
+            4,
+            5
+          ],
+          "candidate_lines": [
+            4,
+            5
+          ],
+          "prior_text": "**Record extends through:** §199 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.\n**Current evidence checkpoint:** §199 joins one original problem opening to both actual chat-context consumers: the full narrative sentence reaches user-role model input 1/0/1, while the separate problem block remains in all three. Complete raw differences are retained and reviewed. §198 and all prior evidence, including the separate G-59/G-80 extracted addenda, remain preserved. The narrower actual G-59 close/resume-to-consumer study is assigned next. NEX is incomplete; Gate 0 pending. Parallel G-83 extracted groove/stillness evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-76 trigger/counter source-model qualification is recorded; actual canonical verification remains open. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n",
+          "candidate_text": "**Record extends through:** §200 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.\n**Current evidence checkpoint:** §200 follows one original close/resume transition into two actual consumers: Fountain retains the complete “still open” block 1/1/1 while stored state is open/closed/closed and the normal matcher returns the target 1/0/0. All three prescribed executions and independent full-raw audit passed with the documented late-import observer-alias limit. Earlier evidence remains unchanged. Independent G-80/G-83/G-76 source-model replays are preserved separately. The next distinct full-retrieval G-80 protocol is source-reviewed and assigned for implementation; no result is assumed. NEX is incomplete; Gate 0 pending. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n"
+        },
+        {
+          "operation": "replace",
+          "prior_lines": [
+            9,
+            9
+          ],
+          "candidate_lines": [
+            9,
+            9
+          ],
+          "prior_text": "**Current lookup:** §§155–163 concurrency/reply fidelity; §170 WorldBridge; §§171–173 earlier CI/Fountain checkpoints; §§174–178 C/review/corrections; §§179–182 typed numeric checking, operation identity, storage/history and single-poll consumption; §§183–184 late arrival; §185 v3 qualification; §§186–188 initialization/newest-50/overlap; §189 display-failure model; §190 actual query restoration/diagnostics; §191 MetaAwareness preview; §192 captured-body replay; §193 actual display faults; §194 beliefs-query empty/failure result states; §195 actual retained Interoception sample age at the INSIDE model input. §196 offline SelfModel formatter projection; §197 actual two-status composition and independent formatter replay; §198 actual healthy-empty Counterfactual selection; §199 actual problem producer and parallel chat consumers. See manual Supplements 94–122, backlog E-04/E-08/G-51 and the latest PHASE0_HANDOFF checkpoint.\n",
+          "candidate_text": "**Current lookup:** §§155–163 concurrency/reply fidelity; §170 WorldBridge; §§171–173 earlier CI/Fountain checkpoints; §§174–178 C/review/corrections; §§179–182 typed numeric checking, operation identity, storage/history and single-poll consumption; §§183–184 late arrival; §185 v3 qualification; §§186–188 initialization/newest-50/overlap; §189 display-failure model; §190 actual query restoration/diagnostics; §191 MetaAwareness preview; §192 captured-body replay; §193 actual display faults; §194 beliefs-query empty/failure result states; §195 actual retained Interoception sample age at the INSIDE model input. §196 offline SelfModel formatter projection; §197 actual two-status composition and independent formatter replay; §198 actual healthy-empty Counterfactual selection; §199 actual problem producer and parallel chat consumers; §200 actual closed-problem Fountain/normal-matcher divergence. See manual Supplements 94–123, backlog E-04/E-08/G-51/G-59 and the latest PHASE0_HANDOFF checkpoint.\n"
+        },
+        {
+          "operation": "replace",
+          "prior_lines": [
+            296,
+            296
+          ],
+          "candidate_lines": [
+            296,
+            296
+          ],
+          "prior_text": "*Last amended: 30 November 2026 — current evidence extends through §182; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*\n",
+          "candidate_text": "*Last amended: 30 November 2026 — see the current evidence checkpoint at the top of this INDEX; historical evidence remains pinned to its stated revisions.*\n"
+        },
+        {
+          "operation": "insert",
+          "prior_lines": [
+            4796,
+            4795
+          ],
+          "candidate_lines": [
+            4796,
+            4826
+          ],
+          "prior_text": "",
+          "candidate_text": "\n\n## §200 — One closed problem at two actual consumer boundaries (30 November 2026)\n\n[Full report](research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md), [frozen driver](research/experiments/exp_problem_close_fountain_actual_2026_11_30.py), and [complete run/review evidence](research/experiments/problem_close_fountain_actual_2026_11_30/). Three original problem openings precede three original Fountain prompt builds, with one original close and one resume of the first actually selected winner P between them. On exact #505, all three prescribed executions select ID 1 throughout: persisted state open/closed/closed; complete original “still open” block 1/1/1; same normal matcher's target results 1/0/0. Resume returns closed and changes no store. Selection has no source ORDER BY, so observed winner/order is not a universal guarantee.\n\nOriginal tags, four persisted narrative hooks, canonical Reader/Writer owners, real classifier and shared WorldBridge remain. Every WorldBridge call makes two successful empty reads, returns [], and persists the original no_active_streams log with injected=0. Each original DynamicState status plus canonical count/tier reads supplies real prompt arguments. Six binding units, six activation calls and the first residue reap retain their real effects. Twelve caught ancillary schema errors and three separate DEBUG channel records remain explicit. Constructor activity adds four empty tables/seven indexes; existing row contents are unchanged, while complete schema/store mappings differ.\n\nPer run: 69 named profiling targets, 148 pass-through component records, 1,529 canonical API records and 5,046 original statement outcomes. The 1,099 Reader API calls include 1,036 full-store/schema observers. Full prompts vary with original random context: the author ends with five activation rows, other runs six. Independent audit reconstructs all nine complete prompts exactly and checks source clocks, retrieval manifests, complete stores and transition writes. Author/independent full comparisons retain 20,588 structural differences (4,459 after literal path remapping); author/root retains 20,548 (4,419). No full-receipt equality or time/random normalization is claimed.\n\nAll six closed stores and 121 logical tables in each run (18 stores across the three runs) match canonical readback; observed database/sidecar bytes remain unchanged. Three run archives preserve 88 original files / 54,048,221 content bytes, with every member independently checked. Execution named/imported unions are 96/96/98: root's two extra exact-source modules come from the original probabilistic lazy import. That late module's connect alias falls outside the driver's tracked restoration proof; a residual observer alias is source-supported inference, not a saved identity observation. The isolated process exits, and all 1,101 runtime entries plus 24 named external paths remain unchanged. No full fire, model, writeback, elapsed cooldown, stuck-state lifecycle, repair or Gate 0 conclusion is added.\n\n### Independent follow-through on parallel source models\n\nOriginal reports/archives stay byte-identical. Additive review packets are stored beside them:\n\n- [G-80 review](research/experiments/reanimation_pending_source_consumer_2026_11_30/): one unchanged five-case replay has identical complete case records; the only full raw difference is SQLite version. Additive locator correction: DormancyScanner.pick_dormant, not top_dormant; neither scanner path ran. The extracted pending block does not establish complete ordinary-retrieval membership.\n- [G-83 review](research/experiments/groove_stillness_replay_source_model_2026_11_30/): one unchanged five-case replay preserves all complete case records; only reported Python/compiler and SQLite versions differ. All 73 adapter records, required successful reads, ten narrative taps and eighteen INFO diagnostics are checked. Actual full producer/tick/crystallizer remains open.\n- [G-76 review](research/experiments/erosion_trigger_counter_source_model_2026_11_30/): one unchanged seven-case, nineteen-operation replay. All three complete pairwise comparisons have exactly 28 real clock/alias differences and zero other values changed. A separate audit binds every timestamp to exact undo SQL and row identity; the original comparator's broader path predicate is qualified, not rewritten. These remain synthetic-source results with unresolved policy and canonical follow-through.\n\n### Completed predecessor CI and continuation\n\nRoot and independent reviewers read each completed workflow and full job log. Each tested the listed synthetic merge into a5648e35ba71a949259a50a898845f66ec834431, passed 3,079 tests with 7 skipped / 5 xfailed / 86 subtests and zero intentional deselections, and passed sandbox/baseline/mind-map checks with existing warnings:\n\n| Publication head | Run / job | Actual tested merge | Test seconds |\n|---|---|---|---:|\n| 2dd30209 | 46456683166 / 141981513029 | 1ce22943feee9d55878d5fc66e030a5e686f1fbf | 200.51 |\n| 1e3dd15d | 46457924515 / 141985889389 | 7b8926e85aed7964009a8a5d50d21beb9b340e60 | 178.20 |\n| ae34b1c6 | 46460032979 / 141993408826 | 687a6d7ce9e055f5d800dd5940e67e92d885d680 | 225.23 |\n\n[CI and publication receipts](research/receipts/) keep those revisions distinct from later-head CI and from standalone experiments. This is a G-59/E-04 consumer refinement, with no new defect ID or selected repair. The next distinct question follows the original G-80 pending consumer through the complete default retrieval method, including ordinary retrieval of the same stored beliefs. Its [source-reviewed protocol](research/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md) is assigned for implementation; no actual result is claimed. See Supplement 123 and the handoff.\n"
+        }
+      ],
+      "concurrent_addenda": [
+        {
+          "heading": "## Parallel G-74 — Warrant eligibility versus persisted membership (30 November 2026)",
+          "bytes": 1557,
+          "sha256": "8c8cb54b099aa934d0c3b650593a582b56ea6aa43e765db93fdb610245039f00",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-81 — notification sampling and clock watermarks (30 November 2026)",
+          "bytes": 1465,
+          "sha256": "0565e4f05fb82f8981f6d716412065ce664e839e812dbf88147ccb52335010e5",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-54/G-75 — recorder output versus scorer input (30 November 2026)",
+          "bytes": 1523,
+          "sha256": "d9e10f7eff3fa7f98b91bd22f261cf84e7acbdab003015255a0c6c88f33fde66",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-55 — RememberLoop lineage consumer boundary (30 November 2026)",
+          "bytes": 1454,
+          "sha256": "79ab018e76659a503a91ceedb7415266bcf91f3f123b08f8fbfccdb8df6d2640",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "before_sha256": "c6a657aee75e525ab402f190e2b9030e540df3729b3e42a368cd64c7a2e10f24",
+      "after_sha256": "8108ebd0c3515cd34e4e7a5384c19b49e633f1e16709de7b9ea0c738d05b8714",
+      "complete_change_blocks": [
+        {
+          "operation": "replace",
+          "prior_lines": [
+            4,
+            5
+          ],
+          "candidate_lines": [
+            4,
+            5
+          ],
+          "prior_text": "**Record extends through:** §199 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.\n**Current evidence checkpoint:** §199 joins one original problem opening to both actual chat-context consumers: the full narrative sentence reaches user-role model input 1/0/1, while the separate problem block remains in all three. Complete raw differences are retained and reviewed. §198 and all prior evidence, including the separate G-59/G-80 extracted addenda, remain preserved. The narrower actual G-59 close/resume-to-consumer study is assigned next. NEX is incomplete; Gate 0 pending. Parallel G-83 extracted groove/stillness evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-76 trigger/counter source-model qualification is recorded; actual canonical verification remains open. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n",
+          "candidate_text": "**Record extends through:** §200 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.\n**Current evidence checkpoint:** §200 follows one original close/resume transition into two actual consumers: Fountain retains the complete “still open” block 1/1/1 while stored state is open/closed/closed and the normal matcher returns the target 1/0/0. All three prescribed executions and independent full-raw audit passed with the documented late-import observer-alias limit. Earlier evidence remains unchanged. Independent G-80/G-83/G-76 source-model replays are preserved separately. The next distinct full-retrieval G-80 protocol is source-reviewed and assigned for implementation; no result is assumed. NEX is incomplete; Gate 0 pending. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n"
+        },
+        {
+          "operation": "replace",
+          "prior_lines": [
+            9,
+            9
+          ],
+          "candidate_lines": [
+            9,
+            9
+          ],
+          "prior_text": "**Current lookup:** §§155–163 concurrency/reply fidelity; §170 WorldBridge; §§171–173 earlier CI/Fountain checkpoints; §§174–178 C/review/corrections; §§179–182 typed numeric checking, operation identity, storage/history and single-poll consumption; §§183–184 late arrival; §185 v3 qualification; §§186–188 initialization/newest-50/overlap; §189 display-failure model; §190 actual query restoration/diagnostics; §191 MetaAwareness preview; §192 captured-body replay; §193 actual display faults; §194 beliefs-query empty/failure result states; §195 actual retained Interoception sample age at the INSIDE model input. §196 offline SelfModel formatter projection; §197 actual two-status composition and independent formatter replay; §198 actual healthy-empty Counterfactual selection; §199 actual problem producer and parallel chat consumers. See manual Supplements 94–122, backlog E-04/E-08/G-51 and the latest PHASE0_HANDOFF checkpoint.\n",
+          "candidate_text": "**Current lookup:** §§155–163 concurrency/reply fidelity; §170 WorldBridge; §§171–173 earlier CI/Fountain checkpoints; §§174–178 C/review/corrections; §§179–182 typed numeric checking, operation identity, storage/history and single-poll consumption; §§183–184 late arrival; §185 v3 qualification; §§186–188 initialization/newest-50/overlap; §189 display-failure model; §190 actual query restoration/diagnostics; §191 MetaAwareness preview; §192 captured-body replay; §193 actual display faults; §194 beliefs-query empty/failure result states; §195 actual retained Interoception sample age at the INSIDE model input. §196 offline SelfModel formatter projection; §197 actual two-status composition and independent formatter replay; §198 actual healthy-empty Counterfactual selection; §199 actual problem producer and parallel chat consumers; §200 actual closed-problem Fountain/normal-matcher divergence. See manual Supplements 94–123, backlog E-04/E-08/G-51/G-59 and the latest PHASE0_HANDOFF checkpoint.\n"
+        },
+        {
+          "operation": "replace",
+          "prior_lines": [
+            296,
+            296
+          ],
+          "candidate_lines": [
+            296,
+            296
+          ],
+          "prior_text": "*Last amended: 30 November 2026 — current evidence extends through §182; dated earlier sections retain their own snapshot meaning. Gate 0 boundaries remain.*\n",
+          "candidate_text": "*Last amended: 30 November 2026 — see the current evidence checkpoint at the top of this INDEX; historical evidence remains pinned to its stated revisions.*\n"
+        },
+        {
+          "operation": "insert",
+          "prior_lines": [
+            4796,
+            4795
+          ],
+          "candidate_lines": [
+            4796,
+            4826
+          ],
+          "prior_text": "",
+          "candidate_text": "\n\n## §200 — One closed problem at two actual consumer boundaries (30 November 2026)\n\n[Full report](research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md), [frozen driver](research/experiments/exp_problem_close_fountain_actual_2026_11_30.py), and [complete run/review evidence](research/experiments/problem_close_fountain_actual_2026_11_30/). Three original problem openings precede three original Fountain prompt builds, with one original close and one resume of the first actually selected winner P between them. On exact #505, all three prescribed executions select ID 1 throughout: persisted state open/closed/closed; complete original “still open” block 1/1/1; same normal matcher's target results 1/0/0. Resume returns closed and changes no store. Selection has no source ORDER BY, so observed winner/order is not a universal guarantee.\n\nOriginal tags, four persisted narrative hooks, canonical Reader/Writer owners, real classifier and shared WorldBridge remain. Every WorldBridge call makes two successful empty reads, returns [], and persists the original no_active_streams log with injected=0. Each original DynamicState status plus canonical count/tier reads supplies real prompt arguments. Six binding units, six activation calls and the first residue reap retain their real effects. Twelve caught ancillary schema errors and three separate DEBUG channel records remain explicit. Constructor activity adds four empty tables/seven indexes; existing row contents are unchanged, while complete schema/store mappings differ.\n\nPer run: 69 named profiling targets, 148 pass-through component records, 1,529 canonical API records and 5,046 original statement outcomes. The 1,099 Reader API calls include 1,036 full-store/schema observers. Full prompts vary with original random context: the author ends with five activation rows, other runs six. Independent audit reconstructs all nine complete prompts exactly and checks source clocks, retrieval manifests, complete stores and transition writes. Author/independent full comparisons retain 20,588 structural differences (4,459 after literal path remapping); author/root retains 20,548 (4,419). No full-receipt equality or time/random normalization is claimed.\n\nAll six closed stores and 121 logical tables in each run (18 stores across the three runs) match canonical readback; observed database/sidecar bytes remain unchanged. Three run archives preserve 88 original files / 54,048,221 content bytes, with every member independently checked. Execution named/imported unions are 96/96/98: root's two extra exact-source modules come from the original probabilistic lazy import. That late module's connect alias falls outside the driver's tracked restoration proof; a residual observer alias is source-supported inference, not a saved identity observation. The isolated process exits, and all 1,101 runtime entries plus 24 named external paths remain unchanged. No full fire, model, writeback, elapsed cooldown, stuck-state lifecycle, repair or Gate 0 conclusion is added.\n\n### Independent follow-through on parallel source models\n\nOriginal reports/archives stay byte-identical. Additive review packets are stored beside them:\n\n- [G-80 review](research/experiments/reanimation_pending_source_consumer_2026_11_30/): one unchanged five-case replay has identical complete case records; the only full raw difference is SQLite version. Additive locator correction: DormancyScanner.pick_dormant, not top_dormant; neither scanner path ran. The extracted pending block does not establish complete ordinary-retrieval membership.\n- [G-83 review](research/experiments/groove_stillness_replay_source_model_2026_11_30/): one unchanged five-case replay preserves all complete case records; only reported Python/compiler and SQLite versions differ. All 73 adapter records, required successful reads, ten narrative taps and eighteen INFO diagnostics are checked. Actual full producer/tick/crystallizer remains open.\n- [G-76 review](research/experiments/erosion_trigger_counter_source_model_2026_11_30/): one unchanged seven-case, nineteen-operation replay. All three complete pairwise comparisons have exactly 28 real clock/alias differences and zero other values changed. A separate audit binds every timestamp to exact undo SQL and row identity; the original comparator's broader path predicate is qualified, not rewritten. These remain synthetic-source results with unresolved policy and canonical follow-through.\n\n### Completed predecessor CI and continuation\n\nRoot and independent reviewers read each completed workflow and full job log. Each tested the listed synthetic merge into a5648e35ba71a949259a50a898845f66ec834431, passed 3,079 tests with 7 skipped / 5 xfailed / 86 subtests and zero intentional deselections, and passed sandbox/baseline/mind-map checks with existing warnings:\n\n| Publication head | Run / job | Actual tested merge | Test seconds |\n|---|---|---|---:|\n| 2dd30209 | 46456683166 / 141981513029 | 1ce22943feee9d55878d5fc66e030a5e686f1fbf | 200.51 |\n| 1e3dd15d | 46457924515 / 141985889389 | 7b8926e85aed7964009a8a5d50d21beb9b340e60 | 178.20 |\n| ae34b1c6 | 46460032979 / 141993408826 | 687a6d7ce9e055f5d800dd5940e67e92d885d680 | 225.23 |\n\n[CI and publication receipts](research/receipts/) keep those revisions distinct from later-head CI and from standalone experiments. This is a G-59/E-04 consumer refinement, with no new defect ID or selected repair. The next distinct question follows the original G-80 pending consumer through the complete default retrieval method, including ordinary retrieval of the same stored beliefs. Its [source-reviewed protocol](research/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md) is assigned for implementation; no actual result is claimed. See Supplement 123 and the handoff.\n"
+        }
+      ],
+      "concurrent_addenda": [
+        {
+          "heading": "## Parallel G-74 — Warrant eligibility versus persisted membership (30 November 2026)",
+          "bytes": 1557,
+          "sha256": "8c8cb54b099aa934d0c3b650593a582b56ea6aa43e765db93fdb610245039f00",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-81 — notification sampling and clock watermarks (30 November 2026)",
+          "bytes": 1465,
+          "sha256": "0565e4f05fb82f8981f6d716412065ce664e839e812dbf88147ccb52335010e5",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-54/G-75 — recorder output versus scorer input (30 November 2026)",
+          "bytes": 1523,
+          "sha256": "d9e10f7eff3fa7f98b91bd22f261cf84e7acbdab003015255a0c6c88f33fde66",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-55 — RememberLoop lineage consumer boundary (30 November 2026)",
+          "bytes": 1454,
+          "sha256": "79ab018e76659a503a91ceedb7415266bcf91f3f123b08f8fbfccdb8df6d2640",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "before_sha256": "2c30f428665600453edc23799fb8cb99244e52bfd4332aa9bb33fa69479492f6",
+      "after_sha256": "547ee6ed1f4e4fec93632071854f59d74da3f13bdaf068ba010a1f9d8a3d18e1",
+      "complete_change_blocks": [
+        {
+          "operation": "insert",
+          "prior_lines": [
+            840,
+            839
+          ],
+          "candidate_lines": [
+            840,
+            852
+          ],
+          "prior_text": "",
+          "candidate_text": "\n\n## G-59 / E-04 refinement — actual closed-problem consumer divergence (30 November 2026; §200 / Supplement 123)\n\n[Actual report](research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md) and [complete evidence](research/experiments/problem_close_fountain_actual_2026_11_30/) retain three independent canonical-store executions on #505. After one original close of the first actual Fountain winner, the same stored row remains selected and described by the complete original “still open” block; original resume returns its closed state and writes nothing. Observed selected IDs1/1/1, stored states open/closed/closed, full block1/1/1, normal matcher target1/0/0. Successful actual WorldBridge emptiness, original tags/narrative hooks/classifier and real dynamic prompt arguments are retained.\n\nThis establishes a bounded actual difference between the persisted transition and two consumers. It does not establish live prevalence, universal tie order, elapsed cooldown, full-fire writeback, stuck-state handling, desired policy or a repair. No new defect identifier is created, no earlier closed gap is reopened, and G-59/E-04 remain subject to their existing authority boundaries.\n\nComplete random/physical-clock differences and real binding/activation/schema effects remain. Independent audit reconstructs all nine prompts and validates all121 logical tables per run. The full comparisons are explicitly unequal. Runtime/outside-path invariance is measured, while a late-imported connect alias lies outside the driver's restoration proof and is source-qualified. Twelve ancillary schema errors remain separate from healthy central APIs and three DEBUG records. No blanket no-errors, no-effects or universal restoration claim is made.\n\n### Additive independent review status for G-80 / G-83 / G-76\n\nEach parallel source model now has one unchanged independent replay and a complete comparison saved in its corresponding experiment directory. G-80 reproduces all five case records, corrects the unexecuted dormant scanner locator to pick_dormant and leaves full ordinary retrieval open. G-83 reproduces its full cases with only actual environment metadata differences. G-76 reproduces seven cases/nineteen operations, with28 precisely audited clock/alias differences per pair and zero others; its original broader comparator predicate is qualified additively. Original published reports/archives remain byte-identical. These reviews do not upgrade synthetic stores, truncated consumers or tapped diagnostics into full canonical application evidence. Policies and actual follow-through remain open; no fix or Gate0 advancement is selected.\n"
+        }
+      ],
+      "concurrent_addenda": [
+        {
+          "heading": "## Parallel G-74 — Warrant eligibility versus persisted membership (30 November 2026)",
+          "bytes": 1557,
+          "sha256": "8c8cb54b099aa934d0c3b650593a582b56ea6aa43e765db93fdb610245039f00",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-81 — notification sampling and clock watermarks (30 November 2026)",
+          "bytes": 1465,
+          "sha256": "0565e4f05fb82f8981f6d716412065ce664e839e812dbf88147ccb52335010e5",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-54/G-75 — recorder output versus scorer input (30 November 2026)",
+          "bytes": 1523,
+          "sha256": "d9e10f7eff3fa7f98b91bd22f261cf84e7acbdab003015255a0c6c88f33fde66",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-55 — RememberLoop lineage consumer boundary (30 November 2026)",
+          "bytes": 1454,
+          "sha256": "79ab018e76659a503a91ceedb7415266bcf91f3f123b08f8fbfccdb8df6d2640",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "before_sha256": "3323f59cda971c74b33696ced9645b879ea66eb515dcbe49f1f882c3f0415459",
+      "after_sha256": "d4204b755f80a46cee6ca61eb2d38bbb7ed6527fe623e405f54cdf6979b178a2",
+      "complete_change_blocks": [
+        {
+          "operation": "replace",
+          "prior_lines": [
+            8,
+            8
+          ],
+          "candidate_lines": [
+            8,
+            8
+          ],
+          "prior_text": "**Current PR evidence:** INDEX §199 / Supplement 122 joins one original problem producer to actual PM/narrative chat consumers. Accepted author/root/independent runs give full sentence1/0/1 with the separate PM block retained in all three; complete raw differences remain explicit. Earlier evidence and G-59/G-80 extracted addenda are preserved. The next actual G-59 close/resume-to-consumer protocol is source-reviewed and assigned. Parallel G-83 extracted groove/stillness evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-76 trigger/counter source-model qualification is recorded; actual canonical verification remains open. Parallel G-74 SQL selection/persistence evidence is recorded; actual canonical verification remains open. Parallel G-81 clock sampling source-model evidence is recorded; actual callbacks and producer integration remain open. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n",
+          "candidate_text": "**Current PR evidence:** INDEX §200 / Supplement 123 completes the actual close/resume-to-consumer study. Three prescribed executions observe full Fountain “still open” block1/1/1 with persisted open/closed/closed and normal matcher1/0/0. Complete random/clock variation, real canonical effects, ancillary errors and the late-import observer-alias limit remain explicit. Independent parallel G-80/G-83/G-76 replays are preserved in their relevant experiment folders. The next distinct full-retrieval G-80 source protocol is source-reviewed and assigned for implementation; Gate 0 remains pending. Parallel G-74 SQL selection/persistence evidence is recorded; actual canonical verification remains open. Parallel G-81 clock sampling source-model evidence is recorded; actual callbacks and producer integration remain open. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n"
+        },
+        {
+          "operation": "insert",
+          "prior_lines": [
+            1539,
+            1538
+          ],
+          "candidate_lines": [
+            1539,
+            1555
+          ],
+          "prior_text": "",
+          "candidate_text": "\n\n## Continuation — actual closed-problem consumers (§200 / Supplement 123)\n\nThe report is research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md. Driver b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b and complete author/root/independent run and review evidence are in research/experiments. All prescribed executions passed on their first actual run after three pre-execution instrument corrections. No failed actual run is omitted.\n\nEach run uses original initialization, canonical Reader/Writer owners/workers, three original PM openings, their real tags and narrative hooks, the shared WorldBridge and the original Fountain prompt builder. Original close changes only P.state/resolved_at/last_touched_at and writes the fourth narrative. Original resume returns closed and writes nothing. Actual selection P/P/P and complete “still open” block1/1/1 coexist with normal matcher1/0/0. Every WorldBridge outer predicate is a healthy empty selection with a real persisted log. Six bindings, six activation calls, real random context and all physical clocks remain; no generate/speak, cooldown advance or writeback is exercised.\n\nIndependent review reconstructs all nine full prompts and verifies the complete transition, full canonical stores, manifests and diagnostics. Three archives preserve 88 exact original files / 54,048,221 bytes. The two full structural comparisons retain 20,588 and 20,548 differences, becoming 4,459 and 4,419 after literal path remapping only. All 121 tables per run match independent closed-store readback; all observed DB/sidecar bytes are preserved. Three preflight refusals pass. Existing runtime entries and 24 named outside paths remain unchanged.\n\nKeep the observer qualification: original probabilistic lazy imports make root's union 98 files versus96 in author/independent. The late module's connect alias is outside the recorded restoration list; a remaining alias until subprocess exit is a source inference, not a saved final identity observation. Constructor schemas differ through four new empty tables/seven indexes. Twelve ancillary caught schema errors and three DEBUG channel records remain separate. The report includes these limitations; original evidence is unchanged.\n\nThe parallel G-80/G-83/G-76 reviews are now complete. Their new review directories preserve one unchanged independent replay each, complete raw comparisons and source notes. G-80's only full difference is SQLite version; its dormant scanner locator is corrected additively to pick_dormant. G-83's two full differences are Python/compiler and SQLite versions. G-76 has28 exact clock/alias differences in every pair and zero others, with an independent exact-SQL audit qualifying the broader archived comparator. No actual full application claim is added by those models.\n\nEarlier verified publication ae34b1c6 passed run46460032979/job141993408826 on actual merge687a6d7ce9e055f5d800dd5940e67e92d885d680 into a5648e35:3079 passed/7 skipped/5 xfailed/86 subtests,225.23s,zero intentional deselections. Root/peer full-log receipts are saved, alongside separately verified 2dd30209 and1e3dd15d CI. The INDEX table gives their exact distinct runs/merges; future publication CI remains separate.\n\nNext work is the source-reviewed full-retrieval G-80 protocol saved at research/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md (SHA-256 82eb42d5e7b99b8953c76dd7e47a2e188bedf7dca9ddc2f6faabb416b0ccad1a). Its distinct boundary is the complete original retrieval method: a belief absent from the pending slot may still enter ordinary retrieval, and dedicated/ordinary paths may both contribute one ID. Root has accepted the bounded protocol and assigned g80_actual_author to implementation with g80_actual_review providing independent review and reproduction. These are predictions until actual execution. Root owns publication/coordination; recover_latest_nex reviews the reconciled §200 publication tree. Preserve other workers' active markers. No production edits, frozen S01–S25/M1.8 change, merge/deploy, browser use, policy selection or Gate0 declaration. Continue from this checkpoint into the next authorized question.\n"
+        }
+      ],
+      "concurrent_addenda": [
+        {
+          "heading": "## Parallel G-74 — Warrant eligibility versus persisted membership (30 November 2026)",
+          "bytes": 1557,
+          "sha256": "8c8cb54b099aa934d0c3b650593a582b56ea6aa43e765db93fdb610245039f00",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-81 — notification sampling and clock watermarks (30 November 2026)",
+          "bytes": 1465,
+          "sha256": "0565e4f05fb82f8981f6d716412065ce664e839e812dbf88147ccb52335010e5",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-54/G-75 — recorder output versus scorer input (30 November 2026)",
+          "bytes": 1523,
+          "sha256": "d9e10f7eff3fa7f98b91bd22f261cf84e7acbdab003015255a0c6c88f33fde66",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-55 — RememberLoop lineage consumer boundary (30 November 2026)",
+          "bytes": 1454,
+          "sha256": "79ab018e76659a503a91ceedb7415266bcf91f3f123b08f8fbfccdb8df6d2640",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "path": "docs/nex manual.txt",
+      "before_sha256": "387a87ca8cbef9c26de3ddc6f5a4bb947f896a4bf1ae915578d49d41dd56b8d7",
+      "after_sha256": "8ac0747440dd8ae3f5dc0b191ae2117f40a699c0aa2eea19a4725979ddf2a2b2",
+      "complete_change_blocks": [
+        {
+          "operation": "replace",
+          "prior_lines": [
+            14,
+            14
+          ],
+          "candidate_lines": [
+            14,
+            14
+          ],
+          "prior_text": "Current evidence/mirror checkpoint: Supplement 122 / INDEX §199 follows one real problem opening into parallel actual chat consumers: full narrative sentence1/0/1, separate problem block in all three. Raw ordering/timing differences are retained. Earlier evidence and both extracted addenda remain unchanged; the actual G-59 close/resume-to-consumer study is assigned next. NEX is incomplete and Gate 0 pending. Parallel G-83 extracted groove/stillness evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-76 trigger/counter source-model qualification is recorded; actual canonical verification remains open. Parallel G-74 SQL selection/persistence evidence is recorded; actual canonical verification remains open. Parallel G-81 clock sampling source-model evidence is recorded; actual callbacks and producer integration remain open. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n",
+          "candidate_text": "Current evidence/mirror checkpoint: Supplement 123 / INDEX §200 follows one original close/resume transition into actual Fountain and normal-matcher consumers: full “still open” block1/1/1, stored state open/closed/closed, matcher1/0/0. Full prompt variation, canonical writes, ancillary errors and the late-import observer-alias limit are retained. Independent G-80/G-83/G-76 source-model replays are saved separately; the next distinct full-retrieval G-80 protocol is source-reviewed and assigned for implementation. NEX is incomplete and Gate 0 pending. Parallel G-74 SQL selection/persistence evidence is recorded; actual canonical verification remains open. Parallel G-81 clock sampling source-model evidence is recorded; actual callbacks and producer integration remain open. Parallel G-54/G-75 recorder-to-scorer input source experiment is recorded; canonical execution remains open. Parallel G-55 RememberLoop lineage-consumer source experiment is recorded; canonical execution remains open.\n"
+        },
+        {
+          "operation": "insert",
+          "prior_lines": [
+            4610,
+            4609
+          ],
+          "candidate_lines": [
+            4610,
+            4626
+          ],
+          "prior_text": "",
+          "candidate_text": "\n\n# Supplement 123 — Compare the consumer with the persisted transition\n\nINDEX §200 and research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md retain three actual executions of the same frozen instrument on #505. Original PM.close changes the selected row to closed; original resume returns that closed row without writing. The complete original Fountain problem block still says “still open” in all three direct builds, while the same PM object's normal matcher excludes the row after closure. A method named resume is not evidence of reopening. Inspect its actual return and before/after stores.\n\nThe first original selector determines winner P. Do not fabricate its ID or infer a stable ordering from a query without ORDER BY. Use a complete source block as the prompt oracle; a title occurring elsewhere is insufficient. Separately retain the complete prompt, original random seed choices, format arguments, ordinary context effects and physical timestamps. Here the narrow block agrees, but all nine full prompts and their complete raw receipts are not asserted equal. Independent source reconstruction checks each prompt against its own captured inputs.\n\nAn empty outer result needs a successful-query witness. All three actual WorldBridge selections return [] after successful empty sense reads and write the original no_active_streams log. That is separately evidenced from the twelve real ancillary schema exceptions in momentum/affect/identity reads. The three DEBUG central-channel records are another channel; zero canonical API errors does not mean no error anywhere. Six binding units and six activation calls are real writes, and the constructor adds four empty tables/seven indexes even though existing rows remain unchanged.\n\nName observation scope. The 1,099 Reader API calls include 1,036 full-store/schema observer reads, and profiling targets 69 named original entry points. Root's lazy import introduces two exact-source files not present in the other imported inventories. Its late connect alias lies outside the frozen restoration list. The remaining alias is inferred from source, not measured after cleanup. Preserve that limit alongside the unchanged runtime/outside-path inventories; never promote selected restoration booleans into universal alias restoration.\n\nComplete evidence belongs under research/experiments/problem_close_fountain_actual_2026_11_30/. Lossless archives preserve all raw, per-stage and database/sidecar bytes; adjacent manifests bind original member content. Normalized archive headers do not normalize file content or timestamps inside it. The independent audit reconstructs all nine prompts, validates every central transition and reads all six closed stores per run. Full differences remain available; the named semantic projection is explicitly narrower than complete-data equality.\n\nThe parallel G-80/G-83/G-76 independent reviews are additive evidence in their own experiment folders. G-80 corrects the source locator to pick_dormant and leaves complete ordinary retrieval open. G-83 preserves all case results while recording actual environment-version differences. G-76 verifies every clock difference against exact SQL/row aliases and qualifies the archived comparator's broad path predicate. Original reports and instruments remain intact. Source-model replay does not become canonical runtime evidence merely because it passes independently.\n\nCompleted CI for 2dd30209, 1e3dd15d and ae34b1c6 is pinned separately in the receipts and INDEX table. CI does not collect these standalone research studies. The next source protocol narrows G-80 to original wake ownership and the complete default retrieval consumer, with synthetic eligibility/cadence controls disclosed. Implementation follows protocol acceptance. No full fire, model, scheduler, policy, schema, frozen specification, merge or Gate 0 change is authorized by this evidence.\n"
+        }
+      ],
+      "concurrent_addenda": [
+        {
+          "heading": "## Parallel G-74 — Warrant eligibility versus persisted membership (30 November 2026)",
+          "bytes": 1557,
+          "sha256": "8c8cb54b099aa934d0c3b650593a582b56ea6aa43e765db93fdb610245039f00",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-81 — notification sampling and clock watermarks (30 November 2026)",
+          "bytes": 1465,
+          "sha256": "0565e4f05fb82f8981f6d716412065ce664e839e812dbf88147ccb52335010e5",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-54/G-75 — recorder output versus scorer input (30 November 2026)",
+          "bytes": 1523,
+          "sha256": "d9e10f7eff3fa7f98b91bd22f261cf84e7acbdab003015255a0c6c88f33fde66",
+          "unchanged": true
+        },
+        {
+          "heading": "## Parallel G-55 — RememberLoop lineage consumer boundary (30 November 2026)",
+          "bytes": 1454,
+          "sha256": "79ab018e76659a503a91ceedb7415266bcf91f3f123b08f8fbfccdb8df6d2640",
+          "unchanged": true
+        }
+      ]
+    }
+  ],
+  "report": {
+    "path": "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+    "bytes": 21429,
+    "sha256": "7d34d61ba5361e772ba3089c418513cee5108dca0404eb8ce33dd46753d7bbc9",
+    "git_blob": "a861229dd2a7b7007cd4b2309ba6bde27fbf0537",
+    "relative_links": [
+      {
+        "target": "NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+        "exists_in_candidate": true
+      },
+      {
+        "target": "receipts/problem-close-fountain-next-protocol/",
+        "exists_in_candidate": true
+      },
+      {
+        "target": "NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md",
+        "exists_in_candidate": true
+      },
+      {
+        "target": "experiments/problem_close_fountain_actual_2026_11_30/",
+        "exists_in_candidate": true
+      },
+      {
+        "target": "receipts/problem-close-fountain-publication/",
+        "exists_in_candidate": true
+      },
+      {
+        "target": "receipts/",
+        "exists_in_candidate": true
+      },
+      {
+        "target": "NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md",
+        "exists_in_candidate": true
+      }
+    ],
+    "factual_query_projection_corrected": true,
+    "earlier_CI_head_label_corrected": true,
+    "next_protocol_status_current_and_no_runtime_result_claimed": true,
+    "original_report_changes_limited_to_previously_identified_corrections": true
+  },
+  "g80_protocol": {
+    "path": "research/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md",
+    "bytes": 24207,
+    "sha256": "82eb42d5e7b99b8953c76dd7e47a2e188bedf7dca9ddc2f6faabb416b0ccad1a",
+    "source_exact": true,
+    "nine_copied_review_files": [
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/independent-source-pin-verification.json",
+        "source": "/workspace/scratch/2c1bbb32384d/g80-full-retrieval-protocol-independent/independent-source-pin-verification.json",
+        "bytes": 14077,
+        "sha256": "efa744b0417635206a6214c5161416d5f0ab560ce8761f687dd4fb700b5f1108",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/older-eligibility-pr-diffs.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/older-eligibility-pr-diffs.json",
+        "bytes": 30808,
+        "sha256": "a004ad965cdf633173490859550c48e4595a355dfcfcf6f9137fdae8a4885594",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/ownership-and-remote-scope.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/ownership-and-remote-scope.json",
+        "bytes": 336445,
+        "sha256": "0dd6eaf373663030d9647e7d5236e33294d1eb162d14da01eaacb2a78c372507",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/prior-coverage-and-scope-review.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/prior-coverage-and-scope-review.json",
+        "bytes": 6160,
+        "sha256": "ca6cb1b38dc21746b534198f96c989e1f07c00d98e6ede38fd55f4988eb33029",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-bound-method-refinement.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/protocol-bound-method-refinement.json",
+        "bytes": 27614,
+        "sha256": "25153852264838e6e620b1ca6c67a5d3f4fe5b2df0f8c8314d35c1cd7a108ab5",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-pre-review-candidate.source.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/protocol-pre-review-candidate.source.json",
+        "bytes": 23246,
+        "sha256": "c2cb40e6c4a4571f92b7222ab66e74b26f20ece67e42c7e492f0f8a02b48cd66",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-review-refinements.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/protocol-review-refinements.json",
+        "bytes": 5507,
+        "sha256": "e0fec5e2cc4f785b2fda123a3472d659796b476840abdb568d031b1717cef0c6",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/protocol-static-self-check.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/protocol-static-self-check.json",
+        "bytes": 2309,
+        "sha256": "1c0440d8842a145a68dc9ba4ebf6fdd99db9b90b0e0096fc2ab598db290385b0",
+        "source_exact": true
+      },
+      {
+        "path": "research/experiments/reanimation_full_retrieval_protocol_2026_11_30/source-pins-and-anchors.json",
+        "source": "/workspace/scratch/2c1bbb32384d/next-g80-actual-protocol/source-pins-and-anchors.json",
+        "bytes": 17414,
+        "sha256": "f1dd498e4e1c5e0184024f651ad49d92013f4136e4a317635f02da3a21a4a0c8",
+        "source_exact": true
+      }
+    ],
+    "status": "Protocol accepted and implementation assigned in current handoff. Frozen artifact preserves original source-only scope and claims no runtime result."
+  },
+  "review_issues_resolved": [
+    "S200-REVIEW-1 six stores per run and18 total",
+    "S200-REVIEW-2 earlier verified publication CI label",
+    "S200-REVIEW-3 actual next protocol status",
+    "S200-REVIEW-4 stale182 footer",
+    "S200-REVIEW-5 query fourth column versus final method projection",
+    "handoff first-read status reconciled to accepted/assigned"
+  ],
+  "evidence_basis": [
+    "pending-section200-source-review.json",
+    "pending-section200-source-addendum.json",
+    "exact candidate blob contents and saved complete remote tree"
+  ],
+  "limits": [
+    "New-tree full-suite CI is not claimed; prior CI receipts retain their exact revisions.",
+    "Original experiment and model outcomes remain supported by preserved original receipts and prior independent audits. This review rechecked a named saved-raw projection without rerunning experiments.",
+    "Approval applies only to this tree. A later additive review-receipt insertion can be verified as a separate delta."
+  ]
+}

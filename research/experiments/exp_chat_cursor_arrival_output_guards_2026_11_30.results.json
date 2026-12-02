@@ -1,0 +1,61 @@
+{
+  "instrument_sha256": "aefe97f5f1e02cdc03f3254e2df864f8632178d6eda5a3b2d611e8609ac79227",
+  "controls": [
+    {
+      "control": "inside_runtime",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/exp_chat_cursor_arrival_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-cursor-arrival505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/output-preflight-controls/inside_runtime-must-not-be-created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-cursor-arrival505/unwritten-cursor-review-output.json"
+      ],
+      "returncode": 1,
+      "refusal": "RuntimeError: Receipt output must be outside the runtime checkout",
+      "fixture_workdir_created": false,
+      "unsafe_target_written": false
+    },
+    {
+      "control": "existing_file",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/exp_chat_cursor_arrival_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-cursor-arrival505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/output-preflight-controls/existing_file-must-not-be-created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/output-preflight-controls/existing-sentinel.txt"
+      ],
+      "returncode": 1,
+      "refusal": "RuntimeError: Receipt output must be a new path, not an existing file or symlink",
+      "fixture_workdir_created": false,
+      "unsafe_target_written": false
+    },
+    {
+      "control": "dangling_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/exp_chat_cursor_arrival_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-cursor-arrival505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/output-preflight-controls/dangling_symlink-must-not-be-created",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/cursor-arrival-evidence/output-preflight-controls/dangling-output.json"
+      ],
+      "returncode": 1,
+      "refusal": "RuntimeError: Receipt output must be a new path, not an existing file or symlink",
+      "fixture_workdir_created": false,
+      "unsafe_target_written": false
+    }
+  ],
+  "all_preflight_controls_passed": true,
+  "sentinel_bytes_unchanged": true,
+  "dangling_symlink_unchanged": true,
+  "runtime_clean_after": true,
+  "instrument_unchanged_during_refusal_tests": true
+}

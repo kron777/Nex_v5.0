@@ -1,0 +1,555 @@
+{
+  "runtime_source_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "source_blob": "d31f136b582b4166c77a66456aedf9b132f7096f",
+  "historical_receipt_blob": "9f41483884a68bc723ce49dc5baced68237bf580",
+  "historical_receipt_commit": "586abfa7c78e91c6f071cbef327e16825c893785",
+  "exact_source_ranges": [
+    [
+      38,
+      42
+    ],
+    [
+      44,
+      52
+    ],
+    [
+      531,
+      547
+    ],
+    [
+      650,
+      659
+    ]
+  ],
+  "execution_boundary": "offline replay of historical Flask bodies, unchanged source excerpts with lexical per-case state; modeled fetch and elements, no new DB/HTTP, native browser or runtime checkout",
+  "actual_new_GETs": 0,
+  "actual_new_database_writes": 0,
+  "native_browser": false,
+  "historical_database_rows": [
+    {
+      "id": 1,
+      "session_id": "internal_fixture",
+      "role": "nex",
+      "content": "row-1",
+      "register": "fixture",
+      "timestamp": 1699999999
+    },
+    {
+      "id": 2,
+      "session_id": "internal_fixture",
+      "role": "nex",
+      "content": "row-2",
+      "register": "fixture",
+      "timestamp": 1700000000
+    },
+    {
+      "id": 3,
+      "session_id": "internal_fixture",
+      "role": "nex",
+      "content": "row-3",
+      "register": "fixture",
+      "timestamp": 1700000001
+    },
+    {
+      "id": 4,
+      "session_id": "internal_fixture",
+      "role": "nex",
+      "content": "row-4",
+      "register": "fixture",
+      "timestamp": 1700000060
+    },
+    {
+      "id": 5,
+      "session_id": "internal_fixture",
+      "role": "nex",
+      "content": "row-5",
+      "register": "fixture",
+      "timestamp": 1700000074
+    }
+  ],
+  "recorded_polls": [
+    {
+      "url": "/api/chat/recent?since=1700000000",
+      "status": 200,
+      "body": "{\"messages\":[{\"content\":\"row-5\",\"id\":5,\"register\":\"fixture\",\"role\":\"nex\",\"session_id\":\"internal_fixture\",\"timestamp\":1700000074},{\"content\":\"row-4\",\"id\":4,\"register\":\"fixture\",\"role\":\"nex\",\"session_id\":\"internal_fixture\",\"timestamp\":1700000060},{\"content\":\"row-3\",\"id\":3,\"register\":\"fixture\",\"role\":\"nex\",\"session_id\":\"internal_fixture\",\"timestamp\":1700000001}]}\n",
+      "sha": "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23",
+      "clock": 1700000075
+    },
+    {
+      "url": "/api/chat/recent?since=1700000074",
+      "status": 200,
+      "body": "{\"messages\":[]}\n",
+      "sha": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+      "clock": 1700000090
+    }
+  ],
+  "cases": [
+    {
+      "mode": "normal",
+      "events": [
+        {
+          "poll": 1,
+          "kind": "response_available",
+          "cursor": 1700000000,
+          "url": "/api/chat/recent?since=1700000000",
+          "status": 200,
+          "recorded_body_sha256": "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23"
+        },
+        {
+          "poll": 1,
+          "kind": "json_requested",
+          "cursor": 1700000000
+        },
+        {
+          "poll": 1,
+          "kind": "body_consumed",
+          "cursor": 1700000000,
+          "ids": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 5,
+          "attempt": 1
+        },
+        {
+          "poll": 1,
+          "kind": "inserted",
+          "cursor": 1700000074,
+          "id": 5
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_attempt",
+          "cursor": 1700000074,
+          "id": 5,
+          "value": 1
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_completed",
+          "cursor": 1700000074,
+          "id": 5,
+          "value": 1
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 4,
+          "attempt": 2
+        },
+        {
+          "poll": 1,
+          "kind": "inserted",
+          "cursor": 1700000074,
+          "id": 4
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_attempt",
+          "cursor": 1700000074,
+          "id": 4,
+          "value": 2
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_completed",
+          "cursor": 1700000074,
+          "id": 4,
+          "value": 2
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 3,
+          "attempt": 3
+        },
+        {
+          "poll": 1,
+          "kind": "inserted",
+          "cursor": 1700000074,
+          "id": 3
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_attempt",
+          "cursor": 1700000074,
+          "id": 3,
+          "value": 3
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_completed",
+          "cursor": 1700000074,
+          "id": 3,
+          "value": 3
+        },
+        {
+          "poll": 1,
+          "kind": "callback_completed",
+          "cursor": 1700000074,
+          "clock": 1700000075
+        },
+        {
+          "poll": 2,
+          "kind": "response_available",
+          "cursor": 1700000074,
+          "url": "/api/chat/recent?since=1700000074",
+          "status": 200,
+          "recorded_body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3"
+        },
+        {
+          "poll": 2,
+          "kind": "json_requested",
+          "cursor": 1700000074
+        },
+        {
+          "poll": 2,
+          "kind": "body_consumed",
+          "cursor": 1700000074,
+          "ids": []
+        },
+        {
+          "poll": 2,
+          "kind": "callback_completed",
+          "cursor": 1700000074,
+          "clock": 1700000090
+        }
+      ],
+      "snapshots": [
+        {
+          "poll": 1,
+          "clock": 1700000075,
+          "cursor": 1700000074,
+          "new_ids": [
+            5,
+            4,
+            3
+          ],
+          "cumulative_ids": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "poll": 2,
+          "clock": 1700000090,
+          "cursor": 1700000074,
+          "new_ids": [],
+          "cumulative_ids": [
+            5,
+            4,
+            3
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": 5,
+          "className": "chat-msg nex-msg",
+          "innerHTML": "<div class=\"who\">nex</div><div class=\"text\">row-5</div><div class=\"chat-meta\">(unprompted: fixture)</div>"
+        },
+        {
+          "id": 4,
+          "className": "chat-msg nex-msg",
+          "innerHTML": "<div class=\"who\">nex</div><div class=\"text\">row-4</div><div class=\"chat-meta\">(unprompted: fixture)</div>"
+        },
+        {
+          "id": 3,
+          "className": "chat-msg nex-msg",
+          "innerHTML": "<div class=\"who\">nex</div><div class=\"text\">row-3</div><div class=\"chat-meta\">(unprompted: fixture)</div>"
+        }
+      ],
+      "violations": []
+    },
+    {
+      "mode": "before_second",
+      "events": [
+        {
+          "poll": 1,
+          "kind": "response_available",
+          "cursor": 1700000000,
+          "url": "/api/chat/recent?since=1700000000",
+          "status": 200,
+          "recorded_body_sha256": "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23"
+        },
+        {
+          "poll": 1,
+          "kind": "json_requested",
+          "cursor": 1700000000
+        },
+        {
+          "poll": 1,
+          "kind": "body_consumed",
+          "cursor": 1700000000,
+          "ids": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 5,
+          "attempt": 1
+        },
+        {
+          "poll": 1,
+          "kind": "inserted",
+          "cursor": 1700000074,
+          "id": 5
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_attempt",
+          "cursor": 1700000074,
+          "id": 5,
+          "value": 1
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_completed",
+          "cursor": 1700000074,
+          "id": 5,
+          "value": 1
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 4,
+          "attempt": 2
+        },
+        {
+          "poll": 1,
+          "kind": "injected_throw",
+          "cursor": 1700000074,
+          "site": "appendChild",
+          "id": 4
+        },
+        {
+          "poll": 1,
+          "kind": "callback_completed",
+          "cursor": 1700000074,
+          "clock": 1700000075
+        },
+        {
+          "poll": 2,
+          "kind": "response_available",
+          "cursor": 1700000074,
+          "url": "/api/chat/recent?since=1700000074",
+          "status": 200,
+          "recorded_body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3"
+        },
+        {
+          "poll": 2,
+          "kind": "json_requested",
+          "cursor": 1700000074
+        },
+        {
+          "poll": 2,
+          "kind": "body_consumed",
+          "cursor": 1700000074,
+          "ids": []
+        },
+        {
+          "poll": 2,
+          "kind": "callback_completed",
+          "cursor": 1700000074,
+          "clock": 1700000090
+        }
+      ],
+      "snapshots": [
+        {
+          "poll": 1,
+          "clock": 1700000075,
+          "cursor": 1700000074,
+          "new_ids": [
+            5
+          ],
+          "cumulative_ids": [
+            5
+          ]
+        },
+        {
+          "poll": 2,
+          "clock": 1700000090,
+          "cursor": 1700000074,
+          "new_ids": [],
+          "cumulative_ids": [
+            5
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": 5,
+          "className": "chat-msg nex-msg",
+          "innerHTML": "<div class=\"who\">nex</div><div class=\"text\">row-5</div><div class=\"chat-meta\">(unprompted: fixture)</div>"
+        }
+      ],
+      "violations": []
+    },
+    {
+      "mode": "after_second",
+      "events": [
+        {
+          "poll": 1,
+          "kind": "response_available",
+          "cursor": 1700000000,
+          "url": "/api/chat/recent?since=1700000000",
+          "status": 200,
+          "recorded_body_sha256": "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23"
+        },
+        {
+          "poll": 1,
+          "kind": "json_requested",
+          "cursor": 1700000000
+        },
+        {
+          "poll": 1,
+          "kind": "body_consumed",
+          "cursor": 1700000000,
+          "ids": [
+            5,
+            4,
+            3
+          ]
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 5,
+          "attempt": 1
+        },
+        {
+          "poll": 1,
+          "kind": "inserted",
+          "cursor": 1700000074,
+          "id": 5
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_attempt",
+          "cursor": 1700000074,
+          "id": 5,
+          "value": 1
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_completed",
+          "cursor": 1700000074,
+          "id": 5,
+          "value": 1
+        },
+        {
+          "poll": 1,
+          "kind": "append_attempt",
+          "cursor": 1700000074,
+          "id": 4,
+          "attempt": 2
+        },
+        {
+          "poll": 1,
+          "kind": "inserted",
+          "cursor": 1700000074,
+          "id": 4
+        },
+        {
+          "poll": 1,
+          "kind": "scroll_attempt",
+          "cursor": 1700000074,
+          "id": 4,
+          "value": 2
+        },
+        {
+          "poll": 1,
+          "kind": "injected_throw",
+          "cursor": 1700000074,
+          "site": "scrollTop",
+          "id": 4
+        },
+        {
+          "poll": 1,
+          "kind": "callback_completed",
+          "cursor": 1700000074,
+          "clock": 1700000075
+        },
+        {
+          "poll": 2,
+          "kind": "response_available",
+          "cursor": 1700000074,
+          "url": "/api/chat/recent?since=1700000074",
+          "status": 200,
+          "recorded_body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3"
+        },
+        {
+          "poll": 2,
+          "kind": "json_requested",
+          "cursor": 1700000074
+        },
+        {
+          "poll": 2,
+          "kind": "body_consumed",
+          "cursor": 1700000074,
+          "ids": []
+        },
+        {
+          "poll": 2,
+          "kind": "callback_completed",
+          "cursor": 1700000074,
+          "clock": 1700000090
+        }
+      ],
+      "snapshots": [
+        {
+          "poll": 1,
+          "clock": 1700000075,
+          "cursor": 1700000074,
+          "new_ids": [
+            5,
+            4
+          ],
+          "cumulative_ids": [
+            5,
+            4
+          ]
+        },
+        {
+          "poll": 2,
+          "clock": 1700000090,
+          "cursor": 1700000074,
+          "new_ids": [],
+          "cumulative_ids": [
+            5,
+            4
+          ]
+        }
+      ],
+      "elements": [
+        {
+          "id": 5,
+          "className": "chat-msg nex-msg",
+          "innerHTML": "<div class=\"who\">nex</div><div class=\"text\">row-5</div><div class=\"chat-meta\">(unprompted: fixture)</div>"
+        },
+        {
+          "id": 4,
+          "className": "chat-msg nex-msg",
+          "innerHTML": "<div class=\"who\">nex</div><div class=\"text\">row-4</div><div class=\"chat-meta\">(unprompted: fixture)</div>"
+        }
+      ],
+      "violations": []
+    }
+  ]
+}

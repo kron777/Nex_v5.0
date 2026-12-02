@@ -1,0 +1,8 @@
+30 nodes | 0 unverified | 12 dark | 2 blocked
+  warn  source drift: Git history is shallow or unavailable; last_verified date checks skipped
+  warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md
+  warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt
+  warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE
+  warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE
+  unblock  p13_finitude: 2026-11-21 (past due — see warn above)
+  unblock  p13_finitude: 2026-11-21 (past due — see warn above)

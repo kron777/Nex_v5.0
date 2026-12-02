@@ -1,0 +1,98 @@
+{
+  "all_compared_sources_identical": true,
+  "execution_claim": null,
+  "kind": "static_source_revision_comparison",
+  "scope": "Exact #505 runtime against the prior extracted G59 study source pin only. Does not run or reproduce extracted cases.",
+  "sources": [
+    {
+      "path": "theory_x/stage7_sustained/problem_memory.py",
+      "revisions": [
+        {
+          "bytes": 15268,
+          "git_blob": "720ff939062ffbe52ff36da926f7aff71eb701ec",
+          "revision": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+          "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3"
+        },
+        {
+          "bytes": 15268,
+          "git_blob": "720ff939062ffbe52ff36da926f7aff71eb701ec",
+          "revision": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+          "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3"
+        }
+      ],
+      "source_matches": true
+    },
+    {
+      "path": "theory_x/stage7_sustained/problem_classify.py",
+      "revisions": [
+        {
+          "bytes": 2475,
+          "git_blob": "0f0bd6c331539ce331d4404c4606ca53c5fa799c",
+          "revision": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+          "sha256": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45"
+        },
+        {
+          "bytes": 2475,
+          "git_blob": "0f0bd6c331539ce331d4404c4606ca53c5fa799c",
+          "revision": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+          "sha256": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45"
+        }
+      ],
+      "source_matches": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "revisions": [
+        {
+          "bytes": 267416,
+          "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+          "revision": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+          "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+        },
+        {
+          "bytes": 267416,
+          "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+          "revision": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+          "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+        }
+      ],
+      "source_matches": true
+    },
+    {
+      "path": "theory_x/stage6_fountain/crystallizer.py",
+      "revisions": [
+        {
+          "bytes": 52155,
+          "git_blob": "c0a5cf1388825e7fc9438cf1188aedd8e2ed8959",
+          "revision": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+          "sha256": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a"
+        },
+        {
+          "bytes": 52155,
+          "git_blob": "c0a5cf1388825e7fc9438cf1188aedd8e2ed8959",
+          "revision": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+          "sha256": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a"
+        }
+      ],
+      "source_matches": true
+    },
+    {
+      "path": "theory_x/world_bridge/selector.py",
+      "revisions": [
+        {
+          "bytes": 17998,
+          "git_blob": "4b25a29495e53d4b1df20867f4b958b6c7139c27",
+          "revision": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+          "sha256": "1273710b2d007115eaaa3f3bb80890083965ef67a11faa2bd7c932d81b3b45e0"
+        },
+        {
+          "bytes": 17998,
+          "git_blob": "4b25a29495e53d4b1df20867f4b958b6c7139c27",
+          "revision": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+          "sha256": "1273710b2d007115eaaa3f3bb80890083965ef67a11faa2bd7c932d81b3b45e0"
+        }
+      ],
+      "source_matches": true
+    }
+  ]
+}

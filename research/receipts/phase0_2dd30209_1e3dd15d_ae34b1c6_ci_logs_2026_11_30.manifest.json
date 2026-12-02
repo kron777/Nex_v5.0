@@ -1,0 +1,117 @@
+{
+  "schema": "nex.lossless-research-evidence-archive.v1",
+  "archive": "phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+  "archive_bytes": 61376,
+  "archive_sha256": "693fe8de4952977a356965f7eeffe30dbfc380df1109e46dab07c9f90e856c68",
+  "member_count": 12,
+  "original_content_bytes": 1049112,
+  "all_members_independently_read_back_equal_to_original_bytes": true,
+  "archive_header_policy": "Regular files only, mode0644/owner0/mtime0. File contents remain byte-identical, including genuine clock values and all raw comparison fields.",
+  "members": [
+    {
+      "member": "1e3dd15d/github-metadata.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g83-publication-ci-independent/github-metadata.json",
+      "bytes": 16200,
+      "sha256": "8b3f5cbe613821fa93d5de0cbf6923a2847cdac1d8597ef1fd30f4b85e99910a",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055784243514919
+    },
+    {
+      "member": "1e3dd15d/independent-artifact-manifest.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g83-publication-ci-independent/independent-artifact-manifest.json",
+      "bytes": 894,
+      "sha256": "e62384b872659a93a15631de16db6f5c0095eb45e990ba681b38a87ad967f50b",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055954417792953
+    },
+    {
+      "member": "1e3dd15d/job_141985889389.log",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g83-publication-ci-independent/job_141985889389.log",
+      "bytes": 165624,
+      "sha256": "b838d72675d9e2453d021a6265691367160305c71833520f46c5e2a755ed0a87",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055815593221134,
+      "equivalent_original_paths": [
+        "/workspace/scratch/2c1bbb32384d/g83-publication-ci/job-141985889389.log"
+      ]
+    },
+    {
+      "member": "1e3dd15d/log-response.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g83-publication-ci-independent/log-response.json",
+      "bytes": 167360,
+      "sha256": "c536f59f4fc30a470aaceae4fe570177f5db84256b256d706275bf5d77c3d2af",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055785439546409
+    },
+    {
+      "member": "2dd30209/job_141981513029.log",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/job_141981513029.log",
+      "bytes": 166120,
+      "sha256": "64e29c6ce07cf67207ab91825e2be7c51fa10cc57349e97af06c5da6891a638d",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055107446972014,
+      "equivalent_original_paths": [
+        "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/job-141981513029.log"
+      ]
+    },
+    {
+      "member": "2dd30209/job_141981513029.log-response.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/job_141981513029.log-response.json",
+      "bytes": 168078,
+      "sha256": "6915da3fdfa5b50580c5d70480e47f64fd4ee0803018747f3649d9a17f4cefcc",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055034568805077
+    },
+    {
+      "member": "2dd30209/job_141981513029.remote.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/job_141981513029.remote.json",
+      "bytes": 1159,
+      "sha256": "757eeb42044de34ee301279583b92ff3003aec488f42a6bbb669f54e48f049f4",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055033344772152
+    },
+    {
+      "member": "2dd30209/run_46456683166.remote.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/run_46456683166.remote.json",
+      "bytes": 13873,
+      "sha256": "71dd0cd512459fedeab1e17540cc7b3f4c4126d34ab3be6822089b0232ad1bb7",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055032432747623
+    },
+    {
+      "member": "ae34b1c6/github-metadata.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g76-publication-ci-independent/github-metadata.json",
+      "bytes": 16185,
+      "sha256": "5a55d8de4158e697059e95a5239e7fc316c3d5afd28722541f34d8424a915c17",
+      "original_mode": 420,
+      "original_mtime_ns": 1796056621887311567
+    },
+    {
+      "member": "ae34b1c6/independent-artifact-manifest.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g76-publication-ci-independent/independent-artifact-manifest.json",
+      "bytes": 858,
+      "sha256": "89bea734f2e2478096d275b0085a45ddf671b029b4ad11ebfd7a60b892529d7e",
+      "original_mode": 420,
+      "original_mtime_ns": 1796056678212484733
+    },
+    {
+      "member": "ae34b1c6/job_141993408826.log",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g76-publication-ci-independent/job_141993408826.log",
+      "bytes": 165513,
+      "sha256": "88be7583cf3a220f68a3aaea8bb1fd5e2aa1970c6b328da136274ef8c2ae7e50",
+      "original_mode": 420,
+      "original_mtime_ns": 1796056634241131139,
+      "equivalent_original_paths": [
+        "/workspace/scratch/2c1bbb32384d/g76-publication-ci/job-141993408826.log"
+      ]
+    },
+    {
+      "member": "ae34b1c6/log-response.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/g76-publication-ci-independent/log-response.json",
+      "bytes": 167248,
+      "sha256": "e8d5a875ecc698a6aec525b1b3a4aec177dce56708bfd5cb785103849a5c5c1a",
+      "original_mode": 420,
+      "original_mtime_ns": 1796056623283339807
+    }
+  ]
+}

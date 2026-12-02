@@ -1,0 +1,134 @@
+{
+  "status": "source_and_archive_review_complete_before_independent_execution",
+  "reviewer": "/root/two_status_review",
+  "recorded_utc": "2026-11-30T16:04:30.128387+00:00",
+  "archive": {
+    "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/reanimation_pending_source_consumer_2026_11_30.tar.gz",
+    "sha256": "926068f47cc7bef6432cb630b1a5b672a0313921fa1c0fc9c89f7914403b8bfc",
+    "git_blob": "8ad2bbb30db13f58a4367ed1d0bb0d61fe58efc0",
+    "bytes": 4953
+  },
+  "published_report": {
+    "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md",
+    "sha256": "df59d2848382bfa72e398b9ff3089be17686a3aabc8a893bc7659950da3a28d1",
+    "bytes": 4988
+  },
+  "safe_extraction": {
+    "destination": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/unpacked",
+    "new_exclusive_directory": true,
+    "manual_regular_file_and_directory_extraction_only": true,
+    "absolute_or_parent_paths_rejected": true,
+    "links_and_special_files_rejected": true,
+    "members": [
+      {
+        "path": "probe.py",
+        "kind": "file",
+        "bytes": 4849,
+        "sha256": "eeafdbe289d0e217957b18c3018f0d108935c0810a758df9ba1e3ac3bbe8cb5e"
+      },
+      {
+        "path": "source",
+        "kind": "directory"
+      },
+      {
+        "path": "source/generator_excerpt.txt",
+        "kind": "file",
+        "bytes": 662,
+        "sha256": "880b236c8beeab61c293c731e0a6e0c5680a01135de613110e7b8d050b99e6ac"
+      },
+      {
+        "path": "source/reanimate.py",
+        "kind": "file",
+        "bytes": 1274,
+        "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67"
+      },
+      {
+        "path": "first.json",
+        "kind": "file",
+        "bytes": 39751,
+        "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd"
+      },
+      {
+        "path": "second.json",
+        "kind": "file",
+        "bytes": 39751,
+        "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd"
+      }
+    ]
+  },
+  "reported_source_pins_verified_at_both_revisions": {
+    "theory_x/diversity/reanimate.py": {
+      "git_blob": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+      "bytes": 1274,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18"
+      }
+    },
+    "theory_x/diversity/consolidation.py": {
+      "git_blob": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e",
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436",
+      "bytes": 6043,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e"
+      }
+    },
+    "tests/test_diversity.py": {
+      "git_blob": "276312eec7163fcadbe40901fff1f1448994378d",
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a",
+      "bytes": 21275,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "276312eec7163fcadbe40901fff1f1448994378d",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "276312eec7163fcadbe40901fff1f1448994378d"
+      }
+    },
+    "theory_x/diversity/dormancy.py": {
+      "git_blob": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3",
+      "bytes": 3074,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0"
+      }
+    },
+    "theory_x/stage6_fountain/generator.py": {
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "bytes": 267416,
+      "verified_revision_blobs": {
+        "997d8dac1a2272ba2a8219f2a966a1bda84abba8": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+        "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53": "26061914b1dd80858c3568217cd1ef0c49ce2c51"
+      }
+    }
+  },
+  "full_probe_and_archived_source_reviewed": true,
+  "complete_reanimate_module_matches_pinned_blob": true,
+  "consumer_excerpt_exact_occurrences_in_complete_generator": 1,
+  "consumer_excerpt_sha256": "880b236c8beeab61c293c731e0a6e0c5680a01135de613110e7b8d050b99e6ac",
+  "original_two_complete_receipts_identical": true,
+  "original_receipt_sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd",
+  "original_receipt_bytes": 39751,
+  "original_sqlite_version": "3.46.1",
+  "model_execution_boundary": [
+    "The complete unchanged reanimate module is loaded from the archive; only that module time binding is virtual, at 100.0 and 101.0.",
+    "The original 662-byte Fountain consumer excerpt is dedented and executed with synthetic total-fires, cadence 20, reader and empty result list. Full retrieval, cadence selection, scheduling, prompt construction and provider/model use do not execute.",
+    "Each case constructs two synthetic tables and two belief rows in its own in-memory SQLite database. SQL executes through synthetic adapters, with write commits; this is not canonical NEX Reader/Writer/schema execution.",
+    "Exactly one run of the unchanged five cases is authorized for this independent replay; no new cases or actual Fountain upgrade.",
+    "The probe reads local archive files and writes JSON only to stdout. It contains no network or subprocess calls; bytecode will be disabled and the extraction directory must remain unchanged."
+  ],
+  "published_report_correction": {
+    "reported_name": "DormancyScanner.top_dormant",
+    "actual_name": "DormancyScanner.pick_dormant",
+    "source_file": "theory_x/diversity/dormancy.py",
+    "source_git_blob": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+    "relevant_lines": [
+      72,
+      81
+    ],
+    "impact": "Documentation naming correction only. The method is not executed by the five-case model; the reported unmarked-row predicate is present in pick_dormant. Original report remains unchanged."
+  },
+  "unchanged_originals_required_after_replay": true,
+  "no_repository_or_remote_changes": true
+}

@@ -1,0 +1,606 @@
+{
+  "archive": "nex_g55_canonical_stores_2026_11_30.tar.xz",
+  "archive_bytes": 32772,
+  "archive_sha256": "42c4229c053efb9e1843dc62c5e74b9e24717abc319539dea39176208c6ede37",
+  "member_count": 66,
+  "uncompressed_member_bytes": 6733824,
+  "members": [
+    {
+      "member": "g55-author/evidence/data/beliefs.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "689e3c5b3e25aa8f48eda3456d088e87cb8d205bf91709f1674cd6a719757279",
+      "original_mtime_ns": 1796066138787558892,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence/data/conversations.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782",
+      "original_mtime_ns": 1796066138291547130,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence/data/dynamic.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "833d6d07db028b3d925105488dbdf8879b7b3a79971b535120ac2da47a18efd1",
+      "original_mtime_ns": 1796066138791558986,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence/data/intel.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mtime_ns": 1796066138287547036,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence/data/probes.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mtime_ns": 1796066138295547224,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence/data/sense.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mtime_ns": 1796066138279546846,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/beliefs.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "8feff208e7f4eca234ac6563a001a0c0680bb4d8cdf45bcf801063e8285c4f83",
+      "original_mtime_ns": 1796066271314608157,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/beliefs.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493649444757,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/beliefs.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066271434611004,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/conversations.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782",
+      "original_mtime_ns": 1796066269842573235,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/conversations.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493672818763,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/conversations.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066271483732468,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/dynamic.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "833d6d07db028b3d925105488dbdf8879b7b3a79971b535120ac2da47a18efd1",
+      "original_mtime_ns": 1796066271318608252,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/dynamic.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493661991186,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/dynamic.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066271464988461,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/intel.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mtime_ns": 1796066269838573140,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/intel.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493662827712,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/intel.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066271482127464,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/probes.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mtime_ns": 1796066269842573235,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/probes.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493673686757,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/probes.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066271498677502,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/sense.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mtime_ns": 1796066269830572950,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/sense.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493650311058,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-author/evidence_v3/data/sense.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-author/evidence_v3/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066271463538230,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/beliefs.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "2f84df5ed8355d3c5065bda1a83c38afb8b3b5d36b55b21591bcd683fa4c2f88",
+      "original_mtime_ns": 1796066306467461780,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/beliefs.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493777014893,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/beliefs.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066306575464499,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/conversations.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782",
+      "original_mtime_ns": 1796066304971424108,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/conversations.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493800506265,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/conversations.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066306627060698,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/dynamic.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "833d6d07db028b3d925105488dbdf8879b7b3a79971b535120ac2da47a18efd1",
+      "original_mtime_ns": 1796066306471461880,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/dynamic.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493789618668,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/dynamic.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066306607842841,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/intel.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mtime_ns": 1796066304967424008,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/intel.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493790491870,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/intel.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066306625439438,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/probes.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mtime_ns": 1796066304971424108,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/probes.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493801366097,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/probes.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066306643033411,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/sense.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mtime_ns": 1796066304959423806,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/sense.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493777882696,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run-v3/data/sense.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run-v3/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066306606450094,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run/data/beliefs.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "710d91c2c5a976338292e265dc0f2327412ddbcf04e8e33211688a825555f1d1",
+      "original_mtime_ns": 1796066173740378258,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run/data/conversations.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782",
+      "original_mtime_ns": 1796066173160364655,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run/data/dynamic.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "833d6d07db028b3d925105488dbdf8879b7b3a79971b535120ac2da47a18efd1",
+      "original_mtime_ns": 1796066173744378352,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run/data/intel.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mtime_ns": 1796066173156364561,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run/data/probes.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mtime_ns": 1796066173164364748,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-root/run/data/sense.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-root/run/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mtime_ns": 1796066173148364373,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/beliefs.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "7242f1ab090fbb28ce5e2c711e1eacd7c4f33b036f79774cc86a386d94ff1fa0",
+      "original_mtime_ns": 1796066290063055018,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/beliefs.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493897802229,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/beliefs.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066290211058522,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/conversations.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782",
+      "original_mtime_ns": 1796066288555019310,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/conversations.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493921677268,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/conversations.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066290263120441,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/dynamic.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "833d6d07db028b3d925105488dbdf8879b7b3a79971b535120ac2da47a18efd1",
+      "original_mtime_ns": 1796066290067055113,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/dynamic.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493910419104,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/dynamic.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066290244087430,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/intel.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mtime_ns": 1796066288551019215,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/intel.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493911408761,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/intel.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066290261085321,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/probes.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mtime_ns": 1796066288559019404,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/probes.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493922523259,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/probes.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066290281247279,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/sense.db",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mtime_ns": 1796066288547019120,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/sense.db-shm",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mtime_ns": 1796066493898661900,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    },
+    {
+      "member": "g55-scope-review/independent-case/data/sense.db-wal",
+      "original_path": "/workspace/scratch/25c5ad78cfdc/g55-scope-review/independent-case/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mtime_ns": 1796066290243059280,
+      "original_mode": 420,
+      "group": "canonical-stores"
+    }
+  ],
+  "raw_bytes_unchanged": true,
+  "original_timestamps_preserved_in_file_contents": true,
+  "tar_member_mtime_from_original_ns": true
+}

@@ -1,0 +1,157 @@
+{
+  "runtime_root": "/workspace/scratch/2c1bbb32384d/nex-interoception-age505",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_clean": true,
+  "runtime_sources": [
+    {
+      "path": "run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+      "git_blob": "8ebe33c251e874b16107428eb4e92cf6301a4621"
+    },
+    {
+      "path": "theory_x/stage2_dynamic/__init__.py",
+      "bytes": 30964,
+      "sha256": "b6209f7bd69e68079e49fa3ac01c6bbcc6cb5eae7429ec06d077edeb495d8909",
+      "git_blob": "b1740d7957953ca06b54133f67af821bdc76200e"
+    },
+    {
+      "path": "theory_x/stage2_dynamic/bonsai.py",
+      "bytes": 14271,
+      "sha256": "9c84e3be7c0431a5ad7e8e7b4c8dd6894b6ed307600975aefd9a05898f5d0eb4",
+      "git_blob": "d0389d6036deecf27dcf636771ef817c685b1e7c"
+    },
+    {
+      "path": "theory_x/stage2_dynamic/membrane.py",
+      "bytes": 2792,
+      "sha256": "f28f7d21015012cbc3abdfd524cc06c021121ade91106060e3ccb64334fdce51",
+      "git_blob": "650f3a62f41726424a77220d696ed9a24d3173e7"
+    },
+    {
+      "path": "theory_x/stage2_dynamic/pipeline.py",
+      "bytes": 5649,
+      "sha256": "b1fc232cf582e25553f0a5609236f9dd6038cce5ac82b1291f6062d579119095",
+      "git_blob": "fbac28e96ffc34dbf59c60242d3ac635835e6e06"
+    },
+    {
+      "path": "theory_x/stage4_membrane/self_model.py",
+      "bytes": 10813,
+      "sha256": "73633c194b4c072cf2cf2a769c377996936cb3eada43a1ae69d67704064d283e",
+      "git_blob": "c3646242ee244d7434228fcabf0550ebd0d37947"
+    },
+    {
+      "path": "theory_x/stage4_membrane/router.py",
+      "bytes": 5202,
+      "sha256": "be8352b874c057dd557aa1e7478216ee68c6760c7e03968edcc264cbba8421e4",
+      "git_blob": "40bd473b63b2722cb42a4eb99035af4e917c056c"
+    },
+    {
+      "path": "theory_x/stage4_membrane/__init__.py",
+      "bytes": 4639,
+      "sha256": "cb78ad779502f2efd65ca693477127d1ecf85ac45d6f6b016900b32b547c4f77",
+      "git_blob": "cbef80a1e28385596f323754f529a62db55f3c26"
+    },
+    {
+      "path": "gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "git_blob": "ecaa6982544e883a50dbf85c5de1e10f74180c67"
+    },
+    {
+      "path": "gui/static/app.js",
+      "bytes": 87706,
+      "sha256": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+      "git_blob": "d31f136b582b4166c77a66456aedf9b132f7096f"
+    },
+    {
+      "path": "tests/test_meta_awareness_wire_characterization.py",
+      "bytes": 3077,
+      "sha256": "22fe1716ec7333fb5bc72aa909f65481df301fdb1ef2ab91d8104a01c16d39f1",
+      "git_blob": "02a88a71f55437d1fdca911b799afcdcce3cb100"
+    },
+    {
+      "path": "tests/test_self_model.py",
+      "bytes": 10233,
+      "sha256": "76cd2ec4a39f4381514599961c8b4477781019194253b4251ee3bc4bf26efb2d",
+      "git_blob": "70817f1ba5aa371ee7f008967b45c16f27d6380d"
+    },
+    {
+      "path": "tests/test_membrane.py",
+      "bytes": 18007,
+      "sha256": "a819581ca5875781a0e46bcdcb13590dfaf58963d54cc54e21cdf4aeae2af5ce",
+      "git_blob": "2137d27538ad6e510dca6f94abbd9e5a677c910e"
+    },
+    {
+      "path": "tests/test_dynamic.py",
+      "bytes": 28074,
+      "sha256": "5ec5272621d3f31eef7db52910dc4085aef06fcae4e7eae5651f4808a74bec01",
+      "git_blob": "08aac7c56414519ee83b3548d1acb517f4b6ca03"
+    },
+    {
+      "path": "tests/test_dynamic_concurrency_characterization.py",
+      "bytes": 7952,
+      "sha256": "8a94fc3493270810399a8c62c69ce040c4dfb3600317da4f0d1c3588ed6a8140",
+      "git_blob": "f25728a327ffeec737165ebd66a252f9269fff58"
+    },
+    {
+      "path": "theory_x/SELF_MODEL_DESIGN.md",
+      "bytes": 17115,
+      "sha256": "ab3b311097652228844a8845721c1d426c24c21177a2f6be53a4091984413c7c",
+      "git_blob": "53caac52ba74b59ff1a00f8e6f8fcb2a44481d58"
+    },
+    {
+      "path": "theory_x/SELF_MODEL_B1_DESIGN.md",
+      "bytes": 10524,
+      "sha256": "a4ffdd062f110e7e91d0fc1229327f3f43f46c89b730f018a4bb305f912051db",
+      "git_blob": "e26a09385186f80a8ed9a6092558d8317bda7222"
+    }
+  ],
+  "docs_root": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs",
+  "docs_head": "f90e8f47abe340768998ee6dd563d0133c8410ba",
+  "docs_sources": [
+    {
+      "path": "INDEX.md",
+      "bytes": 600379,
+      "sha256": "14460690ac77fee05da84b49b1ff9b0e1ea06510b8991d0e6ccc1e33a711426b",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "bytes": 194921,
+      "sha256": "ff1ee0999df09f3bfcacf2657948b00e12c2920f178c7096a391b0caa1859d16",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "bytes": 600379,
+      "sha256": "14460690ac77fee05da84b49b1ff9b0e1ea06510b8991d0e6ccc1e33a711426b",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "bytes": 116825,
+      "sha256": "95267ed04dc6fc317ed29c6e2758b25c558b11c43a26c47eae7b27e8a46d27f6",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    },
+    {
+      "path": "research/NEX_STAGE2_CROSS_STAGE_CONSUMER_TRACE_2026-11-29.md",
+      "bytes": 5894,
+      "sha256": "e06b5ec894214542c0ed5c16b2da21d2ad2dad9b647dc1e983afe5125d36f903",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    },
+    {
+      "path": "research/NEX_STAGE2_CONCURRENCY_REMEDIATION_STUDY_2026-11-29.md",
+      "bytes": 9377,
+      "sha256": "13f4fa71c858712fed9db97ffe3aa1f7dcebedf56b0bff0501adfebf3258c750",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    },
+    {
+      "path": "research/NEX_BONSAI_FOUNTAIN_WORKSPACE_TRACE_2026-11-28.md",
+      "bytes": 6562,
+      "sha256": "a4db084ae95fbb55b5d55c0ddba6a605c3e49847e2ce4269f1340e6920f632d1",
+      "source": "committed blob; parent may be preparing newer working-tree docs"
+    }
+  ],
+  "prepared_utc": "2026-11-30 13:32:16 UTC",
+  "execution_scope": "Read-only source/pin collection; no new runtime fixture executed"
+}

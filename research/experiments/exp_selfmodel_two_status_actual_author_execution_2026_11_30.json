@@ -1,0 +1,66 @@
+{
+  "recorded_utc": "2026-11-30T14:31:20.079634+00:00",
+  "execution_role": "author",
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/exp_selfmodel_two_status_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-two-status505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/author-run",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/author.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "exit_code": 0,
+  "reported_process_wall_seconds": 0.642651717,
+  "first_actual_execution_passed": true,
+  "failed_authoring_executions": 0,
+  "script_sha256": "9f3619fe2d8817b54d1339ba539ef649fde12e7723d9924b4449c21aadc64fdb",
+  "output_sha256": "c92d843adb2a9456bc84f0fa7ceba01e5cd7b069394aba41fd0e7d6922681d24",
+  "output_bytes": 423511,
+  "semantic_sha256": "8355a4aab7313c5e251007c022a531342a7904d6aa5c412bfc3d0f277b99ed57",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "python_version": "3.12.14",
+  "case_count": 3,
+  "counts": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "source_profile_totals": {
+    "init_all": 1,
+    "Writer.__init__": 12,
+    "Writer.close": 12,
+    "Writer.write": 368,
+    "Writer.write_many": 2,
+    "Writer.submit": 370,
+    "Writer._run": 12,
+    "BonsaiTree.init_tree": 1,
+    "BonsaiTree.snapshot": 7,
+    "BonsaiTree.attend": 1,
+    "DynamicState.status": 6,
+    "SelfModel.snapshot": 3,
+    "SelfModel.tick": 0,
+    "SelfModel.state": 0,
+    "format_self_state": 3,
+    "build_dynamic": 0,
+    "build_membrane": 0,
+    "run_pipeline": 0,
+    "step_F": 0,
+    "errors.record": 0,
+    "errors._to_disk": 0,
+    "errors._disk_sink": 0
+  },
+  "independent_source_review": "No execution blocker reported; exact candidate frozen before independent/root runs. Their results are separately recorded."
+}

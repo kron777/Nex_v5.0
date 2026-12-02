@@ -1,0 +1,24 @@
+{
+  "sealed_at_utc": "2026-11-30T19:54:00.243042+00:00",
+  "status": "SEALED",
+  "archive": {
+    "path": "/workspace/scratch/25c5ad78cfdc/g73-package/nex-dormancy-reference-canonical-actual-20261130.tar.xz",
+    "bytes": 976220,
+    "sha256": "3fba7d7df157d1f16832188911fa4da327de277c2db4c017c77a29c629623823"
+  },
+  "payload_manifest": {
+    "bytes": 35355,
+    "sha256": "9038af275a3581bc8584a10145386634fcd50b1eefa32cc2fefd724b548ec40c"
+  },
+  "full_member_readback": {
+    "bytes": 46732,
+    "sha256": "daa5fe93107e47a5347161cc6b0dc70001ea7b07d37b8776b26a8eeb1640c2a2"
+  },
+  "source_union_files": 51,
+  "named_pins": 38,
+  "actual_imports": 35,
+  "members": 217,
+  "excluded_duplicate_audit_copy_files": 54,
+  "source_and_execution_inputs_unchanged": true,
+  "root_publication_and_CI_are_separate": true
+}

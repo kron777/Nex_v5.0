@@ -1,0 +1,75 @@
+{
+  "script_sha256": "9f3619fe2d8817b54d1339ba539ef649fde12e7723d9924b4449c21aadc64fdb",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_entries": 1101,
+  "cases": [
+    {
+      "case": "runtime_contained",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/exp_selfmodel_two_status_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/runtime_contained-must-not-create",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505/must-not-write.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/missing-helper-must-not-be-read.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_inside_runtime\"}\n",
+      "stderr": "",
+      "workdir_absent": true,
+      "missing_helper_not_accessed": true,
+      "sentinel_and_symlink_preserved": true,
+      "complete_runtime_inventory_unchanged": true
+    },
+    {
+      "case": "existing_sentinel",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/exp_selfmodel_two_status_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/existing_sentinel-must-not-create",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/existing.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/missing-helper-must-not-be-read.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "workdir_absent": true,
+      "missing_helper_not_accessed": true,
+      "sentinel_and_symlink_preserved": true,
+      "complete_runtime_inventory_unchanged": true
+    },
+    {
+      "case": "dangling_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/exp_selfmodel_two_status_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/dangling_symlink-must-not-create",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/dangling.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/guards/missing-helper-must-not-be-read.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "workdir_absent": true,
+      "missing_helper_not_accessed": true,
+      "sentinel_and_symlink_preserved": true,
+      "complete_runtime_inventory_unchanged": true
+    }
+  ],
+  "all_passed": true,
+  "scope": "Actual process preflight controls; no new SelfModel observation. Missing helper proves rejection precedes helper read/setup."
+}

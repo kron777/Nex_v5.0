@@ -1,0 +1,142 @@
+{
+  "status": "source_scope_and_duplication_review_completed",
+  "author_reviewer": "/root/formatter_followthrough",
+  "independent_protocol_review": "Not yet requested/completed; root to review before assignment.",
+  "executed": "No new fixture or tests executed.",
+  "candidate": "G-51 empty-retrieval repeated oldest selection plus separate touch control",
+  "decision_value": "Actual canonical two-row producer-to-selection causality, not a fairness policy or remediation.",
+  "existing_counterfactual_test_inventory": [
+    {
+      "test": "test_state_returns_expected_keys_before_tick",
+      "problem_seed_calls": 0
+    },
+    {
+      "test": "test_tick_returns_state_dict",
+      "problem_seed_calls": 0
+    },
+    {
+      "test": "test_tick_with_no_open_problems_is_noop",
+      "problem_seed_calls": 0
+    },
+    {
+      "test": "test_closed_problem_not_processed",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_open_problem_is_processed",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_thought_packet_problem_id_in_metadata",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_thought_packet_source_node_includes_problem_id",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_gate_exception_does_not_abort_tick",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_move_fires_when_threshold_reached",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_move_does_not_fire_below_threshold",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_second_promotion_attempt_is_noop",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_tags_copied_to_review_queue",
+      "problem_seed_calls": 1
+    },
+    {
+      "test": "test_review_queue_table_exists",
+      "problem_seed_calls": 0
+    },
+    {
+      "test": "test_beliefs_problem_id_column_exists",
+      "problem_seed_calls": 0
+    },
+    {
+      "test": "test_review_queue_migration_is_idempotent",
+      "problem_seed_calls": 0
+    },
+    {
+      "test": "test_isinstance_sentience_node",
+      "problem_seed_calls": 0
+    }
+  ],
+  "searched_paths": [
+    "tests/",
+    "research/",
+    "INDEX.md",
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+    "PHASE0_HANDOFF.md",
+    "docs/nex manual.txt",
+    "theory_x/*.md"
+  ],
+  "search_terms": [
+    "G-51",
+    "CounterfactualNode",
+    "last_touched_at ASC",
+    "oldest problem",
+    "counterfactual rotation/progress"
+  ],
+  "located_prior_actual_progression_experiment": false,
+  "absence_limit": "Scoped source/test/research/PR searches; shallow local history, not exhaustive proof of no historical/private/concurrent work.",
+  "separate_existing_work": [
+    "Single-problem and packet/Gate unit tests with mocked TimeFetch/refinement/Gate",
+    "Cooperative shutdown tests and merged PR416",
+    "Source-only G-51 PR142, closed unmerged",
+    "ProblemMemory CRUD/matching/decay and FocusLoop duplicate/write-ownership coverage"
+  ],
+  "minimum_proposed_measurements": {
+    "ticks": 3,
+    "open_producers": 2,
+    "real_narrative_rows": 2,
+    "real_touch": 1,
+    "predicted_selected_labels": [
+      "A",
+      "A",
+      "B"
+    ],
+    "predicted_tick_counts": [
+      1,
+      2,
+      3
+    ],
+    "predicted_problems_processed": [
+      0,
+      0,
+      0
+    ],
+    "predictions_not_results": true
+  },
+  "critical_oracles": [
+    "Strict initial touched-time ordering and committed post-touch reversal; reject nondiscriminating timestamps",
+    "Exact successful actual Reader results, nonempty keyword queries and genuinely empty candidate pools",
+    "No processing/read/narrative exceptions swallowed by production catches",
+    "All three selected-row and original TimeFetch call records outside catches",
+    "Two complete real narrative rows and real tag generation",
+    "No refinement/Gate/promotion/belief writes on this branch",
+    "Only the explicit touch changes a problem row",
+    "No removal of measured touched-time changes during full receipt comparison"
+  ],
+  "historical_spec_drift": [
+    "Draft says created_at ordering; source uses last_touched_at",
+    "Draft describes direct tick interval guard; source loop waits, direct tick does not",
+    "Draft describes TimeFetch.run multi-source sweep; node calls fetch_from_beliefs(limit=10)",
+    "Draft describes promotion; current _maybe_promote immediately returns"
+  ],
+  "excluded": [
+    "Fountain execution/host flags",
+    "Background cadence or wall-time starvation",
+    "Nonbuildable and Gate outcomes",
+    "Policy/repair/activation/Phase1/Gate0 advancement"
+  ]
+}

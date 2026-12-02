@@ -1,0 +1,643 @@
+{
+  "status": "content_and_hash_review_passed_for_named_staged_tree",
+  "reviewer": "/root/two_status_review",
+  "recorded_utc": "2026-11-30T15:52:02.022349+00:00",
+  "parent": "ddf46769502f3b2cb8a425cd3ae8caacd7a64802",
+  "tree": "6c580a2a8c076f81e0d3e524b207c9277971966c",
+  "scope": "Read-only publication review. No experiment, source test, repository/documentation edit, stage mutation or remote operation performed. A later addition changes the tree and requires a delta review.",
+  "parent_paths": 1254,
+  "result_paths": 1300,
+  "all_parent_paths_present": true,
+  "prior_research_paths": 282,
+  "all_prior_research_blobs_and_modes_unchanged": true,
+  "new_paths": [
+    "research/NEX_PROBLEM_NARRATIVE_CHAT_ACTUAL_2026-11-30.md",
+    "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.py",
+    "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.results.json",
+    "research/experiments/exp_problem_narrative_chat_actual_author_execution_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_author_manifest_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_corrected_freeze_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_execution_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_integrity_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_source_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_trace_2026_11_30.jsonl",
+    "research/experiments/exp_problem_narrative_chat_actual_oracle_correction_2026_11_30.diff",
+    "research/experiments/exp_problem_narrative_chat_actual_review_to_first_2026_11_30.diff.json",
+    "research/experiments/exp_problem_narrative_chat_actual_reviewed_source_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_root_2026_11_30.results.json",
+    "research/experiments/exp_problem_narrative_chat_actual_root_execution_2026_11_30.json",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/extracted-audit.py",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/extracted-source-and-raw-review.json",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/independent.execution.json",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/independent.results.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/attempt1-trace-oracle-review.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/audit_closed_store.py",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-independent.full-raw-differences.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-independent.identity-mapped-differences.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-root.full-raw-differences.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-root.identity-mapped-differences.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author.canonical-closed-store-audit.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-artifact-manifest.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-correction-followthrough.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-freeze-followthrough.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-full-review.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-instrument-review.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-integrity-and-diagnostics.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-source-review.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-vs-root.full-raw-differences.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-vs-root.identity-mapped-differences.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.canonical-closed-store-audit.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.execution.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.results.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/output-refusals.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/raw_compare.py",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/review_records.py",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/root.canonical-closed-store-audit.json",
+    "research/receipts/phase0_6b4975ff_ci_2026_11_30.json",
+    "research/receipts/phase0_6d47d318_ci_2026_11_30.json",
+    "research/receipts/phase0_ddf46769_ci_2026_11_30.json",
+    "research/receipts/phase0_g51_publication_review_2026_11_30.json"
+  ],
+  "changed_existing_paths": [
+    "INDEX.md",
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+    "PHASE0_HANDOFF.md",
+    "docs/nex manual.txt"
+  ],
+  "deleted_paths": [],
+  "mode_changes": [],
+  "all_existing_non_documentation_entries_unchanged": true,
+  "index_mirror_equal": true,
+  "index_mirror_sha256": "90cc704110b71278de23244e1291d1ee0c3d50bf746a897f440db7fdc5dd0c7e",
+  "report_sha256": "1b31ff8b144c285c7e91db720c72e25a254d06871a2ddea11237f665a10d2877",
+  "all_new_artifact_pins": {
+    "research/NEX_PROBLEM_NARRATIVE_CHAT_ACTUAL_2026-11-30.md": {
+      "git_blob": "562dd2c80913029180bf070668e84e20e050f4eb",
+      "sha256": "1b31ff8b144c285c7e91db720c72e25a254d06871a2ddea11237f665a10d2877",
+      "bytes": 22108,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.py": {
+      "git_blob": "502f7132ca1de7f59cc041ba6642733d7ca4616b",
+      "sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c",
+      "bytes": 58093,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.results.json": {
+      "git_blob": "a40c47bb29ad6fe8b46a2acf936a0813e877444d",
+      "sha256": "73caceb69029f57203feac4ae9831b9c61fac8aa872f8f2cc52f3cc5007aebca",
+      "bytes": 3081657,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_author_execution_2026_11_30.json": {
+      "git_blob": "f200603a8f84a4dae77157cad54c2afa80cffcb0",
+      "sha256": "dfb966438668f1c2e6e4b4c1191a4fd8575f6760e826925a0b1095b9c3bd75da",
+      "bytes": 1231,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_author_manifest_2026_11_30.json": {
+      "git_blob": "4f1981414163a6c906f61683b7326583ac6c79a2",
+      "sha256": "fe09b528159f9a680de357898a5c3ec7084c1b7ae6a78ffdd8a9a0b2b51f836a",
+      "bytes": 26982,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_corrected_freeze_2026_11_30.json": {
+      "git_blob": "31513dd3725e31eb177bd790aa84be6cf7c9be67",
+      "sha256": "a07e3677d2056b79d89bd561bb9b73557464709fd09f3b0fbd0a6f6825fa03e6",
+      "bytes": 1849,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_failed_execution_2026_11_30.json": {
+      "git_blob": "c29f9876c96c5b2084f976e3c55f45f15b9a0de2",
+      "sha256": "a753f643c600878afe8254d4e5764c7ab2ebeebcaa9ae590e2ebb230fc75de37",
+      "bytes": 1668,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_failed_integrity_2026_11_30.json": {
+      "git_blob": "e9c6a60e35bb3bdd9ccd60142514e4825754a101",
+      "sha256": "7604ebdd09e48b569597915b5611b827c0e74ea3876cc25547c066d489276d17",
+      "bytes": 2920,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_failed_source_2026_11_30.json": {
+      "git_blob": "0ef8ea4130059376f68aced2d3e091235e78d104",
+      "sha256": "6a42bc92dd527aaaae5f0b60e79e18c349e43415d3b6abd1a6b0e5c611f7cd67",
+      "bytes": 60385,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_failed_trace_2026_11_30.jsonl": {
+      "git_blob": "72529199765989a10432545c4261e0ee8099dcd3",
+      "sha256": "a3313454d48a68eb9d2c6c606398719bd33708bc7a1570a54bda5f6056c1ed39",
+      "bytes": 11450,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_oracle_correction_2026_11_30.diff": {
+      "git_blob": "04e80460096091ab74d000d116b537c97ba1ca89",
+      "sha256": "2bb70169bab5de25e72ba86055ef8a07a8168a8ff3cf746a51f762a3e83b24db",
+      "bytes": 1167,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_review_to_first_2026_11_30.diff.json": {
+      "git_blob": "c1c8ab874a6dffdf905e9c320ab4a7768d95773b",
+      "sha256": "53a95c9a9b107f3134f52e94da2feecb639ddf0095309731c362855d343b1011",
+      "bytes": 3027,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_reviewed_source_2026_11_30.json": {
+      "git_blob": "72b1de3be87f303ff6ca5d3b21d40ef3a209a8d2",
+      "sha256": "5986d25942da6e90141c0acfc3fa98a3910dd17a540cddfbe234f7da4f0ed4d9",
+      "bytes": 60488,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_root_2026_11_30.results.json": {
+      "git_blob": "6822f05f7fd57d1dbe34b8e8202d3cfb16169d65",
+      "sha256": "18d3e1f145f46dbc69f3f54d1cee8b8b73f5c87d786df6717db9d06d66578b60",
+      "bytes": 3063881,
+      "mode": "100644"
+    },
+    "research/experiments/exp_problem_narrative_chat_actual_root_execution_2026_11_30.json": {
+      "git_blob": "82ffb9c828e5ce22ec100798c6d1101911012e55",
+      "sha256": "9e276cd94259ed9342f3b5432c5fd945b2e81c01d695c3d85ac80524bd6f33cb",
+      "bytes": 1390,
+      "mode": "100644"
+    },
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/extracted-audit.py": {
+      "git_blob": "03fa7806f9fa8648096777ff802fb3afdb53e284",
+      "sha256": "df37ac5ede7f9338921b2b9ad2b85b06dbaf1b8c480456cbe5a5af9733c3308d",
+      "bytes": 10200,
+      "mode": "100644"
+    },
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/extracted-source-and-raw-review.json": {
+      "git_blob": "f8c544f5afd240e50740f62c7a1f11a978666ade",
+      "sha256": "36197ea12ea6c1c570de6f37e0bc6cb2163d9ecc08488c10e47efcbc01d83eae",
+      "bytes": 10008,
+      "mode": "100644"
+    },
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/independent.execution.json": {
+      "git_blob": "f55cd25d35f18c9176db3101c9d7fdc1f2b8ac63",
+      "sha256": "7bac7575e1c3895b0ff877e9b05b5fba2302be48728b72a60ac6d62be9824541",
+      "bytes": 611,
+      "mode": "100644"
+    },
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/independent.results.json": {
+      "git_blob": "1fe610ccb4f29c910f2ca9079719bde9ad23ef97",
+      "sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8",
+      "bytes": 34321,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/attempt1-trace-oracle-review.json": {
+      "git_blob": "f29e194dd3cb48cd7f8763885753c20f4195375f",
+      "sha256": "5001a04cb0b0806ba641db602ad6a51c794bb90f417d0868d512d54f51b9b98b",
+      "bytes": 2134,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/audit_closed_store.py": {
+      "git_blob": "ab0d18ced2cf7f81084a1e28e644c54b5b7804ef",
+      "sha256": "16164e79b983ef9ecbbf31ae94fa6ac45155820f5eac5f7a7c4ce86b51691e53",
+      "bytes": 5089,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-independent.full-raw-differences.json": {
+      "git_blob": "cc5e6cb16e1b4b9f8a9d2c3dbb583892343062b0",
+      "sha256": "83d52ef08a88621274ca4bd7bd82464980fca7157994bd9da18b0e1fa7dea0ea",
+      "bytes": 2162394,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-independent.identity-mapped-differences.json": {
+      "git_blob": "3ea912cd23804afecc76cf4db8a72c050d2381e8",
+      "sha256": "ad0950f798cef0a19b495afe674f22f57c68e57ec35b61a87532e0e8043ace00",
+      "bytes": 674634,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-root.full-raw-differences.json": {
+      "git_blob": "b254840cb380772e12c4695dc34229950f84a23b",
+      "sha256": "00a9775b239e976fee3a855ae8ce1566122cc8c9c95ee9ea146bfbe78fb9cd7c",
+      "bytes": 2143633,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-root.identity-mapped-differences.json": {
+      "git_blob": "1a70f6e2fc3a3355a1673cd58eb954a0e8f90e25",
+      "sha256": "e088feb9ad3e7359ef4c50cd907077e7225c14dc9249f3f890689e2be4e95ca6",
+      "bytes": 673549,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/author.canonical-closed-store-audit.json": {
+      "git_blob": "b4d7b379bf189aef7b07a527fb071ded4c2712df",
+      "sha256": "c5140e072a73fe51d29915000dd80775b5531c51b3b7e5b5a7fca48e044e76a2",
+      "bytes": 224290,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-artifact-manifest.json": {
+      "git_blob": "eacc95428386ebf5be0a569a8353c56829f0c277",
+      "sha256": "abb28e1e92b5571d9ee69d5f8831330e79647ccbb457bb3fc0e360f6bdeda608",
+      "bytes": 17854,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-correction-followthrough.json": {
+      "git_blob": "5b54a3dd23861902c22e1738ede48afae36f869e",
+      "sha256": "0c8ce9e742fb0fe64889f48e25220b342acd644a8dbd3e97dd8f05cb89410e23",
+      "bytes": 4686,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-freeze-followthrough.json": {
+      "git_blob": "959c4db646ed25720d98d809fee88d2f036c62a2",
+      "sha256": "e109423304dec8b048a12c832f02d33492b34132b3a301eca36123cdfbb358e0",
+      "bytes": 880,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-full-review.json": {
+      "git_blob": "e20382192bb3231538bf606554c5b2625c22f7ed",
+      "sha256": "5eefdec0f6ab0f0c3b3c8b92cc4b68213c4de710c92a1f48948e8d39b17db448",
+      "bytes": 55314,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-instrument-review.json": {
+      "git_blob": "0710e9beb0bfd77372e9e05daeed5faf87fbeba9",
+      "sha256": "1e6f895ef0996553953dc802eb4bdd797fe504ba7abda5b55e38cba2bcf240a6",
+      "bytes": 3138,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-integrity-and-diagnostics.json": {
+      "git_blob": "68493226123348f803530fc9ea62846df6b23f97",
+      "sha256": "e1baceb0bcfbf535cc497fb666d095c11aaccd8388d9a7f7528b02852b214eea",
+      "bytes": 468452,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-source-review.json": {
+      "git_blob": "56fa83a2ef53e87445732de12114f84bff3f8cef",
+      "sha256": "4940c74a6eb9f61f269d534147646a94b889b10fcf886f2762be33c7aaccc255",
+      "bytes": 6362,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-vs-root.full-raw-differences.json": {
+      "git_blob": "9d7097176ee2aa82175f481a69ede16c11bf87ab",
+      "sha256": "035e9e4e3efa196f82bec76b4f0942eb59744f88bb86672c9c65c90d1b05f5f9",
+      "bytes": 2123370,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-vs-root.identity-mapped-differences.json": {
+      "git_blob": "caa15560867cd0525d797eed3b197302b1ccca2f",
+      "sha256": "5bc87c33ffc2c9c517c91a526670435619c0b4a115e3648b9682dc19be4114ee",
+      "bytes": 678644,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.canonical-closed-store-audit.json": {
+      "git_blob": "a98ec7bdf138f0b905f352637aa573b915d5160b",
+      "sha256": "64d12a42ee89c4580ed92c35de1e5579f593478e997a755592ab76db4f274481",
+      "bytes": 224435,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.execution.json": {
+      "git_blob": "26f03f52c84e339c700a0d1a1aa61cb2ce2d1c77",
+      "sha256": "9e0af84362233d06dd9b5389db155306c5bbac5adede93c829c09347e4e08d6c",
+      "bytes": 1677,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.results.json": {
+      "git_blob": "415f1c91daf9229ad9f110d2ed7d618dd20fca8c",
+      "sha256": "75e46f0d3d9b35fcc77c915584dc950cc73b4c8b61efdf5061898d307a180eba",
+      "bytes": 3075209,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/output-refusals.json": {
+      "git_blob": "3e93f153c55d30e58ae057b896cdce1d5dea44ac",
+      "sha256": "9194dc095d0341200446e28b90fda85e8954ff31ef5d9cca9cfdbe0251845963",
+      "bytes": 420522,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/raw_compare.py": {
+      "git_blob": "5c7164ad993a5e67482ea65543b0021060fe9ab5",
+      "sha256": "8c4ef41247c228558c18bdec988a33fe153b0bcc9f19829432a8f5b4c9f20dc5",
+      "bytes": 4291,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/review_records.py": {
+      "git_blob": "897e274cf4a62de45db016b807fb2a709b98f7d3",
+      "sha256": "ee98f66b474ef0c55d574af1afc6b3bce29a152f577b3daf2a60453ff4ccb916",
+      "bytes": 25146,
+      "mode": "100644"
+    },
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/root.canonical-closed-store-audit.json": {
+      "git_blob": "d977b883d23b03242a52fbf624e08349b82a82c6",
+      "sha256": "8e2404cd608b4a23ed38f602bade2bb150ecacf0d368cac421e527c1c70784d2",
+      "bytes": 224326,
+      "mode": "100644"
+    },
+    "research/receipts/phase0_6b4975ff_ci_2026_11_30.json": {
+      "git_blob": "9dc1855b8ea3fc1ee2bb690e443ee209a03de2fb",
+      "sha256": "0f8a05a01aa6b224542e30020817d199b3b4daf2155dd116b54b2a9895cdcf0d",
+      "bytes": 7975,
+      "mode": "100644"
+    },
+    "research/receipts/phase0_6d47d318_ci_2026_11_30.json": {
+      "git_blob": "f3ae9675ed653c4b990ad5efe7b3437de64e5a12",
+      "sha256": "7ae0fb1986dcec4ab9784c6c2500e8914563453be9c7c2b3e7a0102fd3b874bf",
+      "bytes": 5330,
+      "mode": "100644"
+    },
+    "research/receipts/phase0_ddf46769_ci_2026_11_30.json": {
+      "git_blob": "edf83fb86b39ca53969c97378304b21de001922f",
+      "sha256": "b65bc4e634a9853c8ed0da854bd39333bd693708784fd049fd0858546c9a9d94",
+      "bytes": 8034,
+      "mode": "100644"
+    },
+    "research/receipts/phase0_g51_publication_review_2026_11_30.json": {
+      "git_blob": "5045ed953dd1c7783d76b11351fbdde5d497a131",
+      "sha256": "a9e796dd2c329fe70720f9c5a30374ee16db840c0fa5ff8cab47f9e79a094836",
+      "bytes": 16703,
+      "mode": "100644"
+    }
+  },
+  "frozen_private_copies_verified": [
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/attempt1-trace-oracle-review.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/attempt1-trace-oracle-review.json",
+      "sha256": "5001a04cb0b0806ba641db602ad6a51c794bb90f417d0868d512d54f51b9b98b",
+      "bytes": 2134
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/audit_closed_store.py",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/audit_closed_store.py",
+      "sha256": "16164e79b983ef9ecbbf31ae94fa6ac45155820f5eac5f7a7c4ce86b51691e53",
+      "bytes": 5089
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author-vs-independent.full-raw-differences.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-independent.full-raw-differences.json",
+      "sha256": "83d52ef08a88621274ca4bd7bd82464980fca7157994bd9da18b0e1fa7dea0ea",
+      "bytes": 2162394
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author-vs-independent.identity-mapped-differences.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-independent.identity-mapped-differences.json",
+      "sha256": "ad0950f798cef0a19b495afe674f22f57c68e57ec35b61a87532e0e8043ace00",
+      "bytes": 674634
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author-vs-root.full-raw-differences.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-root.full-raw-differences.json",
+      "sha256": "00a9775b239e976fee3a855ae8ce1566122cc8c9c95ee9ea146bfbe78fb9cd7c",
+      "bytes": 2143633
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author-vs-root.identity-mapped-differences.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/author-vs-root.identity-mapped-differences.json",
+      "sha256": "e088feb9ad3e7359ef4c50cd907077e7225c14dc9249f3f890689e2be4e95ca6",
+      "bytes": 673549
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author.canonical-closed-store-audit.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/author.canonical-closed-store-audit.json",
+      "sha256": "c5140e072a73fe51d29915000dd80775b5531c51b3b7e5b5a7fca48e044e76a2",
+      "bytes": 224290
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-correction-followthrough.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-correction-followthrough.json",
+      "sha256": "0c8ce9e742fb0fe64889f48e25220b342acd644a8dbd3e97dd8f05cb89410e23",
+      "bytes": 4686
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-freeze-followthrough.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-freeze-followthrough.json",
+      "sha256": "e109423304dec8b048a12c832f02d33492b34132b3a301eca36123cdfbb358e0",
+      "bytes": 880
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-full-review.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-full-review.json",
+      "sha256": "5eefdec0f6ab0f0c3b3c8b92cc4b68213c4de710c92a1f48948e8d39b17db448",
+      "bytes": 55314
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-instrument-review.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-instrument-review.json",
+      "sha256": "1e6f895ef0996553953dc802eb4bdd797fe504ba7abda5b55e38cba2bcf240a6",
+      "bytes": 3138
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-integrity-and-diagnostics.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-integrity-and-diagnostics.json",
+      "sha256": "e1baceb0bcfbf535cc497fb666d095c11aaccd8388d9a7f7528b02852b214eea",
+      "bytes": 468452
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-source-review.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-source-review.json",
+      "sha256": "4940c74a6eb9f61f269d534147646a94b889b10fcf886f2762be33c7aaccc255",
+      "bytes": 6362
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-vs-root.full-raw-differences.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-vs-root.full-raw-differences.json",
+      "sha256": "035e9e4e3efa196f82bec76b4f0942eb59744f88bb86672c9c65c90d1b05f5f9",
+      "bytes": 2123370
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-vs-root.identity-mapped-differences.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-vs-root.identity-mapped-differences.json",
+      "sha256": "5bc87c33ffc2c9c517c91a526670435619c0b4a115e3648b9682dc19be4114ee",
+      "bytes": 678644
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent.canonical-closed-store-audit.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.canonical-closed-store-audit.json",
+      "sha256": "64d12a42ee89c4580ed92c35de1e5579f593478e997a755592ab76db4f274481",
+      "bytes": 224435
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent.execution.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.execution.json",
+      "sha256": "9e0af84362233d06dd9b5389db155306c5bbac5adede93c829c09347e4e08d6c",
+      "bytes": 1677
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent.results.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.results.json",
+      "sha256": "75e46f0d3d9b35fcc77c915584dc950cc73b4c8b61efdf5061898d307a180eba",
+      "bytes": 3075209
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/output-refusals.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/output-refusals.json",
+      "sha256": "9194dc095d0341200446e28b90fda85e8954ff31ef5d9cca9cfdbe0251845963",
+      "bytes": 420522
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/raw_compare.py",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/raw_compare.py",
+      "sha256": "8c4ef41247c228558c18bdec988a33fe153b0bcc9f19829432a8f5b4c9f20dc5",
+      "bytes": 4291
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/review_records.py",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/review_records.py",
+      "sha256": "ee98f66b474ef0c55d574af1afc6b3bce29a152f577b3daf2a60453ff4ccb916",
+      "bytes": 25146
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/root.canonical-closed-store-audit.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/root.canonical-closed-store-audit.json",
+      "sha256": "8e2404cd608b4a23ed38f602bade2bb150ecacf0d368cac421e527c1c70784d2",
+      "bytes": 224326
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-artifact-manifest.json",
+      "published_path": "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-artifact-manifest.json",
+      "sha256": "abb28e1e92b5571d9ee69d5f8831330e79647ccbb457bb3fc0e360f6bdeda608",
+      "bytes": 17854
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/exp_problem_narrative_chat_actual_2026_11_30.py",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.py",
+      "sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c",
+      "bytes": 58093
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.final.results.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.results.json",
+      "sha256": "73caceb69029f57203feac4ae9831b9c61fac8aa872f8f2cc52f3cc5007aebca",
+      "bytes": 3081657
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt2.execution.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_author_execution_2026_11_30.json",
+      "sha256": "dfb966438668f1c2e6e4b4c1191a4fd8575f6760e826925a0b1095b9c3bd75da",
+      "bytes": 1231
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-execution-manifest.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_author_manifest_2026_11_30.json",
+      "sha256": "fe09b528159f9a680de357898a5c3ec7084c1b7ae6a78ffdd8a9a0b2b51f836a",
+      "bytes": 26982
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/instrument-freeze-corrected.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_corrected_freeze_2026_11_30.json",
+      "sha256": "a07e3677d2056b79d89bd561bb9b73557464709fd09f3b0fbd0a6f6825fa03e6",
+      "bytes": 1849
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt1.execution.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_failed_execution_2026_11_30.json",
+      "sha256": "a753f643c600878afe8254d4e5764c7ab2ebeebcaa9ae590e2ebb230fc75de37",
+      "bytes": 1668
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/integrity.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_failed_integrity_2026_11_30.json",
+      "sha256": "7604ebdd09e48b569597915b5611b827c0e74ea3876cc25547c066d489276d17",
+      "bytes": 2920
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt1.source.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_failed_source_2026_11_30.json",
+      "sha256": "6a42bc92dd527aaaae5f0b60e79e18c349e43415d3b6abd1a6b0e5c611f7cd67",
+      "bytes": 60385
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/exact_title/trace.jsonl",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_failed_trace_2026_11_30.jsonl",
+      "sha256": "a3313454d48a68eb9d2c6c606398719bd33708bc7a1570a54bda5f6056c1ed39",
+      "bytes": 11450
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/attempt1_to_corrected.diff",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_oracle_correction_2026_11_30.diff",
+      "sha256": "2bb70169bab5de25e72ba86055ef8a07a8168a8ff3cf746a51f762a3e83b24db",
+      "bytes": 1167
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/pre_run_reviewed_candidate.source.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_reviewed_source_2026_11_30.json",
+      "sha256": "5986d25942da6e90141c0acfc3fa98a3910dd17a540cddfbe234f7da4f0ed4d9",
+      "bytes": 60488
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-root.results.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_root_2026_11_30.results.json",
+      "sha256": "18d3e1f145f46dbc69f3f54d1cee8b8b73f5c87d786df6717db9d06d66578b60",
+      "bytes": 3063881
+    },
+    {
+      "private_path": "/workspace/scratch/2c1bbb32384d/problem-narrative-root.execution.json",
+      "published_path": "research/experiments/exp_problem_narrative_chat_actual_root_execution_2026_11_30.json",
+      "sha256": "9e276cd94259ed9342f3b5432c5fd945b2e81c01d695c3d85ac80524bd6f33cb",
+      "bytes": 1390
+    }
+  ],
+  "archived_diff": {
+    "published_path": "research/experiments/exp_problem_narrative_chat_actual_review_to_first_2026_11_30.diff.json",
+    "archive_sha256": "53a95c9a9b107f3134f52e94da2feecb639ddf0095309731c362855d343b1011",
+    "decoded_original_sha256": "260348b20c1c43ea74cf3860c49d49837e7d55e769597da776a417168c9ef876",
+    "verbatim_original_bytes_preserved": true,
+    "reason": "Preserve meaningful space-only diff context without a plain-text added-file whitespace failure; publication report discloses it."
+  },
+  "relative_report_links_verified": [
+    "research/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md",
+    "research/experiments/exp_problem_narrative_chat_actual_review_to_first_2026_11_30.diff.json",
+    "research/experiments/exp_problem_narrative_chat_actual_author_manifest_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_execution_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_source_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_trace_2026_11_30.jsonl",
+    "research/experiments/exp_problem_narrative_chat_actual_failed_integrity_2026_11_30.json",
+    "research/experiments/exp_problem_narrative_chat_actual_oracle_correction_2026_11_30.diff",
+    "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.py",
+    "research/experiments/exp_problem_narrative_chat_actual_2026_11_30.results.json",
+    "research/experiments/exp_problem_narrative_chat_actual_root_2026_11_30.results.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent.results.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-full-review.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-artifact-manifest.json",
+    "research/receipts/phase0_ddf46769_ci_2026_11_30.json",
+    "research/receipts/phase0_6d47d318_ci_2026_11_30.json",
+    "research/receipts/phase0_6b4975ff_ci_2026_11_30.json",
+    "research/receipts/phase0_g51_publication_review_2026_11_30.json",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/independent.results.json",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/independent.execution.json",
+    "research/experiments/problem_narrative_chat_actual_2026_11_30/independent-full-review.json",
+    "research/experiments/problem_injection_state_cooldown_2026_11_30/extracted-source-and-raw-review.json"
+  ],
+  "doc_diff_hunks": [
+    "@@ -4,2 +4,2 @@",
+    "@@ -9 +9 @@",
+    "@@ -4743,0 +4744,17 @@ See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and",
+    "@@ -4,2 +4,2 @@",
+    "@@ -9 +9 @@",
+    "@@ -4743,0 +4744,17 @@ See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and",
+    "@@ -800,0 +801,7 @@ See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and",
+    "@@ -8 +8 @@",
+    "@@ -1490,0 +1491,13 @@ See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and",
+    "@@ -14 +14 @@ Current orientation/evidence index: INDEX.md",
+    "@@ -4557,0 +4558,17 @@ See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and"
+  ],
+  "removed_documentation_lines": [
+    "**Record extends through:** \u00a7198 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.",
+    "**Current evidence checkpoint:** \u00a7198 completes actual G-51 CounterfactualNode selection: three real healthy-empty ticks select A/A/B, with one explicit original touch changing only A's timestamp. \u00a7197 actual two-status composition and all earlier evidence remain preserved. The next assigned core study follows one original problem opening into parallel ProblemMemory/SelfNarrative chat consumers. NEX remains incomplete; Gate 0 pending. Parallel G-59 extracted state/cooldown evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-80 extracted pending-consumer evidence is also recorded; actual application verification remains open.",
+    "**Current lookup:** \u00a7\u00a7155\u2013163 concurrency/reply fidelity; \u00a7170 WorldBridge; \u00a7\u00a7171\u2013173 earlier CI/Fountain checkpoints; \u00a7\u00a7174\u2013178 C/review/corrections; \u00a7\u00a7179\u2013182 typed numeric checking, operation identity, storage/history and single-poll consumption; \u00a7\u00a7183\u2013184 late arrival; \u00a7185 v3 qualification; \u00a7\u00a7186\u2013188 initialization/newest-50/overlap; \u00a7189 display-failure model; \u00a7190 actual query restoration/diagnostics; \u00a7191 MetaAwareness preview; \u00a7192 captured-body replay; \u00a7193 actual display faults; \u00a7194 beliefs-query empty/failure result states; \u00a7195 actual retained Interoception sample age at the INSIDE model input. \u00a7196 offline SelfModel formatter projection; \u00a7197 actual two-status composition and independent formatter replay; \u00a7198 actual healthy-empty Counterfactual selection. See manual Supplements 94\u2013121, backlog E-04/E-08/G-51 and the latest PHASE0_HANDOFF checkpoint.",
+    "**Record extends through:** \u00a7198 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.",
+    "**Current evidence checkpoint:** \u00a7198 completes actual G-51 CounterfactualNode selection: three real healthy-empty ticks select A/A/B, with one explicit original touch changing only A's timestamp. \u00a7197 actual two-status composition and all earlier evidence remain preserved. The next assigned core study follows one original problem opening into parallel ProblemMemory/SelfNarrative chat consumers. NEX remains incomplete; Gate 0 pending. Parallel G-59 extracted state/cooldown evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-80 extracted pending-consumer evidence is also recorded; actual application verification remains open.",
+    "**Current lookup:** \u00a7\u00a7155\u2013163 concurrency/reply fidelity; \u00a7170 WorldBridge; \u00a7\u00a7171\u2013173 earlier CI/Fountain checkpoints; \u00a7\u00a7174\u2013178 C/review/corrections; \u00a7\u00a7179\u2013182 typed numeric checking, operation identity, storage/history and single-poll consumption; \u00a7\u00a7183\u2013184 late arrival; \u00a7185 v3 qualification; \u00a7\u00a7186\u2013188 initialization/newest-50/overlap; \u00a7189 display-failure model; \u00a7190 actual query restoration/diagnostics; \u00a7191 MetaAwareness preview; \u00a7192 captured-body replay; \u00a7193 actual display faults; \u00a7194 beliefs-query empty/failure result states; \u00a7195 actual retained Interoception sample age at the INSIDE model input. \u00a7196 offline SelfModel formatter projection; \u00a7197 actual two-status composition and independent formatter replay; \u00a7198 actual healthy-empty Counterfactual selection. See manual Supplements 94\u2013121, backlog E-04/E-08/G-51 and the latest PHASE0_HANDOFF checkpoint.",
+    "**Current PR evidence:** INDEX \u00a7198 / Supplement 121 completes actual G-51 selection with three reproduced A/A/B ticks and a real touch control. \u00a7197 and all earlier evidence remain preserved. One original problem opening into parallel ProblemMemory/SelfNarrative chat consumers is assigned next; the G-59 extracted addendum is retained and the G-80 pending-overwrite audit is separately owned. Read final continuations for exact receipts and scope. Parallel G-59 extracted state/cooldown evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-80 extracted pending-consumer evidence is also recorded; actual application verification remains open.",
+    "Current evidence/mirror checkpoint: Supplement 121 / INDEX \u00a7198 completes actual G-51 healthy-empty Counterfactual selection with A/A/B and a real touch control. The next assigned study joins one real problem producer to parallel ProblemMemory/SelfNarrative chat consumers. All earlier evidence remains unchanged; NEX is incomplete and Gate 0 pending. Parallel G-59 extracted state/cooldown evidence is recorded in the separate addendum; actual application verification remains open. Parallel G-80 extracted pending-consumer evidence is also recorded; actual application verification remains open."
+  ],
+  "git_diff_check": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "factual_checks": [
+    "Three accepted executions of the original producer and parallel-consumer trio, with unchanged measured source rows; the negative original SQL read succeeds rather than swallowing an exception.",
+    "The 56 named original profiling targets include zero-call targets; 82 original method observation records and 1,105 canonical API records are distinct quantities.",
+    "The 626 Reader.read and 64 Reader.read_one entries comprise 605 store-observer reads plus 21 read and 64 read_one request entries. Both APIs use connection independently; no delegation claim remains.",
+    "There are 34 original belief-use writes, nine session/message writes and two producer writes. Canonical initialization writes and write_many calls remain distinct.",
+    "All complete model-request arrays and six retrieval-result arrays agree across accepted runs; full receipts remain unequal, with every retained difference categorized.",
+    "All six canonical stores per run were independently reread; all 18 data/sidecar files per run remain unchanged.",
+    "The failed first author trace oracle and independent pre-run miss are preserved and excluded from accepted observations.",
+    "The parent ddf log and all 21 quoted source lines were independently rechecked: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 200.08 seconds, with zero intentional deselections. No later-head CI claim is made.",
+    "The cancelled 6d log and all 10 quoted source lines were independently rechecked. Its cause is not stated, and its full baseline/sandbox step was skipped.",
+    "The earlier 6b log and all 21 quoted lines were independently rechecked: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 256.56 seconds.",
+    "The separate six-case G-59 root replay is byte-identical to both archived originals; all four exact source slices occur once in their pinned full files. No extra probe execution or upgrade to actual runtime/storage evidence occurred."
+  ],
+  "no_factual_blocker": true
+}

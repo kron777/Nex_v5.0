@@ -1,0 +1,81 @@
+[
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/NEX_REANIMATION_FULL_RETRIEVAL_ACTUAL_2026-11-30.md",
+    "bytes": 17749,
+    "sha256": "d21c67c756cb7eada67a9e1c982470b600a95909791f35f64e274c3186694346"
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/section201-and-supplement124-draft.md",
+    "bytes": 5386,
+    "sha256": "fb933ed6d783457da238b883d770414f962ddde6d8f0e664a3f9136d668a9a24"
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/exp_reanimation_full_retrieval_actual_2026_11_30.py",
+    "bytes": 64099,
+    "sha256": "162028f3877f2713e01592abbafa823cfc0db551d5ee9b7fd377f27ee7453ff9"
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/package_final_review.py",
+    "bytes": 2828,
+    "sha256": "40e7c9ea133d117a3bfe7e93de29770360e5106498de70100f9d4f3bd0aaaef7"
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.author-run-data.manifest.json",
+    "bytes": 4877,
+    "sha256": "f7572821b830009d0a5aabe6ccda4d9fffac3d9cc8820cedc54d65101d915184",
+    "archive": "reanimation_full_retrieval_actual_2026_11_30.author-run-data.tar.xz",
+    "archive_bytes": 28540,
+    "archive_sha256": "3bcd2ae31acc171a1d4a3096faa0e382c63179ee7cb299b2ce29422e10cbbe9e",
+    "members": 18
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.final-review.manifest.json",
+    "bytes": 6035,
+    "sha256": "3ef291dc86e08efd408a292da11ead3b2ee1089c7eaf9c3d1dfe5e3e4dbce34d",
+    "archive": "reanimation_full_retrieval_actual_2026_11_30.final-review.tar.xz",
+    "archive_bytes": 715712,
+    "archive_sha256": "7430fb574782ede22091845a28609dc3c7b1ecae7ae6d517e7502fbb73d92e6c",
+    "members": 19
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.independent-run-data.manifest.json",
+    "bytes": 4882,
+    "sha256": "9e27fe0334d0e4095acd1d6b819121afa44f480ccdb94a4d5601c7fa692a4aa1",
+    "archive": "reanimation_full_retrieval_actual_2026_11_30.independent-run-data.tar.xz",
+    "archive_bytes": 28528,
+    "archive_sha256": "5e4306467abe147cb203861033e4c40a04b3b2ef097c8f64570024e93cd734a0",
+    "members": 18
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.raw-receipts.manifest.json",
+    "bytes": 7249,
+    "sha256": "bbbb52b62a1719e2481eaf4ddd3e276688181988f95f745eb2af1d3b94a0348f",
+    "archive": "reanimation_full_retrieval_actual_2026_11_30.raw-receipts.tar.xz",
+    "archive_bytes": 823808,
+    "archive_sha256": "200b4be2823bbd29fa41c0db1f71f45d0ecb65cc59d5f7b41185dbfd3e2c542e",
+    "members": 26
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.root-run-data.manifest.json",
+    "bytes": 4839,
+    "sha256": "1ac7a4270fc7d46ca774094b51d350db64bd5bc6403f8093dd697f8e0eb36d81",
+    "archive": "reanimation_full_retrieval_actual_2026_11_30.root-run-data.tar.xz",
+    "archive_bytes": 28580,
+    "archive_sha256": "30fe949440d622ab509b32a80718a8a3ef107834821a6096066b9b61b543cdb8",
+    "members": 18
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-author/publication/reanimation_full_retrieval_actual_2026_11_30.source-history.manifest.json",
+    "bytes": 5218,
+    "sha256": "67a8ee5f80e97e526f5419795f101dd988ddfc200d0005d4e8a8cf35551aace6",
+    "archive": "reanimation_full_retrieval_actual_2026_11_30.source-history.tar.xz",
+    "archive_bytes": 49848,
+    "archive_sha256": "6aa0946ba3c001a0d191c71b76151ebefe7bfea31137932e588725dcbbf14c73",
+    "members": 17
+  },
+  {
+    "path": "/workspace/scratch/631c82be7ffd/g80-review/independent-final-archive-readback.json",
+    "bytes": 4735,
+    "sha256": "e709660891d1f76ca896ffe49c2a9c557cfba74950ea9f21f58353dd9d8f53b8"
+  }
+]

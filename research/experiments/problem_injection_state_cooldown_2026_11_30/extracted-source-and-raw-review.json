@@ -1,0 +1,247 @@
+{
+  "status": "complete_no_material_blocker_in_stated_extracted_scope",
+  "reviewer": "/root/two_status_fixture",
+  "review_scope": "Independent source, archive and full retained raw-data review. Root performed the third unchanged portable-probe execution; this reviewer did not duplicate that execution.",
+  "archive": {
+    "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/problem_injection_state_cooldown_2026_11_30.tar.gz",
+    "bytes": 5837,
+    "sha256": "a4c9ed629f0a92286a49ad28cea586efe9a2c940b207ae9ca8bf3d4d832c886d"
+  },
+  "archive_members": [
+    {
+      "name": "probe.py",
+      "bytes": 4686,
+      "sha256": "48bda9d7bbdea2d01b06e50e96f47cdb8c9da5617d72dd7b2981106bec3e51d5",
+      "regular_file": true,
+      "matches_private_extraction": true
+    },
+    {
+      "name": "source_slices.json",
+      "bytes": 6981,
+      "sha256": "923a93e02b49f14facbd03fce3df471dcb9b90ca4568c22a462b2b4781f139f1",
+      "regular_file": true,
+      "matches_private_extraction": true
+    },
+    {
+      "name": "first.json",
+      "bytes": 34321,
+      "sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8",
+      "regular_file": true,
+      "matches_private_extraction": true
+    },
+    {
+      "name": "second.json",
+      "bytes": 34321,
+      "sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8",
+      "regular_file": true,
+      "matches_private_extraction": true
+    }
+  ],
+  "documentation_source_head": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+  "runtime_source_comparison_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "full_source_pins": {
+    "theory_x/stage7_sustained/problem_memory.py": {
+      "git_blob": "720ff939062ffbe52ff36da926f7aff71eb701ec",
+      "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3",
+      "bytes": 15268,
+      "documentation_and_runtime_bytes_equal": true
+    },
+    "theory_x/stage6_fountain/generator.py": {
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "bytes": 267416,
+      "documentation_and_runtime_bytes_equal": true
+    },
+    "theory_x/sustained/focus_loop.py": {
+      "git_blob": "7096072a3d347cef5844ee4d7934b62ac86fbe85",
+      "sha256": "5b6451dcaf809529f58d60ae157685b590f06909e8803dff08d1575ad4637e15",
+      "bytes": 12673,
+      "documentation_and_runtime_bytes_equal": true
+    },
+    "theory_x/stage_counterfactual/counterfactual_node.py": {
+      "git_blob": "f833fcd9ecd914478bb7d0c156493ac238082aba",
+      "sha256": "5cbc770b3045346d1e78f7a3b18c0fc1ffbbc5a12d22561491237033ba2312e9",
+      "bytes": 10116,
+      "documentation_and_runtime_bytes_equal": true
+    },
+    "theory_x/stage7_sustained/problem_classify.py": {
+      "git_blob": "0f0bd6c331539ce331d4404c4606ca53c5fa799c",
+      "sha256": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45",
+      "bytes": 2475,
+      "documentation_and_runtime_bytes_equal": true
+    },
+    "theory_x/stage6_fountain/crystallizer.py": {
+      "git_blob": "c0a5cf1388825e7fc9438cf1188aedd8e2ed8959",
+      "sha256": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a",
+      "bytes": 52155,
+      "documentation_and_runtime_bytes_equal": true
+    },
+    "gui/server.py": {
+      "git_blob": "ecaa6982544e883a50dbf85c5de1e10f74180c67",
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "bytes": 224786,
+      "documentation_and_runtime_bytes_equal": true
+    }
+  },
+  "slice_verification": {
+    "OBS": {
+      "full_source": "theory_x/stage7_sustained/problem_memory.py",
+      "sha256": "9b2eb5a52b38c3338b5732484017858da9d3b0b3d5ca8dd04df7637bf7e2af97",
+      "fnv1a_codepoints": "ea354d64",
+      "exact_occurrences": 1,
+      "start_line": 138,
+      "end_line": 174
+    },
+    "SELECT": {
+      "full_source": "theory_x/stage7_sustained/problem_memory.py",
+      "sha256": "ad627e5000930e0b10a25deed0068941c69d54bb82ea5a9739a04c644b57fd1c",
+      "fnv1a_codepoints": "d164cd95",
+      "exact_occurrences": 1,
+      "start_line": 306,
+      "end_line": 372
+    },
+    "WRITE": {
+      "full_source": "theory_x/stage6_fountain/generator.py",
+      "sha256": "176431ecab0921bd8fc2f2a5018c1123ab562ef7be232fc89616aaf61517b6e6",
+      "fnv1a_codepoints": "f7892adb",
+      "exact_occurrences": 1,
+      "start_line": 2638,
+      "end_line": 2654
+    },
+    "CHOOSE": {
+      "full_source": "theory_x/stage6_fountain/generator.py",
+      "sha256": "b6c2023f07c8acdcd4e491e409320f3776bf8adbabf198749363b11acfaf8b9b",
+      "fnv1a_codepoints": "6e064135",
+      "exact_occurrences": 1,
+      "start_line": 4740,
+      "end_line": 4759
+    }
+  },
+  "full_raw_byte_comparison": {
+    "files": [
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/g59-extracted-independent/first.json",
+        "bytes": 34321,
+        "sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/g59-extracted-independent/second.json",
+        "bytes": 34321,
+        "sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/g59-extracted-independent/independent.stdout.json",
+        "bytes": 34321,
+        "sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8"
+      }
+    ],
+    "all_equal": true,
+    "normalization": "none"
+  },
+  "root_portable_execution": {
+    "receipt": {
+      "path": "/workspace/scratch/2c1bbb32384d/g59-extracted-independent/independent.execution.json",
+      "bytes": 611,
+      "sha256": "7bac7575e1c3895b0ff877e9b05b5fba2302be48728b72a60ac6d62be9824541"
+    },
+    "details": {
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "-B",
+        "/workspace/scratch/2c1bbb32384d/g59-extracted-independent/probe.py"
+      ],
+      "started_utc": "2026-11-30T15:20:53.512181+00:00",
+      "finished_utc": "2026-11-30T15:20:53.552052+00:00",
+      "exit_code": 0,
+      "stdout_bytes": 34321,
+      "stdout_sha256": "db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8",
+      "stderr": "",
+      "first_equal": true,
+      "second_equal": true,
+      "scope": "One independent execution of the unchanged portable extracted-source probe; no actual NEX runtime/storage/generator execution."
+    }
+  },
+  "case_reviews": [
+    {
+      "state": "open",
+      "thought": " prior text ",
+      "all_raw_fields_match": true,
+      "first_selected_id": 1,
+      "write_count": 0,
+      "boundary_selected_id": 1,
+      "state_unchanged": true,
+      "all_rows_unchanged": true,
+      "eligible_pool_at_boundary": 4
+    },
+    {
+      "state": "open",
+      "thought": "new text",
+      "all_raw_fields_match": true,
+      "first_selected_id": 1,
+      "write_count": 1,
+      "boundary_selected_id": 2,
+      "state_unchanged": true,
+      "all_rows_unchanged": false,
+      "eligible_pool_at_boundary": 3
+    },
+    {
+      "state": "stuck",
+      "thought": " prior text ",
+      "all_raw_fields_match": true,
+      "first_selected_id": 1,
+      "write_count": 0,
+      "boundary_selected_id": 1,
+      "state_unchanged": true,
+      "all_rows_unchanged": true,
+      "eligible_pool_at_boundary": 4
+    },
+    {
+      "state": "stuck",
+      "thought": "new text",
+      "all_raw_fields_match": true,
+      "first_selected_id": 1,
+      "write_count": 1,
+      "boundary_selected_id": 2,
+      "state_unchanged": true,
+      "all_rows_unchanged": false,
+      "eligible_pool_at_boundary": 3
+    },
+    {
+      "state": "closed",
+      "thought": " prior text ",
+      "all_raw_fields_match": true,
+      "first_selected_id": 1,
+      "write_count": 0,
+      "boundary_selected_id": 1,
+      "state_unchanged": true,
+      "all_rows_unchanged": true,
+      "eligible_pool_at_boundary": 4
+    },
+    {
+      "state": "closed",
+      "thought": "new text",
+      "all_raw_fields_match": true,
+      "first_selected_id": 1,
+      "write_count": 1,
+      "boundary_selected_id": 2,
+      "state_unchanged": true,
+      "all_rows_unchanged": false,
+      "eligible_pool_at_boundary": 3
+    }
+  ],
+  "original_report": {
+    "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md",
+    "bytes": 7360,
+    "sha256": "68739c05921582a99701d2f6bf8e21136f7270cbd5d2a51045c7325375ef0ac7"
+  },
+  "qualifications": [
+    "All clocks, rows, classifier outcomes, Reader/Writer operations and generator owner in the probe are synthetic. SQL text checks are not SQL execution.",
+    "The CHOOSE slice contains the inner selection/render branch. Actual surrounding WorldBridge input-gap predicate and original builder reset are source-only; the fixture resets pending explicitly.",
+    "The real classifier rejects templates and requires an anchor; the synthetic Question/Description rows are declared eligible by a stub.",
+    "Real state mutation, canonical persistence, actual Fountain construction, actual prompt assembly, full generation/writeback, WorldBridge selection and model/GUI/HTTP behavior remain unexecuted by this probe.",
+    "Any-state selection is explicit source behavior and wording/state disagreement alone establishes no governing lifecycle contract, defect classification, fairness rule or repair.",
+    "The original report correctly describes two same-environment executions without an independent reviewer. The additional root execution and this independent review are later follow-through, not retroactive changes to that historical claim.",
+    "Existing test_budgie_break already executes actual open-positive Fountain._build_prompt with canonical ProblemMemory and no WorldBridge owner; a next actual study must add a distinct producer/consumer boundary.",
+    "No runtime, repository, host policy, remote state, activation or Gate 0 change was made by this audit."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "status": "complete_independent_review_no_blocker",
+  "artifacts": {
+    "independent.results.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent.results.json",
+      "bytes": 483166,
+      "sha256": "459f0e2328c1c2d7b87a1d1229a35a02ce245da5d28907ed6267924c5ee2fd80"
+    },
+    "independent.execution.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent.execution.json",
+      "bytes": 1290,
+      "sha256": "085520698cfdabfa48300838be1cad62cab93aef396d29c9f1a10f508502e858"
+    },
+    "historical-validator.py": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/historical-validator.py",
+      "bytes": 36600,
+      "sha256": "8f0ee43f916df732bbbcdb7d632b393f0ea23a5bcd760f9834457290cd6f90da"
+    },
+    "historical-guards.py": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/historical-guards.py",
+      "bytes": 3436,
+      "sha256": "b72fae2f941c3fd531a3fc3559eb0f95e38f4c73cfdf0f73aeda658b4d08a7d3"
+    },
+    "independent-review.results.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent-review.results.json",
+      "bytes": 22766,
+      "sha256": "7669d5dec58fbe202f1be0242063680608eca3bfa179d83f33b24e502b2544ce"
+    },
+    "output-guards.results.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/output-guards.results.json",
+      "bytes": 3762,
+      "sha256": "d74d48c1b2d88cc3f3952693b42046caccfbc265c207026db1cc5dcb944b7051"
+    },
+    "raw-diff-author-independent.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/raw-diff-author-independent.json",
+      "bytes": 94418,
+      "sha256": "95d46270653cc3bef692f6f9d61648076bff8c26eafeba1e7aec0e5e72bb858e"
+    },
+    "raw-diff-author-root.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/raw-diff-author-root.json",
+      "bytes": 94372,
+      "sha256": "272ade7aa802e2eb04a46bcf77175888c01f0cd79c009f7f8c438bb5b614c81c"
+    },
+    "independent-audit-execution.json": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/independent-audit-execution.json",
+      "bytes": 1067,
+      "sha256": "1ae8d92bedf5e9990c1fefaec6359646fd81c6af98a953bb6e4ef96bbfc00d33"
+    }
+  },
+  "private_runtime": "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-review505",
+  "private_actual_store_directory": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/run",
+  "historical_source_scope_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-core-protocol/counterfactual-selection-next-protocol.independent-review.json",
+    "sha256": "a98bff1d9a8f199f0f1f6bc2503a37732fe68c1cb9ea970237d369d9d5f91b36"
+  },
+  "scope": "One independent repetition of the same three actual ticks; three CLI preflight refusal checks; full validation of existing author/root/independent receipts and closed stores. No other CounterfactualNode observation, production edits, documentation checkout edits or remote publication."
+}

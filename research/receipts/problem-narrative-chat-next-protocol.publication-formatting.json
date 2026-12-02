@@ -1,0 +1,9 @@
+{
+  "status": "formatting_only_no_protocol_or_prediction_change",
+  "original_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "original_source_archive": "research/receipts/problem-narrative-chat-next-protocol.original-markdown.json",
+  "published_path": "research/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md",
+  "published_sha256": "16c819d1978997f49a85ca0f212c33ddd19e8931ecb43e5c585207402dcb160c",
+  "change": "Three intentional Markdown hard-break lines (original lines3,4,5) replaced by blank-line paragraph separators to satisfy git diff --check; all other bytes and every substantive word unchanged.",
+  "source_review_scope": "Original source/history/scope/independent-review receipts continue to identify the exact original hash, which is retained verbatim in the archive. Implementation follows that unchanged substantive protocol."
+}

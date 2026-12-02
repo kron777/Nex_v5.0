@@ -1,0 +1,17 @@
+{
+  "original_sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd",
+  "independent_sha256": "da7c8eb0800d75c85db30f61bec08eeab151a1fdea0b2099c6238e7f16676fd5",
+  "complete_raw_bytes_equal": false,
+  "complete_json_difference_count": 1,
+  "complete_json_differences": [
+    {
+      "path": "$[\"sqlite_version\"]",
+      "left": "3.46.1",
+      "right": "3.53.1"
+    }
+  ],
+  "all_five_complete_case_records_equal": true,
+  "original_sqlite_version": "3.46.1",
+  "independent_sqlite_version": "3.53.1",
+  "scope": "Every JSON field compared with strict type matching. All original differences retained; no normalization performed."
+}

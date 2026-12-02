@@ -1,0 +1,12 @@
+{
+  "scope": "Targeted unchanged schema-index gate on assembled Warrant/G73 candidate before publication.",
+  "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. /workspace/scratch/1b942bb52323/nex-test-venv/bin/python -m pytest -q tests/test_schema_indexes.py",
+  "cwd": "/workspace/scratch/b291b1cf46b9/nex-publication",
+  "returncode": 0,
+  "tests_passed": 10,
+  "warnings": 1,
+  "duration_seconds": 2.99,
+  "summary_output": "10 passed, 1 warning in 2.99s",
+  "warning": "Existing AnyIO pytest plugin PytestRemovedIn10Warning about CallSpec2 alias.",
+  "full_suite": "Not run locally for this candidate; resulting remote publication CI is separate."
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/historical-validator.py"
+  ],
+  "status": "completed",
+  "exit_code": 0,
+  "validator_sha256": "8f0ee43f916df732bbbcdb7d632b393f0ea23a5bcd760f9834457290cd6f90da",
+  "review_sha256": "7669d5dec58fbe202f1be0242063680608eca3bfa179d83f33b24e502b2544ce",
+  "recorded_at_utc": "2026-11-30T15:00:26.200621+00:00",
+  "recording_scope": "Final successful process result recorded after command completion; this timestamp is receipt creation, not process start or finish.",
+  "earlier_review_tool_correction": "An initial validator assumed every imported Python source was in the named preflight pins and raised KeyError for theory_x/stage_gate/__init__.py. The audit was corrected to independently verify all six additional imports against the exact Git blobs. No fixture was rerun and all raw receipts remained unchanged.",
+  "full_normalized_sha256": "b15350ffbf9e5214a6992ca265eed3bdec054cda871cdc9febdee95186c469ef"
+}

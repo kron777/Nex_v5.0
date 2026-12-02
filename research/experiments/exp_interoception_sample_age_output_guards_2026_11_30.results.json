@@ -1,0 +1,108 @@
+{
+  "scope": "Three actual CLI refusals only. No behavioral fixture was rerun.",
+  "cases": [
+    {
+      "case": "runtime_contained_new_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/exp_interoception_sample_age_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-interoception-age-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-independent/refusal-controls/runtime_contained_new_output-workdir",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-interoception-age-review505/research/interoception-output-refusal-must-not-exist.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exitcode": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_inside_runtime\"}\n",
+      "stderr": "",
+      "parsed_refusal": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_inside_runtime"
+      },
+      "workdir_not_created": true,
+      "runtime_target_absent": true,
+      "sentinel_bytes_unchanged": true,
+      "dangling_symlink_unchanged": true,
+      "symlink_target_absent": true,
+      "runtime_snapshot_unchanged": true,
+      "instrument_files_unchanged": true,
+      "git_status": ""
+    },
+    {
+      "case": "existing_sentinel_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/exp_interoception_sample_age_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-interoception-age-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-independent/refusal-controls/existing_sentinel_output-workdir",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-independent/refusal-controls/existing-output.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exitcode": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "parsed_refusal": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink"
+      },
+      "workdir_not_created": true,
+      "runtime_target_absent": true,
+      "sentinel_bytes_unchanged": true,
+      "dangling_symlink_unchanged": true,
+      "symlink_target_absent": true,
+      "runtime_snapshot_unchanged": true,
+      "instrument_files_unchanged": true,
+      "git_status": ""
+    },
+    {
+      "case": "dangling_symlink_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/exp_interoception_sample_age_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-interoception-age-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-independent/refusal-controls/dangling_symlink_output-workdir",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/interoception-age-independent/refusal-controls/dangling-output.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "exitcode": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "parsed_refusal": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink"
+      },
+      "workdir_not_created": true,
+      "runtime_target_absent": true,
+      "sentinel_bytes_unchanged": true,
+      "dangling_symlink_unchanged": true,
+      "symlink_target_absent": true,
+      "runtime_snapshot_unchanged": true,
+      "instrument_files_unchanged": true,
+      "git_status": ""
+    }
+  ],
+  "runtime_entry_count": 1101,
+  "runtime_regular_file_count": 1010,
+  "runtime_snapshot_sha256": "e7852e90195c5301b4f1d40241a8c3fbb868b3c8b3a9542556a8b91407d18740",
+  "source_sha256": {
+    "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/exp_interoception_sample_age_2026_11_30.py": "96598e79f64572aec382dda66642e8a907730faed4476b9ea47a3be0977772a5",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+  },
+  "sentinel_sha256": "9a28dc8e289b844a15fe6ad7a2f8eab6e8a009a2a745c8809828e711cc7dce9b",
+  "dangling_symlink_target": "/workspace/scratch/2c1bbb32384d/interoception-age-independent/refusal-controls/absent-symlink-target.json",
+  "driver_sha256": "433300eb4433235096781a607f692b5717fd848ef277d8c67433af5673a944b3"
+}

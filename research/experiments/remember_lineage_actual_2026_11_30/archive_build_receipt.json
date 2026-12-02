@@ -1,0 +1,40 @@
+{
+  "archives": [
+    {
+      "archive": "nex_g55_source_history_2026_11_30.tar.xz",
+      "archive_bytes": 39932,
+      "archive_sha256": "d17dfb5df5cce4f22694124d3c658c7db8470e73a49450f2fa52dc79da6798fb",
+      "member_count": 18,
+      "uncompressed_member_bytes": 319281
+    },
+    {
+      "archive": "nex_g55_actual_complete_evidence_2026_11_30.tar.xz",
+      "archive_bytes": 308336,
+      "archive_sha256": "430ec1198c9f1d44028d90555c35c8b974910db1d6e6f6fb6f9bb53d26c9940c",
+      "member_count": 32,
+      "uncompressed_member_bytes": 39707261
+    },
+    {
+      "archive": "nex_g55_canonical_stores_2026_11_30.tar.xz",
+      "archive_bytes": 32772,
+      "archive_sha256": "42c4229c053efb9e1843dc62c5e74b9e24717abc319539dea39176208c6ede37",
+      "member_count": 66,
+      "uncompressed_member_bytes": 6733824
+    },
+    {
+      "archive": "nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz",
+      "archive_bytes": 509460,
+      "archive_sha256": "f12c46155ba8aacd843989d9583c3e92a131e8c3a0746f31425364d1f4ae9c95",
+      "member_count": 44,
+      "uncompressed_member_bytes": 14188100
+    }
+  ],
+  "total_members": 160,
+  "total_original_bytes": 60948466,
+  "all_original_bytes_unchanged_after_packaging": true,
+  "canonical_store_files": 66,
+  "successful_store_files": 54,
+  "failed_store_files": 12,
+  "new_g73_report_excluded": true,
+  "runtime_and_private_git_excluded": true
+}

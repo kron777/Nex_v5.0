@@ -1,0 +1,31 @@
+    def speak(self, req: VoiceRequest, beliefs: Optional[str] = None,
+              belief_count: int = 0) -> VoiceResponse:
+        system = build_system_prompt(
+            req.register, req.context, beliefs=beliefs,
+            self_report_examples=req.self_report_examples,
+        )
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": req.prompt},
+            ],
+            "temperature": req.temperature,
+            "max_tokens": req.max_tokens,
+        }
+        raw = self._request_fn(self.url, payload)
+        raw_content = raw["choices"][0]["message"]["content"]
+        # C3 2026-05-09: single-source strip; fallback_fired=True when cleaned
+        # was empty and original deflection text was returned.
+        text, deflection_fired = _strip_role_framing_with_status(raw_content)
+        return VoiceResponse(
+            text=text,
+            register=req.register,
+            raw=raw,
+            deflection_fired=deflection_fired,
+            deflection_user_mirror=(
+                bool(_MIRROR_PHRASES.search(req.prompt)) if deflection_fired else False
+            ),
+            deflection_belief_count=belief_count,
+            raw_llm_output=raw_content[:500] if deflection_fired else "",
+        )

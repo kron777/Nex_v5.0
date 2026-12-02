@@ -1,0 +1,121 @@
+{
+  "kind": "Independent completed CI metadata and full decoded-log verification",
+  "observed_at_utc": "2026-11-30T19:50:21.257653+00:00",
+  "repository": "kron777/Nex_v5.0",
+  "pr": 506,
+  "published_head": "6165b8a362db868db69c697ac9e925ffbbbeba47",
+  "actual_checked_out_merge": "aa74dcba3c201fa18d3bab25f84543de8da28b1d",
+  "actual_merge_base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "run_id": 46497956761,
+  "job_id": 142127833585,
+  "run_number": 3899,
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "all_steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Build disposable test image",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Verify sandbox and run full baseline suite",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    }
+  ],
+  "counts": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests": 86,
+    "pytest_seconds": 166.49
+  },
+  "known_intentional_deselections": 0,
+  "merge_message_line": "2026-11-30T19:41:27.0605456Z HEAD is now at aa74dcba Merge 6165b8a362db868db69c697ac9e925ffbbbeba47 into a5648e35ba71a949259a50a898845f66ec834431",
+  "actual_git_log_output_line": "2026-11-30T19:41:27.0689023Z aa74dcba3c201fa18d3bab25f84543de8da28b1d",
+  "pytest_summary_line": "2026-11-30T19:46:06.6276803Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 166.49s (0:02:46)",
+  "deselection_line": "2026-11-30T19:43:19.6311823Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run.",
+  "sandbox_probe_line": "2026-11-30T19:43:19.5451279Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network",
+  "baseline_line": "2026-11-30T19:46:08.6328568Z [baseline] OK — no failures outside the known-intentional set.",
+  "map_line": "2026-11-30T19:46:10.2985138Z 30 nodes | 0 unverified | 12 dark | 2 blocked",
+  "map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2
+  },
+  "warnings_and_unblock_lines_retained_without_deduplication": [
+    "2026-11-30T19:41:39.3801858Z #10 1.754 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "2026-11-30T19:41:55.5710212Z #10 17.94 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "2026-11-30T19:42:14.0601723Z #10 36.43 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "2026-11-30T19:46:10.2985436Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+    "2026-11-30T19:46:10.2985738Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+    "2026-11-30T19:46:10.2986003Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+    "2026-11-30T19:46:10.2986194Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+    "2026-11-30T19:46:10.2986859Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)",
+    "2026-11-30T19:46:10.2987128Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)",
+    "2026-11-30T19:46:10.6174816Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "log_identity": {
+    "path": "/workspace/scratch/25c5ad78cfdc/g55-publication-ci/pytest-job-142127833585.decoded-utf8.log",
+    "bytes": 165608,
+    "sha256": "ca9235a8fce503e9135bdcd225ee8e37bd0d9ac97ab905a8e0cd17e4d89a7ee0"
+  },
+  "exact_decoded_log_matches_saved_connector_string": true,
+  "encoding_note": "UTF-8 encoding of the complete decoded connector string; original BOM and final newline retained. This is not a claim of raw HTTP log transport byte identity.",
+  "initial_workflow_observation": {
+    "workflow_runs": [
+      {
+        "id": 46497956761,
+        "name": "tests",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_number": 3899,
+        "jobs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46497956761/jobs",
+        "logs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46497956761/logs",
+        "workflow_id": 380422033
+      }
+    ]
+  },
+  "pr_metadata_at_observation": {
+    "draft": true,
+    "merged": false,
+    "state": "open",
+    "updated_at": "2026-11-30T19:42:54Z"
+  },
+  "scope": "Full-suite CI on the actual pull-request merge. Standalone G55 canonical research executions are separate evidence; neither execution is native-browser, real-model or live-host evidence.",
+  "status_refresh_note": "One initial workflow read reported in_progress. After source review, one job lookup found completed success, followed by completed run metadata and the full job log. No repeated unchanged-state polling.",
+  "verifier_source": {
+    "path": "/workspace/scratch/25c5ad78cfdc/g55-publication-ci/verify_completed_ci.py",
+    "bytes": 5582,
+    "sha256": "9de7017daf6458bfc0cb2d13198444843a2827cf6e2e2d9904072a3902fc016a"
+  }
+}

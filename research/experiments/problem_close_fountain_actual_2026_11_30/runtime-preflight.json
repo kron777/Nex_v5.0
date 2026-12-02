@@ -1,0 +1,10 @@
+{
+  "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-review505",
+  "head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "clean_porcelain": true,
+  "named_pins_verified": 52,
+  "protocol_sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+  "status": "independent runtime prepared; no fixture imported or executed",
+  "scope": "One fresh detached exact runtime for independent review/reproduction. No existing worktree edited and no stage owner constructed."
+}

@@ -1,0 +1,123 @@
+"""Offline extracted-source fixture, not a canonical NEX runtime test."""
+from pathlib import Path
+import hashlib, json, sqlite3, sys, threading
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parent
+PINS = {
+    'metacog_slice.py.txt': '1891f120322ae8608244932dcc7597b6c91637e4',
+    'crystallizer_slice.py.txt': 'a7caab0041decae4b2dc0d88b9141b02a3c37bc8',
+}
+T = 1_000_000
+# Synthetic minimal tables. groove_alerts columns match the source schema;
+# stillness_log columns match the conversations migration. No runtime DBs.
+DDL = '''
+CREATE TABLE groove_alerts(id INTEGER PRIMARY KEY AUTOINCREMENT,
+ detected_at REAL NOT NULL, alert_type TEXT NOT NULL, severity REAL NOT NULL,
+ pattern TEXT, sample_belief_ids TEXT, window_size INTEGER NOT NULL, acknowledged_at REAL);
+CREATE TABLE meta_cognition_events(id INTEGER PRIMARY KEY AUTOINCREMENT,
+ event_type TEXT NOT NULL, description TEXT NOT NULL, severity REAL NOT NULL,
+ source TEXT NOT NULL, created_at REAL NOT NULL, resolved_at REAL);
+CREATE TABLE stillness_log(id INTEGER PRIMARY KEY AUTOINCREMENT,
+ started_at REAL NOT NULL, duration_s REAL NOT NULL, expires_at REAL NOT NULL,
+ trigger TEXT NOT NULL, groove_count INTEGER NOT NULL);
+'''
+
+def load(name, ns):
+    b = (ROOT / name).read_bytes()
+    assert hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest() == PINS[name]
+    exec(compile(b, name, 'exec'), ns)
+    return ns
+
+class DB:
+    def __init__(self, conn, calls, owner):
+        self.conn, self.calls, self.owner = conn, calls, owner
+    def read(self, sql, params=()):
+        rows = self.conn.execute(sql, params).fetchall()
+        self.calls.append([self.owner, 'read', sql, list(params), [dict(r) for r in rows]])
+        return rows
+    def read_one(self, sql, params=()):
+        r = self.conn.execute(sql, params).fetchone()
+        self.calls.append([self.owner, 'read_one', sql, list(params), dict(r) if r else None])
+        return r
+    def write(self, sql, params=()):
+        cur = self.conn.execute(sql, params)
+        self.conn.commit()
+        self.calls.append([self.owner, 'write', sql, list(params), cur.lastrowid, cur.rowcount])
+        return cur.lastrowid
+
+class ErrorTap:
+    def __init__(self): self.calls = []
+    def record(self, message, **kwargs):
+        self.calls.append({'message': message, **{k: str(v) if k == 'exc' else v for k,v in kwargs.items()}})
+
+class Case:
+    def __init__(self, name):
+        self.name, self.calls, self.narrative, self.steps = name, [], [], []
+        self.err, self.clock = ErrorTap(), SimpleNamespace(now=T)
+        clock = SimpleNamespace(time=lambda: self.clock.now)
+        # Separate DBs preserve the two-store boundary in the source. DDL is
+        # split below, not canonical initialization; no real Writer worker.
+        self.b = sqlite3.connect(':memory:'); self.c = sqlite3.connect(':memory:')
+        for conn in (self.b, self.c): conn.row_factory = sqlite3.Row
+        ddl = DDL.strip().split(';')
+        self.b.executescript(ddl[0]+';')
+        self.c.executescript(';'.join(ddl[1:]))
+        m = load('metacog_slice.py.txt', {'time':clock,'errors':self.err})
+        g = load('crystallizer_slice.py.txt', {'time':clock,'errors':self.err,'_LOG_SOURCE':'fixture-crystallizer'})
+        self.node = m['Extracted'](); self.guard = g['Guard']()
+        self.node._writer = DB(self.c,self.calls,'metacognition-writer')
+        self.node._reader = DB(self.c,self.calls,'metacognition-reader')
+        self.node._beliefs_reader = DB(self.b,self.calls,'groove-reader')
+        self.node._narrative = SimpleNamespace(write_narrative=lambda *a:self.narrative.append(list(a)))
+        self.node._lock = threading.Lock(); self.node._cached_recent = ['fixture-cache']
+        self.guard._conversations_reader = DB(self.c,self.calls,'crystallizer-reader')
+        self.fixture = DB(self.b,self.calls,'fixture-producer')
+    def seed(self, at):
+        return self.fixture.write('INSERT INTO groove_alerts(detected_at,alert_type,severity,pattern,sample_belief_ids,window_size) VALUES(?,?,?,?,?,?)',(at,'exact_repetition',0.7,'same pattern','[10,11,12]',3))
+    def ack(self, id, at):
+        self.fixture.write('UPDATE groove_alerts SET acknowledged_at=? WHERE id=?',(at,id))
+    def snap(self):
+        return {t:[dict(r) for r in conn.execute('SELECT * FROM '+t+' ORDER BY id')] for conn,t in [(self.b,'groove_alerts'),(self.c,'meta_cognition_events'),(self.c,'stillness_log')]}
+    def step(self, at, *, tick=True):
+        self.clock.now = at
+        before = self.snap(); n0=len(self.narrative); i0=len(self.calls); e0=len(self.err.calls)
+        pre = self.guard.check()
+        if tick: self.node.tick()
+        post = self.guard.check()
+        after = self.snap()
+        selected = [row['id'] for call in self.calls[i0:] if call[0]=='groove-reader' for row in call[4]]
+        new_narrative = self.narrative[n0:]
+        assert selected == [a[2] for a in new_narrative], (selected,new_narrative)
+        assert before['groove_alerts']==after['groove_alerts']
+        assert len(after['meta_cognition_events'])-len(before['meta_cognition_events']) == len(selected)
+        assert all(c.get('level')=='INFO' and 'exc' not in c for c in self.err.calls[e0:]), self.err.calls[e0:]
+        s = {'now':at,'tick':tick,'before':before,'after':after,'guard_before':pre,'guard_after':post,'selected_ids':selected,'narrative_tap':new_narrative,'calls':self.calls[i0:],'diagnostics':self.err.calls[e0:]}
+        self.steps.append(s); return s
+    def finish(self):
+        assert not self.b.in_transaction and not self.c.in_transaction
+        result={'name':self.name,'steps':self.steps,'all_adapter_calls':self.calls,'all_diagnostics':self.err.calls,'final':self.snap()}
+        self.b.close(); self.c.close(); return result
+
+cases=[]
+a=Case('one-unacknowledged-replayed'); a.seed(T)
+for offset, n, hold, counts in [(1,1,False,[]),(2,2,False,[]),(3,3,True,[3]),(4,4,True,[3])]:
+    s=a.step(T+offset); assert s['selected_ids']==[1] and len(s['after']['meta_cognition_events'])==n and (s['guard_after'] is None)==hold and [r['groove_count'] for r in s['after']['stillness_log']]==counts
+s=a.step(T+63,tick=False); assert s['guard_after']=='reached-after-guard'
+s=a.step(T+63); assert s['selected_ids']==[1] and s['guard_before']=='reached-after-guard' and s['guard_after'] is None and [r['groove_count'] for r in s['after']['stillness_log']]==[3,5]
+cases.append(a.finish())
+a=Case('acknowledgement-after-first'); a.seed(T); s=a.step(T+1); assert s['selected_ids']==[1]; a.ack(1,T+1.5)
+for offset in [2,3]:
+    s=a.step(T+offset); assert s['selected_ids']==[] and s['guard_after']=='reached-after-guard' and len(s['after']['meta_cognition_events'])==1 and not s['after']['stillness_log']
+cases.append(a.finish())
+a=Case('three-distinct-alert-ids'); [a.seed(T+d) for d in [-2,-1,0]]
+s=a.step(T+1); assert s['selected_ids']==[3,2,1] and s['guard_after'] is None and [r['groove_count'] for r in s['after']['stillness_log']]==[3]
+assert len({(r['description'],r['source'],r['severity']) for r in s['after']['meta_cognition_events']})==1
+cases.append(a.finish())
+a=Case('strict-alert-age-boundary'); a.seed(T)
+s=a.step(T+599); assert s['selected_ids']==[1]
+s=a.step(T+600); assert s['selected_ids']==[] and s['guard_after']=='reached-after-guard' and len(s['after']['meta_cognition_events'])==1
+cases.append(a.finish())
+a=Case('empty-pool'); s=a.step(T+1); assert not s['selected_ids'] and not s['after']['meta_cognition_events'] and s['guard_after']=='reached-after-guard'; cases.append(a.finish())
+receipt={'scope':'exact groove-prefix and detector/write/stillness methods + exact crystallizer guard; synthetic SQLite adapters, virtual clock, narrative/diagnostic taps, trace=None; not complete tick or crystallizer','source_ref':'997d8dac1a2272ba2a8219f2a966a1bda84abba8','slice_git_blobs':PINS,'python':sys.version,'sqlite':sqlite3.sqlite_version,'cases':cases}
+print(json.dumps(receipt,indent=2,ensure_ascii=False,sort_keys=True))

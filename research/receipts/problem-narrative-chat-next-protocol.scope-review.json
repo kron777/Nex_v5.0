@@ -1,0 +1,121 @@
+{
+  "prepared_utc": "2026-11-30T15:10:35Z",
+  "status": "author_source_scope_review_complete_no_fixture_execution",
+  "reviewer": "/root/two_status_review",
+  "protocol_sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a",
+  "decision": "Useful incremental composition measurement; existing direct filter semantics and positive route delivery must be credited.",
+  "unique_boundary": "One original ProblemMemory.open and its original persisted problem_opened hook feed both actual PM and narrative consumers through three Flask requests and the original VoiceClient payload builder.",
+  "prior_tests_inspected": [
+    {
+      "path": "tests/test_self_narrative.py",
+      "scope": "Stored original problem_opened hook; direct formatter match/nonmatch/cap tests."
+    },
+    {
+      "path": "tests/test_problem_memory.py",
+      "scope": "Original open/resume/matching/format, natural multiword queries and punctuation."
+    },
+    {
+      "pr": 449,
+      "scope": "Repeated actual groove consumer into two direct reflective formatters."
+    },
+    {
+      "pr": 450,
+      "scope": "Real Metacognition/SelfNarrative through actual chat gap branch and positive VoiceClient user-payload delivery."
+    },
+    {
+      "pr": 452,
+      "scope": "Rut producer and direct topic-filter controls."
+    },
+    {
+      "pr": 493,
+      "scope": "Original repeated groove consumption and source-ID retention; route-equivalent direct topic-filter controls, no Flask."
+    },
+    {
+      "pr": 497,
+      "scope": "Directly seeded problem plus actual FocusLoop/PM/Flask/VoiceClient gap-counter measurement; no real PM.open narrative hook."
+    }
+  ],
+  "source_search_scope": {
+    "paths": [
+      "tests/",
+      "research/",
+      "INDEX.md",
+      "PHASE0_HANDOFF.md",
+      "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "theory_x/SELF_NARRATIVE_SPEC.md"
+    ],
+    "terms": [
+      "SelfNarrative",
+      "self_narrative",
+      "problem_opened",
+      "current_topic",
+      "narrative_log",
+      "literal topic",
+      "LIKE",
+      "ProblemMemory",
+      "format_for_prompt"
+    ],
+    "matched_existing_research": [
+      "research/NEX_COUNTERFACTUAL_SELECTION_NEXT_PROTOCOL_2026-11-30.md",
+      "research/NEX_SELFMODEL_TWO_STATUS_ACTUAL_2026-11-30.md",
+      "research/NEX_THOUGHT_PACKET_AND_COMMITMENT_NEAR_MATCHES_2026-11-29.md"
+    ],
+    "concurrent_working_tree_G51_artifacts": "Observed root's in-progress G-51 publication additions. They are separately assigned and not treated as prior committed narrative-chat experiments.",
+    "exact_previous_same_producer_parallel_consumer_three_request_study_located": false,
+    "limit": "Absence is scoped, not universal."
+  },
+  "protocol": {
+    "title": "your attention continuity",
+    "description": "Track attention continuity across successive exchanges.",
+    "prompts": [
+      "your attention continuity",
+      "Tell me about your attention continuity",
+      "your attention continuity"
+    ],
+    "original_opens": 1,
+    "original_narrative_writes": 1,
+    "http_chat_posts": 3,
+    "expected_problem_selection": "same actual source ID in all three",
+    "expected_narrative_query_counts": [
+      1,
+      0,
+      1
+    ],
+    "expected_narrative_sentence_counts_in_user_messages": [
+      1,
+      0,
+      1
+    ],
+    "expected_narrative_sentence_counts_in_system_messages": [
+      0,
+      0,
+      0
+    ],
+    "expected_problem_block_presence": [
+      true,
+      true,
+      true
+    ],
+    "predictions_not_results": true
+  },
+  "required_discriminators": [
+    "Actual successful original tag generate return, persisted tags, captured stderr and no fallback diagnostic.",
+    "Exactly one original persisted narrative with original producer source_id/content/trigger/timestamp.",
+    "Three actual successful narrative Reader queries; middle [] cannot be a caught failure.",
+    "Original PM matching returns same ID and original full problem block reaches each actual user payload.",
+    "Complete narrative sentence is the oracle; title alone is confounded by raw prompt and PM context.",
+    "Fresh non-admin sessions and neutral fixed transport response prevent history contamination; one original speak and request callback per case.",
+    "Preserve real surrounding retrieval and legitimate use_count changes; do not erase or assume equal retrieval sets.",
+    "No clock patches; raw timestamps/age strings retained; no full payload equality inference.",
+    "Unchanged measured problem/narrative rows; canonical persistence, cleanup, binding restoration, raw comparisons and output refusals."
+  ],
+  "scoped_limitations": [
+    "SQL LIKE parameters preserve unescaped % and _ semantics; chosen prompts contain neither.",
+    "Historical draft and introduction describe matching, but do not settle current relevance policy.",
+    "Fixture instantiates declared real owners, not full boot, host services, external models or native GUI.",
+    "Optional VoiceEngine is absent; live use_substrate behavior is not characterized.",
+    "Model transport callback receives payload; no provider acceptance or model uptake claim.",
+    "No truncation/wildcard/retention/fairness/semantic-policy variant, selected remedy, Gate 0 advancement or authority change."
+  ],
+  "execution": "No fixture, test, historical CI rerun or new runtime observation performed during this source review."
+}

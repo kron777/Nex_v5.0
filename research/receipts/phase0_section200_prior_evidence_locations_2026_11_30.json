@@ -1,0 +1,72 @@
+{
+  "scope": "Exact placement of already-completed CI and prior narrative publication reviews; no new CI run or experiment.",
+  "ci_receipts": [
+    {
+      "head": "2dd30209b276c945c863ab602734463c5d45dfa7",
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/phase0_2dd30209_ci_2026_11_30.json",
+      "bytes": 1959,
+      "sha256": "7283b972439069eabd9260fa57d0a9dbc024f6b6dac7a0c8a5c81b0d2ad58587",
+      "publication_file": "phase0_2dd30209_ci_2026_11_30.json"
+    },
+    {
+      "head": "2dd30209b276c945c863ab602734463c5d45dfa7",
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-ci/phase0_2dd30209_ci_independent_2026_11_30.json",
+      "bytes": 8304,
+      "sha256": "1151f58ddb1bfa28fb4934f596630ed98aaa2b9bab7ebe2c93aaabca16f4b997",
+      "publication_file": "phase0_2dd30209_ci_independent_2026_11_30.json"
+    },
+    {
+      "head": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4",
+      "path": "/workspace/scratch/2c1bbb32384d/g83-publication-ci/phase0_1e3dd15d_ci_2026_11_30.json",
+      "bytes": 1752,
+      "sha256": "4cb9e11cc56a117baa3a31d4335b1ec213b4ac101d770438c5b88e37b200e961",
+      "publication_file": "phase0_1e3dd15d_ci_2026_11_30.json"
+    },
+    {
+      "head": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4",
+      "path": "/workspace/scratch/2c1bbb32384d/g83-publication-ci-independent/phase0_1e3dd15d_ci_independent_2026_11_30.json",
+      "bytes": 5142,
+      "sha256": "7b48dfe381204b2fd4490b90929df7d58836bba4bd0b7cb08cafd2ab5e80be6f",
+      "publication_file": "phase0_1e3dd15d_ci_independent_2026_11_30.json"
+    },
+    {
+      "head": "ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+      "path": "/workspace/scratch/2c1bbb32384d/g76-publication-ci/phase0_ae34b1c6_ci_2026_11_30.json",
+      "bytes": 1760,
+      "sha256": "80e57737b545dd3cd0a55399a43e49ad85c0eede462e228bde8552db9b1fbf01",
+      "publication_file": "phase0_ae34b1c6_ci_2026_11_30.json"
+    },
+    {
+      "head": "ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+      "path": "/workspace/scratch/2c1bbb32384d/g76-publication-ci-independent/phase0_ae34b1c6_ci_independent_2026_11_30.json",
+      "bytes": 5032,
+      "sha256": "e2b321d9fea461b647fd2fa4f45cd7d32ab771b03211294d6657064ba9703e90",
+      "publication_file": "phase0_ae34b1c6_ci_independent_2026_11_30.json"
+    }
+  ],
+  "ci_log_and_metadata_archive": "phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+  "archive_member_count": 12,
+  "exact_log_count": 3,
+  "additional_metadata_json_members": 9,
+  "root_and_peer_complete_log_bytes_equal": true,
+  "publication_reviews": [
+    {
+      "role": "intermediate content review",
+      "original": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-review/publication-review-6c580a2a.json",
+        "bytes": 42666,
+        "sha256": "62effcb6860517967671a610c2501c4d410c2bc5f5014a9511af711542a9e3c6"
+      },
+      "publication_file": "phase0_problem_narrative_publication_content_review_2026_11_30.json"
+    },
+    {
+      "role": "final exact-tree publication review",
+      "original": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-review/publication-review-d041adea.json",
+        "bytes": 9557,
+        "sha256": "cbc15f89cf9f677f23d5f618301efa6950a95ae4110bc8442980699bc8256b81"
+      },
+      "publication_file": "phase0_problem_narrative_publication_review_2026_11_30.json"
+    }
+  ]
+}

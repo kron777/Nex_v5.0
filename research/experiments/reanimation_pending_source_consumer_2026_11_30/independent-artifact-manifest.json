@@ -1,0 +1,60 @@
+{
+  "status": "private_additive_g80_review_complete",
+  "reviewer": "/root/two_status_review",
+  "archive_and_report_unchanged": true,
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent-source-and-full-raw-review.json",
+      "sha256": "0ca6c16d28d6a42c60ac523685da2ddffa90f447c4b22971329acfc6484ccb98",
+      "bytes": 12107
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.execution.json",
+      "sha256": "6ab430f98fc2d7333f63f64688bfdb3f7f9775663dded0b9691bf127f8105469",
+      "bytes": 2489
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.full-raw-comparison.json",
+      "sha256": "4b5e7b3cfffb4e7b177acaf4adeff5f5bf9dfcf814d181c8be385729abb62757",
+      "bytes": 656
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.pre-execution-review.json",
+      "sha256": "f3550972111266fe8490d6280986aa0d3a272f1af643fc2e3d9535b04e78dc83",
+      "bytes": 6480
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g80-reanimation-independent/independent.results.json",
+      "sha256": "da7c8eb0800d75c85db30f61bec08eeab151a1fdea0b2099c6238e7f16676fd5",
+      "bytes": 39751
+    }
+  ],
+  "unpacked_archive_inventory": [
+    {
+      "relative_path": "first.json",
+      "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd",
+      "bytes": 39751
+    },
+    {
+      "relative_path": "probe.py",
+      "sha256": "eeafdbe289d0e217957b18c3018f0d108935c0810a758df9ba1e3ac3bbe8cb5e",
+      "bytes": 4849
+    },
+    {
+      "relative_path": "second.json",
+      "sha256": "ffc3e749a63e88b73705807c5316b4517a2b1affaa2053205423ffd99cb092fd",
+      "bytes": 39751
+    },
+    {
+      "relative_path": "source/generator_excerpt.txt",
+      "sha256": "880b236c8beeab61c293c731e0a6e0c5680a01135de613110e7b8d050b99e6ac",
+      "bytes": 662
+    },
+    {
+      "relative_path": "source/reanimate.py",
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+      "bytes": 1274
+    }
+  ],
+  "exactly_one_independent_unchanged_replay": true
+}

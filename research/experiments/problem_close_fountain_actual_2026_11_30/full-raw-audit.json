@@ -1,0 +1,1567 @@
+{
+  "verdict": "PASS_WITH_EXPLICIT_SCOPE_QUALIFICATION",
+  "driver_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+  "audit_script_sha256": "7417467d0d28707a58760e76a777829eb1d37167e16586e1b0daf2151342f08c",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "all_three_runs": {
+    "author": {
+      "status": "PASS",
+      "named_source_pin_count": 48,
+      "imported_python_count": 88,
+      "overlap_count": 40,
+      "source_union_count": 96,
+      "source_union_exact_505_verified": {
+        "alpha.py": "6c959b36694a3c5e00a62931df7e729a3037e9a25e779df78667a59ef1132eee",
+        "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+        "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+        "keystone.py": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd",
+        "nex_config.py": "60113f2e62d5141c40887d7d03da15df52a78aff2ab3b895e555054a0b30c0ab",
+        "run.py": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+        "substrate/blacklist_seeds.py": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0",
+        "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+        "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+        "substrate/koan_seeds.py": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458",
+        "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+        "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+        "substrate/schema/beliefs.sql": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+        "substrate/schema/conversations.sql": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+        "substrate/schema/dynamic.sql": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a",
+        "substrate/schema/intel.sql": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b",
+        "substrate/schema/probes.sql": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63",
+        "substrate/schema/sense.sql": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126",
+        "substrate/source_kind.py": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c",
+        "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+        "theory_x/__init__.py": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c",
+        "theory_x/diversity/embeddings.py": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d",
+        "theory_x/diversity/residue.py": "038a63466c6123bfa456b806351d9d2d9bfeae108604afe535e413fe8612b8a4",
+        "theory_x/stage2_dynamic/__init__.py": "b6209f7bd69e68079e49fa3ac01c6bbcc6cb5eae7429ec06d077edeb495d8909",
+        "theory_x/stage2_dynamic/bonsai.py": "9c84e3be7c0431a5ad7e8e7b4c8dd6894b6ed307600975aefd9a05898f5d0eb4",
+        "theory_x/stage2_dynamic/membrane.py": "f28f7d21015012cbc3abdfd524cc06c021121ade91106060e3ccb64334fdce51",
+        "theory_x/stage6_fountain/__init__.py": "b86f2944150ea79283de092c8c0ac5a7571d3ea8c53abc498262923d4fa08971",
+        "theory_x/stage6_fountain/crystallizer.py": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a",
+        "theory_x/stage6_fountain/generator.py": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+        "theory_x/stage6_fountain/readiness.py": "f29c020f1c57a7f83a133057266f4afaefca9f48f20609fb75b34bce9efdb433",
+        "theory_x/stage7_sustained/__init__.py": "c8bb8b9f45640563597a9910786dd9fa52cd3df5267b19fecc161605fa723c46",
+        "theory_x/stage7_sustained/problem_classify.py": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45",
+        "theory_x/stage7_sustained/problem_memory.py": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3",
+        "theory_x/stage_affect/compositional_emotion.py": "32f5d74148dc06bf249841c9ea20ebce1c6a2b7868826d9ccea86fc00ad51149",
+        "theory_x/stage_self_narrative/__init__.py": "8d8f0cbb1698fbd2db64d8522e92fa80cd19dcfea3c108e4e63a666834a2fbf7",
+        "theory_x/stage_self_narrative/self_narrative.py": "7dfe3adbc9e98627a1ddc8dfa8c7b97a06c13ee5f171633bc28fe4e2a4c155f2",
+        "theory_x/stage_tom/global_workspace.py": "99f90319babb2bfb5389604a541f780eb6dffc2717ae640dc01253ef2123e2ba",
+        "theory_x/stage_tom/raga_detector.py": "83c95315c435e407d06058fb91d7fcf5f564d7eb36ea816c826a29cbe99c7aa4",
+        "theory_x/stage_tom/recursive_self.py": "449354d970abd22b8fd9e77cee27f5536177a75152e6e7b7c2c9ee801acf5483",
+        "theory_x/stage_tom/self_binding.py": "1412d35ce9528e68b099faea9ee9ad991a0fec00163af4170057a1b73a1fa65b",
+        "theory_x/substrate/activation.py": "90ccc4c9584e8b2436230709406142cabfacf9e131d13c0bee8ec1fbe6fcbb2a",
+        "theory_x/tag_protocol/__init__.py": "dc0f0935f9598d0d1f388a3e232d0324b6361f53e485109b288a940141d63b46",
+        "theory_x/tag_protocol/tag_ops.py": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead",
+        "theory_x/tag_protocol/writer_wrapper.py": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986",
+        "theory_x/world_bridge/selector.py": "1273710b2d007115eaaa3f3bb80890083965ef67a11faa2bd7c932d81b3b45e0",
+        "voice/llm.py": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+        "voice/registers.py": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09",
+        "speech/__init__.py": "9bea28b78dbc026e5d9e53f6a148be881bff76ddd89d02794feb2968d623652d",
+        "speech/config.py": "57d69c6932332116e1e84fe56092840b3ba3b409eac4f2cc89289d19f070fc17",
+        "speech/governor.py": "38bfe9a931af63f9a535f9f8719905f2e894b7a9be0ded59b691b47603d82130",
+        "speech/kokoro_backend.py": "17f5430dced7d0bf67bf00072bf2d9067b75b8f3d7d72548230cb91fb9ba0774",
+        "speech/player.py": "f7362a02db4c4e58df3210289fbb847244bde859e6d668bd7d5df73c78066369",
+        "speech/queue_consumer.py": "948daa3df29ffc28ac36619601f52fcb1e4689779baa0e26462aae27a1a70818",
+        "theory_x/diversity/__init__.py": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593",
+        "theory_x/diversity/boost.py": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402",
+        "theory_x/diversity/grader.py": "e295bf9899b3ef5cc3a5f23bf58f80455ace81c7e050080b5eb134c34c1dc290",
+        "theory_x/diversity/lineage.py": "a1b7150a16cd3300de10d441c9ef3521efbb4ac03f99ceac9866140c55c815ad",
+        "theory_x/diversity/loop.py": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f",
+        "theory_x/diversity/reanimate.py": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+        "theory_x/executive_control.py": "e10c1a2a6da279e4edb27e9a7a54888755e69c5094b76b2401f33e796dde7111",
+        "theory_x/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/memory/snapshot_writer.py": "aa2c862c8e0fc7534173f5be9ccb7858853b2d73547ea24103e4963e3fa47671",
+        "theory_x/modes/__init__.py": "9044913a2dcffdcd3fb40ab1cbc7df37bd3ac8ff77af476abeb137af5c30aaed",
+        "theory_x/modes/modes.py": "8422c89cd9aa798e8fe9f91ec9c908a513f3151fe4b18a90186f4f8bdff40f66",
+        "theory_x/modes/state.py": "5e4afe3a222742ff059bb20daef38a6249ce5af14b4cabef806c0c67bfeae2a4",
+        "theory_x/stage2_dynamic/attention.py": "9409c1a68e6dccd9afcd5299a826bf3eadb7166fd6153780980b316a5480ebf2",
+        "theory_x/stage2_dynamic/consolidation.py": "639b8483395ae4130efbe2e911124ab70c747b0a1bc77f7cd0824e913f444bfa",
+        "theory_x/stage2_dynamic/crystallization.py": "06f98c1de3dc4fd099fc1dde253ab3759589fcac55597e032ac5939452b86e4c",
+        "theory_x/stage2_dynamic/emergent_drives.py": "1c91c6bc5a62bd68b68bdbc8655f77a22e07120b15ce84869887b93f1433b7ab",
+        "theory_x/stage2_dynamic/pipeline.py": "b1fc232cf582e25553f0a5609236f9dd6038cce5ac82b1291f6062d579119095",
+        "theory_x/stage6_fountain/condenser.py": "f0eb832837f0ada56cd2f48f63e67caa0ea554b2f0e73cc80650219a531a609f",
+        "theory_x/stage_affect/__init__.py": "1229e4e25852117e7eec99c49efda9a8932da5751dee35df66497085715e0788",
+        "theory_x/stage_affect/affect_state.py": "6f98bde49807184cdcf4830b7f081fb6f503a9f6fd5713e57ebd23f69c33cfa8",
+        "theory_x/stage_emphasis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_emphasis/emphasis_engine.py": "a2f988d825adecd27ef67f1409ae5f4df33f8d8ada65f381fa2bb00aeb92cff9",
+        "theory_x/stage_emphasis/prediction_tracker.py": "e354b2a33fc62c222c7df47fd402103cf3af890f78e53b1ad63d7acda13a4353",
+        "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+        "theory_x/stage_gate/coherence_gate.py": "5a019236138059d6189c16e2050ee9ac930491c1c66e819b02c81d6a662523e2",
+        "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+        "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+        "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+        "theory_x/stage_throw_net/__init__.py": "bab7fddc7c23afde489412ca616d9894aa149efc10eeec95a2431662dc6c05e5",
+        "theory_x/stage_throw_net/monitor.py": "db87d1026b1cd81e462ffb4a37cf7c867cac631e269cff0e6a1a3f4cf030640e",
+        "theory_x/stage_throw_net/refinement_engine.py": "5257190accb297129501c7aa523623e91ec6a1583e0c139e331f13aadf4d222d",
+        "theory_x/stage_throw_net/throw_net_engine.py": "e391f1508afcd70fccd9c58fc3c592fbef8fa65432bfd596504da333434f5139",
+        "theory_x/stage_throw_net/time_fetch.py": "32fb33742d3d9eeb24c5b8cf54f016a6529674f1bd7167e3661a4a69c0832919",
+        "theory_x/stage_throw_net/trigger_detector.py": "5ecbbfcfa47c7cb280e52e79b52b0522d66c6a9dd366301ba88d9de81e9a302f",
+        "theory_x/stage_throw_net/voice_engine.py": "0b8c2747ed2482e936530d5ecdc9a152aa9ee99de4acb2eb7e0eb1bf38ab4ecf",
+        "theory_x/stage_tom/__init__.py": "d7f36fba9378ee4395b38a7454fef9ca1fc6f2d4fe8c77e725abe177b3b9b6c9",
+        "theory_x/stage_tom/self_mind_view.py": "45140168cd9e3b59498d7ec958c6909b1b4ac5602087b2fb399284bd7648e944",
+        "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377",
+        "theory_x/substrate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/world_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "voice/__init__.py": "7e7164ca8a81e5903f0729b57db10e84b18514c6f74014f3c1dc69c2b3a22d63"
+      },
+      "profile_target_count": 69,
+      "profile_totals": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer._run": 12,
+        "Writer.close": 12,
+        "Writer.submit": 430,
+        "Writer.write": 422,
+        "Writer.write_many": 8,
+        "Reader.read": 1097,
+        "Reader.read_one": 2,
+        "canonical.connect": 1182,
+        "TaggingBeliefWriter.__init__": 1,
+        "TaggingBeliefWriter.write": 10,
+        "tag_protocol.generate": 3,
+        "VoiceClient.__init__": 1,
+        "VoiceClient.speak": 0,
+        "FountainGenerator.__init__": 1,
+        "FountainGenerator._build_prompt": 3,
+        "FountainGenerator._retrieve_context_beliefs": 3,
+        "FountainGenerator.generate": 0,
+        "FountainGenerator._generate": 0,
+        "build_fountain": 0,
+        "build_dynamic": 0,
+        "DynamicState.status": 3,
+        "BonsaiTree.init_tree": 1,
+        "BonsaiTree.snapshot": 3,
+        "BonsaiTree.attend": 0,
+        "WorldBridgeSelector.__init__": 1,
+        "WorldBridgeSelector.select_and_log": 3,
+        "WorldBridgeSelector._identify_active_streams": 3,
+        "WorldBridgeSelector._compute_stream_cadences": 3,
+        "WorldBridgeSelector._log_selection": 3,
+        "WorldBridgeSelector._pick_events": 0,
+        "recursive_self.format_for_prompt": 3,
+        "recursive_self.perturbation": 6,
+        "recursive_self._bound_state": 6,
+        "self_binding.bind": 6,
+        "activation.bump_activation": 6,
+        "residue.pop_residue": 3,
+        "residue.save_residue": 0,
+        "reanimate.pop_reanimated": 0,
+        "errors.record": 3,
+        "errors._to_disk": 3,
+        "errors._disk_sink": 0,
+        "problem_classify.is_real_question": 9,
+        "problem_classify.is_template": 9,
+        "problem_classify.has_anchor": 9,
+        "crystallizer._has_anchor": 9,
+        "ProblemMemory._clean_tokens": 10,
+        "ProblemMemory.open": 3,
+        "ProblemMemory.close": 1,
+        "ProblemMemory.resume": 1,
+        "ProblemMemory.select_for_injection": 3,
+        "ProblemMemory.find_matching": 3,
+        "ProblemMemory.list_open": 3,
+        "ProblemMemory.format_for_prompt": 0,
+        "ProblemMemory.observe": 0,
+        "ProblemMemory.touch": 0,
+        "ProblemMemory.update_plan": 0,
+        "ProblemMemory.tick": 0,
+        "ProblemMemory.decay": 0,
+        "SelfNarrative.write_narrative": 4,
+        "SelfNarrative.format_for_prompt": 0,
+        "SelfNarrative.tick": 0,
+        "SelfNarrative.decay": 0,
+        "self_binding._read_emotion": 6,
+        "self_binding._read_raga": 6,
+        "self_binding._read_dominant_drive": 6,
+        "self_binding._read_attention": 6,
+        "self_binding._read_substrate": 6
+      },
+      "observed_method_records": 148,
+      "canonical_api_records": 1529,
+      "canonical_api_phase_decomposition": {
+        "arguments_closed": {
+          "read": 2
+        },
+        "arguments_open": {
+          "read": 2
+        },
+        "arguments_resumed": {
+          "read": 2
+        },
+        "build_closed": {
+          "read": 17,
+          "write": 7,
+          "write_many": 2
+        },
+        "build_open": {
+          "read": 17,
+          "write": 8,
+          "write_many": 2
+        },
+        "build_resumed": {
+          "read": 17,
+          "write": 7,
+          "write_many": 2
+        },
+        "canonical_initialization": {
+          "write": 368,
+          "write_many": 2
+        },
+        "construct_components": {
+          "write": 24,
+          "read": 1
+        },
+        "control_close": {
+          "read_one": 1,
+          "write": 2
+        },
+        "control_resume": {
+          "read_one": 1
+        },
+        "matcher_closed": {
+          "read": 1
+        },
+        "matcher_open": {
+          "read": 1
+        },
+        "matcher_resumed": {
+          "read": 1
+        },
+        "observer_store_after_close": {
+          "read": 127
+        },
+        "observer_store_after_closed": {
+          "read": 133
+        },
+        "observer_store_after_open": {
+          "read": 133
+        },
+        "observer_store_after_resume": {
+          "read": 127
+        },
+        "observer_store_after_resumed": {
+          "read": 133
+        },
+        "observer_store_constructed": {
+          "read": 131
+        },
+        "observer_store_initialized": {
+          "read": 127
+        },
+        "observer_store_produced": {
+          "read": 125
+        },
+        "problem_production": {
+          "write": 6
+        }
+      },
+      "canonical_statement_outcomes": 5046,
+      "connection_events": 1182,
+      "retained_partial_transcript_exact": true,
+      "all_three_stage_files_exact": true,
+      "source_and_captured_timestamp_aliases_validated": true,
+      "timestamp_normalization_applied": false,
+      "random_choices_normalized": false,
+      "constructor_existing_rows_unchanged": true,
+      "constructor_added_empty_dynamic_tables": [
+        "emphasis_log",
+        "fountain_prompt_blocks",
+        "fountain_retrieval_log",
+        "topic_gate_shadow_log"
+      ],
+      "constructor_canonical_api_calls": 25,
+      "close_writer_return": 3,
+      "close_writer_return_semantics": "Original cursor.lastrowid; before/after shows one target row changed in exactly state/resolved_at/last_touched_at, plus the separate narrative hook.",
+      "closed_resume_nine_column_projection_exact": true,
+      "stages": [
+        {
+          "stage": "open",
+          "selected_id": 1,
+          "stored_state": "open",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 1,
+          "prompt_utf8_bytes": 2850,
+          "prompt_characters": 2838,
+          "prompt_sha256": "b6d7f63613d1b1382a8d78a6000de2788d05c2d36d228f5a0ad5abca659a949d",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            13,
+            46
+          ],
+          "sampled_drift_examples": [
+            "i wonder why that feed went quiet",
+            "feeds are slow today",
+            "i keep coming back to that arxiv title"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 2,
+          "source_clock_values_retained": {
+            "builder_start": 1796055408.5891614,
+            "builder_end": 1796055408.6595778,
+            "retrieval_log": 1796055408.6061363,
+            "world_bridge": 1796055408.65146,
+            "self_binding": [
+              1796055408.6241212,
+              1796055408.6378942
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "stage": "closed",
+          "selected_id": 1,
+          "stored_state": "closed",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 0,
+          "prompt_utf8_bytes": 3816,
+          "prompt_characters": 3802,
+          "prompt_sha256": "369d57418756abcb1d970d0db07e93259a87535b8a88c6b635aca26c10af0a69",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            50,
+            35
+          ],
+          "sampled_drift_examples": [
+            "i keep coming back to that arxiv title",
+            "feeds are slow today",
+            "that's the third mention of this today"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 4,
+          "source_clock_values_retained": {
+            "builder_start": 1796055409.3190958,
+            "builder_end": 1796055409.3723783,
+            "retrieval_log": 1796055409.325564,
+            "world_bridge": 1796055409.3692534,
+            "self_binding": [
+              1796055409.3416657,
+              1796055409.3554752
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "stage": "resumed",
+          "selected_id": 1,
+          "stored_state": "closed",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 0,
+          "prompt_utf8_bytes": 3898,
+          "prompt_characters": 3884,
+          "prompt_sha256": "9b723b3c70d06594b6d5b9c7bb35d3f33088786b09ecd3fac786b2cc447f8aa5",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            50,
+            57
+          ],
+          "sampled_drift_examples": [
+            "i keep coming back to that arxiv title",
+            "something about the crypto branch pulls my attention",
+            "i wonder why that feed went quiet"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 5,
+          "source_clock_values_retained": {
+            "builder_start": 1796055410.022985,
+            "builder_end": 1796055410.0742226,
+            "retrieval_log": 1796055410.0288804,
+            "world_bridge": 1796055410.0710387,
+            "self_binding": [
+              1796055410.0443647,
+              1796055410.0577114
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "final_activation_rows": 5,
+      "error_statement_counts": {
+        "no such table: momentum": 3,
+        "no such table: affect_state": 6,
+        "no such table: identity_log": 3
+      },
+      "canonical_api_errors": 0,
+      "central_debug_record_count": 3,
+      "central_disk_sink_entries": 0,
+      "connection_cleanup_outcomes": {
+        "already_released": 1174,
+        "already_closed": 6,
+        "remaining_native_handle_closed_by_fixture": 2
+      },
+      "restoration_scope": "All recorded tracked bindings/environment/thread/profile/logger checks true; root lazy-import alias is outside that check, explicitly qualified in the review.",
+      "semantic_sha256": "d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa",
+      "raw_receipt": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.results.json",
+        "bytes": 9120202,
+        "sha256": "db26751d05414f5137f10b3391ed7452444dc36bf34f761c0da54dc67c66ae44"
+      }
+    },
+    "independent": {
+      "status": "PASS",
+      "named_source_pin_count": 48,
+      "imported_python_count": 88,
+      "overlap_count": 40,
+      "source_union_count": 96,
+      "source_union_exact_505_verified": {
+        "alpha.py": "6c959b36694a3c5e00a62931df7e729a3037e9a25e779df78667a59ef1132eee",
+        "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+        "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+        "keystone.py": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd",
+        "nex_config.py": "60113f2e62d5141c40887d7d03da15df52a78aff2ab3b895e555054a0b30c0ab",
+        "run.py": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+        "substrate/blacklist_seeds.py": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0",
+        "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+        "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+        "substrate/koan_seeds.py": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458",
+        "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+        "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+        "substrate/schema/beliefs.sql": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+        "substrate/schema/conversations.sql": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+        "substrate/schema/dynamic.sql": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a",
+        "substrate/schema/intel.sql": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b",
+        "substrate/schema/probes.sql": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63",
+        "substrate/schema/sense.sql": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126",
+        "substrate/source_kind.py": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c",
+        "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+        "theory_x/__init__.py": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c",
+        "theory_x/diversity/embeddings.py": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d",
+        "theory_x/diversity/residue.py": "038a63466c6123bfa456b806351d9d2d9bfeae108604afe535e413fe8612b8a4",
+        "theory_x/stage2_dynamic/__init__.py": "b6209f7bd69e68079e49fa3ac01c6bbcc6cb5eae7429ec06d077edeb495d8909",
+        "theory_x/stage2_dynamic/bonsai.py": "9c84e3be7c0431a5ad7e8e7b4c8dd6894b6ed307600975aefd9a05898f5d0eb4",
+        "theory_x/stage2_dynamic/membrane.py": "f28f7d21015012cbc3abdfd524cc06c021121ade91106060e3ccb64334fdce51",
+        "theory_x/stage6_fountain/__init__.py": "b86f2944150ea79283de092c8c0ac5a7571d3ea8c53abc498262923d4fa08971",
+        "theory_x/stage6_fountain/crystallizer.py": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a",
+        "theory_x/stage6_fountain/generator.py": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+        "theory_x/stage6_fountain/readiness.py": "f29c020f1c57a7f83a133057266f4afaefca9f48f20609fb75b34bce9efdb433",
+        "theory_x/stage7_sustained/__init__.py": "c8bb8b9f45640563597a9910786dd9fa52cd3df5267b19fecc161605fa723c46",
+        "theory_x/stage7_sustained/problem_classify.py": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45",
+        "theory_x/stage7_sustained/problem_memory.py": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3",
+        "theory_x/stage_affect/compositional_emotion.py": "32f5d74148dc06bf249841c9ea20ebce1c6a2b7868826d9ccea86fc00ad51149",
+        "theory_x/stage_self_narrative/__init__.py": "8d8f0cbb1698fbd2db64d8522e92fa80cd19dcfea3c108e4e63a666834a2fbf7",
+        "theory_x/stage_self_narrative/self_narrative.py": "7dfe3adbc9e98627a1ddc8dfa8c7b97a06c13ee5f171633bc28fe4e2a4c155f2",
+        "theory_x/stage_tom/global_workspace.py": "99f90319babb2bfb5389604a541f780eb6dffc2717ae640dc01253ef2123e2ba",
+        "theory_x/stage_tom/raga_detector.py": "83c95315c435e407d06058fb91d7fcf5f564d7eb36ea816c826a29cbe99c7aa4",
+        "theory_x/stage_tom/recursive_self.py": "449354d970abd22b8fd9e77cee27f5536177a75152e6e7b7c2c9ee801acf5483",
+        "theory_x/stage_tom/self_binding.py": "1412d35ce9528e68b099faea9ee9ad991a0fec00163af4170057a1b73a1fa65b",
+        "theory_x/substrate/activation.py": "90ccc4c9584e8b2436230709406142cabfacf9e131d13c0bee8ec1fbe6fcbb2a",
+        "theory_x/tag_protocol/__init__.py": "dc0f0935f9598d0d1f388a3e232d0324b6361f53e485109b288a940141d63b46",
+        "theory_x/tag_protocol/tag_ops.py": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead",
+        "theory_x/tag_protocol/writer_wrapper.py": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986",
+        "theory_x/world_bridge/selector.py": "1273710b2d007115eaaa3f3bb80890083965ef67a11faa2bd7c932d81b3b45e0",
+        "voice/llm.py": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+        "voice/registers.py": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09",
+        "speech/__init__.py": "9bea28b78dbc026e5d9e53f6a148be881bff76ddd89d02794feb2968d623652d",
+        "speech/config.py": "57d69c6932332116e1e84fe56092840b3ba3b409eac4f2cc89289d19f070fc17",
+        "speech/governor.py": "38bfe9a931af63f9a535f9f8719905f2e894b7a9be0ded59b691b47603d82130",
+        "speech/kokoro_backend.py": "17f5430dced7d0bf67bf00072bf2d9067b75b8f3d7d72548230cb91fb9ba0774",
+        "speech/player.py": "f7362a02db4c4e58df3210289fbb847244bde859e6d668bd7d5df73c78066369",
+        "speech/queue_consumer.py": "948daa3df29ffc28ac36619601f52fcb1e4689779baa0e26462aae27a1a70818",
+        "theory_x/diversity/__init__.py": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593",
+        "theory_x/diversity/boost.py": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402",
+        "theory_x/diversity/grader.py": "e295bf9899b3ef5cc3a5f23bf58f80455ace81c7e050080b5eb134c34c1dc290",
+        "theory_x/diversity/lineage.py": "a1b7150a16cd3300de10d441c9ef3521efbb4ac03f99ceac9866140c55c815ad",
+        "theory_x/diversity/loop.py": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f",
+        "theory_x/diversity/reanimate.py": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+        "theory_x/executive_control.py": "e10c1a2a6da279e4edb27e9a7a54888755e69c5094b76b2401f33e796dde7111",
+        "theory_x/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/memory/snapshot_writer.py": "aa2c862c8e0fc7534173f5be9ccb7858853b2d73547ea24103e4963e3fa47671",
+        "theory_x/modes/__init__.py": "9044913a2dcffdcd3fb40ab1cbc7df37bd3ac8ff77af476abeb137af5c30aaed",
+        "theory_x/modes/modes.py": "8422c89cd9aa798e8fe9f91ec9c908a513f3151fe4b18a90186f4f8bdff40f66",
+        "theory_x/modes/state.py": "5e4afe3a222742ff059bb20daef38a6249ce5af14b4cabef806c0c67bfeae2a4",
+        "theory_x/stage2_dynamic/attention.py": "9409c1a68e6dccd9afcd5299a826bf3eadb7166fd6153780980b316a5480ebf2",
+        "theory_x/stage2_dynamic/consolidation.py": "639b8483395ae4130efbe2e911124ab70c747b0a1bc77f7cd0824e913f444bfa",
+        "theory_x/stage2_dynamic/crystallization.py": "06f98c1de3dc4fd099fc1dde253ab3759589fcac55597e032ac5939452b86e4c",
+        "theory_x/stage2_dynamic/emergent_drives.py": "1c91c6bc5a62bd68b68bdbc8655f77a22e07120b15ce84869887b93f1433b7ab",
+        "theory_x/stage2_dynamic/pipeline.py": "b1fc232cf582e25553f0a5609236f9dd6038cce5ac82b1291f6062d579119095",
+        "theory_x/stage6_fountain/condenser.py": "f0eb832837f0ada56cd2f48f63e67caa0ea554b2f0e73cc80650219a531a609f",
+        "theory_x/stage_affect/__init__.py": "1229e4e25852117e7eec99c49efda9a8932da5751dee35df66497085715e0788",
+        "theory_x/stage_affect/affect_state.py": "6f98bde49807184cdcf4830b7f081fb6f503a9f6fd5713e57ebd23f69c33cfa8",
+        "theory_x/stage_emphasis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_emphasis/emphasis_engine.py": "a2f988d825adecd27ef67f1409ae5f4df33f8d8ada65f381fa2bb00aeb92cff9",
+        "theory_x/stage_emphasis/prediction_tracker.py": "e354b2a33fc62c222c7df47fd402103cf3af890f78e53b1ad63d7acda13a4353",
+        "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+        "theory_x/stage_gate/coherence_gate.py": "5a019236138059d6189c16e2050ee9ac930491c1c66e819b02c81d6a662523e2",
+        "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+        "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+        "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+        "theory_x/stage_throw_net/__init__.py": "bab7fddc7c23afde489412ca616d9894aa149efc10eeec95a2431662dc6c05e5",
+        "theory_x/stage_throw_net/monitor.py": "db87d1026b1cd81e462ffb4a37cf7c867cac631e269cff0e6a1a3f4cf030640e",
+        "theory_x/stage_throw_net/refinement_engine.py": "5257190accb297129501c7aa523623e91ec6a1583e0c139e331f13aadf4d222d",
+        "theory_x/stage_throw_net/throw_net_engine.py": "e391f1508afcd70fccd9c58fc3c592fbef8fa65432bfd596504da333434f5139",
+        "theory_x/stage_throw_net/time_fetch.py": "32fb33742d3d9eeb24c5b8cf54f016a6529674f1bd7167e3661a4a69c0832919",
+        "theory_x/stage_throw_net/trigger_detector.py": "5ecbbfcfa47c7cb280e52e79b52b0522d66c6a9dd366301ba88d9de81e9a302f",
+        "theory_x/stage_throw_net/voice_engine.py": "0b8c2747ed2482e936530d5ecdc9a152aa9ee99de4acb2eb7e0eb1bf38ab4ecf",
+        "theory_x/stage_tom/__init__.py": "d7f36fba9378ee4395b38a7454fef9ca1fc6f2d4fe8c77e725abe177b3b9b6c9",
+        "theory_x/stage_tom/self_mind_view.py": "45140168cd9e3b59498d7ec958c6909b1b4ac5602087b2fb399284bd7648e944",
+        "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377",
+        "theory_x/substrate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/world_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "voice/__init__.py": "7e7164ca8a81e5903f0729b57db10e84b18514c6f74014f3c1dc69c2b3a22d63"
+      },
+      "profile_target_count": 69,
+      "profile_totals": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer._run": 12,
+        "Writer.close": 12,
+        "Writer.submit": 430,
+        "Writer.write": 422,
+        "Writer.write_many": 8,
+        "Reader.read": 1097,
+        "Reader.read_one": 2,
+        "canonical.connect": 1182,
+        "TaggingBeliefWriter.__init__": 1,
+        "TaggingBeliefWriter.write": 10,
+        "tag_protocol.generate": 3,
+        "VoiceClient.__init__": 1,
+        "VoiceClient.speak": 0,
+        "FountainGenerator.__init__": 1,
+        "FountainGenerator._build_prompt": 3,
+        "FountainGenerator._retrieve_context_beliefs": 3,
+        "FountainGenerator.generate": 0,
+        "FountainGenerator._generate": 0,
+        "build_fountain": 0,
+        "build_dynamic": 0,
+        "DynamicState.status": 3,
+        "BonsaiTree.init_tree": 1,
+        "BonsaiTree.snapshot": 3,
+        "BonsaiTree.attend": 0,
+        "WorldBridgeSelector.__init__": 1,
+        "WorldBridgeSelector.select_and_log": 3,
+        "WorldBridgeSelector._identify_active_streams": 3,
+        "WorldBridgeSelector._compute_stream_cadences": 3,
+        "WorldBridgeSelector._log_selection": 3,
+        "WorldBridgeSelector._pick_events": 0,
+        "recursive_self.format_for_prompt": 3,
+        "recursive_self.perturbation": 6,
+        "recursive_self._bound_state": 6,
+        "self_binding.bind": 6,
+        "activation.bump_activation": 6,
+        "residue.pop_residue": 3,
+        "residue.save_residue": 0,
+        "reanimate.pop_reanimated": 0,
+        "errors.record": 3,
+        "errors._to_disk": 3,
+        "errors._disk_sink": 0,
+        "problem_classify.is_real_question": 9,
+        "problem_classify.is_template": 9,
+        "problem_classify.has_anchor": 9,
+        "crystallizer._has_anchor": 9,
+        "ProblemMemory._clean_tokens": 10,
+        "ProblemMemory.open": 3,
+        "ProblemMemory.close": 1,
+        "ProblemMemory.resume": 1,
+        "ProblemMemory.select_for_injection": 3,
+        "ProblemMemory.find_matching": 3,
+        "ProblemMemory.list_open": 3,
+        "ProblemMemory.format_for_prompt": 0,
+        "ProblemMemory.observe": 0,
+        "ProblemMemory.touch": 0,
+        "ProblemMemory.update_plan": 0,
+        "ProblemMemory.tick": 0,
+        "ProblemMemory.decay": 0,
+        "SelfNarrative.write_narrative": 4,
+        "SelfNarrative.format_for_prompt": 0,
+        "SelfNarrative.tick": 0,
+        "SelfNarrative.decay": 0,
+        "self_binding._read_emotion": 6,
+        "self_binding._read_raga": 6,
+        "self_binding._read_dominant_drive": 6,
+        "self_binding._read_attention": 6,
+        "self_binding._read_substrate": 6
+      },
+      "observed_method_records": 148,
+      "canonical_api_records": 1529,
+      "canonical_api_phase_decomposition": {
+        "arguments_closed": {
+          "read": 2
+        },
+        "arguments_open": {
+          "read": 2
+        },
+        "arguments_resumed": {
+          "read": 2
+        },
+        "build_closed": {
+          "read": 17,
+          "write": 7,
+          "write_many": 2
+        },
+        "build_open": {
+          "read": 17,
+          "write": 8,
+          "write_many": 2
+        },
+        "build_resumed": {
+          "read": 17,
+          "write": 7,
+          "write_many": 2
+        },
+        "canonical_initialization": {
+          "write": 368,
+          "write_many": 2
+        },
+        "construct_components": {
+          "write": 24,
+          "read": 1
+        },
+        "control_close": {
+          "read_one": 1,
+          "write": 2
+        },
+        "control_resume": {
+          "read_one": 1
+        },
+        "matcher_closed": {
+          "read": 1
+        },
+        "matcher_open": {
+          "read": 1
+        },
+        "matcher_resumed": {
+          "read": 1
+        },
+        "observer_store_after_close": {
+          "read": 127
+        },
+        "observer_store_after_closed": {
+          "read": 133
+        },
+        "observer_store_after_open": {
+          "read": 133
+        },
+        "observer_store_after_resume": {
+          "read": 127
+        },
+        "observer_store_after_resumed": {
+          "read": 133
+        },
+        "observer_store_constructed": {
+          "read": 131
+        },
+        "observer_store_initialized": {
+          "read": 127
+        },
+        "observer_store_produced": {
+          "read": 125
+        },
+        "problem_production": {
+          "write": 6
+        }
+      },
+      "canonical_statement_outcomes": 5046,
+      "connection_events": 1182,
+      "retained_partial_transcript_exact": true,
+      "all_three_stage_files_exact": true,
+      "source_and_captured_timestamp_aliases_validated": true,
+      "timestamp_normalization_applied": false,
+      "random_choices_normalized": false,
+      "constructor_existing_rows_unchanged": true,
+      "constructor_added_empty_dynamic_tables": [
+        "emphasis_log",
+        "fountain_prompt_blocks",
+        "fountain_retrieval_log",
+        "topic_gate_shadow_log"
+      ],
+      "constructor_canonical_api_calls": 25,
+      "close_writer_return": 3,
+      "close_writer_return_semantics": "Original cursor.lastrowid; before/after shows one target row changed in exactly state/resolved_at/last_touched_at, plus the separate narrative hook.",
+      "closed_resume_nine_column_projection_exact": true,
+      "stages": [
+        {
+          "stage": "open",
+          "selected_id": 1,
+          "stored_state": "open",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 1,
+          "prompt_utf8_bytes": 3294,
+          "prompt_characters": 3282,
+          "prompt_sha256": "0bf2bd2f4e69d08c81d5ed4be41d5231d7cc5a393894576e1ba0997927dd75a7",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            31,
+            34
+          ],
+          "sampled_drift_examples": [
+            "i keep coming back to that arxiv title",
+            "feeds are slow today",
+            "huh, jon's been quiet for a while"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 2,
+          "source_clock_values_retained": {
+            "builder_start": 1796055497.749725,
+            "builder_end": 1796055497.8150275,
+            "retrieval_log": 1796055497.765375,
+            "world_bridge": 1796055497.8111928,
+            "self_binding": [
+              1796055497.783021,
+              1796055497.7968686
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "stage": "closed",
+          "selected_id": 1,
+          "stored_state": "closed",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 0,
+          "prompt_utf8_bytes": 3113,
+          "prompt_characters": 3097,
+          "prompt_sha256": "4a4666c424c80fa7c333b22dc6a9a61a3e50b562ffa6832cbf8ad8cf076503c6",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            47,
+            27
+          ],
+          "sampled_drift_examples": [
+            "i wonder why that feed went quiet",
+            "feeds are slow today",
+            "huh, jon's been quiet for a while"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 4,
+          "source_clock_values_retained": {
+            "builder_start": 1796055498.4841118,
+            "builder_end": 1796055498.5355015,
+            "retrieval_log": 1796055498.4902582,
+            "world_bridge": 1796055498.5323765,
+            "self_binding": [
+              1796055498.5052075,
+              1796055498.518689
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "stage": "resumed",
+          "selected_id": 1,
+          "stored_state": "closed",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 0,
+          "prompt_utf8_bytes": 3212,
+          "prompt_characters": 3200,
+          "prompt_sha256": "a360773097219bed1bb6a1159e90560d9e48a2edb4bc64df0289b0ede7261b9a",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            70,
+            14
+          ],
+          "sampled_drift_examples": [
+            "something about the crypto branch pulls my attention",
+            "i wonder why that feed went quiet",
+            "huh, jon's been quiet for a while"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 6,
+          "source_clock_values_retained": {
+            "builder_start": 1796055499.219413,
+            "builder_end": 1796055499.274564,
+            "retrieval_log": 1796055499.2258744,
+            "world_bridge": 1796055499.2713513,
+            "self_binding": [
+              1796055499.2408028,
+              1796055499.2550647
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "final_activation_rows": 6,
+      "error_statement_counts": {
+        "no such table: momentum": 3,
+        "no such table: affect_state": 6,
+        "no such table: identity_log": 3
+      },
+      "canonical_api_errors": 0,
+      "central_debug_record_count": 3,
+      "central_disk_sink_entries": 0,
+      "connection_cleanup_outcomes": {
+        "already_released": 1174,
+        "already_closed": 6,
+        "remaining_native_handle_closed_by_fixture": 2
+      },
+      "restoration_scope": "All recorded tracked bindings/environment/thread/profile/logger checks true; root lazy-import alias is outside that check, explicitly qualified in the review.",
+      "semantic_sha256": "d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa",
+      "raw_receipt": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.results.json",
+        "bytes": 9119677,
+        "sha256": "dee8eb6ff7ae95957ecea40184e6e23bd4f2397c2630099590837a999fa6676f"
+      }
+    },
+    "root": {
+      "status": "PASS",
+      "named_source_pin_count": 48,
+      "imported_python_count": 90,
+      "overlap_count": 40,
+      "source_union_count": 98,
+      "source_union_exact_505_verified": {
+        "alpha.py": "6c959b36694a3c5e00a62931df7e729a3037e9a25e779df78667a59ef1132eee",
+        "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+        "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+        "keystone.py": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd",
+        "nex_config.py": "60113f2e62d5141c40887d7d03da15df52a78aff2ab3b895e555054a0b30c0ab",
+        "run.py": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+        "substrate/blacklist_seeds.py": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0",
+        "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+        "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+        "substrate/koan_seeds.py": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458",
+        "substrate/paths.py": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+        "substrate/reader.py": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+        "substrate/schema/beliefs.sql": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+        "substrate/schema/conversations.sql": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b",
+        "substrate/schema/dynamic.sql": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a",
+        "substrate/schema/intel.sql": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b",
+        "substrate/schema/probes.sql": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63",
+        "substrate/schema/sense.sql": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126",
+        "substrate/source_kind.py": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c",
+        "substrate/writer.py": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+        "theory_x/__init__.py": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c",
+        "theory_x/diversity/embeddings.py": "9d29a8d1ddfd34e101d220cc746b1d24a1567360dd299f94cb3d04807dd1ab4d",
+        "theory_x/diversity/residue.py": "038a63466c6123bfa456b806351d9d2d9bfeae108604afe535e413fe8612b8a4",
+        "theory_x/stage2_dynamic/__init__.py": "b6209f7bd69e68079e49fa3ac01c6bbcc6cb5eae7429ec06d077edeb495d8909",
+        "theory_x/stage2_dynamic/bonsai.py": "9c84e3be7c0431a5ad7e8e7b4c8dd6894b6ed307600975aefd9a05898f5d0eb4",
+        "theory_x/stage2_dynamic/membrane.py": "f28f7d21015012cbc3abdfd524cc06c021121ade91106060e3ccb64334fdce51",
+        "theory_x/stage6_fountain/__init__.py": "b86f2944150ea79283de092c8c0ac5a7571d3ea8c53abc498262923d4fa08971",
+        "theory_x/stage6_fountain/crystallizer.py": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a",
+        "theory_x/stage6_fountain/generator.py": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+        "theory_x/stage6_fountain/readiness.py": "f29c020f1c57a7f83a133057266f4afaefca9f48f20609fb75b34bce9efdb433",
+        "theory_x/stage7_sustained/__init__.py": "c8bb8b9f45640563597a9910786dd9fa52cd3df5267b19fecc161605fa723c46",
+        "theory_x/stage7_sustained/problem_classify.py": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45",
+        "theory_x/stage7_sustained/problem_memory.py": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3",
+        "theory_x/stage_affect/compositional_emotion.py": "32f5d74148dc06bf249841c9ea20ebce1c6a2b7868826d9ccea86fc00ad51149",
+        "theory_x/stage_self_narrative/__init__.py": "8d8f0cbb1698fbd2db64d8522e92fa80cd19dcfea3c108e4e63a666834a2fbf7",
+        "theory_x/stage_self_narrative/self_narrative.py": "7dfe3adbc9e98627a1ddc8dfa8c7b97a06c13ee5f171633bc28fe4e2a4c155f2",
+        "theory_x/stage_tom/global_workspace.py": "99f90319babb2bfb5389604a541f780eb6dffc2717ae640dc01253ef2123e2ba",
+        "theory_x/stage_tom/raga_detector.py": "83c95315c435e407d06058fb91d7fcf5f564d7eb36ea816c826a29cbe99c7aa4",
+        "theory_x/stage_tom/recursive_self.py": "449354d970abd22b8fd9e77cee27f5536177a75152e6e7b7c2c9ee801acf5483",
+        "theory_x/stage_tom/self_binding.py": "1412d35ce9528e68b099faea9ee9ad991a0fec00163af4170057a1b73a1fa65b",
+        "theory_x/substrate/activation.py": "90ccc4c9584e8b2436230709406142cabfacf9e131d13c0bee8ec1fbe6fcbb2a",
+        "theory_x/tag_protocol/__init__.py": "dc0f0935f9598d0d1f388a3e232d0324b6361f53e485109b288a940141d63b46",
+        "theory_x/tag_protocol/tag_ops.py": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead",
+        "theory_x/tag_protocol/writer_wrapper.py": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986",
+        "theory_x/world_bridge/selector.py": "1273710b2d007115eaaa3f3bb80890083965ef67a11faa2bd7c932d81b3b45e0",
+        "voice/llm.py": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+        "voice/registers.py": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09",
+        "speech/__init__.py": "9bea28b78dbc026e5d9e53f6a148be881bff76ddd89d02794feb2968d623652d",
+        "speech/config.py": "57d69c6932332116e1e84fe56092840b3ba3b409eac4f2cc89289d19f070fc17",
+        "speech/governor.py": "38bfe9a931af63f9a535f9f8719905f2e894b7a9be0ded59b691b47603d82130",
+        "speech/kokoro_backend.py": "17f5430dced7d0bf67bf00072bf2d9067b75b8f3d7d72548230cb91fb9ba0774",
+        "speech/player.py": "f7362a02db4c4e58df3210289fbb847244bde859e6d668bd7d5df73c78066369",
+        "speech/queue_consumer.py": "948daa3df29ffc28ac36619601f52fcb1e4689779baa0e26462aae27a1a70818",
+        "theory_x/coincidence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/coincidence/tag_retrieval.py": "e4b8b7eef3f5b9137d0a7cc6c975b0c732f286a32ee45625770c2e100aaefd0c",
+        "theory_x/diversity/__init__.py": "28349880d108cbb0ec87cb43502d8439904c500605040bcc9a495ad3e49a3593",
+        "theory_x/diversity/boost.py": "84899e7167e1611adb1fd37dd13db28bb9b304da4696e6a677acf8a8357e0402",
+        "theory_x/diversity/grader.py": "e295bf9899b3ef5cc3a5f23bf58f80455ace81c7e050080b5eb134c34c1dc290",
+        "theory_x/diversity/lineage.py": "a1b7150a16cd3300de10d441c9ef3521efbb4ac03f99ceac9866140c55c815ad",
+        "theory_x/diversity/loop.py": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f",
+        "theory_x/diversity/reanimate.py": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+        "theory_x/executive_control.py": "e10c1a2a6da279e4edb27e9a7a54888755e69c5094b76b2401f33e796dde7111",
+        "theory_x/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/memory/snapshot_writer.py": "aa2c862c8e0fc7534173f5be9ccb7858853b2d73547ea24103e4963e3fa47671",
+        "theory_x/modes/__init__.py": "9044913a2dcffdcd3fb40ab1cbc7df37bd3ac8ff77af476abeb137af5c30aaed",
+        "theory_x/modes/modes.py": "8422c89cd9aa798e8fe9f91ec9c908a513f3151fe4b18a90186f4f8bdff40f66",
+        "theory_x/modes/state.py": "5e4afe3a222742ff059bb20daef38a6249ce5af14b4cabef806c0c67bfeae2a4",
+        "theory_x/stage2_dynamic/attention.py": "9409c1a68e6dccd9afcd5299a826bf3eadb7166fd6153780980b316a5480ebf2",
+        "theory_x/stage2_dynamic/consolidation.py": "639b8483395ae4130efbe2e911124ab70c747b0a1bc77f7cd0824e913f444bfa",
+        "theory_x/stage2_dynamic/crystallization.py": "06f98c1de3dc4fd099fc1dde253ab3759589fcac55597e032ac5939452b86e4c",
+        "theory_x/stage2_dynamic/emergent_drives.py": "1c91c6bc5a62bd68b68bdbc8655f77a22e07120b15ce84869887b93f1433b7ab",
+        "theory_x/stage2_dynamic/pipeline.py": "b1fc232cf582e25553f0a5609236f9dd6038cce5ac82b1291f6062d579119095",
+        "theory_x/stage6_fountain/condenser.py": "f0eb832837f0ada56cd2f48f63e67caa0ea554b2f0e73cc80650219a531a609f",
+        "theory_x/stage_affect/__init__.py": "1229e4e25852117e7eec99c49efda9a8932da5751dee35df66497085715e0788",
+        "theory_x/stage_affect/affect_state.py": "6f98bde49807184cdcf4830b7f081fb6f503a9f6fd5713e57ebd23f69c33cfa8",
+        "theory_x/stage_emphasis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_emphasis/emphasis_engine.py": "a2f988d825adecd27ef67f1409ae5f4df33f8d8ada65f381fa2bb00aeb92cff9",
+        "theory_x/stage_emphasis/prediction_tracker.py": "e354b2a33fc62c222c7df47fd402103cf3af890f78e53b1ad63d7acda13a4353",
+        "theory_x/stage_gate/__init__.py": "33d2f1946b9a95822cd7c5adb6fc3d534d30ae6009722ac0e4fe83f0ba95a039",
+        "theory_x/stage_gate/coherence_gate.py": "5a019236138059d6189c16e2050ee9ac930491c1c66e819b02c81d6a662523e2",
+        "theory_x/stage_gate/holding_zone.py": "e9e338525f39b01b26d79a529c04a35a08043d89304cd8bff973dd009134da57",
+        "theory_x/stage_gate/resolver.py": "e5edc27637ec246adc8cd19b4fc1486a776047c4ff714ece0db4b85b5be41e86",
+        "theory_x/stage_gate/transformer.py": "d80c5a15015a0c8c5bef1666e7411f95dfbcebd32e52d19f6bb100adfd515112",
+        "theory_x/stage_throw_net/__init__.py": "bab7fddc7c23afde489412ca616d9894aa149efc10eeec95a2431662dc6c05e5",
+        "theory_x/stage_throw_net/monitor.py": "db87d1026b1cd81e462ffb4a37cf7c867cac631e269cff0e6a1a3f4cf030640e",
+        "theory_x/stage_throw_net/refinement_engine.py": "5257190accb297129501c7aa523623e91ec6a1583e0c139e331f13aadf4d222d",
+        "theory_x/stage_throw_net/throw_net_engine.py": "e391f1508afcd70fccd9c58fc3c592fbef8fa65432bfd596504da333434f5139",
+        "theory_x/stage_throw_net/time_fetch.py": "32fb33742d3d9eeb24c5b8cf54f016a6529674f1bd7167e3661a4a69c0832919",
+        "theory_x/stage_throw_net/trigger_detector.py": "5ecbbfcfa47c7cb280e52e79b52b0522d66c6a9dd366301ba88d9de81e9a302f",
+        "theory_x/stage_throw_net/voice_engine.py": "0b8c2747ed2482e936530d5ecdc9a152aa9ee99de4acb2eb7e0eb1bf38ab4ecf",
+        "theory_x/stage_tom/__init__.py": "d7f36fba9378ee4395b38a7454fef9ca1fc6f2d4fe8c77e725abe177b3b9b6c9",
+        "theory_x/stage_tom/self_mind_view.py": "45140168cd9e3b59498d7ec958c6909b1b4ac5602087b2fb399284bd7648e944",
+        "theory_x/stage_world/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/stage_world/frozen_at_made.py": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377",
+        "theory_x/substrate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "theory_x/world_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "voice/__init__.py": "7e7164ca8a81e5903f0729b57db10e84b18514c6f74014f3c1dc69c2b3a22d63"
+      },
+      "profile_target_count": 69,
+      "profile_totals": {
+        "init_all": 1,
+        "Writer.__init__": 12,
+        "Writer._run": 12,
+        "Writer.close": 12,
+        "Writer.submit": 430,
+        "Writer.write": 422,
+        "Writer.write_many": 8,
+        "Reader.read": 1097,
+        "Reader.read_one": 2,
+        "canonical.connect": 1182,
+        "TaggingBeliefWriter.__init__": 1,
+        "TaggingBeliefWriter.write": 10,
+        "tag_protocol.generate": 3,
+        "VoiceClient.__init__": 1,
+        "VoiceClient.speak": 0,
+        "FountainGenerator.__init__": 1,
+        "FountainGenerator._build_prompt": 3,
+        "FountainGenerator._retrieve_context_beliefs": 3,
+        "FountainGenerator.generate": 0,
+        "FountainGenerator._generate": 0,
+        "build_fountain": 0,
+        "build_dynamic": 0,
+        "DynamicState.status": 3,
+        "BonsaiTree.init_tree": 1,
+        "BonsaiTree.snapshot": 3,
+        "BonsaiTree.attend": 0,
+        "WorldBridgeSelector.__init__": 1,
+        "WorldBridgeSelector.select_and_log": 3,
+        "WorldBridgeSelector._identify_active_streams": 3,
+        "WorldBridgeSelector._compute_stream_cadences": 3,
+        "WorldBridgeSelector._log_selection": 3,
+        "WorldBridgeSelector._pick_events": 0,
+        "recursive_self.format_for_prompt": 3,
+        "recursive_self.perturbation": 6,
+        "recursive_self._bound_state": 6,
+        "self_binding.bind": 6,
+        "activation.bump_activation": 6,
+        "residue.pop_residue": 3,
+        "residue.save_residue": 0,
+        "reanimate.pop_reanimated": 0,
+        "errors.record": 3,
+        "errors._to_disk": 3,
+        "errors._disk_sink": 0,
+        "problem_classify.is_real_question": 9,
+        "problem_classify.is_template": 9,
+        "problem_classify.has_anchor": 9,
+        "crystallizer._has_anchor": 9,
+        "ProblemMemory._clean_tokens": 10,
+        "ProblemMemory.open": 3,
+        "ProblemMemory.close": 1,
+        "ProblemMemory.resume": 1,
+        "ProblemMemory.select_for_injection": 3,
+        "ProblemMemory.find_matching": 3,
+        "ProblemMemory.list_open": 3,
+        "ProblemMemory.format_for_prompt": 0,
+        "ProblemMemory.observe": 0,
+        "ProblemMemory.touch": 0,
+        "ProblemMemory.update_plan": 0,
+        "ProblemMemory.tick": 0,
+        "ProblemMemory.decay": 0,
+        "SelfNarrative.write_narrative": 4,
+        "SelfNarrative.format_for_prompt": 0,
+        "SelfNarrative.tick": 0,
+        "SelfNarrative.decay": 0,
+        "self_binding._read_emotion": 6,
+        "self_binding._read_raga": 6,
+        "self_binding._read_dominant_drive": 6,
+        "self_binding._read_attention": 6,
+        "self_binding._read_substrate": 6
+      },
+      "observed_method_records": 148,
+      "canonical_api_records": 1529,
+      "canonical_api_phase_decomposition": {
+        "arguments_closed": {
+          "read": 2
+        },
+        "arguments_open": {
+          "read": 2
+        },
+        "arguments_resumed": {
+          "read": 2
+        },
+        "build_closed": {
+          "read": 17,
+          "write": 7,
+          "write_many": 2
+        },
+        "build_open": {
+          "read": 17,
+          "write": 8,
+          "write_many": 2
+        },
+        "build_resumed": {
+          "read": 17,
+          "write": 7,
+          "write_many": 2
+        },
+        "canonical_initialization": {
+          "write": 368,
+          "write_many": 2
+        },
+        "construct_components": {
+          "write": 24,
+          "read": 1
+        },
+        "control_close": {
+          "read_one": 1,
+          "write": 2
+        },
+        "control_resume": {
+          "read_one": 1
+        },
+        "matcher_closed": {
+          "read": 1
+        },
+        "matcher_open": {
+          "read": 1
+        },
+        "matcher_resumed": {
+          "read": 1
+        },
+        "observer_store_after_close": {
+          "read": 127
+        },
+        "observer_store_after_closed": {
+          "read": 133
+        },
+        "observer_store_after_open": {
+          "read": 133
+        },
+        "observer_store_after_resume": {
+          "read": 127
+        },
+        "observer_store_after_resumed": {
+          "read": 133
+        },
+        "observer_store_constructed": {
+          "read": 131
+        },
+        "observer_store_initialized": {
+          "read": 127
+        },
+        "observer_store_produced": {
+          "read": 125
+        },
+        "problem_production": {
+          "write": 6
+        }
+      },
+      "canonical_statement_outcomes": 5046,
+      "connection_events": 1182,
+      "retained_partial_transcript_exact": true,
+      "all_three_stage_files_exact": true,
+      "source_and_captured_timestamp_aliases_validated": true,
+      "timestamp_normalization_applied": false,
+      "random_choices_normalized": false,
+      "constructor_existing_rows_unchanged": true,
+      "constructor_added_empty_dynamic_tables": [
+        "emphasis_log",
+        "fountain_prompt_blocks",
+        "fountain_retrieval_log",
+        "topic_gate_shadow_log"
+      ],
+      "constructor_canonical_api_calls": 25,
+      "close_writer_return": 3,
+      "close_writer_return_semantics": "Original cursor.lastrowid; before/after shows one target row changed in exactly state/resolved_at/last_touched_at, plus the separate narrative hook.",
+      "closed_resume_nine_column_projection_exact": true,
+      "stages": [
+        {
+          "stage": "open",
+          "selected_id": 1,
+          "stored_state": "open",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 1,
+          "prompt_utf8_bytes": 3265,
+          "prompt_characters": 3251,
+          "prompt_sha256": "6207386eb1e1e269072b886d65e48af76d8612f0bc7ab34075c2331ba1fff35e",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            35,
+            47
+          ],
+          "sampled_drift_examples": [
+            "huh, jon's been quiet for a while",
+            "i keep coming back to that arxiv title",
+            "that's the third mention of this today"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 2,
+          "source_clock_values_retained": {
+            "builder_start": 1796055506.7359307,
+            "builder_end": 1796055506.8026338,
+            "retrieval_log": 1796055506.7525437,
+            "world_bridge": 1796055506.7993608,
+            "self_binding": [
+              1796055506.7699735,
+              1796055506.7842727
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "stage": "closed",
+          "selected_id": 1,
+          "stored_state": "closed",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 0,
+          "prompt_utf8_bytes": 3716,
+          "prompt_characters": 3702,
+          "prompt_sha256": "7dd36546e2c878c6594d79a10afcff4778802dc3a1947af4e725513d6027da76",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            50,
+            28
+          ],
+          "sampled_drift_examples": [
+            "i keep coming back to that arxiv title",
+            "i wonder why that feed went quiet",
+            "huh, jon's been quiet for a while"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 4,
+          "source_clock_values_retained": {
+            "builder_start": 1796055507.4576015,
+            "builder_end": 1796055507.512222,
+            "retrieval_log": 1796055507.4646075,
+            "world_bridge": 1796055507.5091848,
+            "self_binding": [
+              1796055507.4807053,
+              1796055507.4954724
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "stage": "resumed",
+          "selected_id": 1,
+          "stored_state": "closed",
+          "full_problem_block_count": 1,
+          "matcher_target_count": 0,
+          "prompt_utf8_bytes": 3049,
+          "prompt_characters": 3035,
+          "prompt_sha256": "40bc36cc2975b8081b5136dec656ebb921c2fd90137893b0a6ae727f4db12c6b",
+          "full_prompt_reconstructed_exactly": true,
+          "prompt_manifest_recomputed_exactly": true,
+          "selected_seed_ids": [
+            25,
+            76
+          ],
+          "sampled_drift_examples": [
+            "huh, jon's been quiet for a while",
+            "feeds are slow today",
+            "i keep coming back to that arxiv title"
+          ],
+          "full_retrieval_log_segment_validated": true,
+          "activation_row_count_after": 6,
+          "source_clock_values_retained": {
+            "builder_start": 1796055508.1701238,
+            "builder_end": 1796055508.2252772,
+            "retrieval_log": 1796055508.1767588,
+            "world_bridge": 1796055508.2221704,
+            "self_binding": [
+              1796055508.193817,
+              1796055508.2084024
+            ]
+          },
+          "complete_changed_tables": [
+            [
+              "beliefs",
+              "belief_activation"
+            ],
+            [
+              "beliefs",
+              "sqlite_sequence"
+            ],
+            [
+              "beliefs",
+              "world_bridge_log"
+            ],
+            [
+              "dynamic",
+              "self_state"
+            ],
+            [
+              "dynamic",
+              "self_state_history"
+            ],
+            [
+              "dynamic",
+              "sqlite_sequence"
+            ]
+          ],
+          "selector_raw_sql_id_order": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "final_activation_rows": 6,
+      "error_statement_counts": {
+        "no such table: momentum": 3,
+        "no such table: affect_state": 6,
+        "no such table: identity_log": 3
+      },
+      "canonical_api_errors": 0,
+      "central_debug_record_count": 3,
+      "central_disk_sink_entries": 0,
+      "connection_cleanup_outcomes": {
+        "already_released": 1174,
+        "already_closed": 6,
+        "remaining_native_handle_closed_by_fixture": 2
+      },
+      "restoration_scope": "All recorded tracked bindings/environment/thread/profile/logger checks true; root lazy-import alias is outside that check, explicitly qualified in the review.",
+      "semantic_sha256": "d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa",
+      "raw_receipt": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-root.results.json",
+        "bytes": 9045429,
+        "sha256": "3897132cb996cf8e6cc8cf04444ed3681156ef68eeebc91b405403d4349194d3"
+      }
+    }
+  },
+  "complete_raw_comparisons": {
+    "independent": {
+      "raw_difference_count": 20588,
+      "difference_count_after_runtime_workdir_path_remap": 4459,
+      "path_remapped_difference_sections": {
+        "all_observed_calls": 417,
+        "all_observed_canonical_api_io": 1279,
+        "all_observed_canonical_statement_outcomes": 188,
+        "cases": 1487,
+        "close_control": 240,
+        "closed_database_files_after_readback": 3,
+        "closed_database_files_before_readback": 3,
+        "closed_store_readback": 130,
+        "error_channel_events": 3,
+        "integrity": 2,
+        "logging_records": 12,
+        "logical_store_after_production": 106,
+        "logical_store_constructed": 97,
+        "logical_store_final": 130,
+        "logical_store_initialized": 97,
+        "resume_control": 260,
+        "retained_database_and_sidecar_files": 3,
+        "retrieval_log": 2
+      },
+      "complete_detail_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-independent.complete-differences.json",
+        "bytes": 6840153,
+        "sha256": "f52bb38784168dc99c2d786aae569f25cd39468f80dd4dd591471e0682f58ad0"
+      }
+    },
+    "root": {
+      "raw_difference_count": 20548,
+      "difference_count_after_runtime_workdir_path_remap": 4419,
+      "path_remapped_difference_sections": {
+        "all_observed_calls": 412,
+        "all_observed_canonical_api_io": 1269,
+        "all_observed_canonical_statement_outcomes": 187,
+        "cases": 1467,
+        "close_control": 240,
+        "closed_database_files_after_readback": 3,
+        "closed_database_files_before_readback": 3,
+        "closed_store_readback": 129,
+        "error_channel_events": 3,
+        "imported_runtime_python_sources": 2,
+        "integrity": 2,
+        "logging_records": 12,
+        "logical_store_after_production": 106,
+        "logical_store_constructed": 97,
+        "logical_store_final": 129,
+        "logical_store_initialized": 97,
+        "resume_control": 256,
+        "retained_database_and_sidecar_files": 3,
+        "retrieval_log": 2
+      },
+      "complete_detail_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-root.complete-differences.json",
+        "bytes": 6745142,
+        "sha256": "49b1fc3a7c7e262f0550482b0c6823a312a2e426a35e65fcc7f16351a91bb85e"
+      }
+    }
+  },
+  "root_only_imports": {
+    "theory_x/coincidence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory_x/coincidence/tag_retrieval.py": "e4b8b7eef3f5b9137d0a7cc6c975b0c732f286a32ee45625770c2e100aaefd0c"
+  },
+  "root_lazy_alias_qualification": {
+    "evidence": "Root final module inventory includes two exact-505 coincidence modules absent from the other runs. Original _build_prompt imports tag_retrieval only on its unchanged random()<0.25 path. That module imports connect from the then-observed substrate binding after the driver enumerated tracked aliases.",
+    "restoration_limit": "The frozen driver restores the original bindings it tracked, substrate.db.connect and recorded environment/thread/profile/logger state. It does not enumerate/restore a connect alias first introduced by the later lazy module; no universal all-alias restoration claim is justified. The subprocess exits after producing its receipt.",
+    "consumer_observation_limit": "tag_retrieval functions are not in the 69-target dynamic profile. The flag-off early return is source-established and consistent with the exact reconstructed prompts and core I/O, not a separately captured function-return observation.",
+    "frozen_driver_or_raw_receipts_changed": false,
+    "additional_experimental_runs": 0
+  },
+  "full_comparison_scope": "Every full raw JSON value participates in structural comparison; all changed/added/removed values are retained. Only runtime/workdir prefixes are remapped for the second view. No common full-data digest is asserted: legitimate physical timestamps, SQLite/Python random samples, context/prompts, activation rows, import inventory and file hashes remain different. Each full prompt, seed manifest/log, activation trajectory, core selector/matcher/row transition, narrative/binding/log side effect and canonical error outcome is validated per run against captured original returns/SQL and pinned source.",
+  "closed_store_audit": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/closed-store-audit.json",
+    "sha256": "947d92d0b39cd18d702a8794b6668d67c8e297e7e23b526ecb2fa503de4eba07",
+    "count": 18
+  },
+  "preflight_refusals": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/preflight-refusals.json",
+    "sha256": "6c1e9623f4aeffc4aa7423908b7d498a6e7f7f9e330e78bcd9ef65e9c109f3a7",
+    "cases": 3
+  },
+  "limits": [
+    "Three direct original _build_prompt calls are not three actual fires. No generate/writeback/cooldown progression, model, background loop, stuck producer, G80 or repair/Gate0 claim.",
+    "Native direct execute outcomes are observed, but direct cursor fetched rows are not universally intercepted. Core Reader rows and named component return values are separately retained.",
+    "Full prompt/seed/activation differences are validated rather than erased; physical clocks and random choices remain original.",
+    "Source-defined caught momentum/affect_state/identity_log errors and three actual DEBUG records remain in full receipts; global healthy-SQL or zero-error-channel-activity claims are false.",
+    "Weak-reference handle cleanup does not establish a production connection leak."
+  ]
+}

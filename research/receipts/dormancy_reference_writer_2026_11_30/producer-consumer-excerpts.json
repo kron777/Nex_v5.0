@@ -1,0 +1,158 @@
+{
+  "ref": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "scope": "named producer/alternate consumer excerpts",
+  "rows": [
+    {
+      "path": "theory_x/stage3_world_model/world_consolidation.py",
+      "sha": "192550c20c7b8e776dfa55f4f82d80fd4cc7ce69",
+      "lines": 113,
+      "hits": [
+        {
+          "line": 108,
+          "text": "                    if self._promoter.corroborate(bid): promoted += 1; _diag(f\"  PROMOTED id={bid}\")",
+          "context": "                    continue\n                _diag(f\"  about to corroborate id={bid}\")\n                try:\n                    if self._promoter.corroborate(bid): promoted += 1; _diag(f\"  PROMOTED id={bid}\")\n                except Exception as exc: _diag(f\"  corroborate fail id={bid}: {exc!r}\")\n            if promoted >= _MAX_PROMOTE_PER_RUN: break\n        _diag(f\"=== done: {len(clusters)} clusters, {promoted} promoted ===\")"
+        }
+      ],
+      "excerpts": []
+    },
+    {
+      "path": "substrate/schema/beliefs.sql",
+      "sha": "44a3f95dbf4c522d84dd030c9c825afffe760b6b",
+      "lines": 350,
+      "hits": [
+        {
+          "line": 18,
+          "text": "    last_referenced_at   INTEGER,",
+          "context": "    source               TEXT,\n    locked               INTEGER NOT NULL DEFAULT 0,\n    corroboration_count  INTEGER NOT NULL DEFAULT 0,\n    last_referenced_at   INTEGER,\n    paused               INTEGER NOT NULL DEFAULT 0,\n    reinforce_count      INTEGER NOT NULL DEFAULT 0,\n    use_count            INTEGER NOT NULL DEFAULT 0,"
+        }
+      ],
+      "excerpts": []
+    },
+    {
+      "path": "theory_x/stage3_world_model/retrieval.py",
+      "sha": "aa3eeb15c9a4a19a24a6d328bc370cd0a4438cf3",
+      "lines": 321,
+      "hits": [
+        {
+          "line": 316,
+          "text": "                    self._erosion.record_use(b[\"id\"])",
+          "context": "        if self._erosion is not None:\n            for b in results:\n                try:\n                    self._erosion.record_use(b[\"id\"])\n                except Exception:\n                    pass\n"
+        }
+      ],
+      "excerpts": [
+        {
+          "start": 300,
+          "end": 321,
+          "text": "            if b is None:\n                continue\n            b = dict(b)\n            role = role_map.get(bid, \"\")\n            if role:\n                b[\"_role\"] = role\n            b[\"_epistemic_temperature\"] = round(epistemic_temp, 3)\n            final_scores.append((score, b))\n\n        final_scores.sort(key=lambda x: x[0], reverse=True)\n        results = [b for _, b in final_scores[:limit]]\n\n        # Record use for provenance erosion\n        if self._erosion is not None:\n            for b in results:\n                try:\n                    self._erosion.record_use(b[\"id\"])\n                except Exception:\n                    pass\n\n        return results\n"
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "sha": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "lines": 5303,
+      "hits": [
+        {
+          "line": 3904,
+          "text": "                        self._erosion.record_use(_bid)",
+          "context": "                try:\n                    _bid = _b[\"id\"] if hasattr(_b, \"__getitem__\") else getattr(_b, \"id\", None)\n                    if _bid:\n                        self._erosion.record_use(_bid)\n                except Exception:\n                    pass\n        # Diagnostic: log what we're actually drawing (no exception swallow)"
+        }
+      ],
+      "excerpts": [
+        {
+          "start": 3890,
+          "end": 3911,
+          "text": "                    # survives. The `or _hot_rows` is belt-and-braces.\n                    import random as _rnd_hot\n                    result.append(dict(_rnd_hot.choice(_hot_kept or _hot_rows)))\n            except Exception:\n                pass  # fail-safe\n        result.extend(assoc_beliefs)  # dedicated associative-recall slots (R52)\n        result.extend(_own_picked)\n        result.extend(list(seed_rows))\n        # Record use_count for provenance erosion + DriveEmergence detection\n        if self._erosion is not None:\n            for _b in result:\n                try:\n                    _bid = _b[\"id\"] if hasattr(_b, \"__getitem__\") else getattr(_b, \"id\", None)\n                    if _bid:\n                        self._erosion.record_use(_bid)\n                except Exception:\n                    pass\n        # Diagnostic: log what we're actually drawing (no exception swallow)\n        import time as _t_log\n        _entries = []\n        for _b in result:\n            try:"
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "sha": "93a80b9105d7510c58f793e40cecbb1364832d5b",
+      "lines": 175,
+      "hits": [
+        {
+          "line": 46,
+          "text": "    def record_use(self, belief_id: int) -> None:",
+          "context": "        self._writer = beliefs_writer\n        self._reader = beliefs_reader\n\n    def record_use(self, belief_id: int) -> None:\n        \"\"\"Increment use_count then check for stage advance.\"\"\"\n        try:\n            self._writer.write("
+        }
+      ],
+      "excerpts": [
+        {
+          "start": 40,
+          "end": 62,
+          "text": "\nclass ProvenanceErosion:\n    def __init__(self, beliefs_writer: Writer, beliefs_reader: Reader) -> None:\n        self._writer = beliefs_writer\n        self._reader = beliefs_reader\n\n    def record_use(self, belief_id: int) -> None:\n        \"\"\"Increment use_count then check for stage advance.\"\"\"\n        try:\n            self._writer.write(\n                \"UPDATE beliefs SET use_count = use_count + 1 WHERE id = ?\",\n                (belief_id,),\n            )\n            self._erosion_check(belief_id)\n        except Exception as exc:\n            errors.record(f\"record_use error: {exc}\", source=_LOG_SOURCE, exc=exc)\n\n    def record_reinforce(self, belief_id: int) -> None:\n        \"\"\"Increment reinforce_count then check for stage advance.\"\"\"\n        try:\n            self._writer.write(\n                \"UPDATE beliefs SET reinforce_count = reinforce_count + 1 WHERE id = ?\",\n                (belief_id,),"
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "sha": "035f89c34d0bd9391bc531107f7689f14a529042",
+      "lines": 391,
+      "hits": [
+        {
+          "line": 154,
+          "text": "                    \"last_promoted_at = ?, last_referenced_at = ?, \"",
+          "context": "                new_tier = tier - 1\n                conn.execute(\n                    \"UPDATE beliefs SET tier = ?, corroboration_count = 0, \"\n                    \"last_promoted_at = ?, last_referenced_at = ?, \"\n                    \"promotion_log = json_insert(promotion_log, '$[#]', ?) \"\n                    \"WHERE id = ?\",\n                    (new_tier, now, now,"
+        },
+        {
+          "line": 163,
+          "text": "                \"UPDATE beliefs SET corroboration_count = ?, last_referenced_at = ? WHERE id = ?\",",
+          "context": "                )\n                return (tier, new_tier, content)\n            conn.execute(\n                \"UPDATE beliefs SET corroboration_count = ?, last_referenced_at = ? WHERE id = ?\",\n                (new_count, now, belief_id),\n            )\n            return None"
+        },
+        {
+          "line": 227,
+          "text": "        2026-07-26 fix: was `last_referenced_at IS NULL OR last_referenced_at",
+          "context": "    def decay_pass(self) -> int:\n        \"\"\"Demote Tier 5-7 beliefs idle for > DECAY_IDLE_HOURS. Returns demotion count.\n\n        2026-07-26 fix: was `last_referenced_at IS NULL OR last_referenced_at\n        < cutoff` -- the IS NULL clause bypassed the idle-hours check entirely,\n        so a never-referenced belief (the default state, ~74.5% of T7 at time\n        of fix) qualified on the very next hourly tick regardless of age, not"
+        },
+        {
+          "line": 232,
+          "text": "        revisited. Now measures from COALESCE(last_referenced_at, created_at)",
+          "context": "        so a never-referenced belief (the default state, ~74.5% of T7 at time\n        of fix) qualified on the very next hourly tick regardless of age, not\n        after 48h. Original single-commit code (aa0e4d5, 2026-04-23), never\n        revisited. Now measures from COALESCE(last_referenced_at, created_at)\n        -- a never-referenced belief is aged from its own creation instead of\n        treated as infinitely idle. No other stable birth timestamp exists in\n        the schema; created_at is it. Known bounded caveat: resumption.py's"
+        },
+        {
+          "line": 252,
+          "text": "            \"AND COALESCE(last_referenced_at, created_at) < ?\"",
+          "context": "        _sql = (\n            \"SELECT id, tier FROM beliefs \"\n            \"WHERE tier BETWEEN 5 AND 7 AND locked = 0 \"\n            \"AND COALESCE(last_referenced_at, created_at) < ?\"\n        )\n        _params: tuple = (cutoff,)\n        # NEX5_SYNTH_KEEP (default OFF): her own syntheses stop aging out of the"
+        },
+        {
+          "line": 258,
+          "text": "        # only RETRIEVAL stamps last_referenced_at — so a synthesis that never got",
+          "context": "        # NEX5_SYNTH_KEEP (default OFF): her own syntheses stop aging out of the\n        # tier<=6 retrieval pool. Measured 2026-09-22: 6,061 of 6,778 synergized\n        # beliefs (89%) had decayed to tier 7, because decay runs on idle time and\n        # only RETRIEVAL stamps last_referenced_at — so a synthesis that never got\n        # retrieved was guaranteed to fall below the line that would have let it be\n        # retrieved. Held at tier 6; anything already at 7 still decays normally.\n        _synth_keep = os.environ.get(\"NEX5_SYNTH_KEEP\") == \"1\""
+        },
+        {
+          "line": 269,
+          "text": "                \"(tier IN (5, 7) AND COALESCE(last_referenced_at, created_at) < ?) \"",
+          "context": "        if _tier_climb:\n            _sql = (\n                \"SELECT id, tier FROM beliefs WHERE locked = 0 AND (\"\n                \"(tier IN (5, 7) AND COALESCE(last_referenced_at, created_at) < ?) \"\n                \"OR (tier = 6 AND COALESCE(last_referenced_at, created_at) < ?))\"\n            )\n            if _synth_keep:"
+        },
+        {
+          "line": 270,
+          "text": "                \"OR (tier = 6 AND COALESCE(last_referenced_at, created_at) < ?))\"",
+          "context": "            _sql = (\n                \"SELECT id, tier FROM beliefs WHERE locked = 0 AND (\"\n                \"(tier IN (5, 7) AND COALESCE(last_referenced_at, created_at) < ?) \"\n                \"OR (tier = 6 AND COALESCE(last_referenced_at, created_at) < ?))\"\n            )\n            if _synth_keep:\n                _sql += \" AND NOT (source = 'synergized' AND tier <= 6)\""
+        },
+        {
+          "line": 289,
+          "text": "            # last_referenced_at in between. Demote only if the row still has",
+          "context": "                continue\n            # The batch above is one snapshot; each row's write lands later.\n            # corroborate() (other threads) can promote a belief and stamp\n            # last_referenced_at in between. Demote only if the row still has\n            # the snapshot tier, is still unlocked and is still idle under the\n            # same cutoff -- otherwise this would overwrite a newer transition\n            # from a stale decision. A skipped row is re-evaluated next pass."
+        },
+        {
+          "line": 299,
+          "text": "                    \"AND COALESCE(last_referenced_at, created_at) < ?\",",
+          "context": "                    \"UPDATE beliefs SET tier = ?, last_demoted_at = ?, \"\n                    \"promotion_log = json_insert(promotion_log, '$[#]', ?) \"\n                    \"WHERE id = ? AND tier = ? AND locked = 0 \"\n                    \"AND COALESCE(last_referenced_at, created_at) < ?\",\n                    (new_tier, now,\n                     json.dumps({\"event\": \"decay\", \"from\": row[\"tier\"], \"to\": new_tier, \"ts\": now}),\n                     row[\"id\"], row[\"tier\"], row_cutoff),"
+        }
+      ],
+      "excerpts": [
+        {
+          "start": 118,
+          "end": 189,
+          "text": "    def corroborate(self, belief_id: int) -> bool:\n        \"\"\"Increment corroboration_count; promote if threshold reached.\n\n        corroborate() is reached from more than one thread on the normal boot\n        path (dynamic-formation PipelineHooks and the World Model's\n        world_consolidation loop). The read, the threshold decision and the\n        write therefore run as one transaction on the canonical beliefs Writer:\n        a concurrent call cannot read the same stale count, so no increment is\n        lost and a threshold crossing promotes exactly once. Thresholds and the\n        promotion rule are unchanged.\n\n        The corroboration edge and the provenance-erosion reinforcement issue\n        their own Writer requests, so they run after the transaction commits\n        (calling the Writer from inside its own transaction would deadlock).\n\n        Returns True if a promotion occurred.\n        \"\"\"\n        now = int(time.time())\n\n        def _apply(conn):\n            row = conn.execute(\n                \"SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = ?\",\n                (belief_id,),\n            ).fetchone()\n            if row is None:\n                return None\n            content, tier, count, locked = row\n            if locked and tier <= 1:\n                return None  # Tier 1 locked — untouchable\n\n            new_count = (count or 0) + 1\n            threshold = _CORROBORATION_THRESHOLDS.get(tier)\n            if threshold is not None and new_count >= threshold and tier > 2:\n                new_tier = tier - 1\n                conn.execute(\n                    \"UPDATE beliefs SET tier = ?, corroboration_count = 0, \"\n                    \"last_promoted_at = ?, last_referenced_at = ?, \"\n                    \"promotion_log = json_insert(promotion_log, '$[#]', ?) \"\n                    \"WHERE id = ?\",\n                    (new_tier, now, now,\n                     json.dumps({\"event\": \"corroboration\", \"from\": tier, \"to\": new_tier, \"ts\": now}),\n                     belief_id),\n                )\n                return (tier, new_tier, content)\n            conn.execute(\n                \"UPDATE beliefs SET corroboration_count = ?, last_referenced_at = ? WHERE id = ?\",\n                (new_count, now, belief_id),\n            )\n            return None\n\n        try:\n            promotion = self._writer.transaction(_apply)\n        except Exception as exc:\n            errors.record(f\"corroborate error: {exc}\", source=_LOG_SOURCE, exc=exc)\n            raise\n\n        if promotion is None:\n            return False\n        old_tier, new_tier, content = promotion\n        # Find recent high-magnitude corroborating belief and write edge\n        self._write_corroboration_edge(belief_id, content or \"\")\n        # Record reinforcement for provenance erosion\n        if self._erosion is not None:\n            try:\n                self._erosion.record_reinforce(belief_id)\n            except Exception:\n                pass\n        errors.record(\n            f\"belief {belief_id} promoted Tier {old_tier} → {new_tier} via corroboration\",\n            source=_LOG_SOURCE, level=\"INFO\",\n        )\n        return True"
+        },
+        {
+          "start": 191,
+          "end": 222,
+          "text": "    def survive_challenge(self, belief_id: int) -> bool:\n        \"\"\"Promote belief by 1 tier immediately (survived direct contradiction).\n\n        Returns True if promotion occurred.\n        \"\"\"\n        try:\n            row = self._reader.read_one(\n                \"SELECT id, tier, locked FROM beliefs WHERE id = ?\",\n                (belief_id,),\n            )\n        except Exception as exc:\n            errors.record(f\"survive_challenge read error: {exc}\", source=_LOG_SOURCE, exc=exc)\n            return False\n\n        if row is None or row[\"tier\"] <= 1:\n            return False\n\n        now = int(time.time())\n        new_tier = max(2, row[\"tier\"] - 1)\n        self._writer.write(\n            \"UPDATE beliefs SET tier = ?, last_promoted_at = ?, \"\n            \"promotion_log = json_insert(promotion_log, '$[#]', ?) \"\n            \"WHERE id = ?\",\n            (new_tier, now,\n             json.dumps({\"event\": \"survive_challenge\", \"from\": row[\"tier\"], \"to\": new_tier, \"ts\": now}),\n             belief_id),\n        )\n        errors.record(\n            f\"belief {belief_id} promoted Tier {row['tier']} → {new_tier} via challenge survival\",\n            source=_LOG_SOURCE, level=\"INFO\",\n        )\n        return True"
+        }
+      ]
+    }
+  ]
+}

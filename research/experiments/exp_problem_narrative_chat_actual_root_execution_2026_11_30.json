@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/exp_problem_narrative_chat_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-problem-narrative-root505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/problem-narrative-root-run",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/problem-narrative-root.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "started_utc": "2026-11-30T15:27:30.558373+00:00",
+  "finished_utc": "2026-11-30T15:27:33.004473+00:00",
+  "returncode": 0,
+  "stdout": "{\"cases\": 3, \"narrative_user_counts\": [1, 0, 1], \"open_calls\": 1, \"output\": \"/workspace/scratch/2c1bbb32384d/problem-narrative-root.results.json\", \"pm_block_user_counts\": [1, 1, 1], \"semantic_sha256\": \"ccc48bd67463905e02bf3a94aaff9b5b0501c73e05b9a8282720f7f6f1998911\", \"speak_calls\": 3}\n",
+  "stderr": "",
+  "script_sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c",
+  "script_unchanged": true,
+  "result": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-root.results.json",
+    "bytes": 3063881,
+    "sha256": "18d3e1f145f46dbc69f3f54d1cee8b8b73f5c87d786df6717db9d06d66578b60"
+  }
+}

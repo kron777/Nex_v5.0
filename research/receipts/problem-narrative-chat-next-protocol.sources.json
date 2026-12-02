@@ -1,0 +1,301 @@
+{
+  "prepared_utc": "2026-11-30T15:08:52.306298+00:00",
+  "reviewer": "/root/two_status_review",
+  "status": "source_review_only_no_fixture_execution",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_checkout": "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505",
+  "runtime_tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "documentation_head": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+  "documentation_tree": "c9a3a44a17eb031b9c8a80ad5cdcc3b447fbf0de",
+  "protocol": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md",
+    "bytes": 17082,
+    "sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a"
+  },
+  "scope": "Named critical inspected source files plus inherited fixture dependencies. Hash identity is not a claim that every transitive dependency or every line was audited. Runtime checkout remains clean. Documentation pins use Git objects at the named head, independent of concurrent working-tree G-51 publication edits.",
+  "runtime_sources": [
+    {
+      "path": "run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+      "git_blob": "8ebe33c251e874b16107428eb4e92cf6301a4621",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "git_blob": "ecaa6982544e883a50dbf85c5de1e10f74180c67",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "voice/llm.py",
+      "bytes": 13091,
+      "sha256": "ac22efa7595580040e0fc432103bcb3b792f16f1c2c7ecb4b729a48e022afb92",
+      "git_blob": "a41e04db8569393dc2ae2ebe622cf1e67ae3de66",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "voice/registers.py",
+      "bytes": 2254,
+      "sha256": "9b0bafa1d06e4684e30bf61c960aacfee9282a4231b2789079badd444a33ac09",
+      "git_blob": "e9d836ec1854572f6209e0f25435aec6653fe4df",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage7_sustained/problem_memory.py",
+      "bytes": 15268,
+      "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3",
+      "git_blob": "720ff939062ffbe52ff36da926f7aff71eb701ec",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_self_narrative/self_narrative.py",
+      "bytes": 7351,
+      "sha256": "7dfe3adbc9e98627a1ddc8dfa8c7b97a06c13ee5f171633bc28fe4e2a4c155f2",
+      "git_blob": "15d8c1dd1de8332b3d12e06a096aac2c0b2b2cb3",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/tag_protocol/tag_ops.py",
+      "bytes": 10940,
+      "sha256": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead",
+      "git_blob": "d12b8d82767a22fae03b65484c34163fc99b48f7",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/__init__.py",
+      "bytes": 4639,
+      "sha256": "cb78ad779502f2efd65ca693477127d1ecf85ac45d6f6b016900b32b547c4f77",
+      "git_blob": "cbef80a1e28385596f323754f529a62db55f3c26",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/classifier.py",
+      "bytes": 2154,
+      "sha256": "b22e10d29a532e91242d34f2fa0e9bcc971a2d608a38f82e1f2128563c8b3053",
+      "git_blob": "84f68975083266ba1a3fecf5322664392711bf10",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/router.py",
+      "bytes": 5202,
+      "sha256": "be8352b874c057dd557aa1e7478216ee68c6760c7e03968edcc264cbba8421e4",
+      "git_blob": "40bd473b63b2722cb42a4eb99035af4e917c056c",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/self_model.py",
+      "bytes": 10813,
+      "sha256": "73633c194b4c072cf2cf2a769c377996936cb3eada43a1ae69d67704064d283e",
+      "git_blob": "c3646242ee244d7434228fcabf0550ebd0d37947",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage4_membrane/behavioural_self_model.py",
+      "bytes": 10510,
+      "sha256": "294304763e83ae432a76226dd09413609f127c8fecea729abd646436e5b18289",
+      "git_blob": "cd6ce4179e95b8435c33602f116f0a33f89ced12",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/__init__.py",
+      "bytes": 12572,
+      "sha256": "c111f7cd6f7a07117fd62a1ba45da6f3395548cb54a4a335b0c77ed9e2cae535",
+      "git_blob": "a7647f8a35dcc4a7f10c0c842513b606ba032884",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/retrieval.py",
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9",
+      "git_blob": "aa3eeb15c9a4a19a24a6d328bc370cd0a4438cf3",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39",
+      "git_blob": "93a80b9105d7510c58f793e40cecbb1364832d5b",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/activation.py",
+      "bytes": 8073,
+      "sha256": "9c36d2babe4974efcc8ec864681589836cd17cf78c198f7ae86c1bca05dd8c20",
+      "git_blob": "509a021671c7f698fb740086dfffa170d2543b84",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "bytes": 17235,
+      "sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da",
+      "git_blob": "035f89c34d0bd9391bc531107f7689f14a529042",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage3_world_model/harmonizer.py",
+      "bytes": 51226,
+      "sha256": "4d1e512c7e1f4369a8cdec20878a4e38f0c65f10bc69d9451facf563c618f813",
+      "git_blob": "e72008ec21ad91e20cbdcfc73bacf14263e34382",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_capability/tool_caller.py",
+      "bytes": 3880,
+      "sha256": "2e39956c939381ef1dcc09d1eb7f8ba9f3a7215d8c2105936c029f3570102bd8",
+      "git_blob": "07ef6c7f044b0c26c3e8ba78f51e5cf285890402",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/stage_capability/tools.py",
+      "bytes": 11505,
+      "sha256": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90",
+      "git_blob": "b00052d6286d23b58599bfc463ebf051b0c08668",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/focal_set.py",
+      "bytes": 9799,
+      "sha256": "ccf2183a93850d383a33c3f4730b008265a50de2ff884d1e1a4621311b69953b",
+      "git_blob": "e12531f2858085778ebca75f73a7dee6ec8ce416",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/working_memory.py",
+      "bytes": 6010,
+      "sha256": "2ff6cecf4b1f16ed2357f38057bea48f8bd520901c647a359f6a1ec729fffdc9",
+      "git_blob": "4e9badadbb3ada939c05fcb4a82455723c0efa36",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/conversation_memory.py",
+      "bytes": 3614,
+      "sha256": "ea7630514d091d91124a22f469e0bed7ec620b65f2f491f132ac45aa852a6e36",
+      "git_blob": "5d9be238428ed5559af5117c7ab57bdef34f121f",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "errors.py",
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+      "git_blob": "01a6437bb7d0a0465a40aad1f8426585856683c6",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "substrate/init_db.py",
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+      "git_blob": "494d0a86d2fc42053fd3005d6a6b4e19c376d262",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "substrate/reader.py",
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+      "git_blob": "71451231fc9070d21a88da38ee76b9a1310f52d9",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "substrate/writer.py",
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+      "git_blob": "788e7da09d3790a56317afa1f9a084a0e0d080fc",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "substrate/db.py",
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+      "git_blob": "fa11251590a346c802cfb79659e2eb000b186849",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "substrate/paths.py",
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+      "git_blob": "ee3b010443c9cc4d9788e86c304098ae51075329",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_self_narrative.py",
+      "bytes": 15889,
+      "sha256": "92a38220795ce7a2861aad7aa0813da5e183b1923620d3ed0b3a73421599ed6b",
+      "git_blob": "a293b97d46a7db14fb9302e2c3206b4516eefdb1",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_problem_memory.py",
+      "bytes": 13386,
+      "sha256": "a88f39dcb4da0e1012069813758a1fed3d58d571f3b55bc1322cba8e5fa7e5e8",
+      "git_blob": "9497aebd0e8d9abcf1d694364939c52ad1ed3d0f",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "tests/test_gui.py",
+      "bytes": 7765,
+      "sha256": "d6ba0420b8130db0a05da24170a957cd75dfa5e576aa33e38e7a6737b34de4db",
+      "git_blob": "8298c9298fa22c1cccd67ff41c1d0757c7bd6b85",
+      "same_bytes_at_documentation_head": true
+    },
+    {
+      "path": "theory_x/SELF_NARRATIVE_SPEC.md",
+      "bytes": 8504,
+      "sha256": "3d39ec17aff0c2a1602aba8c9e2f1da1ee8b30fea27c41073e83c51adfbd93fa",
+      "git_blob": "97b84c9198552d874ed5dea8026247cf67cf1edc",
+      "same_bytes_at_documentation_head": true
+    }
+  ],
+  "documentation_sources": [
+    {
+      "path": "INDEX.md",
+      "bytes": 612243,
+      "sha256": "0cfef42670c3aff60aeef19dbcfaf2a18122b25fad549ce2e2e4eb89540d0ea6",
+      "git_blob": "e2e04734476e5821fa3b742b8425b3b39e0008c5"
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "bytes": 203131,
+      "sha256": "b8792699ad4c519b91b5177e91decda65b2c1add664db595763a8fcd2e19b7d0",
+      "git_blob": "c304b3b52c46cbb3cdd0b59bd04e37a3fbb91c6d"
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "bytes": 120319,
+      "sha256": "1453b9508d916536ae95ff433404ba1f02ceeb1d54027cdcbaba2e0c91447cd8",
+      "git_blob": "9e049beeb6bcfa8ad453e01c223deaab188e6a20"
+    },
+    {
+      "path": "docs/nex manual.txt",
+      "bytes": 355954,
+      "sha256": "2c31435ba653bfecc1b06e73df5ddc63dc5875b69dfee9fc297cce3bfe9a2610",
+      "git_blob": "7f485f647201be595c05367972653172c3741e76"
+    },
+    {
+      "path": "research/NEX_SELFMODEL_TWO_STATUS_ACTUAL_2026-11-30.md",
+      "bytes": 15893,
+      "sha256": "bb90f609a929572d82b0c7050fb509d4b239b3510b2b738ebf0893cfe601aa3f",
+      "git_blob": "2512be2bb4cdf12f4e72508fea9d4d32b3c80908"
+    },
+    {
+      "path": "research/NEX_COUNTERFACTUAL_SELECTION_NEXT_PROTOCOL_2026-11-30.md",
+      "bytes": 13136,
+      "sha256": "9e1073bad00025e60270080780bd0dd39bbf7b7cf891111eab55e2d9f11c52c4",
+      "git_blob": "827d55f37e5fbd024b0da40843425893892bec5f"
+    },
+    {
+      "path": "research/experiments/exp_interoception_sample_age_2026_11_30.py",
+      "bytes": 48739,
+      "sha256": "96598e79f64572aec382dda66642e8a907730faed4476b9ea47a3be0977772a5",
+      "git_blob": "2ac2c4d45effba95e45ffeb2553bec647d553f97"
+    },
+    {
+      "path": "research/experiments/exp_chat_recent_query_failure_2026_11_30.py",
+      "bytes": 50097,
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+      "git_blob": "2c22120fb9440b6a6a72640c870f4bc35a9fe6fb"
+    }
+  ],
+  "local_history_shallow": true,
+  "external_history": "GitHub path history at the exact runtime head and named historical commit patches are saved separately."
+}

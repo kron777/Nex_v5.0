@@ -1,0 +1,398 @@
+{
+  "runtime_checkouts_excluded": [
+    "/workspace/scratch/25c5ad78cfdc/g73-author/runtime",
+    "/workspace/scratch/25c5ad78cfdc/g73-root/runtime",
+    "/workspace/scratch/25c5ad78cfdc/g73-review/runtime"
+  ],
+  "private_git_metadata_excluded": [
+    "/workspace/scratch/25c5ad78cfdc/g73-author/runtime.git",
+    "/workspace/scratch/25c5ad78cfdc/g73-root/runtime.git",
+    "/workspace/scratch/25c5ad78cfdc/g73-root/runtime-git",
+    "/workspace/scratch/25c5ad78cfdc/g73-review/runtime-git"
+  ],
+  "all_named_source_pins_and_actual_imports_included_as_exact_source_files": true,
+  "duplicate_audit_copies_excluded": [
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/beliefs.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/beliefs.db",
+      "retained_original_packaged_as": "author/evidence/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "766a626106faa25915ab6ee6adb722ea8fdbc48e351907f99f7572ed450c42d0"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/beliefs.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/beliefs.db-shm",
+      "retained_original_packaged_as": "author/evidence/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/beliefs.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/beliefs.db-wal",
+      "retained_original_packaged_as": "author/evidence/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/conversations.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/conversations.db",
+      "retained_original_packaged_as": "author/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/conversations.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/conversations.db-shm",
+      "retained_original_packaged_as": "author/evidence/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/conversations.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/conversations.db-wal",
+      "retained_original_packaged_as": "author/evidence/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/dynamic.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/dynamic.db",
+      "retained_original_packaged_as": "author/evidence/data/dynamic.db",
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/dynamic.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/dynamic.db-shm",
+      "retained_original_packaged_as": "author/evidence/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/dynamic.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/dynamic.db-wal",
+      "retained_original_packaged_as": "author/evidence/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/intel.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/intel.db",
+      "retained_original_packaged_as": "author/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/intel.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/intel.db-shm",
+      "retained_original_packaged_as": "author/evidence/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/intel.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/intel.db-wal",
+      "retained_original_packaged_as": "author/evidence/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/probes.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/probes.db",
+      "retained_original_packaged_as": "author/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/probes.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/probes.db-shm",
+      "retained_original_packaged_as": "author/evidence/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/probes.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/probes.db-wal",
+      "retained_original_packaged_as": "author/evidence/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/sense.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/sense.db",
+      "retained_original_packaged_as": "author/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/sense.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/sense.db-shm",
+      "retained_original_packaged_as": "author/evidence/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/author/sense.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-author/evidence/data/sense.db-wal",
+      "retained_original_packaged_as": "author/evidence/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/beliefs.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/beliefs.db",
+      "retained_original_packaged_as": "root/evidence/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "c1cb3d4471390914836ffe269da1aa211e6087a18cb75146e89ee6d473e33993"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/beliefs.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/beliefs.db-shm",
+      "retained_original_packaged_as": "root/evidence/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/beliefs.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/beliefs.db-wal",
+      "retained_original_packaged_as": "root/evidence/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/conversations.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/conversations.db",
+      "retained_original_packaged_as": "root/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/conversations.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/conversations.db-shm",
+      "retained_original_packaged_as": "root/evidence/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/conversations.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/conversations.db-wal",
+      "retained_original_packaged_as": "root/evidence/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/dynamic.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/dynamic.db",
+      "retained_original_packaged_as": "root/evidence/data/dynamic.db",
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/dynamic.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/dynamic.db-shm",
+      "retained_original_packaged_as": "root/evidence/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/dynamic.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/dynamic.db-wal",
+      "retained_original_packaged_as": "root/evidence/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/intel.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/intel.db",
+      "retained_original_packaged_as": "root/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/intel.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/intel.db-shm",
+      "retained_original_packaged_as": "root/evidence/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/intel.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/intel.db-wal",
+      "retained_original_packaged_as": "root/evidence/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/probes.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/probes.db",
+      "retained_original_packaged_as": "root/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/probes.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/probes.db-shm",
+      "retained_original_packaged_as": "root/evidence/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/probes.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/probes.db-wal",
+      "retained_original_packaged_as": "root/evidence/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/sense.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/sense.db",
+      "retained_original_packaged_as": "root/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/sense.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/sense.db-shm",
+      "retained_original_packaged_as": "root/evidence/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/root/sense.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-root/evidence/data/sense.db-wal",
+      "retained_original_packaged_as": "root/evidence/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/beliefs.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/beliefs.db",
+      "retained_original_packaged_as": "independent/run-data/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "f3ff056621dc4eabbfe6a265b5e678a1e85071fa2ce4826c8884fb6ba1e9dfc7"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/beliefs.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/beliefs.db-shm",
+      "retained_original_packaged_as": "independent/run-data/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/beliefs.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/beliefs.db-wal",
+      "retained_original_packaged_as": "independent/run-data/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/conversations.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/conversations.db",
+      "retained_original_packaged_as": "independent/run-data/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/conversations.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/conversations.db-shm",
+      "retained_original_packaged_as": "independent/run-data/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/conversations.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/conversations.db-wal",
+      "retained_original_packaged_as": "independent/run-data/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/dynamic.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/dynamic.db",
+      "retained_original_packaged_as": "independent/run-data/data/dynamic.db",
+      "bytes": 339968,
+      "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/dynamic.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/dynamic.db-shm",
+      "retained_original_packaged_as": "independent/run-data/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/dynamic.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/dynamic.db-wal",
+      "retained_original_packaged_as": "independent/run-data/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/intel.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/intel.db",
+      "retained_original_packaged_as": "independent/run-data/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/intel.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/intel.db-shm",
+      "retained_original_packaged_as": "independent/run-data/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/intel.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/intel.db-wal",
+      "retained_original_packaged_as": "independent/run-data/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/probes.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/probes.db",
+      "retained_original_packaged_as": "independent/run-data/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/probes.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/probes.db-shm",
+      "retained_original_packaged_as": "independent/run-data/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/probes.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/probes.db-wal",
+      "retained_original_packaged_as": "independent/run-data/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/sense.db",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/sense.db",
+      "retained_original_packaged_as": "independent/run-data/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/sense.db-shm",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/sense.db-shm",
+      "retained_original_packaged_as": "independent/run-data/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "excluded_audit_copy": "/workspace/scratch/25c5ad78cfdc/g73-review/canonical-audit-copies/independent/sense.db-wal",
+      "identical_retained_original": "/workspace/scratch/25c5ad78cfdc/g73-review/run-data/data/sense.db-wal",
+      "retained_original_packaged_as": "independent/run-data/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "reason": "Canonical audit copies are byte-identical to included original stores and sidecars; all copy-audit receipts and before/after inventories are retained.",
+  "no_runtime_or_private_git_contents_included": true,
+  "raw_receipts_preserve_original_path_strings_and_git_pointer_hashes": true,
+  "no_payload_redaction_or_clock_suppression": true
+}

@@ -1,0 +1,34 @@
+{
+  "status": "source-established known G77 boundary; not a new execution or defect",
+  "source_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "wrapper_methods": [
+    "__init__",
+    "write",
+    "write_many",
+    "write_many_with_counts",
+    "queue_depth",
+    "close",
+    "start"
+  ],
+  "has_transaction": false,
+  "has_getattr_forwarding": false,
+  "corroborate_transaction_calls": [
+    {
+      "line": 169,
+      "expression": "self._writer.transaction(_apply)"
+    }
+  ],
+  "normal_run_wrapper_install_lines": [
+    163,
+    164
+  ],
+  "normal_run_factory_call_line": 301,
+  "gui_wrapper_install_lines": [
+    975,
+    976
+  ],
+  "gui_factory_call_line": 1018,
+  "world_model_passes_same_writer_line": 253,
+  "prior_complete_study": "research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md section8",
+  "decision": "Reuse prior raw/wrapper/real-factory characterization. No paired wrapper/raw repetition. G73 measures raw canonical direct-component relation, not production-wrapper boot reachability."
+}

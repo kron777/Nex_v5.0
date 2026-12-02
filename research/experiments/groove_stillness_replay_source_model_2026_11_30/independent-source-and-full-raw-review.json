@@ -1,0 +1,363 @@
+{
+  "reviewer": "/root/two_status_review",
+  "reviewed_at_utc": "2026-11-30T16:27:11.764385+00:00",
+  "conclusion": "The one unchanged independent replay confirms all five published extracted-source case records. No source-pin or bounded behavioral discrepancy found. This remains a synthetic source model, not an actual canonical-runtime G-83 upgrade.",
+  "source_refs": {
+    "runtime_505": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+    "publication_parent": "2dd30209b276c945c863ab602734463c5d45dfa7",
+    "publication": "1e3dd15d24b911c971fc7c1ce3852d20208de1c4"
+  },
+  "archive": {
+    "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30.tar.xz",
+    "bytes": 7116,
+    "sha256": "8cca9a18796a82b163c411323fe0d05c5a79573197015933fb62c258af5bf451",
+    "git_blob": "1bf7ca1be009f6af8b950c5564e21158e938d220"
+  },
+  "report": {
+    "path": "research/NEX_GROOVE_STILLNESS_REPLAY_SOURCE_MODEL_2026-11-30.md",
+    "bytes": 8428,
+    "sha256": "e9ad061e994ce460cf87dde9d7c7f35a89fbf9e101570ffb7a91831372936f5d",
+    "git_blob": "837de80e8999b9a776ceabcf9f32fdf922ae4366"
+  },
+  "independent_execution": {
+    "reviewer": "/root/two_status_review",
+    "independent_replay_number": 1,
+    "command": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "-B",
+      "/workspace/scratch/2c1bbb32384d/g83-groove-stillness-independent/unpacked/driver.py.txt"
+    ],
+    "cwd": "/workspace/scratch/2c1bbb32384d/g83-groove-stillness-independent/unpacked",
+    "started_utc": "2026-11-30T16:22:19.143708+00:00",
+    "finished_utc": "2026-11-30T16:22:19.207817+00:00",
+    "elapsed_seconds": 0.06411486199976935,
+    "returncode": 0,
+    "stdout": {
+      "path": "independent.results.json",
+      "bytes": 98565,
+      "sha256": "d617c125ab39525b94028582af3158b593ebe433cd821f4648bdeef0293b5b48"
+    },
+    "stderr": {
+      "path": "independent.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "original_extracted_files_unchanged": true,
+    "original_archive_unchanged": true,
+    "original_published_report_unchanged": true,
+    "pre_execution_receipt_sha256": "d6952160b1eee5b6677c3278e32a4feb963d43996f02fe9cd9803c7f6fd613f5",
+    "scope": "One unchanged top-level driver execution; five original cases only; subprocess elapsed time is separate from the retained virtual model clock."
+  },
+  "full_comparison_summary": {
+    "original_first_vs_second_recorded_differences": 0,
+    "each_original_vs_independent_recorded_differences": 2,
+    "differences": [
+      {
+        "path": "$[\"python\"]",
+        "left": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+        "right": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+      },
+      {
+        "path": "$[\"sqlite\"]",
+        "left": "3.46.1",
+        "right": "3.53.1"
+      }
+    ],
+    "all_five_complete_case_records_identical_without_normalization": true,
+    "full_raw_receipts_identical": false,
+    "interpretation": "Python/build and SQLite version differences are retained exactly. Full case equality is a strict subtree result, not normalization or whole-receipt equality."
+  },
+  "observed_case_results": [
+    {
+      "case": "one-unacknowledged-replayed",
+      "tick_source_ids": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "event_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stillness_groove_counts_final": [
+        3,
+        5
+      ],
+      "observation": "First stillness begins at T+3 and expires at T+63; the T+4 repeat adds an event without a second stillness row. Both observer-only guards permit continuation at exactly T+63; a manually scheduled tick at the same virtual time re-engages with count 5. One source alert remains unchanged."
+    },
+    {
+      "case": "acknowledgement-after-first",
+      "tick_source_ids": [
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "event_counts": [
+        1,
+        1,
+        1
+      ],
+      "observation": "One externally applied fixture acknowledgement excludes the same alert from subsequent successful original detector SQL reads. No new event or stillness rows."
+    },
+    {
+      "case": "three-distinct-alert-ids",
+      "tick_source_ids": [
+        [
+          3,
+          2,
+          1
+        ]
+      ],
+      "event_counts": [
+        3
+      ],
+      "observation": "Three distinct source IDs create three otherwise equal description/source/severity event projections and one count-3 stillness row in a single tick."
+    },
+    {
+      "case": "strict-alert-age-boundary",
+      "tick_source_ids": [
+        [
+          1
+        ],
+        []
+      ],
+      "event_counts": [
+        1,
+        1
+      ],
+      "observation": "The row is selected at T+599 and excluded by the strict detected_at comparison at T+600; both reads succeeded."
+    },
+    {
+      "case": "empty-pool",
+      "tick_source_ids": [
+        []
+      ],
+      "event_counts": [
+        0
+      ],
+      "observation": "Successful empty detector result, no event/stillness/narrative or diagnostic calls, guard sentinel before and after."
+    }
+  ],
+  "successful_call_totals": {
+    "successful_guard_reads": 26,
+    "successful_groove_reads": 12,
+    "successful_active_stillness_reads": 8,
+    "successful_event_count_reads": 7,
+    "steps": 13,
+    "prefix_ticks": 12,
+    "observer_only_steps": 1,
+    "event_writes": 10,
+    "stillness_writes": 3,
+    "narrative_tap_calls": 10,
+    "diagnostics": 18,
+    "adapter_records": 73,
+    "fixture_writes": 7
+  },
+  "source_method_locations": [
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "tick",
+      "source_lines": [
+        242,
+        305
+      ]
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "_detect_groove",
+      "source_lines": [
+        412,
+        443
+      ]
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "_detect_drift",
+      "source_lines": [
+        515,
+        642
+      ]
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "_load_keystone_cache",
+      "source_lines": [
+        852,
+        874
+      ]
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "_detect_value_drift",
+      "source_lines": [
+        876,
+        1012
+      ]
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "_write_event",
+      "source_lines": [
+        1016,
+        1035
+      ]
+    },
+    {
+      "path": "theory_x/stage9_metacognition/metacognition.py",
+      "class": "Metacognition",
+      "method": "_maybe_engage_stillness",
+      "source_lines": [
+        1037,
+        1090
+      ]
+    },
+    {
+      "path": "theory_x/diversity/groove.py",
+      "class": "GrooveSpotter",
+      "method": "detect_all",
+      "source_lines": [
+        82,
+        124
+      ]
+    },
+    {
+      "path": "theory_x/diversity/groove.py",
+      "class": "GrooveSpotter",
+      "method": "_detect_exact_repetition",
+      "source_lines": [
+        156,
+        186
+      ]
+    },
+    {
+      "path": "theory_x/diversity/groove.py",
+      "class": "GrooveSpotter",
+      "method": "_check_centroid_tightening",
+      "source_lines": [
+        306,
+        362
+      ]
+    }
+  ],
+  "source_review_findings": [
+    {
+      "source": "Metacognition.tick prefix 242\u2013264; _detect_groove 412\u2013443; _write_event 1016\u20131035",
+      "finding": "The extracted source selects up to three unacknowledged recent alerts per tick, retains groove_id for the narrative tap, and inserts each event without the source ID. Re-reading one unchanged alert therefore creates additional event rows under the explicit schedule."
+    },
+    {
+      "source": "Metacognition._maybe_engage_stillness 1037\u20131090; crystallizer.py 301\u2013331",
+      "finding": "Stillness threshold is based on persisted groove-event row count over an inclusive 1800-second window; active checks use strict expires_at > now. Source guard and stillness producer share the synthetic conversations connection, and the original guard sees each committed write."
+    },
+    {
+      "source": "groove.py producer branches; gui/server.py 1794\u20131799 and 3053\u20133069; generator.py 1998\u20132042",
+      "finding": "Original GrooveSpotter producer, HTTP prompt/status routes and dynamic-store retrieval stillness are source-inspected boundaries, not executed parts. The last is a separate stillness table and mechanism."
+    },
+    {
+      "source": "tests/test_metacognition.py 132\u2013185; tests/test_stillness.py helpers and threshold/guard/cutoff cases",
+      "finding": "Inspected tests already exercise one real alert and acknowledged/outside-lookback filtering, plus mocked stillness counts/guards/cutoff parameters. They do not reproduce the five-case joined sequential source-model cohort. Tests were reviewed, not rerun."
+    }
+  ],
+  "instrument_qualifications": [
+    {
+      "topic": "Silent exception paths",
+      "finding": "The source guard and active-stillness probe have silent except blocks, and adapter reads are recorded after successful SQL only. The independent audit verifies each required successful read/result in all observed cases: 26 guard, 12 groove, 8 active-stillness and 7 event-count reads. The published no-caught-error wording is supported for these observations, not as a general claim that the driver detects every swallowed error."
+    },
+    {
+      "topic": "Adapter trace scope",
+      "finding": "The 73 adapter records comprise 53 successful reads and 20 writes (7 fixture, 10 event, 3 stillness). Direct schema construction and before/after/final snapshot reads are outside this adapter trace; all raw snapshot values are still retained."
+    },
+    {
+      "topic": "Tick scope and return",
+      "finding": "The archived tick contains only its prefix, despite retaining the original signature/docstring. Later detectors, narrative rut handling, caches and state return are omitted. The implicit None return follows from inspected source; the driver does not capture it as an observed return."
+    },
+    {
+      "topic": "Guard scope",
+      "finding": "A post-guard sentinel proves only passage beyond the copied stillness guard. It does not demonstrate quality checks, belief writes, successful crystallization, trace operation, model use or HTTP delivery."
+    },
+    {
+      "topic": "Close scope",
+      "finding": "All successful case paths execute Case.finish, check neither in-memory connection remains in a transaction, and close both connections. This is inspected control-flow evidence, not a connection spy; the driver lacks try/finally failure-cleanup hardening."
+    },
+    {
+      "topic": "Source and environment",
+      "finding": "All three executable texts were read before the one execution; pinned excerpts and constants match exact #505 and both publication refs. Standard-library SQLite adapters, virtual clock, seeded rows, synthetic narrative/error taps and fixture-specific guard log label remain explicit substitutions."
+    }
+  ],
+  "future_actual_runtime_boundary": [
+    {
+      "source": "metacognition.py 46, 242\u2013309, 640, 852\u2013883",
+      "finding": "Full original tick reaches _detect_drift, which unconditionally adds _detect_value_drift. Its keystone cache calls embed_belief for selected locked tier-1 beliefs; omitting optional SMV/SP does not remove embedding dependencies. Any future actual full-tick protocol needs genuine dependency handling and complete diagnostics rather than treating source-model success as sufficient."
+    },
+    {
+      "source": "groove.py 82\u2013124 and 306\u2013327",
+      "finding": "Original detect_all invokes centroid checking after its earlier detectors. Given a previous window of at least five rows, this calls embeddings for current/previous windows; the fixture producer bypasses this path."
+    }
+  ],
+  "unknowns_retained": [
+    "Whether this behavior violates an approved distinct-source, acknowledgement or stillness policy.",
+    "Live scheduling, recurrence and frequency; virtual offsets are not elapsed observations.",
+    "Actual canonical initialization/Reader/Writer queues, real GrooveSpotter emissions, persistent narrative/error sinks and full tick state/caches.",
+    "Actual Fountain crystallization/model or HTTP/native delivery, host behavior and Gate 0 readiness."
+  ],
+  "integrity": {
+    "archive_unchanged": true,
+    "published_report_unchanged": true,
+    "all_five_extracted_original_files_unchanged": true,
+    "no_repository_edits": true,
+    "no_remote_writes": true,
+    "exactly_one_independent_replay": true,
+    "no_added_cases": true,
+    "no_actual_runtime_upgrade": true
+  },
+  "evidence_files": [
+    {
+      "path": "independent.execution.json",
+      "bytes": 1240,
+      "sha256": "6019c0e408d4e319e629c0e03a29837de7944a0c73a9f70c7bdb31a7f8432d74"
+    },
+    {
+      "path": "independent.full-raw-comparison.json",
+      "bytes": 2619,
+      "sha256": "f4b3d91b021a7033f3b48582a3be7448f7dd735b8779ee2318c1f905b6c78325"
+    },
+    {
+      "path": "independent.pre-execution-review.json",
+      "bytes": 9115,
+      "sha256": "d6952160b1eee5b6677c3278e32a4feb963d43996f02fe9cd9803c7f6fd613f5"
+    },
+    {
+      "path": "independent.results.json",
+      "bytes": 98565,
+      "sha256": "d617c125ab39525b94028582af3158b593ebe433cd821f4648bdeef0293b5b48"
+    },
+    {
+      "path": "independent.successful-call-audit.json",
+      "bytes": 13210,
+      "sha256": "c4329850b83c91089c2b78de62ebf9828c27a6c335a6a86c0a95614626b8a2de"
+    }
+  ]
+}

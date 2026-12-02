@@ -1,0 +1,18 @@
+'use strict';
+const vm = require('node:vm'), fs = require('node:fs'), readline = require('node:readline'), assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const hash = s => crypto.createHash('sha256').update(s).digest('hex');
+const src = fs.readFileSync(process.argv[2], 'utf8');
+const markers = ['async function apiFetch','function esc','function appendChat','let lastChatTs'];
+const offsets = markers.map(m=>src.indexOf(m)).concat(src.length);
+assert.deepEqual(offsets.slice(0,4).map((a,i)=>hash(src.slice(a,offsets[i+1]))), ['4989b86b5be5106b4a886cd4d8cd367116a9cecd30a37baee63f3e8f90388f87','6ea74c9324860ac2ef76c79e9b0664c1a48498dd3969cc621359de6f9fbe9f3e','9f30f1780999573d82a23a49bf3784ba3817b234f924c16778417ad356271a78','ca305ef3ca2dc89947750894bc6467d15493cb008d8df9463c6c821368c01255']);
+const send = x => process.stdout.write(JSON.stringify(x)+'\n');
+const log={children:[],appendChild(e){this.children.push(e)},get scrollHeight(){return this.children.length}};
+const intervals=[], requests=[], consumed=[], violations=[]; let pending;
+const ctx=vm.createContext({Date:{now:()=>1700000010000},setInterval(fn,ms){intervals.push({fn,ms})},document:{getElementById(id){if(id!=='chat-log'){violations.push(id);throw Error(id)}return log},createElement(tag){return {tag}}},fetch(url,options={}){requests.push({url,method:options.method||'GET'});return new Promise(resolve=>{pending=resolve;send({kind:'request',url,method:options.method||'GET'})})}},{codeGeneration:{strings:false,wasm:false}});
+new vm.Script(src).runInContext(ctx);assert.equal(intervals.length,1);assert.equal(intervals[0].ms,15000);assert.equal(requests.length,0);
+const cursor=()=>vm.runInContext('lastChatTs',ctx);
+let active;
+const rl=readline.createInterface({input:process.stdin});
+rl.on('line',async line=>{try{const msg=JSON.parse(line);if(msg.kind==='poll'){assert(!active);active=intervals[0].fn();}else if(msg.kind==='response'){assert(pending);const resolve=pending;pending=null;resolve({ok:msg.status===200,status:msg.status,json:async()=>{consumed.push(hash(msg.body));return JSON.parse(msg.body)}});await active;active=null;assert.deepEqual(violations,[]);send({kind:'done',cursor:cursor(),appends:log.children,requests:requests.slice(),consumed:consumed.slice()});}else if(msg.kind==='stop'){assert(!active);rl.close();}else throw Error('bad command')}catch(e){console.error(e);process.exit(1)}});
+send({kind:'ready',cursor:cursor()});

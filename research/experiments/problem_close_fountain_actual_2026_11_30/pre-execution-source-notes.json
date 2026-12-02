@@ -1,0 +1,63 @@
+{
+  "kind": "supplemental pre-execution source review",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "protocol_sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+  "source_pins": {
+    "substrate/db.py": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+    "substrate/init_db.py": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+    "theory_x/stage_tom/self_binding.py": "1412d35ce9528e68b099faea9ee9ad991a0fec00163af4170057a1b73a1fa65b",
+    "theory_x/stage_affect/compositional_emotion.py": "32f5d74148dc06bf249841c9ea20ebce1c6a2b7868826d9ccea86fc00ad51149",
+    "theory_x/stage_tom/raga_detector.py": "83c95315c435e407d06058fb91d7fcf5f564d7eb36ea816c826a29cbe99c7aa4",
+    "theory_x/diversity/residue.py": "038a63466c6123bfa456b806351d9d2d9bfeae108604afe535e413fe8612b8a4",
+    "theory_x/substrate/activation.py": "90ccc4c9584e8b2436230709406142cabfacf9e131d13c0bee8ec1fbe6fcbb2a",
+    "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+    "theory_x/tag_protocol/writer_wrapper.py": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+  },
+  "notes": [
+    {
+      "topic": "fresh ancillary schemas",
+      "source": [
+        "substrate/init_db.py",
+        "theory_x/stage_affect/compositional_emotion.py",
+        "theory_x/stage_tom/self_binding.py"
+      ],
+      "finding": "Canonical initializer declares conversations.affect_state but has no initial id=1 INSERT. The original compositional read tries that empty table, then dynamic.affect_state, absent in the canonical schema. Six predicted bind calls can therefore yield six caught affect_state tripwire errors. The builder also queries absent identity_log three times.",
+      "status": "source expectation; actual counts and rows must be measured, not substituted or assumed"
+    },
+    {
+      "topic": "diagnostic channel separation",
+      "source": [
+        "substrate/db.py",
+        "errors.py"
+      ],
+      "finding": "Original schema tripwire logs ERROR through substrate.schema_tripwire. This reaches the central ring/disk only if a CentralHandler is installed. Direct Fountain DEBUG records always enter the channel but original _to_disk returns before constructing a disk sink for DEBUG. Capture actual handlers, logger events and direct-channel calls separately.",
+      "status": "source behavior; no assertion of actual invocation yet"
+    },
+    {
+      "topic": "original context changes",
+      "source": [
+        "theory_x/diversity/residue.py",
+        "theory_x/substrate/activation.py"
+      ],
+      "finding": "First original residue pop can perform a throttled DELETE and update module _last_reap even for empty residue. Activation UPSERT uses real times and exponential decay; compare actual per-belief update derivation, not exact cross-run floating values.",
+      "status": "source behavior and future full-raw audit obligation"
+    },
+    {
+      "topic": "belief wrapper ownership",
+      "source": [
+        "theory_x/tag_protocol/writer_wrapper.py"
+      ],
+      "finding": "Non-belief INSERT statements pass through unchanged; activation UPSERT, WorldBridge logging and other non-belief writes do not imply new belief rows/tag generation. Original wrapper close delegates to the inner Writer, whose real thread/queue must be inspected.",
+      "status": "source behavior"
+    },
+    {
+      "topic": "helper legacy flag",
+      "source": [
+        "research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+      ],
+      "finding": "IsolatedErrorChannel preserves original record/_to_disk/_disk_sink identities and private destinations. Its record_and_disk_functions_execute_original_code flag alone does not establish any method invocation; actual profile entries supply that evidence.",
+      "status": "inspected shared helper qualification"
+    }
+  ],
+  "execution": "No fixture imported, constructed or executed by these reads; author body not yet reviewed."
+}

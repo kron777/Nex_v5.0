@@ -1,0 +1,89 @@
+{
+  "archive": "prior-g73-cancelled-ci.tar.xz",
+  "archive_bytes": 32200,
+  "archive_sha256": "29227aba97104e881bac6359bf028ef1610f87009fe817470698a14a83460f41",
+  "member_count": 7,
+  "original_bytes": 337760,
+  "members": [
+    {
+      "archive_path": "g73-publication-ci/CI_EVIDENCE_MANIFEST.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/CI_EVIDENCE_MANIFEST.json",
+      "bytes": 1345,
+      "sha256": "d004da53fd9712e1c38ae19fd5c165f178096129b555a904d1649966a0a7d514"
+    },
+    {
+      "archive_path": "g73-publication-ci/phase0_801db2d_cancelled_ci_2026_11_30.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/phase0_801db2d_cancelled_ci_2026_11_30.json",
+      "bytes": 3714,
+      "sha256": "aa99983b74c47d86d2437548e1141c6f2f69ec4de21e7253736d54e57c0c1b0b"
+    },
+    {
+      "archive_path": "g73-publication-ci/pytest-job-142142449352.decoded-utf8.log",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/pytest-job-142142449352.decoded-utf8.log",
+      "bytes": 162584,
+      "sha256": "1925c3c97f0db6cfaaa0b4f19ba22224239de6bcb06b5b2dfa5815cf16f45990"
+    },
+    {
+      "archive_path": "g73-publication-ci/verify_cancelled_ci.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/verify_cancelled_ci.py",
+      "bytes": 3754,
+      "sha256": "926c3e733bd94a342463e5880b444df918f63daa8dc65170fb09b23baeee8553"
+    },
+    {
+      "archive_path": "g73-publication-ci/workflow-job-log-tool-result.raw.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/workflow-job-log-tool-result.raw.json",
+      "bytes": 164404,
+      "sha256": "574b8b159003e890877d9130d60ffef56b8e05762edd1c8c623b08c48d25fd28"
+    },
+    {
+      "archive_path": "g73-publication-ci/workflow-jobs-completed.raw.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/workflow-jobs-completed.raw.json",
+      "bytes": 1396,
+      "sha256": "1376ec2ae5a190978d28ea089b6350ae1008a342347f4ea66f0438b559d5ee4d"
+    },
+    {
+      "archive_path": "g73-publication-ci/workflow-runs-completed.raw.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/g73-publication-ci/workflow-runs-completed.raw.json",
+      "bytes": 563,
+      "sha256": "6d272f85bce5df45300440b32b2d53bc1d65a3b04eacf69caa900fe61f83e604"
+    }
+  ],
+  "full_member_readback": [
+    {
+      "path": "g73-publication-ci/CI_EVIDENCE_MANIFEST.json",
+      "bytes": 1345,
+      "sha256": "d004da53fd9712e1c38ae19fd5c165f178096129b555a904d1649966a0a7d514"
+    },
+    {
+      "path": "g73-publication-ci/phase0_801db2d_cancelled_ci_2026_11_30.json",
+      "bytes": 3714,
+      "sha256": "aa99983b74c47d86d2437548e1141c6f2f69ec4de21e7253736d54e57c0c1b0b"
+    },
+    {
+      "path": "g73-publication-ci/pytest-job-142142449352.decoded-utf8.log",
+      "bytes": 162584,
+      "sha256": "1925c3c97f0db6cfaaa0b4f19ba22224239de6bcb06b5b2dfa5815cf16f45990"
+    },
+    {
+      "path": "g73-publication-ci/verify_cancelled_ci.py",
+      "bytes": 3754,
+      "sha256": "926c3e733bd94a342463e5880b444df918f63daa8dc65170fb09b23baeee8553"
+    },
+    {
+      "path": "g73-publication-ci/workflow-job-log-tool-result.raw.json",
+      "bytes": 164404,
+      "sha256": "574b8b159003e890877d9130d60ffef56b8e05762edd1c8c623b08c48d25fd28"
+    },
+    {
+      "path": "g73-publication-ci/workflow-jobs-completed.raw.json",
+      "bytes": 1396,
+      "sha256": "1376ec2ae5a190978d28ea089b6350ae1008a342347f4ea66f0438b559d5ee4d"
+    },
+    {
+      "path": "g73-publication-ci/workflow-runs-completed.raw.json",
+      "bytes": 563,
+      "sha256": "6d272f85bce5df45300440b32b2d53bc1d65a3b04eacf69caa900fe61f83e604"
+    }
+  ],
+  "all_source_bytes_still_match": true
+}

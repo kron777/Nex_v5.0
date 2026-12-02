@@ -1,0 +1,1174 @@
+{
+  "artifact": "Seeded two-poll late-arrival GET/source-consumer characterization",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_tree": "f5b12c89608784b851fdaff9294eb542c06cf972",
+  "python_instrument_sha256": "aefe97f5f1e02cdc03f3254e2df864f8632178d6eda5a3b2d611e8609ac79227",
+  "node_instrument_sha256": "e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4",
+  "source_sha256_before": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+  },
+  "source_sha256_after": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+  },
+  "python_version": "3.12.14",
+  "pytest_version": "9.2.0",
+  "clock_epoch_seconds": 1700000010,
+  "T": 1700000000,
+  "initial_cursor": 1699999950,
+  "control_inventory": [
+    {
+      "name": "late_same_timestamp",
+      "internal_before_poll_one": false,
+      "internal_timestamp": 1700000000,
+      "expected_append_counts": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "late_next_second",
+      "internal_before_poll_one": false,
+      "internal_timestamp": 1700000001,
+      "expected_append_counts": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "same_batch_equal_timestamp",
+      "internal_before_poll_one": true,
+      "internal_timestamp": 1700000000,
+      "expected_append_counts": [
+        1,
+        1
+      ]
+    }
+  ],
+  "cases_passed": 3,
+  "cases": [
+    {
+      "case": "late_same_timestamp",
+      "control": {
+        "name": "late_same_timestamp",
+        "internal_before_poll_one": false,
+        "internal_timestamp": 1700000000,
+        "expected_append_counts": [
+          0,
+          0
+        ]
+      },
+      "initial_commits": [
+        {
+          "writer_returned_row_id": 1,
+          "reader_confirmed_row": {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          }
+        }
+      ],
+      "node_ready": {
+        "kind": "ready",
+        "case": "late_same_timestamp",
+        "initial_cursor": 1699999950,
+        "interval_ms": 15000,
+        "vm_contexts_created": 1,
+        "source_sha256": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+          "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+        },
+        "initial_snapshot": {
+          "cursor": 1699999950,
+          "appended_elements": [],
+          "created_element_count": 0,
+          "document_lookups": []
+        }
+      },
+      "poll_one": {
+        "round_trip": {
+          "request": {
+            "kind": "get_request",
+            "request_id": 1,
+            "case": "late_same_timestamp",
+            "poll": 1,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1699999950"
+          },
+          "status": 200,
+          "body": "{\"messages\":[{\"content\":\"Ordinary cursor control.\",\"id\":1,\"register\":\"Conversational\",\"role\":\"user\",\"session_id\":\"cursor-arrival-ordinary\",\"timestamp\":1700000000}]}\n",
+          "body_sha256": "60483f9c4e89d6bd5176e839c7eb2126d56fd01d1c6a339a3fa9df11ff47e982",
+          "payload": {
+            "messages": [
+              {
+                "content": "Ordinary cursor control.",
+                "id": 1,
+                "register": "Conversational",
+                "role": "user",
+                "session_id": "cursor-arrival-ordinary",
+                "timestamp": 1700000000
+              }
+            ]
+          }
+        },
+        "completed_callback_checkpoint": {
+          "kind": "poll_done",
+          "case": "late_same_timestamp",
+          "poll": 1,
+          "callback_completed": true,
+          "vm_contexts_created": 1,
+          "callback_count": 1,
+          "fetch_count": 1,
+          "json_count": 1,
+          "request": {
+            "kind": "get_request",
+            "request_id": 1,
+            "case": "late_same_timestamp",
+            "poll": 1,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1699999950"
+          },
+          "consumed_response": {
+            "request_id": 1,
+            "poll": 1,
+            "body_sha256": "60483f9c4e89d6bd5176e839c7eb2126d56fd01d1c6a339a3fa9df11ff47e982",
+            "returned_message_ids": [
+              1
+            ]
+          },
+          "snapshot": {
+            "cursor": 1700000000,
+            "appended_elements": [],
+            "created_element_count": 0,
+            "document_lookups": []
+          },
+          "violations": []
+        },
+        "database_rows_after_callback": [
+          {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "late_commit": {
+        "after_completed_poll": 1,
+        "cursor_at_completed_checkpoint": 1700000000,
+        "writer_returned_row_id": 2,
+        "reader_confirmed_row": {
+          "id": 2,
+          "session_id": "internal_cursor_arrival_control",
+          "role": "nex",
+          "content": "Internal arrival control.",
+          "register": "Analytical",
+          "timestamp": 1700000000
+        }
+      },
+      "database_rows_confirmed_before_poll_two": [
+        {
+          "id": 1,
+          "session_id": "cursor-arrival-ordinary",
+          "role": "user",
+          "content": "Ordinary cursor control.",
+          "register": "Conversational",
+          "timestamp": 1700000000
+        },
+        {
+          "id": 2,
+          "session_id": "internal_cursor_arrival_control",
+          "role": "nex",
+          "content": "Internal arrival control.",
+          "register": "Analytical",
+          "timestamp": 1700000000
+        }
+      ],
+      "poll_two": {
+        "round_trip": {
+          "request": {
+            "kind": "get_request",
+            "request_id": 2,
+            "case": "late_same_timestamp",
+            "poll": 2,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1700000000"
+          },
+          "status": 200,
+          "body": "{\"messages\":[]}\n",
+          "body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+          "payload": {
+            "messages": []
+          }
+        },
+        "completed_callback_checkpoint": {
+          "kind": "poll_done",
+          "case": "late_same_timestamp",
+          "poll": 2,
+          "callback_completed": true,
+          "vm_contexts_created": 1,
+          "callback_count": 2,
+          "fetch_count": 2,
+          "json_count": 2,
+          "request": {
+            "kind": "get_request",
+            "request_id": 2,
+            "case": "late_same_timestamp",
+            "poll": 2,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1700000000"
+          },
+          "consumed_response": {
+            "request_id": 2,
+            "poll": 2,
+            "body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+            "returned_message_ids": []
+          },
+          "snapshot": {
+            "cursor": 1700000000,
+            "appended_elements": [],
+            "created_element_count": 0,
+            "document_lookups": []
+          },
+          "violations": []
+        },
+        "database_rows_after_callback": [
+          {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          },
+          {
+            "id": 2,
+            "session_id": "internal_cursor_arrival_control",
+            "role": "nex",
+            "content": "Internal arrival control.",
+            "register": "Analytical",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "node_finished": {
+        "kind": "finished",
+        "case": "late_same_timestamp",
+        "node_version": "v24.22.3",
+        "vm_contexts_created": 1,
+        "initial_cursor": 1699999950,
+        "callback_count": 2,
+        "fetch_count": 2,
+        "json_count": 2,
+        "final_snapshot": {
+          "cursor": 1700000000,
+          "appended_elements": [],
+          "created_element_count": 0,
+          "document_lookups": []
+        },
+        "polls": [
+          {
+            "kind": "poll_done",
+            "case": "late_same_timestamp",
+            "poll": 1,
+            "callback_completed": true,
+            "vm_contexts_created": 1,
+            "callback_count": 1,
+            "fetch_count": 1,
+            "json_count": 1,
+            "request": {
+              "kind": "get_request",
+              "request_id": 1,
+              "case": "late_same_timestamp",
+              "poll": 1,
+              "method": "GET",
+              "url": "/api/chat/recent?since=1699999950"
+            },
+            "consumed_response": {
+              "request_id": 1,
+              "poll": 1,
+              "body_sha256": "60483f9c4e89d6bd5176e839c7eb2126d56fd01d1c6a339a3fa9df11ff47e982",
+              "returned_message_ids": [
+                1
+              ]
+            },
+            "snapshot": {
+              "cursor": 1700000000,
+              "appended_elements": [],
+              "created_element_count": 0,
+              "document_lookups": []
+            },
+            "violations": []
+          },
+          {
+            "kind": "poll_done",
+            "case": "late_same_timestamp",
+            "poll": 2,
+            "callback_completed": true,
+            "vm_contexts_created": 1,
+            "callback_count": 2,
+            "fetch_count": 2,
+            "json_count": 2,
+            "request": {
+              "kind": "get_request",
+              "request_id": 2,
+              "case": "late_same_timestamp",
+              "poll": 2,
+              "method": "GET",
+              "url": "/api/chat/recent?since=1700000000"
+            },
+            "consumed_response": {
+              "request_id": 2,
+              "poll": 2,
+              "body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+              "returned_message_ids": []
+            },
+            "snapshot": {
+              "cursor": 1700000000,
+              "appended_elements": [],
+              "created_element_count": 0,
+              "document_lookups": []
+            },
+            "violations": []
+          }
+        ],
+        "source_sha256": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+          "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+        },
+        "executed_excerpts": [
+          {
+            "sha256": "4989b86b5be5106b4a886cd4d8cd367116a9cecd30a37baee63f3e8f90388f87",
+            "start_line": 38,
+            "end_line": 43
+          },
+          {
+            "sha256": "6ea74c9324860ac2ef76c79e9b0664c1a48498dd3969cc621359de6f9fbe9f3e",
+            "start_line": 44,
+            "end_line": 53
+          },
+          {
+            "sha256": "9f30f1780999573d82a23a49bf3784ba3817b234f924c16778417ad356271a78",
+            "start_line": 650,
+            "end_line": 660
+          },
+          {
+            "sha256": "ca305ef3ca2dc89947750894bc6467d15493cb008d8df9463c6c821368c01255",
+            "start_line": 531,
+            "end_line": 548
+          }
+        ],
+        "browser_verified": false,
+        "full_app_executed": false,
+        "native_DOM_or_HTML_parser_executed": false,
+        "transport": "JSONL pipes to actual in-process Flask test-client GET",
+        "network_monitoring": false,
+        "production_functions_reimplemented": false,
+        "violations": []
+      },
+      "internal_row_returned_on_poll_two": false,
+      "model_request_fn_calls": 0,
+      "tool_registry_execute_calls": 0,
+      "chat_POST_calls": 0,
+      "actual_GET_calls": 2,
+      "state_closed_successfully": true
+    },
+    {
+      "case": "late_next_second",
+      "control": {
+        "name": "late_next_second",
+        "internal_before_poll_one": false,
+        "internal_timestamp": 1700000001,
+        "expected_append_counts": [
+          0,
+          1
+        ]
+      },
+      "initial_commits": [
+        {
+          "writer_returned_row_id": 1,
+          "reader_confirmed_row": {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          }
+        }
+      ],
+      "node_ready": {
+        "kind": "ready",
+        "case": "late_next_second",
+        "initial_cursor": 1699999950,
+        "interval_ms": 15000,
+        "vm_contexts_created": 1,
+        "source_sha256": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+          "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+        },
+        "initial_snapshot": {
+          "cursor": 1699999950,
+          "appended_elements": [],
+          "created_element_count": 0,
+          "document_lookups": []
+        }
+      },
+      "poll_one": {
+        "round_trip": {
+          "request": {
+            "kind": "get_request",
+            "request_id": 1,
+            "case": "late_next_second",
+            "poll": 1,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1699999950"
+          },
+          "status": 200,
+          "body": "{\"messages\":[{\"content\":\"Ordinary cursor control.\",\"id\":1,\"register\":\"Conversational\",\"role\":\"user\",\"session_id\":\"cursor-arrival-ordinary\",\"timestamp\":1700000000}]}\n",
+          "body_sha256": "60483f9c4e89d6bd5176e839c7eb2126d56fd01d1c6a339a3fa9df11ff47e982",
+          "payload": {
+            "messages": [
+              {
+                "content": "Ordinary cursor control.",
+                "id": 1,
+                "register": "Conversational",
+                "role": "user",
+                "session_id": "cursor-arrival-ordinary",
+                "timestamp": 1700000000
+              }
+            ]
+          }
+        },
+        "completed_callback_checkpoint": {
+          "kind": "poll_done",
+          "case": "late_next_second",
+          "poll": 1,
+          "callback_completed": true,
+          "vm_contexts_created": 1,
+          "callback_count": 1,
+          "fetch_count": 1,
+          "json_count": 1,
+          "request": {
+            "kind": "get_request",
+            "request_id": 1,
+            "case": "late_next_second",
+            "poll": 1,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1699999950"
+          },
+          "consumed_response": {
+            "request_id": 1,
+            "poll": 1,
+            "body_sha256": "60483f9c4e89d6bd5176e839c7eb2126d56fd01d1c6a339a3fa9df11ff47e982",
+            "returned_message_ids": [
+              1
+            ]
+          },
+          "snapshot": {
+            "cursor": 1700000000,
+            "appended_elements": [],
+            "created_element_count": 0,
+            "document_lookups": []
+          },
+          "violations": []
+        },
+        "database_rows_after_callback": [
+          {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "late_commit": {
+        "after_completed_poll": 1,
+        "cursor_at_completed_checkpoint": 1700000000,
+        "writer_returned_row_id": 2,
+        "reader_confirmed_row": {
+          "id": 2,
+          "session_id": "internal_cursor_arrival_control",
+          "role": "nex",
+          "content": "Internal arrival control.",
+          "register": "Analytical",
+          "timestamp": 1700000001
+        }
+      },
+      "database_rows_confirmed_before_poll_two": [
+        {
+          "id": 1,
+          "session_id": "cursor-arrival-ordinary",
+          "role": "user",
+          "content": "Ordinary cursor control.",
+          "register": "Conversational",
+          "timestamp": 1700000000
+        },
+        {
+          "id": 2,
+          "session_id": "internal_cursor_arrival_control",
+          "role": "nex",
+          "content": "Internal arrival control.",
+          "register": "Analytical",
+          "timestamp": 1700000001
+        }
+      ],
+      "poll_two": {
+        "round_trip": {
+          "request": {
+            "kind": "get_request",
+            "request_id": 2,
+            "case": "late_next_second",
+            "poll": 2,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1700000000"
+          },
+          "status": 200,
+          "body": "{\"messages\":[{\"content\":\"Internal arrival control.\",\"id\":2,\"register\":\"Analytical\",\"role\":\"nex\",\"session_id\":\"internal_cursor_arrival_control\",\"timestamp\":1700000001}]}\n",
+          "body_sha256": "4fbcd39144847f679386bb89751eacb5eff4f2453b27ed0ac947a99181a82c60",
+          "payload": {
+            "messages": [
+              {
+                "content": "Internal arrival control.",
+                "id": 2,
+                "register": "Analytical",
+                "role": "nex",
+                "session_id": "internal_cursor_arrival_control",
+                "timestamp": 1700000001
+              }
+            ]
+          }
+        },
+        "completed_callback_checkpoint": {
+          "kind": "poll_done",
+          "case": "late_next_second",
+          "poll": 2,
+          "callback_completed": true,
+          "vm_contexts_created": 1,
+          "callback_count": 2,
+          "fetch_count": 2,
+          "json_count": 2,
+          "request": {
+            "kind": "get_request",
+            "request_id": 2,
+            "case": "late_next_second",
+            "poll": 2,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1700000000"
+          },
+          "consumed_response": {
+            "request_id": 2,
+            "poll": 2,
+            "body_sha256": "4fbcd39144847f679386bb89751eacb5eff4f2453b27ed0ac947a99181a82c60",
+            "returned_message_ids": [
+              2
+            ]
+          },
+          "snapshot": {
+            "cursor": 1700000001,
+            "appended_elements": [
+              {
+                "model_element_id": 1,
+                "tag": "div",
+                "class_name": "chat-msg nex-msg",
+                "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+              }
+            ],
+            "created_element_count": 1,
+            "document_lookups": [
+              "chat-log"
+            ]
+          },
+          "violations": []
+        },
+        "database_rows_after_callback": [
+          {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          },
+          {
+            "id": 2,
+            "session_id": "internal_cursor_arrival_control",
+            "role": "nex",
+            "content": "Internal arrival control.",
+            "register": "Analytical",
+            "timestamp": 1700000001
+          }
+        ]
+      },
+      "node_finished": {
+        "kind": "finished",
+        "case": "late_next_second",
+        "node_version": "v24.22.3",
+        "vm_contexts_created": 1,
+        "initial_cursor": 1699999950,
+        "callback_count": 2,
+        "fetch_count": 2,
+        "json_count": 2,
+        "final_snapshot": {
+          "cursor": 1700000001,
+          "appended_elements": [
+            {
+              "model_element_id": 1,
+              "tag": "div",
+              "class_name": "chat-msg nex-msg",
+              "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+            }
+          ],
+          "created_element_count": 1,
+          "document_lookups": [
+            "chat-log"
+          ]
+        },
+        "polls": [
+          {
+            "kind": "poll_done",
+            "case": "late_next_second",
+            "poll": 1,
+            "callback_completed": true,
+            "vm_contexts_created": 1,
+            "callback_count": 1,
+            "fetch_count": 1,
+            "json_count": 1,
+            "request": {
+              "kind": "get_request",
+              "request_id": 1,
+              "case": "late_next_second",
+              "poll": 1,
+              "method": "GET",
+              "url": "/api/chat/recent?since=1699999950"
+            },
+            "consumed_response": {
+              "request_id": 1,
+              "poll": 1,
+              "body_sha256": "60483f9c4e89d6bd5176e839c7eb2126d56fd01d1c6a339a3fa9df11ff47e982",
+              "returned_message_ids": [
+                1
+              ]
+            },
+            "snapshot": {
+              "cursor": 1700000000,
+              "appended_elements": [],
+              "created_element_count": 0,
+              "document_lookups": []
+            },
+            "violations": []
+          },
+          {
+            "kind": "poll_done",
+            "case": "late_next_second",
+            "poll": 2,
+            "callback_completed": true,
+            "vm_contexts_created": 1,
+            "callback_count": 2,
+            "fetch_count": 2,
+            "json_count": 2,
+            "request": {
+              "kind": "get_request",
+              "request_id": 2,
+              "case": "late_next_second",
+              "poll": 2,
+              "method": "GET",
+              "url": "/api/chat/recent?since=1700000000"
+            },
+            "consumed_response": {
+              "request_id": 2,
+              "poll": 2,
+              "body_sha256": "4fbcd39144847f679386bb89751eacb5eff4f2453b27ed0ac947a99181a82c60",
+              "returned_message_ids": [
+                2
+              ]
+            },
+            "snapshot": {
+              "cursor": 1700000001,
+              "appended_elements": [
+                {
+                  "model_element_id": 1,
+                  "tag": "div",
+                  "class_name": "chat-msg nex-msg",
+                  "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+                }
+              ],
+              "created_element_count": 1,
+              "document_lookups": [
+                "chat-log"
+              ]
+            },
+            "violations": []
+          }
+        ],
+        "source_sha256": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+          "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+        },
+        "executed_excerpts": [
+          {
+            "sha256": "4989b86b5be5106b4a886cd4d8cd367116a9cecd30a37baee63f3e8f90388f87",
+            "start_line": 38,
+            "end_line": 43
+          },
+          {
+            "sha256": "6ea74c9324860ac2ef76c79e9b0664c1a48498dd3969cc621359de6f9fbe9f3e",
+            "start_line": 44,
+            "end_line": 53
+          },
+          {
+            "sha256": "9f30f1780999573d82a23a49bf3784ba3817b234f924c16778417ad356271a78",
+            "start_line": 650,
+            "end_line": 660
+          },
+          {
+            "sha256": "ca305ef3ca2dc89947750894bc6467d15493cb008d8df9463c6c821368c01255",
+            "start_line": 531,
+            "end_line": 548
+          }
+        ],
+        "browser_verified": false,
+        "full_app_executed": false,
+        "native_DOM_or_HTML_parser_executed": false,
+        "transport": "JSONL pipes to actual in-process Flask test-client GET",
+        "network_monitoring": false,
+        "production_functions_reimplemented": false,
+        "violations": []
+      },
+      "internal_row_returned_on_poll_two": true,
+      "model_request_fn_calls": 0,
+      "tool_registry_execute_calls": 0,
+      "chat_POST_calls": 0,
+      "actual_GET_calls": 2,
+      "state_closed_successfully": true
+    },
+    {
+      "case": "same_batch_equal_timestamp",
+      "control": {
+        "name": "same_batch_equal_timestamp",
+        "internal_before_poll_one": true,
+        "internal_timestamp": 1700000000,
+        "expected_append_counts": [
+          1,
+          1
+        ]
+      },
+      "initial_commits": [
+        {
+          "writer_returned_row_id": 1,
+          "reader_confirmed_row": {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          }
+        },
+        {
+          "writer_returned_row_id": 2,
+          "reader_confirmed_row": {
+            "id": 2,
+            "session_id": "internal_cursor_arrival_control",
+            "role": "nex",
+            "content": "Internal arrival control.",
+            "register": "Analytical",
+            "timestamp": 1700000000
+          }
+        }
+      ],
+      "node_ready": {
+        "kind": "ready",
+        "case": "same_batch_equal_timestamp",
+        "initial_cursor": 1699999950,
+        "interval_ms": 15000,
+        "vm_contexts_created": 1,
+        "source_sha256": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+          "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+        },
+        "initial_snapshot": {
+          "cursor": 1699999950,
+          "appended_elements": [],
+          "created_element_count": 0,
+          "document_lookups": []
+        }
+      },
+      "poll_one": {
+        "round_trip": {
+          "request": {
+            "kind": "get_request",
+            "request_id": 1,
+            "case": "same_batch_equal_timestamp",
+            "poll": 1,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1699999950"
+          },
+          "status": 200,
+          "body": "{\"messages\":[{\"content\":\"Internal arrival control.\",\"id\":2,\"register\":\"Analytical\",\"role\":\"nex\",\"session_id\":\"internal_cursor_arrival_control\",\"timestamp\":1700000000},{\"content\":\"Ordinary cursor control.\",\"id\":1,\"register\":\"Conversational\",\"role\":\"user\",\"session_id\":\"cursor-arrival-ordinary\",\"timestamp\":1700000000}]}\n",
+          "body_sha256": "f72f96f0fba8ad5d34851bedcaae0707710ee28132e7d00440de8302ead5c3ed",
+          "payload": {
+            "messages": [
+              {
+                "content": "Internal arrival control.",
+                "id": 2,
+                "register": "Analytical",
+                "role": "nex",
+                "session_id": "internal_cursor_arrival_control",
+                "timestamp": 1700000000
+              },
+              {
+                "content": "Ordinary cursor control.",
+                "id": 1,
+                "register": "Conversational",
+                "role": "user",
+                "session_id": "cursor-arrival-ordinary",
+                "timestamp": 1700000000
+              }
+            ]
+          }
+        },
+        "completed_callback_checkpoint": {
+          "kind": "poll_done",
+          "case": "same_batch_equal_timestamp",
+          "poll": 1,
+          "callback_completed": true,
+          "vm_contexts_created": 1,
+          "callback_count": 1,
+          "fetch_count": 1,
+          "json_count": 1,
+          "request": {
+            "kind": "get_request",
+            "request_id": 1,
+            "case": "same_batch_equal_timestamp",
+            "poll": 1,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1699999950"
+          },
+          "consumed_response": {
+            "request_id": 1,
+            "poll": 1,
+            "body_sha256": "f72f96f0fba8ad5d34851bedcaae0707710ee28132e7d00440de8302ead5c3ed",
+            "returned_message_ids": [
+              2,
+              1
+            ]
+          },
+          "snapshot": {
+            "cursor": 1700000000,
+            "appended_elements": [
+              {
+                "model_element_id": 1,
+                "tag": "div",
+                "class_name": "chat-msg nex-msg",
+                "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+              }
+            ],
+            "created_element_count": 1,
+            "document_lookups": [
+              "chat-log"
+            ]
+          },
+          "violations": []
+        },
+        "database_rows_after_callback": [
+          {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          },
+          {
+            "id": 2,
+            "session_id": "internal_cursor_arrival_control",
+            "role": "nex",
+            "content": "Internal arrival control.",
+            "register": "Analytical",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "late_commit": null,
+      "database_rows_confirmed_before_poll_two": [
+        {
+          "id": 1,
+          "session_id": "cursor-arrival-ordinary",
+          "role": "user",
+          "content": "Ordinary cursor control.",
+          "register": "Conversational",
+          "timestamp": 1700000000
+        },
+        {
+          "id": 2,
+          "session_id": "internal_cursor_arrival_control",
+          "role": "nex",
+          "content": "Internal arrival control.",
+          "register": "Analytical",
+          "timestamp": 1700000000
+        }
+      ],
+      "poll_two": {
+        "round_trip": {
+          "request": {
+            "kind": "get_request",
+            "request_id": 2,
+            "case": "same_batch_equal_timestamp",
+            "poll": 2,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1700000000"
+          },
+          "status": 200,
+          "body": "{\"messages\":[]}\n",
+          "body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+          "payload": {
+            "messages": []
+          }
+        },
+        "completed_callback_checkpoint": {
+          "kind": "poll_done",
+          "case": "same_batch_equal_timestamp",
+          "poll": 2,
+          "callback_completed": true,
+          "vm_contexts_created": 1,
+          "callback_count": 2,
+          "fetch_count": 2,
+          "json_count": 2,
+          "request": {
+            "kind": "get_request",
+            "request_id": 2,
+            "case": "same_batch_equal_timestamp",
+            "poll": 2,
+            "method": "GET",
+            "url": "/api/chat/recent?since=1700000000"
+          },
+          "consumed_response": {
+            "request_id": 2,
+            "poll": 2,
+            "body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+            "returned_message_ids": []
+          },
+          "snapshot": {
+            "cursor": 1700000000,
+            "appended_elements": [
+              {
+                "model_element_id": 1,
+                "tag": "div",
+                "class_name": "chat-msg nex-msg",
+                "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+              }
+            ],
+            "created_element_count": 1,
+            "document_lookups": [
+              "chat-log"
+            ]
+          },
+          "violations": []
+        },
+        "database_rows_after_callback": [
+          {
+            "id": 1,
+            "session_id": "cursor-arrival-ordinary",
+            "role": "user",
+            "content": "Ordinary cursor control.",
+            "register": "Conversational",
+            "timestamp": 1700000000
+          },
+          {
+            "id": 2,
+            "session_id": "internal_cursor_arrival_control",
+            "role": "nex",
+            "content": "Internal arrival control.",
+            "register": "Analytical",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "node_finished": {
+        "kind": "finished",
+        "case": "same_batch_equal_timestamp",
+        "node_version": "v24.22.3",
+        "vm_contexts_created": 1,
+        "initial_cursor": 1699999950,
+        "callback_count": 2,
+        "fetch_count": 2,
+        "json_count": 2,
+        "final_snapshot": {
+          "cursor": 1700000000,
+          "appended_elements": [
+            {
+              "model_element_id": 1,
+              "tag": "div",
+              "class_name": "chat-msg nex-msg",
+              "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+            }
+          ],
+          "created_element_count": 1,
+          "document_lookups": [
+            "chat-log"
+          ]
+        },
+        "polls": [
+          {
+            "kind": "poll_done",
+            "case": "same_batch_equal_timestamp",
+            "poll": 1,
+            "callback_completed": true,
+            "vm_contexts_created": 1,
+            "callback_count": 1,
+            "fetch_count": 1,
+            "json_count": 1,
+            "request": {
+              "kind": "get_request",
+              "request_id": 1,
+              "case": "same_batch_equal_timestamp",
+              "poll": 1,
+              "method": "GET",
+              "url": "/api/chat/recent?since=1699999950"
+            },
+            "consumed_response": {
+              "request_id": 1,
+              "poll": 1,
+              "body_sha256": "f72f96f0fba8ad5d34851bedcaae0707710ee28132e7d00440de8302ead5c3ed",
+              "returned_message_ids": [
+                2,
+                1
+              ]
+            },
+            "snapshot": {
+              "cursor": 1700000000,
+              "appended_elements": [
+                {
+                  "model_element_id": 1,
+                  "tag": "div",
+                  "class_name": "chat-msg nex-msg",
+                  "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+                }
+              ],
+              "created_element_count": 1,
+              "document_lookups": [
+                "chat-log"
+              ]
+            },
+            "violations": []
+          },
+          {
+            "kind": "poll_done",
+            "case": "same_batch_equal_timestamp",
+            "poll": 2,
+            "callback_completed": true,
+            "vm_contexts_created": 1,
+            "callback_count": 2,
+            "fetch_count": 2,
+            "json_count": 2,
+            "request": {
+              "kind": "get_request",
+              "request_id": 2,
+              "case": "same_batch_equal_timestamp",
+              "poll": 2,
+              "method": "GET",
+              "url": "/api/chat/recent?since=1700000000"
+            },
+            "consumed_response": {
+              "request_id": 2,
+              "poll": 2,
+              "body_sha256": "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3",
+              "returned_message_ids": []
+            },
+            "snapshot": {
+              "cursor": 1700000000,
+              "appended_elements": [
+                {
+                  "model_element_id": 1,
+                  "tag": "div",
+                  "class_name": "chat-msg nex-msg",
+                  "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal arrival control.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+                }
+              ],
+              "created_element_count": 1,
+              "document_lookups": [
+                "chat-log"
+              ]
+            },
+            "violations": []
+          }
+        ],
+        "source_sha256": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+          "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+        },
+        "executed_excerpts": [
+          {
+            "sha256": "4989b86b5be5106b4a886cd4d8cd367116a9cecd30a37baee63f3e8f90388f87",
+            "start_line": 38,
+            "end_line": 43
+          },
+          {
+            "sha256": "6ea74c9324860ac2ef76c79e9b0664c1a48498dd3969cc621359de6f9fbe9f3e",
+            "start_line": 44,
+            "end_line": 53
+          },
+          {
+            "sha256": "9f30f1780999573d82a23a49bf3784ba3817b234f924c16778417ad356271a78",
+            "start_line": 650,
+            "end_line": 660
+          },
+          {
+            "sha256": "ca305ef3ca2dc89947750894bc6467d15493cb008d8df9463c6c821368c01255",
+            "start_line": 531,
+            "end_line": 548
+          }
+        ],
+        "browser_verified": false,
+        "full_app_executed": false,
+        "native_DOM_or_HTML_parser_executed": false,
+        "transport": "JSONL pipes to actual in-process Flask test-client GET",
+        "network_monitoring": false,
+        "production_functions_reimplemented": false,
+        "violations": []
+      },
+      "internal_row_returned_on_poll_two": false,
+      "model_request_fn_calls": 0,
+      "tool_registry_execute_calls": 0,
+      "chat_POST_calls": 0,
+      "actual_GET_calls": 2,
+      "state_closed_successfully": true
+    }
+  ],
+  "actual_GET_calls": 6,
+  "chat_POST_calls": 0,
+  "model_request_fn_calls": 0,
+  "tool_registry_execute_calls": 0,
+  "runtime_clean_before_and_after": true,
+  "browser_verified": false,
+  "full_app_executed": false,
+  "network_monitoring": false,
+  "transport": "Actual source-generated URLs and real Flask GET response bodies carried over local JSONL stdio pipes",
+  "claim_boundaries": [
+    "Rows are deliberately seeded through real Writers and confirmed with real Readers; this fixture does not measure live arrival rates or clock distributions.",
+    "Each case retains one Node VM/lexical cursor across exactly two completed polling callbacks.",
+    "Late writes occur after poll-one callback completion and are Reader-visible before authorizing poll two.",
+    "The same-timestamp late row is observed as absent from GET poll two despite committed DB presence; permanent loss or later recovery is not tested.",
+    "Actual SQL-returned array order and raw body hashes are retained; equal-timestamp order is not a required assertion.",
+    "The same-batch equal-T control tests inclusion before the first poll, not all SQL tie orders.",
+    "The Node element-property model performs no native HTML parsing, layout, browser reload or full-app execution.",
+    "No pagination boundary, existing artifact modification, production remedy, or delivery-completeness contract is introduced."
+  ]
+}

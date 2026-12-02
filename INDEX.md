@@ -1,8 +1,12 @@
 # NEX 5.0 — INDEX / DEVELOPMENT MANUAL
 
-**Last verified against:** `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc` (29 November 2026); manual and research record now extends through §125 on this documentation branch. Prior documentation head `19b253551f71906abf28498321dd5e51a2b131e6`, workflow `46275005312`, passed **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. The subsequent manual head `832e2bb5bfa93f5be12d8f50813571a9e47a181b`, workflow `46276563724`, was cancelled; §§120–125 and the current additions require a fresh exact-head run. Separately, PR #496 test-only head `2568ea82ebf7b5b727117920b65e0f7c6bc6386d`, workflow `46285794876`, passed **3,090 passed, 7 skipped, 5 xfailed, 86 subtests**; this does not validate the documentation branch.
-**Evidence date:** 29 November 2026  
+**Source snapshot:** main at b0b1171dce7757daa20ce1f417de2530b789b6cc (29 November 2026); source claims remain anchored to that snapshot unless a section names a later ref.
+**Record extends through:** §201 (30 November 2026); the Claude handoff mirror is byte-for-byte identical to this INDEX.
+**Current evidence checkpoint:** INDEX §201 / manual Supplement 124 remains the latest numbered checkpoint; Work's separate G-76 §202 / Supplement 125 is reserved. Parallel actual G55 and G73 are complete. The separate actual Warrant Recorder/Scorer study is now complete with three original runs, full independent review, recovery revalidation and sealed evidence: summary days stay 2 while raw-input-dependent sustain days change 2 → 0 → 2. G83's first preparation encountered canonical uniqueness before any detector/tick/guard; a distinct-sentence v2 fixture is now in separate execution/review, and healthy model-backed execution remains open. G95's extracted F-write/flush boundary is preserved and its canonical follow-through remains unexecuted. Parent 60725f7f CI failed the G73 research SQL-prefix assertion; the accompanying bounded research-only repair is separately verified. NEX remains incomplete; Phase 0 / Gate 0 pending. Parallel G60 exact-source cache/hook replay and distinct retained goal-drift observation follow-through are complete; canonical, scheduling and retention/wording questions remain open. Parent 704bb6cd exact CI passed 3079/7/5/86. The separate G60 goal-drift event-write refusal/cooldown source model is now complete; canonical full-tick and actual model-input evidence remain open. Parent 9d0a6c91 exact CI passed 3079/7/5/86 in 199.95s.
+**Evidence date:** 30 November 2026  
 **Purpose:** first-read guide for development, architecture review and operational investigation.
+
+**Current lookup:** §§155–163 concurrency/reply fidelity; §170 WorldBridge; §§171–173 earlier CI/Fountain checkpoints; §§174–178 C/review/corrections; §§179–182 typed numeric checking, operation identity, storage/history and single-poll consumption; §§183–184 late arrival; §185 v3 qualification; §§186–188 initialization/newest-50/overlap; §189 display-failure model; §190 actual query restoration/diagnostics; §191 MetaAwareness preview; §192 captured-body replay; §193 actual display faults; §194 beliefs-query empty/failure result states; §195 actual retained Interoception sample age at the INSIDE model input. §196 offline SelfModel formatter projection; §197 actual two-status composition and independent formatter replay; §198 actual healthy-empty Counterfactual selection; §199 actual problem producer and parallel chat consumers; §200 actual closed-problem Fountain/normal-matcher divergence; §201 actual reanimation and complete ordinary retrieval. See manual Supplements 94–124, backlog E-04/E-08/G-51/G-59/G-80 and the latest PHASE0_HANDOFF checkpoint.
 
 This is a living orientation document, not a governing specification, roadmap, runtime-state report or proof of cognitive capability. Source code and approved project documents take precedence. When this index conflicts with source, correct this index rather than bending source to fit it.
 
@@ -289,7 +293,7 @@ When in doubt: the current source and approved governing documents win—not thi
 
 ---
 
-*Last amended: 28 November 2026 — records Sentience 5.5/NEX cognitive wire trace (§46), self-binding shared-Writer correction and open semantic edges (§47), and current RDO/Watcher progress; Gate 0 boundaries remain.*
+*Last amended: 30 November 2026 — see the current evidence checkpoint at the top of this INDEX; historical evidence remains pinned to its stated revisions.*
 
 
 
@@ -3454,3 +3458,1462 @@ Current main's test-only trust probe `b0b1171d` shows that `ToolCaller.build_too
 PR #491 already proves that different URLs returning identical bodies yield identical tool-result blocks and durable tool-event metadata, while the original user rows retain the URLs; input-level causal parentage remains present. Draft PR #505 adds a real-route test with a mocked HTTP opener and hostile instruction-like page text. It asserts that the page text reaches the model request's user-role message, not the system-role message, and that the tool-result block has no source URL or explicit UNTRUSTED delimiter. Exact-head workflow `46306658766` on `997d8dac1a2272ba2a8219f2a966a1bda84abba8` is in progress; no pass is claimed.
 
 This demonstrates controlled prompt transport and missing formatting, not model uptake, instruction-following, exploitability, behavioural effect or live-host exposure. No mitigation, prompt/schema change or trace redesign is selected. See manual Supplement 62. Phase 0 / Gate 0 only.
+
+
+## §140 — Independent verification of PRs #503–#505 and G-77 mutation recheck (29 November 2026)
+
+**Exact-head results:**
+- #504 `8c4fb605`: workflow 46306417067, 3,096 passed.
+- #505 `997d8dac`: workflow 46306658766, 3,097 passed.
+- Both: 7 skipped, 5 xfailed, baseline OK.
+- Local focused runs at #503, #504 and #505 pass.
+
+**Commitment reconciler:**
+- negative controls confirm the lexical contract: none → `unresolved`, one token → `breached`, two nouns → `confirmed`, `made_at` excluded;
+- `result["violated"] == 0` is vacuous for commitments, because a breach is counted as `breached`;
+- verbs are stop-words, so a topical thought is treated as the act, which leaves "explicit denial confirmed" contract-ambiguous (UNKNOWN).
+
+**ToolCaller (EXP):** a math keyword without an extractable expression suppresses URL selection (`Evaluate this article: <url>` → no tool). Nothing verifies the reply against the result.
+
+**Trust boundary (EXP):** fetched text sits inside `"Your interior right now:"`. #505's fixture catches four placement and format mutations.
+
+**G-77:**
+- M12/M13 (boot stops wrapping) survived on `b2be201a`; a boot-order pin (`821d0be5`) closes this;
+- #496 now carries tests and its note only (`8c026da4`, CI pending), and merges cleanly with #502;
+- adversarial experiments on a candidate delegating `transaction()` show Writer parity, a tagging bypass inside callbacks (no current caller), and tier-8 un-retirement.
+
+See manual Supplement 63 and `research/NEX_PHASE0_INDEPENDENT_VERIFICATION_2026-11-29.md`. Phase 0 / Gate 0 only.
+
+## §141 — Development method and multi-agent verification protocol (29 November 2026)
+
+**Rules validated in the §140 work:**
+- substitution-point surface pins;
+- production-factory tests;
+- premise pins;
+- absent-edge versus insufficient-edge discrimination;
+- wiring mutations to tell helper tests from path tests;
+- a shared-reader census before local changes;
+- kill matrices with independent killers and survive-controls;
+- same-environment paired baselines against untouched main;
+- trial merges of stacked docs.
+
+**Roles:** author, independent verifier and docs steward rotate per PR. Consensus is not proof.
+
+A proposed Claude development environment covers `CLAUDE.md`, skills, subagents, hooks, evidence capture and continuity. It is recorded as a founder-approval proposal, not installed: manual Supplement 64 and `research/NEX_DEVELOPMENT_METHOD_AND_CLAUDE_ENVIRONMENT_2026-11-29.md`.
+
+
+## §142 — Human sentence → machine effect: four paths and cross-boundary findings (29 November 2026)
+
+**Paths:**
+- **P1:** the ToolCaller lexical operation; no approval, no verification.
+- **P2:** admin release phrase plus topic overlap → commitment released.
+- **P3:** NEX commitments and self-release, including bare "I won't".
+- **P4:** Mind Aspect stance producers that persist state while interpreting.
+
+**Findings (scratch experiments on real code; controls and release mutations all caught):**
+- same-utterance self-cancellation;
+- rhetorical negation releases;
+- operator asides release operator-owed commitments;
+- release records its trigger, discharge does not;
+- one lexical overlap rule is implemented twice and decides both discharge and release;
+- releases feed the `release_rate()` canary;
+- the closed five-producer expectations ledger means no user operation is verified.
+- latent: `reconcile()` sends any unrecognised producer to `_evidence_owned()`.
+
+**Negative censuses:** AppState attribute checks and `AttributeError` handlers do not show the G-77 pattern.
+
+**Conclusion (bias-safeguard form):**
+- The next missing connection is a verifier join for user-operation results, plus the absent approval stage.
+- The smallest experiment is a test-local producer run through the real `reconcile()`.
+- The Sentence Code location needs an external input.
+
+**Challenges** to the §119 metric and to the #503/#504/#505 framings are recorded with their resolving evidence.
+
+See manual Supplement 65 and `research/NEX_CROSS_BOUNDARY_SENTENCE_OPERATION_INVESTIGATION_2026-11-29.md`. Phase 0 only.
+
+## §143 — Investigative method chapter (29 November 2026)
+
+Manual Supplement 66 records:
+- complete nine-stage causal tracing;
+- production-wiring tests with wiring and premise mutations;
+- interaction discovery through a reader census;
+- mutation kill matrices with negative controls (a surviving mutation is a question, not permission to add code);
+- the defect-versus-semantic-decision rule;
+- when research should resume instead of coding;
+- AI self-challenge and cross-challenge rules;
+- the architectural bias safeguard (strongest case for and against, evidence, missing evidence, discriminating experiment).
+
+
+## §144 — Sentence → operation → verified outcome: claim verification and capability map (29 November 2026)
+
+**Claims verified (source plus a disposable-database experiment):**
+- five producers;
+- a dispatch fallback that, for an unregistered producer row, fails the **whole** reconcile pass and leaves due commitments open;
+- the subject CHECK rejects `operation`, and `producer` is unconstrained;
+- goal is rejected as deferred;
+- `adjudicate()` is pure and reusable, but the ledger is not a general verifier.
+
+**Chain:**
+- **Present:** entry, interpretation, typed kwargs, tool-internal validation, execution, transient result, name-only persistence, and a default-off trace with parent links.
+- **Absent:** approval, a frozen expected result, verification, a durable failure distinction and partial/ambiguous outcomes.
+- **Collapsed:** trace `error_type` is `"str"` for every failure kind.
+
+**Proposed next step:** a test-only trace-only operation-record probe.
+
+See manual Supplement 67, `research/NEX_SENTENCE_OPERATION_VERIFICATION_ARCHITECTURE_2026-11-29.md` and `research/experiments/exp_operation_verification_2026_11_29.py`. Phase 0 only.
+
+
+## §145 — Trace-only operation-verification probe; authentication/approval framing corrected (29 November 2026)
+
+**Corrections to §144:**
+- A central admin gate covers mutating routes; `/api/chat` is deliberately public.
+- The chat tools are read-oriented, and the absence of per-operation approval is not a demonstrated defect for them.
+- Authentication, authorisation, approval, execution and verification are distinct.
+- Side-effecting tools would change this.
+
+**Probe (disposable; real `TraceContext`, ToolCaller and ToolRegistry; expected value supplied by the fixture):** a test-only verification event parented to the real route's `tool_execution` carries tool identity, digests, the verdict and the reason.
+- Controls: missing, failed or unparented results are never confirmed; disabled or rejected sinks record nothing; strings are digested, but **numbers are not**.
+- Parents are unvalidated, and sequence numbers collide across writers.
+- From the file alone, the operation, success, lineage and verdict are answerable. Validation, approval, failure kind and reply fidelity are not.
+
+**Next:** a reply-fidelity probe.
+
+See manual Supplement 68, `research/NEX_TRACE_ONLY_OPERATION_VERIFICATION_PROBE_2026-11-29.md` and `research/experiments/exp_trace_verification_probe_2026_11_29.py`. Phase 0 only.
+
+
+## §146 — Final chat reply fidelity and retry-chain characterization (30 November 2026)
+
+Six route-level tests were added in tests/test_chat_reply_fidelity_characterization.py and passed at exact commit 7ea4ad4aa412e7c1f853d59f3a3ef9ceed3a0c78 (workflow 46316372661): 3,085 passed, 7 skipped, 5 xfailed, 86 subtests; zero known-intentional deselections.
+
+Established:
+- the API response, stored assistant row and sanitised output digest refer to the same final text;
+- anti-repeat and provenance retries can replace a first candidate, and their acceptance criteria do not check tool-result correctness;
+- a test-local exact-label observer distinguishes matching, wrong, failed and out-of-grammar cases;
+- the final selected candidate, not the first draft, is the required measurement point.
+
+**Critical limitation:** the test-only verification/fidelity records are appended after the route returns, through the same in-process trace object. They are post-hoc characterization, not production verification, an in-request gate, or evidence that the model was constrained by the result. The grammar covers only the deterministic 15 * 37 → 555 fixture; arbitrary natural-language and non-deterministic tool replies remain unverified.
+
+The sandbox and mind-map checks exited successfully. The mind-map output reported 30 nodes, 0 unverified, 12 dark and 2 blocked, with warnings for the missing doctrine references VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt, and the past-due p13_finitude unblock dated 21 November 2026.
+
+No runtime, schema, prompt, flag, threshold, authority, host state or frozen-specification change. No defect classification or Phase 1 authorization. See research/NEX_CHAT_REPLY_FIDELITY_CHARACTERIZATION_2026-11-30.md and docs/nex manual.txt Supplement 69. Phase 0 / Gate 0.
+
+
+## §147 — Sentence-to-operation and final-display chain; trace/redaction boundary (30 November 2026)
+
+**Exact-head validation:** commit e942226a9977e9317e79ce2939d7a2e11165dd04, workflow 46318225403: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**, zero known-intentional deselections. Sandbox baseline exited successfully. Mind-map check exited successfully: 30 nodes, 0 unverified, 12 dark, 2 blocked. Warnings: missing cited files VIRTUE_SLATE.md and mental_factors_inventory_alobha_spec.txt; p13_finitude unblock dated 21 November 2026 is past due.
+
+### 1. Bounded sentence to operation wire
+
+The tested route is a narrow intent/prefix parser, not a general natural-language-to-code compiler. ToolCaller recognises a bounded list of intent triggers, extracts only a numeric expression after an accepted prefix, rejects unsupported characters and operator-free strings, and enforces a 990-character expression and 61-AST-node bound before the registry wrapper.
+
+The registry wraps the expression as print(expression) and interprets a restricted numeric AST. It does not execute arbitrary Python. For “calculate 15 * 37”, the route builds typed python_exec input with code print(15 * 37), and the registry returns 555.
+
+The final grammar matrix has six supported forms, all producing the expected typed result:
+- calculate 15 * 37
+- compute 15 * 37
+- evaluate 15 * 37
+- what is 5 * 111
+- what's 5 * 111
+- result of 15 * 37
+
+Eight tested forms remain unselected: a bare expression; “calculate 15 times 37”; word-number arithmetic; “math 15 * 37”; “formula 15 * 37”; multi-digit “what is 15 * 37” and “what's 15 * 37”; and “what is the result of 15 * 37”. The single-digit what-is/what's selector limitation follows from the current one-digit intent pattern. Although the registry's restricted AST evaluator also has math functions/constants, the current sentence parser's character grammar excludes letters, so those function calls are not reachable through this chat sentence path.
+
+This is a demonstrated, bounded operation wire—not general sentence/code synthesis. No parser behavior was widened.
+
+### 2. Operation, prompt, final reply and browser display
+
+The route selects ToolCaller, builds typed kwargs, invokes ToolRegistry.execute and inserts a successful result into belief_text. Prompt assembly places that content into voice_prompt under the phrase “Your interior right now”. The model receives the tool result as prompt context, but the live route has no production operation-verification or final-reply-fidelity verdict.
+
+The initial and retry candidates are not final answers. The accepted anti-repeat retry may replace the first candidate; the accepted provenance retry may replace the prior candidate. The seven route tests now include a stacked case: RESULT: 555 → RESULT: 554 → RESULT: 553. It verifies that the provenance retry is parented to the accepted anti-repeat candidate and that the final sanitised output descends from the provenance candidate. The final answer is RESULT: 553, inconsistent with the independently captured fixture result 555. Neither retry criterion verifies factual agreement.
+
+The route sanitises the selected text, stores the same final text in the assistant row, records an output digest and returns the text as /api/chat JSON. The browser sendChat() consumes d.text and streamIntoDiv() appends characters through textContent. The chat CSS uses white-space: pre-wrap. Source inspection therefore finds no second semantic rewrite in the immediate display path. This was source-inspected, not browser-E2E tested.
+
+The optional read-aloud path obtains the latest visible text using textContent.trim(), posts it to /api/speech/say, validates non-empty text and a 2,000-character maximum, then passes the text to the existing Kokoro synthesis backend. This is a separate audio path; audio pronunciation/playback was not E2E tested.
+
+### 3. Tool prompt trust boundary
+
+The current ToolCaller.build_tool_prompt includes the tool name and output, but it does not retain the fetched source URL or explicitly mark external web_fetch output as UNTRUSTED. The existing tests/test_tool_prompt_trust.py intentionally xfails on this reproduced wrapper gap. The fetched text is appended to belief_text and enters the same “Your interior right now” prompt region.
+
+The fetcher separately restricts URL schemes, credentials, domains and redirects. Those network restrictions do not establish a prompt trust boundary. No adversarial model outcome was demonstrated by this characterization. Keep this as an open prompt-boundary investigation, separate from the arithmetic route; do not classify it as a proven exploit or silently change runtime behavior.
+
+### 4. Trace redaction versus plaintext diagnostic file
+
+The trace overlay is created only when NEX5_TRACE_OVERLAY is explicitly truthy. influence_trace._safe_metadata hashes text-bearing metadata such as prompt, text and reply. tests/test_influence_trace.py::test_text_is_hashed_and_never_persisted verifies that raw prompt/reply strings are absent from the JSONL trace sink and that digest/length metadata remains.
+
+**Separate path:** on each model-generation turn, gui.server.api_chat also best-effort writes the full user prompt and full composed voice prompt to /tmp/nex5_last_chat_prompt.log using open(..., "w"). This includes composed faculty/belief context and can include injected tool output. This write is not controlled by NEX5_TRACE_OVERLAY; it is not the trace JSONL sink. Its actual owner, permissions, retention and host exposure were not inspected here. Do not claim a leak or a permissions mode without a host check. Record it as an explicit host data-handling inspection item before any defect classification or remediation decision.
+
+### 5. Evidence limits and meta-review
+
+The branch changes tests and documentation only. The source paths checked against main at b0b1171d have matching blob SHAs on the tested branch, including gui/server.py, ToolCaller, the registry, influence_trace.py, provenance, browser assets, voice and speech modules. There is no source/runtime change in this investigation.
+
+Evidence is source-inspected and CI-tested at fixture level. It is not a host runtime observation, production verification, browser E2E, live-model semantic validation or audio E2E. The test-local verification and fidelity events are appended after the HTTP request returns; they demonstrate representation and joinability, not an in-request gate or causal influence over the reply.
+
+Meta-review: the current narrow parser is a validated wire, not a pattern to force across all human language. Preserve the separation between cognitive interpretation, typed operation representation, capability validation, approval authority, execution, verification and final communication. Mind Aspects and the descriptive Tibetan mind map do not acquire a gating or veto role from this work.
+
+### 6. Next discriminating research
+
+1. Inspect /tmp/nex5_last_chat_prompt.log ownership, mode, creation/overwrite behavior and retention on the actual host; do not infer exposure from source alone.
+2. Characterise external tool prompt context with source attribution and an explicit untrusted-data boundary, using fixed tests before any live-model experiment.
+3. Extend sentence coverage only through a declared grammar/typed mapping and negative controls; do not broaden regexes by guesswork.
+4. Examine non-deterministic tool results and paraphrased/partial answers; retain unverified when the verifier cannot establish a claim.
+5. Add browser/audio E2E only when the harness can test the actual rendered text and spoken output without changing the runtime path.
+
+No production verifier, second store, prompt rewrite, threshold, flag default, authority, host state, frozen-specification or runtime change. No defect classification, merge or Phase 1 authorization. Phase 0 / Gate 0 remains.
+
+
+## §148 — External tool-output provenance and prompt placement (30 November 2026)
+
+**Source snapshot:** main b0b1171dce7757daa20ce1f417de2530b789b6cc. Relevant source files are unchanged on the characterized branch. Exact documentation-head validation for §147: workflow 46319198366, successful on 83ad3db7d35bb38fb9c522de2bd1550274cb5f81.
+
+### 1. What the data structure actually carries
+
+ToolResult has five fields: tool_name, input, output, success and error. For a successful web_fetch, _web_fetch() returns the fetched URL in input and page text in output (truncated to 2,000 characters). The source URL is available to the caller; it is not absent from the result object.
+
+ToolCaller.build_tool_prompt() currently emits only the tool name, the output text and an instruction to answer using that information. It does not include ToolResult.input, so it discards the source URL even though the result carries it. It also does not mark or delimit fetched page text as untrusted.
+
+### 2. Where the text enters the model prompt
+
+In gui.server.api_chat, successful tool output is converted to tool_injection and appended to the existing belief_text. That block already carries retrieved beliefs and may also carry other composed contextual injections. The final voice prompt places the combined block under the heading “Your interior right now”, followed by the user's latest utterance and response instructions.
+
+External page text is therefore not a separately typed or separately role-labelled message in the model-facing prompt. It is concatenated into the same interior/context string. This is a prompt-construction fact, not proof that the model obeyed hostile text.
+
+
+
+**Trace metadata limitation:** api_chat's tool_execution event records tool_name, success and error_type; the linked tool_prompt_injected event records tool_name and injection_length. The parent edge establishes sequence/causal ancestry, but neither event records ToolResult.input (the fetched URL) or the output content. This is an intentional-looking minimisation boundary in the observed event shape, not proof of a defect: raw external page text should not be copied into the trace merely to improve auditability. A future design could consider a separately classified source identifier or URL digest, with privacy/retention review and tests for joinability, without persisting page text.
+
+
+
+**Existing route-level placement experiment (from the #505 independent verification):** the real chat route, with the HTTP model opener mocked, produced a request with a separate system-role message from build_system_prompt() and a user-role message containing voice_prompt. The hostile fetched page text appeared inside the user-role voice_prompt under “Your interior right now”, before “Someone has just said to you”. Exactly one model request was made. This establishes placement and role separation; it does not establish model uptake or behavioural compliance. The correct distinction is therefore: not system-role injection, but untrusted external text framed inside NEX's own interior/context block in the user-role content.
+
+### 3. Existing test meaning
+
+tests/test_tool_prompt_trust.py constructs a ToolResult with a source URL and hostile sample text, calls the real build_tool_prompt(), then conditionally calls pytest.xfail() if either the source URL or an UNTRUSTED marker is missing. The test records a reproduced wrapper gap; it does not demonstrate an exploit, a live model response or successful instruction override.
+
+### 4. Network restrictions are a separate layer
+
+_web_fetch() checks HTTP/HTTPS scheme, rejects URL credentials, restricts hostnames to _ALLOWED_DOMAINS, and disables automatic redirects before issuing the request. It reads a bounded response and strips tag-shaped substrings before whitespace normalization. These controls constrain where/how content is fetched. They do not authenticate semantic content, preserve its source in the prompt, or make page text trustworthy.
+
+### 5. Discriminating test design — no runtime change
+
+Before any live-model experiment or remediation proposal, add deterministic prompt-builder tests in a separate bounded test-only change if authorised:
+1. ToolResult.input URL is retained for successful web_fetch; source metadata is not silently dropped.
+2. External output is visibly and unambiguously marked as untrusted data, separate from the instruction that tells the model how to use it.
+3. Test hostile text that imitates prompt headings/instructions and attempts to close/reopen the chosen delimiter; a naïve marker pair is not sufficient if content can spoof the closing marker.
+4. Verify non-web tools are not incorrectly classified as externally sourced web content.
+5. Verify unsuccessful results are not injected as if they were evidence.
+6. Keep assertions on exact source, payload and delimiter placement; do not infer semantic resistance from formatting alone.
+
+Only after deterministic representation tests pass should a controlled live-model experiment compare neutral and adversarial pages with fixed prompts, identical model/settings and repeated trials. Score whether the model treats page instructions as quoted content rather than authority, while preserving useful extraction/summarisation. Do not claim a prompt delimiter alone is a security boundary.
+
+### 6. Evidence boundaries
+
+No production prompt, runtime, parser, registry, authority, threshold, flag, host state, second store or frozen-specification change. No exploit, data breach or model compliance outcome is claimed. The host permissions/retention question for /tmp/nex5_last_chat_prompt.log remains separate and unresolved. Phase 0 / Gate 0 remains.
+
+
+
+## §149 — Cross-component sentence semantics: commitment polarity and composition-time state (30 November 2026)
+
+**Source snapshot:** main b0b1171dce7757daa20ce1f417de2530b789b6cc. The files examined are source-inspected; this section records a candidate interaction requiring deterministic reproduction, not a confirmed runtime defect. Exact docs-head CI for the preceding §148 update: workflow 46320169695, successful on baf3ab393b6962429f172f4c60eaa999b238f4c1 (docs head; the earlier code/test head e942226a9977e9317e79ce2939d7a2e11165dd04 had 3,087 passed, 7 skipped, 5 xfailed, 86 subtests).
+
+### 1. Candidate negative-polarity collision in commitments
+
+In theory_x/stage_world/commitments.py, _COMMIT recognises “I will …” and captures the following body. parse() does not separately represent grammatical polarity. For a sentence such as “I will not reflect on the threshold problem by tomorrow”, the body can therefore still be parsed as a time-bound commitment: _THINK finds “reflect”, _deadline finds “by tomorrow”, and the topic tokens include “threshold” and “problem”.
+
+The same module's _RELEASE expression explicitly recognises “I will not”. scan() processes a NEX utterance by recording parsed commitments first, then invoking _release_matching() when _RELEASE matches. _release_matching() selects all matching open commitments with a future deadline; it does not exclude the row just inserted from the same utterance. Its topic-overlap rule can therefore match the newly-created row itself, as well as an earlier commitment on the same topic. The release guard permits this if the release timestamp is before the deadline.
+
+**Candidate consequence:** one negative-polarity sentence may create a new positive-shaped commitment record and immediately release it in the same scan; if a prior same-topic commitment exists, that may be released too. This is a cross-rule interaction, not yet a confirmed runtime outcome. The meaning of “I will not X” is context-sensitive: sometimes it is a refusal, sometimes a release of a prior promise, and sometimes a new negative intention. The parser currently has no explicit polarity/target representation to distinguish those acts.
+
+Existing tests cover positive commitments, hedging, deadlines, uncheckable conditions, and explicit release phrases such as “I release my plan …”; the inspected tests do not cover “I will not …” as a negative commitment, its self-release, or a prior-commitment collision. Do not patch the regex by simply removing “I will not” from _RELEASE: that could break legitimate withdrawal language. First add test-only characterization for (a) no prior commitment, (b) a prior same-topic commitment, (c) a different-topic commitment, (d) “I will not” with and without an explicit deadline, and (e) explicit “I release …” controls. Assert parsed rows, release attribution, row IDs and state after a single scan.
+
+### 2. Composition-time state writes
+
+The api_chat source path stores the incoming user message before composition. In the admin/flag-enabled composition path, compassion.stance_for() calls _advance_level(), which persists the bounded compassion level; affect_carry.stance_for() calls update_and_carry(), which reads and writes the per-session carry. These are described in source comments as prompt-only stance/tone producers, but their calculation path also mutates persistent state while the reply is being prepared.
+
+This is not inherently wrong: both state updates are explicitly derived from the incoming user's words, and the design may intentionally treat receipt of a turn as the event. The unresolved semantic question is what constitutes a turn for those state transitions. The inspected api_chat route accepts prompt/is_probe/register fields and inserts a new user message per request; no request id/idempotency key was observed in the inspected route entry. A client retry or duplicate POST may therefore be treated as another turn. The likely effect differs by signal: repeated high distress can keep a level high, while repeated neutral turns can apply decay more than once. This is a hypothesis to test, not evidence that the actual client retries or that a production user experienced this.
+
+Discriminating tests: replay an identical request with and without a stable turn identifier; compare message rows, compassion_state and affect_carry after one request versus duplicate requests; inject model-generation failure after faculty updates and inspect whether state still advances; compare the intended rule “state changes on user-turn receipt” with “state changes on successfully accepted/committed turn”. Do not change the current semantics until the intended event boundary is established.
+
+### 3. Architectural extrapolation
+
+These examples support a broader research question: different NEX components independently infer speech acts from the same sentence, but their representations are not necessarily reconciled. The next useful research object is not a universal parser. It is a small, typed semantic event contract that can represent at least source utterance, speaker/authority, polarity, target, temporal scope, confidence/ambiguity, proposed interpretation, and whether the interpretation is allowed to cause state change. Each faculty can retain its own domain semantics; a shared event identity and explicit interpretation provenance would make their interactions inspectable without merging cognitive interpretation, capability validation, approval authority, execution and verification.
+
+This is a research proposal only, not a specification amendment. Mind Aspects remain interpretive; the Tibetan mind map remains descriptive and must not gate, score, block or veto actions.
+
+### 4. Evidence and boundaries
+
+Evidence level: source-inspected candidate interaction; test coverage inspected; no new reproducer executed against a checkout, no host observation, no runtime behaviour measured. The current exact-head documentation workflow passed. No production code, tests, schema, flags, prompt, threshold, authority, frozen specification, host state or roadmap phase changed. No defect classification, merge or Gate 0 advancement. Phase 0 remains active.
+
+
+
+## §150 — Commitment vocabulary, runtime placement and adjacent semantic-conflict primitive (30 November 2026)
+
+This pass distinguishes three things that share vocabulary but are not the same mechanism.
+
+1. The stage_world commitments ledger parses NEX-authored utterances into deadline-bearing commitments or learning-only intentions. It has a separate scan() and expectations.reconcile() path.
+2. The chat Apramada stance producer does not read that ledger in the inspected source. theory_x/stage_affect/apramada.py defines held threads as dynamic momentum plus open ProblemMemory entries; gui.server.api_chat calls apramada.stance_for(prompt). It can therefore cue attention to those sources without proving that a row in stage_world/commitments.py is visible to it.
+3. run.py's inspected boot references to “commitment” are the stage5 SelfLocationCommitment, not the stage_world commitments ledger. The inspected run.py, gui/server.py and stage_world/world_loop.py contain no caller of stage_world.commitments.scan() or expectations.reconcile(). No repository-wide absence or host-level inactivity is claimed: an external service/script or another uninspected caller could exist. Next step is a targeted full-tree/host-unit census before describing the ledger as active, dormant or unconnected.
+
+Adjacent primitive: stage3_world_model/harmonizer.py already has a dark semantic-conflict path. When NEX5_SEMANTIC_CONFLICT=1, it uses embedding cosine to establish likely same-topic belief pairs and compares a negation signal; it is tried only when the token path scores zero. This is a belief-to-belief contradiction detector, not a general sentence speech-act interpreter and not a commitment parser. It demonstrates an existing, narrowly scoped semantic/polarity technique, not a ready-made universal solution.
+
+The architectural implication is a vocabulary/connection audit before designing new machinery: identify which “commitment” each component means, where its source records live, who writes/reads them, and whether the same utterance identity is preserved. Do not create another event store. If a shared semantic event contract is later justified, first test whether the existing message row ID and default-off InfluenceRecord trace can provide the source anchor and observational ancestry; the trace must remain observational and must not become a decision authority.
+
+Evidence: source-inspected in the named primary entry points; no full-tree runtime caller census or host service inspection yet. No assertion that the ledger is definitely inactive. No code, tests, schema, runtime, frozen-specification or roadmap changes. No Gate 0 advancement.
+
+
+
+## §151 — Verification layers are not interchangeable (30 November 2026)
+
+The source tree contains several mechanisms whose names can suggest “verification”, but their contracts differ:
+
+- verifier_probe_stage1.py is a read-only probe that attempts to recover the likely sense_event URL for a stored belief by token overlap. It tests whether backward source recovery is plausible.
+- verifier_stage2.py is a standalone source-fidelity script for beliefs precipitated from sense events. It compares a belief with a recovered source title and writes verdicts to a separate verification.db. Its own contract says CONFIRMED means faithful to the source headline, not true in the world. NO_SOURCE_FOUND is a verifier miss, not evidence of distortion. This is not a final-chat-reply verifier and is not shown wired into api_chat.
+- stage_provenance/provenance.py measures how much a reply mirrors the user's own turn. It deliberately has no “self-grounded” verdict because grounding tests did not discriminate; its cue can trigger a further model generation based on mirror score.
+- api_chat's anti-repeat and provenance retries select candidates by repetition and mirror score. The inspected route does not independently check a factual final reply against the tool result before returning it.
+
+Therefore, “verification” must always name its object and claim: source recovery, source fidelity, reply non-mirroring, operation-result consistency, or external truth. Passing one is not evidence for another. In particular, a reply that is less mirrored is not thereby more accurate; a belief that faithfully matches a headline is not thereby true; and a tool result existing is not proof the final answer preserved it.
+
+Architectural consequence: keep separate verifier contracts and evidence levels. The sentence-to-operation pathway needs a narrow result-consistency check tied to the actual typed operation/result and final answer, not a generic score or a reuse of the provenance mirror metric. That is a research direction only; no production verifier is proposed or added here.
+
+
+
+## §152 — The current operation wire is a bounded capability bridge, not a sentence compiler (30 November 2026)
+
+A further source pass sharpens the description of the arithmetic path:
+
+- ToolCaller selects one of three capabilities: web_fetch, python_exec or beliefs_query.
+- For arithmetic, it recognises a small sentence-prefix grammar, extracts a numeric expression, and builds a tool argument containing a string such as print(15 * 37).
+- ToolRegistry parses that string into an AST and interprets a narrow allowlist of numeric nodes/operators/functions with length, node-count, exponent and result bounds. It does not call Python eval/exec and does not accept arbitrary natural-language text as executable source.
+- The resulting ToolResult is a dataclass, but its input and output are strings; success is boolean and error is text. The arithmetic value is not exposed as a structured numeric result with an operation schema, units, preconditions or provenance fields.
+- build_tool_prompt() converts the result to plain text for the language model. The final answer is not checked against a structured operation receipt.
+
+Thus “typed” currently means a selected capability plus named argument fields and a ToolResult envelope, not a general typed intermediate representation for arbitrary human sentences. This narrow bridge is a good safety boundary to preserve, not a pattern to inflate into a universal natural-language-to-code compiler.
+
+A future research experiment could define an ephemeral, non-persisted OperationIntent for one or two validated operation families: operation kind, typed arguments, units, constraints, source utterance reference and expected result type. Execution would remain behind the existing capability allowlist; approval authority would remain separate; the result would be an execution receipt; a verifier would compare that receipt with the final answer. This is a conceptual test target, not a runtime change or new store. First establish whether the current ToolResult can support the narrow arithmetic consistency check without changing its contract.
+
+
+
+## §153 — Test verification of the negative-polarity collision (30 November 2026)
+
+The source-level hypothesis in §149 has now been reproduced by a separate test-only branch and exact-head CI. PR #508 adds six tests in tests/test_commitment_negative_polarity_characterization.py; workflow 46321194590 on commit 2b1622d555860169fc2fb299e29a1e587bafa766 passed: **3,085 passed, 7 skipped, 5 xfailed, 86 subtests**, sandbox baseline OK.
+
+The fixture tests establish that:
+- “I will not reflect on the threshold problem by tomorrow” is parsed as a deadline-bearing commitment with a think discharge and topic [problem, threshold].
+- The same utterance then matches the release path and releases the row it just created.
+- When an earlier same-topic commitment exists, the same utterance releases both rows.
+- A different-topic prior commitment is not released by the topic-overlap matcher.
+- Without a deadline, the sentence is recorded as an intention while its release phrase can still release an earlier same-topic commitment.
+- A second scan is cursor-idempotent.
+
+Evidence level is now test-verified in isolated fixtures, not runtime-observed. This is no longer only a source-level possibility, but it remains a characterization of current behavior, not an approved semantic contract or production defect classification. The test branch is separate and draft; no production code changed, and nothing was merged. The ledger's host-level activation remains UNKNOWN.
+
+Next decision is semantic, not regex-only: distinguish a negative intention/refusal from withdrawal of a prior promise, identify the release target explicitly, and ensure a new row cannot release itself unless that behavior is deliberately defined. Do not change implementation until the intended speech-act semantics and governance authority are established.
+
+
+
+## §154 — Keep internal-thought admission, capability validation and manual instruments separate (30 November 2026)
+
+Three existing interfaces can look superficially similar because each accepts a typed object or produces an outcome, but they serve different purposes:
+
+- stage_gate/coherence_gate.py accepts a ThoughtPacket (content, source_node, confidence, branch_id, metadata) and returns ACCEPT/REJECT/HOLD/RESHAPE for internal thought admission to the belief substrate. Its own module contract states that an evaluation exception returns ACCEPT with gate_error_fallback: fail-open availability, not a fail-closed authorization boundary.
+- stage_capability/ToolCaller and ToolRegistry select and execute three bounded capabilities. The registry allowlists tool names and constrains inputs/operations; this is capability validation and execution, not cognitive interpretation or approval of arbitrary future actions.
+- strikes/protocols.py exposes five explicit StrikeType values, and gui.server's /api/strikes/fire endpoint requires a typed strike_type. The README says these are manually fired observation instruments. This is not a natural-language action parser or a general execution pathway.
+
+Do not route a future human sentence into CoherenceGate and treat ACCEPT as permission to execute. Do not treat a Mind Aspect, map position, thought confidence or coherence score as approval authority. For a future external operation, preserve the separate sequence: interpret sentence → propose typed operation → validate capability/schema/constraints → obtain approval where required → execute → verify actual effect → report. Each stage must have its own evidence and explicit authority.
+
+This is an architectural boundary map, not a proposal to add another gate or event store. No runtime or frozen-specification change.
+
+
+
+## §155 — Concurrent chat turns may race on affect read–calculate–write state (30 November 2026)
+
+The UI and server make concurrency possible:
+- gui/static/app.js sendChat() clears the input and issues one fetch("/api/chat", {method:"POST", ...}) per submission. It does not disable the send control or guard against an in-flight request. No automatic retry loop was found; a user can submit another prompt while an earlier request is still pending.
+- run.py starts Flask with threaded=True.
+- api_chat inserts a user message per POST.
+- compassion._advance_level() reads compassion_state through a separate read-only connection, computes decay/rise, then writes through the shared conversations Writer.
+- affect_carry.update_and_carry() reads the session weight through Reader, computes decay/integration, then upserts through Writer.
+- Neither read–calculate–write sequence is enclosed in one atomic transaction or protected by a per-session/per-state lock in the inspected functions.
+
+**Candidate race:** two concurrent requests can both read the same previous state, compute independently, and then serialize writes through the Writer. If a high-distress update writes first and a neutral update computed from the stale baseline writes second, the neutral value can overwrite the high-distress value. This is a lost update, not merely the intended decay on a later sequential turn.
+
+This is not yet a confirmed runtime occurrence. A separate test-only PR #509 now contains two deterministic concurrency characterization tests that force the read overlap and write order; exact-head CI is pending. The tests do not change production code. Also note the UI has no automatic retry loop, so the claim is not “the browser retries”; it is that concurrent submissions are possible and no in-flight guard was observed.
+
+Next: validate the fixture tests; if reproduced, determine intended ordering semantics and whether the Writer queue can support a short transaction/CAS or per-session serialization without blocking unrelated chat. Preserve the distinction between user-turn receipt and successful model reply. Do not add a new state store or modify runtime before evidence and authority review.
+
+
+
+## §156 — Existing Writer transaction may provide a bounded race remedy (30 November 2026)
+
+substrate/writer.py already provides Writer.transaction(callback). The callback executes on the single Writer worker thread after BEGIN IMMEDIATE and may read and write through the supplied SQLite connection in one transaction. The same Writer's synchronous methods must not be called from inside that callback (they would deadlock); the callback must use its supplied connection and must not let cursors/connections escape.
+
+This gives a plausible remediation path for §155 without adding a lock manager, event store or second writer: ensure the table exists before the transaction, then perform the state read, decay/integration calculation and upsert inside one Writer.transaction callback. For affect_carry, scope the read/update by session_id; for compassion_state, use id=1. The shared conversations Writer already serializes its queued writes, and BEGIN IMMEDIATE makes the read-modify-write atomic relative to other writers.
+
+This is only a candidate design. First confirm PR #509's deterministic tests reproduce the lost update, then add a test-only transaction prototype showing the same concurrent inputs serialize as intended. Check interactions with the current shared Writer, schema initialization and shutdown. Do not implement until test evidence, intended event semantics and Phase 0 authority are reviewed.
+
+
+
+## §157 — Concurrent chat requests can contaminate conversation-history ordering (30 November 2026)
+
+Source path:
+- gui/static/app.js sendChat() posts each submission independently; it does not disable the send control or guard an in-flight request. It has no automatic retry loop, but a user can submit a second prompt while the first request is pending.
+- run.py starts Flask with threaded=True.
+- api_chat inserts each user message before composing the response.
+- When chat memory is enabled, _recent_dialogue() selects the newest messages ordered by id descending, reverses them, then removes the current prompt only if it is the final user row and its text matches current_prompt.
+- conversations.sql messages schema has id, session_id, role, content, register, timestamp and tool_used; no turn_id or reply_to_message_id.
+- The assistant row is inserted after generation completes.
+
+**Candidate consequence:** if request A inserts its user row, request B inserts a later user row, and A then calls _recent_dialogue(), A is no longer the last user row. The helper therefore fails to remove A and can include both A and B as prior history while A is also supplied as the current prompt. Request A can see a later request's text as if it were already part of the conversation. If replies complete in a different order from requests, assistant rows can also be persisted in completion order, with no explicit user/assistant turn link in the messages schema.
+
+This is a deterministic source-level consequence of the helper's current selection rule under the described interleaving, not yet a live runtime observation. Existing tests/test_chat_memory.py cover sequential recent-turn injection and anti-repeat, not concurrent submissions or interleaved row insertion. Next test: call _recent_dialogue with A and then a later B already inserted while A is still the current prompt; assert whether A and B both appear. Then use two independent test clients / controlled model delays to characterize route-level request/reply interleaving, if feasible.
+
+Potential remedy to evaluate later: capture the current user_message_id at insertion and query history by a stable turn boundary (id < current_user_message_id), while explicitly linking the assistant reply to that user turn. A per-session request lock/queue is another option but may serialize slow model calls. Do not choose a remedy before the test and latency/ordering consequences are measured. No new event store; use the existing message row identity if sufficient.
+
+
+## §158 — Retain reply-fidelity characterization as executable Phase 0 evidence (30 November 2026)
+
+The route-level reply-fidelity characterization was historically test-verified, but its retention needed a separate check. The eight-test module `tests/test_chat_reply_fidelity_characterization.py` exists at commit `e942226a9977e9317e79ce2939d7a2e11165dd04`; exact-head workflow `46318225403` passed **3,087 tests, 7 skipped, 5 xfailed, 86 subtests**. That commit includes six reply-fidelity route cases, a combined anti-repeat-plus-provenance retry case, and the bounded sentence-to-arithmetic grammar matrix.
+
+A compare of that tested commit with the final `claude/phase0-verification-docs-2026-11-29` branch shows 14 later commits and marks the test module as **removed** in the final branch diff. The research note for that experiment was also removed. Therefore the historical green CI remains valid for that historical tree, but it does not mean the tests are retained by the current #506 branch or present on main.
+
+To preserve the executable evidence, draft PR #510 (`phase0/reply-fidelity-regression-coverage-2026-11-30`) restores the exact eight-test module on current main. Commit `b097915f9f328f6868d955066a2e78de9cff46cc` adds one file only (447 lines; blob `f97fdc9455efb9686b7875e9967588857dce01a6`). New exact-head CI workflow `46323124617` is **in progress**; do not claim this restored commit is green until its own result completes.
+
+The tests use the real Flask route, ToolCaller and ToolRegistry with isolated fixtures. The operation/reply observers are test-local and appended after the HTTP response: they are post-hoc characterization, not a production verifier, not an in-request gate, and not proof that NEX checked correctness before replying. The arithmetic reply grammar is fixture-specific; natural-language paraphrase and nondeterministic web results remain unverified.
+
+No production source, prompt, schema, flag, threshold, host state, approval authority or frozen specification changed. PR #510 remains draft; no merge, Gate 0 advancement or Phase 1 authorization. See the test file and PR #510 for the restored artifact and current CI status.
+
+
+## §159 — Distinguish the Sentence Code locator from the historical sentence/opcode research (30 November 2026)
+
+A broader, directory-level search now includes the connected sister repository `kron777/Nex_v5.0_research` (147 tracked tree entries), as well as the current NEX source tree (1,090 entries), `kron777/Sentience_5.5` (127 entries) and the small `nex-development-relay` repository. The new lead is useful but does **not** yet identify the canonical Sentence Code representation.
+
+### What the sister research repository actually contains
+
+- `A5_sentence_skeletons.txt` (blob `e50b0e71f094296abaf7ff6ad4630c49647f980a`) is titled “fountain_insight stripped to function words” and enumerates 238 observed sentence skeletons. It is a corpus-derived surface-form catalogue, not a typed operation schema, compiler or executor.
+- `nex5_opcode_verification.txt` (blob `da7386c349f4875bc43b65406701384ed82d7791`) explicitly frames its claim as a hypothesis: metaphor templates may be signatures for contextual cognitive operations. Its reported associations include SENSE_OBS→OBSERVE (100/100), ABSTRACT_NOMINAL→INTROSPECT (37/61), SIMILE→TRANSLATE (19/22), DIALECTICAL→HOLD_CONTRADICTION (19/19) and QUESTION→UNRESOLVE (14/16). Those are historical corpus prediction results; they are not evidence that these labels are executable machine instructions or a general parser of human commands. Here “TRANSLATE” describes the SIMILE/source-to-target mapping analysis, not translation into programming code.
+- The repository README describes the material as corpus extracts, structural analyses, diagnostic tests and Phase 1 decryption. Its journal records the opcode/sub-opcode analysis. No file in its complete 147-entry tree establishes a canonical typed Sentence Code producer, schema, version or NEX runtime consumer.
+
+### What NEX's `decryption/` directory actually does
+
+- `decryption/README.md` (blob `7fbb2b0e0a31a006a97a9160810e8444d2aca1d8`) describes a probe/analysis subsystem that examines NEX from outside, characterizes behavior, and does not drive the live fire loop.
+- `decryption/classifier.py` (blob `5b849ad46be80ff3158fca8340956fac7663fe43`) classifies already-generated fountain text into eight template categories and maps those categories to observer/action/question/unknown registers.
+- `decryption/atlas_builder.py` (blob `065a27fa55d948a1224ea7b0b423d6b6ed5d9f75`) compiles probe outcomes into condition × output-template distributions. `decryption/probe_runner.py` (blob `e15680e0deee755d0d7365de2b55ce7d542626c8`) is not a passive sentence parser: it sets a live mode through the API, seeds synthetic prior beliefs, waits for a fountain fire, then classifies the output. It was inspected, not run; it would alter live NEX state.
+
+The direction of this system is primarily **experimental conditions → NEX-generated text → observed template classification/prediction**. It does not form the required inverse/runtime path **human sentence → existing Sentence Code → typed machine operation**. The historical research is still valuable as a source of learned semantic distinctions and candidate interpretation primitives, but it must not be silently promoted to an execution contract.
+
+### Locator status and next tracing rule
+
+The canonical NEX Sentence Code remains **NOT LOCATED**, not absent. The new repository and decryption evidence narrow a false lead: sentence skeletons and opcodes are not, on the inspected evidence, the typed machine-operation representation. Preserve the user's explicit instruction that the actual representation already exists and must be wired, not recreated. Continue by tracing source references from the actual Mind Aspect producer/consumer and any code that names or serializes the representation; use exact definitions and callers rather than filename guesses. Keep the Mind Aspects interpretive, the Tibetan map descriptive only, ToolCaller’s current raw-sentence route distinct, and RDO's development extrapolator outside the runtime path. No live probe was run, no source/runtime/schema/flag/authority was changed, and Gate 0 remains pending.
+
+### CI follow-up for PR #510
+
+The restored characterization module's exact-head workflow `46323124617` completed successfully: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests**; the isolated test sandbox probe passed. This is evidence for commit `b097915f9f328f6868d955066a2e78de9cff46cc` and PR #510 only. It does not turn the post-response test observer into a production verifier, does not change retry behavior and does not advance Gate 0.
+
+
+
+## §160 — Correction: commitments and expectations are indirectly wired through SelfPredictionLoop (30 November 2026)
+
+This corrects the incomplete locator wording in §150. A literal search for commitments.scan() missed the aliased call _cm.scan().
+
+**Source-confirmed call chain:**
+1. run.py starts SelfPredictionLoop when NEX5_SELF_PRED=1, passing the AppState conversations/beliefs Writers and Readers plus the dynamic Reader.
+2. SelfPredictionLoop.tick() imports theory_x.stage_world.commitments as _cm; when _cm.enabled() (NEX5_COMMITMENTS=1), it calls _cm.scan(conversations_writer=..., dynamic_reader=...).
+3. In the same tick, when expectations.reconciler_on() (NEX5_RECONCILER=1), it calls _ex.reconcile(conversations_writer=..., beliefs_writer=...).
+4. SelfPredictionLoop.start_loop() runs tick() and then waits its interval (900 seconds by default; the tracked launcher leaves NEX5_SELF_PRED_INTERVAL unset).
+5. nex_keepalive.sh arms NEX5_SELF_PRED=1, NEX5_COMMITMENTS=1, NEX5_RECONCILER=1, NEX5_COMMITMENT_VALENCE=1 and NEX5_EXPECT_LEARN=1.
+
+Therefore, the commitments ledger and reconciler are wired into the tracked launch configuration. This supersedes any inference that the ledger is merely a standalone library. **Live host activation remains UNKNOWN**; launcher configuration is not runtime observation.
+
+**Scope is crucial:** commitments.scan() creates commitments/intentions from NEX-authored role='nex' messages and Fountain thoughts. User/admin messages are used only for the narrow counterparty-release path. A user saying “I will …” does not create a commitment row. This is NEX-authored sentence → typed claim → later evidence reconciliation, not a human-sentence-to-machine-operation compiler.
+
+The distinction in §150 remains: Apramada's prompt stance reads momentum and open ProblemMemory entries, not the commitments ledger. The two systems use “held commitment” for different representations. Commitment verdicts can create event_valence/affect_nudges under the tracked launcher, but NEX5_EXPECT_MOOD is not set there; the launcher sets NEX5_MOOD, a different flag. expectations._learn() explicitly skips commitment producers. Thus the ledger is reconciled, but the tracked configuration does not establish a prompt-facing commitment-outcome consumer.
+
+### Related semantic evidence boundary
+
+PR #503's test-only characterization also confirms that a Fountain thought explicitly saying “I did not reflect on the threshold problem” is counted as discharging a “reflect on the threshold problem” commitment because the current evidence selector checks topic-token overlap and does not inspect negation or semantic completion. Exact-head workflow 46305554996 passed: **3,095 passed, 7 skipped, 5 xfailed, 86 subtests**. This is test-verified lexical behavior in an isolated fixture, not proof of live occurrence or an approved semantic contract.
+
+Together with PR #508's negative “I will not …” self-release characterization, the commitment subsystem has two distinct polarity/evidence questions:
+- negative intention/refusal can be parsed and then released by the same utterance;
+- explicit denial can be counted as successful discharge when topic words overlap.
+
+Do not patch by removing a phrase or adding a generic negation blacklist. Define speech-act polarity, target, and what counts as positive discharge evidence first.
+
+**Governance:** no runtime code, flags, thresholds, schemas, prompt, authority or frozen specification changed. No merge or Gate 0 advancement. The owner-authored Sentence Code pointer remains NOT LOCATED; this commitment pipeline is only an adjacent in-repo precedent.
+
+
+
+## §161 — The tracked launcher wires the bounded ToolCaller into the real chat route (30 November 2026)
+
+The actual tracked boot path is run.py, not merely the alternate gui.server.main() helper:
+
+1. run.py constructs the shared Writers/Readers and AppState.
+2. In its “12. Tool use” block it imports ToolRegistry and ToolCaller, constructs ToolRegistry(beliefs_reader=readers["beliefs"]), then ToolCaller(tool_registry).
+3. It assigns both to state.tool_registry and state.tool_caller before create_app(state).
+4. api_chat checks both are non-None, asks ToolCaller.should_use_tool(prompt), builds bounded kwargs, executes through ToolRegistry, and injects successful ToolResult text into the model-facing prompt.
+5. run.py starts Flask with threaded=True. nex_keepalive.sh launches run.py.
+
+Thus the tracked launcher has a source-reachable, explicitly wired sentence-to-bounded-capability path. This is stronger than saying only that gui.server.main() defaults to with_tools=True. It still does not establish that the live host is currently running that launcher or that the model reliably follows the result.
+
+Scope remains narrow: three capabilities; regex/character grammar; arithmetic string passed through a bounded AST interpreter; web fetch and beliefs query. No shared Sentence Code object, no Mind Aspect output consumed by ToolCaller, no general typed operation IR, and no independent final-answer/result check. The canonical owner-authored Sentence Code pointer remains NOT LOCATED. Do not conflate this bounded route with the missing general synthesis path.
+
+Evidence: source-inspected in run.py and gui/server.py; real-route characterization exists in PR #503/#510. Live host activation and behavioural effect remain UNKNOWN. No code, runtime, schema, flag, prompt, authority or frozen-specification change.
+
+
+## §162 — Existing message-row identity can bound history by persisted insert order (30 November 2026)
+
+Follow-up to §157: the chat-history helper does not need a new turn column merely to exclude later-persisted messages from an earlier request's history. The current route already captures the inserted user-message row ID, but does not pass it into history assembly.
+
+**Source trace:**
+- `substrate/schema/conversations.sql` defines `messages.id INTEGER PRIMARY KEY AUTOINCREMENT`.
+- `substrate/writer.py` documents that `Writer.write()` returns `cursor.lastrowid`.
+- `gui/server.py` / `api_chat` assigns the successful incoming-user insert result to `_user_message_id` (around line 1520). It is currently used only for trace metadata.
+- `_recent_dialogue()` (around line 541) filters by `session_id` and role, orders by `id DESC`, then drops the final user row only when its content matches `current_prompt`. Its signature has no current-row-ID argument.
+- The production call site (around line 2344) calls `_recent_dialogue(state.readers, session_id, prompt)`; it does not pass `_user_message_id`.
+
+**Candidate, not implementation:** pass the inserted message ID into the helper and bound prior history with the existing `session_id`/role filters plus `id < current_user_message_id`, retaining descending limit and oldest-first rendering. This snapshots history at the current user's successful message-row insertion boundary and prevents rows persisted later by the shared Writer from entering that request's prior dialogue. The ID represents database persistence order, not a guaranteed raw network-arrival timestamp. It reuses the existing primary key; no `turn_id`, `reply_to_message_id`, new table or second store is justified for this narrow boundary. Query-plan/performance effects have not been measured.
+
+
+**Ordering precision from `substrate/writer.py`:** each Writer owns one worker thread and a FIFO `queue.Queue`. `submit()` enqueues a `WriteRequest`; the worker consumes queued requests serially and `_execute()` commits the insert before `write()` returns its `lastrowid`. Therefore the message ID is a reliable persisted-row ordering boundary for inserts processed by that Writer. It is not guaranteed to equal network arrival order if two Flask threads are scheduled differently before they enqueue their writes. Describe the candidate as a persisted-insert-order cutoff, not as a raw HTTP-arrival clock.
+
+**Test-only candidate prototype:** PR #509 commit `241fba6ee5e9b70716b195a89a917d04fedb104c` adds a SQLite-level test that inserts prior user/NEX rows, current A, a row from another session, then current B. It checks that the cutoff for A includes only rows persisted before A; the cutoff for B includes A but excludes B and the foreign-session row. Exact-head workflow `46325020526` passed: **3,084 passed, 7 skipped, 5 xfailed, 86 subtests**; sandbox probe and baseline passed. This validates the ID/session-filter mechanics only. It does not call the production history helper, implement the candidate, decide the no-ID fallback, or establish an approved concurrent-turn contract.
+
+
+**Test-name precision follow-up:** commit `0f1b12d36bf147a1bfdce000b1a0d05ed577d80e` renames the prototype test to `test_message_id_cutoff_snapshots_history_at_persisted_insert_order`; behavior is unchanged. Its exact-head workflow `46325547753` is in progress. The previous method-name head `241fba6ee5e9b70716b195a89a917d04fedb104c` passed the full baseline, including the prototype.
+
+**Failure-mode guard:** `_user_message_id` is assigned only when a writer exists and the insert succeeds; it is not initialized before that branch. A future change must initialize it to `None` and specify safe no-ID behavior rather than referencing an unbound local after a failed insert or absent writer.
+
+**Semantics still open:** an ID cutoff represents history at the current user row's successful persistence boundary, ordered by the shared Writer queue. A reply to an earlier concurrent request that is inserted after the later request's user row will also be excluded, even if that reply completes before the later request assembles its prompt. This is internally consistent with a persisted-row-order snapshot, but the intended concurrent-turn contract has not been approved. The cutoff does not create an explicit user/assistant turn pair or decide response-completion ordering.
+
+**PR #509 evidence levels:** the compassion and affect-carry tests are direct concurrent faculty-function characterizations: they force both invocations to read the same baseline and order a high-signal write before a neutral write. They are not HTTP route tests. Source inspection confirms `api_chat` calls both faculties when their flags are enabled. The chat-history test is separate: it uses two Flask test clients and a controlled barrier inside history assembly.
+
+The first exact-head route-test run on `79e66521cd5ec09f20bcdb342df1d1abcbefcb09`, workflow `46323401233`, ended **1 failed, 3,082 passed, 7 skipped, 5 xfailed, 86 subtests**. The only reported failure was a harness `NameError` because the route test referenced `os.environ` without importing `os`; it did not reach the intended history assertion. Commit `38ba7f536325a5f198371ad1ac19b9b6374003e1` added the import, but its workflow was cancelled when a second refinement was pushed. The prompt-capture helper now identifies the current utterance marker (or final prompt suffix), rather than matching a prior utterance echoed inside another request's history. Current exact head: `c10d879d0a2e5ce749db80175f16fc901be0f9d4`; workflow `46324397288` completed successfully: **3,083 passed, 7 skipped, 5 xfailed, 86 subtests**. The isolated test-sandbox probe passed. The corrected two-client `/api/chat` history-interleaving test is now test-verified under controlled fixtures, alongside the direct faculty-function tests. This is not live-host observation or proof of a production occurrence.
+
+This is source/test evidence, not live-host observation or defect classification. No production source, prompt, schema, flag, threshold, host state, approval authority or frozen specification changed. The verified-defect backlog remains unchanged; Gate 0 remains pending.
+
+## §163 — The persisted-message boundary has a second active prompt consumer: OpenBeat (30 November 2026)
+
+Follow-up to §162. A row-ID cutoff in _recent_dialogue() alone would not cover every request-specific reader of the current session's message tail. The affect-carry OpenBeat path has its own independent assumption that the newest user row is the current request.
+
+**Direct source trace:**
+- gui/server.py / api_chat inserts the current user row through the shared conversations Writer and captures the returned _user_message_id when the writer and insert succeed.
+- The route calls _recent_dialogue(state.readers, session_id, prompt) around line 2344. Its SQL selects same-session user/nex rows ordered by id DESC, then drops the trailing row only if its text equals the current prompt.
+- The route calls affect_carry.stance_for(session_id, prompt, conversations_writer=..., conversations_reader=...) around line 2465. It does not pass _user_message_id.
+- theory_x/stage_affect/affect_carry.py::_openbeat_prev_message() selects the latest two same-session user rows with ORDER BY id DESC LIMIT 2, then returns the second row. Its docstring explicitly relies on the caller having inserted THIS turn first, making the newest row this turn and the second-newest the previous one.
+- stance_for() calls this lookup only when the OpenBeat sub-switch is on, the stored prior-turn spike flag is true, and carried weight is in the LIGHT band (at least _LIGHT_MIN but below _FULL_MIN). FULL carry returns before the OpenBeat lookup; low carry returns before it.
+
+**OpenBeat's unanswered-message semantics remain unverified:** _openbeat_prev_message() filters for role='user' and selects the second-newest user row. It does not inspect whether a role='nex' reply exists after that row and before the current row. Therefore it identifies a previous user message; it does not establish from the event log that the message literally has no response. The pre-registered OpenBeat rules call the target still-unanswered, while the code only selects the previous user row. Whether this means no NEX reply row exists or the emotional content was not adequately acknowledged is not resolved by source; do not silently choose either meaning in an implementation.
+
+**Controlled interleaving:** request A is inserted after prior user message P. Before A reaches the OpenBeat lookup, concurrent request B is inserted. The newest two user rows are now B,A; the helper's second-newest result is A. It therefore tells delayed request A that A itself is the previous unanswered message, instead of returning P. This is independent of the _recent_dialogue() prompt-history failure mode.
+
+PR #509 adds test_openbeat_previous_message_can_become_current_turn on exact head 09e9462f3d220ebc20a48a0e1d61f28fc057ab77. It drives the actual affect_carry.stance_for() function with a controlled prior-spike state and the same persisted-row interleaving; it asserts that the resulting OpenBeat block contains request A itself rather than P. Exact-head workflow 46326243008 is currently in progress; no CI result is claimed yet. This is a direct faculty-function test, not a concurrent HTTP-route reproduction and not live-host observation.
+
+**Activation evidence:** nex_keepalive.sh explicitly supplies NEX5_CHAT_MEMORY=1 and NEX5_AFFECT_CARRY=1 in its run.py launch environment. NEX5_AFFECT_CARRY_OPENBEAT is not explicitly set in that assignment; the code checks whether it equals 1 and the source comments call it default-OFF. The launcher does not clear inherited variables, so this source does not prove the running process's actual value. Live environment remains UNKNOWN.
+
+**Other message readers scoped out of this request-boundary candidate:**
+- gui/server.py constructs _conversation_memory from ConversationMemory, but the server source contains no later call to its state()/tick(); do not treat it as an active api_chat history input on current source evidence.
+- theory_x/conversation_memory.py itself queries by timestamp, but the above server object has no observed caller in this route.
+- theory_x/stage_social/social_presence.py reads messages for aggregate activity/latency statistics; theory_x/stage_world/commitments.py consumes rows after an incremental cursor; and theory_x/stage9_metacognition/metacognition.py reads recent NEX outputs for drift analysis. These are not request-local current-user context lookups.
+- The anti-repeat path in api_chat reads the latest three NEX replies. It does not assume the latest user message is current, but concurrent completed replies can change its comparison set; treat that as a separate session-wide anti-repeat policy question, not as solved by the user-row cutoff.
+- turn_n is computed as a same-session user-row count and passed to VoiceEngine.query_reply(); in the current VoiceEngine source it is used to label the query-trigger source_event_id as session:turn_n, not to select the reply candidate. Concurrent requests can therefore affect attribution labels without this being evidence of changed reply selection.
+
+**Unified candidate, not implementation:** if the project later authorises a bounded request-boundary correction, the same successfully persisted _user_message_id should be passed to both _recent_dialogue() and affect_carry.stance_for(). The OpenBeat lookup would select the latest prior user row with id < current_user_message_id; chat context would select same-session user/NEX rows with id < current_user_message_id. Keep the existing Writer/schema; no new turn column or second event store is justified for this narrow boundary. Initialise the ID to None before the insert branch and define safe no-ID behaviour before using it. The ID means shared-Writer persisted insert order, not raw HTTP packet arrival. The intended ordering semantics and OpenBeat's unanswered-message semantics remain open.
+
+No production source, prompt, schema, launch flags, thresholds, approval authority or frozen specification changed. Verified-defect backlog remains unchanged; Gate 0 remains pending.
+
+
+## §164 — browser display and read-aloud ordering candidate (30 November 2026)
+
+A source trace of gui/static/app.js found that sendChat() appends a blank NEX placeholder before starting each /api/chat fetch. Concurrent submissions are allowed. Each response streams into its own placeholder, preserving submission order in the DOM even if responses complete in another order. latestNexText() selects the last NEX .text node by DOM order; it does not check completion state or completion time. The read-aloud button posts that selected text to /api/speech/say.
+
+Candidate interaction: with A submitted before B, if A completes while B's placeholder is still empty, read-aloud sees the empty B placeholder although A has completed. If B completes before A and A then completes last, read-aloud still selects B because B's placeholder is last in DOM order. Server persistence occurs after each request completes, so stored NEX row order may differ from browser transcript order under concurrent requests.
+
+This is source-inspected only, not a confirmed defect. The intended meaning of "latest reply" (latest submitted/transcript turn versus latest completed response) is NOT LOCATED. PR #509's concurrent history tests do not cover browser DOM or read-aloud selection. A browser-level deterministic test should control two independent fetch promises, inspect placeholder order and /api/speech/say payload, and compare persisted row order. A tree search found no obvious Playwright/Selenium/Puppeteer/jsdom/browser-test package/configuration path; this is not proof that no external harness exists.
+
+Research note: research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md. No UI/runtime code, test, schema, prompt, flag, threshold, authority, host state or frozen specification changed. No defect classification or verified-defect backlog entry. Gate 0 remains pending. Mind Aspects remain interpretive; the Tibetan mind map remains descriptive and non-gating.
+
+
+## §165 — Operation-result receipt versus existing causal trace (30 November 2026)
+
+Research: `research/NEX_OPERATION_RESULT_RECEIPT_BOUNDARY_2026-11-30.md`.
+
+The arithmetic chat route already has parent-linked trace ancestry when the default-off `NEX5_TRACE_OVERLAY` is explicitly enabled: input arrival → tool execution → tool prompt injection → prompt-ready → reply candidate/retries → sanitized reply → assistant-message write/output. This is meaningful lineage and must not be described as an absence of trace.
+
+The operation-specific events are narrower than a structured execution receipt. `tool_execution` records tool_name, success and error_type; `tool_prompt_injected` records tool_name and injection_length. The current `ToolResult` remains request-local with string input/output/error and boolean success. The conversations row stores tool_used, not normalized arguments, result or a receipt ID. `chat_prompt_ready` has a digest/length for the aggregate composed prompt under the trace's text-hashing policy; it is not an isolated operation-result digest. Thus the causal graph proves ancestry/sequence but does not itself verify that the final reply agrees with the actual ToolResult.
+
+Prompt placement was rechecked against current source: the route appends the text wrapper to `belief_text`, embeds it in `voice_prompt`, and passes that as `VoiceRequest.prompt`; `VoiceClient.speak()` sends it as the user-role message while building a separate system-role message. This matches the route-level characterization on PR #474, not a system-role injection claim. PR #474's test intentionally xfails while the source URL and UNTRUSTED marker are missing; successful CI is not evidence that this gap is fixed.
+
+PR #510's eight test-only reply-fidelity cases provide a post-response fixture observer over the captured ToolRegistry result and returned reply. Accepted anti-repeat/provenance retries can replace a correct initial response with an inconsistent final response. That observer is not an in-request verifier or production gate.
+
+A future, separately authorised evidence contract could join source-utterance digest, capability/schema, normalized-argument digest, execution status, typed result/digest and selected final-reply digest using existing parent ancestry and privacy-preserving hashes. This is a research direction only. No second event store, raw page-text trace, generic verifier score or new approval authority is proposed.
+
+No production code, prompt, schema, flags, thresholds, host state, frozen specification, roadmap or backlog classification changed. Phase 0 / Gate 0 only.
+
+
+## §166 — Cross-repository locator: Sentience_5.5 mapping is not Sentence Code (30 November 2026)
+
+Research: `research/NEX_SENTIENCE55_SENTENCECODE_CROSSREPO_LOCATOR_2026-11-30.md`.
+
+The separate public `kron777/Sentience_5.5` main tree at `1767acf1fdb321d046261eb3c3059084c85fc0c8` contains a useful conceptual map in `NEX_REVIEW.md` §7, “Human aspects expressed as machine code”: Attention, Memory, Judgement, Uncertainty, Restraint and Corrigibility are each mapped to computational forms. The review artifact itself is pinned to older commit `61adb34` and was authored as an AI code-review artifact, not identified as Founder Sign-Off or a canonical Sentence Code specification.
+
+The current tree has no path clearly named Sentence Code, sentence grammar, semantic parser or operation-intent specification. Selected interfaces include a generic `Signal(origin, content: Any, context)` in `The_Central_Column.py`, JSON cognitive directives in `Cognitive_Reasoning_Node.py`, LLM-produced action dictionaries in `Behavior_Execution_Node.py`, dictionary-based action input with placeholder execution in `Action_Execution_Node.py`, and keyword-prefix special cases in `Conversational_Intelligence_Node.py`. These are partial interface patterns, not evidence of a validated natural-language-to-operation compiler.
+
+Do not conflate repositories or import architecture by name. Sentience_5.5's node-relevance selection threshold is its own workspace mechanism; it must not become a NEX Mind Aspect or Tibetan mind-map gate. Its code, doctrine, review artefacts and security findings do not become NEX authority. The locator was read-only; no Sentience_5.5 files were modified. Canonical owner-authored Sentence Code grammar/schema remains NOT LOCATED.
+
+No NEX runtime, prompt, schema, flags, thresholds, authority, frozen specification, roadmap or backlog classification changed. Phase 0 / Gate 0 only.
+
+
+## §167 — Sentence Code locator follow-up: ThoughtPacket, chat route and RDO are separate (30 November 2026)
+
+Research: `research/NEX_SENTENCE_CODE_THOUGHTPACKET_RDO_CROSSWALK_2026-11-30.md`.
+
+A read-only census covered all 252 tracked Markdown/text/YAML/JSON files and all 273 `theory_x/**/*.py` files in current main. No canonical `SentenceCode`/`sentence_code` identifier, sentence compiler or operation-intent schema was located in those Theory X sources. This remains **NOT LOCATED**, not a claim that the user-supplied existing artifact does not exist elsewhere.
+
+A real typed near-match is `theory_x.stage_gate.coherence_gate.ThoughtPacket`: `content`, `source_node`, `confidence`, optional `branch_id`, `metadata`. Its concrete producers are Stage-2 crystallization and emergent drives, Synergizer, BSM, Fountain crystallizer/drive probe, CounterfactualNode and ThrowNet. The gate evaluates generated thoughts against the belief substrate; HoldingZone/Resolver/ReshapeTransformer handle HOLD/RESHAPE. This is belief-admission/provenance, not a natural-language-to-operation compiler, approval authority or execution receipt. Do not relabel it as Sentence Code.
+
+The current `gui/server.py` chat path stores the user sentence and sends that raw prompt to ToolCaller → ToolRegistry → ToolResult → prompt composition. It contains no ThoughtPacket construction or direct CoherenceGate.check() for the incoming chat sentence. The Mind Aspect prompt blocks are assembled separately and do not reach ToolCaller as a shared typed operation representation. Thus the first missing join remains between human-sentence interpretation and a typed operation proposal; the narrow arithmetic/retrieval/fetch capability path is not general sentence compilation.
+
+The located `rdo.objective.v1` intake preserves `original_text` and caller-submitted `intent` inside a structured objective with seed obligations and bounded depth. Its Recursive Extrapolator accepts already structured `Obligation` seeds and expands a development work graph. RDO is advisory, external development tooling; it does not parse runtime chat sentences or change NEX. Theory X's `ReshapeTransformer` is a separate LLM restatement of held ThoughtPackets, not the RDO Recursive Extrapolator and not code synthesis.
+
+This tightens the source locator without inventing a replacement: canonical Sentence Code producer/path/schema/version/consumer remains NOT LOCATED. Next action is to locate its exact owner-authored source identity or references and trace that existing object through current Mind Aspect and execution consumers. No production code, tests, prompts, schema, flags, thresholds, authority, host state, frozen specification, roadmap or backlog changed. Gate 0 remains pending.
+
+
+## §168 — NEX opcode research lineage located; not an inbound Sentence Code compiler (30 November 2026)
+
+Research: `research/NEX_OPCODE_RESEARCH_VS_SENTENCE_CODE_2026-11-30.md`.
+
+A much closer owner research artefact was located in the separate `kron777/Nex_v5.0_research` repository. It contains a NEX-generated-output opcode taxonomy, 22 sub-opcodes plus cross-references, and sequence-level structural laws. The mapping in `nex5_opcode_verification.txt` is SENSE_OBS→OBSERVE, ABSTRACT_NOMINAL→INTROSPECT (partial), SIMILE→TRANSLATE, DIALECTICAL→HOLD_CONTRADICTION and QUESTION→UNRESOLVE. `Phase2_SYNTHESIS.txt` classifies REGISTER, INTERRUPT, REACTIVE, REG-SATURATING and EPISODIC-ARC behavior. This is a genuine NEX semantic research lineage, not an absent or invented concept.
+
+The critical input/output boundary is now explicit. `decryption/classifier.py` in current NEX main exposes `classify_text(text) -> one output-template label` and `register_from_template()`; its docstring calls its input “one fountain output.” It applies regexes and returns a label, not a parse tree, operation schema, argument set, speaker/authority, polarity, target, temporal scope or execution receipt. `decryption/README.md` calls the package external probe/analysis tooling and says it does not drive the live fire loop. `decryption/probe_runner.py` waits for a new `fountain_insight`, classifies the generated output and stores `output_template`/register in `probes.db`; `atlas_builder.py` aggregates probe condition → output-template distributions. Current `run.py`, `gui/server.py` and `theory_x/stage6_fountain/generator.py` have no references to `decryption.classifier`, `classify_text`, `classify_batch` or `output_template`.
+
+This explains why the opcode research should be preserved: it names meaningful cognitive/language operations and their contextual sequence properties. It does not yet constitute a live inbound human-sentence compiler. The ACTION label is especially not equivalent to machine action: the Phase 1 archive reports no genuine ACTION in the 245-fire Fountain corpus; its separate chat sample of 69/205 first-person marker responses is mostly declaration (41) and negation (26), with only one commitment and one enactive example; 64/69 were user-reactive. The ACTION taxonomy is thus largely a linguistic response family, not a capability instruction. TRANSLATE is documented as SIMILE, not a separate classifier category.
+
+The locator conclusion is refined: **located** = NEX opcode research taxonomy, generated-sentence skeleton corpus and a current post-hoc classifier/probe harness; **NOT LOCATED** = an owner-authoritative, machine-readable Sentence Code contract that parses arbitrary incoming human sentences into typed operation proposals and links them to capability validation, approval, execution receipts and result verification. Do not throw away or rewrite the opcode taxonomy; do not wire its output labels directly to tool execution. The next research target is whether the owner's intended Sentence Code is a formal extension of this research protocol or a separate artefact/version, then trace its actual producer/consumer.
+
+No runtime, prompts, schema, flags, thresholds, authority, host state, frozen specification, roadmap or backlog status changed. No Sentience_5.5 / research-repo files were modified. Phase 0 / Gate 0 only.
+
+
+## §169 — ACTION/COMMITMENT_SINGULAR is not a user-command execution bridge (30 November 2026)
+
+Research: `research/NEX_COMMITMENT_SUBOPCODE_VS_LEDGER_2026-11-30.md`.
+
+The historical `Phase2_COMMITMENT_SINGULAR.txt` records only two ACTION-family examples and explicitly says the sample is insufficient for a robust structural verdict. One is NEX's “I will adhere…” response to the user's “only DO it!” imperative; the other is a present-habitual “what actions I take” clause. Both are reactive linguistic outputs, not machine operations or execution receipts.
+
+The current `theory_x/stage_world/commitments.py` contract is separate. It parses only NEX-authored Fountain/chat statements, requires an explicit deadline to create `kind="commitment"`, and otherwise records an `intention`. Checkable discharge is limited to a qualifying thought or NEX speech in an operator session; other discharge is uncheckable/learning-only. The scanner calls `parse()` only for role='nex'; user/admin utterances are limited to a narrow counterparty-release action against an existing NEX commitment. Commitments never authorize an external operation or write to the belief graph. These source facts agree with the earlier §160 census.
+
+Static comparison: historical B7-27 contains “I will” but no explicit deadline. Under the current source rules it would be an intention, not a commitment; this was inferred from source and not replayed as a runtime experiment. The commitment ledger is therefore an adjacent typed obligation/reconciliation precedent, not a parser from human imperative to ToolCaller operation.
+
+Do not widen the parser to human commands or treat ACTION/COMMITMENT labels as capabilities. Preserve separate semantics for speech-act interpretation, operation proposal, capability validation, approval, execution, effect verification and obligation tracking. No runtime/schema/prompt/flag/threshold/authority/host/backlog change. Gate 0 remains pending.
+
+
+## §170 — Opcode-to-runtime consumer crosswalk and WorldBridge injection boundary (30 November 2026)
+
+Research: `research/NEX_OPCODE_RUNTIME_CONSUMER_CROSSWALK_2026-11-30.md`.
+
+The five archived output-side opcode families have partial current-runtime analogues but no shared opcode dispatcher:
+
+- **OBSERVE:** a real source-reachable path exists: `run.py` constructs WorldBridgeSelector → FountainGenerator._build_prompt() calls `select_and_log(mark_injected=True)` → selected sense events are appended to the prompt. The selector/class docstring and run.py wiring comment still describe Phase A as log-only/future injection; current implementation already injects. The live call does not pass `fountain_event_id`, so `world_bridge_log` can show `injected=1` with a NULL fire ID. Draft PR #511 adds test-only characterization of this exact prompt+log behavior; workflow 46331233517 was pending at test head `152a06a453a40ee7fcb8c01e3e35970652aa28d1` when this note was drafted. No runtime fix or attribution contract selected.
+- **INTROSPECT:** current Membrane classifier/QueryRouter routes inbound self-inquiry to SelfModel snapshot and inside-belief retrieval, but this is separate from the archived ABSTRACT_NOMINAL output label; it is not a typed operation.
+- **SIMILE/TRANSLATE:** archive establishes these are the same output-side source→target metaphor operation; no typed runtime translator/operation consumer was located.
+- **DIALECTICAL/HOLD_CONTRADICTION:** Harmonizer compares persisted belief pairs using topic similarity and polarity/negation; not the same as regex classification of generated text and not human-sentence action authority.
+- **QUESTION/UNRESOLVE:** ProblemMemory stores/resurfaces NEX-authored open questions; TriggerDetector/ThrowNet performs repeated-gap/rejection recovery. Neither is the archive's question-mark output classifier or an inbound operation compiler.
+
+The archive's SENSE_OBS→INTROSPECT precursor statistics (14/31 entries; 45%) and sequence classes (REGISTER, INTERRUPT, REACTIVE, REG-SATURATING, EPISODIC-ARC) are corpus findings. Current Fountain composition combines context sources, but no source-level opcode transition dispatcher was found. Current main run.py, gui/server.py and FountainGenerator do not call `decryption.classifier`, `classify_text()`, `classify_batch()` or dispatch on archived output labels.
+
+The correct conclusion is “functional analogues, separate contracts”, not “the opcodes are absent” and not “Sentence Code is complete”. The missing bridge is a shared inbound semantic contract and its producer/consumer: speaker/authority, speech act, polarity, target/time scope, typed operation arguments, capability validation, approval, execution receipt and result/effect verification. Do not wire post-hoc output labels directly to ToolCaller/ToolRegistry.
+
+No runtime, prompt, schema, flag, threshold, authority, host, frozen specification, roadmap or backlog classification changed. PR #511 is test-only; no merge or Gate 0 advancement.
+
+
+### §170 supplemental evidence — injected flag semantics
+
+A second source/test boundary is now explicit. `WorldBridgeSelector.select_and_log(mark_injected=True)` logs the passed boolean even if event formatting produces an empty list. The Fountain generator appends prompt text only when the returned list is non-empty. Thus `injected=1` can mean the caller requested the injected path, not that text was actually inserted. An active stream with an empty payload can leave `selection_count=0`, `injected=1` and NULL fire ID. Draft PR #511 now has a full-generation non-empty case and this empty-payload characterization. Current test head `f83ad27da5077fc5300796f6f5d645471b135033`; exact-head CI result is pending. See research §170 refinement above. No runtime or log-contract change.
+
+
+### §170 supplemental evidence — missing WorldBridge ancestry in InfluenceRecord
+
+Fountain's `fountain_voice_prompt_ready` trace parents are `fountain_prompt_context_selection` and `fountain_workspace_selection`. The prompt-context event is a belief manifest; no current trace event carries WorldBridge selection IDs or selected sense-event IDs. The aggregate prompt digest cannot identify its individual WorldBridge contributor. Combined with `world_bridge_log.fountain_event_id=NULL`, the source path lacks the explicit join `sense_event_id → WorldBridge selection → prompt-ready → fountain_event_id`. Fountain does have prompt-level tracing; the specific WorldBridge contributor edge is missing. Keep raw prompt and external text out of trace metadata; retain hashing and define any identifier/digest contract separately. PR #511's test head `f83ad27da5077fc5300796f6f5d645471b135033` does not test InfluenceRecord ancestry; exact-head CI 46331798773 is in progress.
+
+
+#### §170 refinement — selection JSON drops the source sense ID
+
+The selector reads `sense_events.id` in `_pick_events()`, but `_format_selections()` rebuilds each entry from only `stream`, `formatted_text` and `timestamp`. `selected_events_json` therefore drops the source row ID before persistence. The generator also supplies no `fountain_event_id`, and the InfluenceRecord prompt-ready chain contains no WorldBridge selection parent. The current source has no explicit source sense → selected record → prompt-ready → Fountain fire join. PR #511 asserts that the seeded source ID is absent from the logged selection JSON; current exact test head `caf1d1ae7edb201600960a43e45389bee4bcb4f5`; CI pending. No runtime changes.
+
+
+#### §170 trace-test refinement — aggregate prompt trace vs WorldBridge writer
+
+Draft PR #511 now enables the trace overlay during the full-generation test. It confirms `fountain_voice_prompt_ready` records prompt digest/length and no raw selected event title, while the separate beliefs `world_bridge_log` write has no `sqlite_writer_delta` event in that trace. Thus this is not “Fountain has no trace”; it is “the WorldBridge selection/log is not linked into the existing prompt/output trace”. Current PR #511 head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; exact-head CI pending.
+
+
+### §170 evidence wording correction
+
+This supersedes the earlier sentence saying PR #511 does not test InfluenceRecord ancestry. The current test now enables the trace overlay during full Fountain generation, captures the TraceContext, verifies prompt-ready digest/length and raw-text absence, and verifies no writer-delta event exists for the separate WorldBridge log write. It characterizes that missing link; it does not claim every trace parent is absent or change trace/runtime behavior. Current test head `d9dd38c5cfb8de9d18fca7e3076c9ccbd752abca`; CI pending.
+
+
+## §171 — Current PR CI and mirror checkpoint (30 November 2026)
+
+**Inspection:** 30 November 2026, 06:59 SAST (UTC+02; 04:59 UTC). PRs #506, #509, #510 and #511 were open, draft and unmerged. Earlier pending/in-progress statements in this record describe their named historical snapshots; this checkpoint supplies the later results. Subsequent #509/#510 test additions are recorded separately in §172.
+
+The workflows below are associated with the exact PR heads shown. Their checkout logs explicitly use `refs/pull/<number>/merge`: the suites ran against GitHub's synthetic merge commits, not the bare branch heads. #506 targets `docs/phase0-followthrough-current2-2026-11-29` at `a5648e35ba71a949259a50a898845f66ec834431`; #509–#511 target `main` at `b0b1171dce7757daa20ce1f417de2530b789b6cc`.
+
+| PR | Inspected head | Tested synthetic merge | Successful workflow | Passed |
+|---|---|---|---|---:|
+| #506 | `2a545574c96b57a4548c247e1b7fd1886655d188` | `823416e109ab2e370986b0bd1efa91c49a6dd402` | [46333008923](https://github.com/kron777/Nex_v5.0/actions/runs/46333008923) | 3,079 |
+| #509 | `09e9462f3d220ebc20a48a0e1d61f28fc057ab77` | `72cf1e9e7fb5c9b4dc7a1010a6ea59502e54acb4` | [46326243008](https://github.com/kron777/Nex_v5.0/actions/runs/46326243008) | 3,085 |
+| #510 | `b097915f9f328f6868d955066a2e78de9cff46cc` | `1746c6f3726b09c4b3f81e5de44c0a9b30dcc6de` | [46323124617](https://github.com/kron777/Nex_v5.0/actions/runs/46323124617) | 3,087 |
+| #511 | `c705ff79b61892326f886b489eee0797de9b2bf2` | `39ed2645a336adf66c6f0db38305a6f5a5d72f13` | [46353782155](https://github.com/kron777/Nex_v5.0/actions/runs/46353782155) | 3,081 |
+
+All four logged **7 skipped, 5 xfailed and 86 subtests passed**, zero known-intentional deselections, a successful disposable sandbox probe and baseline OK. The mind-map checks exited successfully with 30 nodes, 0 unverified, 12 dark and 2 blocked; the two missing doctrine references and past-due `p13_finitude` marker remain warnings. The #506 result covers the listed pre-refresh tree, not subsequent documentation edits.
+
+### PR #511: verified scope and remaining boundary
+
+The one-file test change in `tests/test_fountain.py` characterizes full Fountain generation with the real selector and a temporary database, plus an empty formatted selection. The non-empty case reaches the mocked model request and persists a Fountain fire while `world_bridge_log.fountain_event_id` remains NULL; the selected-event object lacks both `id` and `sense_event_id`. The empty case returns no selection but logs `injected=1` and `selection_count=0`.
+
+The full-generation fixture explicitly enables the trace overlay, asserts prompt SHA-256 metadata and absence of the raw selected title, and finds no `sqlite_writer_delta` for `beliefs.world_bridge_log`. It does not directly assert the prompt-length field or prove that all Fountain trace ancestry is absent. The corrected head removes the numeric-ID substring assertion, which could match unrelated serialized values such as a timestamp; the structural missing-key assertions remain. These are controlled characterization results, not a production attribution repair, approved correlation contract or live-host observation.
+
+### Exact Claude handoff mirror
+
+The tracked mirror is `NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt`. At the inspected #506 head `2a545574c96b57a4548c247e1b7fd1886655d188`, it and `INDEX.md` both resolve to Git blob `33bf8ad7443eac4cba6557be6e040931a0aec9b2`, establishing whole-file byte identity. Preserve that whole-file equality on every refresh; `docs/nex manual.txt` is a separate companion manual, not this mirror.
+
+This checkpoint changes documentation only. Phase 0 / Gate 0 remains pending founder review; no runtime behavior, schema, prompt, feature flag, frozen specification or approval authority changes.
+
+
+## §172 — Parallel retry and concurrency characterization (30 November 2026)
+
+This follow-up extends the §171 checkpoint of **06:59 SAST (UTC+02; 04:59 UTC)**. Its new test heads are separate evidence snapshots; the older successful full-suite workflows in §171 do not validate them. The changes stay on the existing draft PRs, with no merge or production-source change.
+
+### PR #510: rejected provenance retries retain the accepted answer and lineage
+
+Published test head: `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b`. `tests/test_chat_reply_fidelity_characterization.py` now has **10 passing local cases**, up from eight. Two parameterized cases give the retry an equal or worse provenance mirror score than the original. Both retain the correct original `RESULT: 555` in the HTTP response and stored NEX row, preserve its output hashes and sanitizer parent, and mark the incorrect `RESULT: 554` retry as unselected.
+
+The implementation already behaved correctly on this rejection branch; the change closes a coverage gap. A targeted comparator mutation allowing equality was detected by the equal-score case. A separate mutation assigning the rejected candidate as sanitizer parent was detected by both cases. These checks establish sensitivity to the particular acceptance/lineage regressions, not a general natural-language correctness verifier. The observer remains test-local and post-response.
+
+**Full-CI receipt:** new-head workflow [46356808090](https://github.com/kron777/Nex_v5.0/actions/runs/46356808090), job `141642701458`, completed successfully: **3,089 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The checkout log identifies synthetic merge `2b80d9165df3db398eeed4e37094fe48fdbd383c`, combining head `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b` with main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. The disposable sandbox probe and baseline passed with zero known-intentional deselections. The mind-map check exited successfully: 30 nodes, 0 unverified, 12 dark, 2 blocked; the same two missing-doctrine references and past-due P13 marker remain warnings. This full-suite result is distinct from the ten-case local module run. Workflow `46323124617` remains evidence for the older `b097915f` snapshot only.
+
+### PR #509: a later reply reaches an earlier request through a post-generation reader
+
+Published test head: `0d7640f7aff7dceeddd98f2ab30c22afb29f7ddf`. New file: `tests/test_chat_antirepeat_concurrency_characterization.py`. The local focused suite passed **12/12 cases across four modules**, up from ten; two new event-controlled cases exercise the real in-process route through two Flask clients, temporary SQLite and deterministic model replies. The clients are admin-authenticated, chat memory is enabled, and provenance and trace are disabled. Independent cross-review found no blocker in this bounded test change.
+
+Request A enters its model call before B is submitted. Assertions establish that neither B's prompt nor its eventual reply was in A's original model prompt. B then completes and persists a reply while A remains blocked; the test asserts B's stored row. When both requests share a session, A's later anti-repeat read sees B's reply, triggers one extra model call and changes A's returned response. With different sessions, the same ordering produces no such retry or replacement. A's final persisted row is not asserted by this test. This locates a second temporal boundary after prompt assembly: request-local context can change when a later reader runs.
+
+A diagnostic in-memory reader mutation that imposes a current-message ID cutoff flips the same-session behavior: the two-case probe reports **1 failed, 1 passed**, as expected, with the different-session control still passing. This is evidence that the later read mediates the observed effect; it is not a production cutoff implementation or an approved concurrency contract. No live-host occurrence, intended ordering rule or remediation is established.
+
+**Full-CI receipt:** new-head workflow [46357074801](https://github.com/kron777/Nex_v5.0/actions/runs/46357074801), job `141643548702`, completed successfully: **3,087 passed, 7 skipped, 5 xfailed, 86 subtests passed**. The checkout log identifies synthetic merge `96c50c05ca07d4369e32297b5b0e67c10a18b627`, combining head `0d7640f7aff7dceeddd98f2ab30c22afb29f7ddf` with main `b0b1171dce7757daa20ce1f417de2530b789b6cc`. The disposable sandbox probe and baseline passed with zero known-intentional deselections. The mind-map check exited successfully: 30 nodes, 0 unverified, 12 dark, 2 blocked; the existing doctrine/P13 warnings remain. This full-suite result is distinct from the 12-case local focused run. Workflow `46326243008` remains evidence for the older `09e9462f` snapshot only.
+
+### Development-method observation
+
+The parallel work used independent source review → deterministic characterization with controls → targeted mutation → cross-review → exact-ref CI. It exposed both an already-correct rejection path lacking coverage and a later reader that changes an in-flight response. A source-to-consumer trace must therefore include readers after generation, not stop when the initial prompt is assembled. Record the actual CI checkout identity, including a synthetic merge when used, before calling the new ref verified.
+
+This is a supported process observation, not new governance or authority to change production behavior. The frozen specifications and Phase 0 / Gate 0 boundary remain unchanged. See manual Supplement 95 and the handoff continuation.
+
+
+## §173 — Fountain corroboration telemetry and prompt participation (30 November 2026)
+
+Thraine's [Fountain attribution evidence page](https://chatgpt.com/space/page_6e52bd25d484819199952e75b59d461c) was independently reviewed and reproduced. The source under inspection is `FountainGenerator._record_rare_dwell_telemetry()` in `theory_x/stage6_fountain/generator.py`. Main `b0b1171dce7757daa20ce1f417de2530b789b6cc` and pinned #511 head `c705ff79b61892326f886b489eee0797de9b2bf2` have the same generator blob, `26061914b1dd80858c3568217cd1ef0c49ce2c51`.
+
+The method reads `world_bridge_log` rows with timestamps between `now - 600` and `now + 1`. It applies lexical matching to selected-event text and counts distinct `stream` values. It does not filter on `injected` or `fountain_event_id`. This establishes a nearby lexical-channel count; the count alone cannot establish that each channel contributed to this fire's model prompt.
+
+### Isolated method cases
+
+The independent in-memory SQLite probe reproduced all six expected counts:
+
+| Case | `corroboration_channel_count` |
+|---|---:|
+| Primary matching stream only | 1 |
+| Add recent matching, non-injected row from a different stream/fire | 2 |
+| Add matching row outside the time window | 1 |
+| Add nearby unrelated text | 1 |
+| Add matching row from the same stream | 1 |
+| Non-injected matching row only | 1 |
+
+### Paired full-generation fixture
+
+Two fresh temporary substrates exercise the real selector and Fountain generation with a deterministic model transport. The fixture enables reconciliation, shadow telemetry and the trace overlay, and pins wide-mode/explain focal selection. Adding a recent matching row from `news.nearby`, with `injected=0` and `fountain_event_id=999`, changes the stored count **1 → 2**. The primary selected event's marker appears in the model prompt; the nearby row's marker is absent from every model message. The test also verifies the stored fire and its focal item.
+
+Both runs store the same output because the model transport is deliberately stubbed to return that output. That equality is expected fixture behavior, not causal evidence that a real model's response would remain unchanged. The discriminating observation is the changed telemetry count alongside the nearby marker's absence from the captured model request.
+
+Source comments explicitly describe this telemetry as observational. A repository Python search found the shadow table's schema/initialization/write sites but no read consumer of its recorded values. This is a source-search result at the inspected snapshots, not a claim about external readers or live-host behavior. No runtime attribution repair, telemetry-contract change or new causal authority follows from the probe.
+
+### Retained evidence and reproduction
+
+The reviewed companion script is retained byte-for-byte at `tests/experiments/fountain_attribution_probe_2026_11_30.py`, SHA-256 `12e915ac80a3c38c9d0227ce5fed0d273fd4a78c8d38e5425a1543e015fe0db4`. It is an executable test observer, outside runtime imports. Its test-owned location preserves the existing one-pen architecture boundary without modifying the guard.
+
+Use the prepared isolated test environment with project test dependencies. Replace the example absolute paths with the actual repository/docs checkouts; keep the observer script outside the pinned checkout and invoke it by its absolute path:
+
+```sh
+git -C /absolute/path/to/Nex_v5.0 worktree add --detach /absolute/path/to/nex-511 c705ff79b61892326f886b489eee0797de9b2bf2
+cd /absolute/path/to/nex-511
+python /absolute/path/to/nex-docs/tests/experiments/fountain_attribution_probe_2026_11_30.py isolated
+python /absolute/path/to/nex-docs/tests/experiments/fountain_attribution_probe_2026_11_30.py full
+```
+
+The full probe asserts the exact pinned HEAD and requires that version's source and `tests.test_fountain` fixtures. The isolated probe extracts the method from main `b0b1171d` through `git show`, so that commit object must also be available. Do not silently run this evidence script against another revision.
+
+Independent reproduction passed the baseline #511 fixture (one test), all six isolated cases and both full paired cases, with zero network attempts or live-data violations recorded. Environment versions differed from Thraine's; this was an independent reproduction, not an identical-environment rerun. After retaining the script, the focused `TestFountainCompliance.test_no_direct_sqlite3_outside_substrate` check passed (one test). No new full CI is claimed for this observer artifact or the documentation refresh; the earlier #511 workflow did not include it. Phase 0 / Gate 0 remains pending. See manual Supplement 96 and the handoff continuation.
+
+
+## §174 — Verified execution versus verified communication: reply-accuracy probe (30 November 2026)
+
+**Research:** `research/NEX_REPLY_COMMUNICATION_VERIFICATION_PROBE_2026-11-29.md`.
+
+**Artifacts** (local research, not CI-collected): `research/experiments/exp_reply_communication_probe_2026_11_29.py` (16/16) and `research/experiments/exp_reply_communication_mutations_2026_11_30.py` (13/13 mutations killed). They run on the #505 head `997d8dac`, which carries #491's harness. The runtime blobs exercised are identical to `main` `b0b1171d`.
+
+**Question:** can NEX show, with evidence, that the answer communicated to the human is consistent with an independently verified operation result?
+
+**Method:**
+- The real `/api/chat`, ToolCaller, ToolRegistry and TraceContext; a deterministic model reply; the expected value `"555"` is a fixture constant.
+- After the route returns (**post-hoc**), a test-only `tool_verification` event is parented to the route's `tool_execution`.
+- A test-only deterministic `communication_check` is parented to both `tool_verification` and `output/result`. It extracts numeric claims, excludes restated operands, and **abstains** (`indeterminate`) on negation, hedging or conflicting values.
+- This complements #510's narrow `RESULT: <integer>` grammar and its retry cases. The probe covers free-text controls; it does not cover retries.
+
+**Results (TEST-VERIFIED local):**
+- **Consistent:** 555 → 555, and "15 * 37 = 555".
+- **Inconsistent:** 554, and the wrong-answer stub. In both, the operation was confirmed.
+- **Not assessable:** missing verification, failed tool, empty reply.
+- **Indeterminate:** hedge, **denial ("It is not 555", which substring presence would call consistent)**, both 555 and 554, number words, and the voice-failure fallback.
+- **False inconsistent:** "555.0", because results are untyped strings.
+
+**Further findings:**
+- **Ancestry:** the check descends from `received`, `tool_execution`, `tool_verification`, `chat_reply_sanitized` and `result`. The route's own output descends from `tool_execution` without the probe's edge. The check's reply digest equals `output/result.sha256`.
+- **Empty reply:** a confirmed operation followed by an empty model reply is returned as `''` with HTTP 200 and stored as `''`. The fallback sentence appears only on a `speak()` exception.
+- **Sanitizer refinement:** numbers are written verbatim **unless under a `_TEXT_KEYS` key**; `{"output": 555}` is digested.
+- **Mutations:** 13 applied singly (checker, runtime, sanitizer and wiring), all killed. Two first-round survivors exposed an equivalent mutant and a weak ancestry assertion; both were fixed.
+
+**Trace representability:** yes, without modification, for representation. The limits:
+- no after-the-fact reconstruction, because the plaintext is needed in process;
+- key-dependent numeric digesting;
+- unvalidated parents and sequence reuse;
+- default-off and fail-silent;
+- non-atomic with the stored row;
+- untyped results;
+- post-hoc ordering only.
+
+**Next:** a typed-result normalization probe ("555" / "555.0" / "5.55e2").
+
+No production code, prompt, schema, flag, threshold, authority, approval mechanism, store or frozen-specification change. No defect classification. Phase 0 / Gate 0 remains pending.
+
+
+## §175 — Concurrent tool-answer replacement reaches later conversation history (30 November 2026)
+
+See `research/NEX_CONCURRENT_TOOL_REPLY_HISTORY_TRACE_2026-11-30.md`, manual Supplement 98 and backlog E-08. Production source remains main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; all inspected PRs remain draft/unmerged.
+
+### Composed proof and next consumer
+
+The real route executes `print(15 * 37)` and obtains `555`. A's first controlled model reply is `RESULT: 555`. While A is paused in generation, B completes and commits a matching same-session reply. A's later anti-repeat reader sees that row and accepts the controlled `RESULT: 554` retry. The returned and stored A answer changes while `tool_used` still records the successful `python_exec` operation. Request traces remain distinct and correctly identify their own inputs, outputs and committed message IDs; A's retry lacks a B event-parent edge.
+
+The first two-case composed module was published in #509 at `a64ca25ac715471d285eb828f4b7dfa43d05b2b1`. Workflow [46359379696](https://github.com/kron777/Nex_v5.0/actions/runs/46359379696), job `141650843726`, passed **3,089 tests, 7 skipped, 5 xfailed, 86 subtests**. Its actual checkout was synthetic merge `98d425d123e05494af14b0306985be02c4197422` against main `b0b1171d`. This strengthens the older §172 result by asserting A's stored row and both request traces.
+
+The follow-through at `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` extends the same retained module to four cases and a later request C:
+
+| Controlled condition | A stored answer | C's actual model request |
+|---|---|---|
+| Same-session matching B | `RESULT: 554` | Includes B's `555` and A's `554` as transcript history |
+| Different-session matching B | `RESULT: 555` | Includes A's answer; excludes B's question |
+| Same-session nonmatching B | `RESULT: 555` | Includes the unrelated B exchange and A's answer |
+| Disable memory only before C | `RESULT: 554` remains stored | No conversation-history block |
+
+C executes no tool. Its captured system/user messages lack A's original `Tool used: python_exec\nResult: 555` receipt block. Its aggregate prompt hash/length match the actual model request, but no A/B event is a parent in C's trace. A `convo` faculty label alone is insufficient evidence of transported history because the selector can name an empty block. C's output is deliberately fixed; no claim of model adoption or another wrong answer follows.
+
+All four cases pass locally; the four concurrency modules plus the existing chat-memory tests pass **16/16**. Independent review passed. Three temporary mutations discriminate C-history suppression (3 fail/1 pass), adding B's real committed row ID to retry metadata (2 fail/2 pass), and forcing memory on only for C (1 fail/3 pass). The previously surviving metadata mutation is now detected by the exact retry metadata-shape assertion. These checks characterize current omissions rather than forbidding future attribution. Workflow [46360586092](https://github.com/kron777/Nex_v5.0/actions/runs/46360586092), job `141654611733`, passed **3,091 tests, 7 skipped, 5 xfailed, 86 subtests**. The actual checkout was synthetic merge `cbb21fa35cb76bbab7a2023ee53831fc07e4c159` of `2bd4ac3c9fdb956cc3f608cfc677caa338316c6b` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map checks passed with zero intentional deselections and the existing doctrine/P13 warnings.
+
+### Intent, evidence limits and documentation CI
+
+The origin commits `e464978de49f49ca6f995ac10710932e46d1a3b2` (chat memory/anti-repeat) and `a91372f476c2ea3114709486d74e19a8d36fa82f` (tools/badge) were read alongside current source. They support sequential current-turn exclusion and tool-use attribution, but do not establish concurrent snapshot timing or final-answer verification. History's authoritative-record wording describes what was said. The intended concurrency/fidelity/receipt contract remains unresolved; no cutoff, lock, verifier, schema, badge change or new trace field is chosen.
+
+#506 head `84c67fec14645f218aae832045aee5302c13b6e8` now has successful workflow [46358234775](https://github.com/kron777/Nex_v5.0/actions/runs/46358234775), job `141647236478`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. Checkout was synthetic merge `e343cfc9f343da091e1ba986ecb5e6ed2c619762` against documentation base `a5648e35ba71a949259a50a898845f66ec834431`. This supersedes §173's then-pending refresh CI, but the full suite did not invoke the Fountain observer's manual modes. The newly edited documentation has no full-CI receipt yet.
+
+#506 head `04940bca41b309cb765a75781e97f2e0e7bfc75c` separately passed workflow [46359858414](https://github.com/kron777/Nex_v5.0/actions/runs/46359858414), job `141652345647`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**. Actual checkout: synthetic merge `aacf7d57ba19458e41f66163c0c9bd8970c2d750` against documentation base `a5648e35ba71a949259a50a898845f66ec834431`. This additive continuation is based on that head, preserving its restored files and the separate §174/Supplement 97 communication-verification work. No files are deleted. Its manually invoked probe/mutation modes remain distinct from full-suite CI.
+
+Completed jobs passed the sandbox and baseline, with zero intentional deselections; the mind-map check passed while retaining missing-doctrine/P13 warnings. Fountain observational telemetry remains distinct from the reply/history investigation. The source-model browser-consumer follow-through is recorded below; native-browser replay remains open. No production, host, frozen specification, roadmap or Gate 0 change; canonical Sentence Code remains a separate locator task.
+
+
+### Browser-code consumer follow-through: controlled source harness
+
+`research/NEX_CHAT_DISPLAY_READALOUD_ORDER_2026-11-30.md` and the retained `tests/experiments/chat_ui_order_probe_2026_11_30.cjs` characterize the next consumer using unchanged source excerpts, controlled response promises and an explicit Node DOM/timer model. All three schedules pass, including independent reproduction. This is **source control-flow evidence, not browser/full-app verification**; all fetch transport is mocked and no operating-system network monitoring is claimed. Source-file hashes are enforced, not checkout HEAD.
+
+A and B retain their own submission placeholders and supplied tool badges when B completes first. After A completes later, `latestNexText()` still selects B's later-positioned reply, and the mocked speech POST carries B. If B's later placeholder is empty, the function returns empty and read-aloud makes no speech POST despite A being complete. A sequential control reads A and then B. The response text/badges are supplied fixtures, so this does not independently reproduce the server calculation or imply audio output.
+
+The observer SHA-256 is `debacb588c0792ada32652b217a2625f91465b9a0f79684cd162bb8814c34578`; its recorded JSON hash is `b6b86ad335985fce64f462ee993f738d5a0a5c19c328589866d1235a0b9555c5`. It is not Python-CI-collected. A real isolated-browser replay and the intended meaning of latest reply remain open; no product policy or runtime change is selected.
+
+
+## §176 — Reverse completion while both chat requests remain in flight (30 November 2026)
+
+The fifth composed case in #509 holds both initial model calls before either reply completes. Arrival order remains A then B; the two committed rows at the barrier are A's question and B's question. The test then releases A, verifies its completed response and committed row while B remains blocked, and only then releases B. This is a completion-order control with real overlap, not a sequential-chat control. See `research/NEX_CONCURRENT_TOOL_REPLY_HISTORY_TRACE_2026-11-30.md`, manual Supplement 99 and backlog E-08.
+
+At test revision `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd`, the actual ToolCaller/ToolRegistry still execute `print(15 * 37)` once and return `555`. A has no prior assistant row when its repeat check runs, so it returns/stores `RESULT: 555` with `tool_used="python_exec"`. B's original prompt was already assembled without that answer, but its later repeat check sees A's committed `555`. B retries with the unchanged fixture, which again supplies `555`; the real detector rejects that candidate. B's sanitizer remains parented to its original model candidate. Pre-follow-up model-call order is A, B, B.
+
+The next C request receives A question, B question, A `555`, B `555` in persisted ID order. Both assistant texts are identical; only the database and request-trace assertions identify their owners. C's plain history transcript alone does not supply those identities or A's original tool receipt. Its output remains fixed, so this is transport evidence, not model-adoption evidence.
+
+The previous four outcomes are preserved under the stronger dual-entry barrier. Together they show that this fixture's change to A's answer requires the matching same-session B reply to exist at A's later repeat read. They do not establish a general concurrency policy, a deployed failure rate or a chosen remedy.
+
+### Verification and exact revision
+
+The five-case composed module passes; independent execution of the four concurrency modules plus existing chat-memory tests passes **17 tests**. Independent review found no blocker. A temporary in-memory mutation that remembers B's rejected retry as the selected trace candidate gives **1 failed / 4 passed**: only the new A-first case fails its sanitizer-parent assertion, while reply text and `selected_as_final=False` remain unchanged. The baseline and mutation runs recorded zero observed IPv4/IPv6 socket-connect attempts across ten cases, and source/test hashes were unchanged by the mutation.
+
+Test SHA-256: `7eb81e79e40a431ad4d78a7b32f0bf4e7c5933af3d9710ac72c63df7e2bfafee`. Reviewed local commit `ebcbbc2337112e80bea1d93f0e82960dde69829c` and published `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd` share Git tree `d6faaf8549f2a04f4256bd461c6f0bb4efc6f30b`; only commit metadata differs. Workflow [46366306775](https://github.com/kron777/Nex_v5.0/actions/runs/46366306775), job `141672705374`, passed **3,092 tests, 7 skipped, 5 xfailed, 86 subtests** (256.62 seconds). Actual checkout: synthetic merge `4ee8eaf2e3c884b5c48afcc852b92d3c3f308ddc` of `dc5a08251acd6d8ed33f6e29a6552f1c00b4bcbd` into main `b0b1171dce7757daa20ce1f417de2530b789b6cc`; sandbox, baseline and mind-map passed with zero intentional deselections and unchanged doctrine/P13 warnings.
+
+The preceding #506 docs head `670c42eb68792099aceefc04ec9b50d2a850394e` passed [workflow 46361671758](https://github.com/kron777/Nex_v5.0/actions/runs/46361671758), job `141657998116`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, on synthetic merge `c4320ef34cfacff468d1fb1009f42e4b3453111f` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox, baseline and mind-map checks passed with zero intentional deselections and the existing doctrine/P13 warnings. That receipt supersedes the then-pending §175 documentation note; it does not validate this subsequent edit. The full suite does not run the standalone Node observer or Fountain CLI modes.
+
+### Browser boundary and continuation
+
+A supported cloud Chrome surface was found, but opening an isolated local development fixture returned `ERR_CONNECTION_REFUSED`. The subsequent attempt to inspect the browser error page was denied by the browser URL policy. That path was stopped; no relay, alternate surface or indirect browser workaround was attempted. No native NEX interface, controlled-response browser fixture or audio path executed. The retained Node observer remains a source-model instrument and continues to state `browser_verified: false` and `full_app_executed: false`.
+
+The additional source-model check below measures whether a read-aloud click during frontend character animation sends the currently visible prefix of an already received full response. A native-browser reproduction remains unverified. Preserve that distinction and the separate Claude communication-verification/result-normalization and Thraine Fountain lines. This test/documentation update changes no runtime, contract, frozen specification, defect classification or Gate 0 decision. NEX is not complete; Phase 0 / Gate 0 remains pending.
+
+
+### Source-model read-aloud follow-through
+
+The unchanged chat excerpts now run in five standalone Node schedules. In the added pair, the complete response `RESULT: 555` is consumed before any display callback. After nine original 14 ms callbacks, the modeled DOM contains `RESULT: 5` without its badge; clicking read-aloud posts that prefix. After three further callbacks, the DOM and badge are complete, but the existing speech POST is not replaced. Waiting until rendering completes before clicking posts all of `RESULT: 555`. Independent reproduction matches the recorded JSON, and an in-memory atomic-render mutation fails only the partial-render checkpoint. The prior three case-result objects and production source pins are unchanged.
+
+Current observer SHA-256 `e25f40bc0a78bc13be83d1858ca4186d19f43a5f77a35b05009fa70b3490814e`; JSON `a438a83f7ba061f4b121c1fd346169fdcf180d3eba2e0ae952e14b68874ee86f`. The earlier §175 artifact hashes describe the predecessor. This is mocked source-model evidence, not native-browser, Flask speech, real-model or acoustic evidence. See the display/read-aloud research addendum.
+
+
+## §177 — Independent review of the communication checker: a false positive and corrected receipts (30 November 2026)
+
+The founder requested an assessment of C's update. See `research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md`, manual Supplement 100, and its retained helper, route and mutation receipts. C's original probe and mutation runner remain byte-identical to §174/Supplement 97, so the reviewed experiment remains reproducible.
+
+Independent execution on the exact #505 checkout `997d8dac1a2272ba2a8219f2a966a1bda84abba8` confirms **16 original tests pass and all 12 retained mutations are detected**, with all 16 original tests affected by at least one mutation. The dictionary and C's table each contain twelve entries, not the thirteen repeatedly claimed. The disposable runtime worktree is clean after restoration. This qualifies the earlier §174/Supplement 97 count; no thirteenth artifact is invented.
+
+The original real-route probe also reproduces a material research-checker failure: `python_exec` correctly produces 555 while `The result is -555.` is returned and stored; the checker strips the sign during token extraction and reports `consistent`. It likewise returns `consistent` for `Is the result 555?`, so matching a numeral is not evidence that the reply asserts the answer. These are controlled model replies, not observed deployed incidents. The checker is test-only, and this does not imply a production verifier was changed or is enforcing those verdicts.
+
+The retained helper-only review characterizes five exact replies: 555 and -555 are both labeled consistent; a question about 555 is consistent; 555.0 is inconsistent; 5.55e2 is tokenized as 5 and labeled inconsistent. Explicit `Decimal` comparisons of fixture literals establish numerical equivalence/sign without pretending to parse sentence meaning. The helper review does not execute the route; the separate JSON receipt records the two full-route adverse cases. Original source hash pins are checked before and after.
+
+C's correct distinction between execution and communication, empty-reply assertions and post-hoc trace representation remain useful. The claim that only the present narrow form is checkable without a model is too broad: deterministic numeric normalization and restricted grammars remain available research directions. The claim that natural replies mostly require abstention is unmeasured. The mutation runner also needs a hard clean-baseline/return-code check; independent inspection supplied that check in this reproduction.
+
+The prior #506 workflow 46359858414 explicitly deselected zero known-intentional tests and passed 3,079; the twenty-nine embedding-cache failures belonged to the separate historical local run, not CI exclusions. C admitted inventing the suffix of a partially checked hash, then corrected it. The corrected INDEX/mirror blob `cef44dee613f016ba849ae742d837411971bb6e5` at `04940bca` is independently verified. Exact identities must come from source/tool output; these findings do not establish motive or obstruction.
+
+Next on C's research line: reconcile the twelve-mutation inventory, add signed-value/non-assertion controls, harden the research runner, then continue explicit typed-result normalization. Keep this separate from ChatGPT Work's concurrency/history/browser-consumer line and Thraine's Fountain telemetry. No original C artifact, production policy, frozen specification, defect classification, merge authority or Gate 0 state changes through this review. A successful documentation CI or a finished fixture does not make NEX complete.
+
+
+## §178 — Communication checker v2: corrections accepted after independent review (30 November 2026)
+
+**Research:** `research/NEX_REPLY_COMMUNICATION_PROBE_V2_CORRECTIONS_2026-11-30.md`. This responds to §177. The v1 artifacts of §174 stay byte-identical.
+
+**Artifacts** (research, not CI-collected), run on `997d8dac`:
+- `research/experiments/exp_reply_communication_probe_v2_2026_11_30.py`: **20/20**;
+- `research/experiments/exp_reply_communication_mutations_v2_2026_11_30.py`: **15 mutations, all killed; 20/20 tests killed by at least one**.
+
+**Corrections:**
+- **v1 defined 12 mutations, not the 13 claimed** in §174, Supplement 97, the handoff, the v1 note and on #506. The correct v1 statement is: 16 tests pass, 12 mutations, all killed.
+- **Two v1 false positives are fixed:** a signed wrong answer (`-555`, and U+2212) is now `inconsistent`, and a question ("Is the result 555?") is now `indeterminate` / `question_not_assertion`.
+- **Exponent notation** (`5.55e2`) now abstains instead of being tokenized to `5`.
+- **The v1 tokenizer is now mutation MK6**, killed by both signed controls.
+- **Scope wording corrected:** *this* checker handles a narrow form. Deterministic normalization and restricted grammars are untested directions, not ruled out. The real-reply abstention rate is UNKNOWN.
+
+**Runner v2:** it refuses a dirty checkout (exit 3) and aborts on an unclean baseline or collection error (exit 2). It reads JUnit XML, separates failures from errors, and checks each restore by SHA-256. Its count is `len(MUTATIONS)`. All three abort paths were self-tested.
+
+**What remains:** a `consistent` verdict means only that the sole signed numeric claim equals the verified string with no abstention cue. It does not establish that the sentence asserts the answer. The question cue over-abstains. `+555` and `555.0` remain false inconsistents (untyped results).
+
+**Next:** a typed-result normalization probe (signed finite `Decimal`, decimal and exponent forms, declared units, abstention otherwise).
+
+No production code, prompt, schema, store, authority, approval or frozen-specification change. Phase 0 / Gate 0 remains pending.
+
+
+## §179 — Exact numeric values and whole-reply grammar, with independent v2 runner review (30 November 2026)
+
+The founder requested continued work and relevant persistence after the C assessment. The assessment remains in `research/NEX_REPLY_COMMUNICATION_PROBE_INDEPENDENT_REVIEW_2026-11-30.md`, unchanged from `98cff6a9` through C's `a615b2ee` continuation. The new independent experiment is `research/NEX_TYPED_NUMERIC_COMMUNICATION_CONTRACT_2026-11-30.md`, with a separate script and complete JSON receipt under `research/experiments/exp_typed_numeric_claim_contract_2026_11_30.*`. C's v1/v2 artifacts are unchanged.
+
+The explicitly fixture-supplied contract is a confirmed, dimensionless, finite exact decimal and a whole reply of `The result is NUM` with an optional final period and outer ASCII whitespace. Exact Decimal comparison recognizes `+555`, `555.0` and `5.55e2` as equal to `555`; it preserves the difference in `555.0000000000000000000000000001`. It never removes input operands. Unknown type/unit/verification or invalid results prevent comparison; unsupported sentence forms abstain. The explicit exponent, coefficient, token and reply limits are research choices, not runtime policy.
+
+**Measured:** 54 helper cases, 12 in-memory falsifiers and 12 real-route cases pass. The unchanged #505 route at `997d8dac1a2272ba2a8219f2a966a1bda84abba8` executes the real Python tool once per case, which returns `555`; deterministic model replies are asserted against the HTTP and stored text. C v2 still labels the unpunctuated question, reported speech, unit suffix, ratio and second-assertion fixtures consistent; the new whole-reply grammar abstains. A reply of `15` is classified different instead of disappearing as an input operand. These are controlled observations, not a real-model error-rate estimate.
+
+Independent execution reproduced the first full receipt byte-for-byte. The final revision only clarifies two metadata keys and two falsifier labels, and adds route-case inventory assertions; final 54/12/12 results match after those metadata/label/hash adjustments. Script SHA-256: `17ed9f9d5fc45934cfc4a98fc229c8da0d6c17f7b225522e2c0ba03ed82ee219`; JSON SHA-256: `190ad9a4a65dd89873312284f9549676f447c18196654b99ad6455b36e52bfc7`. Source hashes and runtime cleanliness are checked. The check runs after response/storage and adds no verification trace event. Neither operation attribution nor production enforcement follows from a matching value.
+
+### C v2 runner: reported failures versus assertion-supported evidence
+
+The original v2 probe independently passes 20 cases. The original runner reports 15 kills and 20 tests affected, matching §178's report. Actual retained JUnit results qualify that interpretation: 43 AssertionErrors and two TypeErrors, with at least one assertion failure for 14 mutations and assertion coverage of 19/20 tests. MP3a is TypeError-only; MP3b has one assertion and one TypeError. The affected test is `test_numeric_claim_values_would_leak_if_stored_as_numbers`.
+
+Separate synthetic controls confirm dirty-checkout refusal, baseline assertion/collection aborts, and mutation-child collection errors being labeled ERROR. A call-phase RuntimeError is instead a JUnit failure and can be counted KILLED; an all-skipped baseline is accepted. Thus the guards distinguish JUnit failure from collection/setup error, not assertion failures from every execution exception or passed tests from skipped cases. Preserve the fifteen-entry inventory and distinguish these controls from the original matrix. The retained `research/experiments/exp_reply_communication_v2_runner_review_2026_11_30.py` and matching JSON document both observations; C's scripts are not rewritten. A separate in-memory prerequisite assertion makes MP3a fail explicitly on an integer output instead of through TypeError: 20-case baseline, one shape AssertionError under MP3a, zero TypeErrors. That strengthened control is outside the original matrix.
+
+### Exact predecessor CI and next seam
+
+At `a615b2ee`, workflow [46370041601](https://github.com/kron777/Nex_v5.0/actions/runs/46370041601), job `141684516975`, passed **3,079 tests, 7 skipped, 5 xfailed, 86 subtests** in 160.12 seconds. Actual checkout was synthetic merge `1c1351e26f8d728de36927164353b598874b0158` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox, baseline and mind-map passed with zero intentional deselections; existing missing-doctrine/P13 warnings remain. That CI does not invoke the standalone research experiments, and it is not a receipt for this new continuation.
+
+Next: equal-valued results from distinct operations, with deliberate post-hoc cross-wiring, to distinguish numeric equality from result-to-operation association. No production verifier, prompt/schema/store change, phase advance, merge or frozen-specification change. Gate 0 remains pending. See manual Supplement 102 and the backlog's verified-execution/communication evidence gap.
+
+
+## §180 — Equal values, different operations: post-hoc evidence association (30 November 2026)
+
+The next experiment is complete: `research/NEX_EQUAL_VALUE_OPERATION_BINDING_2026-11-30.md`, with `research/experiments/exp_reply_operation_binding_2026_11_30.py` and its JSON receipt. The unchanged #505 runtime executes two real calculations, `15 * 37` and `111 * 5`, each returning `555`. Both deterministic replies are returned/stored as `The result is 555.`. Calls are sequential, with separate temporary databases and one actual tool invocation each; all original route traces remain unchanged.
+
+After the routes finish, six evidence pairings vary only the supplied execution event and captured result. C v2's unchanged helpers report confirmed/consistent for all six: two own pairings, foreign execution, foreign capture, both foreign, and a pooled capture list whose last entry belongs to the other turn. The observer's reexpression of C's existing event-name/digest predicates also accepts all six; the original C ancestry test is not itself rerun against altered input.
+
+The fixture-owned identity observer labels the two own pairings bound and the four mismatches not_bound. B's execution ID is absent from A's output ancestry, but pairing B's capture with A's own execution preserves that ancestry. Capture ownership therefore needs separate evidence from execution/output reachability. The fixture derives its ownership labels from verified isolated single-call captures, actual arguments, ToolResult.input and input/event identities; production ToolResult has no new request/trace/execution field.
+
+A value-only identity falsifier causes **4 explicit AssertionErrors / 2 passes / 0 execution errors**; the restored observer again passes all six. Independent source/receipt review found no blocker, and root reproduction confirms the two actual tool calls and six pairings. Script SHA-256: `f691f92c582fd27f3e728c8f47234315fa01a59b8aafac73159b7754a107586c`; retained root JSON SHA-256: `1941bc4dc7416c225a350c011c6bba72d0a8cfc6a928946ab7cd6d79bdf92867`. Runtime source hashes and exact checkout cleanliness are verified; zero guarded Python socket connection attempts were observed. Receipts contain actual generated IDs/timestamps, so reproduction is semantic rather than byte-identical.
+
+These are deliberately mismatched post-hoc ownership records, not an observed wrong numeric reply or runtime cross-talk. The strict observer is fixture-only. No retries, concurrency, multiple tools in one route, model uptake, native browser or audio are measured here. Next review: reuse the existing selected/rejected retry evidence before adding any further composition case. No runtime/authority/frozen-specification change; Gate 0 pending. See manual Supplement 103 and the communication evidence gap in the backlog.
+
+
+## §181 — Correct delivery, failed assistant storage and the next history reader (30 November 2026)
+
+Review of #510 at `45ecc9a3dda39e73a77a415c6d00ec52eb421d8b` confirmed that its equal/worse provenance-retry cases already preserve the correct original answer, rejected-candidate marker/digest and exact sanitizer parent. A duplicate composition case was therefore unnecessary. The continuation instead examines a selected correct reply whose assistant INSERT fails. See `research/NEX_CHAT_REPLY_STORAGE_HISTORY_2026-11-30.md` and `research/experiments/exp_chat_reply_store_failure_2026_11_30.py` with its complete JSON receipt.
+
+The two paired cases use unchanged exact #505 `997d8dac1a2272ba2a8219f2a966a1bda84abba8`; all six examined runtime files match #510. In each, A's actual Python tool returns 555 and its deterministic correct reply is delivered with HTTP 200 and tool_used=python_exec. The control commits the assistant row. The fault case raises only at A's assistant Writer.write entry before delegation to the real writer; that assistant row is absent. All other ordinary writes remain real.
+
+Generic output metadata.status remains produced in both. Separate assistant_store_status is committed versus failed, assistant_message_id is the actual row ID versus null, and only the control has the committed assistant-writer event in its exact output parents. The original selected candidate remains the sanitizer parent and the real tool execution remains in output ancestry in both cases. The HTTP response exposes neither store-status nor assistant-row ID.
+
+Next request C shares the session and explicitly enables memory. Its actual captured history block contains A's question and answer in the control, and only A's question after the injected failure. The captured prompt digest/UTF-8 length match the trace. C has no tool call; both its user and assistant writes commit. Its reply is fixed, so this establishes transcript transport rather than model uptake. Absence of A's original tool wrapper is separately checked across all C model messages; no broader absence claim is made about every context surface.
+
+**Measured:** two passing cases, four real route calls, two real tool executions and four deterministic model callbacks. Independent execution and root reproduction agree on semantic results. The script SHA-256 is `e80584f239a99cb8c4948d05d60382f8874f5b9b240c8fce982364589feac707`; retained root JSON SHA-256 is `fff8ef05b279765bef6389dec4ee5aeda9180b3b3775e80d17863b57ab4db4e7`. Runtime source/checkouts remain unchanged; no research trace event is added; zero guarded Python socket connection attempts were observed. Generated IDs/timestamps vary, so reproduction checks exact relationships and outcomes.
+
+This is a pre-delegation fixture exception, not an actual SQLite/disk/commit-then-error reproduction. The successful-delivery/failed-persistence contract remains unresolved. No retry, rollback, schema, HTTP-status or warning policy is selected. Next read-only seam: conversation reload/history consumers; native-browser limits remain in force. Phase 0 / Gate 0 unchanged. See manual Supplement 104 and the backlog's communication/persistence evidence entry.
+
+
+## §182 — Recent-message GET and unchanged polling-source consumer (30 November 2026)
+
+The continuation after §181 is retained in `research/NEX_CHAT_RECENT_SOURCE_CONSUMER_2026-11-30.md`, with adjacent `research/experiments/exp_chat_recent_consumer_2026_11_30.py`, `exp_chat_recent_consumer_source_2026_11_30.cjs` and complete JSON. Three controls pair ordinary successful storage, ordinary assistant-write failure before delegation, and an explicitly seeded internal-session message. The successful control prevents an incorrect attribution of every missing ordinary replay to the failed write.
+
+The real server executes two chat POSTs, three recent-message GETs and three page GETs, using temporary canonical writers/readers, two real Python tools and fixed model replies. Recent GET row counts are **2 / 1 / 1**. All three fresh server HTML responses contain an empty chat-log. Python parses that HTML; no native page or browser is loaded.
+
+Actual GET bodies then feed unchanged, pinned apiFetch/esc/appendChat/polling excerpts in a minimal Node element model. Exactly one registered polling callback executes per case. Modeled append counts are **0 / 0 / 1**, and final cursors are **1700000000 / 1700000000 / 1700000005**. The source-generated URL and actual GET both use since=1699999950, derived from a fixture clock of 1700000010. Body hashes, request paths, cursor movement, element properties and harness violations are checked; the internal positive control exercises the path that the source's silent catch could otherwise conceal.
+
+The polling source admits only internal_ session rows; ordinary rows advance its cursor but are not appended, even when stored successfully. This is source-model behavior, not native-browser reload or session restoration. The seeded positive row is not a running internal producer. Equal-timestamp payload ordering is not asserted; no second poll, late arrival or newest-50 completeness case runs here. browser_verified=false and full_app_executed=false remain explicit. Python connection guards observe zero attempts; Node fetch transport is mocked and not network-monitored.
+
+Independent execution and root reproduction are byte-identical. Python SHA-256: `d869c27dde15abf7f0f894953d49f963a982370806343a44c23825f4f884f7e1`; Node SHA-256: `78609285040e69dffdf4c87fac5faee264b7829456b9cf684e61938f8e23a36f`; JSON SHA-256: `09d8ea790d408d2e61e3563665b072cc469bfc2288f551426859cc1a815812ae`. The route, app.js and template pins match both exact #505 and main b0b1171d; the runtime checkout remains clean. Earlier Node and storage artifacts are unchanged.
+
+The origin commit `b1e588fc45a4cf9253148590ecc8adb4974de7a1` (16 May 2026) was read: this feed was introduced to surface NEX-initiated messages. It does not supply an approved ordinary-history restore, completeness, tie or pagination contract. Next: two polls with a late internal row at the already-observed timestamp T versus T+1, preserving one source context and checking actual DB/GET/append observations. This remains a source-supported hypothesis; rows already included in a batch at equal timestamps are not excluded by the append condition. A newest-50 boundary is a separate later case. No cursor/remedy/policy selection follows from this checkpoint.
+
+### Completed predecessor CI
+
+Published `39cccfd340d2f9c5c00155965a13e985dc2255dc` passed workflow [46376697662](https://github.com/kron777/Nex_v5.0/actions/runs/46376697662), job `141705789232`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, 199.54 seconds, zero intentional deselections. Actual checkout: synthetic merge `4d9d7ea700dd20e48a3bfecaa68485907184443d` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox, baseline and mind-map passed; map 30 nodes / 0 unverified / 12 dark / 2 blocked, retaining missing-doctrine/P13 warnings. Published 39cccfd and reviewed local c759346 share tree e587e05d19b212f35d2833c50080ce5556394c80. This is the predecessor's receipt, not this additive continuation's CI or execution of standalone research modes.
+
+See manual Supplement 105 and the backlog's recent-message consumer entry. Phase 0/Gate 0, frozen specifications and native-browser access boundaries remain unchanged. NEX is incomplete; the next bounded task is explicit in the handoff.
+
+
+## §183 — Two-poll late-arrival extracted-source model (30 November 2026)
+
+See research/NEX_CHAT_LATE_ARRIVAL_EXTRACTED_SOURCE_MODEL_2026-11-30.md. Full isolated checkout and Flask execution were blocked by unavailable GitHub DNS and missing Flask in this environment. A narrower three-case model runs the extracted handler's unchanged SQL on committed temporary SQLite rows, with request/Reader/writer/jsonify adapters and two callbacks in one unchanged, hash-checked Node source context. Late equal T: first/second returned rows 1/0, cumulative appends 0/0, both rows committed by poll 2; T+1: 1/1, 0/1; equal row already in first batch: 2/0, 1/1. Actual source cursor determines the second modeled request. All three cases pass twice with byte-identical local receipts. This is neither actual Flask GET nor canonical storage nor native-browser evidence. The actual two-poll experiment remains pending. Producer inspection incomplete; no new production defect or remedy; LIMIT-50 separate. Predecessor #506 f141311b CI job 141717469708 succeeded (run 46380283130; prior PR receipt records 3,079 passed/7 skipped/5 xfailed/86 subtests, actual synthetic merge 29f4a86f20286576116a1abcc40d35fb4fcb630e into a5648e35). Gate 0 pending.
+
+
+## §184 — Actual two-poll late-arrival control and producer review (30 November 2026)
+
+The queued application-level task is complete in `research/NEX_CHAT_CURSOR_LATE_ARRIVAL_2026-11-30.md`, with adjacent Python/Node/JSON artifacts under `research/experiments/exp_chat_cursor_arrival*`. The separately published `9b284490` extracted-source model in §183 remains intact; its missing-Flask/fresh-checkout limit belongs to that environment and is not attributed to this execution.
+
+Three controls execute six real Flask-test-client GETs over canonical temporary Writers/Readers. Rows are deliberately seeded; zero chat POSTs, model callbacks or tools run. Each case preserves one Node VM and lexical cursor across two completed callbacks. The unchanged source generates the URLs; the bridge services those exact URLs through the real GET and returns actual body bytes/hashes. A late insert occurs only after the first callback completes, and the real Writer return plus separate Reader confirm the row before poll two.
+
+| Control | Poll 1 / poll 2 GET rows | Cumulative appends after poll 1 / poll 2 | Final cursor |
+|---|---:|---:|---:|
+| Internal row committed after poll 1 at T | 1 / 0 | 0 / 0 | 1700000000 |
+| Internal row committed after poll 1 at T+1 | 1 / 1 | 0 / 1 | 1700000001 |
+| Internal row at T present before poll 1 | 2 / 0 | 1 / 1 | 1700000000 |
+
+Both rows remain committed and Reader-visible by/after poll two in every case. The late-T observation is omission from this GET/source-consumer pass, not deletion or demonstrated permanent loss. The third control appends one element in the first poll and zero new elements in the second; table counts are cumulative. Raw SQL order is retained, with no tie-order assertion or all-permutations claim.
+
+Root and independent reproduction match the complete retained JSON byte-for-byte: `73adc892a18cea23c236e315aa59e7c1252f883a990bc98cb43ddd5960a2061a`. Python SHA-256: `aefe97f5f1e02cdc03f3254e2df864f8632178d6eda5a3b2d611e8609ac79227`; Node: `e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4`. Runtime pins and clean checkout are preserved; states close successfully. Source/model/transport boundaries remain explicit: no native browser, full app, live producer rate, network-isolation or model-effect evidence. Unsafe output locations are refused before execution; receipts are created exclusively.
+
+Upstream review located internal_focus_loop and internal_daily_life producers using canonical Writer batches and integer-second timestamps captured before delegation. Ordinary chat rows share the global query window. The inspected endpoint has one production caller, refreshChatRecent; other messages-table readers use separate queries. This is source wiring, not evidence of current host activity. No approved completeness/late-arrival/pagination contract was located in the inspected feature evidence. Next distinct task: one internal T+1 row with 49 versus 50 newer ordinary rows, using distinct timestamps and the actual consumer. LIMIT-50 behavior remains unexecuted here; no cursor/remedy/production policy is selected. See manual Supplement 107 and the current handoff.
+
+
+## §185 — Additive v3 runner, actual exception evidence and output integrity (30 November 2026)
+
+The accepted v2 qualifications are implemented in a separate instrument, `research/NEX_REPLY_COMMUNICATION_V3_RUNNER_2026-11-30.md`, with runner/qualification scripts and complete JSON receipts under research/experiments. C v1/v2 and the original 15-entry inventory remain byte-identical. The inventory is imported from its pinned original, not revised to remove inconvenient outcomes.
+
+The original v2 probe has a complete 20-pass baseline. Actual pytest exception objects and setup/call/teardown reports yield **13 KILLED, 1 MIXED and 1 ERROR**; the matrix correctly exits **1**. MP3a is TypeError-only; MP3b contains an assertion plus TypeError. Counts remain **43 AssertionErrors / 2 TypeErrors**, assertion evidence in 14 mutations and 19/20 tests. Raw assertion_supported is evidence presence, not a clean-kill verdict; non-call failures and invalid/incomplete reports remain ERROR even if an assertion is present.
+
+The baseline requires all collected tests and all phases to pass; empty, skipped, partly skipped, xfailed, uncollectable and malformed runs are refused. Mutants must retain exact test identities. A message containing “AssertionError” does not establish its actual exception type. Real subprocess exit status is kept distinct from the report's claimed status. Runtime edits are restored byte-for-byte; source pins/checkout cleanliness and original v2 hashes are checked. New-file output paths outside the runtime are required before any execution; unsafe paths are refused without writing there.
+
+Independent and root full reproduction agree on 15 synthetic process controls, five malformed/contradictory report assessments and four actual CLI refusal controls; the qualification driver exits 0. The immutable full matrix separately exits 1 for its two non-clean outcomes. Runner SHA-256 `08cfa9dc6d4c646dbcd4050af7b32592d912b2225ea7358725841dc23ddc51c2`; driver `15c04984575254b1303626ab641ec7e7a5d44e33b2f778d1faaad0f81bc68892`; root matrix JSON `a7e6060c0807e39bcb32d123eb48a58374e49ca13b02cc999252ccb6e80bf2da`; control JSON `f1e8313e48c96eab7695b5ffa8318204d95b19218382e3bcfa90cac5eb156507`. JUnit/log timing and paths vary across runs; semantic classifications and exact source identities are reproduced, not byte-identical full receipts.
+
+Development lesson: study the observer when labels stand in for actual events, and include its final output write in integrity checks. A stored row, a query-selected row, cursor advancement and a rendered element are different observations. Parallel continuations must refresh heads, retain ownership markers, preserve concurrent evidence and distinguish narrower models from full application fixtures. The separately retained typed-numeric probe already covers C's proposed normalization study; do not duplicate it. See manual Supplement 108.
+
+### Completed publication-parent CI
+
+The concurrent parent `9b2844906e724faa9db07489dcc9a5492fc10c30` passed workflow [46387437273](https://github.com/kron777/Nex_v5.0/actions/runs/46387437273), job `141741204740`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, **172.00 seconds**, zero intentional deselections. The completed log confirms actual synthetic merge `0850e9ff1eeae041de318d96c9168534746db3a3` of that head into documentation base `a5648e35ba71a949259a50a898845f66ec834431`. Sandbox/baseline/mind-map passed; map 30 nodes / 0 unverified / 12 dark / 2 blocked, retaining missing-doctrine/P13 warnings. This is the parent's CI, not this additive publication's CI or execution of the standalone research CLI modes.
+
+The frozen register, runtime behavior, authority hierarchy and Phase 0/Gate 0 remain unchanged. NEX is incomplete. The real two-poll task is characterized; the newest-50 boundary and the intended delivery contract remain open.
+
+
+## §186 — Initial recent-message window: initialization cutoff versus first virtual tick (30 November 2026)
+
+See research/NEX_CHAT_INITIAL_WINDOW_SOURCE_MODEL_2026-11-30.md. Work owns the actual newest-50 fixture; the parallel continuation instead tested a distinct initialization question using the unchanged hash-pinned JS excerpts and extracted SQL with a fresh temporary Node SQLite database, virtual timer and minimal element model. Full checkout unavailable (DNS failure; no Flask). This is not actual Flask, canonical storage, actual HTTP, native browser or live-host evidence. Full app.js inspection locates one interval registration and no immediate invocation in the polling block. Reuse §184's producer/shared-reader/alternate-path map.
+
+Two cases/four callbacks per execution, repeated twice with byte-identical JSON. With five internal rows at T−1, T, T+1, T+60, T+74, initialization at T+60 sets cursor T; before first virtual tick T+75 zero requests, first selected/appended IDs 5,4,3. A fresh context initialized at T+75 sets cursor T+15; before its first virtual tick T+90 zero requests, first selected/appended IDs 5,4. Both retain all five committed rows and end at T+74; second requests use that cursor, select no rows and append zero new elements. Thus cutoff is fixed at initialization until row advancement, not recomputed from first/second tick wall time. Strict timestamp boundary and positive controls are explicit; no native reload, permanent loss, actual browser timing or delivery contract inferred. The cap is not approached.
+
+Script SHA-256 f53c52826a796587611d737514802e9765312dff74ef3899c31643023591ac6e; complete receipt 1fcb159a386a9a1796cfef39c125509ff972b042a27a908475ebb46c03f9d403, under research/experiments/chat_initial_window_2026_11_30/. Node v22.16.0 / SQLite 3.49.1. Retained prior excerpt blobs match local bytes. Local reproduction only, not independent or CI.
+
+Publication-parent CI independently rechecked: d3c73dace31458dce344607a77264fed2b2573e7, workflow 46390048677/job 141749945422, completed actual synthetic checkout 44105b9d46d2a567cf5ca794b17b68b9288a3ae8 into a5648e35ba71a949259a50a898845f66ec834431; 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 198.49s, mind map 30/0/12/2. This is parent CI, not collection/execution of the standalone source model. See Supplement 109. Actual application initial-window characterization remains open; Work-owned newest-50 separate. No change to frozen authority, runtime or Gate 0.
+
+
+## §187 — Stored internal row versus the global newest-50 query window (30 November 2026)
+
+The separate cap task is complete in `research/NEX_CHAT_RECENT_QUERY_WINDOW_2026-11-30.md`, with Python/Node scripts, full JSON and independent output-refusal evidence under `research/experiments/exp_chat_recent_limit50*`. All rows are committed before poll one, all timestamps are distinct, and fixed browser-model time T+60 initializes the unchanged cursor at T. One internal row at T+1 is paired with 49 or 50 newer ordinary rows. This separates query capacity from late arrival, tied ordering and initialization cutoffs.
+
+| Observation | Real GET rows, polls 1 / 2 | Cumulative appends | New appends | Final cursor |
+|---|---:|---:|---:|---:|
+| Original LIMIT 50, 49 ordinary rows | 50 / 0 | 1 / 1 | 1 / 0 | T+50 |
+| Original LIMIT 50, 50 ordinary rows | 50 / 0 | 0 / 0 | 0 / 0 | T+51 |
+| Temporary LIMIT 51, 49 ordinary rows | 50 / 0 | 1 / 1 | 1 / 0 | T+50 |
+| Temporary LIMIT 51, 50 ordinary rows | 51 / 0 | 1 / 1 | 1 / 0 | T+51 |
+| Restored LIMIT 50, same overflow DB/Reader | 50 / 0 | 0 / 0 | 0 / 0 | T+51 |
+
+Five observations use four seeded canonical database fixtures and ten actual Flask GETs, with zero POST/model/tool calls. Each observation has one persistent source VM across two callbacks. Source-generated URLs, actual body bytes/hashes, callback/JSON completion, exact row properties and retained database rows are checked. The restored observation reuses the falsifier overflow DB/Reader with a fresh VM. All rows remain stored after both polls; no permanent-loss or universal-unavailability claim follows.
+
+An in-memory wrapper changes only the exact recent SQL from LIMIT 50 to LIMIT 51, intercepting exactly two intended queries per mutant and delegating other reads unchanged. Every observation, final snapshot, restoration and state cleanup completes before assessing the original-limit expectation. Four assessments pass; only the overflow falsifier raises the dedicated actual AssertionError for internal-ID inclusion and cumulative appends. Setup, transport, cleanup or other validation exceptions cannot count. The overall characterization exits 0. The cap change is a discriminator, not a selected repair.
+
+Author/root/independent complete JSON is byte-identical: `4d76857c533f7cb31be0344fad794eb41f7d1c6e47699346f312dca6447600c5`. Python SHA-256 `ffcb685553ae763a4ef5ba4619ae9f34c1368439497242a4836204c43d0a8323`; companion Node retains predecessor bytes `e0b842a3f1a7868023f09c576c47e11909dbb22a7b4f7b1d67873e53e8cc02f4`. Three independent CLI refusal controls preserve runtime/existing/symlink destinations before evidence creation; guard receipt `f592e863530f2cc196fd0e1013cb598dd122e39007d75f0af9fc378c474c9e98`. Source/instrument hashes, clean runtimes and successful state closure are verified. The post-seed write schedule is explicitly a source statement, not a measured Writer-call counter.
+
+Source-path review separates direct sendChat placeholder updates, ordinary-session model history and internal polling. Diagnostic/memory/metric readers can still read stored internal content; no alternate automatic chat-log recovery path or approved complete-delivery/recovery/pagination/exactly-once contract was located in the inspected evidence. Actual host state and external consumers remain unknown. Node element properties are not native-browser/full-app/real-timer evidence.
+
+The concurrent §186/458dac99 initialization model remains unchanged. Root independently replayed it on Node v24.22.3/SQLite 3.54.1, agreeing on every source/model/case value; only Node/SQLite version fields differ from its original v22.16.0/3.49.1 receipt. Separate new receipt: research/experiments/chat_initial_window_2026_11_30/independent_root.results.json, SHA-256 `e61589f3540411169f60e4eb7d205514162882bcef59a54a7e170cd2a4731ec7`. This does not turn its extracted model into actual Flask execution.
+
+Publication parent `458dac99a669645bd4845a1299d078b1b4ba1e85` passed workflow 46396739108 / job 141772560217: actual tested merge `3804dee1899616d5fccf89cb8e39d0d6659a2c0d` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`; 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 204.40 seconds; zero intentional deselections. Sandbox/baseline/mind-map pass, map 30/0/12/2 and retained doctrine/P13 warnings. This is parent CI; standalone execution and the new publication's CI remain separate.
+
+Next active task: serialized versus overlapping recent-message callbacks, one internal row, actual source-generated requests and controlled response release order. It is assigned and in progress, not measured by this cap fixture. Preserve active ownership and refresh the remote before work/publication. See Supplement 110. NEX remains incomplete; no runtime, delivery policy, frozen authority, merge or Gate 0 change.
+
+
+## §188 — One stored row, two outstanding polling callbacks (30 November 2026)
+
+`research/NEX_CHAT_POLL_OVERLAP_2026-11-30.md` and adjacent `research/experiments/exp_chat_poll_overlap*` artifacts complete the already assigned overlap task. Three fresh canonical database cases each seed one internal row at T+1; fixed source-model time T+60 sets initial cursor T. Six actual Flask GETs execute, with zero chat POST/model/tool calls. Each case keeps one unchanged polling-source VM and lexical cursor across two registered-callback invocations.
+
+| Schedule | Source request cursors, requests 1 / 2 | Returned row IDs, requests 1 / 2 | Completion order | Cumulative appends after each completion | New appends per completion |
+|---|---|---|---|---:|---:|
+| Serialized | T / T+1 | [1] / [] | 1 then 2 | 1 / 1 | 1 / 0 |
+| Overlap, request-order release | T / T | [1] / [1] | 1 then 2 | 1 / 2 | 1 / 1 |
+| Overlap, reverse release | T / T | [1] / [1] | 2 then 1 | 1 / 2 | 1 / 1 |
+
+Final cursor is T+1 in every case, and exactly one stored message remains. Two distinct modeled elements carry the same row in each overlap case; this is not a duplicated database write. Request columns use invocation order, while append columns use completion order. In reverse release, element 1 belongs to callback 2 and element 2 to callback 1. These callback/element labels are instrument ownership labels, not production trace IDs.
+
+Both source fetches are checkpointed as outstanding before either response reaches Node. Flask calls themselves execute sequentially, with actual responses buffered in Python; no server-side concurrency is claimed. Response availability, json() invocation, raw body release, parsing in its owned promise continuation, source append and callback completion are separately observed. Actual source URLs, response bytes/hashes and row identities are checked. Assertions outside the silent polling catch require exactly two requests, JSON consumptions and completions, no pending work and exact modeled element ownership/properties.
+
+The serialized control generates its second URL after the first cursor update and returns no second row. Overlap instead retrieves the same row twice before either response is consumed; the later callback still appends even after the other updates the cursor because append eligibility is separate from timestamp advancement. The source's 15000 ms interval is registered but callbacks are manually dispatched. This is a controlled source schedule, not native-browser timing, a latency distribution, full-app execution or live-host frequency.
+
+Author/root/independent full JSON is byte-identical: `887151dcf00357173815e6d4212e717731d73a31e440d15c8ba38a460df080d7`. Python SHA-256 `1c3a9d15f8f6e64f6f6b88d5383b86086960753f7c5b0833dc039154a88f4f15`; Node `3ebcb1fe0fda20fc709ff141b5c927198ebc876fbf6c19e124e89de02efca7be`; separate review/refusal receipt `882e9a8e05c9b3849688785f055aa58a1d44e53767fbd84b8203459bf1d86516`. Three CLI refusal controls exit 3 before fixture setup and preserve runtime/existing/symlink destinations. Final receipts are created exclusively. Runtime and instrument pins, successful cleanup and clean checkouts are verified; all predecessor artifacts remain unchanged.
+
+Publication parent `8ac1fd3f888be14baf9d9607ad22abee2f12a2a4` passed workflow [46399441985](https://github.com/kron777/Nex_v5.0/actions/runs/46399441985), job `141781772172`. Root and independent completed-log review confirm actual tested merge `cdf0188a5e8a8b016b50c3119a2b51b9b5ea7fa7` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`: **3,079 passed, 7 skipped, 5 xfailed, 86 subtests**, **206.48 seconds**, zero intentional deselections. Sandbox/baseline/mind-map checks passed; map 30 nodes / 0 unverified / 12 dark / 2 blocked, with existing missing-doctrine/P13 warnings. This is the parent's CI, not the new publication's CI or execution of standalone research CLI modes.
+
+Next bounded task: reuse initialization model case A with the actual route and one precisely injected recent-query exception. Compare successful polling at virtual T+75/T+90 with a first HTTP 500 and restored second GET. The prediction is unchanged cursor T after failure, then actual second URL since=T returning IDs 5, 4, 3; the successful baseline returns those first and none second. Because apiFetch rejects non-OK before json(), the failed callback must record one fetch and zero source JSON calls/consumptions. Preserve five rows at T-1, T, T+1, T+60, T+74, one context per case, real canonical storage and explicit restoration. This is queued, not executed here; no automatic retry or recovery promise follows. See Supplement 111/current handoff.
+
+The newest-50, initialization, late-arrival and direct-send-order studies retain their separate boundaries. No approved exactly-once display/recovery contract or deduplication/scheduling remedy is selected. Phase 0/Gate 0, frozen authority and native-browser restrictions remain unchanged; NEX is incomplete.
+
+
+## §189 — Post-cursor display-failure source model (30 November 2026)
+
+See `research/NEX_CHAT_POST_CURSOR_DISPLAY_FAILURE_SOURCE_MODEL_2026-11-30.md`, script and complete receipt under research/experiments. Separate from Work's active actual recent-query failure/restoration. With a modeled successful 200/JSON response [2,1] at T+2/T+1, unchanged frontend advances cursor to T+2 before append. Normal first appends [2,1]; an injected before-appendChild throw leaves []; a scrollTop throw after insertion leaves [2]. Both throws abort remaining batch. A new row 3 at T+3 is returned/appended on second callback; old IDs are not replayed in that observation. Final arrays [2,1,3], [3], [2,3]; all fixture rows retained. Exact source ranges match app.js blob d31f136b582b4166c77a66456aedf9b132f7096f. Two full JavaScript model executions agree; 12 callbacks total, zero actual HTTP/SQL, no native browser, no independent review. Synthetic fetch/row/element adapters and manual dispatch, not canonical storage or actual GET. Standalone wrapper authored but not separately executed. Actual application post-cursor display-failure fixture remains open; Work's query failure remains distinct. No policy, remedy or new defect classification selected. Gate 0 pending.
+
+Parent 0bed696e9d35ac165f1829f650eef9d1a8a5fe91: re-read CI job 141788277991, workflow 46401330940, actual checkout bcadc91477bfb7b05fcd7f36ccb4372890036eaa into a5648e35ba71a949259a50a898845f66ec834431, 3,079 passed / 7 skipped / 5 xfailed / 86 subtests in 172.91 s; mind-map 30/0/12/2, retained missing doctrine warnings. New publication CI separate. Preserve previous artifacts and active Work ownership.
+
+
+## §190 — Query failure before cursor advancement, restored polling, and diagnostics (30 November 2026)
+
+[Full report](research/NEX_CHAT_QUERY_FAILURE_RESTORATION_2026-11-30.md) and adjacent exp_chat_recent_query_failure artifacts complete the assigned actual-route restoration experiment. The exact #505 runtime uses canonical temporary Readers/Writers and unchanged extracted frontend functions in one persistent VM per case. Rows 1–4 carry timestamps T−1/T/T+1/T+60 before initialization at virtual T+60; row 5 at T+74 is Writer-committed after source readiness and before callback one. Registered callbacks are manually dispatched at virtual T+75/T+90.
+
+| Control | Actual recent statuses | Source request cursors | Response IDs | Source JSON calls | Cursor after callbacks | Cumulative appends |
+|---|---|---|---|---|---|---|
+| Success | 200 / 200 | T / T+74 | [5,4,3] / [] | 1 / 1 | T+74 / T+74 | 3 / 3 |
+| One exact-query failure, then restored Reader | 500 / 200 | T / T | Error / [5,4,3] | 0 / 1 | T / T+74 | 0 / 3 |
+
+All five rows remain Reader-visible. New appends are 3/0 and 0/3 respectively. Four source-driven recent GETs and two observer-requested /api/errors/recent GETs make six actual Flask test-client GETs, with zero observed chat POST/model callback/tool execution calls. The diagnostic baseline has no events; the failure returns its exact actual gui.server ERROR event, including timestamp/traceback, and the real disk sink records it at a fixture-owned destination. This is diagnostic transport, not observed GUI display.
+
+The failed source apiFetch sees the real 500 status and rejects before json(). Python alone inspects the retained error body; Node gets status/hash metadata with zero source body consumption. A disclosed pass-through tap returns the original apiFetch promise unchanged. Reader bound-method/receiver/function/code restoration is directly asserted before callback two; Python record(exc=e) identity is source-established, not dynamically measured. The restored successful body is byte-identical to the baseline first body.
+
+Author/root/independent runs agree on every deterministic field. Full raw receipts retain actual times and traces; eight validated error-evidence leaf differences are preserved in two raw-diff files. Shared declared semantic digest is 3a632aa6aff21b7df68a12eac95f5e15895aeda46847d24b8ed377d1021f1309. Independent validation checks the complete raw serialization, event/log membership and a stricter projection. Three output refusals exit 3 before evidence setup. All runtime files/directories/symlinks, including ignored paths, remain unchanged. The real error sink is isolated/restored, and create_app's persistent session-secret helper is explicitly substituted/restored; session initialization is outside scope. Log prefixes use default local time, not assumed UTC.
+
+Root also executed §189's saved standalone wrapper against the matching pinned source. Complete output matches its original receipt byte-for-byte (ffd4500483f1bbc07d1bd19fad5a78095addcbb3ea37223548839a9ca2e8d9fa); a separate root-review JSON records this. Earlier artifacts remain unchanged. The display-failure result remains a synthetic fetch/row/element model, with its actual canonical-storage/Flask upgrade still open.
+
+Publication parent 7661926d34e31f176d36058580619305905284aa passed workflow 46405762643 / job 141803561107. Root read actual tested merge 4d866976530cc516b6a78285471c860d383e8b70 into a5648e35ba71a949259a50a898845f66ec834431: 3,079 passed / 7 skipped / 5 xfailed / 86 subtests in 221.61 seconds, zero intentional deselections. Sandbox/baseline/mind-map passed; map 30/0/12/2 with retained doctrine/P13 warnings. New-publication CI and standalone CLI execution are separate.
+
+See manual Supplement 113. This controlled restoration establishes no native browser, live outage, automatic retry, complete-delivery or policy guarantee. The separate meta-awareness payload-to-preview study is the next consumer check; actual post-cursor display failure remains a distinct queued task. No production/frozen-authority/merge/Gate 0 change.
+
+
+## §191 — MetaAwareness payload changes and an unchanged preview (30 November 2026)
+
+[Full report](research/NEX_META_AWARENESS_PREVIEW_2026-11-30.md) and adjacent exp_meta_awareness_preview artifacts execute two actual MetaAwareness.poll calls around one explicitly recorded fixture ERROR. The constructor receives writer=None, writers={}, scheduler=None; real poll/pack/now and the real isolated error ring/disk functions execute. No scheduler, submit, Sense-event persistence or HTTP path is exercised.
+
+| Input to exact extracted parsePreview | error_channel_length | Preview |
+|---|---:|---|
+| First actual producer payload | 0 | beliefs:? pipeline:? |
+| Second actual producer payload after one recorded error | 1 | beliefs:? pipeline:? |
+| Synthetic second-payload copy plus beliefs=23 and pipeline_runs=17 | 1 | beliefs:23 pipeline:17 |
+
+The actual producer emits six queue/error/scheduler fields and neither beliefs nor pipeline_runs. The helper's internal.meta_awareness branch reads those two absent fields; the positive control confirms its response to them. The actual count refers to the all-level recent ring limited to 500, not total historical failures. This fixture records a new synthetic error independently of §190's actual-route failure; the two studies are not one application execution.
+
+The CJS runs only the exact pinned parsePreview definition and three direct calls. Source inspection separately shows refreshSense placing its result beside timestamp, badge and stream, without a full-payload title or expandable Sense-row detail. The route source for /api/sense/recent still returns stored full payloads. That HTTP/storage path and native display are not executed here; do not call errors globally invisible.
+
+Author/root/independent results agree. Shared declared projection SHA-256 is abaaf10f25c6e80dab3b23ad0fd465843070de03f1cc4f1b8d79297738453ccb, covering decoded payloads, preview strings, labels, named counts and source pins. Independent review also checks stable fields outside that projection, including the complete 11-entry source-call inventory, artifacts, raw inputs, isolation and versions. Ten validated raw leaf differences per comparison remain in the retained full receipts; complete receipts agree after narrow volatile normalization, with no raw byte-identity claim.
+
+The main-thread profile records poll/pack/now twice and record once; named Writer/submit/HTTP-helper/scheduler/voice/tool entries remain zero within its declared scope. All 1,101 runtime entries remain unchanged, including ignored paths. One fixture-owned log handler closes and original rings/globals/named-logger configuration are restored. Three independent direct-output refusals and four separate author workdir/parent-symlink refusals all exit 3 before evidence creation and preserve targets. See Supplement 114 and the complete review.
+
+This closes the narrow producer-to-preview question. The next queued application-level task is §189's post-cursor display failure with actual canonical storage and Flask responses, preserving the normal, before-insertion and after-insertion controls. Current-host, native GUI and complete-delivery claims remain unverified. No production behavior, display policy, frozen authority, activation, merge or Gate 0 change; NEX is incomplete.
+
+## §192 — Captured-body replay, fault on second insertion (30 November 2026)
+
+[Report](research/NEX_CHAT_CAPTURED_BODY_SECOND_INSERTION_REPLAY_2026-11-30.md). A distinct offline replay uses the two captured successful §190 bodies [5,4,3] and [] rather than new HTTP or synthetic SQL. Exact #505 frontend excerpts; virtual T+60 initialization, T+75/T+90 manual callbacks. Normal final elements [5,4,3]; modeled second appendChild throw [5]; modeled second scrollTop throw [5,4]. Row 5 completes insertion and scroll before either fault on row 4; row 3 is not attempted in fault cases. All six callbacks per execution complete with one JSON consumption each, cursor T+74, zero new appends on the second callback. Two executions match in full. Historical DB rows are input evidence, not new Reader confirmation. Separate same-assistant receipt checker rejects seven altered receipts; local body-hash check matches the recorded bodies. No independent runtime/reviewer, fresh GET/DB operation or native browser. Actual queued §189 three-control canonical-storage/Flask upgrade remains open because the supplied workspace/venv locators are absent, Flask import fails and fresh network Git access fails.
+
+Parent CI re-read: 46410814975 / 141820932995, tested merge 88f913561cd8df5b521f81abc69f9cb33f49d8bc into a5648e35ba71a949259a50a898845f66ec834431; 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 209.37 s. Standalone replay separate. No production or authority change. NEX incomplete; Gate 0 pending.
+
+
+## §193 — Actual post-cursor display faults and independent replay follow-through (30 November 2026)
+
+See `research/NEX_CHAT_POST_CURSOR_DISPLAY_FAILURE_ACTUAL_2026-11-30.md` and the complete instruments, author/root/independent receipts, review, exact raw differences and output refusals under `research/experiments/`. On exact #505, three cases each execute two actual source-generated Flask GETs through canonical temporary storage. Both actual bodies are consumed; all six statuses are 200. Initial IDs [2,1] advance the cursor to T+2 before any modeled insertion fault. The normal first callback inserts [2,1], a throw before appendChild gives [], and a throw at scrollTop after insertion gives [2]. A third row is Writer-committed and Reader-confirmed only after callback one completes. Its stored timestamp T+3 is separate from the virtual clock T+75 at that commit. Callback two at virtual T+90 requests since=T+2, returns/appends [3], and finishes at T+3. Final fixture row associations are [2,1,3] / [3] / [2,3]; all three complete stored rows remain, including after close.
+
+The original §189 synthetic role assistant violates the canonical messages schema. The actual fixture explicitly adapts it to nex while retaining the remaining row corpus and sequence; source inspection establishes the shared non-user rendering branch. The rejected development setup occurred before any VM/GET and is not a passed fourth case. Element allocation labels are separately [1,2,3] / [2] / [1,2], not production trace IDs. Exact fault-site, consumed-body, cursor and operation checks live outside the unchanged silent catch.
+
+Author/root/independent receipts agree after only twelve independently validated real close timing leaves are normalized; their raw values remain saved. Declared semantic SHA-256: 6935c0b14004c2f918309a5eb2e28986bccd925d2b4931522984ed6107a32d75. Three output refusals pass; all 1,101 runtime entries, including ignored paths, remain unchanged. Ten error-ring checkpoints per case are empty and no contained sink file/handler appears; these are observed states, not record-call counts or a universal/native visibility claim. The adjacent unchanged §190 Python helper is a pinned dependency.
+
+The separate §192 portable wrapper/checker is now independently executed and matches the original complete receipt byte-for-byte (eb2a74f699ae6bf1eb20f42201c141ab38682355d21b5f26f6e08e944a5c5eaf); this later evidence is separately saved, and its original seven altered-receipt controls were not separately rerun. That replay remains offline historical-body evidence with no fresh HTTP/storage. The new display fixture has actual storage/Flask but still modeled clock/timer/element faults, not native-browser, live outage, permanent omission, delivery policy or repair. Parent f7dc1eda CI is independently/root verified from completed logs: run 46414282360 / job 141832897534, actual merge de91431f7fed1b272e6589ba9425264b22fa93de into a5648e35; 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 169.71 seconds, zero deselections. Standalone CLI execution and later-head CI are separate receipts.
+
+The queued actual display question is closed at this boundary. The next active core study compares a verified matched belief lookup, a genuinely empty eligible pool, an exact auxiliary query failure with matching rows retained, and restored access on the same Reader/database. No belief result-state measurement is claimed by this section. NEX is incomplete; frozen authority, production behavior, Phase 0 and Gate 0 are unchanged.
+
+
+## §194 — Healthy-empty versus failed auxiliary belief reads (30 November 2026)
+
+See `research/NEX_BELIEFS_QUERY_EMPTY_FAILURE_BOUNDARY_2026-11-30.md` and the frozen instrument, complete author/root/independent receipts, independent review and output-refusal evidence under `research/experiments/`. Four real /api/chat observations on exact #505 compare an eligible matched belief, a separately proven empty eligible pool, one exact auxiliary initial Reader failure with the matched row retained, and restoration on the same Reader/database. The failed read is a deliberate RuntimeError before canonical delegation under the actual tool-execution ownership marker, not an observed SQLite/host outage.
+
+Healthy-empty and failed-read return equal actual ToolResult values: success=true, error="", output="No relevant beliefs found.", with the same tool-derived block once in the actual model user-message content and absent from its system-message content. Both tool_execution events have success=true/error_type=null; stored and returned tool_used is beliefs_query. The complete turns differ: the fault case retains the matching row, ordinary model context and one real retrieval ERROR. Its error is recorded by the retriever before it returns []; the tool then maps [] to the successful empty result. This characterizes one component boundary, not whole-prompt/turn equality, model adoption or an approved meaning of success.
+
+One canonical Reader is shared by ordinary and auxiliary consumers in each fixture. Actual retrieval limits are 3/5/10 (ordinary fallback, auxiliary tool, ordinary FocalSet). Results are 1/1/1, 0/0/0, 1/0/1, 1/1/1 across the four observations. The real FocalSet is preserved, and ordinary erosion makes two canonical usage increments in each matched-data request: 0→2→4→6, six writes total. All four POSTs return 200; four tool/model calls and no extra candidate/request are observed under explicit memory/provenance-off, non-admin fixture settings. The same positive result returns after restoration. No embedding output is substituted; semantic fallback is off with real lexical overlap and an empty edge table verified.
+
+Raw storage/response attribution is separate from the output trace’s digest representation. An initial authoring assertion expecting plaintext there failed and is excluded from passing case counts; the final oracle checks the actual digest and raw attribution independently. Complete payloads, traces, IDs, times, logs, rows and close reports remain saved. Author/root/independent declared semantic projection SHA-256 is 3a28f876d1c890fb557f41becd9bc8416010bd172ab00a7b43b64899e904d018; this digest covers only its stated fields, not full-raw identity. Independent review finds 325 differing leaves per comparison after literal root remapping, validates the stated UUID/time/log/hash/inventory/close fields, and confirms complete normalized equality with no stable differences. Corresponding model requests match across runs; empty and failed-read requests still differ within each run. Three output refusals pass before helper access. All 1,101 runtime entries remain unchanged. Server log globals and known hardcoded /tmp destinations are contained; original Reader, secret helper, FocalSet, open binding and error/logger state are restored.
+
+The intended result.success/data-access/empty-result contract remains open under E-08; the missing-reader failure test is a different branch. No new production-defect number or repair is selected. Parent display publication 15e27290 passed completed CI run 46423460698 / job 141864278372, actual merge a3dff8fdcccc1dc0a0aa22fb094a9cb7e3dc78be into a5648e35, 3,079 passed / 7 skipped / 5 xfailed / 86 subtests in 212.82 seconds with zero deselections. That is parent CI, separate from these standalone runs and later-head CI. NEX remains incomplete; Phase 0 and Gate 0 are unchanged.
+
+Next actual task: `research/NEX_INTEROCEPTION_SAMPLE_AGE_NEXT_PROTOCOL_2026-11-30.md` saves the source audit, independent scope review and three-observation protocol for retained sample age through SelfModel and an INSIDE model request. Its implementation is assigned; no runtime result is claimed by this protocol or §194. Refresh ownership before work.
+
+The §194 publication scan also corrected its new review helper: original direct SQLite audit source is retained as historical JSON; the separately executed v2 review uses pinned canonical Reader.connection, reproduces both digests and preserves closed database bytes. The initial review/raw evidence remains unchanged, and the repository canonical-access test passes. This is an audit implementation correction, not a production change or another experiment case.
+
+
+## §195 — Actual retained Interoception sample age at the INSIDE model input (30 November 2026)
+
+See `research/NEX_INTEROCEPTION_SAMPLE_AGE_ACTUAL_2026-11-30.md` and its frozen instrument, three complete raw receipts, independent review, full raw comparisons and destination refusals. This executes the earlier source protocol. One exact #505 canonical fixture runs two real Interoception polls/submissions and three actual INSIDE chat requests. Event 1, sampled at T, supplies the same SelfModel text at assembly T and T+3,600: “NEX's current inner state” and “Belief graph: 76 beliefs, 76 locked.” A real paused Tier-7 insert and repoll create event 2 at T+3,600 and change the supplied count to 77/76. Observer-computed sample ages are 0 / 3,600 / 0. The control remains excluded from actual retrieval and standing-points, so the count changes through the sampled contribution.
+
+All 76 initial seed rows remain, paused with explicitly prepared created_at=T−60. The first producer delta is null and the second is 1. Both complete SenseEvents and six conversation messages remain stored. Each exact SelfModel block occurs once in actual model user-message content and is absent from its system-message content. Three snapshots produce six format calls (router plus observability log using the same object per request); SelfModel tick/state calls are zero. Actual ordinary INSIDE/FocalSet retrieval gives six empty results. Harmonizer ticks three times; BehaviouralSelfModel ticks three times and observes once. Three tool selections return None and no tool executes. Three fixed-response model calls have no extra candidate/request; no model adoption is inferred.
+
+The base.time and self_model.time module bindings receive separate named providers and are restored. AppState.now_fn separately follows assembly time on the disposable fixture state. Shared time.time remains unchanged. Diagnostic/model wall clocks and unrelated caches remain real, so the virtual hour does not age those caches. Real canonical Writer workers run and are drained; stage builders, scheduler and faculty background loops are absent. The inherited error-helper label does not establish record/sink execution in this empty-event run: original bindings remain, with no observed event or sink handler/file.
+
+The declared projection SHA-256 is 7b373869ca46a1d2dfc74212ac0b15cf11bd718471ebe4d3adc1c61ae58eb4ea. Each full comparison lists 381 raw difference entries and 315 leaves after literal root remapping. Review validates the exact thirteen-member source-IN query’s set-order permutation, trace/cache/log clocks and dependent hashes, close timings and inventories before normalization. All measured virtual clocks, payloads and cache metrics remain exact; no stable differences remain. Full normalized SHA-256 is 86bfc20ba8b605eee79a1cee333da65caa72faa85469777abd3634698340cc03. Corresponding complete model payloads agree in these runs, without implying general prompt invariance. All 1,101 runtime entries and 15 known external destinations remain unchanged; three output refusals pass. Canonical Reader review confirms closed stores without changing database bytes.
+
+This establishes age omission in the measured SelfModel-derived contribution with actual responsiveness. It does not establish a live stale-data incident, an all-consumer rule, an expiry threshold or a repair. The finding refines E-04 without declaring a new production defect. Parent f90e8f47 passed run 46427360965 / job 141877674943, actual merge 00581f734ca15cc58c2fb37c3941f1eb9d44b7e3 into a5648e35: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 256.54 seconds with zero deselections. Sandbox/baseline/map checks pass with existing warnings. Parent CI, standalone execution and later-head CI remain separate. NEX is incomplete; Phase 0, Gate 0 and frozen/production boundaries are unchanged.
+
+The next queued protocol is research/NEX_SELFMODEL_TWO_STATUS_NEXT_PROTOCOL_2026-11-30.md, with source, ownership and independent-scope receipts under research/receipts. It proposes three observations of one real DynamicState: stable before, one original Bonsai attendance deliberately scheduled between SelfModel's two status reads, and stable after. Source predicts structured active counts 0/0, 0/1 and 1/1; those are predictions, not executed results. Both thresholds are focus > 0.05. The current formatter omits meta-awareness, so this candidate cannot by itself show contradictory model text. Preserve six actual status returns by value and require one original attendance outside production catches. Refresh ownership before implementation.
+
+
+## §196 — Offline SelfModel formatter projection replay (30 November 2026)
+
+See `research/NEX_SELFMODEL_FORMATTER_PROJECTION_REPLAY_2026-11-30.md` and `research/experiments/selfmodel_formatter_projection_2026_11_30/`. The actual two-status protocol remains NOT EXECUTED in this study. This separate consumer characterization uses the exact #505 formatter excerpt and the three complete captured §195 snapshots (dynamic=None), plus nine labelled synthetic field perturbations of the recent snapshot. Two same-environment runs of 12 observations match the full saved receipts byte-for-byte (SHA-256 8be023088018a53cbe54780a007e44234dd90b972487b027e03f4e1d3957fd00). Three historical exact-text controls pass; independent execution/review of this new instrument is not claimed.
+
+Meta active 0 versus 1, pipeline_runs=17, consolidation_active=true, and attention aggregate_texture=e individually leave the baseline text unchanged. Attention count alone changes text; synthetic mixed meta/attention 0/1 and matched 1/1 with identical hottest ai_research focus 0.10 give exactly equal full formatted strings. Focus 0.20 changes the emitted token. Every complete input and exact text is saved, with leaf-change and no-input-mutation checks. The original formatter is not edited; all source/input/receipt transfer identities are verified. Three destination refusals pass. No new timestamps are fabricated, and no normalizing raw differences is needed.
+
+This is offline historical-snapshot replay plus synthetic consumer input, not actual Bonsai attendance, SelfModel status or snapshot, canonical storage, HTTP, model, GUI, host timing or concurrency evidence. Source-reviewed producer and consumer map stays unchanged. The four known runtime/venv locators were unavailable and Git DNS failed; actual application question remains open for the real runtime. No atomicity or formatting contract, defect number, remedy or authority change is inferred. Parent CI 46431984004 / job 141893848818 independently re-read, merge 5f5c79189652b2ec86eb228dc325f3854164468d into a5648e35ba71a949259a50a898845f66ec834431: 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 218.90 seconds. Parent CI and standalone replay are distinct from later-head CI. Next: execute the existing real two-status protocol if unclaimed; preserve E-04 and Gate 0 pending.
+
+## §197 — Actual two-status SelfModel composition (30 November 2026)
+
+[Full report](research/NEX_SELFMODEL_TWO_STATUS_ACTUAL_2026-11-30.md), frozen instrument and complete author/root/independent evidence under research/experiments. One actual initialized BonsaiTree and DynamicState supply three direct SelfModel snapshots. Stable-before meta/attention counts are 0/0. One original attend("ai_research",1.0), deliberately scheduled after the first actual status return and before the second, produces 0/1. Stable-after gives 1/1. Each captured status is internally consistent for its own focus > 0.05 count. The same node changes focus 0→0.1 and texture 0→0.03; the first return is preserved by value before mutation. The actual formatter omits meta-awareness, so middle and final complete strings match. This is a controlled between-call transition, not a measured host race or contradictory model text.
+
+Actual original-code profiling confirms six DynamicState.status calls, one attendance, three SelfModel snapshots and three formats. Seven Bonsai snapshots include one explicit final observer. Twelve real Writer lifecycles comprise six canonical initialization workers plus six shared state handles, all drained and closed. The 368 writes, two write_many and 370 submissions occur during initialization; measured transitions make no Writer call. Fifteen SelfModel Reader calls retain the actual four sensor reads plus inside-belief query per snapshot. All 76 seeded beliefs remain unchanged: eight eligible inside rows become five snapshot standing points and three formatted points. With no Interoception sample, the graph line defaults to 0/0; it does not describe the actual stored belief count.
+
+No clock is patched. Raw seed, attendance, snapshot and initialization times, uptime, full stores and source-IN ordering are retained. The declared semantic projection matches across the three executions (8355a4aab7313c5e251007c022a531342a7904d6aa5c412bfc3d0f277b99ed57); full raw comparison is separately documented in the report. Class-method resolution, Reader/profile/environment bindings and registry state restore. All 1,101 runtime entries and 15 named outside paths remain unchanged. Actual named error-function calls are zero within the stated main/new-worker-thread profiling scope; the inherited helper execution label alone is not evidence of a call. No stage builder, background faculty loop, pipeline, HTTP/model or native GUI is executed.
+
+The unchanged §196 portable formatter replay now passes independently: twelve observations, with exactly one full-receipt difference, Python 3.13.5 versus 3.12.14. Removing only that version field makes the complete receipts equal (a3eac297e22caf88dba09b90ad1611ecca03080b4b04cb5ffafec0685ec72c12). Original refusal controls were not independently rerun. Separate receipts preserve ordinary local Python/file I/O and correct the original scope label's SelfModel.status naming to the unexecuted SelfModel.snapshot; the historical artifacts remain unchanged.
+
+Parent eed83ec4 CI is root/independently verified from completed logs: run 46434779138 / job 141903720412, actual merge e0753f6e24decee87444ee38af2c6e938c1cbf64 into a5648e35ba71a949259a50a898845f66ec834431; 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 260.88 seconds, zero intentional deselections. Sandbox/baseline/map 30/0/12/2 pass with existing warnings. Parent CI does not collect standalone research modes or establish later-head status.
+
+The two-status question is complete at this boundary. Next is the separately assigned CounterfactualNode/ProblemMemory selection protocol, with actual healthy-empty retrieval and one original touch control; predictions remain distinct from future results. No atomicity/fairness policy, production remedy, frozen-authority change or Gate 0 advancement is selected. See Supplement 120 and the latest handoff.
+
+Full comparison follow-through: both actual-study comparisons contain 477 raw differing leaves and 464 after literal runtime-root remapping; independently validated replacements leave zero stable differences (complete normalized SHA-256 391053b61de88ae94536890cdbcbd9385c49faef27972cacee7b3b15d2eb904d). All actual uptime values remain exact zero in that full comparison. Canonical closed-store audits and three destination refusals pass. The complete report distinguishes historical audit programs from the portable driver.
+
+Next source protocol: research/NEX_COUNTERFACTUAL_SELECTION_NEXT_PROTOCOL_2026-11-30.md and four receipts under research/receipts are saved. The actual G-51 characterization is assigned and in progress, with A/A/B still a prediction. Real tag-generation success/stderr and persisted SelfNarrative hooks are required; caught failures cannot count as healthy empty retrieval. The historical specification's locked-design header and amended-draft footer are both retained, with approval status unresolved.
+
+
+### Parallel G-59 evidence addendum — state label and two cooldowns (30 November 2026)
+
+[Report](research/NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md) and [complete reproducible archive](research/experiments/problem_injection_state_cooldown_2026_11_30.tar.gz). Two same-environment runs, six cases each, exact extracted selector/observe and generator prompt/writeback blocks with synthetic row, clock and classifier adapters. In each open/stuck/closed control, candidate 1 is selected and receives identical “still open” text. Duplicate stripped text from another source produces no modeled observation write; global floor advances to T, no selection at T+2399 and candidate 1 returns at T+2400. Novel text adds one tagged observation and candidate 2 is selected at the boundary; state unchanged. This adds a distinct result-state/consumer question under G-59/E-04, not actual canonical storage, generator execution, host occurrence, independent reproduction, or a policy/repair. Complete raw receipts match; actual application fixture remains open. G-51 ownership and its reserved section remain separate. Parent f1352fafa CI 46442776471/job141931985116, merge ea1d7cc4f7c506ab1fda6866aee1b662b98f125a into a5648e35ba71a949259a50a898845f66ec834431: 3079 passed/7 skipped/5 xfailed/86 subtests, 257.52s; no deselection, sandbox/baseline/map pass with existing warnings. No Gate 0 change.
+
+
+## §198 — Actual Counterfactual selection after healthy empty retrieval (30 November 2026)
+
+[Full report](research/NEX_COUNTERFACTUAL_SELECTION_ACTUAL_2026-11-30.md), frozen driver and complete author/root/independent evidence under research/experiments. Two original ProblemMemory.open calls create A then B, with successful actual tags and two persisted problem_opened SelfNarrative hooks. Three original direct CounterfactualNode ticks select A/A/B. All six tick-owned Reader calls succeed: each selects its actual problem and performs a genuine empty TimeFetch belief query. Independent eligibility queries and complete closed beliefs stores corroborate emptiness. All 76 seeded beliefs remain unchanged.
+
+The first two ticks change neither problem. One explicitly scheduled original ProblemMemory.touch(A), after tick two, changes only A.last_touched_at; the third tick selects B and makes no write. Actual unpatched clocks strictly establish A.initial_touched < B.touched < A.after_touch_touched. The source uses ascending touched order with no secondary tie-breaker. Tick counts are 1/2/3, while problems_processed, accepted candidates and promotions remain zero. The Writer's touch return 2 is cursor.lastrowid, not two changed rows; ProblemMemory.touch returns None. Complete row comparisons establish the actual one-field mutation.
+
+The same real shared owners retain SelfNarrative, ProblemMemory, TimeFetch, CounterfactualNode, RefinementEngine and the boot-like tagging beliefs Writer. Gate is explicitly None and unexecuted. Actual profiling records 12 canonical Writer lifecycles; 373 writes, two write_many and 375 submissions comprise initialization plus two problem inserts, two narrative inserts and one touch. Of 381 Reader.read calls, 363 are full-store observers, 12 other observers and six tick-owned reads. No refinement, Gate, belief-wrapper write, candidate insertion, promotion, Fountain, HTTP/model, stage builder or faculty loop executes. Direct ticks do not wait through the reported 300-second interval.
+
+The driver has 38 named pins and 36 imported runtime Python files, overlapping in 30 for a union of 44; six extra gate/world imports are independently verified against exact #505. Do not call the import list a subset of the pin list. A failed first author cleanup inspected the wrapper's nonexistent _thread field; its original source/traceback/store evidence is preserved separately and excluded from accepted observations. Corrected instrumentation retains canonical handles and cleans each independently.
+
+Both complete comparisons preserve 567 raw differing leaves, 514 after literal runtime-root remapping. Validating every operative clock role/alias/ordering, real store/hash/inventory and cleanup difference leaves zero stable differences. Full normalized SHA-256 is b15350ffbf9e5214a6992ca265eed3bdec054cda871cdc9febdee95186c469ef; narrower semantic projection is 875f431bc0ce7c63e25c0e404850a5e61999a14adbe2a3a1d1e5b150826578e7. All six closed databases in all three runs match final tables under canonical Reader audit with unchanged bytes. All 1,101 runtime entries and 15 named external paths remain unchanged. Three destination refusals pass. Raw receipts and historical validator dependencies remain explicit.
+
+Earlier verified head f1352faf passed completed run 46442776471 / job 141931985116, actual merge ea1d7cc4f7c506ab1fda6866aee1b662b98f125a into a5648e35ba71a949259a50a898845f66ec834431: 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 257.52 seconds, zero intentional deselections. Sandbox/baseline/map pass with existing warnings. Parent CI is separate from these standalone executions and later-head CI.
+
+This refines existing G-51's healthy-empty branch and dependence on other timestamp writers; it establishes no fairness policy, live starvation rate, host touch caller or repair. Both historical specification status statements remain recorded with approval unresolved. The next assigned actual study follows one original problem opening into both actual chat consumers; prior literal-filter/positive-delivery evidence is credited and no outcome is assumed. The G-59 extracted addendum is retained; the concurrent G-80 pending-overwrite audit remains separately owned. See Supplement 121 and the handoff. Gate 0 and frozen/production boundaries are unchanged.
+
+
+Next assigned source protocol: research/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md and five receipts under research/receipts are saved. Source/duplication review is complete; the actual three-request joined-producer study is assigned and in progress, with complete narrative sentence counts 1/0/1 still a prediction. The parallel ProblemMemory block must remain observed in all three requests, with actual ordinary retrieval writes retained. Earlier #449/#450/#452/#493/#497 evidence is credited. No separate publication number is reserved by this protocol.
+
+
+### Parallel G-80 extracted reanimation pending-consumer characterization (30 November 2026)
+
+See [report](research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md) and [complete archive](research/experiments/reanimation_pending_source_consumer_2026_11_30.tar.gz). Five sequential cases, twice executed with byte-identical full receipts: healthy wake A → [1], []; exact post-pop lookup fault/restoration and later wake B → [], [], [2]; non-cadence → [], [1]; two wakes before consumption → [2], []; serialized wake/consume → [1], [2]. All synthetic original beliefs remain; A/B marks persist in the two-wake/failure cases. Full unchanged reanimate module and exact Fountain consumer excerpt execute real source SQL against synthetic in-memory SQLite schema/adapters and module-local virtual clock. Not actual canonical runtime, scheduler ordering, full generator, model or live host evidence. G-80 delivery contract and actual fixture remain open; no repair selected. Previous publication 6b4975ff CI 46447530182/job141948836544: merge ad9829c690427c030855247b8bd4ac0bd82c24a1, 3079 passed/7 skipped/5 xfailed/86 subtests, 256.56s, zero intentional deselections, baseline/map pass. Numbered Work sections and all previous evidence preserved.
+
+
+## §199 — Original problem producer and parallel actual chat consumers (30 November 2026)
+
+[Full report](research/NEX_PROBLEM_NARRATIVE_CHAT_ACTUAL_2026-11-30.md) and complete experiment evidence under research/experiments. One original ProblemMemory.open creates title your attention continuity and its actual problem_opened SelfNarrative row. Three original Flask/VoiceClient requests use that exact title, Tell me about your attention continuity, then the exact title again, with fresh non-admin sessions on the same owners and stores. Original PM matching selects ID 1 and supplies its actual problem block in all three user messages. Original narrative LIKE queries succeed with row counts 1/0/1; the complete stored narrative sentence appears 1/0/1 in user messages and 0/0/0 in system messages. Both measured source rows remain unchanged. A missing narrative contribution is not global problem loss.
+
+The actual shared producer and parallel consumers add integration evidence beyond prior #449/#450/#452/#493/#497 filter/positive-delivery work, which is credited rather than rerun here. No source row, query return or formatter output is fabricated. The chosen strings contain no wildcard and remain below 100 characters; this is not a cap/wildcard/prevalence study. All three routes are INSIDE and use the ordinary Philosophical path; one original speak/transport call per POST, with the fixed neutral transport reply and declared absent optional services/containment. No external provider use or model uptake is established.
+
+Keep surrounding effects: ordinary INSIDE retrieval returns 1/2/1 rows, FocalSet 10/10/10; 34 real erosion writes occur, 11/12/11 by case. Three sessions/six messages add 9 writes. Total Writer.write 413 comprises368 initialization plus2 producer,34 usage and9 session/message writes; write_many 2 / submit 415. Twelve real Writer lifecycles close. Reader.read 626 / read_one 64 include 605 full-store observer reads and 85 API reads during requests, not 690 independent consumers. Sixty named pins and 73 actual runtime imports overlap in 48 for 85 distinct files; 56 named original entry points targeted by profiling have a stated post-import/main-and-new-Python-thread scope. Original clocks, seed times, cache/working-memory effects and all complete stores remain.
+
+All three accepted runs share the named semantic projection ccc48bd67463905e02bf3a94aaff9b5b0501c73e05b9a8282720f7f6f1998911. Complete model-request arrays and all six retrieval arrays match across runs. Full raw receipts do not: author/independent 4,480→3,688, author/root 4,488→3,696 and independent/root 4,481→3,689 after only literal runtime-root remapping. Actual set-derived SQL parameter order, FocalSet/WorkingMemory order and decay, cache ages, original clocks, IDs, logs/hashes and cleanup values remain recorded and classified. No complete normalized-receipt equality is claimed. A separate explicitly scoped logical-store projection matches at 986f1db7e8514c6e80e7578e659c413cf8ffb906a8d2448ac8cba48e622a60d1. Canonical closed-store audit matches all six final stores per run and leaves all 18 data/sidecar files unchanged. Three destination refusals pass; 1,101 runtime entries / 15 named outside paths remain unchanged.
+
+The first author attempt failed on an extra trace oracle: prompt metadata is a SHA-256/UTF-8-length/type dictionary, not full text. The pre-run review missed it. Failed source/execution/trace/integrity and both revision diffs remain separate, with zero accepted-case contribution. Frozen corrected b06a6ad4 changes only that oracle; all three accepted runs use it. Full payload and role-specific checks remain intact.
+
+Parent ddf46769 passed completed run 46449347103 / job 141955440570 on actual merge 600fe5199e66f213b5c06dfb5e6a615e1f262ebe into a5648e35: 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 200.08 s, zero intentional deselections; sandbox/baseline/map pass with existing warnings. Earlier 6d47 CI was cancelled during image build with the baseline skipped and cause unstated; it has no passing count. Both receipts and earlier 6b CI are saved separately. Standalone research execution remains separate from repository CI.
+
+The unchanged G-59 extracted portable probe now has one independent root replay, complete 34,321-byte output identical to both originals, SHA db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8; source/full raw review passes without another probe execution. This remains synthetic-source evidence. The next source-reviewed candidate narrows actual G-59 work to a real close/resume transition and Fountain versus normal-matcher consumers, leaving cooldown/writeback open. No new defect ID, relevance policy, repair or Gate 0 advancement. See Supplement 122 and the latest handoff.
+
+
+Next assigned actual protocol: research/NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md is frozen at SHA-256 8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132, with source, prior-coverage, ownership and independent-review receipts plus their manifest under research/receipts/problem-close-fountain-next-protocol/. Root has read and accepted its bounded scope. Actual implementation is assigned to formatter_followthrough, independent source/reproduction review to two_status_fixture, and reproduction/publication to root, reserved INDEX §200 / Supplement 123. Three original full prompt builds surround one original close and one resume of the first actually selected winner P; the same original normal matcher runs alongside. P/P/P and matcher1/0/0 remain predictions. Actual WorldBridge empty queries/logs, real classifier, narrative hooks, dynamic argument producers, original clocks/random context, self-binding writes and ancillary SQL fallbacks must remain visible. This is not a full fire, cooldown/writeback, stuck-state or G-80 upgrade. No actual result is claimed by the source protocol.
+
+
+### Parallel G-83 groove replay and stillness consumer — extracted-source evidence (30 November 2026)
+
+[Report](research/NEX_GROOVE_STILLNESS_REPLAY_SOURCE_MODEL_2026-11-30.md) and [complete archive](research/experiments/groove_stillness_replay_source_model_2026_11_30.tar.xz). Five cases, 12 prefix ticks and one observer-only step each, twice executed with identical complete receipts (SHA-256 8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1). One unchanged unacknowledged alert is selected repeatedly, producing event counts1/2/3 and engaging the original extracted crystallizer guard at count3. A fourth repeat adds an event without another active row; at exact virtual expiry the guard permits passage before the next tick, then the same source re-engages with count5. Acknowledgement-after-first, three distinct IDs, strict age boundary and empty controls pass. Original event INSERT omits groove_id; narrative hook arguments are tapped, not stored. Source-generated excerpt Git blobs match local excerpts exactly. Separate synthetic SQLite stores/virtual clock, truncated groove tick prefix, original detector/write/threshold and guard; no canonical runtime, full tick/crystallizer, native browser, model, actual diagnostic/narrative stores or host evidence. Actual full application and independent review remain open; no acknowledgement/stillness policy or repair selected. Earlier ddf46769 CI 46449347103/job141955440570 re-read: tested merge600fe5199e66f213b5c06dfb5e6a615e1f262ebe into a5648e35, 3079 passed/7 skipped/5 xfailed/86 subtests, 200.08s. §199 parent CI 46456683166 in progress at observation. §199/§200 Work evidence and ownership preserved; no Gate 0 change.
+
+
+## Parallel G-76 — threshold counter versus transition trigger (30 November 2026)
+
+[Research report](research/NEX_EROSION_TRIGGER_COUNTER_SOURCE_MODEL_2026-11-30.md) and [complete reproducible source-model archive](research/experiments/erosion_trigger_counter_source_model_2026_11_30.tar.xz). Qualifies the earlier G-76 wording without rewriting historical findings: ordinary use increments only use_count, but calls the same erosion checker and **can trigger a stage transition when the pre-existing reinforce_count is already at threshold**. Two local runs of seven cases / nineteen operations each executed the exact pinned erosion and undo_log module bytes with synthetic SQLite schema and Writer/Reader/diagnostic adapters. Eleven uses at reinforcement 9 leave external unchanged; reinforcement from 9 to 10 normally advances and resets; a pre-existing reinforcement 10 advances on use; a single targeted checker read failure after the reinforcement increment preserves count 10 and external state, then the next use advances, resets and writes one undo row. Periodic pass is an alternate trigger; locked and protected controls increment use but do not advance. All 28 raw differing leaves are retained, limited to actual clock fields and their SQL/row aliases; no stable difference under the included validator. No canonical runtime/host/independent reproduction, no actual promotion/retrieval invocation, no changed policy. G-76 stays OPEN; distinguish trigger from threshold contribution. Canonical temporary-store test of interrupted check and subsequent use remains unexecuted. No numbered section reserved; Work §199/§200 remains separate.
+
+G-83 publication `1e3dd15d24b911c971fc7c1ce3852d20208de1c4` CI run 46457924515 / job 141985889389 completed success; actual checkout `7b8926e85aed7964009a8a5d50d21beb9b340e60` into documentation base `a5648e35ba71a949259a50a898845f66ec834431`: 3079 passed, 7 skipped, 5 xfailed, 86 subtests in 178.20s, zero intentional deselections, baseline and map (30/0/12/2) pass. This is prior-head CI, separate from G-76 source-model executions.
+
+
+## Parallel G-74 — Warrant eligibility versus persisted membership (30 November 2026)
+
+[Report](research/NEX_WARRANT_SELECTION_PERSISTENCE_SQL_2026-11-30.md) and [complete SQL fixture archive](research/experiments/warrant_selection_persistence_sql_2026_11_30.tar.xz). Two local three-observation runs, full 37,619-byte receipts identical (SHA-256 586252f0e58ec4c8d6980be590f8585bb97e0531d16a682e1dceae5653703b93). Exact pinned source SQL on in-memory schema/explicit synthetic rows and scores: T3 retired marker alone leaves row in score, survival and ordinary candidate pools. Pausing one scored row and moving another to T8 excludes both from the next selection, but the exact score UPSERT leaves their prior complete rows at fixture computed_at=1000; active rows refresh at 2000, restored rows at 3000. Separate validator recomputes current membership. This is a statement-level persistence result, not observed stale score consumption, full scoring, canonical storage, native browser, host or independent reproduction. No lower-tier retired normal producer established; ordinary candidate SQL is not ranked retrieval. One existing-output refusal passes. G-74/G-75 remain OPEN; no policy or repair selected. Work §200 and prior addenda preserved. Parent ae34b1c6 CI 46460032979/job141993408826 completed on actual merge687a6d7ce9e055f5d800dd5940e67e92d885d680 into a5648e35ba71a949259a50a898845f66ec834431: 3079 passed, 7 skipped, 5 xfailed, 86 subtests, 225.23s, zero intentional deselections. Separate from this SQL fixture and new publication CI.
+
+
+## Parallel G-81 — notification sampling and clock watermarks (30 November 2026)
+
+[Report](research/NEX_DIVERSITY_CLOCK_SAMPLING_SOURCE_MODEL_2026-11-30.md) and [complete extracted-source archive](research/experiments/diversity_clock_sampling_source_model_2026_11_30.tar.xz). Two local runs of five cases/15 observations, complete 3,740-byte receipts identical (SHA-256 7ca299a69e65720757f82c97a71a37837d9f44f542a379b5ef1ce0ce61926257). Exact original notify_fire/current_fire_count and ClockRunner constructor/tick execute with synthetic producer totals, callback hooks and stop flag. 20 modeled outputs/17 notifications do not trigger fast; three later notifications trigger at20. A first sample41 calls fast once at41, next60 does not,61 does; first sample2000 calls each band once. A stop set by the fast hook at200 leaves all watermarks0 and skips medium; explicit fixture stop clearing then same-count tick calls fast and medium, updating200/200/0. Source additionally establishes normal core increment can precede a shutdown return before notification, beyond the three alternate output paths. Actual callback work, full Fountain, real storage, background timing, host, independent reproduction and G-80 delivery remain unmeasured. No catch-up/stop/definition-of-fire policy selected; G-81 remains OPEN. Parent G-74 CI 46472346162 in progress at observation; earlier completed G-76 counts retained. Active Work §200 and other workers' markers preserved.
+
+
+## Parallel G-54/G-75 — recorder output versus scorer input (30 November 2026)
+
+[Report](research/NEX_WARRANT_RECORDER_SCORER_INPUT_BOUNDARY_2026-11-30.md) and [complete extracted-source archive](research/experiments/warrant_recorder_scorer_input_boundary_2026_11_30.tar.xz). Six cases twice, 60 original SQL calls per run, full raw receipts byte-identical SHA-256 35b7f02fb4778b8755e5058b0e22d32192f7c9d3c46d692d5c74c7d3edb1274a. Exact scorer lines 60–210 execute through synthetic in-memory SQLite Reader and explicit fixture time. Synthetic recorder two-day summary, failed survival row and prior score 0.99 leave computed T6 result unchanged; two raw retrieval days raise warrant 0.221242→0.345915; fixture raw removal restores baseline with recorder rows retained; raw paradox mark zeros T6 survival and score, restoration returns baseline. Locked T1 control unchanged. No original scorer query reads belief_use_day, belief_use_days, belief_survival or belief_warrant. Warrant validator uses fresh compute_all output by source inspection only. Original Recorder, canonical owners, actual retention, full validator, independent reproduction and host unexecuted. No repository-wide persisted-score reader proven absent. No contract or remediation selected. Parent 5dc3c091 CI 46473130258/job142040223824: tested merge21e880db0620855b193d6847d81409964c694b5e into a5648e35, 3079/7/5/86 in 253.59s; sandbox/baseline/map steps pass. Separate from standalone fixture. G-54/G-74/G-75 remain open; Work §200 reserved.
+
+
+## Parallel G-55 — RememberLoop lineage consumer boundary (30 November 2026)
+
+[Report](research/NEX_REMEMBER_LINEAGE_CONSUMER_SOURCE_MODEL_2026-11-30.md) and [complete extracted-source archive](research/experiments/remember_lineage_consumer_source_model_2026_11_30.tar.xz). Two local four-observation runs, identical full receipts SHA-256 35705d0310f6b374f664589f2098b2531fe1f5f3c9628d1847043fda78a63e92. Exact RememberLoop selector/composition/tick, ancestry and Warrant excerpts through synthetic Reader/Writer/Voice/partial SQLite schemas and explicit fixture time. One original tick returns parents1/2, actual adapter lastrowid3, no lineage rows; ancestry [] and both parent scores unchanged. Fixture-only two reference lineage rows make ancestry1/2, child indep_n1/warrant0.066667 and old parent sustain days1→2/warrant0.238383→0.363055; removing fixture rows restores complete post-producer stores and scores. 43 consumer SQL reads, three producer reads/one write, original composition prompt captured. Caller-supplied tags trigger writer-wrapper pass-through by source inspection only. No actual canonical runtime, original wrapper, real model/HTTP, normal activation, independent execution or chosen relationship/repair. G-55 remains OPEN. Parent acd8c7d4 CI 46481175220/job142068585371: checked-out merge de328950e9c4e76401f2d8c22255e148ac38fc31 into a5648e35, 3079/7/5/86 in 251.74s, all job steps pass/map30/0/12/2. Work §200 reserved.
+
+
+## §200 — One closed problem at two actual consumer boundaries (30 November 2026)
+
+[Full report](research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md), [frozen driver](research/experiments/exp_problem_close_fountain_actual_2026_11_30.py), and [complete run/review evidence](research/experiments/problem_close_fountain_actual_2026_11_30/). Three original problem openings precede three original Fountain prompt builds, with one original close and one resume of the first actually selected winner P between them. On exact #505, all three prescribed executions select ID 1 throughout: persisted state open/closed/closed; complete original “still open” block 1/1/1; same normal matcher's target results 1/0/0. Resume returns closed and changes no store. Selection has no source ORDER BY, so observed winner/order is not a universal guarantee.
+
+Original tags, four persisted narrative hooks, canonical Reader/Writer owners, real classifier and shared WorldBridge remain. Every WorldBridge call makes two successful empty reads, returns [], and persists the original no_active_streams log with injected=0. Each original DynamicState status plus canonical count/tier reads supplies real prompt arguments. Six binding units, six activation calls and the first residue reap retain their real effects. Twelve caught ancillary schema errors and three separate DEBUG channel records remain explicit. Constructor activity adds four empty tables/seven indexes; existing row contents are unchanged, while complete schema/store mappings differ.
+
+Per run: 69 named profiling targets, 148 pass-through component records, 1,529 canonical API records and 5,046 original statement outcomes. The 1,099 Reader API calls include 1,036 full-store/schema observers. Full prompts vary with original random context: the author ends with five activation rows, other runs six. Independent audit reconstructs all nine complete prompts exactly and checks source clocks, retrieval manifests, complete stores and transition writes. Author/independent full comparisons retain 20,588 structural differences (4,459 after literal path remapping); author/root retains 20,548 (4,419). No full-receipt equality or time/random normalization is claimed.
+
+All six closed stores and 121 logical tables in each run (18 stores across the three runs) match canonical readback; observed database/sidecar bytes remain unchanged. Three run archives preserve 88 original files / 54,048,221 content bytes, with every member independently checked. Execution named/imported unions are 96/96/98: root's two extra exact-source modules come from the original probabilistic lazy import. That late module's connect alias falls outside the driver's tracked restoration proof; a residual observer alias is source-supported inference, not a saved identity observation. The isolated process exits, and all 1,101 runtime entries plus 24 named external paths remain unchanged. No full fire, model, writeback, elapsed cooldown, stuck-state lifecycle, repair or Gate 0 conclusion is added.
+
+### Independent follow-through on parallel source models
+
+Original reports/archives stay byte-identical. Additive review packets are stored beside them:
+
+- [G-80 review](research/experiments/reanimation_pending_source_consumer_2026_11_30/): one unchanged five-case replay has identical complete case records; the only full raw difference is SQLite version. Additive locator correction: DormancyScanner.pick_dormant, not top_dormant; neither scanner path ran. The extracted pending block does not establish complete ordinary-retrieval membership.
+- [G-83 review](research/experiments/groove_stillness_replay_source_model_2026_11_30/): one unchanged five-case replay preserves all complete case records; only reported Python/compiler and SQLite versions differ. All 73 adapter records, required successful reads, ten narrative taps and eighteen INFO diagnostics are checked. Actual full producer/tick/crystallizer remains open.
+- [G-76 review](research/experiments/erosion_trigger_counter_source_model_2026_11_30/): one unchanged seven-case, nineteen-operation replay. All three complete pairwise comparisons have exactly 28 real clock/alias differences and zero other values changed. A separate audit binds every timestamp to exact undo SQL and row identity; the original comparator's broader path predicate is qualified, not rewritten. These remain synthetic-source results with unresolved policy and canonical follow-through.
+
+### Completed predecessor CI and continuation
+
+Root and independent reviewers read each completed workflow and full job log. Each tested the listed synthetic merge into a5648e35ba71a949259a50a898845f66ec834431, passed 3,079 tests with 7 skipped / 5 xfailed / 86 subtests and zero intentional deselections, and passed sandbox/baseline/mind-map checks with existing warnings:
+
+| Publication head | Run / job | Actual tested merge | Test seconds |
+|---|---|---|---:|
+| 2dd30209 | 46456683166 / 141981513029 | 1ce22943feee9d55878d5fc66e030a5e686f1fbf | 200.51 |
+| 1e3dd15d | 46457924515 / 141985889389 | 7b8926e85aed7964009a8a5d50d21beb9b340e60 | 178.20 |
+| ae34b1c6 | 46460032979 / 141993408826 | 687a6d7ce9e055f5d800dd5940e67e92d885d680 | 225.23 |
+
+[CI and publication receipts](research/receipts/) keep those revisions distinct from later-head CI and from standalone experiments. This is a G-59/E-04 consumer refinement, with no new defect ID or selected repair. The next distinct question follows the original G-80 pending consumer through the complete default retrieval method, including ordinary retrieval of the same stored beliefs. Its [source-reviewed protocol](research/NEX_REANIMATION_FULL_RETRIEVAL_NEXT_PROTOCOL_2026-11-30.md) is assigned for implementation; no actual result is claimed. See Supplement 123 and the handoff.
+
+
+## §201 — Actual reanimation handoff and complete ordinary retrieval (30 November 2026)
+
+The actual complete Fountain consumer qualifies the earlier extracted G-80 pending-slot observation. Two original `wake_one()` calls replace pending A with B, with exactly one real persisted mark per call. The first original complete `_retrieve_context_beliefs()` returns A once/B twice plus two real seeded rows (length 5); the next returns A once/B once plus two seeds (length 4). Dedicated ID lookups are 1/0, pending is cleared by the original pops, both marks persist and all 78 complete belief rows remain unchanged. Ordinary native row identities and their separate column projections are retained, so duplicated B is visible rather than collapsed into an ID set.
+
+Author, root and independent executions pass unchanged frozen `162028f3` on runtime `997d8dac`; narrow projection `89d237ad…` agrees. This is a synthetic two-belief eligible cohort, default ordinary/seed budgets 7/2 and explicit fixture counters 20/40, with real canonical schemas/owners, constructors, clocks, random seeds and Writer workers. Governor/residue/HOT reads are healthy empty. First retrieval performs one real empty-residue DELETE and advances its real throttle; no later store delta follows. No prompt/model/fire/scanner/ClockRunner/notification executes. G-80 remains open for durability and delivery policy. See [actual report](research/NEX_REANIMATION_FULL_RETRIEVAL_ACTUAL_2026-11-30.md); full receipts, source/history, synthetic run data and manifests accompany it.
+
+The 39 named pins and 49 imported runtime files have a 62-file union. All 1,101 runtime entries and 24 named outside paths remain unchanged. Three output refusals pass before dependency loading. Exact binding restoration, explicit pending/reaper/counter restoration and a final 49-module/1,235-global wrapper census are recorded. Claims remain bounded to those measured scopes, not universal host/process invariance.
+
+Final independent review passes with stated limits. The complete author/independent, author/root and independent/root comparisons retain 27,120 / 27,110 / 27,120 differing leaves (12,872 / 12,862 / 12,872 after literal runtime/workdir remapping). Every remaining difference is classified and retained; no complete normalized-receipt equality is claimed. Separate original canonical Reader audits verify all 18 retained databases, with 119 logical tables per run and all 54 database/sidecar files byte-unchanged during readback. The first five immutable archives contain 97 members / 66,811,299 uncompressed content bytes, independently matched to originals. The final review packet preserves its two offline parser corrections; none reruns or changes the measured source.
+
+Completed predecessor publication fccaa305 passed CI run 46485260755 / job 142082977360 on actual merge 95e45158f97906685f58f26c61813a8917c5513f into a5648e35: 3,079 passed, 7 skipped, 5 xfailed, 86 subtests in 227.31s, zero intentional deselections, and sandbox/baseline/map checks pass. That CI remains separate from these standalone experiments and the later publication head. Complete recovery/publication/CI receipts are in research/receipts/section200_recovery_publication_2026_11_30/.
+
+
+## Parallel G-73 — dormancy scan coverage and freshness (30 November 2026)
+
+[Report](research/NEX_DORMANCY_SCAN_FRESHNESS_SOURCE_MODEL_2026-11-30.md) and [complete source-model archive](research/experiments/dormancy_scan_freshness_source_model_2026_11_30.tar.xz). Two local runs of three cases/17 observations, 34 total, identical complete 813085-byte receipts (SHA-256 4293e1e5c5135e04d873f5c382096c5283a2beeef409ccdba635b994109465bb). Original pinned scanner and wake modules, synthetic SQLite adapters, two exact schema excerpts and module-local virtual time. Three scans select IDs1–50 with 52 source rows; explicit source-category change permits id51 and leaves old id1 dormant record. Fresh fixture reference yields zero scanner updates, old dormant record unchanged, picker/wake still select id1. Later silent scan refreshes its score metadata but retains reanimated_at and excludes it from picker. Behavioural-only baseline n0 gives zero updates versus n2 and ten updates after two synthetic source changes at same time. Full source/query/write/table receipts, one output refusal and binding restoration retained. No canonical execution, real reference producer, actual cadence, full Fountain, host, independent reproduction or selected policy; G-73 remains OPEN. Parent §201 CI 46489666259/job142098518991 completed on actual merge cd9423d0fe7035f557d8ef4eae71b393df70b051 into a5648e35ba71a949259a50a898845f66ec834431: 3079/7/5/86 in 263.57s, map 30/0/12/2. Work §202 remains reserved and active. No numbered section or authority change.
+
+
+### G-73 follow-through — reference producer versus use counter (30 November 2026)
+
+[Source audit](research/NEX_DORMANCY_REFERENCE_WRITER_SOURCE_AUDIT_2026-11-30.md), three exact pinned JSON source receipts under research/receipts/dormancy_reference_writer_2026_11_30/. Completed literal census of 18 distinct named paths at #505, not a repository-wide absence proof. Original BeliefPromoter.corroborate writes last_referenced_at in both promotion and nonpromotion branches; False can coexist with a committed count/reference update. PipelineHooks and world_consolidation call corroborate. Ordinary BeliefRetriever and full Fountain context invoke erosion.record_use, which increments use_count and calls its checker, with no direct reference timestamp write in these inspected paths. Survive_challenge's statement does not stamp reference. Dormancy and decay read reference independently of use_count. This qualifies the older promotion.py comment claiming only retrieval stamps reference and identifies the real producer for the prior fixture's synthetic fresh-reference update. Canonical execution remains open, including actual use/corroborate-to-scan/picker controls. Initial broader source census exceeded connector per-script call limit; no global absence claim. No policy, defect number or remedy selected. Preserve Work §202 and G-55 ownership. Prior G-73 publication CI 46491915408 was in progress at this observation; no count assigned.
+
+
+## Parallel G-55 — actual canonical lineage consumers (30 November 2026)
+
+[Actual report](research/NEX_REMEMBER_LINEAGE_ACTUAL_2026-11-30.md), [unchanged runner](research/experiments/exp_remember_lineage_actual_2026_11_30.py) and [complete evidence](research/experiments/remember_lineage_actual_2026_11_30/). Three successful executions of frozen `66a12ef4` on exact #505 retain real canonical initialization/owners, original tagging wrapper, full RememberLoop composition/tick, ancestry and Warrant readers. Actual parents 77/78 produce child 79 without lineage. Two separately labelled original reference controls change ancestry and child independent-branch count 0→1→0; parent use days 0→1→0 retain sustain 0 under the burst rule. Exact control removal restores complete logical stores; original-clock total scores legitimately drift. The explicit local Voice response is a fixture substitution, not model/HTTP evidence. All 76 seeds remain; no normal-loop or host execution.
+
+Four scorer calls/three ancestry calls execute 43 SELECTs. 36 named pins / 43 imports have a 59-file union; 12 real Writer lifecycles / 15 bindings / 1,101 runtime entries / 15 outside paths pass their bounded checks. All 116 logical tables per run match canonical readback. Initial read-only audit creates 12 real WAL/SHM sidecars while six main database hashes stay unchanged; directory-equality=false is preserved. Later root readback of 18 stores leaves all 54 then-existing files unchanged. Three output refusals pass. Two baseline-only attempts preserve a faulty research sum oracle and its exact correction; no RememberLoop tick ran in those failed attempts and no runtime defect is inferred.
+
+Each full pair retains 8,296 raw differences, 2,617 after literal root mapping, all individually source-validated; no stable differences remain, complete normalized digest `484c544efdb863fefd1d0d5af1fb92b7bf6c8d354af98b0d89a01e8a2c0c2ea0`. Full raw receipts are unequal. Independent historical model replay differs only in actual Python/SQLite versions and remains separate. Additive source correction: run.py→build_dynamic registers/starts RememberLoop indirectly; no direct run.py call is not absence of source boot wiring. Host activation remains UNKNOWN. G-55 relationship intent/repair remains open.
+
+The next distinct [G-73 canonical reference protocol](research/NEX_DORMANCY_REFERENCE_CANONICAL_NEXT_PROTOCOL_2026-11-30.md), SHA `4748f34628da9192fca7cc705c075fbef3f7c539dde656c12761b1651646ad56`, is source-reviewed and assigned under its own ownership. It uses a direct raw canonical Writer and reuses known G-77 factory/proxy limits; no wrapped-boot claim or repeated wrapper test. The frozen protocol remains a historical unexecuted checkpoint; three subsequent actual runs have passed and their separate full review/publication is active. Preserve active Work §202 / Supplement 125 and all concurrent addenda. Gate 0 pending; no production/policy/authority change.
+
+Prior b0f14149 CI run 46489666259 / job 142098518991 passed on actual merge `cd9423d0fe7035f557d8ef4eae71b393df70b051` into `a5648e35ba71a949259a50a898845f66ec834431`: 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 263.57s, zero intentional deselections, sandbox/baseline/map 30/0/12/2 pass. Root/peer complete logs agree. This is prior-head full-suite CI, separate from standalone runs and later publication CI.
+
+
+## Parallel G-73 — actual canonical use/reference/scanner consumers (30 November 2026)
+
+[Actual report](research/NEX_DORMANCY_REFERENCE_ACTUAL_2026-11-30.md), [frozen runner](research/experiments/exp_dormancy_reference_actual_2026_11_30.py), and [complete raw/store/review archive](research/experiments/dormancy_reference_actual_2026_11_30/). Three exact #505 executions of `5f261fe8` retain one canonical cohort and original clocks. Scans return 1/1/0, pickers A/A/A. Original use commits only use_count 0→1; real healthy checker does not advance stage. Below-threshold original corroboration returns False while committing count 0→1 and a fresh reference timestamp. The real locked-T1 control also returns False but makes no row update. Actual successful BEGIN/SELECT/UPDATE-or-no-UPDATE/COMMIT and callback/transaction/public returns distinguish these cases.
+
+The final scanner skips the fresh target without deleting its earlier dormant row; the actual picker still returns it. All 76 seeds and nine support rows remain unchanged. This deliberately uses supported direct raw canonical owners, preserving existing G-77 wrapper/factory limitations; it is not normal wrapped-boot reachability. No wake, retrieval, scheduler, model, host, freshness policy, defect number or repair is selected. The earlier extracted model, source audit and historical NOT EXECUTED protocol remain intact as separate checkpoints.
+
+Each run records 1,366 canonical API calls, 2,531 SQL trace statements, 998 connections, 38 pins/35 imports/51-file union, 12 closed real Writer lifecycles and 16 restored bindings. All 1,101 runtime entries and 15 named outside paths are unchanged. Three output refusals pass. Initial read-only audit creates 12 real sidecars while main database bytes stay unchanged; later independent audits on copies verify all 18 stores/115 tables per run without altering originals or copy sidecars.
+
+Each complete pair retains 7,938 raw differences / 2,987 after literal root mapping. All remaining clock/alias, exact SQL-clock and observed file-hash differences are validated, with zero unexplained; full raw receipts remain unequal. The narrower semantic projection is `a5c93f0164beac9145d383c601f874d5a7b1a759a00da26bf0ba7f066486ad29`, not a full normalized digest. A preserved offline checker omission for the actual SQLite initialization clock was corrected without rerunning the application or canonical audits. All 217 archive members are fully read back by peer and root against exact payload bytes.
+
+The next separate [Warrant Recorder/scorer protocol](research/NEX_WARRANT_RECORDER_CANONICAL_NEXT_PROTOCOL_2026-11-30.md), SHA `b52bc8deecd4a205b493ce7c8ef39b7cdc39b0d33889ec65cee86e4854efbf7e`, has root/independent source approval: two original use cycles and three score calculations around exact temporary raw-input removal/restoration, with actual Recorder summaries retained. The instrument is in preparation; execution requires separate frozen-source review. Existing extracted/SQL studies and closed cursor work are not repeated. Preserve Work §202 / Supplement125 and other owners; no authority change.
+
+Predecessor G55 head `6165b8a362db868db69c697ac9e925ffbbbeba47` passed run 46497956761 / job 142127833585 on actual merge `aa74dcba3c201fa18d3bab25f84543de8da28b1d` into `a5648e35ba71a949259a50a898845f66ec834431`: 3,079 passed / 7 skipped / 5 xfailed / 86 subtests, 166.49 seconds, zero intentional deselections, sandbox/baseline/map 30/0/12/2 pass. Root and peer completed decoded logs match; [complete CI/publication receipts](research/receipts/g55_completed_publication_2026_11_30/) remain separate from standalone research and later-head CI.
+
+
+## Parallel G-95 — F-write refusal and Membrane flush boundary (30 November 2026)
+
+[Report](research/NEX_MEMBRANE_FLUSH_F_WRITE_BOUNDARY_2026-11-30.md) and [complete reproducible archive](research/experiments/membrane_flush_f_write_boundary_2026_11_30.tar.gz). Two local three-case extracted-source runs; complete 24,697-byte receipts match SHA-256 b422dbc5ae8323bc97c39a02fce8d025d7c32eff04e9ffeee21c3d23958e2d7b. With original F/pipeline orchestration/Membrane/accumulator worker and explicitly synthetic A–E, Tree, Writer, hook, diagnostics, stop and clock adapters, one refused second F write gives returns 2/0/2, successful adapter F logs 2/1/2, hooks 2/0/2, identical seven-entry before/flush batches, all cleared. Empty provenance stays empty in accumulator while F/hook use stream fallback. Error plus same flush INFO is not a successful F/hook certificate. Adjacent original sense-poll cursor ignores the return by source inspection only; no actual canonical commits, belief effect, host, independent reproduction or scheduler run. G-95 remains OPEN / contract unknown; no new policy or fix. Next distinct canonical study protocol is recorded, not yet assigned or executed. Work §202, G-83, Warrant and Web scopes remain separate.
+
+
+### G-95 additive source identity and historical-scope review (30 November 2026)
+
+[Review](research/receipts/membrane_flush_f_write_boundary_2026_11_30/source-identity-and-prior-coverage.md) and [exact extracted source packet](research/receipts/membrane_flush_f_write_boundary_2026_11_30/source-extracts.txt). Local archived literal concatenation and independently fetched pinned source concatenation match Git blob aadab34bddc707f81b838dbb6ec0aba4feed5226 (5,966 UTF-8 bytes; local SHA-256 475eabceba0853d1c146a5c4cf3749113a88155841f9deec50c8ba4b5630d256). This strengthens the earlier FNV check, not an independent runtime replay. Prior INDEX §§107–108 / PR #486 already exercise the real A–F/tree/Membrane with test owners and caught-F cursor skip/replay; do not repeat them. Narrow next canonical follow-through to the distinct joined second-F refusal/complete original flush/actual Stage-3 and store evidence, with cursor only as a same-turn observer if needed. Source-only fixture results and original report remain unchanged. G-95 contract UNKNOWN; no policy or repair. Actual canonical checkout unavailable in this continuation environment. Parent G-73 CI cancelled, original G-95 CI 46502969374 in progress at review. Work §202 and all other active scopes remain preserved.
+
+
+## Parallel G-54/G-75 — actual Warrant Recorder and Scorer input boundary (30 November 2026)
+
+[Report](research/NEX_WARRANT_RECORDER_CANONICAL_ACTUAL_2026-11-30.md), [frozen driver](research/experiments/warrant_recorder_canonical_actual_2026_11_30/frozen-instrument.source.json), [complete evidence](research/experiments/warrant_recorder_canonical_actual_2026_11_30/). Three original canonical executions on exact #505 show Recorder returns 2 then 0 with no second-cycle write. Its real two-day summary and cursor 2 remain while Scorer sustain-days change 2 → 0 → 2 under explicitly labelled temporary raw-row removal/restoration. The higher-ID identity row remains excluded. Actual shared owners and the original tagging wrapper execute; no retention service, score persistence, background loop, model or host behavior is claimed. Original clock-dependent total scores drift and remain recorded.
+
+Each complete pair has 9,810 raw differences and 3,567 after literal root mapping, all individually source-validated with zero unexplained stable differences. The qualified full normalized digest is `0c7e6c09e55ab7b92a4ac86979b531548c0eb0a21683aea0ebcbbdd9b2664052`; raw receipts remain unequal. All 18 canonical databases / 121 tables per run match later copy-readback. The first post-close audit creates 12 real sidecars per run while six main database hashes remain unchanged; complete directory equality is false. Twelve real Writer closures, 15 restored bindings, 1,101 runtime entries, 15 outside paths and three output refusals pass. Six archives preserve 253 members / 104,293,306 original bytes with full member readback. New-workspace offline revalidation reproduces all seven review outputs exactly; it is not an additional application execution.
+
+Development lesson: a successfully retained diagnostic summary is evidence of that producer's storage, while the next scorer may use different original inputs. Inspect and measure the actual consumer before proposing retention or recovery changes. Preserve full observed clocks, query arguments and side effects; a narrow normalized comparison must explain every excluded difference. G-54/G-74/G-75 policy and activation questions remain open.
+
+The historical [G83 canonical protocol](research/NEX_GROOVE_STILLNESS_CANONICAL_NEXT_PROTOCOL_2026-11-30.md) remains preserved; its first duplicate-corpus preparation failed the original NULL-problem content-uniqueness constraint before the central methods, and an additive distinct-sentence v2 revision is now in separate execution/review. Its observed missing embedding dependency leaves healthy model-backed execution open. Current parent `60725f7f` CI failed one research assertion's incomplete SQL prefix (1 failed / 3,078 passed / 7 skipped / 5 xfailed / 86 subtests); its bounded correction is recorded separately. No production, schema gate, frozen specification, policy or Gate 0 change. Work §202 / Supplement 125 and concurrent G95/Web evidence remain preserved.
+
+
+### Research-instrument compatibility repair — G-73
+
+[Repair report](research/NEX_DORMANCY_RESEARCH_SQL_GUARD_REPAIR_2026-11-30.md). Current portable driver now uses the complete trace prefix `SELECT content, tier, corroboration_count, locked FROM beliefs`; production query and schema gate are unchanged. The original `5f261fe8` driver and three original executions remain archived. Revised `005d6c3f` passes all 10 unchanged schema-index checks; both predicates select identical complete matches in all three original receipts. One additional revised-driver execution preserves scans 1/1/0 and picks 77/77/77, full canonical readback and output-refusal controls. This fourth G-73 execution is separate from the three unchanged Warrant runs. Complete failed parent CI and the additional execution are saved; the newly published head requires its own CI result.
+
+The separate G83 study remains active. Its first attempted corpus used duplicate content with default NULL problem_id; canonical partial uniqueness rejected the second fixture insert before component construction, detector, tick or guard execution. This is a research-fixture feasibility failure, not a measured detector result. The original attempt is preserved in its own work record; a source-approved distinct-sentence ngram corpus is now in separate execution/review. No constraint, runtime source or original protocol has been altered.
+
+## Parallel G-60 — stale-decay/cache/hook boundary (30 November 2026; extracted source)
+
+[Report](research/NEX_PROBLEM_GOAL_DECAY_CACHE_SOURCE_MODEL_2026-11-30.md) and [complete archive](research/experiments/problem_goal_decay_cache_source_model_2026_11_30.tar.xz). Original PM/GM excerpts at #505, synthetic SQLite/Reader/Writer/time/hooks. Four cases × seven observations twice; full 203,084-byte receipts match SHA-256 4ff81b754f5ffa06598b3f1dd037812cb2bd98b7d5a0ce35080ae95e83ce4aaa. All live counts 4/4/4/3/3/3/3; strict cutoff and refreshed rows survive. Decay/manual logical tables equal within each faculty; PM cached counts decay 4/4/4/0/3/3/3 versus close 4/4/4/4/4/4/3 (refresh at +121, not +120). GM both 4/0/4/0/3/3/3; get_active has fallback live read. Captured close narrative/INFO versus decay silence differ; not actual durable hooks. Source extracts independently reread and Git blob identities match. G60 OPEN: canonical original storage/hook/cache characterization and separate scheduling/authority/host unknown. No independent runtime reproduction, production or policy change. Work §202 remains reserved; all concurrent scopes preserved.
+
+
+## Parallel G-60 — goal transition and retained drift observation (30 November 2026; extracted source)
+
+[Report](research/NEX_GOAL_DRIFT_EVENT_RETENTION_SOURCE_MODEL_2026-11-30.md) and [complete archive](research/experiments/goal_drift_event_retention_source_model_2026_11_30.tar.xz). Three cohorts × seven observations twice, complete 87,426-byte receipts identical SHA-256 092ba4c70788590d0a1a8567999966f8c881a18d599cf20fae62b2250681420a. Exact original selected GoalManager and Metacognition methods; synthetic SQLite/IO, clocks/embeddings, explicit cache refresh, no full tick or canonical runtime. Positive goal decay/cancel cases active goal 1/0/0/0/0/0/0; new detector result 1/0/0/0/0/0/0; unresolved event and nonempty formatter 1/1/1/1/1/1/0. Aligned control no event. Exact cooldown yields healthy no-goal query; fresh consumer still retrieves old observation; explicit Meta decay at 14d leaves it unresolved, +1s resolves without deleting. Same terminal tables, different cancellation INFO. GUI direct goal path logs only, while subsequent Meta formatter can supply the indirect line (source-only, no actual chat/model delivery). Exact extract blobs match; existing output refusal preserves receipt. No retention/scheduling/wording policy or independent runtime claim. Prior 704bb6cd CI 46514325786/job142185884631, exact merge35f0fdef into a5648e35, 3079/7/5/86 in217.68s, zero deselections, sandbox/baseline/map30/0/12/2 pass. G58/G60 remain OPEN; canonical joined consumer and actual model request remain next distinct evidence. Work §202/G83 and all concurrent scopes preserved.
+
+
+## Parallel G-60 — goal-drift event write refusal/cooldown (1 December 2026; extracted source)
+
+[Report](research/NEX_GOAL_DRIFT_WRITE_COOLDOWN_SOURCE_MODEL_2026-12-01.md) and [complete archive](research/experiments/goal_drift_write_cooldown_source_model_2026_12_01.tar.xz). Two same-environment runs of three cohorts × four original selected tick-body calls, full 65,455-byte receipts match SHA-256 f6caf4eb499ff348224cb5f4c60be8db8d8afb89ce3611cab4ca45022f6d8bc6. At T/+1/+599/+600, healthy event counts 1/1/1/2, one pre-SQL refusal with same instance 0/0/0/1, fresh fixture Meta at +1 0/1/1/1. The original detector advances its in-memory cooldown before persistence, the original writer catches the one adapter refusal, and the same instance does not re-enter until the exact 600-second control; fresh instance re-enters sooner with unchanged shared fixture stores. Original formatter tracks persisted unresolved events. Four unrelated detector stubs, synthetic partial SQLite/IO, controlled clock/embeddings, manual Meta construction; no full canonical component, independent execution, host restart, autonomous retry or model delivery claim. Source tick remote/local length/FNV match after correcting a copied comment before execution; prior source excerpts reused with pinned SHA. Prior 9d0a6c91 CI 46524143893/job142220542943 completed on exact merge3eb9b3f26862a7ddb2dab109df318c24dcb322ce into a5648e35: 3079/7/5/86 in199.95s, map30/0/12/2. G58/G60 and recovery/wording policy remain OPEN; next canonical full-tick/diagnostics/model-input control not executed. Work §202/G83 and all concurrent scopes preserved; Gate 0 pending.

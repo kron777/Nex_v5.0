@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "kind": "Root independent full array/value/witness verification",
+  "runtime": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "complete_results": {
+    "author": {
+      "bytes": 6217839,
+      "sha256": "3047c7f332a54f70c1c7ea8e85184a219021c7662d8a55a6a6949bace2b23b7d"
+    },
+    "root": {
+      "bytes": 6207981,
+      "sha256": "4dfdf1ed2bb65da5bbbbff49ac8fe6ce9cfcb401a16d8eae3d9251c954615c19"
+    },
+    "independent": {
+      "bytes": 6217869,
+      "sha256": "7c8aa8e6822b805018bddf3afee35bd977d0665cf13b11fe5eb2f539f2a7c816"
+    }
+  },
+  "reviewer_receipt_sha256": "ae4d30d339c5a799027a29a95a5a664f658d71de67a9bf9f6811d0d361d7534f",
+  "reviewed_checker_sources": {
+    "review_complete_g73.py": "54ceabf79338789e42e5120e5057f65993ab38f8f40492fec820c50b1c0fceee",
+    "review_complete_g73_compare_v2.py": "709b583f44600a6e273c3d20f47bae3e3aeb253fe88bd7311dab3924714cba61"
+  },
+  "pairs": [
+    {
+      "pair": [
+        "author",
+        "independent"
+      ],
+      "raw_entries": 7938,
+      "root_mapped_leaves": 2987,
+      "full_raw_arrays_exactly_match": true,
+      "full_mapped_arrays_exactly_match": true,
+      "all_classified_values_and_witnesses_checked": true,
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      },
+      "unexplained": 0
+    },
+    {
+      "pair": [
+        "author",
+        "root"
+      ],
+      "raw_entries": 7938,
+      "root_mapped_leaves": 2987,
+      "full_raw_arrays_exactly_match": true,
+      "full_mapped_arrays_exactly_match": true,
+      "all_classified_values_and_witnesses_checked": true,
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      },
+      "unexplained": 0
+    },
+    {
+      "pair": [
+        "root",
+        "independent"
+      ],
+      "raw_entries": 7938,
+      "root_mapped_leaves": 2987,
+      "full_raw_arrays_exactly_match": true,
+      "full_mapped_arrays_exactly_match": true,
+      "all_classified_values_and_witnesses_checked": true,
+      "categories": {
+        "validated_original_clock_or_source_derived_alias": 2527,
+        "validated_retained_database_bytes_with_actual_clock_rows": 4,
+        "validated_own_runtime_git_pointer_bytes": 2,
+        "exact_SQL_text_except_validated_bound_clock_tokens": 454
+      },
+      "unexplained": 0
+    }
+  ],
+  "source": {
+    "file": "/workspace/scratch/25c5ad78cfdc/g73-root/root_complete_differences_review.py",
+    "sha256": "4427ad1830c7ccf1d666546da89e780348c7284fadb79f8353f62956814f4869"
+  },
+  "limits": [
+    "Does not rerun the application or repeat canonical database audits.",
+    "Complete source review and canonical audits are preserved separately.",
+    "No complete raw or full normalized receipt equality asserted; the published projection is narrower."
+  ]
+}

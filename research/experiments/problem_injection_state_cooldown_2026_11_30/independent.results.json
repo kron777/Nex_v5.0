@@ -1,0 +1,1064 @@
+{
+  "cases": [
+    {
+      "after": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "open",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "boundary": {
+        "now": 2002400,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "calls": [
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            790400
+          ]
+        ],
+        [
+          "read_one",
+          "SELECT observations FROM open_problems WHERE id = ?",
+          [
+            1
+          ]
+        ],
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            792800
+          ]
+        ]
+      ],
+      "early": {
+        "now": 2002399,
+        "parts": [],
+        "selected": null
+      },
+      "final": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "open",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "first": {
+        "now": 2000000,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "global_stamp": 2000000,
+      "initial": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "open",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "state": "open",
+      "thought": " prior text "
+    },
+    {
+      "after": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 2000000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "boundary": {
+        "now": 2002400,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 2\n  Description 2\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 2",
+          "id": 2,
+          "title": "Question 2"
+        }
+      },
+      "calls": [
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            790400
+          ]
+        ],
+        [
+          "read_one",
+          "SELECT observations FROM open_problems WHERE id = ?",
+          [
+            1
+          ]
+        ],
+        [
+          "write",
+          "UPDATE open_problems SET observations = ?, last_touched_at = ? WHERE id = ?",
+          [
+            "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+            2000000,
+            1
+          ]
+        ],
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            792800
+          ]
+        ]
+      ],
+      "early": {
+        "now": 2002399,
+        "parts": [],
+        "selected": null
+      },
+      "final": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 2000000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "first": {
+        "now": 2000000,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "global_stamp": 2000000,
+      "initial": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "open",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "state": "open",
+      "thought": "new text"
+    },
+    {
+      "after": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "stuck",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "boundary": {
+        "now": 2002400,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "calls": [
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            790400
+          ]
+        ],
+        [
+          "read_one",
+          "SELECT observations FROM open_problems WHERE id = ?",
+          [
+            1
+          ]
+        ],
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            792800
+          ]
+        ]
+      ],
+      "early": {
+        "now": 2002399,
+        "parts": [],
+        "selected": null
+      },
+      "final": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "stuck",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "first": {
+        "now": 2000000,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "global_stamp": 2000000,
+      "initial": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "stuck",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "state": "stuck",
+      "thought": " prior text "
+    },
+    {
+      "after": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 2000000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+          "state": "stuck",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "boundary": {
+        "now": 2002400,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 2\n  Description 2\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 2",
+          "id": 2,
+          "title": "Question 2"
+        }
+      },
+      "calls": [
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            790400
+          ]
+        ],
+        [
+          "read_one",
+          "SELECT observations FROM open_problems WHERE id = ?",
+          [
+            1
+          ]
+        ],
+        [
+          "write",
+          "UPDATE open_problems SET observations = ?, last_touched_at = ? WHERE id = ?",
+          [
+            "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+            2000000,
+            1
+          ]
+        ],
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            792800
+          ]
+        ]
+      ],
+      "early": {
+        "now": 2002399,
+        "parts": [],
+        "selected": null
+      },
+      "final": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 2000000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+          "state": "stuck",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "first": {
+        "now": 2000000,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "global_stamp": 2000000,
+      "initial": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "stuck",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "state": "stuck",
+      "thought": "new text"
+    },
+    {
+      "after": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "closed",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "boundary": {
+        "now": 2002400,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "calls": [
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            790400
+          ]
+        ],
+        [
+          "read_one",
+          "SELECT observations FROM open_problems WHERE id = ?",
+          [
+            1
+          ]
+        ],
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            792800
+          ]
+        ]
+      ],
+      "early": {
+        "now": 2002399,
+        "parts": [],
+        "selected": null
+      },
+      "final": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "closed",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "first": {
+        "now": 2000000,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "global_stamp": 2000000,
+      "initial": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "closed",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "state": "closed",
+      "thought": " prior text "
+    },
+    {
+      "after": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 2000000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+          "state": "closed",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "boundary": {
+        "now": 2002400,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 2\n  Description 2\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 2",
+          "id": 2,
+          "title": "Question 2"
+        }
+      },
+      "calls": [
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            790400
+          ]
+        ],
+        [
+          "read_one",
+          "SELECT observations FROM open_problems WHERE id = ?",
+          [
+            1
+          ]
+        ],
+        [
+          "write",
+          "UPDATE open_problems SET observations = ?, last_touched_at = ? WHERE id = ?",
+          [
+            "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+            2000000,
+            1
+          ]
+        ],
+        [
+          "read",
+          "SELECT id, title, description, observations FROM open_problems WHERE created_at > ?",
+          [
+            792800
+          ]
+        ]
+      ],
+      "early": {
+        "now": 2002399,
+        "parts": [],
+        "selected": null
+      },
+      "final": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 2000000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}, {\"text\": \"new text\", \"ts\": 2000000, \"source\": \"problem_injection\"}]",
+          "state": "closed",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "first": {
+        "now": 2000000,
+        "parts": [
+          "A question you posed yourself is still open — attend to this instead of drifting:\n  Question 1\n  Description 1\nOne step forward. One observation, hypothesis, or question.",
+          ""
+        ],
+        "selected": {
+          "description": "Description 1",
+          "id": 1,
+          "title": "Question 1"
+        }
+      },
+      "global_stamp": 2000000,
+      "initial": [
+        {
+          "created_at": 1950000,
+          "description": "Description 1",
+          "id": 1,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"prior text\", \"ts\": 1964000, \"source\": \"focus_loop\"}]",
+          "state": "closed",
+          "title": "Question 1"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 2",
+          "id": 2,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 2\", \"ts\": 1964000, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 2"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 3",
+          "id": 3,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 3\", \"ts\": 1967600, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 3"
+        },
+        {
+          "created_at": 1950000,
+          "description": "Description 4",
+          "id": 4,
+          "last_touched_at": 1964000,
+          "observations": "[{\"text\": \"old 4\", \"ts\": 1971200, \"source\": \"problem_injection\"}]",
+          "state": "open",
+          "title": "Question 4"
+        }
+      ],
+      "state": "closed",
+      "thought": "new text"
+    }
+  ],
+  "scope": "exact extracted Python blocks; synthetic row, clock, classifier, and generator object; no SQL execution or runtime",
+  "source_fingerprints": {
+    "CHOOSE": "6e064135",
+    "OBS": "ea354d64",
+    "SELECT": "d164cd95",
+    "WRITE": "f7892adb"
+  }
+}

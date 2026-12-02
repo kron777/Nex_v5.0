@@ -1,0 +1,42 @@
+{
+  "schema": "nex.phase0.ci-receipt.v1",
+  "head": "2dd30209b276c945c863ab602734463c5d45dfa7",
+  "run_id": 46456683166,
+  "job_id": 141981513029,
+  "conclusion": "success",
+  "tested_merge": "1ce22943feee9d55878d5fc66e030a5e686f1fbf",
+  "base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "counts": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 200.51,
+    "known_intentional_deselections": 0
+  },
+  "sandbox": "passed",
+  "baseline": "passed",
+  "mind_map": {
+    "result": "passed",
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "warnings": "Existing missing doctrine references and past-due P13 notices"
+  },
+  "scope": "Exact publication CI, separate from standalone research execution; root read the completed log and run/job metadata. Independent verification receipt is separate.",
+  "links": {
+    "run": "https://github.com/kron777/Nex_v5.0/actions/runs/46456683166",
+    "job": "https://github.com/kron777/Nex_v5.0/actions/runs/46456683166/job/141981513029"
+  },
+  "root_log_excerpt": [
+    "2026-11-30T15:59:51.3627627Z HEAD is now at 1ce22943 Merge 2dd30209b276c945c863ab602734463c5d45dfa7 into a5648e35ba71a949259a50a898845f66ec834431",
+    "2026-11-30T16:02:01.8115367Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network",
+    "2026-11-30T16:02:01.9181468Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run.",
+    "2026-11-30T16:05:23.0497428Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 200.51s (0:03:20)",
+    "2026-11-30T16:05:24.9299318Z [baseline] OK — no failures outside the known-intentional set.",
+    "2026-11-30T16:05:26.9043279Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+  ],
+  "full_log_sha256": "64e29c6ce07cf67207ab91825e2be7c51fa10cc57349e97af06c5da6891a638d",
+  "full_log_bytes": 166120
+}

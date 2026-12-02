@@ -1,0 +1,268 @@
+{
+  "schema": "nex.lossless-run-data-archive.v1",
+  "archive": "independent.data.tar.xz",
+  "archive_bytes": 193436,
+  "archive_sha256": "8a39113f1c0414877f6a05f11c1c790f5d76cd995f2e1903393abb1883997df7",
+  "member_count": 32,
+  "original_content_bytes": 18091751,
+  "all_members_read_back_equal_to_original_bytes": true,
+  "archive_header_policy": "Regular files only; normalized archive mode 0644, owner 0 and mtime 0. Original metadata is recorded below. File contents, including every physical timestamp inside raw JSON and database bytes, are unchanged.",
+  "members": [
+    {
+      "member": "guards/existing-output.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/guards/existing-output.json",
+      "bytes": 30,
+      "sha256": "f963790dcda16014c413f85447ec449f394c2246e06d8dd62d7f93de56be2dce",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055578170056705
+    },
+    {
+      "member": "independent.execution.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.execution.json",
+      "bytes": 1318,
+      "sha256": "24c3bfe87e1dfd1db6afe3fb478de2cae9612f7d39c30708a21a0e023abb67bf",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055500608732611
+    },
+    {
+      "member": "independent.results.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.results.json",
+      "bytes": 9119677,
+      "sha256": "dee8eb6ff7ae95957ecea40184e6e23bd4f2397c2630099590837a999fa6676f",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055500558914703
+    },
+    {
+      "member": "pre-execution-source-notes.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-execution-source-notes.json",
+      "bytes": 4008,
+      "sha256": "e4ae87781ab41c9d0d3f99fbaeff59ddd5d5c36a3c8b9716e2429a898e6c15c4",
+      "original_mode": 420,
+      "original_mtime_ns": 1796054169092108413
+    },
+    {
+      "member": "pre-run-source-review.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-run-source-review.json",
+      "bytes": 4700,
+      "sha256": "601215a9d7c54884d65bc5cc327cb2e0233540ebd25ce96e2290b407741c926b",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055418903382191
+    },
+    {
+      "member": "pre-run.source.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-run.source.json",
+      "bytes": 81754,
+      "sha256": "90b5a0d91246dc10c530c8c765c18f3f612a699dd5961c2ad485902c7c79dd26",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055418903054970
+    },
+    {
+      "member": "preflight-refusals.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/preflight-refusals.json",
+      "bytes": 3726,
+      "sha256": "6c1e9623f4aeffc4aa7423908b7d498a6e7f7f9e330e78bcd9ef65e9c109f3a7",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055578473261515
+    },
+    {
+      "member": "run/1_open/observation.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/1_open/observation.json",
+      "bytes": 495904,
+      "sha256": "7dda88ee89446533a7c93dd27461a2dffd725e6682afb1b0dde62de1509c7a43",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055498346870606
+    },
+    {
+      "member": "run/2_closed/observation.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/2_closed/observation.json",
+      "bytes": 499472,
+      "sha256": "befe974222995a186b46a3f94f6a360b631c53d5a835a825a68eec1b26e94485",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499086885358
+    },
+    {
+      "member": "run/3_resumed/observation.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/3_resumed/observation.json",
+      "bytes": 503989,
+      "sha256": "6fcea553b791bd7ea08b86238e0ec392cd6ad5eed96026de0ec33249d45e706a",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499818899951
+    },
+    {
+      "member": "run/data/beliefs.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/beliefs.db",
+      "bytes": 503808,
+      "sha256": "4cc77cb9adc3a2de6475f2d5423a1715b4d5f719e80a61445ebbb9c44715ed8f",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499822900031
+    },
+    {
+      "member": "run/data/beliefs.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055927030827974
+    },
+    {
+      "member": "run/data/beliefs.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499950902582
+    },
+    {
+      "member": "run/data/conversations.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "8dea816656755fe96a021e78f0b271cf1781a39eb31de014634ff2020a7f126a",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499826900110
+    },
+    {
+      "member": "run/data/conversations.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055927035437793
+    },
+    {
+      "member": "run/data/conversations.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499991000492
+    },
+    {
+      "member": "run/data/dynamic.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/dynamic.db",
+      "bytes": 401408,
+      "sha256": "cbc39d7986b9c39b291f35c5f54278c38a13a56f8c130076bc890294a2ebb31e",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499830900190
+    },
+    {
+      "member": "run/data/dynamic.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055927034039712
+    },
+    {
+      "member": "run/data/dynamic.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499974517417
+    },
+    {
+      "member": "run/data/intel.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055497318850112
+    },
+    {
+      "member": "run/data/intel.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055927035212815
+    },
+    {
+      "member": "run/data/intel.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499989963506
+    },
+    {
+      "member": "run/data/probes.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055497322850193
+    },
+    {
+      "member": "run/data/probes.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055927036387501
+    },
+    {
+      "member": "run/data/probes.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055500001518429
+    },
+    {
+      "member": "run/data/sense.db",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055497310849953
+    },
+    {
+      "member": "run/data/sense.db-shm",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055927033749255
+    },
+    {
+      "member": "run/data/sense.db-wal",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499973600271
+    },
+    {
+      "member": "run/integrity.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/integrity.json",
+      "bytes": 4426,
+      "sha256": "8fc3e24ee90720fd54956d882d5fdf37f430a7356a581c165ac3ba5dae2080d8",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055500110928634
+    },
+    {
+      "member": "run/nex5_retrieval_history.log",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/nex5_retrieval_history.log",
+      "bytes": 930,
+      "sha256": "5ec74d9b5f3eb0276308364b2d7f0b0b6a57d5d09f6b6b88d3342ef770e2c0e0",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499222888069
+    },
+    {
+      "member": "run/partial-observations.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/partial-observations.json",
+      "bytes": 5900791,
+      "sha256": "0beeba520769f6cd8ba4dc760a33793e67fa7fa592c46925f420f05593a691f9",
+      "original_mode": 420,
+      "original_mtime_ns": 1796055499950902582
+    },
+    {
+      "member": "runtime-preflight.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/runtime-preflight.json",
+      "bytes": 562,
+      "sha256": "f097b42547062d9a4add68217c96071e460d87ec93fd941487949ad1d968d200",
+      "original_mode": 420,
+      "original_mtime_ns": 1796054030242562770
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "corrected_instrument_independently_reviewed_and_reproduced",
+  "recorded_utc": "2026-11-30T15:40:08.891540+00:00",
+  "historical_candidate_sha256": "c94d13b1fff3ee5944b7a1645d00b996e8e9dfb3ba8fecd0235f8744cae1f28e",
+  "failed_author_attempt_sha256": "a3e05c1a7ed11fdcd357138c2a5cefc086af80267b3cfcb7c99b0521cdca97e0",
+  "accepted_driver_sha256": "b06a6ad4640345690ddc85cbdbd92573da2b1d1e66d6e344c058ce66925fdc0c",
+  "source_archive_hashes_verified": true,
+  "exact_saved_diff_recomputed_and_matched": true,
+  "diff": "--- failed_a3e05c1a\n+++ corrected_b06a6ad4\n@@ -507,7 +507,11 @@\n                     assert all(r[\"returned\"] and r[\"exception\"] is None for r in source_io)\n                     trace=read_trace(trace_path)\n                     assert one_event(trace,\"query_classified\")[\"metadata\"][\"side\"]==\"INSIDE\"\n-                    assert one_event(trace,\"chat_prompt_ready\")[\"metadata\"][\"prompt\"]==user_text\n+                    # The original trace sanitizes text-bearing metadata into a\n+                    # UTF-8 digest/byte-length record; it does not retain text.\n+                    assert one_event(trace,\"chat_prompt_ready\")[\"metadata\"][\"prompt\"]=={\n+                        \"sha256\":\"sha256:\"+sha(user_text.encode(\"utf-8\")),\n+                        \"length\":len(user_text.encode(\"utf-8\")),\"value_type\":\"str\"}\n                     candidate_events=[r for r in trace if r[\"event\"] in {\"voice_model_reply\",\"anti_repeat_retry_candidate\",\"provenance_retry_candidate\"}]\n                     assert [r[\"event\"] for r in candidate_events]==[\"voice_model_reply\"]\n                     assert not [r for r in trace if r[\"event\"] in {\"tool_execution\",\"tool_prompt_injected\"}]\n",
+  "correction_scope": "Only auxiliary trace oracle now compares the original sanitized UTF-8 SHA256, byte length and value type against actual user text. Original VoiceRequest prompt equality and full model payload/marker oracles remain byte-unchanged. No extra observation case.",
+  "pre_run_review_correction": "The independent pre-run review also missed the raw-text-versus-sanitized-metadata assertion. That reviewed record remains unchanged; the failed first author attempt is explicitly preserved. It is not a successful trio.",
+  "failed_attempt_trace_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/attempt1-trace-oracle-review.json",
+    "bytes": 2134,
+    "sha256": "5001a04cb0b0806ba641db602ad6a51c794bb90f417d0868d512d54f51b9b98b"
+  },
+  "independent_success": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent.execution.json",
+    "bytes": 1677,
+    "sha256": "9e0af84362233d06dd9b5389db155306c5bbac5adede93c829c09347e4e08d6c"
+  },
+  "full_raw_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent-full-review.json",
+    "bytes": 55314,
+    "sha256": "5eefdec0f6ab0f0c3b3c8b92cc4b68213c4de710c92a1f48948e8d39b17db448"
+  },
+  "canonical_closed_store_audits": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/author.canonical-closed-store-audit.json",
+      "bytes": 224290,
+      "sha256": "c5140e072a73fe51d29915000dd80775b5531c51b3b7e5b5a7fca48e044e76a2"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/independent.canonical-closed-store-audit.json",
+      "bytes": 224435,
+      "sha256": "64d12a42ee89c4580ed92c35de1e5579f593478e997a755592ab76db4f274481"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/root.canonical-closed-store-audit.json",
+      "bytes": 224326,
+      "sha256": "8e2404cd608b4a23ed38f602bade2bb150ecacf0d368cac421e527c1c70784d2"
+    }
+  ],
+  "destination_refusals": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-independent/output-refusals.json",
+    "bytes": 420522,
+    "sha256": "9194dc095d0341200446e28b90fda85e8954ff31ef5d9cca9cfdbe0251845963"
+  },
+  "source_scope": "60 named preflight source pins and 73 actual imported runtime Python paths, union 85, all independently rehashed and compared with exact #505 Git blobs; original named profiling after imports through AppState.close, main and subsequently started Python threads. No universal import-time or direct-connection I/O claim.",
+  "conclusion": "No factual blocker in the bounded joined-producer/parallel-consumer result. Complete raw artifacts retain genuine ordering, elapsed-clock, identity, diagnostic and database-byte differences. All three controlled runs have exactly equal actual model-request arrays, but full receipt equality is false."
+}

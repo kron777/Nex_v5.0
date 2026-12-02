@@ -1,0 +1,83 @@
+{
+  "ref": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "scope": "explicit named paths, direct literal census, not global proof",
+  "rows": [
+    {
+      "path": "theory_x/stage3_world_model/pipeline_hooks.py",
+      "sha": "6750bb427ed493a3310d9ea69d0e82207d0d38f1",
+      "lines": 86,
+      "hits": [],
+      "related": [
+        {
+          "line": 76,
+          "text": "                    self._promoter.corroborate(row[\"id\"])"
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage3_world_model/synergizer.py",
+      "sha": "2dd84ba796f06d95816e550d4ed4581903d82db4",
+      "lines": 625,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "sha": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "lines": 5303,
+      "hits": [],
+      "related": [
+        {
+          "line": 3904,
+          "text": "                        self._erosion.record_use(_bid)"
+        }
+      ]
+    },
+    {
+      "path": "theory_x/stage6_fountain/crystallizer.py",
+      "sha": "c0a5cf1388825e7fc9438cf1188aedd8e2ed8959",
+      "lines": 1095,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "theory_x/diversity/dormancy.py",
+      "sha": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0",
+      "lines": 81,
+      "hits": [
+        {
+          "line": 21,
+          "text": "            \"SELECT id, created_at, last_referenced_at FROM beliefs \"",
+          "context": "        \"\"\"Update dormancy scores for a batch of beliefs. Returns count updated.\"\"\"\n        rows = self._reader.read(\n            \"SELECT id, created_at, last_referenced_at FROM beliefs \"\n            \"WHERE source IN ('fountain_insight', 'synergized', 'behavioural_observation') \"\n            \"ORDER BY created_at ASC LIMIT 50\""
+        },
+        {
+          "line": 39,
+          "text": "            last_active = row[\"last_referenced_at\"] or row[\"created_at\"]",
+          "context": "            if stop_event is not None and stop_event.is_set():\n                break\n            last_active = row[\"last_referenced_at\"] or row[\"created_at\"]\n            silence = now - last_active\n            if silence < threshold:"
+        }
+      ],
+      "related": []
+    },
+    {
+      "path": "theory_x/diversity/reanimate.py",
+      "sha": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18",
+      "lines": 40,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "gui/server.py",
+      "sha": "ecaa6982544e883a50dbf85c5de1e10f74180c67",
+      "lines": 4767,
+      "hits": [],
+      "related": []
+    },
+    {
+      "path": "run.py",
+      "sha": "8ebe33c251e874b16107428eb4e92cf6301a4621",
+      "lines": 1018,
+      "hits": [],
+      "related": []
+    }
+  ]
+}

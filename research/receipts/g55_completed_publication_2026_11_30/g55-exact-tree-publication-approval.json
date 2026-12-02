@@ -1,0 +1,203 @@
+{
+  "reviewer": "/root/g55_scope_review",
+  "reviewed_at_utc": "2026-11-30T19:40:28.758253+00:00",
+  "approved": true,
+  "parent": "a509f2666c550e1ae995468552cc8e1eea7980a6",
+  "candidate_tree": "fcfa3f2fd7556e0fe393d4d3ed488957dfac1a20",
+  "total_candidate_paths": 1481,
+  "all_parent_paths_present": 1458,
+  "all_prior_research_paths_byte_identical": 486,
+  "changed_parent_paths": [
+    "INDEX.md",
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+    "PHASE0_HANDOFF.md",
+    "docs/nex manual.txt"
+  ],
+  "new_research_paths": [
+    "research/NEX_DORMANCY_REFERENCE_CANONICAL_NEXT_PROTOCOL_2026-11-30.md",
+    "research/NEX_REMEMBER_LINEAGE_ACTUAL_2026-11-30.md",
+    "research/experiments/exp_remember_lineage_actual_2026_11_30.py",
+    "research/experiments/remember_lineage_actual_2026_11_30/PACKAGE_MANIFEST.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/README.md",
+    "research/experiments/remember_lineage_actual_2026_11_30/archive_build_receipt.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/build_g55_evidence_archives.py",
+    "research/experiments/remember_lineage_actual_2026_11_30/independent_archive_member_readback.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_actual_complete_evidence_2026_11_30.tar.xz",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_actual_complete_evidence_2026_11_30.tar.xz.manifest.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_canonical_stores_2026_11_30.tar.xz",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_canonical_stores_2026_11_30.tar.xz.manifest.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz.manifest.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_source_history_2026_11_30.tar.xz",
+    "research/experiments/remember_lineage_actual_2026_11_30/nex_g55_source_history_2026_11_30.tar.xz.manifest.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/selected_original_members.json",
+    "research/experiments/remember_lineage_actual_2026_11_30/verify_g55_archive_members.py",
+    "research/receipts/dormancy_reference_canonical_next_protocol_2026_11_30/known-g77-boundary-review.json",
+    "research/receipts/dormancy_reference_canonical_next_protocol_2026_11_30/prior-coverage-search-receipt.json",
+    "research/receipts/dormancy_reference_canonical_next_protocol_2026_11_30/protocol-independent-source-review.json",
+    "research/receipts/dormancy_reference_canonical_next_protocol_2026_11_30/source-pins-expanded.json",
+    "research/receipts/dormancy_reference_canonical_next_protocol_2026_11_30/sql-contracts.json"
+  ],
+  "only_five_existing_orientation_docs_changed": true,
+  "worktree_and_index_exact_candidate_tree": true,
+  "INDEX_and_handoff_mirror_byte_identical": true,
+  "INDEX_mirror_git_blob": "8bcd6df466a20b116a2a0dfe19797da38b8b9b5c",
+  "immutable_packet": {
+    "PACKAGE_MANIFEST.json": {
+      "bytes": 2381,
+      "sha256": "94e371bee622ed957b2347cbb259b800e39abb9fd757f8e0caac82c2860c0e41",
+      "exact_sealed_original_bytes": true
+    },
+    "README.md": {
+      "bytes": 5258,
+      "sha256": "51457d6d8489a4515c873c9b3a33c98a19b8e9f5aae0e57367fc326cf4331e19",
+      "exact_sealed_original_bytes": true
+    },
+    "archive_build_receipt.json": {
+      "bytes": 1401,
+      "sha256": "6ebcc45a3ec92c05eb1f01993de24cecef5f0e4803428bdbc54de07b0e4a8321",
+      "exact_sealed_original_bytes": true
+    },
+    "build_g55_evidence_archives.py": {
+      "bytes": 5889,
+      "sha256": "963da5832520a6d048112f669476412d17b9e60e175dd919e18ea9853201f792",
+      "exact_sealed_original_bytes": true
+    },
+    "independent_archive_member_readback.json": {
+      "bytes": 2366,
+      "sha256": "e2578cd69361964fb90d9e1b04e5103c5bbc5a32eac3b2b217f53a2660798f29",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_actual_complete_evidence_2026_11_30.tar.xz": {
+      "bytes": 308336,
+      "sha256": "430ec1198c9f1d44028d90555c35c8b974910db1d6e6f6fb6f9bb53d26c9940c",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_actual_complete_evidence_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 12896,
+      "sha256": "1fa0c77400bac0fab63242f9215d58bcd59ba2a44052df047f8847b4955af43c",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_canonical_stores_2026_11_30.tar.xz": {
+      "bytes": 32772,
+      "sha256": "42c4229c053efb9e1843dc62c5e74b9e24717abc319539dea39176208c6ede37",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_canonical_stores_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 25976,
+      "sha256": "a66019d65af31aa0795b69e726d083e223941ffd3a998948124893abed29aa5e",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz": {
+      "bytes": 509460,
+      "sha256": "f12c46155ba8aacd843989d9583c3e92a131e8c3a0746f31425364d1f4ae9c95",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_final_review_and_prior_model_ci_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 19293,
+      "sha256": "c867c255bb1a90a34d8d2c25a33fc8dcd204445a99e95262e0929ae837bef6c2",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_source_history_2026_11_30.tar.xz": {
+      "bytes": 39932,
+      "sha256": "d17dfb5df5cce4f22694124d3c658c7db8470e73a49450f2fa52dc79da6798fb",
+      "exact_sealed_original_bytes": true
+    },
+    "nex_g55_source_history_2026_11_30.tar.xz.manifest.json": {
+      "bytes": 7921,
+      "sha256": "fcf93427bc3215753eea1eecac3b8b2a1ad5d93736244833202609e4b7fce994",
+      "exact_sealed_original_bytes": true
+    },
+    "selected_original_members.json": {
+      "bytes": 65062,
+      "sha256": "bf3dbb1930b38f9337c2854966efb6df6d851335d947503e816c1f0c541ff8d2",
+      "exact_sealed_original_bytes": true
+    },
+    "verify_g55_archive_members.py": {
+      "bytes": 2981,
+      "sha256": "286ae793e83e2a93df4d83620ec9ae543b1385097b5e572aa382fe642a015dfe",
+      "exact_sealed_original_bytes": true
+    }
+  },
+  "accepted_runner_sha256": "66a12ef41a2c31972eccba93d8b7225ed5245588cc094a5195182526dfb75ef9",
+  "frozen_G73_protocol_sha256": "4748f34628da9192fca7cc705c075fbef3f7c539dde656c12761b1651646ad56",
+  "G73_protocol_receipts": {
+    "known-g77-boundary-review.json": {
+      "bytes": 1042,
+      "sha256": "36496889b4df423f18eb67e027553518460582e0680320e284facff6663bc7ff",
+      "unchanged_source_protocol_receipt": true
+    },
+    "prior-coverage-search-receipt.json": {
+      "bytes": 946,
+      "sha256": "8e5e8476b3c0b4e1792ca7d3e8f571e9f51276a9052901de921acb59be895dba",
+      "unchanged_source_protocol_receipt": true
+    },
+    "protocol-independent-source-review.json": {
+      "bytes": 2870,
+      "sha256": "1fd2ba4640a982f05fe6bfe0a003b89816f9d435eb24b6731ab41203548e69bb",
+      "unchanged_source_protocol_receipt": true
+    },
+    "source-pins-expanded.json": {
+      "bytes": 6393,
+      "sha256": "82a8065873599849378c1faef52493d282f07b25185fed3abf0b6618d30e214d",
+      "unchanged_source_protocol_receipt": true
+    },
+    "sql-contracts.json": {
+      "bytes": 4133,
+      "sha256": "a119f55baf51cf5c51b45f62766a351e3fbdf91f0817818876e7362b8c36f97b",
+      "unchanged_source_protocol_receipt": true
+    }
+  },
+  "G73_preliminary_run_exit_receipts": {
+    "author": {
+      "receipt_path": "/workspace/scratch/25c5ad78cfdc/g73-author/execution.json",
+      "receipt_sha256": "808fe6c9dddef663928356f0bf8b88bfdccda81910db20e5c2c7461075acdfcc",
+      "exit_code": 0,
+      "scope": "Successful run only; final G73 evidence review/publication remains separate"
+    },
+    "root": {
+      "receipt_path": "/workspace/scratch/25c5ad78cfdc/g73-root/execution.json",
+      "receipt_sha256": "3b87ae3e1df5753b3e2d35a7dcebb61b73ed1e540fca6cb104325bd66645afee",
+      "exit_code": 0,
+      "scope": "Successful run only; final G73 evidence review/publication remains separate"
+    },
+    "independent": {
+      "receipt_path": "/workspace/scratch/25c5ad78cfdc/g73-review/independent-execution.json",
+      "receipt_sha256": "f495f03ff8965656d825d51e2dcf60e29f4b049b323c8475998dd1c4e2f788e5",
+      "exit_code": 0,
+      "scope": "Successful run only; final G73 evidence review/publication remains separate"
+    }
+  },
+  "detailed_G55_counts_checked": {
+    "canonical_API": 1607,
+    "SQL_trace": 2772,
+    "connections": 1253,
+    "distinct_profile_functions": 58,
+    "API_breakdown": {
+      "Writer.write": 376,
+      "Writer.write_many": 2,
+      "Reader.read": 1223,
+      "Reader.read_one": 5,
+      "Writer.write_many_with_counts": 1
+    }
+  },
+  "full_G55_source_receipt_validation_prior_evidence": "g55-scope-review/independent_full_receipt_audit_summary.json",
+  "corrections_resolved": [
+    "Current report and first-read/header distinguish historical NOT EXECUTED protocol from subsequent actual G73 runs under final review.",
+    "Five orientation addenda now say independent-branch count 0\u21921\u21920; detailed report retains component0\u21921/3\u21920."
+  ],
+  "boundaries_reviewed": [
+    "Canonical actual modules/storage and explicit local Voice response, no provider/model/HTTP/background/native-host evidence.",
+    "Existing exact Fountain DDL bootstrap only; no constructor execution or production schema change.",
+    "Default original physical clocks and drifting total scores; no restored-total or generic-float-normalization claim.",
+    "12 audit-created sidecars and false directory equality retained; later54-file unchanged audit separately stated.",
+    "No-event diagnostic execution labels qualified by actual zero profiled calls in bounded interval.",
+    "Historical research arithmetic failure retained; no runtime defect inferred.",
+    "G73 direct raw canonical Writer scope preserves known G77 wrapped-factory limit and unresolved repair authority.",
+    "Prior-head CI explicitly separate from standalone experiment and future publication CI.",
+    "Phase0/Gate0 pending; no production/prompt/schema/activation/frozen-authority change, merge or deploy."
+  ],
+  "no_remote_publication_or_worktree_modification_by_reviewer": true,
+  "approval_scope": "Exact local candidate tree only. Root must refresh remote ownership/head and retain expected-head fast-forward guard before branch publication."
+}

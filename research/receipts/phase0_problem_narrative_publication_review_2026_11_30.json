@@ -1,0 +1,147 @@
+{
+  "status": "PASS_final_publication_content_and_hash_review",
+  "reviewer": "/root/two_status_review",
+  "recorded_utc": "2026-11-30T15:57:26.047370+00:00",
+  "parent": "ddf46769502f3b2cb8a425cd3ae8caacd7a64802",
+  "approved_tree": "d041adea890bcc773b4386adea3c3b7c29379c14",
+  "prior_review": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-publication-review/publication-review-6c580a2a.json",
+    "sha256": "62effcb6860517967671a610c2501c4d410c2bc5f5014a9511af711542a9e3c6",
+    "tree": "6c580a2a8c076f81e0d3e524b207c9277971966c"
+  },
+  "scope": "Read-only final publication delta review. No new experiment, runtime case, source test, repository/documentation edit, stage mutation or remote operation. Root owns publication and next-study execution.",
+  "parent_path_count": 1254,
+  "new_path_count": 1311,
+  "all_parent_paths_present": true,
+  "prior_research_blob_count": 282,
+  "all_prior_research_blobs_and_modes_unchanged": true,
+  "added_research_path_count": 57,
+  "modified_existing_documentation_paths": [
+    "INDEX.md",
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+    "PHASE0_HANDOFF.md",
+    "docs/nex manual.txt"
+  ],
+  "no_deletions_or_mode_changes": true,
+  "all_other_parent_entries_unchanged": true,
+  "delta_added_paths": [
+    "research/NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+    "research/receipts/problem-close-fountain-next-protocol/dynamic-argument-source-pins.json",
+    "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.coverage.json",
+    "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.manifest.json",
+    "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.ownership.json",
+    "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.scope-review.json",
+    "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.sources.json",
+    "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-protocol.independent-review.json",
+    "research/receipts/problem-close-fountain-next-protocol/remote-scope-search.json",
+    "research/receipts/problem-close-fountain-next-protocol/runtime-source-pins-and-test-inventory.json",
+    "research/receipts/problem-close-fountain-next-protocol/source-revision-comparison.json"
+  ],
+  "delta_changed_paths": [
+    "INDEX.md",
+    "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+    "PHASE0_HANDOFF.md",
+    "docs/nex manual.txt",
+    "research/NEX_PROBLEM_NARRATIVE_CHAT_ACTUAL_2026-11-30.md"
+  ],
+  "all_45_previously_reviewed_new_non_report_artifacts_unchanged": true,
+  "final_report_sha256": "6855bcda5273b970da2a1926cd34437c3fa70f26b3ee3097847cd1807ea6cd29",
+  "final_index_mirror_sha256": "2602f7e5fe1ac29624e31c382db95124c3f40a8b43a15bc0abf0d4f8a25730ce",
+  "index_and_mirror_byte_equal": true,
+  "new_protocol": {
+    "sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+    "bytes": 21493,
+    "publication_status": "Source-reviewed and assigned next. Original protocol is preserved as a pre-execution proposal; P/P/P and normal-matcher 1/0/0 are predictions, not measured results.",
+    "copied_artifacts": [
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/dynamic-argument-source-pins.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/dynamic-argument-source-pins.json",
+        "sha256": "5d268cdba91ffe7996be79551fe621f02acee7ddc106e62f2fd81afa44511c00",
+        "bytes": 2586
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/problem-close-fountain-protocol.independent-review.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-protocol.independent-review.json",
+        "sha256": "acec94203f085ba915ed8b6d6434a596b4a69ab3965a218eebb99380f33814c1",
+        "bytes": 10252
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/remote-scope-search.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/remote-scope-search.json",
+        "sha256": "02cb10930dbac9bc0d532452de012a8330741d7dd1b051c142059aacdb9b6473",
+        "bytes": 1704
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/runtime-source-pins-and-test-inventory.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/runtime-source-pins-and-test-inventory.json",
+        "sha256": "279a06f5269ff292e003a7c1835daa2d06f653e0d251c230665e3966e9b02c2e",
+        "bytes": 16401
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/source-revision-comparison.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/source-revision-comparison.json",
+        "sha256": "5728461b27f7312e4e5920c20a94c77f1c80dd97793c9b300a8d7e9556bcc4c7",
+        "bytes": 3572
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+        "published_path": "research/NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+        "sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+        "bytes": 21493
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.coverage.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.coverage.json",
+        "sha256": "a38330d8dc3d483a1cee8e68f6fcbd5c4655bc856ad02ef1021c78a48facf3cf",
+        "bytes": 5223
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.ownership.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.ownership.json",
+        "sha256": "8961ecb267b6a000808d62f6800df423647752e93bb15b058101c7b0998cab00",
+        "bytes": 60458
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.scope-review.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.scope-review.json",
+        "sha256": "e915041d55153bdad823f333446ada79c31aed7b85a105274032127f508504f2",
+        "bytes": 2721
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.sources.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.sources.json",
+        "sha256": "238348a5a8854d54c343369924483fd287bff5bea2053d85559daac47629fbb4",
+        "bytes": 29707
+      },
+      {
+        "private_path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.manifest.json",
+        "published_path": "research/receipts/problem-close-fountain-next-protocol/problem-close-fountain-next-protocol.manifest.json",
+        "sha256": "b0414e640cc6104921f3e2f1afaabfdac8814ee7ece7bfc7b9f0c3b3c619b5e5",
+        "bytes": 3901
+      }
+    ],
+    "peer_verdict": "PASS: useful bounded actual producer/parallel-consumer characterization; no material source or scope blocker remains in the reviewed protocol.",
+    "author_scope_status": "source_feasible_distinct_bounded_proposal_no_execution",
+    "scope_limits": [
+      "Three direct original full prompt builds around one original close and one original resume read of the actual first selected winner.",
+      "The original real normal matcher is a parallel consumer. The full selected problem block is the oracle, not title presence.",
+      "Actual WorldBridge healthy empty results and persisted no_active_streams logs, real classifiers and narrative hooks, dynamic argument producers, original clocks and random context, self-binding writes and ancillary fallbacks must remain observable.",
+      "No full Fountain fire, model request, cooldown boundary, original observation writeback, stuck-state lifecycle policy, G-80 upgrade, remedy, merge or Gate 0 completion is claimed."
+    ]
+  },
+  "precision_correction": {
+    "previous_wording": "4,480 differing leaves",
+    "accepted_wording": "4,480 recorded differences",
+    "reason": "The complete recursive comparer counts a missing dictionary entry as one retained difference even when its value is a subtree. Counts are unchanged.",
+    "reviewer_acknowledgment": "This reviewer missed that terminology in the first publication review and identified it before final publication; root corrected it."
+  },
+  "full_narrative_evidence_review_retained": true,
+  "git_diff_check": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "no_factual_blocker": true,
+  "final_approval": "The named tree accurately publishes the completed narrative evidence, its full raw differences and corrected instrument history, independent audits, scoped parent CI, separate extracted G-59 replay, and the frozen next proposal. Approval does not extend to a subsequently changed tree or future execution results."
+}

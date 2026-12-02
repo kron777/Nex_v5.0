@@ -1,0 +1,22 @@
+{
+  "head": "83f38985c850f9d4f981c6411be680a32137d4cf",
+  "workflow_run": 46483088414,
+  "job": 142075356344,
+  "actual_checkout": "1dd50277d69c81ec990319fb98aa1c1a255204d1",
+  "base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "conclusion": "success",
+  "passed": 3079,
+  "skipped": 7,
+  "xfailed": 5,
+  "subtests": 86,
+  "seconds": 211.42,
+  "intentional_deselections": 0,
+  "map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2
+  },
+  "full_log_sha256": "b740045ded9d84f4553f9b17d35587c0bdf13f038b96f1366d5444eb6aeb76b8",
+  "scope": "Completed parent-head CI; separate from section200 publication and standalone research."
+}

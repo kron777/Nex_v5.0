@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "51f2225f6c006ad80103a0da2bf757e80c617ed648804517fad03bc3c1544b61",
+  "members": [
+    {
+      "path": "section200-parent-ci.log",
+      "bytes": 165258,
+      "sha256": "b740045ded9d84f4553f9b17d35587c0bdf13f038b96f1366d5444eb6aeb76b8"
+    },
+    {
+      "path": "section200-completed-ci.log",
+      "bytes": 165666,
+      "sha256": "88ffb57aee655a65eafedaf9bcb7724fcd63d94f0337adba416bc93b3e5212bc"
+    },
+    {
+      "path": "section200-completed-ci-metadata.json",
+      "bytes": 15462,
+      "sha256": "db42714af4c8062ab1e340b7a5b4dad333e47436b7c9bc60d84b24684a4ec901"
+    }
+  ]
+}

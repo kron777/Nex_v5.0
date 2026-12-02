@@ -1,0 +1,114 @@
+{
+  "verdict": "PASS_WITH_STATED_LIMITS",
+  "reviewer": "/root/two_status_fixture",
+  "reviewed_at_utc": "2026-11-30T16:34:33.110360+00:00",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "driver_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+  "all_three_actual_executions_first_attempt_passed": true,
+  "additional_experimental_sequences": 0,
+  "full_raw_audit": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/full-raw-audit.json",
+    "bytes": 74654,
+    "sha256": "34bcef552071e4e01396a69fa7f5142c7c36ef926140c6007df6dfa6d6c98765"
+  },
+  "closed_store_audit": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/closed-store-audit.json",
+    "bytes": 34954,
+    "sha256": "947d92d0b39cd18d702a8794b6668d67c8e297e7e23b526ecb2fa503de4eba07"
+  },
+  "archive_readback": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/publication-run-archives-audit.json",
+    "bytes": 22930,
+    "sha256": "3e2a5432277645a44a59f628695fdbf250180adad2bc84c0bb1b3a05d0cbe46c"
+  },
+  "independent_alias_qualification": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/lazy-connect-alias-restoration-qualification.json",
+    "bytes": 10632,
+    "sha256": "89c53592042d7c71c3d8488550fe50dc425633721d9fba65bdf8f112924c9924"
+  },
+  "draft_report_reviewed": {
+    "path": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+    "bytes": 19027,
+    "sha256": "bf3e5231202df4fa9f40dc3a466ea2fb31acb75c295c74eb7234b6ac5ea7260a"
+  },
+  "draft_report_content_verdict": "No material factual or scope blocker in the reviewed draft. Replace its pending full-audit/archive wording with final receipts before publication; exact final-tree/preservation review remains separate.",
+  "critical_preserved_scopes": [
+    "Measured full block 1/1/1, persisted open/closed/closed, normal matcher 1/0/0. The first actual selector determines the winner; observed SQL order is not guaranteed.",
+    "No full fire/writeback, cooldown progression, model, stuck lifecycle, G80, repair or Gate0 conclusion.",
+    "All 9 complete prompts and prompt manifests independently reconstruct exactly from pinned source plus captured original context/choices; true random choices and physical clocks remain unchanged.",
+    "Six actual binding units, four actual persisted narrative hooks, three healthy empty WorldBridge queries/selections/logs, and six activation calls are checked against full original returns, SQL and rows.",
+    "Author/independent/root imported 88/88/90 Python files;48 named pins overlap 40 for 96/96/98 verified unique-path unions. Root-only lazy imports are retained.",
+    "All 18 canonical closed stores and 121 tables per run match complete saved images; main DB bytes unchanged and current sidecars also match their recorded hashes.",
+    "Constructor 25 API calls add 4 empty dynamic tables / 7 indexes while existing contents stay unchanged; whole store/schema mappings differ.",
+    "All 12 caught ancillary schema errors and 3 actual DEBUG channel records remain; zero canonical API errors is a narrower claim.",
+    "Restoration covers tracked bindings and checked identities. Root-only late tag_retrieval.connect is outside that proof; residual alias is source-supported inference rather than a saved post-cleanup identity measurement.",
+    "Three preflight refusals execute no additional observation sequence."
+  ],
+  "raw_comparisons": {
+    "independent": {
+      "raw_difference_count": 20588,
+      "difference_count_after_runtime_workdir_path_remap": 4459,
+      "path_remapped_difference_sections": {
+        "all_observed_calls": 417,
+        "all_observed_canonical_api_io": 1279,
+        "all_observed_canonical_statement_outcomes": 188,
+        "cases": 1487,
+        "close_control": 240,
+        "closed_database_files_after_readback": 3,
+        "closed_database_files_before_readback": 3,
+        "closed_store_readback": 130,
+        "error_channel_events": 3,
+        "integrity": 2,
+        "logging_records": 12,
+        "logical_store_after_production": 106,
+        "logical_store_constructed": 97,
+        "logical_store_final": 130,
+        "logical_store_initialized": 97,
+        "resume_control": 260,
+        "retained_database_and_sidecar_files": 3,
+        "retrieval_log": 2
+      },
+      "complete_detail_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-independent.complete-differences.json",
+        "bytes": 6840153,
+        "sha256": "f52bb38784168dc99c2d786aae569f25cd39468f80dd4dd591471e0682f58ad0"
+      }
+    },
+    "root": {
+      "raw_difference_count": 20548,
+      "difference_count_after_runtime_workdir_path_remap": 4419,
+      "path_remapped_difference_sections": {
+        "all_observed_calls": 412,
+        "all_observed_canonical_api_io": 1269,
+        "all_observed_canonical_statement_outcomes": 187,
+        "cases": 1467,
+        "close_control": 240,
+        "closed_database_files_after_readback": 3,
+        "closed_database_files_before_readback": 3,
+        "closed_store_readback": 129,
+        "error_channel_events": 3,
+        "imported_runtime_python_sources": 2,
+        "integrity": 2,
+        "logging_records": 12,
+        "logical_store_after_production": 106,
+        "logical_store_constructed": 97,
+        "logical_store_final": 129,
+        "logical_store_initialized": 97,
+        "resume_control": 256,
+        "retained_database_and_sidecar_files": 3,
+        "retrieval_log": 2
+      },
+      "complete_detail_artifact": {
+        "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-root.complete-differences.json",
+        "bytes": 6745142,
+        "sha256": "49b1fc3a7c7e262f0550482b0c6823a312a2e426a35e65fcc7f16351a91bb85e"
+      }
+    }
+  },
+  "immutable_driver_and_three_raw_hashes_preserved": true,
+  "root_only_extra_imports": {
+    "theory_x/coincidence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory_x/coincidence/tag_retrieval.py": "e4b8b7eef3f5b9137d0a7cc6c975b0c732f286a32ee45625770c2e100aaefd0c"
+  },
+  "execution_scope": "Independent fixed-driver reproduction completed once; subsequent validation only reads saved receipts/source and uses original canonical Reader readback. Validator development did not rerun the observation body."
+}

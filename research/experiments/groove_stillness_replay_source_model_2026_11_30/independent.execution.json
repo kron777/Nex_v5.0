@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root/two_status_review",
+  "independent_replay_number": 1,
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-B",
+    "/workspace/scratch/2c1bbb32384d/g83-groove-stillness-independent/unpacked/driver.py.txt"
+  ],
+  "cwd": "/workspace/scratch/2c1bbb32384d/g83-groove-stillness-independent/unpacked",
+  "started_utc": "2026-11-30T16:22:19.143708+00:00",
+  "finished_utc": "2026-11-30T16:22:19.207817+00:00",
+  "elapsed_seconds": 0.06411486199976935,
+  "returncode": 0,
+  "stdout": {
+    "path": "independent.results.json",
+    "bytes": 98565,
+    "sha256": "d617c125ab39525b94028582af3158b593ebe433cd821f4648bdeef0293b5b48"
+  },
+  "stderr": {
+    "path": "independent.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "original_extracted_files_unchanged": true,
+  "original_archive_unchanged": true,
+  "original_published_report_unchanged": true,
+  "pre_execution_receipt_sha256": "d6952160b1eee5b6677c3278e32a4feb963d43996f02fe9cd9803c7f6fd613f5",
+  "scope": "One unchanged top-level driver execution; five original cases only; subprocess elapsed time is separate from the retained virtual model clock."
+}

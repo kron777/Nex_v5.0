@@ -1,0 +1,22 @@
+{
+  "command": [
+    "rg",
+    "-n",
+    "-o",
+    "-i",
+    "(TaggingBeliefWriter|writer.wrapper|wrapper).{0,100}(transaction|delegat)|(transaction|delegat).{0,100}(TaggingBeliefWriter|writer.wrapper|wrapper)",
+    "INDEX.md",
+    "docs/nex manual.txt",
+    "PHASE0_HANDOFF.md",
+    "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+    "research"
+  ],
+  "cwd": "/workspace/scratch/25c5ad78cfdc/nex-g55-docs",
+  "documentation_head": "a509f2666c550e1ae995468552cc8e1eea7980a6",
+  "exit_code": 0,
+  "stderr": "",
+  "matches": 20,
+  "searched": "four current orientation/handoff/backlog documents and all nonignored nonbinary research files; source-model archives not decompressed in this census",
+  "known_prior_report": "research/NEX_G77_WRITER_PROXY_PRODUCTION_FACTORY_TEST_BOUNDARY_2026-11-29.md",
+  "decision": "Do not duplicate known G77 wrapper/raw/factory characterization; G73 raw-owner consumer protocol excludes boot reachability."
+}

@@ -1,0 +1,61 @@
+"""Standalone source-model, not canonical runtime. Run with Python, stdout JSON."""
+import hashlib, json, sqlite3, sys, types, time
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+PINS={'erosion.py.txt':'93a80b9105d7510c58f793e40cecbb1364832d5b','undo_log.py.txt':'53186fdd3305f79b72c0a65775618964431f96d9'}
+def blob(p):
+    b=p.read_bytes(); return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
+assert all(blob(ROOT/n)==sha for n,sha in PINS.items())
+err=[]
+errors=types.ModuleType('errors')
+def record(message,**kwargs):
+    err.append({'message':message, **{k:(str(v) if isinstance(v,Exception) else v) for k,v in kwargs.items()}})
+errors.record=record
+sys.modules['errors']=errors
+class Adapter:
+    def __init__(self):
+        self.c=sqlite3.connect(':memory:');self.c.row_factory=sqlite3.Row
+        self.c.executescript('CREATE TABLE beliefs (id INTEGER PRIMARY KEY, source TEXT, erosion_stage TEXT, reinforce_count INTEGER, locked INTEGER, use_count INTEGER, confidence REAL); CREATE TABLE undo_events (id INTEGER PRIMARY KEY,belief_id INTEGER,kind TEXT,at REAL,cause_ref TEXT);')
+        self.calls=[];self.fail=False
+    def write(self,sql,params):
+        with self.c: cur=self.c.execute(sql,params)
+        self.calls.append(['write',sql,params,cur.rowcount]);return cur.lastrowid
+    def write_many(self,rows):
+        with self.c:
+            for sql,params in rows: cur=self.c.execute(sql,params);self.calls.append(['write_many',sql,params,cur.rowcount])
+    def read_one(self,sql,params):
+        if self.fail:
+            self.fail=False;self.calls.append(['read_one_failed',sql,params]);raise RuntimeError('fixture single pre-delegation read fault')
+        row=self.c.execute(sql,params).fetchone();self.calls.append(['read_one',sql,params,dict(row) if row else None]);return row
+    def read(self,sql,params):
+        rows=self.c.execute(sql,params).fetchall();self.calls.append(['read',sql,params,[dict(r) for r in rows]]);return rows
+    def snapshot(self):
+        return {t:[dict(r) for r in self.c.execute('SELECT * FROM '+t+' ORDER BY id')] for t in ('beliefs','undo_events')}
+substrate=types.ModuleType('substrate');substrate.Writer=substrate.Reader=Adapter;sys.modules['substrate']=substrate
+undo=types.ModuleType('theory_x.stage3_world_model.undo_log');sys.modules[undo.__name__]=undo
+exec(compile((ROOT/'undo_log.py.txt').read_bytes(),'undo_log.py.txt','exec'),undo.__dict__)
+mod=types.ModuleType('erosion_fixture');exec(compile((ROOT/'erosion.py.txt').read_bytes(),'erosion.py.txt','exec'),mod.__dict__)
+def case(name,reinforce,steps,expected,source='test',locked=0):
+    a=Adapter();err.clear()
+    a.c.execute('INSERT INTO beliefs VALUES (1,?,?,?,?,?,?)',(source,'external',reinforce,locked,0,.6));a.c.commit()
+    e=mod.ProvenanceErosion(a,a);history=[];start=time.time()
+    try:
+        for op,fault in steps:
+            before=a.snapshot();n=len(a.calls);k=len(err);a.fail=fault
+            result=getattr(e,op)(1) if op!='erosion_pass' else e.erosion_pass()
+            assert not a.fail
+            after=a.snapshot();history.append({'op':op,'fault':fault,'before':before,'after':after,'result':result,'calls':a.calls[n:],'diagnostics':err[k:]})
+        end=time.time();
+        for h,want in zip(history,expected,strict=True):
+            row=h['after']['beliefs'][0];got=(row['use_count'],row['reinforce_count'],row['erosion_stage'],len(h['after']['undo_events']))
+            assert got==want,(name,got,want)
+            assert abs(row['confidence']-(.62 if want[3] else .6))<1e-12
+            for u in h['after']['undo_events']:
+                assert u['kind']=='eroded' and u['belief_id']==1 and start<=u['at']<=end
+                assert u['cause_ref']==('erosion_pass' if name=='pass_control' else 'erosion_check')+':external->nex_absorbed'
+        assert sum('exc' in d for d in err)==sum(f for _,f in steps)
+        return {'case':name,'start':start,'end':end,'history':history,'final':a.snapshot()}
+    finally:a.c.close()
+U='record_use';R='record_reinforce';P='erosion_pass';X='external';A='nex_absorbed'
+cs=[case('below_threshold_uses',9,[(U,False)]*11,[(i,9,X,0) for i in range(1,12)]),case('normal_reinforce',9,[(R,False)],[(0,0,A,1)]),case('ready_use',10,[(U,False),(U,False)],[(1,0,A,1),(2,0,A,1)]),case('failed_check_then_use',9,[(R,True),(U,False)],[(0,10,X,0),(1,0,A,1)]),case('pass_control',10,[(P,False)],[(0,0,A,1)]),case('locked_control',10,[(U,False)],[(1,10,X,0)],locked=1),case('protected_control',10,[(U,False)],[(1,10,X,0)],source='keystone_seed')]
+print(json.dumps({'scope':'exact module bytes, synthetic adapters/schema, real undo clock, diagnostic tap; no canonical runtime','source_pins':PINS,'cases':cs},indent=2,sort_keys=True))

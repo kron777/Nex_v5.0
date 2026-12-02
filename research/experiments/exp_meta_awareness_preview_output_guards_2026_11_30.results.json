@@ -1,0 +1,53 @@
+{
+  "artifact_sha256": "a351c66956fd2810e546cbba9d36a881c5810a3e39bb32c8da8f3593965de84b",
+  "scope": "Additional workdir and symlink-parent refusals; independent reviewer covers existing/dangling output and direct runtime output.",
+  "cases": [
+    {
+      "name": "workdir_inside_runtime",
+      "exitcode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "workdir_inside_runtime"
+      },
+      "stderr": "",
+      "output_not_created": true
+    },
+    {
+      "name": "workdir_existing",
+      "exitcode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "workdir_already_exists_or_symlink"
+      },
+      "stderr": "",
+      "output_not_created": true
+    },
+    {
+      "name": "workdir_dangling",
+      "exitcode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "workdir_already_exists_or_symlink"
+      },
+      "stderr": "",
+      "output_not_created": true
+    },
+    {
+      "name": "output_resolves_inside_runtime",
+      "exitcode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_inside_runtime"
+      },
+      "stderr": "",
+      "output_not_created": true
+    }
+  ],
+  "existing_workdir_sentinel_preserved": true,
+  "dangling_workdir_symlink_preserved": true,
+  "runtime_git_status_clean": true
+}

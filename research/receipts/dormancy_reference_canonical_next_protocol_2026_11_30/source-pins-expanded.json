@@ -1,0 +1,173 @@
+{
+  "source_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "files": [
+    {
+      "path": "theory_x/diversity/dormancy.py",
+      "bytes": 3074,
+      "sha256": "eb60850479d6a803d922491e240b3659bb097322510d8efb3f8427f8f5fc08d3",
+      "git_blob": "8ceae95056a9aeb1412fef18e2192e6e2c3da6c0"
+    },
+    {
+      "path": "theory_x/diversity/reanimate.py",
+      "bytes": 1274,
+      "sha256": "27ce6f6742eeb8b03b1c4ea25c380e99ed8f2c99c07dc8dd40181946ff443f67",
+      "git_blob": "e19ce38017cbd66ed5ab122b1a8e5ef34ad0fd18"
+    },
+    {
+      "path": "theory_x/diversity/consolidation.py",
+      "bytes": 6043,
+      "sha256": "b388209d2aab610dd5d597966b0dcb88d368a9bb2bef8edeeda81c150175c436",
+      "git_blob": "4449cf1b9e20912ed57d7a0a99b3ccef0879db3e"
+    },
+    {
+      "path": "theory_x/diversity/loop.py",
+      "bytes": 2356,
+      "sha256": "4e0be28bb364a0ca3138d476a866e1031d53d2b3f52edc6eda9a41954d274d1f",
+      "git_blob": "186a1979283394a53154b609855b80f1fcfe0247"
+    },
+    {
+      "path": "theory_x/stage3_world_model/erosion.py",
+      "bytes": 6580,
+      "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39",
+      "git_blob": "93a80b9105d7510c58f793e40cecbb1364832d5b"
+    },
+    {
+      "path": "theory_x/stage3_world_model/promotion.py",
+      "bytes": 17235,
+      "sha256": "8aac6dfe0e9f26b389145323c0871ce429a341d7e06fb287884e25401d0209da",
+      "git_blob": "035f89c34d0bd9391bc531107f7689f14a529042"
+    },
+    {
+      "path": "theory_x/stage3_world_model/__init__.py",
+      "bytes": 12572,
+      "sha256": "c111f7cd6f7a07117fd62a1ba45da6f3395548cb54a4a335b0c77ed9e2cae535",
+      "git_blob": "a7647f8a35dcc4a7f10c0c842513b606ba032884"
+    },
+    {
+      "path": "theory_x/stage3_world_model/retrieval.py",
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9",
+      "git_blob": "aa3eeb15c9a4a19a24a6d328bc370cd0a4438cf3"
+    },
+    {
+      "path": "theory_x/stage3_world_model/pipeline_hooks.py",
+      "bytes": 3225,
+      "sha256": "e41c96c2b06dbe9a53fe46a5b3ee212c05b4b88808cf869f6d591e257fd5f789",
+      "git_blob": "6750bb427ed493a3310d9ea69d0e82207d0d38f1"
+    },
+    {
+      "path": "theory_x/stage3_world_model/world_consolidation.py",
+      "bytes": 5748,
+      "sha256": "aed55693d5ee80b7f1811f6bdd4b993bfc4186228a2f57834c79b0ff3b279691",
+      "git_blob": "192550c20c7b8e776dfa55f4f82d80fd4cc7ce69"
+    },
+    {
+      "path": "theory_x/stage3_world_model/undo_log.py",
+      "bytes": 1566,
+      "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159",
+      "git_blob": "53186fdd3305f79b72c0a65775618964431f96d9"
+    },
+    {
+      "path": "theory_x/stage6_fountain/generator.py",
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51"
+    },
+    {
+      "path": "theory_x/tag_protocol/writer_wrapper.py",
+      "bytes": 6994,
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986",
+      "git_blob": "b015c095b04a4a69c1b879f66e0d3e09ec10f145"
+    },
+    {
+      "path": "substrate/schema/beliefs.sql",
+      "bytes": 14762,
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441",
+      "git_blob": "44a3f95dbf4c522d84dd030c9c825afffe760b6b"
+    },
+    {
+      "path": "substrate/reader.py",
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824",
+      "git_blob": "71451231fc9070d21a88da38ee76b9a1310f52d9"
+    },
+    {
+      "path": "substrate/writer.py",
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0",
+      "git_blob": "788e7da09d3790a56317afa1f9a084a0e0d080fc"
+    },
+    {
+      "path": "substrate/init_db.py",
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d",
+      "git_blob": "494d0a86d2fc42053fd3005d6a6b4e19c376d262"
+    },
+    {
+      "path": "substrate/paths.py",
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b",
+      "git_blob": "ee3b010443c9cc4d9788e86c304098ae51075329"
+    },
+    {
+      "path": "substrate/db.py",
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+      "git_blob": "fa11251590a346c802cfb79659e2eb000b186849"
+    },
+    {
+      "path": "keystone.py",
+      "bytes": 3489,
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd",
+      "git_blob": "b11f239d1f5190629e5318fbda1424ef6ee3dda3"
+    },
+    {
+      "path": "substrate/blacklist_seeds.py",
+      "bytes": 1555,
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0",
+      "git_blob": "fbb2bbc1af1c511d7dd34e066f4e0e4dc6f99fd1"
+    },
+    {
+      "path": "substrate/koan_seeds.py",
+      "bytes": 30699,
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458",
+      "git_blob": "308f78087c2944365322aafd8cb7bd217d1771b0"
+    },
+    {
+      "path": "errors.py",
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+      "git_blob": "01a6437bb7d0a0465a40aad1f8426585856683c6"
+    },
+    {
+      "path": "run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555",
+      "git_blob": "8ebe33c251e874b16107428eb4e92cf6301a4621"
+    },
+    {
+      "path": "gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "git_blob": "ecaa6982544e883a50dbf85c5de1e10f74180c67"
+    },
+    {
+      "path": "tests/test_diversity.py",
+      "bytes": 21275,
+      "sha256": "15b5177efb97e051b305024403bfe5388f953cda5a66344d333a6ee781ff883a",
+      "git_blob": "276312eec7163fcadbe40901fff1f1448994378d"
+    },
+    {
+      "path": "tests/test_world_model.py",
+      "bytes": 22245,
+      "sha256": "b8a2b02b9ff8882b4ab23259bcb66e6d5f007b674a246596ac71d89e7ea1c5e3",
+      "git_blob": "47b851eedd84b0f4e90d7492917e41d199fc89d4"
+    },
+    {
+      "path": "tests/test_promotion_atomicity.py",
+      "bytes": 11770,
+      "sha256": "939b21093b478f67284cffaf29ebed420dc75df0c39f4ff9d149432803af7a00",
+      "git_blob": "503cfb9f130391245a2b99746080cf3ae3c5cfd7"
+    }
+  ]
+}

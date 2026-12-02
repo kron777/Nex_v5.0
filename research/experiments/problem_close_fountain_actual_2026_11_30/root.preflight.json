@@ -1,0 +1,13 @@
+{
+  "status": "PASS_root_preflight_no_execution",
+  "instrument": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+  "script_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+  "bytes": 78155,
+  "named_source_pins_verified": 48,
+  "runtime": "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-root505",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_clean": true,
+  "helper_sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+  "protocol_sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+  "exclusive_targets_absent": true
+}

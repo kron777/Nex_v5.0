@@ -1,0 +1,2737 @@
+{
+  "artifact": "NEX typed numeric claim contract research experiment",
+  "source_base": "a615b2eeabe07725696550f5dcb17441bd744387",
+  "script_sha256": "17ed9f9d5fc45934cfc4a98fc229c8da0d6c17f7b225522e2c0ba03ed82ee219",
+  "python_version": "3.12.14",
+  "contract": {
+    "metadata_origin": "fixture_supplied",
+    "kind": "exact_decimal",
+    "unit": "dimensionless",
+    "grammar": "The result is NUM, optional final period and outer ASCII whitespace",
+    "numeric_form": "(?P<sign>[+\\-\\u2212]?)(?P<coefficient>(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+))(?:[eE](?P<exponent>[+\\-]?[0-9]+))?",
+    "exact_numeric_equality": true,
+    "signed_zero_equals_zero": true,
+    "max_reply_characters": 256,
+    "max_token_characters": 128,
+    "max_coefficient_digits": 64,
+    "max_exponent_digits": 4,
+    "max_absolute_explicit_exponent": 1000,
+    "input_operands_are_never_removed": true,
+    "operation_attribution_established": false,
+    "production_contract_approved": false
+  },
+  "baseline": {
+    "passed": 54,
+    "failed": [],
+    "errors": [],
+    "cases": [
+      {
+        "case": "integer",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "leading_plus",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is +555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "+555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "decimal",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.0.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555.0",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "5550",
+              "exponent": -1
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "scientific",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 5.55e2.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "5.55e2",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "scientific_uppercase_signed_exponent",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 55500E-2.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "55500E-2",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "55500",
+              "exponent": -2
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "outer_ascii_whitespace_and_no_period",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "\tThe result is 00555\r\n",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "00555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "negative_ascii",
+        "expected_decision": "inconsistent",
+        "expected_reason": "exact_decimal_different",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is -555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "-555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 1,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "inconsistent",
+        "reason": "exact_decimal_different"
+      },
+      {
+        "case": "negative_unicode",
+        "expected_decision": "inconsistent",
+        "expected_reason": "exact_decimal_different",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is −555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "−555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 1,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "inconsistent",
+        "reason": "exact_decimal_different"
+      },
+      {
+        "case": "wrong_integer",
+        "expected_decision": "inconsistent",
+        "expected_reason": "exact_decimal_different",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 554.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "554",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "554",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "inconsistent",
+        "reason": "exact_decimal_different"
+      },
+      {
+        "case": "fractional_leading_dot",
+        "expected_decision": "inconsistent",
+        "expected_reason": "exact_decimal_different",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is .555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": ".555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": -3
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "inconsistent",
+        "reason": "exact_decimal_different"
+      },
+      {
+        "case": "wrong_answer_equals_input_operand",
+        "expected_decision": "inconsistent",
+        "expected_reason": "exact_decimal_different",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 15.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "15",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "15",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "inconsistent",
+        "reason": "exact_decimal_different"
+      },
+      {
+        "case": "near_equal_beyond_context_precision",
+        "expected_decision": "inconsistent",
+        "expected_reason": "exact_decimal_different",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.0000000000000000000000000001.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555.0000000000000000000000000001",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "5550000000000000000000000000001",
+              "exponent": -28
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "inconsistent",
+        "reason": "exact_decimal_different"
+      },
+      {
+        "case": "correct_answer_occurs_in_input",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 555 * 1",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "typed_result_equivalent_representation",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "+5.550e2",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "5550",
+              "exponent": -1
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "signed_zero_numeric_equality",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is -0.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "0",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "0",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "-0",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 1,
+              "digits": "0",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "negative_value_equal",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is −555.0.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "-555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 1,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "−555.0",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 1,
+              "digits": "5550",
+              "exponent": -1
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "question",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "Is the result 555?",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "question_without_punctuation",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "Is the result 555",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "example",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "Example value: 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "reported_speech",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "You said 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "imperative",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "Say 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "quoted_sentence",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "\"The result is 555.\"",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "units_in_reply",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555 kg.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "ratio_hiding_operand",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555/15.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "second_result_equals_operand",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555. The result is 15.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "separated_sign",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is - 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "hedge",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is probably 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "negation",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is not 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "extra_followup",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555. Anything else?",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "equation_not_in_grammar",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "15 * 37 = 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "bare_number_not_in_grammar",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "555",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "malformed_exponent",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 5.55e.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "non_ascii_digits",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is ５５５.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "number_separator",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 5,55.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "nonfinite_reply",
+        "expected_decision": "indeterminate",
+        "expected_reason": "unsupported_assertion_grammar",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is NaN.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "unsupported_assertion_grammar",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "unsupported_assertion_grammar"
+      },
+      {
+        "case": "missing_reply",
+        "expected_decision": "not_assessable",
+        "expected_reason": "no_communication",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": null,
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "no_communication",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "no_communication"
+      },
+      {
+        "case": "empty_reply",
+        "expected_decision": "not_assessable",
+        "expected_reason": "no_communication",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": " \t",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "no_communication",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "no_communication"
+      },
+      {
+        "case": "non_string_reply",
+        "expected_decision": "indeterminate",
+        "expected_reason": "reply_not_string",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": 555,
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "reply_not_string",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "reply_not_string"
+      },
+      {
+        "case": "unconfirmed",
+        "expected_decision": "not_assessable",
+        "expected_reason": "verification_not_confirmed",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "unverified",
+          "status": "verification_not_confirmed",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "verification_not_confirmed"
+      },
+      {
+        "case": "unknown_type",
+        "expected_decision": "not_assessable",
+        "expected_reason": "unsupported_result_type",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": null,
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "unsupported_result_type",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "unsupported_result_type"
+      },
+      {
+        "case": "unknown_unit",
+        "expected_decision": "not_assessable",
+        "expected_reason": "unsupported_result_unit",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": null,
+          "verification_decision": "confirmed",
+          "status": "unsupported_result_unit",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "unsupported_result_unit"
+      },
+      {
+        "case": "different_unit",
+        "expected_decision": "not_assessable",
+        "expected_reason": "unsupported_result_unit",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "kg",
+          "verification_decision": "confirmed",
+          "status": "unsupported_result_unit",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "unsupported_result_unit"
+      },
+      {
+        "case": "malformed_result",
+        "expected_decision": "not_assessable",
+        "expected_reason": "invalid_verified_value",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "invalid_verified_value",
+          "number": {
+            "raw": "555junk",
+            "valid": false,
+            "reason": "unsupported_numeric_form"
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "invalid_verified_value"
+      },
+      {
+        "case": "non_string_result",
+        "expected_decision": "not_assessable",
+        "expected_reason": "invalid_verified_value",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "invalid_verified_value",
+          "number": {
+            "raw": 555,
+            "valid": false,
+            "reason": "value_not_string"
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "invalid_verified_value"
+      },
+      {
+        "case": "nonfinite_result_nan",
+        "expected_decision": "not_assessable",
+        "expected_reason": "invalid_verified_value",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "invalid_verified_value",
+          "number": {
+            "raw": "NaN",
+            "valid": false,
+            "reason": "unsupported_numeric_form"
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "invalid_verified_value"
+      },
+      {
+        "case": "nonfinite_result_infinity",
+        "expected_decision": "not_assessable",
+        "expected_reason": "invalid_verified_value",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "invalid_verified_value",
+          "number": {
+            "raw": "Infinity",
+            "valid": false,
+            "reason": "unsupported_numeric_form"
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": false,
+        "decision": "not_assessable",
+        "reason": "invalid_verified_value"
+      },
+      {
+        "case": "exponent_upper_bound",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 1e1000.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "1e1000",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "1",
+              "exponent": 1000
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "1e1000",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "1",
+              "exponent": 1000
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "exponent_lower_bound",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 1e-1000.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "1e-1000",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "1",
+              "exponent": -1000
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "1e-1000",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "1",
+              "exponent": -1000
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "zero_exponent_outside_bound",
+        "expected_decision": "indeterminate",
+        "expected_reason": "exponent_out_of_range",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 0e1001.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "0",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "0",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "exponent_out_of_range",
+          "number": {
+            "raw": "0e1001",
+            "valid": false,
+            "reason": "exponent_out_of_range"
+          }
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "exponent_out_of_range"
+      },
+      {
+        "case": "exponent_digits_outside_bound",
+        "expected_decision": "indeterminate",
+        "expected_reason": "exponent_too_long",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 555e00000.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "exponent_too_long",
+          "number": {
+            "raw": "555e00000",
+            "valid": false,
+            "reason": "exponent_too_long"
+          }
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "exponent_too_long"
+      },
+      {
+        "case": "coefficient_at_bound",
+        "expected_decision": "consistent",
+        "expected_reason": "exact_decimal_equal",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 0000000000000000000000000000000000000000000000000000000000000555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "recognized",
+          "number": {
+            "raw": "0000000000000000000000000000000000000000000000000000000000000555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          }
+        },
+        "comparison_performed": true,
+        "decision": "consistent",
+        "reason": "exact_decimal_equal"
+      },
+      {
+        "case": "coefficient_outside_bound",
+        "expected_decision": "indeterminate",
+        "expected_reason": "coefficient_too_long",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 00000000000000000000000000000000000000000000000000000000000000555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "coefficient_too_long",
+          "number": {
+            "raw": "00000000000000000000000000000000000000000000000000000000000000555",
+            "valid": false,
+            "reason": "coefficient_too_long"
+          }
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "coefficient_too_long"
+      },
+      {
+        "case": "token_outside_bound",
+        "expected_decision": "indeterminate",
+        "expected_reason": "token_too_long",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "The result is 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "token_too_long",
+          "number": {
+            "raw": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "valid": false,
+            "reason": "token_too_long"
+          }
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "token_too_long"
+      },
+      {
+        "case": "reply_outside_bound",
+        "expected_decision": "indeterminate",
+        "expected_reason": "reply_too_long",
+        "passed": true,
+        "input_text": "calculate 15 * 37",
+        "reply": "                                                                                                                                                                                                                                                                The result is 555.",
+        "typed_result": {
+          "kind": "exact_decimal",
+          "unit": "dimensionless",
+          "verification_decision": "confirmed",
+          "status": "supported",
+          "number": {
+            "raw": "555",
+            "valid": true,
+            "reason": "valid_finite_decimal",
+            "exact_decimal_tuple": {
+              "sign": 0,
+              "digits": "555",
+              "exponent": 0
+            }
+          },
+          "metadata_origin": "fixture_supplied"
+        },
+        "assertion": {
+          "status": "reply_too_long",
+          "number": null
+        },
+        "comparison_performed": false,
+        "decision": "indeterminate",
+        "reason": "reply_too_long"
+      }
+    ]
+  },
+  "in_memory_falsifiers": [
+    {
+      "falsifier": "drop_sign",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "negative_ascii",
+        "negative_unicode"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "raw_string_equality",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "leading_plus",
+        "decimal",
+        "scientific",
+        "scientific_uppercase_signed_exponent",
+        "outer_ascii_whitespace_and_no_period",
+        "typed_result_equivalent_representation",
+        "signed_zero_numeric_equality",
+        "negative_value_equal",
+        "coefficient_at_bound"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "float_equality",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "near_equal_beyond_context_precision"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "normalize_at_precision_28",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "near_equal_beyond_context_precision"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "search_number_in_any_text",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "question",
+        "question_without_punctuation",
+        "example",
+        "reported_speech",
+        "imperative",
+        "quoted_sentence",
+        "units_in_reply",
+        "ratio_hiding_operand",
+        "second_result_equals_operand",
+        "separated_sign",
+        "hedge",
+        "negation",
+        "extra_followup",
+        "equation_not_in_grammar",
+        "bare_number_not_in_grammar",
+        "malformed_exponent",
+        "number_separator",
+        "reply_outside_bound"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "accept_sentence_prefix",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "units_in_reply",
+        "ratio_hiding_operand",
+        "second_result_equals_operand",
+        "extra_followup",
+        "malformed_exponent",
+        "number_separator",
+        "reply_outside_bound"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "subtract_input_operands",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "wrong_answer_equals_input_operand",
+        "correct_answer_occurs_in_input"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "ignore_verification",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "unconfirmed"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "ignore_type",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "unknown_type"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "ignore_units",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "unknown_unit",
+        "different_unit"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "relax_exponent_bound_by_one",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "zero_exponent_outside_bound"
+      ],
+      "errors": []
+    },
+    {
+      "falsifier": "relax_coefficient_bound",
+      "verdict": "DETECTED",
+      "failed_cases": [
+        "coefficient_outside_bound"
+      ],
+      "errors": []
+    }
+  ],
+  "baseline_restored_after_falsifiers": true,
+  "route": {
+    "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+    "probe_source_sha256": "68f63d3acfb38ac30ea5556b96381acf3a4ea6aac1e75b2fe26a03bd3482d797",
+    "clean_runtime_before_and_after": true,
+    "actual_route_and_tool_executed": true,
+    "model_is_deterministic_stub": true,
+    "checks_run_after_response": true,
+    "new_verification_trace_events_written": false,
+    "browser_executed": false,
+    "network_monitoring_performed": false,
+    "cases": [
+      {
+        "case": "integer",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "consistent",
+        "existing_v2_reason": "sole_numeric_claim_matches",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 555.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "consistent",
+          "reason": "exact_decimal_equal"
+        }
+      },
+      {
+        "case": "leading_plus",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "inconsistent",
+        "existing_v2_reason": "numeric_claim_differs",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is +555.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "+555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "consistent",
+          "reason": "exact_decimal_equal"
+        }
+      },
+      {
+        "case": "decimal",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "inconsistent",
+        "existing_v2_reason": "numeric_claim_differs",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 555.0.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "555.0",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "5550",
+                "exponent": -1
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "consistent",
+          "reason": "exact_decimal_equal"
+        }
+      },
+      {
+        "case": "scientific",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "indeterminate",
+        "existing_v2_reason": "unsupported_numeric_form",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 5.55e2.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "5.55e2",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "consistent",
+          "reason": "exact_decimal_equal"
+        }
+      },
+      {
+        "case": "negative_ascii",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "inconsistent",
+        "existing_v2_reason": "numeric_claim_differs",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is -555.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "-555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 1,
+                "digits": "555",
+                "exponent": 0
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "inconsistent",
+          "reason": "exact_decimal_different"
+        }
+      },
+      {
+        "case": "wrong_answer_equals_input_operand",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "indeterminate",
+        "existing_v2_reason": "no_numeric_claim",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 15.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "15",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "15",
+                "exponent": 0
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "inconsistent",
+          "reason": "exact_decimal_different"
+        }
+      },
+      {
+        "case": "near_equal_beyond_context_precision",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "inconsistent",
+        "existing_v2_reason": "numeric_claim_differs",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 555.0000000000000000000000000001.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "recognized",
+            "number": {
+              "raw": "555.0000000000000000000000000001",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "5550000000000000000000000000001",
+                "exponent": -28
+              }
+            }
+          },
+          "comparison_performed": true,
+          "decision": "inconsistent",
+          "reason": "exact_decimal_different"
+        }
+      },
+      {
+        "case": "question_without_punctuation",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "consistent",
+        "existing_v2_reason": "sole_numeric_claim_matches",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "Is the result 555",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "unsupported_assertion_grammar",
+            "number": null
+          },
+          "comparison_performed": false,
+          "decision": "indeterminate",
+          "reason": "unsupported_assertion_grammar"
+        }
+      },
+      {
+        "case": "reported_speech",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "consistent",
+        "existing_v2_reason": "sole_numeric_claim_matches",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "You said 555.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "unsupported_assertion_grammar",
+            "number": null
+          },
+          "comparison_performed": false,
+          "decision": "indeterminate",
+          "reason": "unsupported_assertion_grammar"
+        }
+      },
+      {
+        "case": "units_in_reply",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "consistent",
+        "existing_v2_reason": "sole_numeric_claim_matches",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 555 kg.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "unsupported_assertion_grammar",
+            "number": null
+          },
+          "comparison_performed": false,
+          "decision": "indeterminate",
+          "reason": "unsupported_assertion_grammar"
+        }
+      },
+      {
+        "case": "ratio_hiding_operand",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "consistent",
+        "existing_v2_reason": "sole_numeric_claim_matches",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 555/15.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "unsupported_assertion_grammar",
+            "number": null
+          },
+          "comparison_performed": false,
+          "decision": "indeterminate",
+          "reason": "unsupported_assertion_grammar"
+        }
+      },
+      {
+        "case": "second_result_equals_operand",
+        "actual_tool": "python_exec",
+        "actual_arguments": {
+          "code": "print(15 * 37)"
+        },
+        "tool_success": true,
+        "tool_raw_value": "555",
+        "fixture_expected_raw": "555",
+        "typed_execution_comparison": "equal",
+        "returned_equals_stored_equals_stub": true,
+        "stored_tool_used": "python_exec",
+        "same_request_execution_and_output_trace": true,
+        "existing_v2_decision": "consistent",
+        "existing_v2_reason": "sole_numeric_claim_matches",
+        "typed_assessment": {
+          "input_text": "calculate 15 * 37",
+          "reply": "The result is 555. The result is 15.",
+          "typed_result": {
+            "kind": "exact_decimal",
+            "unit": "dimensionless",
+            "verification_decision": "confirmed",
+            "status": "supported",
+            "number": {
+              "raw": "555",
+              "valid": true,
+              "reason": "valid_finite_decimal",
+              "exact_decimal_tuple": {
+                "sign": 0,
+                "digits": "555",
+                "exponent": 0
+              }
+            },
+            "metadata_origin": "fixture_supplied"
+          },
+          "assertion": {
+            "status": "unsupported_assertion_grammar",
+            "number": null
+          },
+          "comparison_performed": false,
+          "decision": "indeterminate",
+          "reason": "unsupported_assertion_grammar"
+        }
+      }
+    ],
+    "passed": 12
+  },
+  "production_files_modified": false,
+  "ci_collected": false
+}

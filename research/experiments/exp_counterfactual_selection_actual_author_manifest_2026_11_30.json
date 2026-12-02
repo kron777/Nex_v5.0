@@ -1,0 +1,360 @@
+{
+  "status": "accepted_author_execution_with_separate_disclosed_failed_authoring_attempt",
+  "recorded_utc": "2026-11-30T14:56:46.879419+00:00",
+  "author": "/root/formatter_followthrough",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "driver": {
+    "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+    "bytes": 42372,
+    "sha256": "eb31455e5a0f2af3a6807e521f1792f55fe930310a2a2371ece28a80e5cf3946"
+  },
+  "accepted_attempt": {
+    "execution": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author_attempt_2.execution.json",
+      "bytes": 1249,
+      "sha256": "96249266e1c6c665e77b350d873ea8fa5a16be69919b5a1f7f70ccf11d8c35a0"
+    },
+    "results": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author.final.results.json",
+      "bytes": 482547,
+      "sha256": "b568a72bc201f075259189c6a1433fbace276addfc4c743dc00bf0ca5bb64c0a"
+    },
+    "command": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+      "--code",
+      "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505",
+      "--workdir",
+      "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final",
+      "--output",
+      "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author.final.results.json",
+      "--containment-helper",
+      "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+    ],
+    "returncode": 0,
+    "started_utc": "2026-11-30T14:50:00.961182+00:00",
+    "finished_utc": "2026-11-30T14:50:02.147965+00:00",
+    "semantic_projection_sha256": "875f431bc0ce7c63e25c0e404850a5e61999a14adbe2a3a1d1e5b150826578e7",
+    "selected_problem_ids": [
+      1,
+      1,
+      2
+    ],
+    "real_times": {
+      "A_initial": 1796050201.6742723,
+      "B": 1796050201.675562,
+      "A_after_touch": 1796050201.8126214
+    },
+    "strict_ordering": "A_initial < B < A_after_touch",
+    "actual_calls": {
+      "ProblemMemory.open": 2,
+      "tag_protocol.generate": 2,
+      "SelfNarrative.write_narrative": 2,
+      "CounterfactualNode.tick": 3,
+      "CounterfactualNode._process_one": 3,
+      "TimeFetch.fetch_from_beliefs": 3,
+      "ProblemMemory.touch": 1,
+      "TaggingBeliefWriter.write": 0,
+      "Writer.__init__": 12,
+      "Writer._run": 12,
+      "Writer.close": 12
+    },
+    "actual_tick_reader_calls": 6,
+    "actual_producer_writes_after_initialization": 5,
+    "tick_states": [
+      {
+        "name": "counterfactual_node",
+        "tick_count": 1,
+        "problems_processed": 0,
+        "candidates_accepted": 0,
+        "promotions_total": 0,
+        "interval_seconds": 300.0
+      },
+      {
+        "name": "counterfactual_node",
+        "tick_count": 2,
+        "problems_processed": 0,
+        "candidates_accepted": 0,
+        "promotions_total": 0,
+        "interval_seconds": 300.0
+      },
+      {
+        "name": "counterfactual_node",
+        "tick_count": 3,
+        "problems_processed": 0,
+        "candidates_accepted": 0,
+        "promotions_total": 0,
+        "interval_seconds": 300.0
+      }
+    ],
+    "close_receipts": [
+      {
+        "db": "beliefs",
+        "elapsed_seconds": 0.0004300250000142114,
+        "worker_reference_cleared": true,
+        "pending_requests": 0
+      },
+      {
+        "db": "sense",
+        "elapsed_seconds": 0.0030215239999051846,
+        "worker_reference_cleared": true,
+        "pending_requests": 0
+      },
+      {
+        "db": "dynamic",
+        "elapsed_seconds": 0.0003110170000582002,
+        "worker_reference_cleared": true,
+        "pending_requests": 0
+      },
+      {
+        "db": "intel",
+        "elapsed_seconds": 0.0002850379999017605,
+        "worker_reference_cleared": true,
+        "pending_requests": 0
+      },
+      {
+        "db": "conversations",
+        "elapsed_seconds": 0.003229476000115028,
+        "worker_reference_cleared": true,
+        "pending_requests": 0
+      },
+      {
+        "db": "probes",
+        "elapsed_seconds": 0.000253840999903332,
+        "worker_reference_cleared": true,
+        "pending_requests": 0
+      }
+    ],
+    "ownership": "The actual node has the real TaggingBeliefWriter around the canonical beliefs Writer, with zero wrapper write calls on this empty-retrieval branch. A separate reference to the canonical inner Writer is retained only to inspect its lifecycle. ProblemMemory, SelfNarrative and the node share the canonical conversations Reader/Writer.",
+    "restoration": {
+      "instance_io_wrappers_removed": true,
+      "profile_hooks": true,
+      "shared_time_function": true,
+      "environment": true,
+      "new_python_threads_absent": true
+    },
+    "runtime_entry_count_including_ignored": 1101,
+    "known_external_path_count": 15,
+    "runtime_and_named_external_paths_unchanged": true,
+    "stderr_empty": true,
+    "error_ring_empty": true,
+    "named_network_attempts_empty": true,
+    "private_retained_files": [
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/beliefs.db",
+        "bytes": 503808,
+        "sha256": "e64542ff3f4b80b7a82b7e6fd7a6ef51ab28b759961219dfab4783d8206052b9"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/beliefs.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/beliefs.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/conversations.db",
+        "bytes": 282624,
+        "sha256": "132ef8b4c964568d8ecca9b8aee7a223f268f1fc768f9189bfa9a831b5b984e6"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/conversations.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/conversations.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/dynamic.db",
+        "bytes": 339968,
+        "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/dynamic.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/dynamic.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/intel.db",
+        "bytes": 32768,
+        "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/intel.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/intel.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/probes.db",
+        "bytes": 32768,
+        "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/probes.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/probes.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/sense.db",
+        "bytes": 20480,
+        "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/sense.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/data/sense.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final/integrity.json",
+        "bytes": 2920,
+        "sha256": "d68c5b4f36ff90caaefa7f0557fc7bdf9e3d97c2d305aa364a00461e8f1bcfe1"
+      }
+    ]
+  },
+  "failed_authoring_attempt": {
+    "status": "failed_instrument_cleanup_observation_excluded_from_accepted_results",
+    "execution": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author_attempt_1.execution.json",
+      "bytes": 1723,
+      "sha256": "c98683ada5a781192d244e1e68af14b1ffd01bda2f031a93ae664dd0fb96da8a"
+    },
+    "original_source_archive": {
+      "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author_attempt_1.source.json",
+      "bytes": 43839,
+      "sha256": "bd19262aeba089f900a7899585836f0d113c50d21c01c9baba1e9cc7e0495ac7"
+    },
+    "original_source_sha256": "95f3ffec09f8915b66d83fe1723f9fc865f064c44baec7fcacc40a4a2b741e94",
+    "original_source_archive_verified_by_rehash": true,
+    "returncode": 1,
+    "failure": "AttributeError during instrument cleanup observation: TaggingBeliefWriter has no private _thread attribute. The observer wrongly inspected the wrapper rather than retaining its canonical inner Writer.",
+    "scope": "No complete accepted results receipt exists for this attempt. The three scheduled selection actions had been reached, but the interrupted cleanup did not observe every remaining Writer drained. This failed attempt is not an additional passed case or production failure.",
+    "correction": "Retain canonical inner Writer handles for lifecycle inspection while preserving the real wrapped beliefs owner. Restore each observer and attempt each Writer close independently so one cleanup-observation failure does not skip later cleanup; reject any recorded close errors.",
+    "runtime_and_named_external_paths_unchanged": true,
+    "private_partial_files": [
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/beliefs.db",
+        "bytes": 503808,
+        "sha256": "e0c314d7eb1161b2be1702f23cb90e194dee1fd6a3d81034df273b80ba1b7714"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/conversations.db",
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/conversations.db-shm",
+        "bytes": 32768,
+        "sha256": "5b5d10dd038fadc92459b451f9e66bb11836e06aab50239bbde8717c9928afdb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/conversations.db-wal",
+        "bytes": 852872,
+        "sha256": "4016a4e1d653c73441f0239775fe37d646d554b195772f8613521fdff7dd2968"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/dynamic.db",
+        "bytes": 339968,
+        "sha256": "3b8197a575179f2100aef59625e043cce53fa53d5ee8f5ee2ca7b1a8e341299a"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/dynamic.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/dynamic.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/intel.db",
+        "bytes": 32768,
+        "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/intel.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/intel.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/probes.db",
+        "bytes": 32768,
+        "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/probes.db-shm",
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/probes.db-wal",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/sense.db",
+        "bytes": 4096,
+        "sha256": "0ab48b25cba617ed3a4acca0161813b314c095ef63544bb4af60769eb1012977"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/sense.db-shm",
+        "bytes": 32768,
+        "sha256": "96c2f64b669131f04f4d936b6f8096b5f093c268ba552739f8bb6bfd79a0d71b"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/data/sense.db-wal",
+        "bytes": 37112,
+        "sha256": "40ca609efb89ce6695146ec0ac03ce109ddb6ba06b1a9ee554e6e928ec4bfb92"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run/integrity.json",
+        "bytes": 2920,
+        "sha256": "d68c5b4f36ff90caaefa7f0557fc7bdf9e3d97c2d305aa364a00461e8f1bcfe1"
+      }
+    ]
+  },
+  "comparison_scope": "The semantic digest covers the explicitly named projection only. Complete raw receipts, actual times, SQL, ownership and closed stores require the independent full-receipt review; this manifest makes no complete raw-byte equality claim.",
+  "limits": [
+    "Three manual healthy-empty retrieval observations; no timed background scheduling or wall-time starvation measurement.",
+    "Two real ProblemMemory producers and narrative hooks, one externally scheduled original touch call; Fountain and its host flags are not executed or measured.",
+    "No refinement, Gate, candidate insertion, promotion, nonbuildable or other problem-state branches.",
+    "Named Python error/network/profile hooks and 15 known external paths are bounded evidence, not universal I/O monitoring.",
+    "No production changes, policy reconciliation, fairness contract, repair, activation, merge or Phase/Gate advancement."
+  ],
+  "protocol_followthrough": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-core-protocol/counterfactual-selection-next-protocol.scope-review-followthrough.json",
+    "bytes": 2317,
+    "sha256": "51f7e2f7f9410089c9f584448e927ecf8d2b0a2b36cab9d7097416bb7afe3b79"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "execution_status": "Source inspection only. No G59 fixture, prior test, mutation control, CI or extracted probe was executed by this review. Parent retains assignment/publication authority.",
+  "independent_source_inventory": {
+    "additional_execution_requirement": "Pin every actually loaded runtime Python source independently; retain any union beyond named preflight sources.",
+    "all_compared_to_exact_505_git_blobs": true,
+    "first_receipt_pins": 29,
+    "named_runtime_and_test_pins": 33,
+    "not_claimed_exhaustive_for_execution_imports": true,
+    "supplemental_pins": 4
+  },
+  "kind": "independent_protocol_source_and_scope_review",
+  "marginal_value_and_overlap": [
+    {
+      "already_covers": "Original close followed by resume reports closed. New protocol must not claim that fact as previously untested.",
+      "prior": "tests/test_problem_memory.py::test_close_sets_state"
+    },
+    {
+      "already_covers": "Canonical CRUD/open-only retrieval components; no inspected joined real closed-selected Fountain boundary.",
+      "prior": "tests/test_problem_memory.py::test_list_open_excludes_closed and matching/formatting tests"
+    },
+    {
+      "already_covers": "Real PM.open cohort and original Fountain prompt constructor positive case; no supplied WorldBridge selector, close/resume sequence or parallel matcher sequence.",
+      "prior": "tests/test_budgie_break.py::TestProblemOverride::test_open_problem_appears_in_prompt"
+    },
+    {
+      "already_covers": "Six synthetic state/observation cases and two cooldowns through exact excerpts; classifier, clock, row projection and writer are adapters. Proposed actual experiment improves one selected closed-state composition only.",
+      "prior": "research/NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md"
+    },
+    {
+      "limitation": "No additional same integrated actual close/resume-to-Fountain sequence was located within the inspected scope; this is not an exhaustive global novelty proof.",
+      "prior": "Scoped local test/research scans and three all-state remote PR searches"
+    },
+    {
+      "new_boundary": "Same three original producer rows and original transition, real classifier/minimum-pool SQL, real WorldBridge healthy empty predicate/log, full original prompt assembly, and the normal matcher plus resume read on the selected row."
+    }
+  ],
+  "policy_and_ownership_limits": "G59 stuck lifecycle, wording contract, full cooldown/writeback question, E04 completeness, G80 reanimation and model uptake remain open/unmeasured. No repair, policy selection, host activation, repository edits, remote claim, merge, deployment or Gate advancement is authorized or implied by this review. Parent must recheck ownership before execution assignment.",
+  "protocol": {
+    "bytes": 21493,
+    "path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+    "sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132"
+  },
+  "receipt_artifacts": [
+    {
+      "bytes": 16401,
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/runtime-source-pins-and-test-inventory.json",
+      "sha256": "279a06f5269ff292e003a7c1835daa2d06f653e0d251c230665e3966e9b02c2e"
+    },
+    {
+      "bytes": 2586,
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/dynamic-argument-source-pins.json",
+      "sha256": "5d268cdba91ffe7996be79551fe621f02acee7ddc106e62f2fd81afa44511c00"
+    },
+    {
+      "bytes": 1704,
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/remote-scope-search.json",
+      "sha256": "02cb10930dbac9bc0d532452de012a8330741d7dd1b051c142059aacdb9b6473"
+    },
+    {
+      "bytes": 3572,
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/source-revision-comparison.json",
+      "sha256": "5728461b27f7312e4e5920c20a94c77f1c80dd97793c9b300a8d7e9556bcc4c7"
+    }
+  ],
+  "required_evidence_and_qualifications": [
+    "Core success must be asserted outside production catches: healthy original selector SQL and classifier decisions, both WorldBridge sense reads, [] return, and the real no_active_streams log row with injected=0 despite mark_injected=True.",
+    "Count the complete original selected problem block, not just title presence. Retain full actual prompt, retrieval manifest and pending id/title/description projection alongside the full stored state.",
+    "After closure, normal matching must be supported by successful state=open retrieval and the complete closed row still stored; no universal unreachability or forgetting claim follows.",
+    "Close changes only P state/resolved_at/last_touched_at; resolved and touched use one original timestamp. Four narrative rows and original successful writes, plus real tag returns/stderr fallback check, establish producer success.",
+    "Resume returns exactly nine selected columns and parsed observations, not stored tags. Compare that projection separately from the complete unchanged raw row and tags.",
+    "Three direct builds leave _total_fires, _last_fire_ts and _last_problem_injection_ts at constructor zero. No generate/_generate, observation writeback, cooldown floor boundary, FocusLoop stuck transition, or reanimation consumer executes.",
+    "Six self_binding.bind units are predicted through two original recursive-self routes per build. Retain actual self_state/history writes. Its state!=closed attention row may change only if P was its selected latest row; no forced changed-context assertion.",
+    "Real random seed/spectrum/example selection, activation, residue, constructor schema/reaping and WorldBridge logs are legitimate changes. Full prompts and stores need not equal across stages or reproductions.",
+    "Original errors.record DEBUG calls and _to_disk filtering must execute. Fresh canonical ancillary schemas such as identity_log can be absent; source-owned caught exceptions and original schema-tripwire ERROR logs must be retained and attributed, not silently repaired or confused with core healthy-empty reads.",
+    "Reader/Writer API observers are not universal SQL tracing. Direct canonical connect paths need declared observation scope; statement traces show attempts, not successful fetches. Any missing observation is disclosed.",
+    "Redirect only known external diagnostic destinations, including exact /tmp/nex5_retrieval_history.log; preserve full logs and all runtime/external inventories. Actual network/model attempts remain zero.",
+    "Drain/close all canonical Writers on success/failure, restore instance/class method resolution, profilers, environment and paths; retain failed attempts. Validate complete closed logical stores with original Reader connections and unchanged main DB bytes.",
+    "Freeze final instrument before independent/root runs. Preserve complete raw differences and legitimate random/time identities; a small semantic projection cannot replace complete audit."
+  ],
+  "review_corrections_applied": [
+    "Protocol now states resume equality over its nine-column projection and keeps full stored tags separately.",
+    "Protocol explicitly declares DynamicState crystallizer and drive_detector absent in the status-only graph.",
+    "Review clarified that self_binding attention context can remain unchanged after close depending on the selected row; protocol preserves the actual outcome."
+  ],
+  "reviewed_at_utc": "2026-11-30T15:51:28.769181+00:00",
+  "reviewer": "/root/formatter_followthrough",
+  "runtime": {
+    "clean_porcelain_at_review": true,
+    "head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+    "path": "/workspace/scratch/2c1bbb32384d/nex-problem-narrative505",
+    "tree": "f5b12c89608784b851fdaff9294eb542c06cf972"
+  },
+  "scope_review": {
+    "clock_scope": "Original physical clocks only; no historical rows, manufactured waits, global or module clock replacement, or random/SQL-order override.",
+    "cohort": "Quartz orbit 17 / Cobalt river 29 / Velvet signal 43 with the exact protocol descriptions; three original opens, real tags and three persisted Stage SelfNarrative hooks.",
+    "dynamic_arguments": "Original initialized Bonsai, Stage-2 Membrane and DynamicState.status plus exact source caller count/tier SQL. Required crystallizer and drive_detector fields are explicitly absent in this status-only graph and are not read by status.",
+    "model_boundary": "Real VoiceClient object may be constructed, but its guarded callback must never be invoked. This is original prompt assembly, not a model request or response experiment.",
+    "ownership": "Real canonical six-store initialization and Writer workers; shared PM/Stage SelfNarrative conversations owners, real WorldBridge sense Reader/beliefs Writer, original TaggingBeliefWriter wrapper with canonical inner lifecycle handle. Source boot mapping is verified without starting builders/loops.",
+    "prediction_not_result": {
+      "full_selected_problem_block_count": [
+        1,
+        1,
+        1
+      ],
+      "normal_matcher_target_presence": [
+        1,
+        0,
+        0
+      ],
+      "prompt_selected_ids": "P/P/P"
+    },
+    "selector_constraints": "Each title has a real digit anchor and at least two distinct original tokenizer content words, is not a template, has source-created empty observations and current creation time. All three candidates remain selector-eligible after original closure. Never-injected sort ties require preserving observed SQL order, not inventing an id-order guarantee.",
+    "sequence": "Original build+find_matching, original close(P)+hook then build+find_matching, original resume(P) then build+find_matching. Exactly three builder-owned selectors; P comes from the first measured result, never a hardcoded id."
+  },
+  "source_revision_identity": "Five complete core files (PM, classifier, Fountain generator, crystallizer, WorldBridge) are byte-identical between exact #505 and f1352fafa2e020774cf1cf8943d7c71b7afd46ea, the published extracted study source pin. Separate receipt stores each Git blob and SHA256.",
+  "verdict": "PASS: useful bounded actual producer/parallel-consumer characterization; no material source or scope blocker remains in the reviewed protocol."
+}

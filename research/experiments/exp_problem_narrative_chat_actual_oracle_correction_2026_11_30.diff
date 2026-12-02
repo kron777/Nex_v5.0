@@ -1,0 +1,15 @@
+--- failed_a3e05c1a
++++ corrected_b06a6ad4
+@@ -507,7 +507,11 @@
+                     assert all(r["returned"] and r["exception"] is None for r in source_io)
+                     trace=read_trace(trace_path)
+                     assert one_event(trace,"query_classified")["metadata"]["side"]=="INSIDE"
+-                    assert one_event(trace,"chat_prompt_ready")["metadata"]["prompt"]==user_text
++                    # The original trace sanitizes text-bearing metadata into a
++                    # UTF-8 digest/byte-length record; it does not retain text.
++                    assert one_event(trace,"chat_prompt_ready")["metadata"]["prompt"]=={
++                        "sha256":"sha256:"+sha(user_text.encode("utf-8")),
++                        "length":len(user_text.encode("utf-8")),"value_type":"str"}
+                     candidate_events=[r for r in trace if r["event"] in {"voice_model_reply","anti_repeat_retry_candidate","provenance_retry_candidate"}]
+                     assert [r["event"] for r in candidate_events]==["voice_model_reply"]
+                     assert not [r for r in trace if r["event"] in {"tool_execution","tool_prompt_injected"}]

@@ -1,0 +1,2416 @@
+{
+  "artifact": "Independent complete raw-receipt comparison before normalization",
+  "reference_sha256": "587f69f04b6f0d217eef7ea086f651923cd7cd082e53533c6a3797e60556ec2f",
+  "independent_sha256": "cad5662081bdeba4c1e995857c59dc58ae7fba5d971e57e1e523c541e9689b10",
+  "byte_identical": false,
+  "raw_field_difference_count": 381,
+  "raw_field_differences": [
+    {
+      "path": "/all_observed_io/22/params/0",
+      "kind": "value",
+      "reference": "manual",
+      "independent": "precipitated_from_sense"
+    },
+    {
+      "path": "/all_observed_io/22/params/1",
+      "kind": "value",
+      "reference": "keystone",
+      "independent": "precipitated_from_dynamic"
+    },
+    {
+      "path": "/all_observed_io/22/params/2",
+      "kind": "value",
+      "reference": "precipitated_from_sense",
+      "independent": "behavioural_observation"
+    },
+    {
+      "path": "/all_observed_io/22/params/3",
+      "kind": "value",
+      "reference": "practice",
+      "independent": "manual"
+    },
+    {
+      "path": "/all_observed_io/22/params/4",
+      "kind": "value",
+      "reference": "precipitated_from_dynamic",
+      "independent": "fountain_insight"
+    },
+    {
+      "path": "/all_observed_io/22/params/5",
+      "kind": "value",
+      "reference": "identity",
+      "independent": "keystone_seed"
+    },
+    {
+      "path": "/all_observed_io/22/params/6",
+      "kind": "value",
+      "reference": "synergized",
+      "independent": "reification_recognition"
+    },
+    {
+      "path": "/all_observed_io/22/params/7",
+      "kind": "value",
+      "reference": "auto_probe",
+      "independent": "practice"
+    },
+    {
+      "path": "/all_observed_io/22/params/8",
+      "kind": "value",
+      "reference": "keystone_seed",
+      "independent": "self_location"
+    },
+    {
+      "path": "/all_observed_io/22/params/9",
+      "kind": "value",
+      "reference": "self_location",
+      "independent": "keystone"
+    },
+    {
+      "path": "/all_observed_io/22/params/10",
+      "kind": "value",
+      "reference": "behavioural_observation",
+      "independent": "identity"
+    },
+    {
+      "path": "/all_observed_io/22/params/11",
+      "kind": "value",
+      "reference": "fountain_insight",
+      "independent": "auto_probe"
+    },
+    {
+      "path": "/all_observed_io/22/params/12",
+      "kind": "value",
+      "reference": "reification_recognition",
+      "independent": "synergized"
+    },
+    {
+      "path": "/all_observed_io/42/params/0",
+      "kind": "value",
+      "reference": "manual",
+      "independent": "precipitated_from_sense"
+    },
+    {
+      "path": "/all_observed_io/42/params/1",
+      "kind": "value",
+      "reference": "keystone",
+      "independent": "precipitated_from_dynamic"
+    },
+    {
+      "path": "/all_observed_io/42/params/2",
+      "kind": "value",
+      "reference": "precipitated_from_sense",
+      "independent": "behavioural_observation"
+    },
+    {
+      "path": "/all_observed_io/42/params/3",
+      "kind": "value",
+      "reference": "practice",
+      "independent": "manual"
+    },
+    {
+      "path": "/all_observed_io/42/params/4",
+      "kind": "value",
+      "reference": "precipitated_from_dynamic",
+      "independent": "fountain_insight"
+    },
+    {
+      "path": "/all_observed_io/42/params/5",
+      "kind": "value",
+      "reference": "identity",
+      "independent": "keystone_seed"
+    },
+    {
+      "path": "/all_observed_io/42/params/6",
+      "kind": "value",
+      "reference": "synergized",
+      "independent": "reification_recognition"
+    },
+    {
+      "path": "/all_observed_io/42/params/7",
+      "kind": "value",
+      "reference": "auto_probe",
+      "independent": "practice"
+    },
+    {
+      "path": "/all_observed_io/42/params/8",
+      "kind": "value",
+      "reference": "keystone_seed",
+      "independent": "self_location"
+    },
+    {
+      "path": "/all_observed_io/42/params/9",
+      "kind": "value",
+      "reference": "self_location",
+      "independent": "keystone"
+    },
+    {
+      "path": "/all_observed_io/42/params/10",
+      "kind": "value",
+      "reference": "behavioural_observation",
+      "independent": "identity"
+    },
+    {
+      "path": "/all_observed_io/42/params/11",
+      "kind": "value",
+      "reference": "fountain_insight",
+      "independent": "auto_probe"
+    },
+    {
+      "path": "/all_observed_io/42/params/12",
+      "kind": "value",
+      "reference": "reification_recognition",
+      "independent": "synergized"
+    },
+    {
+      "path": "/all_observed_io/72/params/0",
+      "kind": "value",
+      "reference": "manual",
+      "independent": "precipitated_from_sense"
+    },
+    {
+      "path": "/all_observed_io/72/params/1",
+      "kind": "value",
+      "reference": "keystone",
+      "independent": "precipitated_from_dynamic"
+    },
+    {
+      "path": "/all_observed_io/72/params/2",
+      "kind": "value",
+      "reference": "precipitated_from_sense",
+      "independent": "behavioural_observation"
+    },
+    {
+      "path": "/all_observed_io/72/params/3",
+      "kind": "value",
+      "reference": "practice",
+      "independent": "manual"
+    },
+    {
+      "path": "/all_observed_io/72/params/4",
+      "kind": "value",
+      "reference": "precipitated_from_dynamic",
+      "independent": "fountain_insight"
+    },
+    {
+      "path": "/all_observed_io/72/params/5",
+      "kind": "value",
+      "reference": "identity",
+      "independent": "keystone_seed"
+    },
+    {
+      "path": "/all_observed_io/72/params/6",
+      "kind": "value",
+      "reference": "synergized",
+      "independent": "reification_recognition"
+    },
+    {
+      "path": "/all_observed_io/72/params/7",
+      "kind": "value",
+      "reference": "auto_probe",
+      "independent": "practice"
+    },
+    {
+      "path": "/all_observed_io/72/params/8",
+      "kind": "value",
+      "reference": "keystone_seed",
+      "independent": "self_location"
+    },
+    {
+      "path": "/all_observed_io/72/params/9",
+      "kind": "value",
+      "reference": "self_location",
+      "independent": "keystone"
+    },
+    {
+      "path": "/all_observed_io/72/params/10",
+      "kind": "value",
+      "reference": "behavioural_observation",
+      "independent": "identity"
+    },
+    {
+      "path": "/all_observed_io/72/params/11",
+      "kind": "value",
+      "reference": "fountain_insight",
+      "independent": "auto_probe"
+    },
+    {
+      "path": "/all_observed_io/72/params/12",
+      "kind": "value",
+      "reference": "reification_recognition",
+      "independent": "synergized"
+    },
+    {
+      "path": "/cases/0/behavioural_cache/timestamp_real",
+      "kind": "value",
+      "reference": 1796044948.1341853,
+      "independent": 1796045058.0103958
+    },
+    {
+      "path": "/cases/0/harmonizer_cache/timestamp_real",
+      "kind": "value",
+      "reference": 1796044948.1346717,
+      "independent": 1796045058.0109167
+    },
+    {
+      "path": "/cases/0/io/5/params/0",
+      "kind": "value",
+      "reference": "manual",
+      "independent": "precipitated_from_sense"
+    },
+    {
+      "path": "/cases/0/io/5/params/1",
+      "kind": "value",
+      "reference": "keystone",
+      "independent": "precipitated_from_dynamic"
+    },
+    {
+      "path": "/cases/0/io/5/params/2",
+      "kind": "value",
+      "reference": "precipitated_from_sense",
+      "independent": "behavioural_observation"
+    },
+    {
+      "path": "/cases/0/io/5/params/3",
+      "kind": "value",
+      "reference": "practice",
+      "independent": "manual"
+    },
+    {
+      "path": "/cases/0/io/5/params/4",
+      "kind": "value",
+      "reference": "precipitated_from_dynamic",
+      "independent": "fountain_insight"
+    },
+    {
+      "path": "/cases/0/io/5/params/5",
+      "kind": "value",
+      "reference": "identity",
+      "independent": "keystone_seed"
+    },
+    {
+      "path": "/cases/0/io/5/params/6",
+      "kind": "value",
+      "reference": "synergized",
+      "independent": "reification_recognition"
+    },
+    {
+      "path": "/cases/0/io/5/params/7",
+      "kind": "value",
+      "reference": "auto_probe",
+      "independent": "practice"
+    },
+    {
+      "path": "/cases/0/io/5/params/8",
+      "kind": "value",
+      "reference": "keystone_seed",
+      "independent": "self_location"
+    },
+    {
+      "path": "/cases/0/io/5/params/9",
+      "kind": "value",
+      "reference": "self_location",
+      "independent": "keystone"
+    },
+    {
+      "path": "/cases/0/io/5/params/10",
+      "kind": "value",
+      "reference": "behavioural_observation",
+      "independent": "identity"
+    },
+    {
+      "path": "/cases/0/io/5/params/11",
+      "kind": "value",
+      "reference": "fountain_insight",
+      "independent": "auto_probe"
+    },
+    {
+      "path": "/cases/0/io/5/params/12",
+      "kind": "value",
+      "reference": "reification_recognition",
+      "independent": "synergized"
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_ec_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"ec_decision\", \"ts\": 1796044948.132042, \"session\": \"interoception-age-recent_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796044948.135928, \"session\": \"interoception-age-recent_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n",
+        "sha256": "215171e9683dcd5052fd38b21a1c4a57db7376f6a151919d80a145c1ea38277f"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_harmonizer_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"harmonizer_inject\", \"ts\": 1796044948.1354666, \"session\": \"interoception-age-recent_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n",
+        "sha256": "9906e2d4bc2abfd83b12c36e9cf287169e6c4d7ed39e83027422167fc4f06b84"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_sm_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"self_model_inject\", \"ts\": 1796044948.1346257, \"session\": \"interoception-age-recent_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n",
+        "sha256": "b6c31725ee104b8b68a1233ad8bb08eb496db76642f3de877f218b24e8d61543"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1nex5_last_chat_prompt.log",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "=== Chat at 1796044948.1395092 (register=Philosophical) ===\n--- USER PROMPT ---\nDescribe your current inner state.\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nNEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n\nSomeone has just said to you: \"Describe your current inner state.\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify \u2014 stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n",
+        "sha256": "5d6d4bd849e759df47076cc1116dc6c4e9c489336332ed77187bac44969bcc87"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_ec_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"ec_decision\", \"ts\": 1796045058.00824, \"session\": \"interoception-age-recent_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796045058.0121937, \"session\": \"interoception-age-recent_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n",
+        "sha256": "1d8c9719fd0abbd053477152d7771d9444ef140329495074871b588227e153c6"
+      }
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_harmonizer_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"harmonizer_inject\", \"ts\": 1796045058.0117247, \"session\": \"interoception-age-recent_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n",
+        "sha256": "7ed6ed5866fa446841ff6c4cc16bfbd81e5b431f57fd2d60a78591eeb87fc369"
+      }
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_sm_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"self_model_inject\", \"ts\": 1796045058.0108356, \"session\": \"interoception-age-recent_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n",
+        "sha256": "60b3ce960c5e7d91be48276b8387a138f6a149a0f145d6d3aa2414d1fc0a9bfc"
+      }
+    },
+    {
+      "path": "/cases/0/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1nex5_last_chat_prompt.log",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "=== Chat at 1796045058.016473 (register=Philosophical) ===\n--- USER PROMPT ---\nDescribe your current inner state.\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nNEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n\nSomeone has just said to you: \"Describe your current inner state.\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify \u2014 stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n",
+        "sha256": "36177ef9058c5d656f0152571c1ee0bdc62f4d3f4b46ebda3d3ea7cb42945fbc"
+      }
+    },
+    {
+      "path": "/cases/0/model_candidate_events/0/event_id",
+      "kind": "value",
+      "reference": "29b6de360eac45f7b8a2c76767bae154",
+      "independent": "5fb7bb43f16947ee9cab63d2ac208335"
+    },
+    {
+      "path": "/cases/0/model_candidate_events/0/parent_ids/0",
+      "kind": "value",
+      "reference": "40d55344b76d44df9baace832a503225",
+      "independent": "6290fb44a6934b678c859a014b6979ad"
+    },
+    {
+      "path": "/cases/0/model_candidate_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796044948.139713,
+      "independent": 1796045058.0166886
+    },
+    {
+      "path": "/cases/0/model_candidate_events/0/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/server_open_calls/0/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/0/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/1/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/1/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/2/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/2/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/3/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/3/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/0/server_open_calls/4/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/nex5_last_chat_prompt.log",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/nex5_last_chat_prompt.log"
+    },
+    {
+      "path": "/cases/0/trace_events/0/event_id",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1311593,
+      "independent": 1796045058.0073912
+    },
+    {
+      "path": "/cases/0/trace_events/0/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/1/event_id",
+      "kind": "value",
+      "reference": "e350f106f6904f51967205743d57869d",
+      "independent": "7fdac46949bd438aa6c5fe0667f62b4b"
+    },
+    {
+      "path": "/cases/0/trace_events/1/parent_ids/0",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/1/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1316805,
+      "independent": 1796045058.0079105
+    },
+    {
+      "path": "/cases/0/trace_events/1/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/2/event_id",
+      "kind": "value",
+      "reference": "301f11f6f3b14a14929efac2557a541f",
+      "independent": "334cf6dcd32e4b4cac8ade0320bcdac3"
+    },
+    {
+      "path": "/cases/0/trace_events/2/parent_ids/0",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/2/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1335933,
+      "independent": 1796045058.00982
+    },
+    {
+      "path": "/cases/0/trace_events/2/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/3/event_id",
+      "kind": "value",
+      "reference": "1c0755ab23f54bc1973ded30c7568121",
+      "independent": "3a561a6d2383494c8085d237fd1ae6b7"
+    },
+    {
+      "path": "/cases/0/trace_events/3/parent_ids/0",
+      "kind": "value",
+      "reference": "301f11f6f3b14a14929efac2557a541f",
+      "independent": "334cf6dcd32e4b4cac8ade0320bcdac3"
+    },
+    {
+      "path": "/cases/0/trace_events/3/parent_ids/1",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/3/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1339529,
+      "independent": 1796045058.0101643
+    },
+    {
+      "path": "/cases/0/trace_events/3/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/4/event_id",
+      "kind": "value",
+      "reference": "122786d7a8fa4bc5a4725fb3099a8a13",
+      "independent": "68cac797d0424515886f8f5dfa47e031"
+    },
+    {
+      "path": "/cases/0/trace_events/4/parent_ids/0",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/4/parent_ids/1",
+      "kind": "value",
+      "reference": "1c0755ab23f54bc1973ded30c7568121",
+      "independent": "3a561a6d2383494c8085d237fd1ae6b7"
+    },
+    {
+      "path": "/cases/0/trace_events/4/timestamp",
+      "kind": "value",
+      "reference": 1796044948.135612,
+      "independent": 1796045058.0119045
+    },
+    {
+      "path": "/cases/0/trace_events/4/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/5/event_id",
+      "kind": "value",
+      "reference": "4a2e22b0ae7d4735a4d25199a8822225",
+      "independent": "4e2e23b6d11d48fd8f1f62bea8fd95a2"
+    },
+    {
+      "path": "/cases/0/trace_events/5/parent_ids/0",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/5/parent_ids/1",
+      "kind": "value",
+      "reference": "301f11f6f3b14a14929efac2557a541f",
+      "independent": "334cf6dcd32e4b4cac8ade0320bcdac3"
+    },
+    {
+      "path": "/cases/0/trace_events/5/parent_ids/2",
+      "kind": "value",
+      "reference": "122786d7a8fa4bc5a4725fb3099a8a13",
+      "independent": "68cac797d0424515886f8f5dfa47e031"
+    },
+    {
+      "path": "/cases/0/trace_events/5/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1385508,
+      "independent": 1796045058.0153618
+    },
+    {
+      "path": "/cases/0/trace_events/5/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/6/event_id",
+      "kind": "value",
+      "reference": "3bc4f162c8514755895acb445f28b909",
+      "independent": "f4f21a6a58eb405c8894f07ae5c00a7e"
+    },
+    {
+      "path": "/cases/0/trace_events/6/parent_ids/0",
+      "kind": "value",
+      "reference": "4a2e22b0ae7d4735a4d25199a8822225",
+      "independent": "4e2e23b6d11d48fd8f1f62bea8fd95a2"
+    },
+    {
+      "path": "/cases/0/trace_events/6/timestamp",
+      "kind": "value",
+      "reference": 1796044948.138895,
+      "independent": 1796045058.0157566
+    },
+    {
+      "path": "/cases/0/trace_events/6/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/7/event_id",
+      "kind": "value",
+      "reference": "40d55344b76d44df9baace832a503225",
+      "independent": "6290fb44a6934b678c859a014b6979ad"
+    },
+    {
+      "path": "/cases/0/trace_events/7/parent_ids/0",
+      "kind": "value",
+      "reference": "34ba715afa0c47229392773a3f1d1124",
+      "independent": "9356fc362249498cb60e67917350ed9e"
+    },
+    {
+      "path": "/cases/0/trace_events/7/parent_ids/1",
+      "kind": "value",
+      "reference": "301f11f6f3b14a14929efac2557a541f",
+      "independent": "334cf6dcd32e4b4cac8ade0320bcdac3"
+    },
+    {
+      "path": "/cases/0/trace_events/7/parent_ids/2",
+      "kind": "value",
+      "reference": "3bc4f162c8514755895acb445f28b909",
+      "independent": "f4f21a6a58eb405c8894f07ae5c00a7e"
+    },
+    {
+      "path": "/cases/0/trace_events/7/parent_ids/3",
+      "kind": "value",
+      "reference": "122786d7a8fa4bc5a4725fb3099a8a13",
+      "independent": "68cac797d0424515886f8f5dfa47e031"
+    },
+    {
+      "path": "/cases/0/trace_events/7/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1391551,
+      "independent": 1796045058.0161738
+    },
+    {
+      "path": "/cases/0/trace_events/7/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/8/event_id",
+      "kind": "value",
+      "reference": "29b6de360eac45f7b8a2c76767bae154",
+      "independent": "5fb7bb43f16947ee9cab63d2ac208335"
+    },
+    {
+      "path": "/cases/0/trace_events/8/parent_ids/0",
+      "kind": "value",
+      "reference": "40d55344b76d44df9baace832a503225",
+      "independent": "6290fb44a6934b678c859a014b6979ad"
+    },
+    {
+      "path": "/cases/0/trace_events/8/timestamp",
+      "kind": "value",
+      "reference": 1796044948.139713,
+      "independent": 1796045058.0166886
+    },
+    {
+      "path": "/cases/0/trace_events/8/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/9/event_id",
+      "kind": "value",
+      "reference": "b05e572b3a2040ce849028260369e7e4",
+      "independent": "42c253e27368446bb4e401db07a0d808"
+    },
+    {
+      "path": "/cases/0/trace_events/9/parent_ids/0",
+      "kind": "value",
+      "reference": "29b6de360eac45f7b8a2c76767bae154",
+      "independent": "5fb7bb43f16947ee9cab63d2ac208335"
+    },
+    {
+      "path": "/cases/0/trace_events/9/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1400635,
+      "independent": 1796045058.017132
+    },
+    {
+      "path": "/cases/0/trace_events/9/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/10/event_id",
+      "kind": "value",
+      "reference": "ed8f3bae16744af68d2c4003c9c406f9",
+      "independent": "299eed22a3de4ab3b714b9fa75fa454d"
+    },
+    {
+      "path": "/cases/0/trace_events/10/parent_ids/0",
+      "kind": "value",
+      "reference": "b05e572b3a2040ce849028260369e7e4",
+      "independent": "42c253e27368446bb4e401db07a0d808"
+    },
+    {
+      "path": "/cases/0/trace_events/10/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1404636,
+      "independent": 1796045058.0175571
+    },
+    {
+      "path": "/cases/0/trace_events/10/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/11/event_id",
+      "kind": "value",
+      "reference": "6bc23939539d4d7199f1a439a53b0662",
+      "independent": "c96e2927fbce42f2a814f44d7ada162b"
+    },
+    {
+      "path": "/cases/0/trace_events/11/parent_ids/0",
+      "kind": "value",
+      "reference": "b05e572b3a2040ce849028260369e7e4",
+      "independent": "42c253e27368446bb4e401db07a0d808"
+    },
+    {
+      "path": "/cases/0/trace_events/11/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1407096,
+      "independent": 1796045058.0178068
+    },
+    {
+      "path": "/cases/0/trace_events/11/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_events/12/event_id",
+      "kind": "value",
+      "reference": "32a6f6cabcf94c0b91399d8da4d1fa69",
+      "independent": "b24fd5defb0245479f42ac9a72f18d8e"
+    },
+    {
+      "path": "/cases/0/trace_events/12/parent_ids/0",
+      "kind": "value",
+      "reference": "b05e572b3a2040ce849028260369e7e4",
+      "independent": "42c253e27368446bb4e401db07a0d808"
+    },
+    {
+      "path": "/cases/0/trace_events/12/parent_ids/1",
+      "kind": "value",
+      "reference": "ed8f3bae16744af68d2c4003c9c406f9",
+      "independent": "299eed22a3de4ab3b714b9fa75fa454d"
+    },
+    {
+      "path": "/cases/0/trace_events/12/parent_ids/2",
+      "kind": "value",
+      "reference": "6bc23939539d4d7199f1a439a53b0662",
+      "independent": "c96e2927fbce42f2a814f44d7ada162b"
+    },
+    {
+      "path": "/cases/0/trace_events/12/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1409562,
+      "independent": 1796045058.0180688
+    },
+    {
+      "path": "/cases/0/trace_events/12/trace_id",
+      "kind": "value",
+      "reference": "7bcbd73c6955471a98eb3746d18584a5",
+      "independent": "3d3a40c7bd65463b956516bd91b95693"
+    },
+    {
+      "path": "/cases/0/trace_raw_sha256",
+      "kind": "value",
+      "reference": "e7ddde87b3e04622dde0a7d8b04fc4ed66af0cfcd08f76ab182cfcf666bebf73",
+      "independent": "632735754a1c000f8ff2317de25cd5bc3b00d7fd1f8437f3af2e9a482f89a840"
+    },
+    {
+      "path": "/cases/1/behavioural_cache/timestamp_real",
+      "kind": "value",
+      "reference": 1796044948.1341853,
+      "independent": 1796045058.0103958
+    },
+    {
+      "path": "/cases/1/harmonizer_cache/timestamp_real",
+      "kind": "value",
+      "reference": 1796044948.150618,
+      "independent": 1796045058.028073
+    },
+    {
+      "path": "/cases/1/io/5/params/0",
+      "kind": "value",
+      "reference": "manual",
+      "independent": "precipitated_from_sense"
+    },
+    {
+      "path": "/cases/1/io/5/params/1",
+      "kind": "value",
+      "reference": "keystone",
+      "independent": "precipitated_from_dynamic"
+    },
+    {
+      "path": "/cases/1/io/5/params/2",
+      "kind": "value",
+      "reference": "precipitated_from_sense",
+      "independent": "behavioural_observation"
+    },
+    {
+      "path": "/cases/1/io/5/params/3",
+      "kind": "value",
+      "reference": "practice",
+      "independent": "manual"
+    },
+    {
+      "path": "/cases/1/io/5/params/4",
+      "kind": "value",
+      "reference": "precipitated_from_dynamic",
+      "independent": "fountain_insight"
+    },
+    {
+      "path": "/cases/1/io/5/params/5",
+      "kind": "value",
+      "reference": "identity",
+      "independent": "keystone_seed"
+    },
+    {
+      "path": "/cases/1/io/5/params/6",
+      "kind": "value",
+      "reference": "synergized",
+      "independent": "reification_recognition"
+    },
+    {
+      "path": "/cases/1/io/5/params/7",
+      "kind": "value",
+      "reference": "auto_probe",
+      "independent": "practice"
+    },
+    {
+      "path": "/cases/1/io/5/params/8",
+      "kind": "value",
+      "reference": "keystone_seed",
+      "independent": "self_location"
+    },
+    {
+      "path": "/cases/1/io/5/params/9",
+      "kind": "value",
+      "reference": "self_location",
+      "independent": "keystone"
+    },
+    {
+      "path": "/cases/1/io/5/params/10",
+      "kind": "value",
+      "reference": "behavioural_observation",
+      "independent": "identity"
+    },
+    {
+      "path": "/cases/1/io/5/params/11",
+      "kind": "value",
+      "reference": "fountain_insight",
+      "independent": "auto_probe"
+    },
+    {
+      "path": "/cases/1/io/5/params/12",
+      "kind": "value",
+      "reference": "reification_recognition",
+      "independent": "synergized"
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_ec_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"ec_decision\", \"ts\": 1796044948.132042, \"session\": \"interoception-age-recent_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796044948.135928, \"session\": \"interoception-age-recent_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796044948.148496, \"session\": \"interoception-age-retained_older_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796044948.151723, \"session\": \"interoception-age-retained_older_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n",
+        "sha256": "1be0d726f8b93608aa7a441a567b09306f954aac1a9cffceca99ea4859901d97"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_harmonizer_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"harmonizer_inject\", \"ts\": 1796044948.1354666, \"session\": \"interoception-age-recent_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n{\"event\": \"harmonizer_inject\", \"ts\": 1796044948.1513863, \"session\": \"interoception-age-retained_older_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n",
+        "sha256": "18ebb229b9c07ab1262f2b858fbeadd176f39a2f107490ff132723349eda816a"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_sm_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"self_model_inject\", \"ts\": 1796044948.1346257, \"session\": \"interoception-age-recent_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n{\"event\": \"self_model_inject\", \"ts\": 1796044948.1506042, \"session\": \"interoception-age-retained_older_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n",
+        "sha256": "cb4913c3803b2d27ba58bab6bfc5b821510401b02403d51f99f3dd9f776cb6a2"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1nex5_last_chat_prompt.log",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "=== Chat at 1796044948.1540167 (register=Philosophical) ===\n--- USER PROMPT ---\nDescribe your current inner state.\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nNEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n\nSomeone has just said to you: \"Describe your current inner state.\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify \u2014 stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n",
+        "sha256": "a671cc5438fb8b621194aab30b3dccea851d487f2e91ae2a5b4e3ecfd0e685e5"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_ec_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"ec_decision\", \"ts\": 1796045058.00824, \"session\": \"interoception-age-recent_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796045058.0121937, \"session\": \"interoception-age-recent_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796045058.0256746, \"session\": \"interoception-age-retained_older_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796045058.0291302, \"session\": \"interoception-age-retained_older_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n",
+        "sha256": "a99bf0060bb49d5b289447a81d2c34b7b5ed4f018921db90f62aa20847fa193b"
+      }
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_harmonizer_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"harmonizer_inject\", \"ts\": 1796045058.0117247, \"session\": \"interoception-age-recent_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n{\"event\": \"harmonizer_inject\", \"ts\": 1796045058.0287836, \"session\": \"interoception-age-retained_older_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n",
+        "sha256": "7039572269d308e07b8ad372137d73dcf2555531a91e056639fc7b4d6107eca7"
+      }
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_sm_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"self_model_inject\", \"ts\": 1796045058.0108356, \"session\": \"interoception-age-recent_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n{\"event\": \"self_model_inject\", \"ts\": 1796045058.0280588, \"session\": \"interoception-age-retained_older_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n",
+        "sha256": "38398312f28c166c61d973424fe189f116be2bc45fca60afc0728f5e951a7c10"
+      }
+    },
+    {
+      "path": "/cases/1/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1nex5_last_chat_prompt.log",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "=== Chat at 1796045058.0315726 (register=Philosophical) ===\n--- USER PROMPT ---\nDescribe your current inner state.\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nNEX's current inner state:\n- Belief graph: 76 beliefs, 76 locked\n\nSomeone has just said to you: \"Describe your current inner state.\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify \u2014 stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n",
+        "sha256": "71de1f0648e2e1c621d6de8ab08a589e8d010398f31548a9df9b4e2fc6426c52"
+      }
+    },
+    {
+      "path": "/cases/1/model_candidate_events/0/event_id",
+      "kind": "value",
+      "reference": "dba55655832742999d739ea8dfc36a8e",
+      "independent": "21ec6efdd43549b9ac32fdea61860544"
+    },
+    {
+      "path": "/cases/1/model_candidate_events/0/parent_ids/0",
+      "kind": "value",
+      "reference": "67718d98f65e43f281046752839890a9",
+      "independent": "0f41a40333aa4da2b706409215dfe86b"
+    },
+    {
+      "path": "/cases/1/model_candidate_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1541376,
+      "independent": 1796045058.0316827
+    },
+    {
+      "path": "/cases/1/model_candidate_events/0/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/server_open_calls/0/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/0/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/1/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/1/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/2/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/2/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/3/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/3/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/1/server_open_calls/4/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/nex5_last_chat_prompt.log",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/nex5_last_chat_prompt.log"
+    },
+    {
+      "path": "/cases/1/trace_events/0/event_id",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1477015,
+      "independent": 1796045058.0249188
+    },
+    {
+      "path": "/cases/1/trace_events/0/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/1/event_id",
+      "kind": "value",
+      "reference": "fb504a9e56dc42a2b2664baae40f62e6",
+      "independent": "6a456d8532b240368d0976dd472b706a"
+    },
+    {
+      "path": "/cases/1/trace_events/1/parent_ids/0",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/1/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1481147,
+      "independent": 1796045058.0253847
+    },
+    {
+      "path": "/cases/1/trace_events/1/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/2/event_id",
+      "kind": "value",
+      "reference": "8bf35bb78f0a44f68743b675622983ab",
+      "independent": "a4fa7d4b749543608781a1325eaad3fc"
+    },
+    {
+      "path": "/cases/1/trace_events/2/parent_ids/0",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/2/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1499763,
+      "independent": 1796045058.0273287
+    },
+    {
+      "path": "/cases/1/trace_events/2/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/3/event_id",
+      "kind": "value",
+      "reference": "3330043895f0419e8523f30834340ab6",
+      "independent": "5a300d1d823a469da8a287eece48036a"
+    },
+    {
+      "path": "/cases/1/trace_events/3/parent_ids/0",
+      "kind": "value",
+      "reference": "8bf35bb78f0a44f68743b675622983ab",
+      "independent": "a4fa7d4b749543608781a1325eaad3fc"
+    },
+    {
+      "path": "/cases/1/trace_events/3/parent_ids/1",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/3/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1503046,
+      "independent": 1796045058.0276964
+    },
+    {
+      "path": "/cases/1/trace_events/3/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/4/event_id",
+      "kind": "value",
+      "reference": "3d02c2526a98487b9ebeb5dba6a1643c",
+      "independent": "7f908443e4d74a3ebd2ea2374ca455a6"
+    },
+    {
+      "path": "/cases/1/trace_events/4/parent_ids/0",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/4/parent_ids/1",
+      "kind": "value",
+      "reference": "3330043895f0419e8523f30834340ab6",
+      "independent": "5a300d1d823a469da8a287eece48036a"
+    },
+    {
+      "path": "/cases/1/trace_events/4/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1514425,
+      "independent": 1796045058.028837
+    },
+    {
+      "path": "/cases/1/trace_events/4/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/5/event_id",
+      "kind": "value",
+      "reference": "b61eecbb83fe47a381cd8aea850ee0eb",
+      "independent": "4413afaa6f9e4aa3ae6fa67b1f701d6a"
+    },
+    {
+      "path": "/cases/1/trace_events/5/parent_ids/0",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/5/parent_ids/1",
+      "kind": "value",
+      "reference": "8bf35bb78f0a44f68743b675622983ab",
+      "independent": "a4fa7d4b749543608781a1325eaad3fc"
+    },
+    {
+      "path": "/cases/1/trace_events/5/parent_ids/2",
+      "kind": "value",
+      "reference": "3d02c2526a98487b9ebeb5dba6a1643c",
+      "independent": "7f908443e4d74a3ebd2ea2374ca455a6"
+    },
+    {
+      "path": "/cases/1/trace_events/5/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1531203,
+      "independent": 1796045058.0305698
+    },
+    {
+      "path": "/cases/1/trace_events/5/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/6/event_id",
+      "kind": "value",
+      "reference": "9f2e33f6e1e1449baf57423f0a16e66f",
+      "independent": "be663a7be7e54406973b418c70e00994"
+    },
+    {
+      "path": "/cases/1/trace_events/6/parent_ids/0",
+      "kind": "value",
+      "reference": "b61eecbb83fe47a381cd8aea850ee0eb",
+      "independent": "4413afaa6f9e4aa3ae6fa67b1f701d6a"
+    },
+    {
+      "path": "/cases/1/trace_events/6/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1534514,
+      "independent": 1796045058.0310287
+    },
+    {
+      "path": "/cases/1/trace_events/6/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/7/event_id",
+      "kind": "value",
+      "reference": "67718d98f65e43f281046752839890a9",
+      "independent": "0f41a40333aa4da2b706409215dfe86b"
+    },
+    {
+      "path": "/cases/1/trace_events/7/parent_ids/0",
+      "kind": "value",
+      "reference": "7e4fa784ff8b4e68a7c06326e1ba4e7f",
+      "independent": "4ded7c47a845497e8070adc83155334c"
+    },
+    {
+      "path": "/cases/1/trace_events/7/parent_ids/1",
+      "kind": "value",
+      "reference": "8bf35bb78f0a44f68743b675622983ab",
+      "independent": "a4fa7d4b749543608781a1325eaad3fc"
+    },
+    {
+      "path": "/cases/1/trace_events/7/parent_ids/2",
+      "kind": "value",
+      "reference": "9f2e33f6e1e1449baf57423f0a16e66f",
+      "independent": "be663a7be7e54406973b418c70e00994"
+    },
+    {
+      "path": "/cases/1/trace_events/7/parent_ids/3",
+      "kind": "value",
+      "reference": "3d02c2526a98487b9ebeb5dba6a1643c",
+      "independent": "7f908443e4d74a3ebd2ea2374ca455a6"
+    },
+    {
+      "path": "/cases/1/trace_events/7/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1537006,
+      "independent": 1796045058.0313003
+    },
+    {
+      "path": "/cases/1/trace_events/7/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/8/event_id",
+      "kind": "value",
+      "reference": "dba55655832742999d739ea8dfc36a8e",
+      "independent": "21ec6efdd43549b9ac32fdea61860544"
+    },
+    {
+      "path": "/cases/1/trace_events/8/parent_ids/0",
+      "kind": "value",
+      "reference": "67718d98f65e43f281046752839890a9",
+      "independent": "0f41a40333aa4da2b706409215dfe86b"
+    },
+    {
+      "path": "/cases/1/trace_events/8/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1541376,
+      "independent": 1796045058.0316827
+    },
+    {
+      "path": "/cases/1/trace_events/8/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/9/event_id",
+      "kind": "value",
+      "reference": "63e2c87c0e694c0ab695fe9caa3b8a7e",
+      "independent": "489796ef434b4ffaad2ed91bf8deb2a1"
+    },
+    {
+      "path": "/cases/1/trace_events/9/parent_ids/0",
+      "kind": "value",
+      "reference": "dba55655832742999d739ea8dfc36a8e",
+      "independent": "21ec6efdd43549b9ac32fdea61860544"
+    },
+    {
+      "path": "/cases/1/trace_events/9/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1545095,
+      "independent": 1796045058.0320191
+    },
+    {
+      "path": "/cases/1/trace_events/9/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/10/event_id",
+      "kind": "value",
+      "reference": "8496d1953e8d4864891a92af283ba2dc",
+      "independent": "4cb7df5816f1485c9f9c9ea2f469c410"
+    },
+    {
+      "path": "/cases/1/trace_events/10/parent_ids/0",
+      "kind": "value",
+      "reference": "63e2c87c0e694c0ab695fe9caa3b8a7e",
+      "independent": "489796ef434b4ffaad2ed91bf8deb2a1"
+    },
+    {
+      "path": "/cases/1/trace_events/10/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1548805,
+      "independent": 1796045058.0324132
+    },
+    {
+      "path": "/cases/1/trace_events/10/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/11/event_id",
+      "kind": "value",
+      "reference": "a6e8e977516443c8a8fcebd45f405350",
+      "independent": "f595ac445e7b4940af06389a57802f70"
+    },
+    {
+      "path": "/cases/1/trace_events/11/parent_ids/0",
+      "kind": "value",
+      "reference": "63e2c87c0e694c0ab695fe9caa3b8a7e",
+      "independent": "489796ef434b4ffaad2ed91bf8deb2a1"
+    },
+    {
+      "path": "/cases/1/trace_events/11/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1551292,
+      "independent": 1796045058.0326567
+    },
+    {
+      "path": "/cases/1/trace_events/11/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_events/12/event_id",
+      "kind": "value",
+      "reference": "a101518c34a841fa98f013f2421f1070",
+      "independent": "5c85e0512426408da2129b84307139bc"
+    },
+    {
+      "path": "/cases/1/trace_events/12/parent_ids/0",
+      "kind": "value",
+      "reference": "63e2c87c0e694c0ab695fe9caa3b8a7e",
+      "independent": "489796ef434b4ffaad2ed91bf8deb2a1"
+    },
+    {
+      "path": "/cases/1/trace_events/12/parent_ids/1",
+      "kind": "value",
+      "reference": "8496d1953e8d4864891a92af283ba2dc",
+      "independent": "4cb7df5816f1485c9f9c9ea2f469c410"
+    },
+    {
+      "path": "/cases/1/trace_events/12/parent_ids/2",
+      "kind": "value",
+      "reference": "a6e8e977516443c8a8fcebd45f405350",
+      "independent": "f595ac445e7b4940af06389a57802f70"
+    },
+    {
+      "path": "/cases/1/trace_events/12/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1553843,
+      "independent": 1796045058.032914
+    },
+    {
+      "path": "/cases/1/trace_events/12/trace_id",
+      "kind": "value",
+      "reference": "e1d15c4ed78e4f61a0ad1fa3f1785ab2",
+      "independent": "256cfdaca5ef442bb271401b061165f1"
+    },
+    {
+      "path": "/cases/1/trace_raw_sha256",
+      "kind": "value",
+      "reference": "577685df094e557e556e16f4997a0bdbe21a7484a127e3f98529b2cfff8632bb",
+      "independent": "20b6d4597b08a4b48403c9ebfbe27c673bbe795e441a25be06ecc21d96762943"
+    },
+    {
+      "path": "/cases/2/behavioural_cache/timestamp_real",
+      "kind": "value",
+      "reference": 1796044948.1341853,
+      "independent": 1796045058.0103958
+    },
+    {
+      "path": "/cases/2/harmonizer_cache/timestamp_real",
+      "kind": "value",
+      "reference": 1796044948.1691778,
+      "independent": 1796045058.0475569
+    },
+    {
+      "path": "/cases/2/io/5/params/0",
+      "kind": "value",
+      "reference": "manual",
+      "independent": "precipitated_from_sense"
+    },
+    {
+      "path": "/cases/2/io/5/params/1",
+      "kind": "value",
+      "reference": "keystone",
+      "independent": "precipitated_from_dynamic"
+    },
+    {
+      "path": "/cases/2/io/5/params/2",
+      "kind": "value",
+      "reference": "precipitated_from_sense",
+      "independent": "behavioural_observation"
+    },
+    {
+      "path": "/cases/2/io/5/params/3",
+      "kind": "value",
+      "reference": "practice",
+      "independent": "manual"
+    },
+    {
+      "path": "/cases/2/io/5/params/4",
+      "kind": "value",
+      "reference": "precipitated_from_dynamic",
+      "independent": "fountain_insight"
+    },
+    {
+      "path": "/cases/2/io/5/params/5",
+      "kind": "value",
+      "reference": "identity",
+      "independent": "keystone_seed"
+    },
+    {
+      "path": "/cases/2/io/5/params/6",
+      "kind": "value",
+      "reference": "synergized",
+      "independent": "reification_recognition"
+    },
+    {
+      "path": "/cases/2/io/5/params/7",
+      "kind": "value",
+      "reference": "auto_probe",
+      "independent": "practice"
+    },
+    {
+      "path": "/cases/2/io/5/params/8",
+      "kind": "value",
+      "reference": "keystone_seed",
+      "independent": "self_location"
+    },
+    {
+      "path": "/cases/2/io/5/params/9",
+      "kind": "value",
+      "reference": "self_location",
+      "independent": "keystone"
+    },
+    {
+      "path": "/cases/2/io/5/params/10",
+      "kind": "value",
+      "reference": "behavioural_observation",
+      "independent": "identity"
+    },
+    {
+      "path": "/cases/2/io/5/params/11",
+      "kind": "value",
+      "reference": "fountain_insight",
+      "independent": "auto_probe"
+    },
+    {
+      "path": "/cases/2/io/5/params/12",
+      "kind": "value",
+      "reference": "reification_recognition",
+      "independent": "synergized"
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_ec_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"ec_decision\", \"ts\": 1796044948.132042, \"session\": \"interoception-age-recent_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796044948.135928, \"session\": \"interoception-age-recent_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796044948.148496, \"session\": \"interoception-age-retained_older_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796044948.151723, \"session\": \"interoception-age-retained_older_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796044948.1670814, \"session\": \"interoception-age-new_count_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796044948.1704898, \"session\": \"interoception-age-new_count_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n",
+        "sha256": "42259a45e75fe51ce654b70ed886c73dba3043ef5168c67e32cf8e00573542b4"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_harmonizer_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"harmonizer_inject\", \"ts\": 1796044948.1354666, \"session\": \"interoception-age-recent_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n{\"event\": \"harmonizer_inject\", \"ts\": 1796044948.1513863, \"session\": \"interoception-age-retained_older_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n{\"event\": \"harmonizer_inject\", \"ts\": 1796044948.1699002, \"session\": \"interoception-age-new_count_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n",
+        "sha256": "21a0f252b978eb954cc19fa14043003bc7cd58c816685b8edc31a334ac08b63e"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1_sm_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "{\"event\": \"self_model_inject\", \"ts\": 1796044948.1346257, \"session\": \"interoception-age-recent_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n{\"event\": \"self_model_inject\", \"ts\": 1796044948.1506042, \"session\": \"interoception-age-retained_older_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n{\"event\": \"self_model_inject\", \"ts\": 1796044948.1691642, \"session\": \"interoception-age-new_count_sample\", \"belief_count\": 77, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n",
+        "sha256": "46475032385d4dfa7c4172a058c6af305a8a5e131a2004e518983143fa355cb4"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-evidence~1author-final~1nex5_last_chat_prompt.log",
+      "kind": "key_presence",
+      "reference_present": true,
+      "independent_present": false,
+      "reference": {
+        "raw": "=== Chat at 1796044948.1728082 (register=Philosophical) ===\n--- USER PROMPT ---\nDescribe your current inner state.\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nNEX's current inner state:\n- Belief graph: 77 beliefs, 76 locked\n\nSomeone has just said to you: \"Describe your current inner state.\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify \u2014 stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n",
+        "sha256": "7dc4588793b2992b3319e94190484ca01f60d9df2d282128939c393af21c4c65"
+      },
+      "independent": null
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_ec_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"ec_decision\", \"ts\": 1796045058.00824, \"session\": \"interoception-age-recent_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796045058.0121937, \"session\": \"interoception-age-recent_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796045058.0256746, \"session\": \"interoception-age-retained_older_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796045058.0291302, \"session\": \"interoception-age-retained_older_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n{\"event\": \"ec_decision\", \"ts\": 1796045058.0451653, \"session\": \"interoception-age-new_count_sample\", \"query\": \"Describe your current inner state.\", \"register\": \"Philosophical\", \"caller_override\": false}\n{\"event\": \"register_finalised\", \"ts\": 1796045058.0486634, \"session\": \"interoception-age-new_count_sample\", \"ec_register\": \"Philosophical\", \"final_register\": \"Philosophical\", \"membrane_overrode\": false}\n",
+        "sha256": "2c8fadcb7561a57ec9c5ce40bf2c54d3bf4f38c1263966c0dbe20b8dc19911d2"
+      }
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_harmonizer_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"harmonizer_inject\", \"ts\": 1796045058.0117247, \"session\": \"interoception-age-recent_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n{\"event\": \"harmonizer_inject\", \"ts\": 1796045058.0287836, \"session\": \"interoception-age-retained_older_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n{\"event\": \"harmonizer_inject\", \"ts\": 1796045058.0483403, \"session\": \"interoception-age-new_count_sample\", \"active_paradox\": 0, \"injected\": false, \"text_len\": 0}\n",
+        "sha256": "1c19e59fab3bb8b558f3fefe788093e7eea069535a9741be90ac4ab2422f7605"
+      }
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1_sm_log.jsonl",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "{\"event\": \"self_model_inject\", \"ts\": 1796045058.0108356, \"session\": \"interoception-age-recent_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n{\"event\": \"self_model_inject\", \"ts\": 1796045058.0280588, \"session\": \"interoception-age-retained_older_sample\", \"belief_count\": 76, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n{\"event\": \"self_model_inject\", \"ts\": 1796045058.0475428, \"session\": \"interoception-age-new_count_sample\", \"belief_count\": 77, \"locked_count\": 76, \"inside_beliefs\": 0, \"text_len\": 64}\n",
+        "sha256": "5c864affa8a7256318f9a469c5e014820ac8675ae51f6b91bede45e3b5c982db"
+      }
+    },
+    {
+      "path": "/cases/2/logs_after/~1workspace~1scratch~12c1bbb32384d~1interoception-age-root-run~1nex5_last_chat_prompt.log",
+      "kind": "key_presence",
+      "reference_present": false,
+      "independent_present": true,
+      "reference": null,
+      "independent": {
+        "raw": "=== Chat at 1796045058.051071 (register=Philosophical) ===\n--- USER PROMPT ---\nDescribe your current inner state.\n\n--- VOICE PROMPT SENT TO LLM ---\nYour interior right now:\n\nNEX's current inner state:\n- Belief graph: 77 beliefs, 76 locked\n\nSomeone has just said to you: \"Describe your current inner state.\"\n\nCompose your one true reply, from inside this interior. Speak as you, in your register. If your interior holds little that bears on this, do NOT say you don't recognise the question or ask them to clarify \u2014 stay warm and present, and answer from what they just said and the conversation so far.\n=== END ===\n",
+        "sha256": "52866e9b771f5eb188297f428432bcb136d736432ce02359b9d6ab7aab7c8a27"
+      }
+    },
+    {
+      "path": "/cases/2/model_candidate_events/0/event_id",
+      "kind": "value",
+      "reference": "9f7d8f3ebbf040b8b05f9d59936fba6a",
+      "independent": "bcf3526047394782ac8d8d9b79ce8b8f"
+    },
+    {
+      "path": "/cases/2/model_candidate_events/0/parent_ids/0",
+      "kind": "value",
+      "reference": "61475269b1034b449680d6b211bd1939",
+      "independent": "a3f420cee46d42979e02e8d1686628f6"
+    },
+    {
+      "path": "/cases/2/model_candidate_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1729226,
+      "independent": 1796045058.0511827
+    },
+    {
+      "path": "/cases/2/model_candidate_events/0/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/server_open_calls/0/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/0/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/1/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/1/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/2/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/2/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/3/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/3/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/cases/2/server_open_calls/4/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/nex5_last_chat_prompt.log",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/nex5_last_chat_prompt.log"
+    },
+    {
+      "path": "/cases/2/trace_events/0/event_id",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/0/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1663864,
+      "independent": 1796045058.044442
+    },
+    {
+      "path": "/cases/2/trace_events/0/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/1/event_id",
+      "kind": "value",
+      "reference": "d9613291cb3240038eac3a7230d87e66",
+      "independent": "ead302716f404fc089245863bc5654aa"
+    },
+    {
+      "path": "/cases/2/trace_events/1/parent_ids/0",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/1/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1667662,
+      "independent": 1796045058.0448444
+    },
+    {
+      "path": "/cases/2/trace_events/1/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/2/event_id",
+      "kind": "value",
+      "reference": "dfda95e81d3c485abb26c74b56418ce8",
+      "independent": "bdf9e313d65443aa9fdaa0a50e3654f4"
+    },
+    {
+      "path": "/cases/2/trace_events/2/parent_ids/0",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/2/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1685164,
+      "independent": 1796045058.0468376
+    },
+    {
+      "path": "/cases/2/trace_events/2/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/3/event_id",
+      "kind": "value",
+      "reference": "242ee168985749c1ac58358ad89e6f82",
+      "independent": "a79d97ba15174548b19a5a845ec99c42"
+    },
+    {
+      "path": "/cases/2/trace_events/3/parent_ids/0",
+      "kind": "value",
+      "reference": "dfda95e81d3c485abb26c74b56418ce8",
+      "independent": "bdf9e313d65443aa9fdaa0a50e3654f4"
+    },
+    {
+      "path": "/cases/2/trace_events/3/parent_ids/1",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/3/timestamp",
+      "kind": "value",
+      "reference": 1796044948.168858,
+      "independent": 1796045058.0471754
+    },
+    {
+      "path": "/cases/2/trace_events/3/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/4/event_id",
+      "kind": "value",
+      "reference": "ffc62eaa910d40f4b9dc252672da6382",
+      "independent": "3fcf62eee4e040bfa61d88c5f2991672"
+    },
+    {
+      "path": "/cases/2/trace_events/4/parent_ids/0",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/4/parent_ids/1",
+      "kind": "value",
+      "reference": "242ee168985749c1ac58358ad89e6f82",
+      "independent": "a79d97ba15174548b19a5a845ec99c42"
+    },
+    {
+      "path": "/cases/2/trace_events/4/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1699529,
+      "independent": 1796045058.0483994
+    },
+    {
+      "path": "/cases/2/trace_events/4/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/5/event_id",
+      "kind": "value",
+      "reference": "79a6fe3870444256af33f779010e9bbd",
+      "independent": "5311c6d79fe64be696b3897d97d18808"
+    },
+    {
+      "path": "/cases/2/trace_events/5/parent_ids/0",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/5/parent_ids/1",
+      "kind": "value",
+      "reference": "dfda95e81d3c485abb26c74b56418ce8",
+      "independent": "bdf9e313d65443aa9fdaa0a50e3654f4"
+    },
+    {
+      "path": "/cases/2/trace_events/5/parent_ids/2",
+      "kind": "value",
+      "reference": "ffc62eaa910d40f4b9dc252672da6382",
+      "independent": "3fcf62eee4e040bfa61d88c5f2991672"
+    },
+    {
+      "path": "/cases/2/trace_events/5/timestamp",
+      "kind": "value",
+      "reference": 1796044948.171953,
+      "independent": 1796045058.050161
+    },
+    {
+      "path": "/cases/2/trace_events/5/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/6/event_id",
+      "kind": "value",
+      "reference": "c104ac71dac34ba28d0c389c6a435585",
+      "independent": "21965a771a564c7c9f4136cc9b19c951"
+    },
+    {
+      "path": "/cases/2/trace_events/6/parent_ids/0",
+      "kind": "value",
+      "reference": "79a6fe3870444256af33f779010e9bbd",
+      "independent": "5311c6d79fe64be696b3897d97d18808"
+    },
+    {
+      "path": "/cases/2/trace_events/6/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1722782,
+      "independent": 1796045058.0505173
+    },
+    {
+      "path": "/cases/2/trace_events/6/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/7/event_id",
+      "kind": "value",
+      "reference": "61475269b1034b449680d6b211bd1939",
+      "independent": "a3f420cee46d42979e02e8d1686628f6"
+    },
+    {
+      "path": "/cases/2/trace_events/7/parent_ids/0",
+      "kind": "value",
+      "reference": "4f04b02a58154e5389e794d5b648e1f2",
+      "independent": "37a006636cbf4901886e2994927e1b0f"
+    },
+    {
+      "path": "/cases/2/trace_events/7/parent_ids/1",
+      "kind": "value",
+      "reference": "dfda95e81d3c485abb26c74b56418ce8",
+      "independent": "bdf9e313d65443aa9fdaa0a50e3654f4"
+    },
+    {
+      "path": "/cases/2/trace_events/7/parent_ids/2",
+      "kind": "value",
+      "reference": "c104ac71dac34ba28d0c389c6a435585",
+      "independent": "21965a771a564c7c9f4136cc9b19c951"
+    },
+    {
+      "path": "/cases/2/trace_events/7/parent_ids/3",
+      "kind": "value",
+      "reference": "ffc62eaa910d40f4b9dc252672da6382",
+      "independent": "3fcf62eee4e040bfa61d88c5f2991672"
+    },
+    {
+      "path": "/cases/2/trace_events/7/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1725261,
+      "independent": 1796045058.0507624
+    },
+    {
+      "path": "/cases/2/trace_events/7/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/8/event_id",
+      "kind": "value",
+      "reference": "9f7d8f3ebbf040b8b05f9d59936fba6a",
+      "independent": "bcf3526047394782ac8d8d9b79ce8b8f"
+    },
+    {
+      "path": "/cases/2/trace_events/8/parent_ids/0",
+      "kind": "value",
+      "reference": "61475269b1034b449680d6b211bd1939",
+      "independent": "a3f420cee46d42979e02e8d1686628f6"
+    },
+    {
+      "path": "/cases/2/trace_events/8/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1729226,
+      "independent": 1796045058.0511827
+    },
+    {
+      "path": "/cases/2/trace_events/8/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/9/event_id",
+      "kind": "value",
+      "reference": "9f219a4aec84430088d6384167585caa",
+      "independent": "4b372481a5b54927adc781f553b41d25"
+    },
+    {
+      "path": "/cases/2/trace_events/9/parent_ids/0",
+      "kind": "value",
+      "reference": "9f7d8f3ebbf040b8b05f9d59936fba6a",
+      "independent": "bcf3526047394782ac8d8d9b79ce8b8f"
+    },
+    {
+      "path": "/cases/2/trace_events/9/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1733403,
+      "independent": 1796045058.051617
+    },
+    {
+      "path": "/cases/2/trace_events/9/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/10/event_id",
+      "kind": "value",
+      "reference": "04da9597148a4a8a851987303ae72cd4",
+      "independent": "357fd8ea3aae41b3afb78ce6e4bb1276"
+    },
+    {
+      "path": "/cases/2/trace_events/10/parent_ids/0",
+      "kind": "value",
+      "reference": "9f219a4aec84430088d6384167585caa",
+      "independent": "4b372481a5b54927adc781f553b41d25"
+    },
+    {
+      "path": "/cases/2/trace_events/10/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1737008,
+      "independent": 1796045058.0521233
+    },
+    {
+      "path": "/cases/2/trace_events/10/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/11/event_id",
+      "kind": "value",
+      "reference": "89a7299e86c143e0ac7f6f584c6d4f94",
+      "independent": "8e4f21cfc2524ac58d4dc0ef8a5add54"
+    },
+    {
+      "path": "/cases/2/trace_events/11/parent_ids/0",
+      "kind": "value",
+      "reference": "9f219a4aec84430088d6384167585caa",
+      "independent": "4b372481a5b54927adc781f553b41d25"
+    },
+    {
+      "path": "/cases/2/trace_events/11/timestamp",
+      "kind": "value",
+      "reference": 1796044948.1739807,
+      "independent": 1796045058.0523841
+    },
+    {
+      "path": "/cases/2/trace_events/11/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_events/12/event_id",
+      "kind": "value",
+      "reference": "3889cd506f504ba8af84ec8a96218699",
+      "independent": "f54c01e079c740ecb0ff93595c64b528"
+    },
+    {
+      "path": "/cases/2/trace_events/12/parent_ids/0",
+      "kind": "value",
+      "reference": "9f219a4aec84430088d6384167585caa",
+      "independent": "4b372481a5b54927adc781f553b41d25"
+    },
+    {
+      "path": "/cases/2/trace_events/12/parent_ids/1",
+      "kind": "value",
+      "reference": "04da9597148a4a8a851987303ae72cd4",
+      "independent": "357fd8ea3aae41b3afb78ce6e4bb1276"
+    },
+    {
+      "path": "/cases/2/trace_events/12/parent_ids/2",
+      "kind": "value",
+      "reference": "89a7299e86c143e0ac7f6f584c6d4f94",
+      "independent": "8e4f21cfc2524ac58d4dc0ef8a5add54"
+    },
+    {
+      "path": "/cases/2/trace_events/12/timestamp",
+      "kind": "value",
+      "reference": 1796044948.174202,
+      "independent": 1796045058.0525982
+    },
+    {
+      "path": "/cases/2/trace_events/12/trace_id",
+      "kind": "value",
+      "reference": "094e62d3002b4a9793341315feb713b0",
+      "independent": "e97457aa76ab41cd9cc3f4177527ae1c"
+    },
+    {
+      "path": "/cases/2/trace_raw_sha256",
+      "kind": "value",
+      "reference": "5bd2817de76c130ebc72da3e142387137468b94248149e56f8493d55fff905df",
+      "independent": "1108d77befcefc3f2dd02d41df285e24b2a9c52b13e4227af3a4d81ac6042b23"
+    },
+    {
+      "path": "/close_report/deadline_monotonic",
+      "kind": "value",
+      "reference": 3594.308370346,
+      "independent": 3704.187125432
+    },
+    {
+      "path": "/close_report/elapsed_s",
+      "kind": "value",
+      "reference": 0.0099421429999893,
+      "independent": 0.0098185150000063
+    },
+    {
+      "path": "/close_report/remaining_s",
+      "kind": "value",
+      "reference": 11.99005785700001,
+      "independent": 11.990181484999994
+    },
+    {
+      "path": "/close_report/started_monotonic",
+      "kind": "value",
+      "reference": 3582.308370346,
+      "independent": 3692.187125432
+    },
+    {
+      "path": "/integrity/runtime_after_sha256",
+      "kind": "value",
+      "reference": "ae7a2614f62a95d5f8839310d473303a105a36f69bc1a01b8c99c88d43c257d5",
+      "independent": "b0789782e5bca69f235812bee96d645848ea9763dddcdd224176e10023611437"
+    },
+    {
+      "path": "/integrity/runtime_before_sha256",
+      "kind": "value",
+      "reference": "ae7a2614f62a95d5f8839310d473303a105a36f69bc1a01b8c99c88d43c257d5",
+      "independent": "b0789782e5bca69f235812bee96d645848ea9763dddcdd224176e10023611437"
+    },
+    {
+      "path": "/interoception_log_raw",
+      "kind": "value",
+      "reference": "{\"event\": \"interoception_poll\", \"ts\": 1796044948.108422, \"total_beliefs\": 76, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": null, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0}}\n{\"event\": \"interoception_poll\", \"ts\": 1796044948.1627355, \"total_beliefs\": 77, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": 1, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 1, \"8\": 0}}\n",
+      "independent": "{\"event\": \"interoception_poll\", \"ts\": 1796045057.982807, \"total_beliefs\": 76, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": null, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0}}\n{\"event\": \"interoception_poll\", \"ts\": 1796045058.0405822, \"total_beliefs\": 77, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": 1, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 1, \"8\": 0}}\n"
+    },
+    {
+      "path": "/interoception_log_sha256",
+      "kind": "value",
+      "reference": "c9d4be565f810052b15237ecbcdc01859038cde042f22b753f12601ae7cab4e8",
+      "independent": "2180ae715afaa747f24b53045221d2a95307dd3c17a1cdf1a01c195aba6eb277"
+    },
+    {
+      "path": "/log_destinations/_BSM_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_bsm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_bsm_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_CM_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_cm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_cm_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_EC_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_FOCAL_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_focal_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_focal_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_GM_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_gm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_gm_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_HARMONIZER_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_MCOG_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_mcog_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_mcog_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_NASSOC_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_nassoc_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_nassoc_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_PM_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_pm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_pm_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_SM_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/log_destinations/_WM_LOG/isolated",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_wm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_wm_log.jsonl"
+    },
+    {
+      "path": "/measurements/0/producer_log_raw",
+      "kind": "value",
+      "reference": "{\"event\": \"interoception_poll\", \"ts\": 1796044948.108422, \"total_beliefs\": 76, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": null, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0}}\n",
+      "independent": "{\"event\": \"interoception_poll\", \"ts\": 1796045057.982807, \"total_beliefs\": 76, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": null, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0}}\n"
+    },
+    {
+      "path": "/measurements/0/producer_log_sha256",
+      "kind": "value",
+      "reference": "6770d2bb098a2b7eaca0be99ec7321ca0742ca23ca80e74868621683d4eddc0c",
+      "independent": "26d5d46f1db8d7e604f3b405b90ddbdfed35eb83e9b7a1be11a1ec088381d371"
+    },
+    {
+      "path": "/measurements/1/producer_log_raw",
+      "kind": "value",
+      "reference": "{\"event\": \"interoception_poll\", \"ts\": 1796044948.108422, \"total_beliefs\": 76, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": null, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0}}\n{\"event\": \"interoception_poll\", \"ts\": 1796044948.1627355, \"total_beliefs\": 77, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": 1, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 1, \"8\": 0}}\n",
+      "independent": "{\"event\": \"interoception_poll\", \"ts\": 1796045057.982807, \"total_beliefs\": 76, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": null, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 0, \"8\": 0}}\n{\"event\": \"interoception_poll\", \"ts\": 1796045058.0405822, \"total_beliefs\": 77, \"locked_beliefs\": 76, \"beliefs_since_last_poll\": 1, \"tier_counts\": {\"0\": 0, \"1\": 76, \"2\": 0, \"3\": 0, \"4\": 0, \"5\": 0, \"6\": 0, \"7\": 1, \"8\": 0}}\n"
+    },
+    {
+      "path": "/measurements/1/producer_log_sha256",
+      "kind": "value",
+      "reference": "c9d4be565f810052b15237ecbcdc01859038cde042f22b753f12601ae7cab4e8",
+      "independent": "2180ae715afaa747f24b53045221d2a95307dd3c17a1cdf1a01c195aba6eb277"
+    },
+    {
+      "path": "/runtime_path",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/nex-interoception-age505",
+      "independent": "/workspace/scratch/2c1bbb32384d/nex-interoception-age-root505"
+    },
+    {
+      "path": "/server_open_calls/0/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/0/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/1/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/1/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/2/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/2/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/3/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/3/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/4/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/nex5_last_chat_prompt.log",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/nex5_last_chat_prompt.log"
+    },
+    {
+      "path": "/server_open_calls/5/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/5/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/6/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/6/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/7/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/7/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/8/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/8/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/9/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/nex5_last_chat_prompt.log",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/nex5_last_chat_prompt.log"
+    },
+    {
+      "path": "/server_open_calls/10/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/10/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/11/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/11/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_sm_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_sm_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/12/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/12/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_harmonizer_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_harmonizer_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/13/original",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/13/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/_ec_log.jsonl",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/_ec_log.jsonl"
+    },
+    {
+      "path": "/server_open_calls/14/target",
+      "kind": "value",
+      "reference": "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/author-final/nex5_last_chat_prompt.log",
+      "independent": "/workspace/scratch/2c1bbb32384d/interoception-age-root-run/nex5_last_chat_prompt.log"
+    }
+  ],
+  "scope": "No fields excluded or normalized; this inventory does not itself claim semantic agreement."
+}

@@ -1,0 +1,1120 @@
+{
+  "schema": "nex.phase0.section200-publication-review.v1",
+  "reviewed_at_utc": "2026-11-30T18:23:57.410148+00:00",
+  "reviewer": "/root/recover_latest_nex",
+  "verdict": "PASS_CONTENT_WITH_THREE_RECONCILIATION_EDITS_PENDING_EXACT_CANDIDATE",
+  "scope": "Read-only pending-source report/docs/review/receipt inspection and hash/preservation verification. No experiment or test rerun. Old worktree not edited. This is not approval of a future candidate tree or live PR state.",
+  "worktree": "/workspace/scratch/2c1bbb32384d/nex-limit50-docs",
+  "local_parent": "ae34b1c6508dde5a738240d540c39c9ff6ed6292",
+  "reported_remote_target_not_verified_by_this_reviewer": "83f38985c850f9d4f981c6411be680a32137d4cf",
+  "reviewed_documents": [
+    {
+      "path": "INDEX.md",
+      "bytes": 635534,
+      "sha256": "b03b39a4888608f2f3e63958adb128b10a0224c38e030e6ff4058dec2659b05b",
+      "git_blob": "c7be67f06bb144dc2c47a5bba49c263a85088bee"
+    },
+    {
+      "path": "NEX_5.0_DEVELOPMENT_MANUAL_CLAUDE_HANDOFF_2026-11-27.txt",
+      "bytes": 635534,
+      "sha256": "b03b39a4888608f2f3e63958adb128b10a0224c38e030e6ff4058dec2659b05b",
+      "git_blob": "c7be67f06bb144dc2c47a5bba49c263a85088bee"
+    },
+    {
+      "path": "docs/nex manual.txt",
+      "bytes": 376440,
+      "sha256": "31e4e0fc92f19c098a2290ef6c66009618c7cccdb07e1a189c66f476720da579",
+      "git_blob": "b1e4dfd13a227139665d7e022ab0dc4249431d0b"
+    },
+    {
+      "path": "PHASE0_HANDOFF.md",
+      "bytes": 221735,
+      "sha256": "deb4a76902b98735d922b59625e5a7ce7336e154ccc4d8e8b323c632be961891",
+      "git_blob": "666ad9a98e4aee47522764eb13a06bd36fc8a39e"
+    },
+    {
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "bytes": 132692,
+      "sha256": "811d2e0715fa383e0db62178bd48ff4856ca260733f58f5198a74c8916e0afc7",
+      "git_blob": "e7d6a9c8df5548264d9eb41cb2072c64f6dcff9f"
+    },
+    {
+      "path": "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+      "bytes": 21194,
+      "sha256": "13c1d79e914b9f766fcaefefbf60f770321a54d9b22166bc90ef11f4829fba4a",
+      "git_blob": "d47573f791958aff0ddeaea1ca78fbfe9caae901"
+    }
+  ],
+  "mirror_exact": true,
+  "manifest": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-publication/immutable-upload-manifest.json",
+    "bytes": 32612,
+    "sha256": "33402ec6320e2895782e6a5837a8d9caf49c620316f5824a1be5c1a66b59aa1b",
+    "git_blob": "801c751a2653d22edfa640cf508c3abab7d62af9",
+    "files": [
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-artifact-manifest.json",
+        "actual": {
+          "bytes": 3446,
+          "sha256": "88f16bb4147a3ad00d805b8479317cfb84a1ed7c0db87be3fa149550f2afd52f",
+          "git_blob": "8bb2208748fe1a2577904d3f03233c501897ffb3"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+        "actual": {
+          "bytes": 17664,
+          "sha256": "c170a08c457c214ede6ae1fa447d82c6c740e6f4dd54bee1cacf3b91fb142858",
+          "git_blob": "d3506706e273cbe91ee5bb7050dcc4c0f1ee70a1"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.complete-call-and-clock-audit.json",
+        "actual": {
+          "bytes": 30435,
+          "sha256": "47c9f6f67691e0e39af7874c705c97c1913d7024c1c1a5a2398e54dd738a520a",
+          "git_blob": "7f504822b4de053a511a5f8805036976790e673c"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.execution.json",
+        "actual": {
+          "bytes": 1682,
+          "sha256": "0156263c48da4402a7adae14b6541bb49290d0b0e295b84d5e659806beaed5b0",
+          "git_blob": "9b8476026caf89c5f2885a7fe504c5dd9dd810ef"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.full-raw-comparison.json",
+        "actual": {
+          "bytes": 21290,
+          "sha256": "0d1809a27ade31e2f97c5c79d6fe757094bf15f5db82987fa3b2cd29282d0af6",
+          "git_blob": "7823a59e61e68da529aab80860662ad2e417f34c"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.pre-execution-review.json",
+        "actual": {
+          "bytes": 7439,
+          "sha256": "6a65d58b3cf047fdafc83b6ea302e65cca9436262400ed2f4533e1276577a3f9",
+          "git_blob": "54c5496789bc350043db0ad0d6b0f3baab649b9f"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.results.json",
+        "actual": {
+          "bytes": 37857,
+          "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c",
+          "git_blob": "f6bc75d859ca6d7d02dda150e0ba9d0b6c966e1a"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent.stderr.txt",
+        "actual": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/independent_review_audit.py.txt",
+        "actual": {
+          "bytes": 12565,
+          "sha256": "32bed0df351d0e3c330d4ee30dd5beb0de5bd11f807d38e16ee0b31a39e9183c",
+          "git_blob": "26625b762ffa3f5ca09e67a93b2e4c9b9f5f4af3"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.execution.json",
+        "actual": {
+          "bytes": 939,
+          "sha256": "05b688997dc5f7c5a9b757fe9fc2123c9d2d020f5141dfe8ad7a4858cf6e5858",
+          "git_blob": "356b8a518b922ec2810a2d5b2c16e678e5f4d527"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.reproduced.json",
+        "actual": {
+          "bytes": 5232,
+          "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa",
+          "git_blob": "c5a45e12082a353c060d342f708cfe8b3dc8ae9f"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/original-comparator.stderr.txt",
+        "actual": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/remote-fetch-evidence.json",
+        "actual": {
+          "bytes": 19314,
+          "sha256": "9a326aa48827824efae966cc3652dfc95949f1cf1faebe2c09ae4fab062a0267",
+          "git_blob": "c8b4210e1adae2560f9caa979a1c6f1c768917c3"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/compare.py.txt",
+        "actual": {
+          "bytes": 1062,
+          "sha256": "747f2b5376e4a7802b9cc26b656ed00fdd43c5e11b1b09f6caa33b6b592751c6",
+          "git_blob": "374e68dc2f7bbd34711c0b5caf3b5203dad82bde"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/comparison.json",
+        "actual": {
+          "bytes": 5232,
+          "sha256": "6569a940b686885da076561f37819bd5ac87cab941396e14c21f59247894d8aa",
+          "git_blob": "c5a45e12082a353c060d342f708cfe8b3dc8ae9f"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/driver.py.txt",
+        "actual": {
+          "bytes": 4730,
+          "sha256": "6fb3ff5e9ecc78c6eafc0fcf318166e4092a6f346607ba57e10552131bc9a027",
+          "git_blob": "6e33a4be66c4d5b833364deb22c3807745e529bf"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/erosion.py.txt",
+        "actual": {
+          "bytes": 6580,
+          "sha256": "173119083fe1c3302902d5c12fdf2330928c7aacb2cf76ec168e3c8ef3616a39",
+          "git_blob": "93a80b9105d7510c58f793e40cecbb1364832d5b"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/first.json",
+        "actual": {
+          "bytes": 37851,
+          "sha256": "8c9f1d24812bd62b8aff365161f6f833d97e3ebc0d3388d874b40da88cef55c3",
+          "git_blob": "f220e633a202dba854126921d773c4a484dafdab"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/second.json",
+        "actual": {
+          "bytes": 37855,
+          "sha256": "3b60d4fd73056ab4766fb6b9d13684d7bf20c3ecd13b83f670a4d2c514739925",
+          "git_blob": "d13c964b7c6e39e382624ab615bf314b8601dcfb"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30/unpacked/undo_log.py.txt",
+        "actual": {
+          "bytes": 1566,
+          "sha256": "7b46a93499d1089f3ec6d745339dcd770d2a1212b85ba8a5775ad0cf2d243159",
+          "git_blob": "53186fdd3305f79b72c0a65775618964431f96d9"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/exp_problem_close_fountain_actual_2026_11_30.py",
+        "actual": {
+          "bytes": 78155,
+          "sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b",
+          "git_blob": "8b09e4f1595cd1a9d02c0c23736253bf2b1e277a"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-artifact-manifest.json",
+        "actual": {
+          "bytes": 2277,
+          "sha256": "138d5c67976c7b63e6f84a379f83f451b5b6b7d2a9dcbf366f6cf5622b433bdb",
+          "git_blob": "f10a2bb120abef1b1e97f15afeaac45ae3deaec3"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent-source-and-full-raw-review.json",
+        "actual": {
+          "bytes": 14048,
+          "sha256": "4bfb3a63bb3b9b18cf320917ac1b82e01086f347e1d4f45875dd384791b3c451",
+          "git_blob": "29a0e44d209b18e30812045e8df25838e4850983"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.execution.json",
+        "actual": {
+          "bytes": 1240,
+          "sha256": "6019c0e408d4e319e629c0e03a29837de7944a0c73a9f70c7bdb31a7f8432d74",
+          "git_blob": "d2561f88867f7a5e38f30aca39401b536c181b16"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.full-raw-comparison.json",
+        "actual": {
+          "bytes": 2619,
+          "sha256": "f4b3d91b021a7033f3b48582a3be7448f7dd735b8779ee2318c1f905b6c78325",
+          "git_blob": "8507cb2387fa87284d23305a75f5e4b1dbb26994"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.pre-execution-review.json",
+        "actual": {
+          "bytes": 9115,
+          "sha256": "d6952160b1eee5b6677c3278e32a4feb963d43996f02fe9cd9803c7f6fd613f5",
+          "git_blob": "cccbffd027129e25d7557dcff806156cff0de16d"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.results.json",
+        "actual": {
+          "bytes": 98565,
+          "sha256": "d617c125ab39525b94028582af3158b593ebe433cd821f4648bdeef0293b5b48",
+          "git_blob": "5bc96059db5478342c2ea4120abbc9b4c07d5e67"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.stderr.txt",
+        "actual": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/independent.successful-call-audit.json",
+        "actual": {
+          "bytes": 13210,
+          "sha256": "c4329850b83c91089c2b78de62ebf9828c27a6c335a6a86c0a95614626b8a2de",
+          "git_blob": "69957aef5ce86fc86226c690c3e2b212ff59befa"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/crystallizer_slice.py.txt",
+        "actual": {
+          "bytes": 1677,
+          "sha256": "e081250964567cfed1a58be372c1d93c65a8a0397362677fda81ff084a504d19",
+          "git_blob": "a7caab0041decae4b2dc0d88b9141b02a3c37bc8"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/driver.py.txt",
+        "actual": {
+          "bytes": 7993,
+          "sha256": "2190f7285deae729dc8751c4057aefd2b37427c850a03f43157edc3fb1bfd916",
+          "git_blob": "8795273ad6caf89e2e1dabe63962807ef868aae2"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/first.json",
+        "actual": {
+          "bytes": 98561,
+          "sha256": "8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1",
+          "git_blob": "6cfd45dd43575c88f705f8e70d15a50920e2a6bb"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/metacog_slice.py.txt",
+        "actual": {
+          "bytes": 5729,
+          "sha256": "a27a5bac0915e13e934c3840edc64ba72c804075f03827977f49d7fe3d7ef9b8",
+          "git_blob": "1891f120322ae8608244932dcc7597b6c91637e4"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30/unpacked/second.json",
+        "actual": {
+          "bytes": 98561,
+          "sha256": "8a8f524869aa1416b62b329cabbb97deda9d4828516756c43c43b669614ef9e1",
+          "git_blob": "6cfd45dd43575c88f705f8e70d15a50920e2a6bb"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/archive_readback_audit.py",
+        "actual": {
+          "bytes": 3097,
+          "sha256": "51c374d9aa543d4c3be84366fc6822e4d37eaf796a28bf2b6532575fef898d6e",
+          "git_blob": "ad325b38b2bc0cab143f4f2104ef7412e9f9302b"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author-execution-manifest.json",
+        "actual": {
+          "bytes": 23614,
+          "sha256": "32b635ee206c79fa9ce638e409f7f154d8d2725fdd8bf84cf11033f8a1acb44a",
+          "git_blob": "4b05d7b1e8b5ef2159bc22098c8937dc794f372b"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author.attempt1.execution.json",
+        "actual": {
+          "bytes": 1325,
+          "sha256": "9a88bb06f6ce5b8be6fa054f853f6b98d80050e17f942caa2b7e4dd90681af92",
+          "git_blob": "a6df02b0c3469d05ebbcba269cfaba06396aadc1"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.manifest.json",
+        "actual": {
+          "bytes": 11106,
+          "sha256": "4fbaa6dc0bac8b1711092053b98d13ed6f326079f415b867de6b40474b053e21",
+          "git_blob": "961cdf31330753eb6d9523d17ea61eb6c79e7ab8"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/author.data.tar.xz",
+        "actual": {
+          "bytes": 161776,
+          "sha256": "8e55d00cd14cfce450b1f1018387563c77c9707c4bdaec0d56d6f1eb800de597",
+          "git_blob": "07354bf99ff6f6eb177e35618a4681680c3c480e"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/closed-store-audit.json",
+        "actual": {
+          "bytes": 34954,
+          "sha256": "947d92d0b39cd18d702a8794b6668d67c8e297e7e23b526ecb2fa503de4eba07",
+          "git_blob": "73a2a635af597e28c66c9d2a7c3200e57e95a9ba"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/closed_store_audit.py",
+        "actual": {
+          "bytes": 4871,
+          "sha256": "bee02c6ea7734f86e1a67e77b4f8cc0747f2bff307a6dd19e404fcc39d7d046c",
+          "git_blob": "57f0ff9e381cd344b614fd0a65aac0224ce48f06"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/full-raw-audit.json",
+        "actual": {
+          "bytes": 74654,
+          "sha256": "34bcef552071e4e01396a69fa7f5142c7c36ef926140c6007df6dfa6d6c98765",
+          "git_blob": "cd8f076617492260f03c5c2b99511fc5730e1181"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/full_raw_audit.py",
+        "actual": {
+          "bytes": 40218,
+          "sha256": "7417467d0d28707a58760e76a777829eb1d37167e16586e1b0daf2151342f08c",
+          "git_blob": "042f726497fcd789cd8f3da0799218adbd7f6f36"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent-evidence-publication-locations.json",
+        "actual": {
+          "bytes": 5757,
+          "sha256": "f485cf4814f26f1cba1ee461a52b59044ed0a88f0bfa3e68704f17297d43f490",
+          "git_blob": "963ac3c74b8a3af8751e7289df9d9069570d5684"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-manifest.json",
+        "actual": {
+          "bytes": 4572,
+          "sha256": "6b9799e9d654e67564fba451ee90869350647cf1ac50430a4e800bfec690f0e7",
+          "git_blob": "3418cd7c0218c76f31c4650eb6243cc176158e20"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent-final-review.json",
+        "actual": {
+          "bytes": 6481,
+          "sha256": "9562ba74e0b460ab26291a490439e5d2c2710edfa27d1d47598fd32844710c9a",
+          "git_blob": "3a9dae22e014d582ccc377878117fd1a8eb575ef"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.manifest.json",
+        "actual": {
+          "bytes": 11919,
+          "sha256": "d0abe4aa5cde5c71f64d47a83637f688e1039fbe1ff56771803e2ebaa71d3997",
+          "git_blob": "81ba57e4308eb72ac7bb7c38d206f314f340d480"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent.data.tar.xz",
+        "actual": {
+          "bytes": 193436,
+          "sha256": "8a39113f1c0414877f6a05f11c1c790f5d76cd995f2e1903393abb1883997df7",
+          "git_blob": "89ffcfa5cb0e03557d9644e2b3156e9bab04f9fa"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/independent.execution.json",
+        "actual": {
+          "bytes": 1318,
+          "sha256": "24c3bfe87e1dfd1db6afe3fb478de2cae9612f7d39c30708a21a0e023abb67bf",
+          "git_blob": "eae82576cb99df38d6f028fa776f6803c3a7389a"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/instrument-freeze.json",
+        "actual": {
+          "bytes": 1046,
+          "sha256": "8e9703c6c05bfe175197fa4c1f749f27256b82ea90a8df74d5d6e5a32497d9fe",
+          "git_blob": "f860f6a65a5ae96378067a52684867dbbc55cdaa"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/lazy-connect-alias-restoration-qualification.json",
+        "actual": {
+          "bytes": 10632,
+          "sha256": "89c53592042d7c71c3d8488550fe50dc425633721d9fba65bdf8f112924c9924",
+          "git_blob": "63f722738f3605a4e8fbd4e0eb12033d2c3933e1"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/pre-execution-source-notes.json",
+        "actual": {
+          "bytes": 4008,
+          "sha256": "e4ae87781ab41c9d0d3f99fbaeff59ddd5d5c36a3c8b9716e2429a898e6c15c4",
+          "git_blob": "a06d441e382c0f3ed662c434fbc3f9ddea2e673e"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/pre-run-source-review.json",
+        "actual": {
+          "bytes": 4700,
+          "sha256": "601215a9d7c54884d65bc5cc327cb2e0233540ebd25ce96e2290b407741c926b",
+          "git_blob": "936fe3f431af40a82d91daade582b9a7cb1b2fa5"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/preflight-refusals.json",
+        "actual": {
+          "bytes": 3726,
+          "sha256": "6c1e9623f4aeffc4aa7423908b7d498a6e7f7f9e330e78bcd9ef65e9c109f3a7",
+          "git_blob": "1d09d68c3685b001564a0f03899621ee9fbd0a1b"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/publication-evidence-placement.json",
+        "actual": {
+          "bytes": 36407,
+          "sha256": "03423c1139e0a9a0bca9e3fb52795ac91b85e2d189269038584f748507008548",
+          "git_blob": "33d12950172cf7bb4e9dec57ca84680aaa4aee8f"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/publication-placement-readback.json",
+        "actual": {
+          "bytes": 5366,
+          "sha256": "95589ce6e22b30ff94fcfe4988e012cb8083b80164f0415c54728e1550ab3c1e",
+          "git_blob": "6189e38bb18b84308bedb1a190469699f3cb4144"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/publication-run-archives-audit.json",
+        "actual": {
+          "bytes": 22930,
+          "sha256": "3e2a5432277645a44a59f628695fdbf250180adad2bc84c0bb1b3a05d0cbe46c",
+          "git_blob": "2102e090444db29437fec4c1ea873d00fc84383a"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.manifest.json",
+        "actual": {
+          "bytes": 1326,
+          "sha256": "afe1358bf31edb81ce7047eba322ec2adcdd9495669962da6ed07e4689634974",
+          "git_blob": "f5050892bdd6c712ba04462ba260c8d388fd9659"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/review.data.tar.xz",
+        "actual": {
+          "bytes": 165436,
+          "sha256": "694e1c4e087a6a894511b1341c2e0997f1902ff1ccf1f0c1cd095426cdf95fe9",
+          "git_blob": "98f6d27b2f04b802956d2c7273c6d54b0a1f0523"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.manifest.json",
+        "actual": {
+          "bytes": 9888,
+          "sha256": "2055c8e0d7493f47798e2edc126a3a0e30296d857da55f400ec47420a9dab6e9",
+          "git_blob": "670e5e86d6f658df23f81e0e726b71db3df3f40d"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.data.tar.xz",
+        "actual": {
+          "bytes": 176508,
+          "sha256": "876b6f2d1f4470c3c81a35274e4e2be31c4380b75b6b006611ade2412eb9bea4",
+          "git_blob": "ae0a4c332cc49779fb820a2e446306d4f1b2b3aa"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.execution.json",
+        "actual": {
+          "bytes": 1553,
+          "sha256": "5f03d13b081e503bc9ba01dfa24fa2e03da4ad17953e47771b1d624e792b2046",
+          "git_blob": "df2ff2735435f86526a3884a19196dab16cdafc7"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/root.preflight.json",
+        "actual": {
+          "bytes": 705,
+          "sha256": "77975b05bc35f92ebb8751413f300a38d9e64c8e7be7e95c85a2684515cbd3cc",
+          "git_blob": "e90c4db9c42e6c60336f7f28f75e619bfb03e433"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/problem_close_fountain_actual_2026_11_30/runtime-preflight.json",
+        "actual": {
+          "bytes": 562,
+          "sha256": "f097b42547062d9a4add68217c96071e460d87ec93fd941487949ad1d968d200",
+          "git_blob": "247d680321135a15850235283644b0ae404876ed"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-artifact-manifest.json",
+        "actual": {
+          "bytes": 2186,
+          "sha256": "725b73b8ffdcba0561d83ad035404d82d196deff3e6a27511b67560c974abce6",
+          "git_blob": "7c5bc7a1f76e4f941a895d2d66028582a3935c64"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent-source-and-full-raw-review.json",
+        "actual": {
+          "bytes": 12107,
+          "sha256": "0ca6c16d28d6a42c60ac523685da2ddffa90f447c4b22971329acfc6484ccb98",
+          "git_blob": "d6db90d9d8b4ca48975fc02ab927524050c0e914"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.execution.json",
+        "actual": {
+          "bytes": 2489,
+          "sha256": "6ab430f98fc2d7333f63f64688bfdb3f7f9775663dded0b9691bf127f8105469",
+          "git_blob": "0643c34df09c745c55ff670e099135ea898bfe14"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.full-raw-comparison.json",
+        "actual": {
+          "bytes": 656,
+          "sha256": "4b5e7b3cfffb4e7b177acaf4adeff5f5bf9dfcf814d181c8be385729abb62757",
+          "git_blob": "c49f97376a7b5189108b5af4c1fa81d07475424c"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.pre-execution-review.json",
+        "actual": {
+          "bytes": 6480,
+          "sha256": "f3550972111266fe8490d6280986aa0d3a272f1af643fc2e3d9535b04e78dc83",
+          "git_blob": "fff4aa02e1b2d0dbd0c88114035708124fb309c8"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/independent.results.json",
+        "actual": {
+          "bytes": 39751,
+          "sha256": "da7c8eb0800d75c85db30f61bec08eeab151a1fdea0b2099c6238e7f16676fd5",
+          "git_blob": "10e45b51ed04f8769a46eead36904ebe77cdb6a5"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30/root-read-and-full-raw-recheck.json",
+        "actual": {
+          "bytes": 723,
+          "sha256": "8564f5cc11102e9d009ac9802712f3eee05a5f891ce034b1dc02ae78ef44c1d7",
+          "git_blob": "4810dee54e1939c4581ebdd43e78fe7099bc200c"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_1e3dd15d_ci_2026_11_30.json",
+        "actual": {
+          "bytes": 1752,
+          "sha256": "4cb9e11cc56a117baa3a31d4335b1ec213b4ac101d770438c5b88e37b200e961",
+          "git_blob": "d01fb5f28b2415bd3831993af3c21d793649db48"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_1e3dd15d_ci_independent_2026_11_30.json",
+        "actual": {
+          "bytes": 5142,
+          "sha256": "7b48dfe381204b2fd4490b90929df7d58836bba4bd0b7cb08cafd2ab5e80be6f",
+          "git_blob": "1f9173577cb331549495628eb220744202ce2185"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.manifest.json",
+        "actual": {
+          "bytes": 5317,
+          "sha256": "43f763d00d5d85fce5427a00e292a9ccf880bbdf6a911d43a6566d9de80840b7",
+          "git_blob": "91a9300b4bca7e0bca68abf789d45599037eccc2"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_2dd30209_1e3dd15d_ae34b1c6_ci_logs_2026_11_30.tar.xz",
+        "actual": {
+          "bytes": 61376,
+          "sha256": "693fe8de4952977a356965f7eeffe30dbfc380df1109e46dab07c9f90e856c68",
+          "git_blob": "73c0aadbb0feffe5188a33439bf772ca2c8c1029"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_2dd30209_ci_2026_11_30.json",
+        "actual": {
+          "bytes": 1959,
+          "sha256": "7283b972439069eabd9260fa57d0a9dbc024f6b6dac7a0c8a5c81b0d2ad58587",
+          "git_blob": "aca74f9b1df22aac361224c86ce8f989585efeb5"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_2dd30209_ci_independent_2026_11_30.json",
+        "actual": {
+          "bytes": 8304,
+          "sha256": "1151f58ddb1bfa28fb4934f596630ed98aaa2b9bab7ebe2c93aaabca16f4b997",
+          "git_blob": "5259c2ac365000675271bceab1d4e36b136de978"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_ae34b1c6_ci_2026_11_30.json",
+        "actual": {
+          "bytes": 1760,
+          "sha256": "80e57737b545dd3cd0a55399a43e49ad85c0eede462e228bde8552db9b1fbf01",
+          "git_blob": "40a29aa1d8c348a3b72ec6c6e05aa3bedcce7671"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_ae34b1c6_ci_independent_2026_11_30.json",
+        "actual": {
+          "bytes": 5032,
+          "sha256": "e2b321d9fea461b647fd2fa4f45cd7d32ab771b03211294d6657064ba9703e90",
+          "git_blob": "0f4c64d9e8a18026d44941f22c77ac79c98c9a5d"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_pr506_description_before_section200_2026_11_30.json",
+        "actual": {
+          "bytes": 61874,
+          "sha256": "949ed3a0c925cae27dc6331899e6cb87ff74d00d9fd01c9db797cc5e44a62fa3",
+          "git_blob": "ade5171f340d8b900679f5855713c52ae0aaa932"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_problem_narrative_publication_content_review_2026_11_30.json",
+        "actual": {
+          "bytes": 42666,
+          "sha256": "62effcb6860517967671a610c2501c4d410c2bc5f5014a9511af711542a9e3c6",
+          "git_blob": "b55d34369116c51ee6e5042995c0ad59d67eb5b5"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_problem_narrative_publication_review_2026_11_30.json",
+        "actual": {
+          "bytes": 9557,
+          "sha256": "cbc15f89cf9f677f23d5f618301efa6950a95ae4110bc8442980699bc8256b81",
+          "git_blob": "5522b518d7a683171b3bf8f3bd2e0f05584955f9"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/phase0_section200_prior_evidence_locations_2026_11_30.json",
+        "actual": {
+          "bytes": 3423,
+          "sha256": "4a9c13ea094120e2078e56c3069481c665f6ba08d76dad2fa939519095ab0c8a",
+          "git_blob": "f639ff9682e0bdff24956c2605f5d054a8b9e0d6"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.json",
+        "actual": {
+          "bytes": 963,
+          "sha256": "2f26c1640f22ff6b3dd4dca164164f1f71a91f6756069111bf7f51b3211abe1a",
+          "git_blob": "fdb0b44f3a957bb8e9237c4d4093f46f8d9c272f"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/problem-close-fountain-publication/canonical-and-schema-scans.log",
+        "actual": {
+          "bytes": 803,
+          "sha256": "35675e782fbc395c35fdb91a3a6c88725f0144308b3f95a61d46b6296944648c",
+          "git_blob": "3e56c18afa0592a4fc7de158a8ba6a11406d3359"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/problem-close-fountain-publication/mind-map.json",
+        "actual": {
+          "bytes": 546,
+          "sha256": "083c8749729826052e2c64303b0d57ee941baf3131ca45a4891a546e9887da2c",
+          "git_blob": "2a61a18a348cf148f24448d34a20d28b799e6079"
+        },
+        "matches": true
+      },
+      {
+        "path": "research/receipts/problem-close-fountain-publication/mind-map.log",
+        "actual": {
+          "bytes": 516,
+          "sha256": "b4a34184930b13321f40d4f5d05b7d99b65c1c17f7ce82c59117ee25b2a2e6fe",
+          "git_blob": "4714a57e685dbcbd2e8bbc6ec34128ba22de8bf8"
+        },
+        "matches": true
+      }
+    ],
+    "all87_match": true,
+    "untracked_not_manifest": [
+      "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md"
+    ],
+    "manifest_not_untracked": []
+  },
+  "prior_model_artifacts": [
+    {
+      "path": "research/NEX_REANIMATION_PENDING_SOURCE_CONSUMER_2026-11-30.md",
+      "equals_parent": true,
+      "bytes": 4988,
+      "sha256": "df59d2848382bfa72e398b9ff3089be17686a3aabc8a893bc7659950da3a28d1",
+      "git_blob": "9a2118614804edb03813c03cabc3588da23ccc84"
+    },
+    {
+      "path": "research/experiments/reanimation_pending_source_consumer_2026_11_30.tar.gz",
+      "equals_parent": true,
+      "bytes": 4953,
+      "sha256": "926068f47cc7bef6432cb630b1a5b672a0313921fa1c0fc9c89f7914403b8bfc",
+      "git_blob": "8ad2bbb30db13f58a4367ed1d0bb0d61fe58efc0"
+    },
+    {
+      "path": "research/NEX_GROOVE_STILLNESS_REPLAY_SOURCE_MODEL_2026-11-30.md",
+      "equals_parent": true,
+      "bytes": 8428,
+      "sha256": "e9ad061e994ce460cf87dde9d7c7f35a89fbf9e101570ffb7a91831372936f5d",
+      "git_blob": "837de80e8999b9a776ceabcf9f32fdf922ae4366"
+    },
+    {
+      "path": "research/experiments/groove_stillness_replay_source_model_2026_11_30.tar.xz",
+      "equals_parent": true,
+      "bytes": 7116,
+      "sha256": "8cca9a18796a82b163c411323fe0d05c5a79573197015933fb62c258af5bf451",
+      "git_blob": "1bf7ca1be009f6af8b950c5564e21158e938d220"
+    },
+    {
+      "path": "research/NEX_EROSION_TRIGGER_COUNTER_SOURCE_MODEL_2026-11-30.md",
+      "equals_parent": true,
+      "bytes": 5752,
+      "sha256": "a2af1e252aaabe8b23f8bfc7d5074cc9db8212a11bea139a990a6a8c8caecda8",
+      "git_blob": "2e7814893fa1f66597e0f7d0b4ffe7ef177e118f"
+    },
+    {
+      "path": "research/experiments/erosion_trigger_counter_source_model_2026_11_30.tar.xz",
+      "equals_parent": true,
+      "bytes": 6648,
+      "sha256": "d27c354156dbcee4b3c9a2e5025b8740ed1974a75cd837f2a91db69303b08cc4",
+      "git_blob": "7136d67463762ad1ea02970f227add1cc95c2c3b"
+    }
+  ],
+  "report_links": [
+    {
+      "target": "NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "target": "receipts/problem-close-fountain-next-protocol/",
+      "exists": true
+    },
+    {
+      "target": "NEX_PROBLEM_INJECTION_STATE_COOLDOWN_EXTRACTED_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "target": "experiments/problem_close_fountain_actual_2026_11_30/",
+      "exists": true
+    },
+    {
+      "target": "receipts/problem-close-fountain-publication/",
+      "exists": true
+    },
+    {
+      "target": "receipts/",
+      "exists": true
+    }
+  ],
+  "review_receipts_read": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent-final-review.json",
+      "bytes": 6481,
+      "sha256": "9562ba74e0b460ab26291a490439e5d2c2710edfa27d1d47598fd32844710c9a",
+      "git_blob": "3a9dae22e014d582ccc377878117fd1a8eb575ef"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/full-raw-audit.json",
+      "bytes": 74654,
+      "sha256": "34bcef552071e4e01396a69fa7f5142c7c36ef926140c6007df6dfa6d6c98765",
+      "git_blob": "cd8f076617492260f03c5c2b99511fc5730e1181"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/closed-store-audit.json",
+      "bytes": 34954,
+      "sha256": "947d92d0b39cd18d702a8794b6668d67c8e297e7e23b526ecb2fa503de4eba07",
+      "git_blob": "73a2a635af597e28c66c9d2a7c3200e57e95a9ba"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/publication-run-archives-audit.json",
+      "bytes": 22930,
+      "sha256": "3e2a5432277645a44a59f628695fdbf250180adad2bc84c0bb1b3a05d0cbe46c",
+      "git_blob": "2102e090444db29437fec4c1ea873d00fc84383a"
+    }
+  ],
+  "issues": [
+    {
+      "id": "S200-REVIEW-1",
+      "kind": "wording_precision",
+      "path": "INDEX.md",
+      "finding": "All 18 closed stores and 121 logical tables per run is ambiguous. The preserved report/audit establish six stores and 121 logical tables per run, 18 stores total across three runs.",
+      "recommendation": "Use All six closed stores and 121 logical tables per run (18 stores total across the three runs). Apply identically in the Claude mirror."
+    },
+    {
+      "id": "S200-REVIEW-2",
+      "kind": "reconciliation_freshness",
+      "path": "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md and PHASE0_HANDOFF.md",
+      "finding": "publication parent ae34b1c6 / Parent ae34b1c6 describe the old unpublished parent. Parent reports that reconciliation now targets remote83f38985c850f9d4f981c6411be680a32137d4cf.",
+      "recommendation": "Describe ae34b1c6 as an earlier verified publication head, preserve its exact CI receipt and keep new-head CI distinct."
+    },
+    {
+      "id": "S200-REVIEW-3",
+      "kind": "continuation_freshness",
+      "path": "research/NEX_PROBLEM_CLOSE_FOUNTAIN_ACTUAL_2026-11-30.md",
+      "finding": "Last paragraph says next protocol is being selected. The recovered exact G80 full-retrieval protocol exists and was source-reviewed.",
+      "recommendation": "Name the G80 full-retrieval protocol and its actual accepted/assigned state after parent confirms it. Do not claim runtime execution."
+    }
+  ],
+  "central_claims_checked": [
+    "selected1/1/1, stored open/closed/closed, complete block1/1/1, normal matcher1/0/0",
+    "universal row order not claimed; first actual selector chooses winner",
+    "original close writes state/times and narrative; resume read leaves closed state",
+    "full fire/model/cooldown/writeback and live-host claims excluded",
+    "random and physical-clock differences retained; no full-receipt equality",
+    "late-import connect-alias restoration gap explicitly qualified as source inference",
+    "six stores/121 tables per run; original sidecar bytes preserved as observed audit result",
+    "G80/G83/G76 independent replay remains extracted-source evidence",
+    "three predecessor CI heads/tests/merge identities/counts match saved receipts",
+    "four local publication scan results and map warnings match saved complete logs"
+  ],
+  "next_required": "Review complete clean candidate vs exact fresh remote tree, preserving concurrent G74/G81/G75/G55 additions and all87 immutable files; verify adjusted first-read checkpoints and report; approve only exact captured tree.",
+  "saved_raw_receipt_projection_check": {
+    "scope": "Only a named projection parsed from three existing complete raw receipt archive members; no new execution, no re-performance of the complete prior independent audit. Raw member hashes and report central table/counts verified. Other rows are supported by prior archived audit.",
+    "runs": [
+      {
+        "run": "author",
+        "raw_bytes": 9120202,
+        "raw_sha256": "db26751d05414f5137f10b3391ed7452444dc36bf34f761c0da54dc67c66ae44",
+        "selected": [
+          1,
+          1,
+          1
+        ],
+        "states": [
+          "open",
+          "closed",
+          "closed"
+        ],
+        "full_problem_block_counts": [
+          1,
+          1,
+          1
+        ],
+        "matcher_ids": [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        "prompt_utf8_bytes": [
+          2850,
+          3816,
+          3898
+        ],
+        "profile_targets": 69,
+        "component_records": 148,
+        "canonical_api_records": 1529,
+        "statement_outcomes": 5046,
+        "named_pins": 48,
+        "imported_python_files": 88,
+        "resume_store_equal": true,
+        "canonical_api_exceptions": 0,
+        "ancillary_exceptions": 12,
+        "error_channel_events": 3,
+        "network_guard_attempts": 0,
+        "model_guard_attempts": 0,
+        "archive_regular_members": 29,
+        "archive_content_bytes": 18099825
+      },
+      {
+        "run": "root",
+        "raw_bytes": 9045429,
+        "raw_sha256": "3897132cb996cf8e6cc8cf04444ed3681156ef68eeebc91b405403d4349194d3",
+        "selected": [
+          1,
+          1,
+          1
+        ],
+        "states": [
+          "open",
+          "closed",
+          "closed"
+        ],
+        "full_problem_block_counts": [
+          1,
+          1,
+          1
+        ],
+        "matcher_ids": [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        "prompt_utf8_bytes": [
+          3265,
+          3716,
+          3049
+        ],
+        "profile_targets": 69,
+        "component_records": 148,
+        "canonical_api_records": 1529,
+        "statement_outcomes": 5046,
+        "named_pins": 48,
+        "imported_python_files": 90,
+        "resume_store_equal": true,
+        "canonical_api_exceptions": 0,
+        "ancillary_exceptions": 12,
+        "error_channel_events": 3,
+        "network_guard_attempts": 0,
+        "model_guard_attempts": 0,
+        "archive_regular_members": 27,
+        "archive_content_bytes": 17856645
+      },
+      {
+        "run": "independent",
+        "raw_bytes": 9119677,
+        "raw_sha256": "dee8eb6ff7ae95957ecea40184e6e23bd4f2397c2630099590837a999fa6676f",
+        "selected": [
+          1,
+          1,
+          1
+        ],
+        "states": [
+          "open",
+          "closed",
+          "closed"
+        ],
+        "full_problem_block_counts": [
+          1,
+          1,
+          1
+        ],
+        "matcher_ids": [
+          [
+            1
+          ],
+          [],
+          []
+        ],
+        "prompt_utf8_bytes": [
+          3294,
+          3113,
+          3212
+        ],
+        "profile_targets": 69,
+        "component_records": 148,
+        "canonical_api_records": 1529,
+        "statement_outcomes": 5046,
+        "named_pins": 48,
+        "imported_python_files": 88,
+        "resume_store_equal": true,
+        "canonical_api_exceptions": 0,
+        "ancillary_exceptions": 12,
+        "error_channel_events": 3,
+        "network_guard_attempts": 0,
+        "model_guard_attempts": 0,
+        "archive_regular_members": 32,
+        "archive_content_bytes": 18091751
+      }
+    ]
+  }
+}

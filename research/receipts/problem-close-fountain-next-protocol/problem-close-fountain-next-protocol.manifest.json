@@ -1,0 +1,73 @@
+{
+  "status": "frozen_source_reviewed_proposal_ready_for_root_assignment",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_head_at_ownership_check": "ddf46769502f3b2cb8a425cd3ae8caacd7a64802",
+  "protocol_sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+  "independent_review_verdict": "PASS: useful bounded actual producer/parallel-consumer characterization; no material source or scope blocker remains in the reviewed protocol.",
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/dynamic-argument-source-pins.json",
+      "bytes": 2586,
+      "sha256": "5d268cdba91ffe7996be79551fe621f02acee7ddc106e62f2fd81afa44511c00",
+      "role": "independent_review_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/problem-close-fountain-protocol.independent-review.json",
+      "bytes": 10252,
+      "sha256": "acec94203f085ba915ed8b6d6434a596b4a69ab3965a218eebb99380f33814c1",
+      "role": "independent_review_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/remote-scope-search.json",
+      "bytes": 1704,
+      "sha256": "02cb10930dbac9bc0d532452de012a8330741d7dd1b051c142059aacdb9b6473",
+      "role": "independent_review_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/runtime-source-pins-and-test-inventory.json",
+      "bytes": 16401,
+      "sha256": "279a06f5269ff292e003a7c1835daa2d06f653e0d251c230665e3966e9b02c2e",
+      "role": "independent_review_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/g59-actual-independent-review/source-revision-comparison.json",
+      "bytes": 3572,
+      "sha256": "5728461b27f7312e4e5920c20a94c77f1c80dd97793c9b300a8d7e9556bcc4c7",
+      "role": "independent_review_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/NEX_PROBLEM_CLOSE_FOUNTAIN_NEXT_PROTOCOL_2026-11-30.md",
+      "bytes": 21493,
+      "sha256": "8fd9b525b1ed71f39382b4ef00fc93fd94dc18489656e60669f3f2c3294aa132",
+      "role": "protocol"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.coverage.json",
+      "bytes": 5223,
+      "sha256": "a38330d8dc3d483a1cee8e68f6fcbd5c4655bc856ad02ef1021c78a48facf3cf",
+      "role": "author_source_scope_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.ownership.json",
+      "bytes": 60458,
+      "sha256": "8961ecb267b6a000808d62f6800df423647752e93bb15b058101c7b0998cab00",
+      "role": "author_source_scope_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.scope-review.json",
+      "bytes": 2721,
+      "sha256": "e915041d55153bdad823f333446ada79c31aed7b85a105274032127f508504f2",
+      "role": "author_source_scope_evidence"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/next-g59-actual-protocol/problem-close-fountain-next-protocol.sources.json",
+      "bytes": 29707,
+      "sha256": "238348a5a8854d54c343369924483fd287bff5bea2053d85559daac47629fbb4",
+      "role": "author_source_scope_evidence"
+    }
+  ],
+  "actual_experiment_executed": false,
+  "remote_or_main_docs_modified_by_this_agent": false,
+  "root_next_action": "Recheck ownership, assign actual implementation and publication number. Formatter followthrough is ready to implement; two_status_fixture reviews frozen source then independently reproduces.",
+  "implementation_boundary": "Three direct original prompt builds around one original close and one resume read, same real three-row cohort and parallel normal matcher. Full cooldown/writeback/FocusLoop/G80/fire/model questions remain unexecuted."
+}

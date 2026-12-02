@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-B",
+    "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-problem-close-fountain-review505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "started_utc": "2026-11-30T16:18:15.097555+00:00",
+  "finished_utc": "2026-11-30T16:18:20.608518+00:00",
+  "seconds": 5.510971,
+  "exit_code": 0,
+  "stdout": "{\"complete_problem_block_counts\": [1, 1, 1], \"matcher_target_counts\": [1, 0, 0], \"output\": \"/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.results.json\", \"selected_ids\": [1, 1, 1], \"selected_states\": [\"open\", \"closed\", \"closed\"], \"semantic_sha256\": \"d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa\", \"stages\": 3}\n",
+  "stderr": "",
+  "driver_sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b"
+}

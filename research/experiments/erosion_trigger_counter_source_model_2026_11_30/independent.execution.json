@@ -1,0 +1,37 @@
+{
+  "reviewer": "/root/two_status_review",
+  "independent_model_execution_number": 1,
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-B",
+    "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked/driver.py.txt"
+  ],
+  "cwd": "/workspace/scratch/2c1bbb32384d/g76-erosion-trigger-independent/unpacked",
+  "started_utc": "2026-11-30T16:33:20.182049+00:00",
+  "finished_utc": "2026-11-30T16:33:20.246392+00:00",
+  "elapsed_seconds": 0.06434951799928967,
+  "returncode": 0,
+  "environment": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "python_executable": "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "sqlite": "3.53.1",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "scope": "Independent environment recorded here; unchanged driver does not include environment fields, and original archive does not establish original Python/SQLite versions."
+  },
+  "stdout": {
+    "path": "independent.results.json",
+    "bytes": 37857,
+    "sha256": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c"
+  },
+  "stderr": {
+    "path": "independent.stderr.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+  },
+  "original_seven_extracted_files_unchanged": true,
+  "original_archive_unchanged": true,
+  "original_report_unchanged": true,
+  "pre_execution_review_sha256": "6a65d58b3cf047fdafc83b6ea302e65cca9436262400ed2f4533e1276577a3f9",
+  "scope": "Exactly one unchanged driver execution. Seven original cases, no extra cases or actual canonical-runtime upgrade. Real source clock untouched."
+}

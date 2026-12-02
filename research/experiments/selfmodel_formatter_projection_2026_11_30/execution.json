@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-30",
+  "scope": "same-assistant local offline execution; independent review not claimed",
+  "runtime_locators": "all four known paths absent; no project clone found in shallow local filesystem check; git DNS failed; flask import failed",
+  "parent": "29d0d31c16132c1e9aa839176b7cb75ad6c7f1b4",
+  "main": "b0b1171dce7757daa20ce1f417de2530b789b6cc",
+  "base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "python": "3.13.5",
+  "executions": [
+    {
+      "file": "first.results.json",
+      "exit": 0,
+      "stdout": "12 observations passed",
+      "sha256": "8be023088018a53cbe54780a007e44234dd90b972487b027e03f4e1d3957fd00"
+    },
+    {
+      "file": "second.results.json",
+      "exit": 0,
+      "stdout": "12 observations passed",
+      "sha256": "8be023088018a53cbe54780a007e44234dd90b972487b027e03f4e1d3957fd00"
+    }
+  ],
+  "guards": [
+    {
+      "target": "existing first result",
+      "exit": 2
+    },
+    {
+      "target": "existing formatter source",
+      "exit": 2
+    },
+    {
+      "target": "new file inside instrument directory",
+      "exit": 2
+    }
+  ],
+  "guard_error": "output must be new and outside the instrument directory",
+  "new_file_inside_absent": true,
+  "source_blob_pins": [
+    {
+      "path": "research/experiments/selfmodel_formatter_projection_2026_11_30/formatter.source.txt",
+      "sha": "2609faf26530adf010a81e5418335f29d6756129"
+    },
+    {
+      "path": "research/experiments/selfmodel_formatter_projection_2026_11_30/captured_snapshots.json",
+      "sha": "d27dd2dd1ee0c4527e09dfd84ec5cb38177a5f87"
+    },
+    {
+      "path": "research/experiments/selfmodel_formatter_projection_2026_11_30/projection.py",
+      "sha": "914ba1ee0daec903b3f19701247ac138f5667797"
+    },
+    {
+      "path": "research/experiments/selfmodel_formatter_projection_2026_11_30/first.results.json",
+      "sha": "c1fcef42c76b965417f6cacea1902d3599ca861e"
+    },
+    {
+      "path": "research/experiments/selfmodel_formatter_projection_2026_11_30/second.results.json",
+      "sha": "c1fcef42c76b965417f6cacea1902d3599ca861e"
+    },
+    {
+      "path": "research/NEX_SELFMODEL_FORMATTER_PROJECTION_REPLAY_2026-11-30.md",
+      "sha": "c883f9824084c3ff6adb3aef2d1715c34d81498b"
+    }
+  ],
+  "ci": {
+    "run": 46431984004,
+    "job": 141893848818,
+    "status": "completed",
+    "conclusion": "success",
+    "head": "29d0d31c16132c1e9aa839176b7cb75ad6c7f1b4",
+    "checkout": "5f5c79189652b2ec86eb228dc325f3854164468d",
+    "base": "a5648e35ba71a949259a50a898845f66ec834431",
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests": 86,
+    "seconds": 218.9,
+    "log_checkout_line": "HEAD is now at 5f5c7918 Merge 29d0d31c16132c1e9aa839176b7cb75ad6c7f1b4 into a5648e35ba71a949259a50a898845f66ec834431",
+    "log_summary_line": "3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 218.90s (0:03:38)"
+  },
+  "limits": "No actual status/snapshot, Bonsai, canonical storage, HTTP, model or browser; no independent fixture review. Actual protocol remains unexecuted by this run."
+}

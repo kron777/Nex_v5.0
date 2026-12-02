@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/interoception-age-evidence/exp_interoception_sample_age_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-interoception-age-review505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/interoception-age-independent/run-final",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/interoception-age-independent/independent-results-final.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "script_sha256": "96598e79f64572aec382dda66642e8a907730faed4476b9ea47a3be0977772a5",
+  "helper_sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7",
+  "exitcode": 0,
+  "stdout": "{\"cases\": 3, \"counts\": [76, 76, 77], \"model_requests\": 3, \"output\": \"/workspace/scratch/2c1bbb32384d/interoception-age-independent/independent-results-final.json\", \"poll_calls\": 2, \"sample_ages\": [0, 3600, 0], \"semantic_sha256\": \"7b373869ca46a1d2dfc74212ac0b15cf11bd718471ebe4d3adc1c61ae58eb4ea\", \"submit_calls\": 2}\n",
+  "stderr": ""
+}

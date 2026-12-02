@@ -1,0 +1,118 @@
+{
+  "scope": "Exact immutable bytes from the three completed isolated canonical executions. No normalization, omission from selected membership, or failed-run replacement.",
+  "archive": "reanimation_full_retrieval_actual_2026_11_30.author-run-data.tar.xz",
+  "bytes": 28540,
+  "sha256": "3bcd2ae31acc171a1d4a3096faa0e382c63179ee7cb299b2ce29422e10cbbe9e",
+  "member_count": 18,
+  "members": [
+    {
+      "member": "data/beliefs.db",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/beliefs.db",
+      "bytes": 507904,
+      "sha256": "a5adbd474fad8c589e8fd90cc21147887e403c3f1fa0709bcdad398dd2dad24f"
+    },
+    {
+      "member": "data/beliefs.db-shm",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "member": "data/beliefs.db-wal",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "data/conversations.db",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "member": "data/conversations.db-shm",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "member": "data/conversations.db-wal",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "data/dynamic.db",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/dynamic.db",
+      "bytes": 389120,
+      "sha256": "584d1c096489be8913fc4694ffec9a4f09ebc641a77a1f49bf8e1ef07c00723b"
+    },
+    {
+      "member": "data/dynamic.db-shm",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "member": "data/dynamic.db-wal",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "data/intel.db",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "member": "data/intel.db-shm",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "member": "data/intel.db-wal",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "data/probes.db",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "member": "data/probes.db-shm",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "member": "data/probes.db-wal",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "member": "data/sense.db",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "member": "data/sense.db-shm",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "member": "data/sense.db-wal",
+      "source_path": "/workspace/scratch/631c82be7ffd/g80-author/run-1/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "full_archive_readback_verified": true
+}

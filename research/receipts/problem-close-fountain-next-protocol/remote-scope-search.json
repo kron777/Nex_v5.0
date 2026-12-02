@@ -1,0 +1,50 @@
+{
+  "kind": "independent_scoped_remote_search_only",
+  "repository": "kron777/Nex_v5.0",
+  "scope": "All-state PR searches, maximum 30 results each, retrieved during G59 source review. Search absence is scoped, not proof no prior study exists.",
+  "queries": [
+    {
+      "query": "\"G-59\"",
+      "items": [
+        {
+          "title": "docs: independent verification of #503–#505, G-77 recheck and method record",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/506"
+        }
+      ]
+    },
+    {
+      "query": "\"select_for_injection\"",
+      "items": []
+    },
+    {
+      "query": "\"problem\" \"Fountain\"",
+      "items": [
+        {
+          "title": "docs: independent verification of #503–#505, G-77 recheck and method record",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/506"
+        },
+        {
+          "title": "test: trace topic-overlap denial through commitment reconciler",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/504"
+        },
+        {
+          "title": "docs: add portable NEX AI development manual",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/476"
+        },
+        {
+          "title": "docs(phase0): record current-main system research continuation",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/278"
+        },
+        {
+          "title": "docs: reconcile current Phase 0 branch and evidence",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/98"
+        },
+        {
+          "title": "Phase 0: evidence foundation drafts and causal trace ADR",
+          "url": "https://github.com/kron777/Nex_v5.0/pull/49"
+        }
+      ]
+    }
+  ],
+  "no_ci_or_prior_test_rerun": true
+}

@@ -1,0 +1,75 @@
+{
+  "script_sha256": "eb31455e5a0f2af3a6807e521f1792f55fe930310a2a2371ece28a80e5cf3946",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_entries": 1101,
+  "cases": [
+    {
+      "case": "runtime_contained",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/runtime_contained-must-not-create",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-review505/must-not-write.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/missing-helper-must-not-be-read.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_inside_runtime\"}\n",
+      "stderr": "",
+      "workdir_absent": true,
+      "missing_helper_not_accessed": true,
+      "sentinel_and_symlink_preserved": true,
+      "complete_runtime_inventory_unchanged": true
+    },
+    {
+      "case": "existing_sentinel",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/existing_sentinel-must-not-create",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/existing.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/missing-helper-must-not-be-read.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "workdir_absent": true,
+      "missing_helper_not_accessed": true,
+      "sentinel_and_symlink_preserved": true,
+      "complete_runtime_inventory_unchanged": true
+    },
+    {
+      "case": "dangling_symlink",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection-review505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/dangling_symlink-must-not-create",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/dangling.json",
+        "--containment-helper",
+        "/workspace/scratch/2c1bbb32384d/counterfactual-selection-independent/guards/missing-helper-must-not-be-read.py"
+      ],
+      "exit_code": 3,
+      "stdout": "{\"exitcode\": 3, \"abort_reason\": \"unsafe_output_or_workdir\", \"detail\": \"output_already_exists_or_symlink\"}\n",
+      "stderr": "",
+      "workdir_absent": true,
+      "missing_helper_not_accessed": true,
+      "sentinel_and_symlink_preserved": true,
+      "complete_runtime_inventory_unchanged": true
+    }
+  ],
+  "all_passed": true,
+  "scope": "Actual process preflight controls; no new CounterfactualNode observation. Missing helper proves rejection precedes helper read/setup."
+}

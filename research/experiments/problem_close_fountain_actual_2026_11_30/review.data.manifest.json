@@ -1,0 +1,28 @@
+{
+  "schema": "nex.lossless-research-evidence-archive.v1",
+  "archive": "review.data.tar.xz",
+  "archive_bytes": 165436,
+  "archive_sha256": "694e1c4e087a6a894511b1341c2e0997f1902ff1ccf1f0c1cd095426cdf95fe9",
+  "member_count": 2,
+  "original_content_bytes": 13585295,
+  "all_members_independently_read_back_equal_to_original_bytes": true,
+  "archive_header_policy": "Regular files only, mode0644/owner0/mtime0. File contents remain byte-identical, including genuine clock values and all raw comparison fields.",
+  "members": [
+    {
+      "member": "author-vs-independent.complete-differences.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-independent.complete-differences.json",
+      "bytes": 6840153,
+      "sha256": "f52bb38784168dc99c2d786aae569f25cd39468f80dd4dd591471e0682f58ad0",
+      "original_mode": 420,
+      "original_mtime_ns": 1796056427820606068
+    },
+    {
+      "member": "author-vs-root.complete-differences.json",
+      "original_path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-root.complete-differences.json",
+      "bytes": 6745142,
+      "sha256": "49b1fc3a7c7e262f0550482b0c6823a312a2e426a35e65fcc7f16351a91bb85e",
+      "original_mode": 420,
+      "original_mtime_ns": 1796056428286095752
+    }
+  ]
+}

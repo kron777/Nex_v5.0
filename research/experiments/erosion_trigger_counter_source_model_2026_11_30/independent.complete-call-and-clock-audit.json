@@ -1,0 +1,1319 @@
+{
+  "reviewer": "/root/two_status_review",
+  "scope": "Offline audit of retained raw data only; no source model execution or extra cases.",
+  "inputs": {
+    "original_first": "8c9f1d24812bd62b8aff365161f6f833d97e3ebc0d3388d874b40da88cef55c3",
+    "original_second": "3b60d4fd73056ab4766fb6b9d13684d7bf20c3ecd13b83f670a4d2c514739925",
+    "independent": "46d908eaf4a1ed98351066c9416f9ee42c250810d636648e7953833ce917564c"
+  },
+  "audit_by_input": {
+    "original_first": {
+      "totals": {
+        "use_count_writes": 16,
+        "successful_reads": 18,
+        "operations": 19,
+        "adapter_records": 45,
+        "diagnostics": 5,
+        "reinforce_count_writes": 2,
+        "stage_update_writes": 4,
+        "undo_write_many_rows": 4,
+        "expected_pre_delegation_read_failures": 1
+      },
+      "cases": [
+        {
+          "case": "below_threshold_uses",
+          "counts": {
+            "use_count_writes": 11,
+            "successful_reads": 11,
+            "operations": 11,
+            "adapter_records": 22,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 11
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "normal_reinforce",
+          "counts": {
+            "reinforce_count_writes": 1,
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 1,
+            "adapter_records": 4,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5140798,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "ready_use",
+          "counts": {
+            "use_count_writes": 2,
+            "successful_reads": 2,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 2,
+            "adapter_records": 6,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 2
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5142946,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "failed_check_then_use",
+          "counts": {
+            "reinforce_count_writes": 1,
+            "expected_pre_delegation_read_failures": 1,
+            "operations": 2,
+            "adapter_records": 6,
+            "diagnostics": 2,
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5146248,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "pass_control",
+          "counts": {
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 1,
+            "adapter_records": 3,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054994.5150385,
+                "belief_id": 1,
+                "cause_ref": "erosion_pass:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "locked_control",
+          "counts": {
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "operations": 1,
+            "adapter_records": 2,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 1,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "protected_control",
+          "counts": {
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "operations": 1,
+            "adapter_records": 2,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "keystone_seed",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        }
+      ],
+      "validated_clock_paths": [
+        [
+          "cases",
+          0,
+          "end"
+        ],
+        [
+          "cases",
+          0,
+          "start"
+        ],
+        [
+          "cases",
+          1,
+          "end"
+        ],
+        [
+          "cases",
+          1,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          1,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          1,
+          "history",
+          0,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          1,
+          "start"
+        ],
+        [
+          "cases",
+          2,
+          "end"
+        ],
+        [
+          "cases",
+          2,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          0,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          1,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          1,
+          "before",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "start"
+        ],
+        [
+          "cases",
+          3,
+          "end"
+        ],
+        [
+          "cases",
+          3,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          3,
+          "history",
+          1,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          3,
+          "history",
+          1,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          3,
+          "start"
+        ],
+        [
+          "cases",
+          4,
+          "end"
+        ],
+        [
+          "cases",
+          4,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          4,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          4,
+          "history",
+          0,
+          "calls",
+          2,
+          2,
+          2
+        ],
+        [
+          "cases",
+          4,
+          "start"
+        ],
+        [
+          "cases",
+          5,
+          "end"
+        ],
+        [
+          "cases",
+          5,
+          "start"
+        ],
+        [
+          "cases",
+          6,
+          "end"
+        ],
+        [
+          "cases",
+          6,
+          "start"
+        ]
+      ]
+    },
+    "original_second": {
+      "totals": {
+        "use_count_writes": 16,
+        "successful_reads": 18,
+        "operations": 19,
+        "adapter_records": 45,
+        "diagnostics": 5,
+        "reinforce_count_writes": 2,
+        "stage_update_writes": 4,
+        "undo_write_many_rows": 4,
+        "expected_pre_delegation_read_failures": 1
+      },
+      "cases": [
+        {
+          "case": "below_threshold_uses",
+          "counts": {
+            "use_count_writes": 11,
+            "successful_reads": 11,
+            "operations": 11,
+            "adapter_records": 22,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 11
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "normal_reinforce",
+          "counts": {
+            "reinforce_count_writes": 1,
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 1,
+            "adapter_records": 4,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054995.1388566,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "ready_use",
+          "counts": {
+            "use_count_writes": 2,
+            "successful_reads": 2,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 2,
+            "adapter_records": 6,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 2
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054995.1392052,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "failed_check_then_use",
+          "counts": {
+            "reinforce_count_writes": 1,
+            "expected_pre_delegation_read_failures": 1,
+            "operations": 2,
+            "adapter_records": 6,
+            "diagnostics": 2,
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054995.1395073,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "pass_control",
+          "counts": {
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 1,
+            "adapter_records": 3,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796054995.1397102,
+                "belief_id": 1,
+                "cause_ref": "erosion_pass:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "locked_control",
+          "counts": {
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "operations": 1,
+            "adapter_records": 2,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 1,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "protected_control",
+          "counts": {
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "operations": 1,
+            "adapter_records": 2,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "keystone_seed",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        }
+      ],
+      "validated_clock_paths": [
+        [
+          "cases",
+          0,
+          "end"
+        ],
+        [
+          "cases",
+          0,
+          "start"
+        ],
+        [
+          "cases",
+          1,
+          "end"
+        ],
+        [
+          "cases",
+          1,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          1,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          1,
+          "history",
+          0,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          1,
+          "start"
+        ],
+        [
+          "cases",
+          2,
+          "end"
+        ],
+        [
+          "cases",
+          2,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          0,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          1,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          1,
+          "before",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "start"
+        ],
+        [
+          "cases",
+          3,
+          "end"
+        ],
+        [
+          "cases",
+          3,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          3,
+          "history",
+          1,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          3,
+          "history",
+          1,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          3,
+          "start"
+        ],
+        [
+          "cases",
+          4,
+          "end"
+        ],
+        [
+          "cases",
+          4,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          4,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          4,
+          "history",
+          0,
+          "calls",
+          2,
+          2,
+          2
+        ],
+        [
+          "cases",
+          4,
+          "start"
+        ],
+        [
+          "cases",
+          5,
+          "end"
+        ],
+        [
+          "cases",
+          5,
+          "start"
+        ],
+        [
+          "cases",
+          6,
+          "end"
+        ],
+        [
+          "cases",
+          6,
+          "start"
+        ]
+      ]
+    },
+    "independent": {
+      "totals": {
+        "use_count_writes": 16,
+        "successful_reads": 18,
+        "operations": 19,
+        "adapter_records": 45,
+        "diagnostics": 5,
+        "reinforce_count_writes": 2,
+        "stage_update_writes": 4,
+        "undo_write_many_rows": 4,
+        "expected_pre_delegation_read_failures": 1
+      },
+      "cases": [
+        {
+          "case": "below_threshold_uses",
+          "counts": {
+            "use_count_writes": 11,
+            "successful_reads": 11,
+            "operations": 11,
+            "adapter_records": 22,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 9,
+                "source": "test",
+                "use_count": 11
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "normal_reinforce",
+          "counts": {
+            "reinforce_count_writes": 1,
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 1,
+            "adapter_records": 4,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796056400.2242997,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "ready_use",
+          "counts": {
+            "use_count_writes": 2,
+            "successful_reads": 2,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 2,
+            "adapter_records": 6,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 2
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796056400.2244465,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "failed_check_then_use",
+          "counts": {
+            "reinforce_count_writes": 1,
+            "expected_pre_delegation_read_failures": 1,
+            "operations": 2,
+            "adapter_records": 6,
+            "diagnostics": 2,
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796056400.2246003,
+                "belief_id": 1,
+                "cause_ref": "erosion_check:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "pass_control",
+          "counts": {
+            "successful_reads": 1,
+            "stage_update_writes": 1,
+            "undo_write_many_rows": 1,
+            "operations": 1,
+            "adapter_records": 3,
+            "diagnostics": 1
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.62,
+                "erosion_stage": "nex_absorbed",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 0,
+                "source": "test",
+                "use_count": 0
+              }
+            ],
+            "undo_events": [
+              {
+                "at": 1796056400.2247496,
+                "belief_id": 1,
+                "cause_ref": "erosion_pass:external->nex_absorbed",
+                "id": 1,
+                "kind": "eroded"
+              }
+            ]
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "locked_control",
+          "counts": {
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "operations": 1,
+            "adapter_records": 2,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 1,
+                "reinforce_count": 10,
+                "source": "test",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        },
+        {
+          "case": "protected_control",
+          "counts": {
+            "use_count_writes": 1,
+            "successful_reads": 1,
+            "operations": 1,
+            "adapter_records": 2,
+            "diagnostics": 0
+          },
+          "final": {
+            "beliefs": [
+              {
+                "confidence": 0.6,
+                "erosion_stage": "external",
+                "id": 1,
+                "locked": 0,
+                "reinforce_count": 10,
+                "source": "keystone_seed",
+                "use_count": 1
+              }
+            ],
+            "undo_events": []
+          },
+          "all_calls_results_before_after_final_and_diagnostics_verified": true
+        }
+      ],
+      "validated_clock_paths": [
+        [
+          "cases",
+          0,
+          "end"
+        ],
+        [
+          "cases",
+          0,
+          "start"
+        ],
+        [
+          "cases",
+          1,
+          "end"
+        ],
+        [
+          "cases",
+          1,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          1,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          1,
+          "history",
+          0,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          1,
+          "start"
+        ],
+        [
+          "cases",
+          2,
+          "end"
+        ],
+        [
+          "cases",
+          2,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          0,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          1,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "history",
+          1,
+          "before",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          2,
+          "start"
+        ],
+        [
+          "cases",
+          3,
+          "end"
+        ],
+        [
+          "cases",
+          3,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          3,
+          "history",
+          1,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          3,
+          "history",
+          1,
+          "calls",
+          3,
+          2,
+          2
+        ],
+        [
+          "cases",
+          3,
+          "start"
+        ],
+        [
+          "cases",
+          4,
+          "end"
+        ],
+        [
+          "cases",
+          4,
+          "final",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          4,
+          "history",
+          0,
+          "after",
+          "undo_events",
+          0,
+          "at"
+        ],
+        [
+          "cases",
+          4,
+          "history",
+          0,
+          "calls",
+          2,
+          2,
+          2
+        ],
+        [
+          "cases",
+          4,
+          "start"
+        ],
+        [
+          "cases",
+          5,
+          "end"
+        ],
+        [
+          "cases",
+          5,
+          "start"
+        ],
+        [
+          "cases",
+          6,
+          "end"
+        ],
+        [
+          "cases",
+          6,
+          "start"
+        ]
+      ]
+    }
+  },
+  "adapter_scope": "45 records include 18 successful reads, one expected pre-SQL read fault, and 26 write-row records. Schema creation, initial fixture insert and snapshot SELECTs are outside the adapter trace.",
+  "diagnostic_scope": "Exactly the expected checker read error plus four INFO messages. Error exception is stringified by the declared tap; no real error sink was used.",
+  "ownership_and_clock_scope": "The same per-case adapter handles the committed increment, failed checker read and subsequent use. The original log_undo source supplies the real timestamp; no clock replacement is used."
+}

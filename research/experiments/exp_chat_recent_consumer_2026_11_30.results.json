@@ -1,0 +1,368 @@
+{
+  "artifact": "Recent-chat GET and source-consumer characterization",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "matching_main_source_snapshot": "b0b1171dce7757daa20ce1f417de2530b789b6cc",
+  "python_instrument_sha256": "d869c27dde15abf7f0f894953d49f963a982370806343a44c23825f4f884f7e1",
+  "node_instrument_sha256": "78609285040e69dffdf4c87fac5faee264b7829456b9cf684e61938f8e23a36f",
+  "source_sha256_before": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+  },
+  "source_sha256_after": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+  },
+  "python_version": "3.12.14",
+  "pytest_version": "9.2.0",
+  "cases_passed": 3,
+  "cases": [
+    {
+      "case": "ordinary_successful_store",
+      "post_A": {
+        "status": 200,
+        "payload": {
+          "register": "Philosophical",
+          "session_id": "recent-consumer-ordinary",
+          "text": "The result is 555.",
+          "tool_used": "python_exec",
+          "voice_ok": true
+        },
+        "assistant_store_status_from_trace": "committed",
+        "assistant_write_observation": {
+          "assistant_insert_targeted": true,
+          "delegated": true,
+          "row_id": 2
+        },
+        "tool_execution": {
+          "tool_name": "python_exec",
+          "kwargs": {
+            "code": "print(15 * 37)"
+          },
+          "result": {
+            "tool_name": "python_exec",
+            "input": "print(15 * 37)",
+            "output": "555",
+            "success": true,
+            "error": ""
+          }
+        },
+        "model_stub_calls": 1
+      },
+      "stored_rows": [
+        {
+          "id": 1,
+          "session_id": "recent-consumer-ordinary",
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": null
+        },
+        {
+          "id": 2,
+          "session_id": "recent-consumer-ordinary",
+          "role": "nex",
+          "content": "The result is 555.",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": "python_exec"
+        }
+      ],
+      "get_path": "/api/chat/recent?since=1699999950",
+      "get_status": 200,
+      "get_response_body": "{\"messages\":[{\"content\":\"The result is 555.\",\"id\":2,\"register\":\"Philosophical\",\"role\":\"nex\",\"session_id\":\"recent-consumer-ordinary\",\"timestamp\":1700000000},{\"content\":\"calculate 15 * 37\",\"id\":1,\"register\":\"Philosophical\",\"role\":\"user\",\"session_id\":\"recent-consumer-ordinary\",\"timestamp\":1700000000}]}\n",
+      "get_response_body_sha256": "19d1b9178efcd1f4bf4c29c63584a6e4200d5566805a8b5f32e206fbd0d87e68",
+      "get_payload": {
+        "messages": [
+          {
+            "content": "The result is 555.",
+            "id": 2,
+            "register": "Philosophical",
+            "role": "nex",
+            "session_id": "recent-consumer-ordinary",
+            "timestamp": 1700000000
+          },
+          {
+            "content": "calculate 15 * 37",
+            "id": 1,
+            "register": "Philosophical",
+            "role": "user",
+            "session_id": "recent-consumer-ordinary",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "fresh_GET_page_status": 200,
+      "fresh_GET_page_sha256": "bde5f567b67bd872f0da1a156d7049c8a0015e8748d05efc06bb324876a503bf",
+      "initial_chat_log": {
+        "matching_elements": 1,
+        "child_elements": 0,
+        "text": ""
+      },
+      "same_flask_chat_session_after_GET_page": true,
+      "clock_epoch_seconds": 1700000010,
+      "expected_initial_cursor": 1699999950,
+      "expected_final_cursor": 1700000000,
+      "expected_appended_elements": [],
+      "redirected_debug_log_paths": [
+        "/tmp/nex5_executive_control.log",
+        "/tmp/nex5_last_chat_prompt.log"
+      ]
+    },
+    {
+      "case": "ordinary_assistant_insert_failure",
+      "post_A": {
+        "status": 200,
+        "payload": {
+          "register": "Philosophical",
+          "session_id": "recent-consumer-ordinary",
+          "text": "The result is 555.",
+          "tool_used": "python_exec",
+          "voice_ok": true
+        },
+        "assistant_store_status_from_trace": "failed",
+        "assistant_write_observation": {
+          "assistant_insert_targeted": true,
+          "delegated": false,
+          "injected_failure": "RuntimeError before real Writer.write delegation"
+        },
+        "tool_execution": {
+          "tool_name": "python_exec",
+          "kwargs": {
+            "code": "print(15 * 37)"
+          },
+          "result": {
+            "tool_name": "python_exec",
+            "input": "print(15 * 37)",
+            "output": "555",
+            "success": true,
+            "error": ""
+          }
+        },
+        "model_stub_calls": 1
+      },
+      "stored_rows": [
+        {
+          "id": 1,
+          "session_id": "recent-consumer-ordinary",
+          "role": "user",
+          "content": "calculate 15 * 37",
+          "register": "Philosophical",
+          "timestamp": 1700000000,
+          "tool_used": null
+        }
+      ],
+      "get_path": "/api/chat/recent?since=1699999950",
+      "get_status": 200,
+      "get_response_body": "{\"messages\":[{\"content\":\"calculate 15 * 37\",\"id\":1,\"register\":\"Philosophical\",\"role\":\"user\",\"session_id\":\"recent-consumer-ordinary\",\"timestamp\":1700000000}]}\n",
+      "get_response_body_sha256": "bb941caad836acd755b27e03e26ba320a21875c0a358084228d0a3ec584b598f",
+      "get_payload": {
+        "messages": [
+          {
+            "content": "calculate 15 * 37",
+            "id": 1,
+            "register": "Philosophical",
+            "role": "user",
+            "session_id": "recent-consumer-ordinary",
+            "timestamp": 1700000000
+          }
+        ]
+      },
+      "fresh_GET_page_status": 200,
+      "fresh_GET_page_sha256": "bde5f567b67bd872f0da1a156d7049c8a0015e8748d05efc06bb324876a503bf",
+      "initial_chat_log": {
+        "matching_elements": 1,
+        "child_elements": 0,
+        "text": ""
+      },
+      "same_flask_chat_session_after_GET_page": true,
+      "clock_epoch_seconds": 1700000010,
+      "expected_initial_cursor": 1699999950,
+      "expected_final_cursor": 1700000000,
+      "expected_appended_elements": [],
+      "redirected_debug_log_paths": [
+        "/tmp/nex5_executive_control.log",
+        "/tmp/nex5_last_chat_prompt.log"
+      ]
+    },
+    {
+      "case": "internal_positive",
+      "post_A": null,
+      "stored_rows": [
+        {
+          "id": 1,
+          "session_id": "internal_recent_consumer_control",
+          "role": "nex",
+          "content": "Internal control message.",
+          "register": "Analytical",
+          "timestamp": 1700000005,
+          "tool_used": null
+        }
+      ],
+      "get_path": "/api/chat/recent?since=1699999950",
+      "get_status": 200,
+      "get_response_body": "{\"messages\":[{\"content\":\"Internal control message.\",\"id\":1,\"register\":\"Analytical\",\"role\":\"nex\",\"session_id\":\"internal_recent_consumer_control\",\"timestamp\":1700000005}]}\n",
+      "get_response_body_sha256": "cf7ad0a9941b2690fea86fed983111f446934600dee1d23fd65896828c4b11f8",
+      "get_payload": {
+        "messages": [
+          {
+            "content": "Internal control message.",
+            "id": 1,
+            "register": "Analytical",
+            "role": "nex",
+            "session_id": "internal_recent_consumer_control",
+            "timestamp": 1700000005
+          }
+        ]
+      },
+      "fresh_GET_page_status": 200,
+      "fresh_GET_page_sha256": "bde5f567b67bd872f0da1a156d7049c8a0015e8748d05efc06bb324876a503bf",
+      "initial_chat_log": {
+        "matching_elements": 1,
+        "child_elements": 0,
+        "text": ""
+      },
+      "same_flask_chat_session_after_GET_page": true,
+      "clock_epoch_seconds": 1700000010,
+      "expected_initial_cursor": 1699999950,
+      "expected_final_cursor": 1700000005,
+      "expected_appended_elements": [
+        {
+          "tag": "div",
+          "class_name": "chat-msg nex-msg",
+          "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal control message.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+        }
+      ],
+      "redirected_debug_log_paths": []
+    }
+  ],
+  "node_observer": {
+    "artifact": "Pinned recent-chat JavaScript source consumer",
+    "node_version": "v24.22.3",
+    "browser_verified": false,
+    "full_app_executed": false,
+    "native_DOM_or_HTML_parser_executed": false,
+    "production_functions_reimplemented": false,
+    "source_sha256": {
+      "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+      "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+      "gui/templates/index.html": "d5860e0fc9f6d05ef8244f34de37bb1468e210acec8fac7436c525f3bd9bf8d3"
+    },
+    "executed_excerpts": [
+      {
+        "sha256": "4989b86b5be5106b4a886cd4d8cd367116a9cecd30a37baee63f3e8f90388f87",
+        "start_line": 38,
+        "end_line": 43
+      },
+      {
+        "sha256": "6ea74c9324860ac2ef76c79e9b0664c1a48498dd3969cc621359de6f9fbe9f3e",
+        "start_line": 44,
+        "end_line": 53
+      },
+      {
+        "sha256": "9f30f1780999573d82a23a49bf3784ba3817b234f924c16778417ad356271a78",
+        "start_line": 650,
+        "end_line": 660
+      },
+      {
+        "sha256": "ca305ef3ca2dc89947750894bc6467d15493cb008d8df9463c6c821368c01255",
+        "start_line": 531,
+        "end_line": 548
+      }
+    ],
+    "cases": [
+      {
+        "case": "ordinary_successful_store",
+        "actual_fetches": [
+          {
+            "url": "/api/chat/recent?since=1699999950",
+            "method": "GET"
+          }
+        ],
+        "response_body_sha256_consumed": "19d1b9178efcd1f4bf4c29c63584a6e4200d5566805a8b5f32e206fbd0d87e68",
+        "interval_ms": 15000,
+        "poll_callbacks_executed": 1,
+        "initial_cursor": 1699999950,
+        "final_cursor": 1700000000,
+        "appended_elements": [],
+        "created_element_count": 0,
+        "document_lookups": [],
+        "harness_violations": [],
+        "transport": "mocked_fetch_using_actual_flask_GET_body",
+        "network_monitoring": false
+      },
+      {
+        "case": "ordinary_assistant_insert_failure",
+        "actual_fetches": [
+          {
+            "url": "/api/chat/recent?since=1699999950",
+            "method": "GET"
+          }
+        ],
+        "response_body_sha256_consumed": "bb941caad836acd755b27e03e26ba320a21875c0a358084228d0a3ec584b598f",
+        "interval_ms": 15000,
+        "poll_callbacks_executed": 1,
+        "initial_cursor": 1699999950,
+        "final_cursor": 1700000000,
+        "appended_elements": [],
+        "created_element_count": 0,
+        "document_lookups": [],
+        "harness_violations": [],
+        "transport": "mocked_fetch_using_actual_flask_GET_body",
+        "network_monitoring": false
+      },
+      {
+        "case": "internal_positive",
+        "actual_fetches": [
+          {
+            "url": "/api/chat/recent?since=1699999950",
+            "method": "GET"
+          }
+        ],
+        "response_body_sha256_consumed": "cf7ad0a9941b2690fea86fed983111f446934600dee1d23fd65896828c4b11f8",
+        "interval_ms": 15000,
+        "poll_callbacks_executed": 1,
+        "initial_cursor": 1699999950,
+        "final_cursor": 1700000005,
+        "appended_elements": [
+          {
+            "tag": "div",
+            "class_name": "chat-msg nex-msg",
+            "inner_html": "<div class=\"who\">nex</div><div class=\"text\">Internal control message.</div><div class=\"chat-meta\">(unprompted: Analytical)</div>"
+          }
+        ],
+        "created_element_count": 1,
+        "document_lookups": [
+          "chat-log"
+        ],
+        "harness_violations": [],
+        "transport": "mocked_fetch_using_actual_flask_GET_body",
+        "network_monitoring": false
+      }
+    ],
+    "claim_boundary": "Only source control flow and element-property assignments in an explicit minimal model are observed; no native reload, browser state restoration, layout, or audio is measured."
+  },
+  "real_flask_client_calls": {
+    "POST /api/chat": 2,
+    "GET /api/chat/recent": 3,
+    "GET /": 3
+  },
+  "real_tool_invocations": 2,
+  "fixed_model_stub_invocations": 2,
+  "browser_verified": false,
+  "full_app_executed": false,
+  "runtime_clean_before_and_after": true,
+  "python_socket_connection_attempts": [],
+  "network_observation_scope": "Python socket.connect/connect_ex/create_connection guarded during server fixtures; Node fetch transport is mocked, not system-wide network-monitored.",
+  "claim_boundaries": [
+    "Ordinary successful and failed stores are paired controls; neither ordinary session is appended by the inspected polling source.",
+    "GET / is observed as server-rendered HTML with an empty chat-log, not as a native browser reload or session restore.",
+    "The internal_ positive row proves the source polling callback, fetch/json path, and appendChat path run in the minimal model despite the source's silent catch.",
+    "One callback per case is executed. Cursor movement is observed; same-timestamp late arrivals and LIMIT50 completeness are not tested.",
+    "Equal-timestamp payload order is recorded but no tie-order contract is asserted.",
+    "The assistant failure occurs before real writer delegation; SQLite/disk/commit ambiguity is not reproduced.",
+    "No next-turn C request runs, no original storage/UI observer is changed, and no persistence or recovery policy is selected."
+  ]
+}

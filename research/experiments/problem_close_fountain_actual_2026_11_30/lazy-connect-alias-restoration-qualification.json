@@ -1,0 +1,213 @@
+{
+  "title": "Independent additive qualification: late connect alias in root-only G-59 import",
+  "reviewed_at_utc": "2026-11-30T16:31:44.275815+00:00",
+  "reviewer": "/root/formatter_followthrough",
+  "scope": "Static inspection of the frozen driver and exact #505 source plus read-only complete saved receipt inspection. No fixture import, execution, driver change, raw edit, new observation or new case.",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "artifacts": {
+    "driver": {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/exp_problem_close_fountain_actual_2026_11_30.py",
+      "bytes": 78155,
+      "sha256": "b071eb08a09172ab0e9d0fb8e40863dcc3d0a2ec32b5f206bffd8311aeeee99b"
+    },
+    "author": {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author.results.json",
+      "bytes": 9120202,
+      "sha256": "db26751d05414f5137f10b3391ed7452444dc36bf34f761c0da54dc67c66ae44"
+    },
+    "root": {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-root.results.json",
+      "bytes": 9045429,
+      "sha256": "3897132cb996cf8e6cc8cf04444ed3681156ef68eeebc91b405403d4349194d3"
+    },
+    "independent": {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.results.json",
+      "bytes": 9119677,
+      "sha256": "dee8eb6ff7ae95957ecea40184e6e23bd4f2397c2630099590837a999fa6676f"
+    }
+  },
+  "source_pins": {
+    "theory_x/coincidence/tag_retrieval.py": {
+      "bytes": 6906,
+      "sha256": "e4b8b7eef3f5b9137d0a7cc6c975b0c732f286a32ee45625770c2e100aaefd0c",
+      "git_blob": "1277af630945b5b165f930e900a91095df6b5d04",
+      "matches_exact_505": true
+    },
+    "theory_x/stage6_fountain/generator.py": {
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028",
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "matches_exact_505": true
+    },
+    "substrate/__init__.py": {
+      "bytes": 853,
+      "sha256": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690",
+      "git_blob": "2ea69db77901e823e845ea5440e9e824d3627e3a",
+      "matches_exact_505": true
+    },
+    "substrate/db.py": {
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9",
+      "git_blob": "fa11251590a346c802cfb79659e2eb000b186849",
+      "matches_exact_505": true
+    }
+  },
+  "run_observations": {
+    "author": {
+      "imported_source_present": false,
+      "imported_source_sha256": null,
+      "tracked_connect_aliases": [
+        "substrate.db.connect",
+        "substrate.reader.connect",
+        "substrate.writer.connect",
+        "substrate.connect",
+        "substrate.init_db.connect",
+        "theory_x.stage6_fountain.generator.connect",
+        "theory_x.memory.snapshot_writer.connect",
+        "theory_x.stage_tom.recursive_self.connect",
+        "theory_x.stage_tom.self_binding.connect",
+        "theory_x.stage_tom.global_workspace.connect",
+        "theory_x.stage_affect.compositional_emotion.connect",
+        "theory_x.stage_tom.raga_detector.connect"
+      ],
+      "tracked_tag_retrieval_connect_alias_present": false,
+      "profiled_function_inventory_count": 69,
+      "profiled_tag_retrieval_functions": [],
+      "direct_statement_outcomes_with_tag_retrieval_caller": [],
+      "recorded_restoration": {
+        "environment": true,
+        "cwd": true,
+        "profile_main": true,
+        "profile_threads": true,
+        "observer_bindings": true,
+        "time_function": true,
+        "logging_handlers": true,
+        "generator_open_binding": true,
+        "embedding_guard": true,
+        "canonical_connect_binding": true,
+        "new_threads_absent": true
+      },
+      "recorded_fixture_environment": {
+        "NEX5_DATA_DIR": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/author-run/data",
+        "NEX5_SCHEMA_TRIPWIRE": "1"
+      },
+      "named_tag_feedback_flag_in_removed_keys": false
+    },
+    "root": {
+      "imported_source_present": true,
+      "imported_source_sha256": "e4b8b7eef3f5b9137d0a7cc6c975b0c732f286a32ee45625770c2e100aaefd0c",
+      "tracked_connect_aliases": [
+        "substrate.db.connect",
+        "substrate.reader.connect",
+        "substrate.writer.connect",
+        "substrate.connect",
+        "substrate.init_db.connect",
+        "theory_x.stage6_fountain.generator.connect",
+        "theory_x.memory.snapshot_writer.connect",
+        "theory_x.stage_tom.recursive_self.connect",
+        "theory_x.stage_tom.self_binding.connect",
+        "theory_x.stage_tom.global_workspace.connect",
+        "theory_x.stage_affect.compositional_emotion.connect",
+        "theory_x.stage_tom.raga_detector.connect"
+      ],
+      "tracked_tag_retrieval_connect_alias_present": false,
+      "profiled_function_inventory_count": 69,
+      "profiled_tag_retrieval_functions": [],
+      "direct_statement_outcomes_with_tag_retrieval_caller": [],
+      "recorded_restoration": {
+        "environment": true,
+        "cwd": true,
+        "profile_main": true,
+        "profile_threads": true,
+        "observer_bindings": true,
+        "time_function": true,
+        "logging_handlers": true,
+        "generator_open_binding": true,
+        "embedding_guard": true,
+        "canonical_connect_binding": true,
+        "new_threads_absent": true
+      },
+      "recorded_fixture_environment": {
+        "NEX5_DATA_DIR": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-root-run/data",
+        "NEX5_SCHEMA_TRIPWIRE": "1"
+      },
+      "named_tag_feedback_flag_in_removed_keys": false
+    },
+    "independent": {
+      "imported_source_present": false,
+      "imported_source_sha256": null,
+      "tracked_connect_aliases": [
+        "substrate.db.connect",
+        "substrate.reader.connect",
+        "substrate.writer.connect",
+        "substrate.connect",
+        "substrate.init_db.connect",
+        "theory_x.stage6_fountain.generator.connect",
+        "theory_x.memory.snapshot_writer.connect",
+        "theory_x.stage_tom.recursive_self.connect",
+        "theory_x.stage_tom.self_binding.connect",
+        "theory_x.stage_tom.global_workspace.connect",
+        "theory_x.stage_affect.compositional_emotion.connect",
+        "theory_x.stage_tom.raga_detector.connect"
+      ],
+      "tracked_tag_retrieval_connect_alias_present": false,
+      "profiled_function_inventory_count": 69,
+      "profiled_tag_retrieval_functions": [],
+      "direct_statement_outcomes_with_tag_retrieval_caller": [],
+      "recorded_restoration": {
+        "environment": true,
+        "cwd": true,
+        "profile_main": true,
+        "profile_threads": true,
+        "observer_bindings": true,
+        "time_function": true,
+        "logging_handlers": true,
+        "generator_open_binding": true,
+        "embedding_guard": true,
+        "canonical_connect_binding": true,
+        "new_threads_absent": true
+      },
+      "recorded_fixture_environment": {
+        "NEX5_DATA_DIR": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/run/data",
+        "NEX5_SCHEMA_TRIPWIRE": "1"
+      },
+      "named_tag_feedback_flag_in_removed_keys": false
+    }
+  },
+  "source_facts": [
+    {
+      "location": "frozen driver lines 268-275",
+      "fact": "The process removes all inherited NEX_ and NEX5_ variables, then sets only the recorded temporary data root and schema-tripwire flag. NEX_TAG_FEEDBACK_ON is therefore absent during the body by the setup source; the fixture does not dynamically observe feedback_enabled."
+    },
+    {
+      "location": "frozen driver lines 379-386",
+      "fact": "One pre-body sys.modules scan binds currently imported aliases identical to original_connect and records only those aliases in bindings and connect_aliases."
+    },
+    {
+      "location": "exact #505 generator.py lines 4486-4500",
+      "fact": "The original prompt builder can lazily import format_prompt_block after a random draw below 0.25; the import precedes the function-level feedback flag test."
+    },
+    {
+      "location": "exact #505 tag_retrieval.py lines 18, 25-27, 173-188",
+      "fact": "Module import captures substrate.connect in a module global. format_prompt_block returns an empty string before database access when feedback_enabled is false. This is source-established flag-off behavior, not a measured call-return or call count."
+    },
+    {
+      "location": "frozen driver lines 827-839 and 913-920",
+      "fact": "Cleanup restores the originally recorded bindings and separately checks substrate.db.connect. It neither scans new aliases for observed_connect nor directly checks the late tag_retrieval.connect global after cleanup."
+    }
+  ],
+  "inference": {
+    "conclusion": "The root receipt records the late tag module but no tracked tag_retrieval.connect alias. Under the inspected import and cleanup code, that late alias captures observed_connect and is not restored by the recorded binding loop. The all-true restoration dictionary does not establish restoration of every runtime module alias.",
+    "evidence_boundary": "This conclusion follows from source plus recorded import/alias inventories. No saved post-cleanup identity measurement of tag_retrieval.connect exists, and no new execution has been performed to create one.",
+    "not_claimed": [
+      "The tag consumer is not one of the 69 profiled functions; no actual format_prompt_block entry count or return value is asserted.",
+      "No exact random-draw value or number of tag import attempts is recorded.",
+      "Zero direct statement records attributed to tag_retrieval is narrower than a universal claim about all possible SQL callers.",
+      "No evidence here shows that this restoration limitation changes the measured PM/Fountain/matcher result.",
+      "The isolated process exits afterward; no subsequent application reuse of the alias was measured."
+    ]
+  },
+  "publication_qualification": "Keep the existing restoration results as checks of recorded bindings and specifically tested global identities. Do not describe them as proving that every newly imported runtime alias was restored. Preserve the root-only lazy alias limitation separately from the source-established disabled tag behavior.",
+  "future_fixture_requirement": "Inventory newly imported globals that captured any observer wrapper; restore their original canonical binding or remove/restore the newly introduced module as explicitly declared, then verify each identity. Preserve original source and do not silently retrofit this frozen driver.",
+  "original_artifacts_unchanged_after_review": true
+}

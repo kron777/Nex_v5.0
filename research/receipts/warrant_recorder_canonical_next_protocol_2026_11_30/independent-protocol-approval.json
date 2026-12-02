@@ -1,0 +1,82 @@
+{
+  "kind": "Independent source/scope approval of a bounded NOT EXECUTED actual-runtime protocol",
+  "reviewed_at_utc": "2026-11-30T19:53:58.519707+00:00",
+  "protocol_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/NEX_WARRANT_RECORDER_CANONICAL_NEXT_PROTOCOL_2026-11-30.md",
+  "protocol_sha256": "b52bc8deecd4a205b493ce7c8ef39b7cdc39b0d33889ec65cee86e4854efbf7e",
+  "protocol_bytes": 18741,
+  "runtime_commit": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "documentation_checkpoint": "6165b8a362db868db69c697ac9e925ffbbbeba47",
+  "ownership_marker": "work-warrant-recorder-canonical-25c5ad78-20261130",
+  "disposition": "APPROVED FOR ADDITIVE IMPLEMENTATION PREPARATION. The implementation requires its own exact-source freeze and root/independent pre-run review. No study execution has occurred in this review.",
+  "bounded_sequence": {
+    "original_use_cycle_calls": 2,
+    "original_compute_all_calls": 3,
+    "canonical_temporary_state_count": 1,
+    "new_target_beliefs": 1,
+    "existing_locked_identity_controls": 1,
+    "null_anchor_fixture_fountain_events": 2,
+    "eligible_fixture_retrieval_rows": 2,
+    "identity_fixture_retrieval_rows": 1,
+    "fixture_only_raw_removal_and_exact_restoration": true
+  },
+  "source_and_prior_checks": {
+    "full_source_pins": 33,
+    "sql_source_contracts": 29,
+    "prior_artifacts": 4,
+    "bounded_census_lines": 59,
+    "census_complete_line_multiset_equal": true,
+    "source_verification_sha256": "08a8e22d6c1751be3b75b4aa3212fc5e58a1bd53303e25fdb62b696991590cb2",
+    "module_DDL_value_hashes": [
+      {
+        "path": "theory_x/stage_warrant/recorder.py",
+        "encoding": "json.dumps(value) with default options; UTF-8",
+        "sha256": "7b41a2a35690ef19ce464f1bbdf822131ba811e62b8e726085ea16d1c3be9fbb",
+        "equal": true
+      },
+      {
+        "path": "theory_x/stage_warrant/warrant.py",
+        "encoding": "json.dumps(value) with default options; UTF-8",
+        "sha256": "bc1322db694f068d0aa7ab829f8cf71f8576df698da5b26701648474d3736769",
+        "equal": true
+      }
+    ]
+  },
+  "source_findings_accepted": [
+    "Recorder has no run_once. Direct original use_cycle is the selected method; WarrantPass.run_once is a separate path.",
+    "Original wrapper has write_many and delegates to canonical Writer. The older Recorder helper and test proxy comments are stale.",
+    "The exact canonical retrieval-log schema is created only from the three original Fountain constructor DDL literals; constructor/DROP/model/fire paths remain unexecuted.",
+    "Two fixture Fountain events retain NULL anchors and satisfy actual retrieval-log foreign keys. All three raw retrieval rows are explicitly fixture inputs, not real Fountain output.",
+    "The highest-ID identity row is filtered before take(); original retrieval cursor ends at the last eligible row, not MAX(raw id).",
+    "The first actual use_cycle must commit original day, summary and cursor rows; the second original cycle is a healthy unchanged-state control. Counters alone are insufficient.",
+    "Each compute_all owns real canonical Reader.connection queries; complete ten-SELECT results and source-local now are retained.",
+    "Only exact eligible input retrieval rows are removed/restored. Actual Recorder summaries and cursor remain untouched. No total Warrant equality is predicted across original physical time.",
+    "Independent formulas retain Python built-in sum evaluation; clocks, timestamps, summary updated_at and real audit sidecars are not broadly stripped.",
+    "Canonical owners, real initialization workers, ignored/outside-path inventories and exact binding restoration remain explicit acceptance gates.",
+    "Persisted-score downstream consumption is NOT LOCATED in the bounded search; diagnostics that read summary counts are separately located."
+  ],
+  "unexecuted_boundaries": [
+    "survival_cycle",
+    "shadow_conflict_check",
+    "persist",
+    "WarrantPass",
+    "validator",
+    "normal Fountain producer",
+    "background loops",
+    "retention process",
+    "model/HTTP/native GUI/live host"
+  ],
+  "authority": "Phase 0 / Gate 0 pending. No scoring, eligibility, lifecycle, retention or reconciliation policy selected; G-54/G-74/G-75 retain existing scope.",
+  "resolved_document_correction": {
+    "original_sha256": "673afe84f9596ff1595199b081fb654f152b76abf9c08605b8187b9e73421286",
+    "issue": "Opening phrase claimed G73 completed while its separate full review/publication remained pending.",
+    "resolution": "Removed combined completion claim, preserving individual execution/review/publication checkpoints and historical prose."
+  },
+  "review_checker_history": {
+    "v1": "AST Call locator found nested execute/fetchall nodes with the same range.",
+    "v2": "Assigned/batch SQL literals require an AST Constant branch, not a Call branch.",
+    "v3": "Both source-checker variants handled explicitly; all 33 pins / 29 contracts / 4 prior artifacts and full census pass.",
+    "runtime_or_protocol_failure": false,
+    "failed_checker_sources_and_notes_preserved": true
+  },
+  "execution_boundary": "Standard-library AST/file/Git/census review only. No runtime module imported or actual study method/test executed; no production/worktree/remote mutation."
+}

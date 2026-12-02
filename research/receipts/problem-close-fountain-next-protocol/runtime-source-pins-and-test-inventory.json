@@ -1,0 +1,520 @@
+{
+  "clean_porcelain": true,
+  "fixture_executed": false,
+  "head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "kind": "independent_source_inspection_only",
+  "mistyped_or_unavailable_input_paths": [
+    "theory_x/stage_selfnarrative/self_narrative.py"
+  ],
+  "reviewed_at_utc": "2026-11-30T15:41:10.446479+00:00",
+  "root": "/workspace/scratch/2c1bbb32384d/nex-problem-narrative505",
+  "scope": "Narrow proposed real ProblemMemory close/resume with parallel normal matcher and direct Fountain prompt composition; does not execute full generate/writeback, cooldown floor, FocusLoop stuck transition, G80, model or HTTP.",
+  "source_entries": [
+    {
+      "bytes": 15268,
+      "git_blob": "720ff939062ffbe52ff36da926f7aff71eb701ec",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage7_sustained/problem_memory.py",
+      "sha256": "63016aa3dfc0e57eb6463311d8944ab1c7502b69561c32d48168b77abb6f9cb3"
+    },
+    {
+      "bytes": 2475,
+      "git_blob": "0f0bd6c331539ce331d4404c4606ca53c5fa799c",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage7_sustained/problem_classify.py",
+      "sha256": "0364ec82c3a8971e1d41ab2f8fc3401a6a941569eb73c9ddae5b8ba55dfb3f45"
+    },
+    {
+      "bytes": 267416,
+      "git_blob": "26061914b1dd80858c3568217cd1ef0c49ce2c51",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage6_fountain/generator.py",
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+    },
+    {
+      "bytes": 52155,
+      "git_blob": "c0a5cf1388825e7fc9438cf1188aedd8e2ed8959",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage6_fountain/crystallizer.py",
+      "sha256": "588b7a9ae3145a0fafe94d18f6672202ca7489eb741f3005b52f47ca6787850a"
+    },
+    {
+      "bytes": 10390,
+      "git_blob": "64405fab88dd831f735705b388cf85c0bfd1cdee",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage6_fountain/__init__.py",
+      "sha256": "b86f2944150ea79283de092c8c0ac5a7571d3ea8c53abc498262923d4fa08971"
+    },
+    {
+      "bytes": 8943,
+      "git_blob": "9132a0acd139ee817b4166dd51abe9ec8cec4108",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage6_fountain/readiness.py",
+      "sha256": "f29c020f1c57a7f83a133057266f4afaefca9f48f20609fb75b34bce9efdb433"
+    },
+    {
+      "bytes": 17998,
+      "git_blob": "4b25a29495e53d4b1df20867f4b958b6c7139c27",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/world_bridge/selector.py",
+      "sha256": "1273710b2d007115eaaa3f3bb80890083965ef67a11faa2bd7c932d81b3b45e0"
+    },
+    {
+      "bytes": 8679,
+      "git_blob": "df575cb838c77cce1e39159395478458f71c43ca",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage_tom/recursive_self.py",
+      "sha256": "449354d970abd22b8fd9e77cee27f5536177a75152e6e7b7c2c9ee801acf5483"
+    },
+    {
+      "bytes": 15828,
+      "git_blob": "2c19335273cbced562af9f5620dd7fed7be7df10",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage_tom/self_binding.py",
+      "sha256": "1412d35ce9528e68b099faea9ee9ad991a0fec00163af4170057a1b73a1fa65b"
+    },
+    {
+      "bytes": 14894,
+      "git_blob": "39d833d4a88ed3ad371daf7b62e7295d0dda6637",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage_tom/global_workspace.py",
+      "sha256": "99f90319babb2bfb5389604a541f780eb6dffc2717ae640dc01253ef2123e2ba"
+    },
+    {
+      "bytes": 7863,
+      "git_blob": "9e8b32559082530457489d0d1df28274774e98c2",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage_affect/compositional_emotion.py",
+      "sha256": "32f5d74148dc06bf249841c9ea20ebce1c6a2b7868826d9ccea86fc00ad51149"
+    },
+    {
+      "bytes": 8061,
+      "git_blob": "8cb15d14db2304050c503a0526a665a576d5d378",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage_tom/raga_detector.py",
+      "sha256": "83c95315c435e407d06058fb91d7fcf5f564d7eb36ea816c826a29cbe99c7aa4"
+    },
+    {
+      "bytes": 4943,
+      "git_blob": "4a6abc80cbe6177e4069f3d350a987e531332d9f",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/diversity/residue.py",
+      "sha256": "038a63466c6123bfa456b806351d9d2d9bfeae108604afe535e413fe8612b8a4"
+    },
+    {
+      "bytes": 2564,
+      "git_blob": "16a8e4265b9280a04cbfe038b8e58d1c36698b25",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/substrate/activation.py",
+      "sha256": "90ccc4c9584e8b2436230709406142cabfacf9e131d13c0bee8ec1fbe6fcbb2a"
+    },
+    {
+      "bytes": 601,
+      "git_blob": "6b680ff9f7aad8ad9f662b955a9b304a22172fbc",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/tag_protocol/__init__.py",
+      "sha256": "dc0f0935f9598d0d1f388a3e232d0324b6361f53e485109b288a940141d63b46"
+    },
+    {
+      "bytes": 6994,
+      "git_blob": "b015c095b04a4a69c1b879f66e0d3e09ec10f145",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/tag_protocol/writer_wrapper.py",
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+    },
+    {
+      "bytes": 63560,
+      "git_blob": "494d0a86d2fc42053fd3005d6a6b4e19c376d262",
+      "matches_exact_505_blob": true,
+      "path": "substrate/init_db.py",
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d"
+    },
+    {
+      "bytes": 1939,
+      "git_blob": "71451231fc9070d21a88da38ee76b9a1310f52d9",
+      "matches_exact_505_blob": true,
+      "path": "substrate/reader.py",
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824"
+    },
+    {
+      "bytes": 15765,
+      "git_blob": "788e7da09d3790a56317afa1f9a084a0e0d080fc",
+      "matches_exact_505_blob": true,
+      "path": "substrate/writer.py",
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+    },
+    {
+      "bytes": 1656,
+      "git_blob": "ee3b010443c9cc4d9788e86c304098ae51075329",
+      "matches_exact_505_blob": true,
+      "path": "substrate/paths.py",
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+    },
+    {
+      "bytes": 8310,
+      "git_blob": "01a6437bb7d0a0465a40aad1f8426585856683c6",
+      "matches_exact_505_blob": true,
+      "path": "errors.py",
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+    },
+    {
+      "bytes": 47102,
+      "git_blob": "8ebe33c251e874b16107428eb4e92cf6301a4621",
+      "matches_exact_505_blob": true,
+      "path": "run.py",
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555"
+    },
+    {
+      "bytes": 10538,
+      "git_blob": "8952e98d7111c644cf8b6116bc1d03e50e796a98",
+      "matches_exact_505_blob": true,
+      "path": "tests/test_budgie_break.py",
+      "sha256": "f4333290f945e2a1110993b4f8c6472db1edcb46dd3250b7c286468262cf7177",
+      "test_functions": [
+        {
+          "end_line": 45,
+          "line": 40,
+          "name": "test_triggers_at_correct_fire_indices"
+        },
+        {
+          "end_line": 75,
+          "line": 47,
+          "name": "test_quiescent_fire_increments_counter"
+        },
+        {
+          "end_line": 110,
+          "line": 77,
+          "name": "test_quiescent_fires_not_crystallized"
+        },
+        {
+          "end_line": 148,
+          "line": 117,
+          "name": "test_open_problem_appears_in_prompt"
+        },
+        {
+          "end_line": 173,
+          "line": 150,
+          "name": "test_no_open_problems_uses_closing_question"
+        },
+        {
+          "end_line": 191,
+          "line": 180,
+          "name": "test_tired_patterns_detected"
+        },
+        {
+          "end_line": 203,
+          "line": 193,
+          "name": "test_concrete_observations_not_flagged"
+        },
+        {
+          "end_line": 228,
+          "line": 205,
+          "name": "test_two_pattern_match_with_similarity_rejects"
+        },
+        {
+          "end_line": 245,
+          "line": 230,
+          "name": "test_novel_thought_passes_despite_single_pattern"
+        }
+      ]
+    },
+    {
+      "bytes": 13386,
+      "git_blob": "9497aebd0e8d9abcf1d694364939c52ad1ed3d0f",
+      "matches_exact_505_blob": true,
+      "path": "tests/test_problem_memory.py",
+      "sha256": "a88f39dcb4da0e1012069813758a1fed3d58d571f3b55bc1322cba8e5fa7e5e8",
+      "test_functions": [
+        {
+          "end_line": 57,
+          "line": 48,
+          "name": "test_open_returns_id"
+        },
+        {
+          "end_line": 72,
+          "line": 59,
+          "name": "test_resume_returns_record"
+        },
+        {
+          "end_line": 87,
+          "line": 74,
+          "name": "test_observe_appends"
+        },
+        {
+          "end_line": 99,
+          "line": 89,
+          "name": "test_update_plan"
+        },
+        {
+          "end_line": 111,
+          "line": 101,
+          "name": "test_close_sets_state"
+        },
+        {
+          "end_line": 126,
+          "line": 113,
+          "name": "test_list_open_excludes_closed"
+        },
+        {
+          "end_line": 139,
+          "line": 128,
+          "name": "test_find_matching_keyword_overlap"
+        },
+        {
+          "end_line": 150,
+          "line": 141,
+          "name": "test_find_matching_empty_query"
+        },
+        {
+          "end_line": 165,
+          "line": 152,
+          "name": "test_format_for_prompt_contains_title"
+        },
+        {
+          "end_line": 174,
+          "line": 167,
+          "name": "test_resume_nonexistent_returns_none"
+        },
+        {
+          "end_line": 191,
+          "line": 189,
+          "name": "test_implements_sentience_node_protocol"
+        },
+        {
+          "end_line": 196,
+          "line": 193,
+          "name": "test_has_name_attribute"
+        },
+        {
+          "end_line": 201,
+          "line": 198,
+          "name": "test_tick_returns_dict_with_name"
+        },
+        {
+          "end_line": 206,
+          "line": 203,
+          "name": "test_tick_accepts_context"
+        },
+        {
+          "end_line": 213,
+          "line": 208,
+          "name": "test_state_returns_expected_fields"
+        },
+        {
+          "end_line": 217,
+          "line": 215,
+          "name": "test_state_open_count_zero_on_empty_db"
+        },
+        {
+          "end_line": 221,
+          "line": 219,
+          "name": "test_decay_accepts_float"
+        },
+        {
+          "end_line": 228,
+          "line": 223,
+          "name": "test_state_open_count_updates_after_open"
+        },
+        {
+          "end_line": 250,
+          "line": 244,
+          "name": "test_two_content_word_overlap_matches"
+        },
+        {
+          "end_line": 260,
+          "line": 252,
+          "name": "test_single_content_word_does_not_match"
+        },
+        {
+          "end_line": 266,
+          "line": 262,
+          "name": "test_stopwords_only_query_returns_empty"
+        },
+        {
+          "end_line": 276,
+          "line": 268,
+          "name": "test_closed_problems_not_matched"
+        },
+        {
+          "end_line": 287,
+          "line": 278,
+          "name": "test_punctuation_in_title_does_not_block_match"
+        },
+        {
+          "end_line": 315,
+          "line": 302,
+          "name": "test_decay_closes_stale_problems"
+        },
+        {
+          "end_line": 322,
+          "line": 317,
+          "name": "test_decay_leaves_fresh_problems_open"
+        },
+        {
+          "end_line": 330,
+          "line": 324,
+          "name": "test_decay_invalidates_cache"
+        }
+      ]
+    },
+    {
+      "bytes": 4153,
+      "git_blob": "92a323e6149c6b5f3999632d18d33bdd39fde72f",
+      "matches_exact_505_blob": true,
+      "path": "tests/test_focus_loop.py",
+      "sha256": "2115374a4715a3b116fc65ce211045fc7a3c535c1d96615888dba09abd1d1303",
+      "test_functions": [
+        {
+          "end_line": 58,
+          "line": 29,
+          "name": "test_focus_loop_does_not_repeat_identical_last_observation"
+        },
+        {
+          "end_line": 95,
+          "line": 61,
+          "name": "test_focus_loop_surface_to_chat_uses_one_atomic_writer_batch"
+        },
+        {
+          "end_line": 125,
+          "line": 98,
+          "name": "test_focus_loop_current_focus_uses_dynamic_writer"
+        }
+      ]
+    },
+    {
+      "bytes": 2720,
+      "git_blob": "f2f05922d6a9d0f3e80a73a4d865ae084560f28e",
+      "matches_exact_505_blob": true,
+      "path": "tests/test_world_bridge_one_pen.py",
+      "sha256": "70f2f24e5b4bb429f12990b18836150af82724f654db4072a0c0ca5c8403afe5",
+      "test_functions": [
+        {
+          "end_line": 71,
+          "line": 32,
+          "name": "test_selection_uses_shared_sense_reader_and_beliefs_writer"
+        }
+      ]
+    },
+    {
+      "bytes": 19288,
+      "git_blob": "b2ce8d082552101d155a9810e2c162713a555d7f",
+      "matches_exact_505_blob": true,
+      "path": "tests/test_fountain.py",
+      "sha256": "caa6e8b48270b876c8aacdc6328f20b8c7bbfddc5c58e24cf0b169012d139f88",
+      "test_functions": [
+        {
+          "end_line": 100,
+          "line": 90,
+          "name": "test_no_hot_branches_never_fired_below_threshold"
+        },
+        {
+          "end_line": 118,
+          "line": 102,
+          "name": "test_hot_branch_consolidation_elapsed_at_or_above_threshold"
+        },
+        {
+          "end_line": 124,
+          "line": 120,
+          "name": "test_is_ready_true_above_threshold"
+        },
+        {
+          "end_line": 130,
+          "line": 126,
+          "name": "test_is_ready_false_below_threshold"
+        },
+        {
+          "end_line": 161,
+          "line": 151,
+          "name": "test_generate_returns_none_when_not_ready"
+        },
+        {
+          "end_line": 194,
+          "line": 163,
+          "name": "test_generate_writes_sense_event_and_fountain_event"
+        },
+        {
+          "end_line": 207,
+          "line": 196,
+          "name": "test_generate_updates_last_thought"
+        },
+        {
+          "end_line": 281,
+          "line": 209,
+          "name": "test_selected_bonsai_branch_is_carried_into_next_self_narrative_prompt"
+        },
+        {
+          "end_line": 290,
+          "line": 284,
+          "name": "test_build_prompt_contains_drift_anchors"
+        },
+        {
+          "end_line": 314,
+          "line": 302,
+          "name": "test_status_returns_expected_keys"
+        },
+        {
+          "end_line": 327,
+          "line": 316,
+          "name": "test_status_loop_running_true"
+        },
+        {
+          "end_line": 346,
+          "line": 329,
+          "name": "test_stop_interrupts_long_idle_wait_and_join_is_bounded"
+        },
+        {
+          "end_line": 385,
+          "line": 379,
+          "name": "test_fountain_status_200"
+        },
+        {
+          "end_line": 392,
+          "line": 387,
+          "name": "test_fountain_recent_200"
+        },
+        {
+          "end_line": 399,
+          "line": 394,
+          "name": "test_system_status_includes_fountain_key"
+        },
+        {
+          "end_line": 410,
+          "line": 401,
+          "name": "test_fountain_status_503_when_not_wired"
+        },
+        {
+          "end_line": 442,
+          "line": 416,
+          "name": "test_no_direct_sqlite3_outside_substrate"
+        },
+        {
+          "end_line": 451,
+          "line": 443,
+          "name": "test_theory_x_stage_6_in_all_modules"
+        },
+        {
+          "end_line": 490,
+          "line": 459,
+          "name": "test_start_failure_after_thread_creation_prevents_loop_activation"
+        }
+      ]
+    },
+    {
+      "bytes": 83129,
+      "git_blob": "0c0f6b11571fe2d8c6ae456252bc196e2d5b68e6",
+      "matches_exact_505_blob": true,
+      "path": "NEX_PHASE0_VERIFIED_DEFECT_BACKLOG_2026-11-27.md",
+      "sha256": "d853bbd2e11ec1eca5cb5d99ea29e49129ca5e7a1e5c50726a54abd60aa7c2b1"
+    },
+    {
+      "bytes": 7351,
+      "git_blob": "15d8c1dd1de8332b3d12e06a096aac2c0b2b2cb3",
+      "matches_exact_505_blob": true,
+      "path": "theory_x/stage_self_narrative/self_narrative.py",
+      "sha256": "7dfe3adbc9e98627a1ddc8dfa8c7b97a06c13ee5f171633bc28fe4e2a4c155f2"
+    }
+  ],
+  "source_locator_followthrough": "The first lookup omitted an underscore in stage_self_narrative. The real Stage SelfNarrative source was then located by rg and pinned here; the separate stage_tom/self_narrative path is not the ProblemMemory hook owner.",
+  "tests_rerun": false,
+  "tree": "f5b12c89608784b851fdaff9294eb542c06cf972"
+}

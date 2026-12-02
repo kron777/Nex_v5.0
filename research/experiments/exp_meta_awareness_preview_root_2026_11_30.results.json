@@ -1,0 +1,305 @@
+{
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "source_pins": {
+    "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+    "theory_x/stage1_sense/internal/meta_awareness.py": "033454d2acca709ae45f1342fde3cee9422ec31042e0037d02fa3383d500fbf2",
+    "theory_x/stage1_sense/base.py": "84085b01c410eea8e641a59fcacc9afcbd20a9b8b5f50ebae5a932d284786754",
+    "theory_x/stage1_sense/__init__.py": "adc3efe9d533bd377b8cc2a36319ba7757b9b71e05092fb61c5aa682054246c5",
+    "theory_x/__init__.py": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c",
+    "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690"
+  },
+  "artifact_pins": {
+    "exp_meta_awareness_preview_2026_11_30.py": "a351c66956fd2810e546cbba9d36a881c5810a3e39bb32c8da8f3593965de84b",
+    "exp_meta_awareness_preview_source_2026_11_30.cjs": "ca2a9a0f07aa170e3856a86df22db95477e93beb2e4ae2947695e3549fd4ea95"
+  },
+  "python_version": "3.12.14",
+  "runtime_path": "/workspace/scratch/2c1bbb32384d/nex-query-failure-root505",
+  "evidence_path": "/workspace/scratch/2c1bbb32384d/meta-preview-root-run",
+  "construction": {
+    "writer_binding": null,
+    "writers": {},
+    "scheduler": null,
+    "reason": "Constructor stores the unused writer; empty writers map makes no queue_depth calls."
+  },
+  "actual_cases": [
+    {
+      "name": "zero_errors",
+      "event": {
+        "stream": "internal.meta_awareness",
+        "payload": "{\"writer_queue_depths\": {}, \"error_channel_length\": 0, \"sense_global_running\": false, \"sense_adapter_count\": 0, \"sense_internal_count\": 0, \"sense_active_external_count\": 0}",
+        "provenance": "substrate://self",
+        "timestamp": 1796037784
+      },
+      "channel_events": [],
+      "warning_events": [],
+      "disk": {
+        "exists": false,
+        "relative_path": "error-channel/errors.log",
+        "raw_text": "",
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "handler_count": 0,
+        "lazy_sink_failed": false
+      },
+      "payload_sha256": "8b8d19ac60e61e8f37f6ccff3f452f16451a4e6871df5988d574e4deda0115d5"
+    },
+    {
+      "name": "one_recorded_error",
+      "event": {
+        "stream": "internal.meta_awareness",
+        "payload": "{\"writer_queue_depths\": {}, \"error_channel_length\": 1, \"sense_global_running\": false, \"sense_adapter_count\": 0, \"sense_internal_count\": 0, \"sense_active_external_count\": 0}",
+        "provenance": "substrate://self",
+        "timestamp": 1796037784
+      },
+      "channel_events": [
+        {
+          "timestamp": 1796037784,
+          "source": "research.meta_preview",
+          "level": "ERROR",
+          "message": "research fixture: one recorded error for the MetaAwareness preview boundary",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py\", line 163, in produce\n    raise RuntimeError(\"controlled fixture exception; no live component fault\")\nRuntimeError: controlled fixture exception; no live component fault\n"
+        }
+      ],
+      "warning_events": [
+        {
+          "timestamp": 1796037784,
+          "source": "research.meta_preview",
+          "level": "ERROR",
+          "message": "research fixture: one recorded error for the MetaAwareness preview boundary",
+          "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py\", line 163, in produce\n    raise RuntimeError(\"controlled fixture exception; no live component fault\")\nRuntimeError: controlled fixture exception; no live component fault\n"
+        }
+      ],
+      "disk": {
+        "exists": true,
+        "relative_path": "error-channel/errors.log",
+        "raw_text": "2026-11-30T13:23:04 ERROR research.meta_preview research fixture: one recorded error for the MetaAwareness preview boundary\nTraceback (most recent call last):\n  File \"/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py\", line 163, in produce\n    raise RuntimeError(\"controlled fixture exception; no live component fault\")\nRuntimeError: controlled fixture exception; no live component fault\n",
+        "raw_sha256": "33f4084e7eceb87f9aef9aac847b6e5151b004d7ab4c8f4aba2d15707e7a82ff",
+        "handler_count": 1,
+        "lazy_sink_failed": false
+      },
+      "payload_sha256": "261e1fdd8af3647e10059f86dc4b49084e2827ff43b4b3c584962ee57f1a693a"
+    }
+  ],
+  "node": {
+    "node_version": "v24.22.3",
+    "app_js_sha256": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+    "excerpt": {
+      "sha256": "b90f2f4eb71cfdc77a72903172c8b5f474fb1af925bd30fcaae2f9cae914fc00",
+      "start_line": 113,
+      "end_line": 129,
+      "raw_source": "function parsePreview(payload, stream) {\n  try {\n    const p = JSON.parse(payload);\n    if (stream === \"internal.fountain\") return (p.thought || \"\").slice(0, 55);\n    if (stream === \"internal.meta_awareness\") return `beliefs:${p.beliefs ?? \"?\"} pipeline:${p.pipeline_runs ?? \"?\"}`;\n    if (p.title)   return p.title.slice(0, 55);\n    if (p.symbol)  return p.symbol;\n    if (p.cpu_percent !== undefined) return `cpu:${p.cpu_percent}% mem:${p.mem_percent ?? \"?\"}%`;\n    if (p.iso_local) return p.iso_local;\n    if (p.belief_count !== undefined) return `beliefs:${p.belief_count}`;\n    if (p.thought) return p.thought.slice(0, 55);\n    const first = Object.values(p)[0];\n    return (typeof first === \"object\" && first !== null\n      ? JSON.stringify(first) : String(first ?? \"\")).slice(0, 55);\n  } catch (_) { return \"\"; }\n}\n\n"
+    },
+    "parse_preview_calls": 3,
+    "scope": "Only the extracted parsePreview definition and three direct calls execute; no full app, DOM, HTTP, timers or display delivery are exercised.",
+    "observations": [
+      {
+        "name": "zero_errors",
+        "input_kind": "actual MetaAwareness.poll payload",
+        "stream": "internal.meta_awareness",
+        "payload": "{\"writer_queue_depths\": {}, \"error_channel_length\": 0, \"sense_global_running\": false, \"sense_adapter_count\": 0, \"sense_internal_count\": 0, \"sense_active_external_count\": 0}",
+        "payload_sha256": "8b8d19ac60e61e8f37f6ccff3f452f16451a4e6871df5988d574e4deda0115d5",
+        "preview": "beliefs:? pipeline:?"
+      },
+      {
+        "name": "one_recorded_error",
+        "input_kind": "actual MetaAwareness.poll payload",
+        "stream": "internal.meta_awareness",
+        "payload": "{\"writer_queue_depths\": {}, \"error_channel_length\": 1, \"sense_global_running\": false, \"sense_adapter_count\": 0, \"sense_internal_count\": 0, \"sense_active_external_count\": 0}",
+        "payload_sha256": "261e1fdd8af3647e10059f86dc4b49084e2827ff43b4b3c584962ee57f1a693a",
+        "preview": "beliefs:? pipeline:?"
+      },
+      {
+        "name": "synthetic_consumed_fields",
+        "input_kind": "synthetic positive control: actual second payload plus beliefs=23 and pipeline_runs=17; not an adapter output",
+        "stream": "internal.meta_awareness",
+        "payload": "{\"writer_queue_depths\": {}, \"error_channel_length\": 1, \"sense_global_running\": false, \"sense_adapter_count\": 0, \"sense_internal_count\": 0, \"sense_active_external_count\": 0, \"beliefs\": 23, \"pipeline_runs\": 17}",
+        "payload_sha256": "b97ce0a0a04a1320ec3b8475494e7eb9d8253ae02e7444be0b92bf7bd58325b0",
+        "preview": "beliefs:23 pipeline:17"
+      }
+    ]
+  },
+  "source_observations": {
+    "scope": "Main-thread Python call events from actual adapter construction through both poll/record observations; excludes imports and Node execution. Counters cover named source entry points, not universal I/O.",
+    "counts": {
+      "meta_poll": 2,
+      "adapter_pack": 2,
+      "adapter_now": 2,
+      "error_record": 1,
+      "canonical_writer_constructor": 0,
+      "canonical_writer_write_or_submit": 0,
+      "adapter_submit": 0,
+      "adapter_http_helpers": 0,
+      "scheduler_constructor": 0,
+      "voice_speak_or_default_request": 0,
+      "tool_registry_execute": 0
+    },
+    "complete_runtime_call_inventory": [
+      {
+        "file": "errors.py",
+        "function": "_disk_sink",
+        "first_line": 49,
+        "calls": 1
+      },
+      {
+        "file": "errors.py",
+        "function": "_to_disk",
+        "first_line": 102,
+        "calls": 1
+      },
+      {
+        "file": "errors.py",
+        "function": "recent",
+        "first_line": 195,
+        "calls": 4
+      },
+      {
+        "file": "errors.py",
+        "function": "recent_errors",
+        "first_line": 200,
+        "calls": 2
+      },
+      {
+        "file": "errors.py",
+        "function": "record",
+        "first_line": 149,
+        "calls": 1
+      },
+      {
+        "file": "errors.py",
+        "function": "to_dict",
+        "first_line": 126,
+        "calls": 2
+      },
+      {
+        "file": "theory_x/stage1_sense/base.py",
+        "function": "__init__",
+        "first_line": 108,
+        "calls": 1
+      },
+      {
+        "file": "theory_x/stage1_sense/base.py",
+        "function": "now",
+        "first_line": 174,
+        "calls": 2
+      },
+      {
+        "file": "theory_x/stage1_sense/base.py",
+        "function": "pack",
+        "first_line": 178,
+        "calls": 2
+      },
+      {
+        "file": "theory_x/stage1_sense/internal/meta_awareness.py",
+        "function": "__init__",
+        "first_line": 30,
+        "calls": 1
+      },
+      {
+        "file": "theory_x/stage1_sense/internal/meta_awareness.py",
+        "function": "poll",
+        "first_line": 42,
+        "calls": 2
+      }
+    ]
+  },
+  "error_isolation": {
+    "globals_and_original_rings_restored_by_identity": true,
+    "named_logger_handlers_identity_level_propagate_restored": true,
+    "original_function_identities_preserved": true,
+    "new_handlers_closed": 1,
+    "substitutions": [
+      "fresh same-capacity error rings",
+      "fresh lazy sink state",
+      "error disk path under evidence"
+    ],
+    "scope": "Named logger properties above only; not a claim to restore the full logging registry."
+  },
+  "runtime_integrity": {
+    "all_entries_including_ignored_unchanged": true,
+    "entry_count": 1101,
+    "before_snapshot_sha256": "2dd026d7d546b798dbca49ecfdd5e1f253d1e54331ee3e08d79f9a4e5469e246",
+    "after_snapshot_sha256": "2dd026d7d546b798dbca49ecfdd5e1f253d1e54331ee3e08d79f9a4e5469e246",
+    "git_status_clean": true
+  },
+  "semantic_comparison": {
+    "scope": "Only the explicit projection below is compared: source pins, complete decoded payloads, preview strings, labels and named call counts. Raw event timestamps, traceback/log bytes, runtime/evidence paths, runtime versions, source-call inventory and artifact hashes are retained elsewhere and are not asserted byte-identical.",
+    "projection": {
+      "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+      "source_pins": {
+        "gui/static/app.js": "8a48962842b85d3d4cac4d0c133bd00059436c3925257d489f8300d4cab21768",
+        "errors.py": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf",
+        "theory_x/stage1_sense/internal/meta_awareness.py": "033454d2acca709ae45f1342fde3cee9422ec31042e0037d02fa3383d500fbf2",
+        "theory_x/stage1_sense/base.py": "84085b01c410eea8e641a59fcacc9afcbd20a9b8b5f50ebae5a932d284786754",
+        "theory_x/stage1_sense/__init__.py": "adc3efe9d533bd377b8cc2a36319ba7757b9b71e05092fb61c5aa682054246c5",
+        "theory_x/__init__.py": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c",
+        "substrate/__init__.py": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690"
+      },
+      "cases": [
+        {
+          "name": "zero_errors",
+          "input_kind": "actual MetaAwareness.poll payload",
+          "stream": "internal.meta_awareness",
+          "payload": {
+            "writer_queue_depths": {},
+            "error_channel_length": 0,
+            "sense_global_running": false,
+            "sense_adapter_count": 0,
+            "sense_internal_count": 0,
+            "sense_active_external_count": 0
+          },
+          "preview": "beliefs:? pipeline:?"
+        },
+        {
+          "name": "one_recorded_error",
+          "input_kind": "actual MetaAwareness.poll payload",
+          "stream": "internal.meta_awareness",
+          "payload": {
+            "writer_queue_depths": {},
+            "error_channel_length": 1,
+            "sense_global_running": false,
+            "sense_adapter_count": 0,
+            "sense_internal_count": 0,
+            "sense_active_external_count": 0
+          },
+          "preview": "beliefs:? pipeline:?"
+        },
+        {
+          "name": "synthetic_consumed_fields",
+          "input_kind": "synthetic positive control: actual second payload plus beliefs=23 and pipeline_runs=17; not an adapter output",
+          "stream": "internal.meta_awareness",
+          "payload": {
+            "writer_queue_depths": {},
+            "error_channel_length": 1,
+            "sense_global_running": false,
+            "sense_adapter_count": 0,
+            "sense_internal_count": 0,
+            "sense_active_external_count": 0,
+            "beliefs": 23,
+            "pipeline_runs": 17
+          },
+          "preview": "beliefs:23 pipeline:17"
+        }
+      ],
+      "observed_source_call_counts": {
+        "meta_poll": 2,
+        "adapter_pack": 2,
+        "adapter_now": 2,
+        "error_record": 1,
+        "canonical_writer_constructor": 0,
+        "canonical_writer_write_or_submit": 0,
+        "adapter_submit": 0,
+        "adapter_http_helpers": 0,
+        "scheduler_constructor": 0,
+        "voice_speak_or_default_request": 0,
+        "tool_registry_execute": 0
+      }
+    },
+    "sha256": "abaaf10f25c6e80dab3b23ad0fd465843070de03f1cc4f1b8d79297738453ccb"
+  },
+  "limits": [
+    "One explicitly recorded fixture exception; no live component failure.",
+    "No scheduler, submit, persistence, HTTP, DOM or native GUI execution; no delivery claim.",
+    "Source profiling observes named Python entry points in the declared main-thread scope only.",
+    "Actual host state remains UNKNOWN."
+  ]
+}

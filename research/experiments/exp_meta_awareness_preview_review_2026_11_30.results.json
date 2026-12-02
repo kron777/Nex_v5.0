@@ -1,0 +1,167 @@
+{
+  "review": "Independent bounded Meta-awareness producer-to-preview fixture review",
+  "verdict": "pass",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "frozen_artifact_hashes": {
+    "exp_meta_awareness_preview_2026_11_30.py": "a351c66956fd2810e546cbba9d36a881c5810a3e39bb32c8da8f3593965de84b",
+    "exp_meta_awareness_preview_source_2026_11_30.cjs": "ca2a9a0f07aa170e3856a86df22db95477e93beb2e4ae2947695e3549fd4ea95"
+  },
+  "receipts_validated": {
+    "author": {
+      "receipt_sha256": "e81953c20912107935713d0592f842c03984bc11ae91af8327685dedb92e8591",
+      "runtime_files_checked": 1010,
+      "runtime_entries_checked": 1101,
+      "semantic_sha256_recomputed": "abaaf10f25c6e80dab3b23ad0fd465843070de03f1cc4f1b8d79297738453ccb",
+      "raw_trace_script": "/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py",
+      "runtime_source_call_inventory_entries": 11,
+      "raw_log_and_all_payload_hashes_verified": true
+    },
+    "independent": {
+      "receipt_sha256": "052fe294a97d105803662c037a3d83e263193151c20c0e8a687f9ce9fe5391be",
+      "runtime_files_checked": 1010,
+      "runtime_entries_checked": 1101,
+      "semantic_sha256_recomputed": "abaaf10f25c6e80dab3b23ad0fd465843070de03f1cc4f1b8d79297738453ccb",
+      "raw_trace_script": "/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py",
+      "runtime_source_call_inventory_entries": 11,
+      "raw_log_and_all_payload_hashes_verified": true
+    },
+    "root": {
+      "receipt_sha256": "8f07eb99d39fd68d255d32f807304111ebf0ef7c373ed49734a27572a164a0ab",
+      "runtime_files_checked": 1010,
+      "runtime_entries_checked": 1101,
+      "semantic_sha256_recomputed": "abaaf10f25c6e80dab3b23ad0fd465843070de03f1cc4f1b8d79297738453ccb",
+      "raw_trace_script": "/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py",
+      "runtime_source_call_inventory_entries": 11,
+      "raw_log_and_all_payload_hashes_verified": true
+    }
+  },
+  "author_semantic_projection_sha256": "abaaf10f25c6e80dab3b23ad0fd465843070de03f1cc4f1b8d79297738453ccb",
+  "author_semantic_hash_scope": "Explicit decoded-payload/preview/label/named-count/source-pin projection, not the whole receipt.",
+  "stable_excluded_fields_independently_equal": [
+    "artifact_pins",
+    "complete source call inventory and scope",
+    "error isolation",
+    "Node raw payload strings/hashes/excerpt/version",
+    "construction",
+    "Python version",
+    "limits"
+  ],
+  "complete_receipts_equal_after_independent_volatile_normalization": true,
+  "independent_normalizations": [
+    "Runtime/evidence absolute paths; all three runtime contents and snapshot hashes are independently verified.",
+    "Actual SenseEvent and ErrorEvent positive integer wall-clock timestamps only.",
+    "Exact frozen instrument path in independently validated single-frame raw traceback; message/type/source/line remain.",
+    "Raw disk local-time prefix only; retained normalized remainder equals the actual event traceback and message.",
+    "Disk hash is recomputed over normalized text after verifying its original raw bytes/hash.",
+    "Runtime snapshot hashes normalized only after recomputing each actual snapshot and checking before/after equality."
+  ],
+  "raw_differing_leaf_paths": {
+    "independent_vs_author": [
+      "$.runtime_path",
+      "$.evidence_path",
+      "$.actual_cases[0].event.timestamp",
+      "$.actual_cases[1].event.timestamp",
+      "$.actual_cases[1].channel_events[0].timestamp",
+      "$.actual_cases[1].warning_events[0].timestamp",
+      "$.actual_cases[1].disk.raw_text",
+      "$.actual_cases[1].disk.raw_sha256",
+      "$.runtime_integrity.before_snapshot_sha256",
+      "$.runtime_integrity.after_snapshot_sha256"
+    ],
+    "root_vs_author": [
+      "$.runtime_path",
+      "$.evidence_path",
+      "$.actual_cases[0].event.timestamp",
+      "$.actual_cases[1].event.timestamp",
+      "$.actual_cases[1].channel_events[0].timestamp",
+      "$.actual_cases[1].warning_events[0].timestamp",
+      "$.actual_cases[1].disk.raw_text",
+      "$.actual_cases[1].disk.raw_sha256",
+      "$.runtime_integrity.before_snapshot_sha256",
+      "$.runtime_integrity.after_snapshot_sha256"
+    ]
+  },
+  "pre_execution_output_refusals": [
+    {
+      "case": "runtime_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/runtime_output-evidence-must-not-exist",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent505/review_must_not_write_here.json",
+        "--node",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/node-must-not-be-invoked"
+      ],
+      "returncode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_inside_runtime"
+      },
+      "stderr": "",
+      "evidence_workdir_created": false
+    },
+    {
+      "case": "existing_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/existing_output-evidence-must-not-exist",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/existing-output.json",
+        "--node",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/node-must-not-be-invoked"
+      ],
+      "returncode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink"
+      },
+      "stderr": "",
+      "evidence_workdir_created": false
+    },
+    {
+      "case": "symlink_output",
+      "command": [
+        "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-evidence/exp_meta_awareness_preview_2026_11_30.py",
+        "--code",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent505",
+        "--workdir",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/symlink_output-evidence-must-not-exist",
+        "--output",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/symlink-output.json",
+        "--node",
+        "/workspace/scratch/2c1bbb32384d/meta-preview-independent/node-must-not-be-invoked"
+      ],
+      "returncode": 3,
+      "stdout": {
+        "exitcode": 3,
+        "abort_reason": "unsafe_output_or_workdir",
+        "detail": "output_already_exists_or_symlink"
+      },
+      "stderr": "",
+      "evidence_workdir_created": false
+    }
+  ],
+  "refusal_controls_passed": 3,
+  "independent_runtime_full_snapshot_unchanged": true,
+  "independent_runtime_files_checked": 1010,
+  "independent_runtime_entries_checked": 1101,
+  "bounded_findings": [
+    "Actual producer payload error_channel_length changes 0 to 1; both exact parsePreview results are beliefs:? pipeline:?.",
+    "Synthetic copy adds beliefs=23 and pipeline_runs=17 and previews beliefs:23 pipeline:17; it is not a producer output.",
+    "Actual error record, raw disk sink, poll, pack and now execute; full raw payloads/events/traceback/log bytes are retained.",
+    "Named source entry counts are main-thread Python call observations after imports; not universal network/I/O or thread monitoring.",
+    "No actual scheduler, submit/storage delivery, HTTP transport, DOM or GUI behavior is established by this fixture.",
+    "No direct Python exception argument identity or native GUI display observation is claimed."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_schema_indexes.py"
+  ],
+  "cwd": "/workspace/scratch/b291b1cf46b9/g73-schema-repair",
+  "started_at": 1796072385.1214006,
+  "finished_at": 1796072388.5887747,
+  "exit_code": 0,
+  "stdout": "..........                                                               [100%]\n=============================== warnings summary ===============================\n../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14\n  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n10 passed, 1 warning in 3.06s\n",
+  "stderr": "",
+  "scope": "Final package including predicate audit script and JSON-preserved frozen source; unchanged schema test file."
+}

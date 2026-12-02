@@ -1,0 +1,122 @@
+{
+  "scope": "One validation-only amended-driver execution, not a replacement for three original frozen runs or a full raw cross-run equality comparison.",
+  "script_sha256": "005d6c3ff876833be6a40e5657d21d18a5182e6a82a21c4e2b0a36f258a7169a",
+  "result_sha256": "6738debab3a784dee0b0203fdd86f5fb04c7227b0876fc1d790be53803fe172b",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "protocol_sha256": "4748f34628da9192fca7cc705c075fbef3f7c539dde656c12761b1651646ad56",
+  "scan_results": [
+    1,
+    1,
+    0
+  ],
+  "picked_ids": [
+    [
+      77
+    ],
+    [
+      77
+    ],
+    [
+      77
+    ]
+  ],
+  "transaction_queries": [
+    [
+      "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 77"
+    ],
+    [
+      "SELECT content, tier, corroboration_count, locked FROM beliefs WHERE id = 1"
+    ]
+  ],
+  "all_writers_closed": true,
+  "restored_bindings": [
+    {
+      "owner": "socket",
+      "name": "connect",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "socket",
+      "name": "connect_ex",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "socket",
+      "name": "create_connection",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "substrate",
+      "name": "connect",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "substrate.db",
+      "name": "connect",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "substrate.reader",
+      "name": "connect",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "substrate.writer",
+      "name": "connect",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "substrate.init_db",
+      "name": "connect",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Reader",
+      "name": "read",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Reader",
+      "name": "read_one",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Writer",
+      "name": "write",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Writer",
+      "name": "write_many",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Writer",
+      "name": "write_many_with_counts",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Writer",
+      "name": "transaction",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Writer",
+      "name": "__init__",
+      "restored_by_identity": true
+    },
+    {
+      "owner": "Writer",
+      "name": "close",
+      "restored_by_identity": true
+    }
+  ],
+  "network_attempts": [],
+  "observer_failures": [],
+  "runtime_unchanged": true,
+  "outside_unchanged": true,
+  "closed_database_audit_matches_final_store": true,
+  "closed_database_bytes_unchanged": true,
+  "canonical_database_count": 6,
+  "canonical_table_count": 115
+}

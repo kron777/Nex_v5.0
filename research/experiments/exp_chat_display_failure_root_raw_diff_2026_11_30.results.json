@@ -1,0 +1,82 @@
+{
+  "artifact": "Independent complete raw-receipt comparison before normalization",
+  "reference_sha256": "cb05d97924e6129292da3b7855f6ed64c669b574d2b9cbb97b41e03de8ca7799",
+  "independent_sha256": "c7aa9b28cb83087b097b3922bf10bb21ccba84f1a4f4679160d2ef605d709619",
+  "byte_identical": false,
+  "raw_field_difference_count": 12,
+  "raw_field_differences": [
+    {
+      "path": "/cases/0/cleanup/state_close_report/deadline_monotonic",
+      "kind": "value",
+      "reference": 1129.226471384,
+      "independent": 1464.201171384
+    },
+    {
+      "path": "/cases/0/cleanup/state_close_report/elapsed_s",
+      "kind": "value",
+      "reference": 0.003911247000132789,
+      "independent": 0.0036582079999334383
+    },
+    {
+      "path": "/cases/0/cleanup/state_close_report/remaining_s",
+      "kind": "value",
+      "reference": 11.996088752999867,
+      "independent": 11.996341792000067
+    },
+    {
+      "path": "/cases/0/cleanup/state_close_report/started_monotonic",
+      "kind": "value",
+      "reference": 1117.226471384,
+      "independent": 1452.201171384
+    },
+    {
+      "path": "/cases/1/cleanup/state_close_report/deadline_monotonic",
+      "kind": "value",
+      "reference": 1129.471251027,
+      "independent": 1464.451063172
+    },
+    {
+      "path": "/cases/1/cleanup/state_close_report/elapsed_s",
+      "kind": "value",
+      "reference": 0.0034168579998095083,
+      "independent": 0.0034507410000514938
+    },
+    {
+      "path": "/cases/1/cleanup/state_close_report/remaining_s",
+      "kind": "value",
+      "reference": 11.99658314200019,
+      "independent": 11.996549258999949
+    },
+    {
+      "path": "/cases/1/cleanup/state_close_report/started_monotonic",
+      "kind": "value",
+      "reference": 1117.471251027,
+      "independent": 1452.451063172
+    },
+    {
+      "path": "/cases/2/cleanup/state_close_report/deadline_monotonic",
+      "kind": "value",
+      "reference": 1129.710827798,
+      "independent": 1464.694465589
+    },
+    {
+      "path": "/cases/2/cleanup/state_close_report/elapsed_s",
+      "kind": "value",
+      "reference": 0.0057240339999680145,
+      "independent": 0.006206762000147137
+    },
+    {
+      "path": "/cases/2/cleanup/state_close_report/remaining_s",
+      "kind": "value",
+      "reference": 11.994275966000032,
+      "independent": 11.993793237999853
+    },
+    {
+      "path": "/cases/2/cleanup/state_close_report/started_monotonic",
+      "kind": "value",
+      "reference": 1117.710827798,
+      "independent": 1452.694465589
+    }
+  ],
+  "scope": "No fields excluded or normalized; this inventory does not itself claim semantic agreement."
+}

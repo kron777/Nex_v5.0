@@ -1,0 +1,48 @@
+{
+  "method": "Separate receipt checker, same assistant; not independent reviewer or independent runtime execution",
+  "historical_receipt_blob": "9f41483884a68bc723ce49dc5baced68237bf580",
+  "replay_receipt_blob": "f256e6ae1970b42be76c0e058c430420512fb9d9",
+  "result": "PASS",
+  "mutation_controls": [
+    {
+      "label": "wrong captured body",
+      "rejected": true,
+      "reason": "historical input identity"
+    },
+    {
+      "label": "unexpected failure",
+      "rejected": true,
+      "reason": "unexpected errors"
+    },
+    {
+      "label": "cursor rewind",
+      "rejected": true,
+      "reason": "cursor"
+    },
+    {
+      "label": "extra append",
+      "rejected": true,
+      "reason": "element IDs"
+    },
+    {
+      "label": "missing source consumption",
+      "rejected": true,
+      "reason": "transport order"
+    },
+    {
+      "label": "wrong fault boundary",
+      "rejected": true,
+      "reason": "fault identity"
+    },
+    {
+      "label": "claim new HTTP",
+      "rejected": true,
+      "reason": "boundary"
+    }
+  ],
+  "independent_container_body_hash_check": [
+    "e39605ac9f30a75576b37f5497e6e5e26cf5e8777becdaf1f4cfe608bee08e23",
+    "967f89089aeadc7e90a8ecac9d3c9aca28ee83f59003525afa418983f5afd4b3"
+  ],
+  "limitations": "Body hashes recalculated in local Python on literal copies of connector-returned raw bodies. Standalone Node CLI authored, not run against full pinned files in this environment."
+}

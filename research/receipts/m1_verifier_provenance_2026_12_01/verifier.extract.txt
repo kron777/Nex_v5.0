@@ -1,0 +1,103 @@
+    def _verify_one(
+        self,
+        pred: Any,
+        now: float,
+        *,
+        stop_event: Optional[threading.Event] = None,
+    ) -> bool:
+        if stop_event is not None and stop_event.is_set():
+            return False
+        centroid = np.frombuffer(bytes(pred["centroid_embedding"]), dtype=np.float32)
+        window_start = float(pred["made_at"])
+        window_end = float(pred["target_window_end"])
+
+        if pred["prediction_type"] == "internal_belief":
+            items = self._br.read(
+                "SELECT id, content FROM beliefs "
+                "WHERE created_at >= ? AND created_at <= ?",
+                (window_start, window_end),
+            )
+        else:
+            sense_items = self._sr.read(
+                "SELECT payload AS content FROM sense_events "
+                "WHERE timestamp >= ? AND timestamp <= ?",
+                (window_start, window_end),
+            )
+            if stop_event is not None and stop_event.is_set():
+                return False
+            msg_items = self._cr.read(
+                "SELECT content FROM messages "
+                "WHERE timestamp >= ? AND timestamp <= ? AND role = 'user'",
+                (window_start, window_end),
+            )
+            items = list(sense_items) + list(msg_items)
+        if stop_event is not None and stop_event.is_set():
+            return False
+
+        surprise_score: float
+        actual_content: Optional[str]
+
+        if not items:
+            surprise_score = 1.0
+            actual_content = None
+        else:
+            min_dist = 1.0
+            nearest: Optional[str] = None
+            for item in items:
+                if stop_event is not None and stop_event.is_set():
+                    return False
+                try:
+                    content = item["content"] or ""
+                except (KeyError, TypeError):
+                    continue
+                if not content.strip():
+                    continue
+                try:
+                    try:
+                        belief_id = item["id"]
+                    except (KeyError, IndexError):
+                        belief_id = None
+                    emb = (
+                        self._embed_belief(int(belief_id), content)
+                        if belief_id is not None
+                        else self._embed(content[:500])
+                    )
+                    if stop_event is not None and stop_event.is_set():
+                        return False
+                    d = self._dist(centroid, emb)
+                    if d < min_dist:
+                        min_dist = d
+                        nearest = content[:200]
+                except Exception:
+                    continue
+            surprise_score = min_dist
+            actual_content = nearest
+
+        surprise_flag = 1 if surprise_score > self._SURPRISE_THRESHOLD else 0
+        big_surprise = 1 if surprise_score > self._BIG_SURPRISE_THRESHOLD else 0
+
+        if stop_event is not None and stop_event.is_set():
+            return False
+        tags = json.dumps(_generate_tags(
+            (pred["representative_content"] or "") + " " + (actual_content or "")
+        ))
+        if stop_event is not None and stop_event.is_set():
+            return False
+        triggered_at = now
+        # The surprise event and prediction update form one already-started
+        # verification commit unit; finish both once the first Writer call starts.
+        self._dw.write(
+            "INSERT INTO surprise_events "
+            "(triggered_at, prediction_id, prediction_type, surprise_score, "
+            "surprise_flag, big_surprise, predicted_content, actual_content, tags) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (triggered_at, pred["id"], pred["prediction_type"],
+             surprise_score, surprise_flag, big_surprise,
+             pred["representative_content"], actual_content, tags),
+        )
+        self._dw.write(
+            "UPDATE predictions SET verified_at=?, surprise_score=?, surprise_flag=? "
+            "WHERE id=?",
+            (triggered_at, surprise_score, surprise_flag, pred["id"]),
+        )
+        return True

@@ -1,0 +1,33 @@
+{
+  "prepared_utc": "2026-11-30 13:32:16 UTC",
+  "repository": "kron777/Nex_v5.0",
+  "pr_url": "https://github.com/kron777/Nex_v5.0/pull/506",
+  "reported_updated_at": "2026-11-30T13:30:35Z",
+  "active_work_marker": "<!-- active-research-work -->\n## Active research ownership — 30 November 2026\n\nBeliefs-query characterization is published at `f90e8f47abe340768998ee6dd563d0133c8410ba`, INDEX §194 / Supplement117; prior actual display and independent replay are complete. Do not duplicate them.\n\nWork is actively implementing **Interoception sample age → SelfModel → actual INSIDE chat model input**, provisionally **INDEX §195 / Supplement118**. Three observations retain real canonical poll/submit, the same event at a later assembly time, and a real count-changing repoll/submit control. Real Membrane/QueryRouter/SelfModel, ordinary consumers and their effects remain; separate named module clock-provider bindings avoid changing shared global time. Actual sample row identities/timestamps, returned snapshot, formatted context, model/retry counts, diagnostics and full runtime/external-path integrity are observed. Independent review is assigned. The source protocol and three audit receipts are published; runtime results are not yet claimed.\n\nChoose a distinct unclaimed bounded Phase0 task while this ownership is active. No production, frozen authority, browser restriction, merge or Gate0 change.\n<!-- end-active-research-work -->",
+  "search": {
+    "query": "\"snapshot\" \"SelfModel\"",
+    "state": "open",
+    "repository_full_name": "kron777/Nex_v5.0",
+    "scope_limit": "Scoped title/body search only; absence is not proof of no other work",
+    "results": [
+      {
+        "number": 506,
+        "title": "docs: independent verification of #503–#505, G-77 recheck and method record",
+        "url": "https://github.com/kron777/Nex_v5.0/pull/506"
+      },
+      {
+        "number": 476,
+        "title": "docs: add portable NEX AI development manual",
+        "url": "https://github.com/kron777/Nex_v5.0/pull/476"
+      },
+      {
+        "number": 49,
+        "title": "Phase 0: evidence foundation drafts and causal trace ADR",
+        "url": "https://github.com/kron777/Nex_v5.0/pull/49"
+      }
+    ]
+  },
+  "local_task_owner": "/root/failure_paths",
+  "task_scope": "Read-only next-question source protocol, not fixture execution or remote claim",
+  "parent_owner": "/root; docs/publication and decision to claim future execution"
+}

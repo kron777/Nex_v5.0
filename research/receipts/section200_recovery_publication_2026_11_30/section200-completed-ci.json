@@ -1,0 +1,22 @@
+{
+  "publication_head": "fccaa3051824478eb5dc1635c30d94dfb8363692",
+  "workflow": 46485260755,
+  "job": 142082977360,
+  "actual_tested_merge": "95e45158f97906685f58f26c61813a8917c5513f",
+  "base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "conclusion": "success",
+  "passed": 3079,
+  "skipped": 7,
+  "xfailed": 5,
+  "subtests": 86,
+  "seconds": 227.31,
+  "intentional_deselections": 0,
+  "map": [
+    30,
+    0,
+    12,
+    2
+  ],
+  "log_sha256": "88ffb57aee655a65eafedaf9bcb7724fcd63d94f0337adba416bc93b3e5212bc",
+  "scope": "Completed section200 publication CI; separate from the actual G80 executions."
+}

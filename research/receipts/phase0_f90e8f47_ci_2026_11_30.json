@@ -1,0 +1,197 @@
+{
+  "schema": "nex.phase0.independent_completed_ci.v1",
+  "verifier": "/root/failure_fixture",
+  "repository": "kron777/Nex_v5.0",
+  "pull_request": 506,
+  "published_head": "f90e8f47abe340768998ee6dd563d0133c8410ba",
+  "published_tree": "552bab9005acd59d3d69186214005cc077fc9ae7",
+  "equivalent_local_head": "be0f9061c93430b49ed56ea672d326b74a31bdf2",
+  "published_and_local_tree_identity_independently_confirmed": true,
+  "workflow_run": {
+    "id": 46427360965,
+    "name": "tests",
+    "head_sha": "f90e8f47abe340768998ee6dd563d0133c8410ba",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 3881,
+    "run_attempt": 1,
+    "workflow_id": 380422033,
+    "html_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46427360965",
+    "created_at": "2026-11-30T13:20:12Z",
+    "updated_at": "2026-11-30T13:26:58Z",
+    "head_commit": {
+      "id": "f90e8f47abe340768998ee6dd563d0133c8410ba",
+      "tree_id": "552bab9005acd59d3d69186214005cc077fc9ae7"
+    },
+    "pull_requests": [
+      {
+        "number": 506,
+        "head": {
+          "ref": "claude/phase0-verification-docs-2026-11-29",
+          "sha": "f90e8f47abe340768998ee6dd563d0133c8410ba"
+        },
+        "base": {
+          "ref": "docs/phase0-followthrough-current2-2026-11-29",
+          "sha": "a5648e35ba71a949259a50a898845f66ec834431"
+        }
+      }
+    ]
+  },
+  "job": {
+    "id": 141877674943,
+    "name": "pytest",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46427360965,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Build disposable test image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify sandbox and run full baseline suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "workflow_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46427360965",
+  "job_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46427360965/job/141877674943",
+  "actual_tested_checkout": {
+    "merge_sha": "00581f734ca15cc58c2fb37c3941f1eb9d44b7e3",
+    "head_sha": "f90e8f47abe340768998ee6dd563d0133c8410ba",
+    "base_sha": "a5648e35ba71a949259a50a898845f66ec834431",
+    "evidence": "Completed checkout Merge message plus following git log -1 --format=%H line; exact head/base also agree with completed run metadata."
+  },
+  "pytest": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "elapsed_seconds": 256.54,
+    "failed": 0,
+    "known_intentional_deselections": 0
+  },
+  "sandbox": {
+    "result": "OK",
+    "checkout_status": "",
+    "observed_properties": [
+      "unprivileged",
+      "no capabilities",
+      "no credentials",
+      "read-only source",
+      "disposable data/tmpfs",
+      "no default route",
+      "no outbound network"
+    ]
+  },
+  "baseline": {
+    "result": "OK",
+    "statement": "no failures outside the known-intentional set"
+  },
+  "mind_map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2
+  },
+  "mind_map_verification": {
+    "command": "python mind_map/mind_map.py --check --verify",
+    "result": "Passed within completed-success shell -eu verification step",
+    "warning_lines": [
+      "2026-11-30T13:26:54.7487095Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+      "2026-11-30T13:26:54.7488017Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+      "2026-11-30T13:26:54.7488727Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+      "2026-11-30T13:26:54.7489219Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    ],
+    "unique_warning_messages": [
+      "warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+      "warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+      "warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    ]
+  },
+  "complete_decoded_log_artifact": "job_141877674943_decoded_log.txt",
+  "complete_decoded_log_sha256": "be813423cd609198433036c89859570334c5e1eefadf4d46844d62f3c88410a9",
+  "complete_decoded_log_bytes": 165662,
+  "complete_decoded_log_lines": 1324,
+  "original_decoded_response_artifact": "job_141877674943_decoded_log.json",
+  "original_decoded_response_sha256": "802a5d9e4f5bf43f44382957edfcadeb0cb2a65b5e428fc86344c6ce12e6538f",
+  "evidence_excerpts": [
+    {
+      "line": 661,
+      "text": "2026-11-30T13:20:20.8967727Z HEAD is now at 00581f73 Merge f90e8f47abe340768998ee6dd563d0133c8410ba into a5648e35ba71a949259a50a898845f66ec834431"
+    },
+    {
+      "line": 663,
+      "text": "2026-11-30T13:20:20.8973612Z [command]/usr/bin/git log -1 --format=%H"
+    },
+    {
+      "line": 664,
+      "text": "2026-11-30T13:20:20.8975223Z 00581f734ca15cc58c2fb37c3941f1eb9d44b7e3"
+    },
+    {
+      "line": 1251,
+      "text": "2026-11-30T13:22:28.7981373Z \u001b[36;1m  /bin/sh -eu -c 'mkdir -p \"$HOME\" \"$XDG_CACHE_HOME\" \"$TORCH_HOME\" \"$NEX5_DATA_DIR\" && python ci/test-sandbox/probe.py && python scripts/check_test_baseline.py && python mind_map/mind_map.py --check --verify'\u001b[0m"
+    },
+    {
+      "line": 1254,
+      "text": "2026-11-30T13:22:32.7640446Z Sandbox checkout status: ''"
+    },
+    {
+      "line": 1255,
+      "text": "2026-11-30T13:22:32.7720484Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network"
+    },
+    {
+      "line": 1256,
+      "text": "2026-11-30T13:22:32.9024686Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run."
+    },
+    {
+      "line": 1301,
+      "text": "2026-11-30T13:26:50.2543214Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 256.54s (0:04:16)"
+    },
+    {
+      "line": 1303,
+      "text": "2026-11-30T13:26:52.2047225Z [baseline] OK — no failures outside the known-intentional set."
+    },
+    {
+      "line": 1304,
+      "text": "2026-11-30T13:26:54.7486211Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+    }
+  ],
+  "scope": [
+    "Independent completed job-log and metadata review, not inference from a green label.",
+    "The named synthetic merge and base are the actual tested checkout.",
+    "This CI does not execute the standalone beliefs-query/interoception research fixtures or historical audit CLIs merely because they are present.",
+    "No later-head status, production/native-client behavior, merge approval or Gate advancement is inferred.",
+    "No remote state or repository documentation was changed for this review."
+  ]
+}

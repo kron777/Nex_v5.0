@@ -1,0 +1,103 @@
+{
+  "schema": "nex.independent-actual-pm-fountain-review.v1",
+  "frozen_at_utc": "2026-11-30T16:34:33.111162+00:00",
+  "verdict": "PASS_WITH_STATED_LIMITS",
+  "files": [
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/runtime-preflight.json",
+      "bytes": 562,
+      "sha256": "f097b42547062d9a4add68217c96071e460d87ec93fd941487949ad1d968d200"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-execution-source-notes.json",
+      "bytes": 4008,
+      "sha256": "e4ae87781ab41c9d0d3f99fbaeff59ddd5d5c36a3c8b9716e2429a898e6c15c4"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-run-source-review.json",
+      "bytes": 4700,
+      "sha256": "601215a9d7c54884d65bc5cc327cb2e0233540ebd25ce96e2290b407741c926b"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/pre-run.source.json",
+      "bytes": 81754,
+      "sha256": "90b5a0d91246dc10c530c8c765c18f3f612a699dd5961c2ad485902c7c79dd26"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.execution.json",
+      "bytes": 1318,
+      "sha256": "24c3bfe87e1dfd1db6afe3fb478de2cae9612f7d39c30708a21a0e023abb67bf"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent.results.json",
+      "bytes": 9119677,
+      "sha256": "dee8eb6ff7ae95957ecea40184e6e23bd4f2397c2630099590837a999fa6676f"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/preflight-refusals.json",
+      "bytes": 3726,
+      "sha256": "6c1e9623f4aeffc4aa7423908b7d498a6e7f7f9e330e78bcd9ef65e9c109f3a7"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/closed_store_audit.py",
+      "bytes": 4871,
+      "sha256": "bee02c6ea7734f86e1a67e77b4f8cc0747f2bff307a6dd19e404fcc39d7d046c"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/closed-store-audit.json",
+      "bytes": 34954,
+      "sha256": "947d92d0b39cd18d702a8794b6668d67c8e297e7e23b526ecb2fa503de4eba07"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/full_raw_audit.py",
+      "bytes": 40218,
+      "sha256": "7417467d0d28707a58760e76a777829eb1d37167e16586e1b0daf2151342f08c"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/full-raw-audit.json",
+      "bytes": 74654,
+      "sha256": "34bcef552071e4e01396a69fa7f5142c7c36ef926140c6007df6dfa6d6c98765"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-independent.complete-differences.json",
+      "bytes": 6840153,
+      "sha256": "f52bb38784168dc99c2d786aae569f25cd39468f80dd4dd591471e0682f58ad0"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/author-vs-root.complete-differences.json",
+      "bytes": 6745142,
+      "sha256": "49b1fc3a7c7e262f0550482b0c6823a312a2e426a35e65fcc7f16351a91bb85e"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/archive_readback_audit.py",
+      "bytes": 3097,
+      "sha256": "51c374d9aa543d4c3be84366fc6822e4d37eaf796a28bf2b6532575fef898d6e"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/publication-run-archives-audit.json",
+      "bytes": 22930,
+      "sha256": "3e2a5432277645a44a59f628695fdbf250180adad2bc84c0bb1b3a05d0cbe46c"
+    },
+    {
+      "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-independent/independent-final-review.json",
+      "bytes": 6481,
+      "sha256": "9562ba74e0b460ab26291a490439e5d2c2710edfa27d1d47598fd32844710c9a"
+    }
+  ],
+  "separate_peer_qualification": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-close-fountain-evidence/lazy-connect-alias-restoration-qualification.json",
+    "bytes": 10632,
+    "sha256": "89c53592042d7c71c3d8488550fe50dc425633721d9fba65bdf8f112924c9924"
+  },
+  "summary": {
+    "actual_reproductions": 1,
+    "all_accepted_runs": 3,
+    "closed_databases_read_independently": 18,
+    "tables_per_run": 121,
+    "preflight_refusals": 3,
+    "archive_members_verified": 88,
+    "archive_original_bytes": 54048221,
+    "semantic_digest": "d0764f7a3a32a7ebb26e96f806b84def58a8dc295b653e8d0f1b10a5bf1f3aaa"
+  },
+  "permissions_scope": "Private review artifacts only; no main repository documentation or remote edits."
+}

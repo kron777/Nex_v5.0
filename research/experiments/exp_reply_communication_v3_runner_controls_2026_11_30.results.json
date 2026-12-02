@@ -1,0 +1,1990 @@
+{
+  "artifact": "Independent guard controls for the v3 research runner",
+  "claim_boundary": "Synthetic pytest instrument controls plus direct malformed-report assessments; no production behavior, browser, real model or complete runtime matrix is exercised here.",
+  "cli_preflight_controls": [
+    {
+      "control": "missing_original_files",
+      "receipt": {
+        "abort_reason": "preflight_or_instrument_failure",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "complete_matrix_receipt": false,
+        "exception": {
+          "message": "[Errno 2] No such file or directory: '/workspace/scratch/2c1bbb32384d/v3-runner-guarded-controls/empty_originals/exp_reply_communication_mutations_v2_2026_11_30.py'",
+          "type": "builtins.FileNotFoundError"
+        },
+        "exitcode": 3,
+        "python_version": "3.12.14",
+        "runner_sha256": "08cfa9dc6d4c646dbcd4050af7b32592d912b2225ea7358725841dc23ddc51c2",
+        "runtime_clean_after": true,
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        }
+      },
+      "returncode": 3
+    },
+    {
+      "control": "runner_output_inside_runtime",
+      "receipt": {
+        "abort_reason": "unsafe_output_path",
+        "detail": "output_inside_runtime",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "returncode": 3
+    },
+    {
+      "control": "runner_existing_output",
+      "receipt": {
+        "abort_reason": "unsafe_output_path",
+        "detail": "output_already_exists",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "returncode": 3
+    },
+    {
+      "control": "controls_output_inside_runtime",
+      "receipt": {
+        "abort_reason": "unsafe_output_path",
+        "detail": "output_inside_runtime",
+        "exitcode": 3,
+        "receipt_written": false
+      },
+      "returncode": 3
+    }
+  ],
+  "network_monitoring": false,
+  "report_fault_controls": [
+    {
+      "assessment": {
+        "assertion_failures": [],
+        "assertion_supported": false,
+        "clean_full_pass": false,
+        "issues": [
+          "invalid_pytest_report:report_not_object"
+        ],
+        "other_failures": [],
+        "passed_calls": 0,
+        "verdict": "ERROR"
+      },
+      "control": "null_payload"
+    },
+    {
+      "assessment": {
+        "assertion_failures": [],
+        "assertion_supported": false,
+        "clean_full_pass": false,
+        "issues": [
+          "invalid_pytest_report:report_not_object"
+        ],
+        "other_failures": [],
+        "passed_calls": 0,
+        "verdict": "ERROR"
+      },
+      "control": "list_payload"
+    },
+    {
+      "assessment": {
+        "assertion_failures": [],
+        "assertion_supported": false,
+        "clean_full_pass": false,
+        "issues": [
+          "invalid_pytest_report:reports_not_list"
+        ],
+        "other_failures": [],
+        "passed_calls": 0,
+        "verdict": "ERROR"
+      },
+      "control": "reports_not_list"
+    },
+    {
+      "assessment": {
+        "assertion_failures": [],
+        "assertion_supported": false,
+        "clean_full_pass": false,
+        "issues": [
+          "invalid_pytest_report:missing_exception_or_xfail_field"
+        ],
+        "other_failures": [],
+        "passed_calls": 0,
+        "verdict": "ERROR"
+      },
+      "control": "missing_exception_field"
+    },
+    {
+      "assessment": {
+        "assertion_failures": [
+          {
+            "exception": {
+              "is_assertion_error": true,
+              "message": "injected assertion\nassert False",
+              "type": "builtins.AssertionError"
+            },
+            "nodeid": "test_probe.py::test_control",
+            "outcome": "failed",
+            "wasxfail": false,
+            "when": "call"
+          }
+        ],
+        "assertion_supported": true,
+        "clean_full_pass": false,
+        "issues": [
+          "exitstatus_mismatch"
+        ],
+        "other_failures": [],
+        "passed_calls": 0,
+        "verdict": "ERROR"
+      },
+      "control": "subprocess_report_exit_disagreement"
+    }
+  ],
+  "runner_sha256": "08cfa9dc6d4c646dbcd4050af7b32592d912b2225ea7358725841dc23ddc51c2",
+  "runtime_clean_after": true,
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_source_after": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+  },
+  "runtime_source_before": {
+    "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+    "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+    "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+  },
+  "summary": {
+    "cli_preflight_controls_passed": 4,
+    "report_fault_controls_passed": 5,
+    "synthetic_process_controls_passed": 15
+  },
+  "synthetic_process_controls": [
+    {
+      "control": "dirty_checkout",
+      "expected_exitcode": 3,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "not_clean_exact_runtime",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": null,
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 3,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "unused"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8"
+      }
+    },
+    {
+      "control": "baseline_assertion",
+      "expected_exitcode": 2,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "baseline_not_complete_pass",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [
+              {
+                "exception": {
+                  "is_assertion_error": true,
+                  "message": "assert False",
+                  "type": "builtins.AssertionError"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              }
+            ],
+            "assertion_supported": true,
+            "clean_full_pass": false,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 0,
+            "verdict": "KILLED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 1,
+          "receipts": {
+            "junit.xml": "7a2f91eab9771e8e5a6e37854d5eaf6e6a13fe35b477b6a6de656309be78e9d6",
+            "pytest-reports.json": "a089c901f91b8794401d7d634abd802fcfd6bce3051585da6ead14f2ecaa013b",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "d29c5e989f79be86c04e98c03e4a6eede6112344043c5ac3760eabffc624d54c"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": {
+                "is_assertion_error": true,
+                "message": "assert False",
+                "type": "builtins.AssertionError"
+              },
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "failed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 1
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 2,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "baseline_assertion"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "5272f727054978d9a30d6553ae861fd4a50ef599eb9a0ea506c5576b2feb02a8",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {}
+        }
+      }
+    },
+    {
+      "control": "baseline_collection_error",
+      "expected_exitcode": 2,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "baseline_not_complete_pass",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": false,
+            "issues": [
+              "empty_or_duplicate_inventory",
+              "unexpected_inventory_count",
+              "collection_failure_or_skip"
+            ],
+            "other_failures": [],
+            "passed_calls": 0,
+            "verdict": "ERROR"
+          },
+          "collected_nodeids": [],
+          "collection_events": [
+            {
+              "nodeid": "test_probe.py",
+              "outcome": "failed"
+            }
+          ],
+          "instrument_error": null,
+          "pytest_exitstatus": 2,
+          "receipts": {
+            "junit.xml": "bad9513f77de40c576cf54c653aa0a7f023fa1cd6bffff853a304da3b927d526",
+            "pytest-reports.json": "14ba7ef0d43e6fd31dd4d4a44a00cc76b270d7fb60645f7b0447eeea4c8db1a4",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "d417128812b2dba1f46c5054a24a61a78d68747ae5ec938275c1f8780a956e9c"
+          },
+          "reports": [],
+          "returncode": 2
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 2,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "baseline_collection_error"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "a7ce1df1f6fa2f206c642db8851d687da019d952799e56fa3092e5e771c88388",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {}
+        }
+      }
+    },
+    {
+      "control": "baseline_no_tests",
+      "expected_exitcode": 2,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "baseline_not_complete_pass",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": false,
+            "issues": [
+              "empty_or_duplicate_inventory",
+              "unexpected_inventory_count"
+            ],
+            "other_failures": [],
+            "passed_calls": 0,
+            "verdict": "ERROR"
+          },
+          "collected_nodeids": [],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 5,
+          "receipts": {
+            "junit.xml": "d94a337b0b221b7812eb4991da52000bc881538245d8b67cf2edd8393cb73126",
+            "pytest-reports.json": "00622532aedc445db1cd2475da584eb58801cf3b915404dd52ee5894793263de",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "a6fc53a5cef0fe8278c459c532a5e372bbe2dd65e4c365a7d7757a210299799f"
+          },
+          "reports": [],
+          "returncode": 5
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 2,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "baseline_no_tests"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7e03493830d9f1d3825fbce7298d31a233b060c1065b92795ed7b0a77b9bc6d6",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {}
+        }
+      }
+    },
+    {
+      "control": "baseline_all_skipped",
+      "expected_exitcode": 2,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "baseline_not_complete_pass",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": false,
+            "issues": [
+              "incomplete_or_duplicate_phases:test_probe.py::test_control",
+              "skipped_or_xfailed_test"
+            ],
+            "other_failures": [],
+            "passed_calls": 0,
+            "verdict": "ERROR"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "3a365463f52d1e4988fccc612ff5e95dc94ef45553f6ded95d33a098649a658a",
+            "pytest-reports.json": "94a820f9a01ab8d6881d4be9e9d34205222c7ac51bf131c0fb0c180d65ca7a2b",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "754423c6e70537c5c451405ea3b9301ffcf39aa31bd1de5466c296df5a76e2f5"
+          },
+          "reports": [
+            {
+              "exception": {
+                "is_assertion_error": false,
+                "message": "injected",
+                "type": "builtins.Skipped"
+              },
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "skipped",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 2,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "baseline_all_skipped"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "26c4e652be70d5a38435ddd194f49f779a6abc675f42947b73f7e3c0faa26df8",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {}
+        }
+      }
+    },
+    {
+      "control": "baseline_partial_skip",
+      "expected_exitcode": 2,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "baseline_not_complete_pass",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": false,
+            "issues": [
+              "incomplete_or_duplicate_phases:test_probe.py::test_skipped",
+              "skipped_or_xfailed_test"
+            ],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "ERROR"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control",
+            "test_probe.py::test_skipped"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "168f1ed7e435fed20641d72fb5f9739ba20dfc95285e6b7c6311c8a7585cb54e",
+            "pytest-reports.json": "c7c28b88539ecb4516c6520c1284af9cf49b43ff63ab67019267e68489c54179",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "1d0e863c15a67a5e1e2e640cdf21b977cb901f596851fa2f8a04d99c965d2921"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            },
+            {
+              "exception": {
+                "is_assertion_error": false,
+                "message": "injected",
+                "type": "builtins.Skipped"
+              },
+              "nodeid": "test_probe.py::test_skipped",
+              "outcome": "skipped",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_skipped",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 2,
+        "expected_tests": 2,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "baseline_partial_skip"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7c84e8c93fbacef18496754cc80dba64192455bd10c0435f5ff3bbf2ffcdfa03",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {}
+        }
+      }
+    },
+    {
+      "control": "baseline_xfail",
+      "expected_exitcode": 2,
+      "expected_mutation_verdict": null,
+      "result": {
+        "abort_reason": "baseline_not_complete_pass",
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": false,
+            "issues": [
+              "skipped_or_xfailed_test"
+            ],
+            "other_failures": [],
+            "passed_calls": 0,
+            "verdict": "ERROR"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "f198c130d8ce99696bb142b093d5b16630ae708f8db5540885a969985410aac4",
+            "pytest-reports.json": "d7a5c03b8d0578fefe110d010688aa5d3340ce2e2cf0ba86a2e05b5e04e6905c",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "e3e6b0a167c6437a4e3538f7fba60c2963adf28f37fb90a86bc83fb267557a41"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": {
+                "is_assertion_error": true,
+                "message": "assert False",
+                "type": "builtins.AssertionError"
+              },
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "skipped",
+              "wasxfail": true,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 2,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "baseline_xfail"
+        ],
+        "mutations": [],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "5b43c60ffb169dfa523c0bc8913c299d7bb2f83f9635ab69dfb9e47ecde5e04d",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {}
+        }
+      }
+    },
+    {
+      "control": "mutation_assertion",
+      "expected_exitcode": 0,
+      "expected_mutation_verdict": "KILLED",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "8c57b60df32a08afc34811ca82879bd372babb0d938e3d172a7361f5e1c0882b",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 0,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_assertion"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": true,
+                    "message": "injected assertion\nassert False",
+                    "type": "builtins.AssertionError"
+                  },
+                  "nodeid": "test_probe.py::test_control",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "call"
+                }
+              ],
+              "assertion_supported": true,
+              "clean_full_pass": false,
+              "issues": [],
+              "other_failures": [],
+              "passed_calls": 0,
+              "verdict": "KILLED"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_control"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_assertion",
+            "pytest_exitstatus": 1,
+            "receipts": {
+              "junit.xml": "d13f3912d65e1a737a53ac0ee81041e50c48d05c8683645e2836bac5033d1d71",
+              "pytest-reports.json": "c489827d8f8486aa9a0d58042eb5335b4a8f52b1107c07659e4ed724a9f9b8df",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "2f19c998a50787174f0b3d55b8ba297cd5fa61aa0159635f622ed923ce84a848"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": true,
+                  "message": "injected assertion\nassert False",
+                  "type": "builtins.AssertionError"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 1,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 1,
+          "assertion_test_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "failure_type_counts": {
+            "builtins.AssertionError": 1
+          },
+          "tests_with_assertion_failure": 1,
+          "verdict_counts": {
+            "KILLED": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_call_exception",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "ERROR",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "8568ea815e656c09f89e0eba4dd73aa820e8846708424a81598017a7afc30264",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_call_exception"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [],
+              "assertion_supported": false,
+              "clean_full_pass": false,
+              "issues": [],
+              "other_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": false,
+                    "message": "injected exception",
+                    "type": "builtins.RuntimeError"
+                  },
+                  "nodeid": "test_probe.py::test_control",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "call"
+                }
+              ],
+              "passed_calls": 0,
+              "verdict": "ERROR"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_control"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_call_exception",
+            "pytest_exitstatus": 1,
+            "receipts": {
+              "junit.xml": "b5b9999c26663df6fc1b242280a1883b70b5dc46528cf3dfb239a4d5516eef00",
+              "pytest-reports.json": "af53161f60450b8968ee5540e151592916b8134ca0a6838a869fa7213e9dcd18",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "fb7bdb20fd0d173b05921893231fa9d01b1adb921483feac10415bc722a618e6"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": false,
+                  "message": "injected exception",
+                  "type": "builtins.RuntimeError"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 1,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {
+            "builtins.RuntimeError": 1
+          },
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {
+            "ERROR": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_spoofed_assertion_message",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "ERROR",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "b96824ae50e324210b588740e0c29e63e8dddb1381ad9b4a7049e74c43e64d76",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_spoofed_assertion_message"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [],
+              "assertion_supported": false,
+              "clean_full_pass": false,
+              "issues": [],
+              "other_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": false,
+                    "message": "AssertionError: misleading message",
+                    "type": "builtins.TypeError"
+                  },
+                  "nodeid": "test_probe.py::test_control",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "call"
+                }
+              ],
+              "passed_calls": 0,
+              "verdict": "ERROR"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_control"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_spoofed_assertion_message",
+            "pytest_exitstatus": 1,
+            "receipts": {
+              "junit.xml": "f79dc53f36e504a0f6ac898f22f03402c6cb42c03061df8c976b36bffe9b497f",
+              "pytest-reports.json": "680065f3f41368e854be0940640e01c8aa4fd69bebf488bb617efb1b218e3264",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "ab16ac5eb0fc6bbd553a601e1200370c73e181444d95610101ee814e56d73f2f"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": false,
+                  "message": "AssertionError: misleading message",
+                  "type": "builtins.TypeError"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 1,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {
+            "builtins.TypeError": 1
+          },
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {
+            "ERROR": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_collection_error",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "ERROR",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "fd7745c16f18a49a4645dad4567c967e471ebcb36c7d1165219c80fa38d9fd47",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_collection_error"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [],
+              "assertion_supported": false,
+              "clean_full_pass": false,
+              "issues": [
+                "empty_or_duplicate_inventory",
+                "changed_test_inventory",
+                "collection_failure_or_skip"
+              ],
+              "other_failures": [],
+              "passed_calls": 0,
+              "verdict": "ERROR"
+            },
+            "collected_nodeids": [],
+            "collection_events": [
+              {
+                "nodeid": "test_probe.py",
+                "outcome": "failed"
+              }
+            ],
+            "instrument_error": null,
+            "name": "mutation_collection_error",
+            "pytest_exitstatus": 2,
+            "receipts": {
+              "junit.xml": "02321acb2d4fa779756d98506812dd9be77220e9af9b6be7933dc83b1186aff4",
+              "pytest-reports.json": "14ba7ef0d43e6fd31dd4d4a44a00cc76b270d7fb60645f7b0447eeea4c8db1a4",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "1fa919b092eb8e5eb2ed28d9877a7fabac8c61a10d779179c95192af7e259615"
+            },
+            "reports": [],
+            "returncode": 2,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {
+            "ERROR": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_skip",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "ERROR",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "98da2eb18b8b97abef218170d4b177c0dca4944c40613ce6cbb47fd9e67d5532",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_skip"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [],
+              "assertion_supported": false,
+              "clean_full_pass": false,
+              "issues": [
+                "skipped_or_xfailed_test"
+              ],
+              "other_failures": [],
+              "passed_calls": 0,
+              "verdict": "ERROR"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_control"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_skip",
+            "pytest_exitstatus": 0,
+            "receipts": {
+              "junit.xml": "b0d45efcd1234fd44c6ca878b8df8c4fd264dede0a99cf7e0b376eeba59abd3e",
+              "pytest-reports.json": "d74e57bbe9254f5a31c684d401f505266655af38d63c4c12ff85d720e2f0bf80",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "754423c6e70537c5c451405ea3b9301ffcf39aa31bd1de5466c296df5a76e2f5"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": false,
+                  "message": "injected mutation skip",
+                  "type": "builtins.Skipped"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "skipped",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 0,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {
+            "ERROR": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_changed_inventory",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "ERROR",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "e9a17c0ab06e47532457622b80c69c59f80a44423815311b946971a004de33be",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_changed_inventory"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [],
+              "assertion_supported": false,
+              "clean_full_pass": false,
+              "issues": [
+                "changed_test_inventory"
+              ],
+              "other_failures": [],
+              "passed_calls": 1,
+              "verdict": "ERROR"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_changed_identity"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_changed_inventory",
+            "pytest_exitstatus": 0,
+            "receipts": {
+              "junit.xml": "e7aa7219ff7b6f2565a4f5a79195354a8513cede7c20b3a61786d7dc2c52e6e2",
+              "pytest-reports.json": "2010f7c5570b8fd7b184f5021c5cbd65c64b02b7a2e3047ca1741bddce4ce083",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_changed_identity",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_changed_identity",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_changed_identity",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 0,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "7572c0b1b048bede83465986b205338b3c8edbff40c4559de9a3faafa87bda04",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 0,
+          "assertion_test_nodeids": [],
+          "failure_type_counts": {},
+          "tests_with_assertion_failure": 0,
+          "verdict_counts": {
+            "ERROR": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_mixed_call_failures",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "MIXED",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 2,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_assertion",
+            "test_probe.py::test_exception"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "342f281efab07a861c48d19b82af742ef8b96746d085413e9186788d12737096",
+            "pytest-reports.json": "d517549c47d808d1025ca9de9d1fa8c4c549667810033322a3da78cb63e730c5",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "fcd476841e8af121ff907e81a92a59579b64c007b70cb79f9d096806f703fc7e"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_assertion",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_assertion",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_assertion",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_exception",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_exception",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_exception",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 2,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_mixed_call_failures"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": true,
+                    "message": "injected assertion\nassert False",
+                    "type": "builtins.AssertionError"
+                  },
+                  "nodeid": "test_probe.py::test_assertion",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "call"
+                }
+              ],
+              "assertion_supported": true,
+              "clean_full_pass": false,
+              "issues": [],
+              "other_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": false,
+                    "message": "injected exception",
+                    "type": "builtins.TypeError"
+                  },
+                  "nodeid": "test_probe.py::test_exception",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "call"
+                }
+              ],
+              "passed_calls": 0,
+              "verdict": "MIXED"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_assertion",
+              "test_probe.py::test_exception"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_mixed_call_failures",
+            "pytest_exitstatus": 1,
+            "receipts": {
+              "junit.xml": "4024a238c6af82ad78a4cb2797dffc256f7fea78945ebfe18a569266aaf2cb28",
+              "pytest-reports.json": "3e5cfc25953283694b4101855068fb18bd1cffaa52df2f681953bbfaae9cea79",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "976fa7b148aaad3bd275aaccafcb04eb34197210c1d4e98f1fac91b6db409986"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_assertion",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": true,
+                  "message": "injected assertion\nassert False",
+                  "type": "builtins.AssertionError"
+                },
+                "nodeid": "test_probe.py::test_assertion",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_assertion",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_exception",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": false,
+                  "message": "injected exception",
+                  "type": "builtins.TypeError"
+                },
+                "nodeid": "test_probe.py::test_exception",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_exception",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 1,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "69ddd3b8e05b4e909c36f30d55e9564067069a631cf79c02bd8b14b59c117b96",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 1,
+          "assertion_test_nodeids": [
+            "test_probe.py::test_assertion"
+          ],
+          "failure_type_counts": {
+            "builtins.AssertionError": 1,
+            "builtins.TypeError": 1
+          },
+          "tests_with_assertion_failure": 1,
+          "verdict_counts": {
+            "MIXED": 1
+          }
+        }
+      }
+    },
+    {
+      "control": "mutation_assertion_and_teardown_error",
+      "expected_exitcode": 1,
+      "expected_mutation_verdict": "ERROR",
+      "result": {
+        "abort_reason": null,
+        "artifact": "C v3 assertion-aware mutation runner",
+        "baseline": {
+          "assessment": {
+            "assertion_failures": [],
+            "assertion_supported": false,
+            "clean_full_pass": true,
+            "issues": [],
+            "other_failures": [],
+            "passed_calls": 1,
+            "verdict": "SURVIVED"
+          },
+          "collected_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "collection_events": [],
+          "instrument_error": null,
+          "pytest_exitstatus": 0,
+          "receipts": {
+            "junit.xml": "8c1ca092ec0b4d3b2b8384f1a93f55a0c2916a9049b4eb29acbd4ee4c4423f03",
+            "pytest-reports.json": "4e5cfd4b9ff7de402d09f160ab4fea28f58174bcd9930dc9af1ea0f8bf1271dc",
+            "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout.txt": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342"
+          },
+          "reports": [
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "setup"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "call"
+            },
+            {
+              "exception": null,
+              "nodeid": "test_probe.py::test_control",
+              "outcome": "passed",
+              "wasxfail": false,
+              "when": "teardown"
+            }
+          ],
+          "returncode": 0
+        },
+        "claim_boundary": "Research runner classification on controlled pytest reports; no production verifier, native browser or live-model result.",
+        "exitcode": 1,
+        "expected_tests": 1,
+        "mutation_count": 1,
+        "mutation_inventory": [
+          "mutation_assertion_and_teardown_error"
+        ],
+        "mutations": [
+          {
+            "assessment": {
+              "assertion_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": true,
+                    "message": "injected assertion\nassert False",
+                    "type": "builtins.AssertionError"
+                  },
+                  "nodeid": "test_probe.py::test_control",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "call"
+                }
+              ],
+              "assertion_supported": true,
+              "clean_full_pass": false,
+              "issues": [
+                "non_call_phase_failure:teardown:test_probe.py::test_control"
+              ],
+              "other_failures": [
+                {
+                  "exception": {
+                    "is_assertion_error": false,
+                    "message": "injected teardown",
+                    "type": "builtins.RuntimeError"
+                  },
+                  "nodeid": "test_probe.py::test_control",
+                  "outcome": "failed",
+                  "wasxfail": false,
+                  "when": "teardown"
+                }
+              ],
+              "passed_calls": 0,
+              "verdict": "ERROR"
+            },
+            "collected_nodeids": [
+              "test_probe.py::test_control"
+            ],
+            "collection_events": [],
+            "instrument_error": null,
+            "name": "mutation_assertion_and_teardown_error",
+            "pytest_exitstatus": 1,
+            "receipts": {
+              "junit.xml": "a97216cc6b3b03ad28b87f98074b5223937ec75b8790055f5ace4c51daf9f059",
+              "pytest-reports.json": "2b360b7e13aa5f114f9f012aba255eba88c6de234ba99bf53c08f7328b51bc01",
+              "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout.txt": "2adcea6fa8cfdbdcec21cf263c3d3b5a82e8a4ba548f71d841df77f54c56afe2"
+            },
+            "reports": [
+              {
+                "exception": null,
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "passed",
+                "wasxfail": false,
+                "when": "setup"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": true,
+                  "message": "injected assertion\nassert False",
+                  "type": "builtins.AssertionError"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "call"
+              },
+              {
+                "exception": {
+                  "is_assertion_error": false,
+                  "message": "injected teardown",
+                  "type": "builtins.RuntimeError"
+                },
+                "nodeid": "test_probe.py::test_control",
+                "outcome": "failed",
+                "wasxfail": false,
+                "when": "teardown"
+              }
+            ],
+            "returncode": 1,
+            "runtime_restored": true,
+            "target": "probe"
+          }
+        ],
+        "network_monitoring": false,
+        "plugin_sha256": "6bdc0384187f458a94dc5c1223cbf2c947c080572dba6da705209c4f828fdb5d",
+        "probe_sha256": "8b030a4e34c16dce85e8ee3548ad34320f40ea2e629492f4de87f7990be1178f",
+        "runtime_clean_after": true,
+        "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+        "runtime_source_after": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "runtime_source_before": {
+          "gui/server.py": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735",
+          "influence_trace.py": "6e89404d180c9206cb86dcee4715a396d1c7861768d7d1045bce796ebc989cac",
+          "theory_x/stage_capability/tools.py": "b163c276e4d10a5f65a47156ecd698f92dfd370e4086f711a9aedaee84948c90"
+        },
+        "summary": {
+          "assertion_supported_mutations": 1,
+          "assertion_test_nodeids": [
+            "test_probe.py::test_control"
+          ],
+          "failure_type_counts": {
+            "builtins.AssertionError": 1,
+            "builtins.RuntimeError": 1
+          },
+          "tests_with_assertion_failure": 1,
+          "verdict_counts": {
+            "ERROR": 1
+          }
+        }
+      }
+    }
+  ]
+}

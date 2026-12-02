@@ -1,0 +1,628 @@
+{
+  "archive": "source-protocol-and-approvals.tar.xz",
+  "archive_bytes": 219080,
+  "archive_sha256": "4f4e9549b69d6e73f788c943e46e9ebefb33c003311b7a2289de0bc49a6b2087",
+  "member_count": 56,
+  "original_bytes": 1101808,
+  "members": [
+    {
+      "archive_path": "protocol/MANIFEST.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/MANIFEST.json",
+      "bytes": 7220,
+      "sha256": "5eb881dfac4cb8873e9678205f2ae142eeee660a2eaab3674bd5a9bd0be2ee3b"
+    },
+    {
+      "archive_path": "protocol/NEX_WARRANT_RECORDER_CANONICAL_NEXT_PROTOCOL_2026-11-30.md",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/NEX_WARRANT_RECORDER_CANONICAL_NEXT_PROTOCOL_2026-11-30.md",
+      "bytes": 18741,
+      "sha256": "b52bc8deecd4a205b493ce7c8ef39b7cdc39b0d33889ec65cee86e4854efbf7e"
+    },
+    {
+      "archive_path": "protocol/bounded-consumer-search.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/bounded-consumer-search.json",
+      "bytes": 1098,
+      "sha256": "e01d4478b89992acd89d52795465533181a28700e32b7c04fc5a4733e8532dd1"
+    },
+    {
+      "archive_path": "protocol/bounded-consumer-search.txt",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/bounded-consumer-search.txt",
+      "bytes": 6652,
+      "sha256": "a79f0f9e4a64390b1b85f6c09058e3c8ccaa41929af6563e8db91c8c0116e158"
+    },
+    {
+      "archive_path": "protocol/history/NEX_WARRANT_RECORDER_PROTOCOL_PRE_REVIEW_673afe84.md",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/history/NEX_WARRANT_RECORDER_PROTOCOL_PRE_REVIEW_673afe84.md",
+      "bytes": 18671,
+      "sha256": "673afe84f9596ff1595199b081fb654f152b76abf9c08605b8187b9e73421286"
+    },
+    {
+      "archive_path": "protocol/method-and-owner-correction.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/method-and-owner-correction.json",
+      "bytes": 2200,
+      "sha256": "72accffc6a806dd21f888d098de05e5274b0be58ee4f51a2f3f09e3782a49e68"
+    },
+    {
+      "archive_path": "protocol/prior-evidence-pins.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/prior-evidence-pins.json",
+      "bytes": 1275,
+      "sha256": "223ee1721cea9b8b6dd3704b93cdb7a8df5b2ccd3ab7ab9bddf9f675d63f3733"
+    },
+    {
+      "archive_path": "protocol/scope-decision.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/scope-decision.json",
+      "bytes": 1855,
+      "sha256": "2b241a849dbee66285e4e6bf62f44f9c89556a13a59767fdbd47257e9c189fc6"
+    },
+    {
+      "archive_path": "protocol/source/errors.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/errors.py",
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+    },
+    {
+      "archive_path": "protocol/source/gui/server.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735"
+    },
+    {
+      "archive_path": "protocol/source/keystone.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/keystone.py",
+      "bytes": 3489,
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd"
+    },
+    {
+      "archive_path": "protocol/source/run.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555"
+    },
+    {
+      "archive_path": "protocol/source/substrate/__init__.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/__init__.py",
+      "bytes": 853,
+      "sha256": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690"
+    },
+    {
+      "archive_path": "protocol/source/substrate/blacklist_seeds.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/blacklist_seeds.py",
+      "bytes": 1555,
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0"
+    },
+    {
+      "archive_path": "protocol/source/substrate/db.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/db.py",
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9"
+    },
+    {
+      "archive_path": "protocol/source/substrate/init_db.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/init_db.py",
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d"
+    },
+    {
+      "archive_path": "protocol/source/substrate/koan_seeds.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/koan_seeds.py",
+      "bytes": 30699,
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458"
+    },
+    {
+      "archive_path": "protocol/source/substrate/paths.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/paths.py",
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+    },
+    {
+      "archive_path": "protocol/source/substrate/reader.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/reader.py",
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824"
+    },
+    {
+      "archive_path": "protocol/source/substrate/schema/beliefs.sql",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/schema/beliefs.sql",
+      "bytes": 14762,
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441"
+    },
+    {
+      "archive_path": "protocol/source/substrate/schema/conversations.sql",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/schema/conversations.sql",
+      "bytes": 2748,
+      "sha256": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b"
+    },
+    {
+      "archive_path": "protocol/source/substrate/schema/dynamic.sql",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/schema/dynamic.sql",
+      "bytes": 12436,
+      "sha256": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a"
+    },
+    {
+      "archive_path": "protocol/source/substrate/schema/intel.sql",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/schema/intel.sql",
+      "bytes": 1023,
+      "sha256": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b"
+    },
+    {
+      "archive_path": "protocol/source/substrate/schema/probes.sql",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/schema/probes.sql",
+      "bytes": 948,
+      "sha256": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63"
+    },
+    {
+      "archive_path": "protocol/source/substrate/schema/sense.sql",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/schema/sense.sql",
+      "bytes": 477,
+      "sha256": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126"
+    },
+    {
+      "archive_path": "protocol/source/substrate/source_kind.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/source_kind.py",
+      "bytes": 8544,
+      "sha256": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c"
+    },
+    {
+      "archive_path": "protocol/source/substrate/writer.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/substrate/writer.py",
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+    },
+    {
+      "archive_path": "protocol/source/tests/test_warrant.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/tests/test_warrant.py",
+      "bytes": 5740,
+      "sha256": "758719ee4e63a542ddba6521a32e8374731a7a11fc61ea90bdb028c4608dfff7"
+    },
+    {
+      "archive_path": "protocol/source/tests/test_warrant_recorder.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/tests/test_warrant_recorder.py",
+      "bytes": 17257,
+      "sha256": "f142db418419da0913a5f40b89e870340bd420b9d09ab54f7c541ed39ad0b35e"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/__init__.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/__init__.py",
+      "bytes": 2074,
+      "sha256": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage1_sense/internal/interoception.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage1_sense/internal/interoception.py",
+      "bytes": 3321,
+      "sha256": "5b28cab0b6102145ad0cbb44e87136316de8049f4e1c85d561467ad1c0909029"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage3_world_model/harmonizer.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage3_world_model/harmonizer.py",
+      "bytes": 51226,
+      "sha256": "4d1e512c7e1f4369a8cdec20878a4e38f0c65f10bc69d9451facf563c618f813"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage3_world_model/retrieval.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage3_world_model/retrieval.py",
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage6_fountain/generator.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage6_fountain/generator.py",
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage_warrant/recorder.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage_warrant/recorder.py",
+      "bytes": 19839,
+      "sha256": "f7777a7aef6f1cf841e3c5944920469d28462c1eb9548e373d013a527a1eaf2d"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage_warrant/warrant.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage_warrant/warrant.py",
+      "bytes": 12399,
+      "sha256": "12a7bd685bf6eae5060f45fdb88809775c1cc1d542596338efe9a5b1e344fc2b"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/stage_world/frozen_at_made.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/stage_world/frozen_at_made.py",
+      "bytes": 6748,
+      "sha256": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/tag_protocol/tag_ops.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/tag_protocol/tag_ops.py",
+      "bytes": 10940,
+      "sha256": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead"
+    },
+    {
+      "archive_path": "protocol/source/theory_x/tag_protocol/writer_wrapper.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/theory_x/tag_protocol/writer_wrapper.py",
+      "bytes": 6994,
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+    },
+    {
+      "archive_path": "protocol/source/tools/synth_sibling_watch.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/tools/synth_sibling_watch.py",
+      "bytes": 6622,
+      "sha256": "4255b0cc3f7eac8dab563946939d27dd4945f8be6fdb89b592cad0e81c666187"
+    },
+    {
+      "archive_path": "protocol/source/tools/warrant_validate.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source/tools/warrant_validate.py",
+      "bytes": 9439,
+      "sha256": "b6116c864fd9898045386633aaae371b82ca94e01c2dcf53c06b381aa9cbc530"
+    },
+    {
+      "archive_path": "protocol/source-pins.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/source-pins.json",
+      "bytes": 11388,
+      "sha256": "cd811f89083327f9dd16ec64dedb38d5a6bc10adf6e69d10708d959dd75fffc4"
+    },
+    {
+      "archive_path": "protocol/sql-contracts.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol/sql-contracts.json",
+      "bytes": 18168,
+      "sha256": "5d045dd063b48245af4ab1023cb42253539ddce51b2f99ac003cca0596e94a1b"
+    },
+    {
+      "archive_path": "protocol-review/WARRANT_PROTOCOL_INDEPENDENT_APPROVAL_2026-11-30.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/WARRANT_PROTOCOL_INDEPENDENT_APPROVAL_2026-11-30.json",
+      "bytes": 5256,
+      "sha256": "c273d34c68a0fb9ee0ef32d9b3288c0630be8ffdf5ed6cb03104716ab2e0050d"
+    },
+    {
+      "archive_path": "protocol-review/WARRANT_PROTOCOL_REVIEW_MANIFEST.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/WARRANT_PROTOCOL_REVIEW_MANIFEST.json",
+      "bytes": 2143,
+      "sha256": "47891739c5d15a9357e5ba521a2a89b4a9634921f2837f70fc98588491f12c21"
+    },
+    {
+      "archive_path": "protocol-review/history/source_checker_v1_failure.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/history/source_checker_v1_failure.json",
+      "bytes": 488,
+      "sha256": "019b6146f0e440ab953a0185ad821d58258bc8e856c4404c10c82e22e3a19ef8"
+    },
+    {
+      "archive_path": "protocol-review/history/source_checker_v2_failure.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/history/source_checker_v2_failure.json",
+      "bytes": 494,
+      "sha256": "431c135762336f6d39ec55c7a9097da597b59e749f728cb80bd743f11399e62d"
+    },
+    {
+      "archive_path": "protocol-review/history/verify_source_protocol_v1_ast_locator.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/history/verify_source_protocol_v1_ast_locator.py",
+      "bytes": 5992,
+      "sha256": "c57b4d3200dcb4b158651366b30966cd6268e6a2bfe6fcf4d1b4225050377e31"
+    },
+    {
+      "archive_path": "protocol-review/independent-bounded-consumer-search.txt",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/independent-bounded-consumer-search.txt",
+      "bytes": 6652,
+      "sha256": "54ac7f23d6ee4dd3fbb849ae3760c2a91bc53938ecae26c13452eef683592f7c"
+    },
+    {
+      "archive_path": "protocol-review/independent-source-verification.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/independent-source-verification.json",
+      "bytes": 21517,
+      "sha256": "08a8e22d6c1751be3b75b4aa3212fc5e58a1bd53303e25fdb62b696991590cb2"
+    },
+    {
+      "archive_path": "protocol-review/verify_source_protocol.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/verify_source_protocol.py",
+      "bytes": 5992,
+      "sha256": "c57b4d3200dcb4b158651366b30966cd6268e6a2bfe6fcf4d1b4225050377e31"
+    },
+    {
+      "archive_path": "protocol-review/verify_source_protocol_v2.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/verify_source_protocol_v2.py",
+      "bytes": 6026,
+      "sha256": "de890f057f39ad5f5e15b5625f096a6ff7ac0a0518e11d440094d2ad76055304"
+    },
+    {
+      "archive_path": "protocol-review/verify_source_protocol_v3.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-protocol-review/verify_source_protocol_v3.py",
+      "bytes": 6620,
+      "sha256": "6759714c659bd6605272319a11821db71c09c430028d37dec1961a4e22af52e2"
+    },
+    {
+      "archive_path": "instrument-review/WARRANT_INSTRUMENT_PRERUN_INDEPENDENT_APPROVAL_2026-11-30.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-instrument-review/WARRANT_INSTRUMENT_PRERUN_INDEPENDENT_APPROVAL_2026-11-30.json",
+      "bytes": 12940,
+      "sha256": "7fbf64dcd33d38e5a573ed65ee9946c938edfa5c8f631e0834c29704933e2fce"
+    },
+    {
+      "archive_path": "instrument-review/verify_frozen_source_only.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-instrument-review/verify_frozen_source_only.py",
+      "bytes": 7858,
+      "sha256": "8dd770e4aabb9675a8c9573d04c9d3cf9d96ae01741c101c3bafce3102a47f88"
+    },
+    {
+      "archive_path": "dependencies/exp_chat_recent_query_failure_2026_11_30.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/nex-g55-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py",
+      "bytes": 50097,
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+    }
+  ],
+  "full_member_readback": [
+    {
+      "path": "protocol/MANIFEST.json",
+      "bytes": 7220,
+      "sha256": "5eb881dfac4cb8873e9678205f2ae142eeee660a2eaab3674bd5a9bd0be2ee3b"
+    },
+    {
+      "path": "protocol/NEX_WARRANT_RECORDER_CANONICAL_NEXT_PROTOCOL_2026-11-30.md",
+      "bytes": 18741,
+      "sha256": "b52bc8deecd4a205b493ce7c8ef39b7cdc39b0d33889ec65cee86e4854efbf7e"
+    },
+    {
+      "path": "protocol/bounded-consumer-search.json",
+      "bytes": 1098,
+      "sha256": "e01d4478b89992acd89d52795465533181a28700e32b7c04fc5a4733e8532dd1"
+    },
+    {
+      "path": "protocol/bounded-consumer-search.txt",
+      "bytes": 6652,
+      "sha256": "a79f0f9e4a64390b1b85f6c09058e3c8ccaa41929af6563e8db91c8c0116e158"
+    },
+    {
+      "path": "protocol/history/NEX_WARRANT_RECORDER_PROTOCOL_PRE_REVIEW_673afe84.md",
+      "bytes": 18671,
+      "sha256": "673afe84f9596ff1595199b081fb654f152b76abf9c08605b8187b9e73421286"
+    },
+    {
+      "path": "protocol/method-and-owner-correction.json",
+      "bytes": 2200,
+      "sha256": "72accffc6a806dd21f888d098de05e5274b0be58ee4f51a2f3f09e3782a49e68"
+    },
+    {
+      "path": "protocol/prior-evidence-pins.json",
+      "bytes": 1275,
+      "sha256": "223ee1721cea9b8b6dd3704b93cdb7a8df5b2ccd3ab7ab9bddf9f675d63f3733"
+    },
+    {
+      "path": "protocol/scope-decision.json",
+      "bytes": 1855,
+      "sha256": "2b241a849dbee66285e4e6bf62f44f9c89556a13a59767fdbd47257e9c189fc6"
+    },
+    {
+      "path": "protocol/source/errors.py",
+      "bytes": 8310,
+      "sha256": "86818f2b3eb395150a1b824332cc674ce5f6c0f681326735e1d6a5f5cf02fabf"
+    },
+    {
+      "path": "protocol/source/gui/server.py",
+      "bytes": 224786,
+      "sha256": "9d899c531bc0e9860fce8dba1465fa0b4aed67d3702f591a41a0bc4141d8f735"
+    },
+    {
+      "path": "protocol/source/keystone.py",
+      "bytes": 3489,
+      "sha256": "6c8698439c96685a4ffccc928b55f464416dfac53d8ddeaec9e547436e5f3ebd"
+    },
+    {
+      "path": "protocol/source/run.py",
+      "bytes": 47102,
+      "sha256": "babd60deb63a806605e0dcc18ca30f350c945b1bb282cfef0744d48e1ab8d555"
+    },
+    {
+      "path": "protocol/source/substrate/__init__.py",
+      "bytes": 853,
+      "sha256": "4d993f67bd56c9e9ccabe22474f26be91af3de732265c497c9ef4ab86ebfd690"
+    },
+    {
+      "path": "protocol/source/substrate/blacklist_seeds.py",
+      "bytes": 1555,
+      "sha256": "766c82355c09725d11aa1435ceaf9d9ccfa1f1a1ce7011779965cd8b20974ba0"
+    },
+    {
+      "path": "protocol/source/substrate/db.py",
+      "bytes": 7190,
+      "sha256": "711bc52dbc897f038c6b381204f150c9086501b47a1bbab3fae55a0841773fd9"
+    },
+    {
+      "path": "protocol/source/substrate/init_db.py",
+      "bytes": 63560,
+      "sha256": "6bd64d631f22c6a71a771a420cc9b8efdcc7ea3ff570ae1a53a85eff9196067d"
+    },
+    {
+      "path": "protocol/source/substrate/koan_seeds.py",
+      "bytes": 30699,
+      "sha256": "2ca0b4fb99a66b1ffb887c6d23c31b1367052fe48a988b021bc92951c6115458"
+    },
+    {
+      "path": "protocol/source/substrate/paths.py",
+      "bytes": 1656,
+      "sha256": "964c3613828e3d3f47b6000119edc3fa6142684b5d3c1a85580fa7dc138fa27b"
+    },
+    {
+      "path": "protocol/source/substrate/reader.py",
+      "bytes": 1939,
+      "sha256": "e6e576438795e2151a3df5a956b1223226943a51c8e35996c41719bc90c65824"
+    },
+    {
+      "path": "protocol/source/substrate/schema/beliefs.sql",
+      "bytes": 14762,
+      "sha256": "aa19c2d6db070c2e78b86c8ddadfe6bd561382e093e5e4ef1388e96a4b541441"
+    },
+    {
+      "path": "protocol/source/substrate/schema/conversations.sql",
+      "bytes": 2748,
+      "sha256": "e7a36f7e4b357586d2c8347b4949458eeff79d69d58193a86b87156beec9cd1b"
+    },
+    {
+      "path": "protocol/source/substrate/schema/dynamic.sql",
+      "bytes": 12436,
+      "sha256": "bbe2b6e6f879f62043cf3220b2dd7d8e10161fff2c9634a7976371babbdb4c0a"
+    },
+    {
+      "path": "protocol/source/substrate/schema/intel.sql",
+      "bytes": 1023,
+      "sha256": "1bf8f08896b1ef42545816e636eafbae67371a286f12310180dee95542c7435b"
+    },
+    {
+      "path": "protocol/source/substrate/schema/probes.sql",
+      "bytes": 948,
+      "sha256": "b346c263bdef5838422837263dd60b6b1294a888450ad4c60b5810e7b76d4e63"
+    },
+    {
+      "path": "protocol/source/substrate/schema/sense.sql",
+      "bytes": 477,
+      "sha256": "0ec7741c6aa01105476abdf374c933f3f846dbfb3560154bc289d7a46772c126"
+    },
+    {
+      "path": "protocol/source/substrate/source_kind.py",
+      "bytes": 8544,
+      "sha256": "a77d79aeb6bb0e7e93ee24d1fce68c6890a54836f6aefcc708d3189a2235bd2c"
+    },
+    {
+      "path": "protocol/source/substrate/writer.py",
+      "bytes": 15765,
+      "sha256": "20cb1008e64410b663ab26ad8a6867e814e60fe3df3ec9c5b8c75ebb153575e0"
+    },
+    {
+      "path": "protocol/source/tests/test_warrant.py",
+      "bytes": 5740,
+      "sha256": "758719ee4e63a542ddba6521a32e8374731a7a11fc61ea90bdb028c4608dfff7"
+    },
+    {
+      "path": "protocol/source/tests/test_warrant_recorder.py",
+      "bytes": 17257,
+      "sha256": "f142db418419da0913a5f40b89e870340bd420b9d09ab54f7c541ed39ad0b35e"
+    },
+    {
+      "path": "protocol/source/theory_x/__init__.py",
+      "bytes": 2074,
+      "sha256": "b6edf9936a6d2027dc8e48ad7a8086c3bbf84374aa64d026c55b3d0f45d18e1c"
+    },
+    {
+      "path": "protocol/source/theory_x/stage1_sense/internal/interoception.py",
+      "bytes": 3321,
+      "sha256": "5b28cab0b6102145ad0cbb44e87136316de8049f4e1c85d561467ad1c0909029"
+    },
+    {
+      "path": "protocol/source/theory_x/stage3_world_model/harmonizer.py",
+      "bytes": 51226,
+      "sha256": "4d1e512c7e1f4369a8cdec20878a4e38f0c65f10bc69d9451facf563c618f813"
+    },
+    {
+      "path": "protocol/source/theory_x/stage3_world_model/retrieval.py",
+      "bytes": 14608,
+      "sha256": "335f7ebcc5df73aaa7e90cfc022304957b1bb1cf554b83587028e8f3f4859af9"
+    },
+    {
+      "path": "protocol/source/theory_x/stage6_fountain/generator.py",
+      "bytes": 267416,
+      "sha256": "56037fac0031ab394aebfa5712c3a488851b75845969ac4d37baeaa206b0f028"
+    },
+    {
+      "path": "protocol/source/theory_x/stage_warrant/recorder.py",
+      "bytes": 19839,
+      "sha256": "f7777a7aef6f1cf841e3c5944920469d28462c1eb9548e373d013a527a1eaf2d"
+    },
+    {
+      "path": "protocol/source/theory_x/stage_warrant/warrant.py",
+      "bytes": 12399,
+      "sha256": "12a7bd685bf6eae5060f45fdb88809775c1cc1d542596338efe9a5b1e344fc2b"
+    },
+    {
+      "path": "protocol/source/theory_x/stage_world/frozen_at_made.py",
+      "bytes": 6748,
+      "sha256": "c81b00f0a0de422dd7b01843fa08fd648f67cd2b280ea6221bc65b04998e2377"
+    },
+    {
+      "path": "protocol/source/theory_x/tag_protocol/tag_ops.py",
+      "bytes": 10940,
+      "sha256": "65a2ecea39de0da45fd3cd27860e20de67e2fb914f4274fe2aa1c54a36d2fead"
+    },
+    {
+      "path": "protocol/source/theory_x/tag_protocol/writer_wrapper.py",
+      "bytes": 6994,
+      "sha256": "d922c511fa4357629525944b71bd6bada5ee7a5f1b127aa695f36c88269f3986"
+    },
+    {
+      "path": "protocol/source/tools/synth_sibling_watch.py",
+      "bytes": 6622,
+      "sha256": "4255b0cc3f7eac8dab563946939d27dd4945f8be6fdb89b592cad0e81c666187"
+    },
+    {
+      "path": "protocol/source/tools/warrant_validate.py",
+      "bytes": 9439,
+      "sha256": "b6116c864fd9898045386633aaae371b82ca94e01c2dcf53c06b381aa9cbc530"
+    },
+    {
+      "path": "protocol/source-pins.json",
+      "bytes": 11388,
+      "sha256": "cd811f89083327f9dd16ec64dedb38d5a6bc10adf6e69d10708d959dd75fffc4"
+    },
+    {
+      "path": "protocol/sql-contracts.json",
+      "bytes": 18168,
+      "sha256": "5d045dd063b48245af4ab1023cb42253539ddce51b2f99ac003cca0596e94a1b"
+    },
+    {
+      "path": "protocol-review/WARRANT_PROTOCOL_INDEPENDENT_APPROVAL_2026-11-30.json",
+      "bytes": 5256,
+      "sha256": "c273d34c68a0fb9ee0ef32d9b3288c0630be8ffdf5ed6cb03104716ab2e0050d"
+    },
+    {
+      "path": "protocol-review/WARRANT_PROTOCOL_REVIEW_MANIFEST.json",
+      "bytes": 2143,
+      "sha256": "47891739c5d15a9357e5ba521a2a89b4a9634921f2837f70fc98588491f12c21"
+    },
+    {
+      "path": "protocol-review/history/source_checker_v1_failure.json",
+      "bytes": 488,
+      "sha256": "019b6146f0e440ab953a0185ad821d58258bc8e856c4404c10c82e22e3a19ef8"
+    },
+    {
+      "path": "protocol-review/history/source_checker_v2_failure.json",
+      "bytes": 494,
+      "sha256": "431c135762336f6d39ec55c7a9097da597b59e749f728cb80bd743f11399e62d"
+    },
+    {
+      "path": "protocol-review/history/verify_source_protocol_v1_ast_locator.py",
+      "bytes": 5992,
+      "sha256": "c57b4d3200dcb4b158651366b30966cd6268e6a2bfe6fcf4d1b4225050377e31"
+    },
+    {
+      "path": "protocol-review/independent-bounded-consumer-search.txt",
+      "bytes": 6652,
+      "sha256": "54ac7f23d6ee4dd3fbb849ae3760c2a91bc53938ecae26c13452eef683592f7c"
+    },
+    {
+      "path": "protocol-review/independent-source-verification.json",
+      "bytes": 21517,
+      "sha256": "08a8e22d6c1751be3b75b4aa3212fc5e58a1bd53303e25fdb62b696991590cb2"
+    },
+    {
+      "path": "protocol-review/verify_source_protocol.py",
+      "bytes": 5992,
+      "sha256": "c57b4d3200dcb4b158651366b30966cd6268e6a2bfe6fcf4d1b4225050377e31"
+    },
+    {
+      "path": "protocol-review/verify_source_protocol_v2.py",
+      "bytes": 6026,
+      "sha256": "de890f057f39ad5f5e15b5625f096a6ff7ac0a0518e11d440094d2ad76055304"
+    },
+    {
+      "path": "protocol-review/verify_source_protocol_v3.py",
+      "bytes": 6620,
+      "sha256": "6759714c659bd6605272319a11821db71c09c430028d37dec1961a4e22af52e2"
+    },
+    {
+      "path": "instrument-review/WARRANT_INSTRUMENT_PRERUN_INDEPENDENT_APPROVAL_2026-11-30.json",
+      "bytes": 12940,
+      "sha256": "7fbf64dcd33d38e5a573ed65ee9946c938edfa5c8f631e0834c29704933e2fce"
+    },
+    {
+      "path": "instrument-review/verify_frozen_source_only.py",
+      "bytes": 7858,
+      "sha256": "8dd770e4aabb9675a8c9573d04c9d3cf9d96ae01741c101c3bafce3102a47f88"
+    },
+    {
+      "path": "dependencies/exp_chat_recent_query_failure_2026_11_30.py",
+      "bytes": 50097,
+      "sha256": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+    }
+  ],
+  "all_source_bytes_still_match": true
+}

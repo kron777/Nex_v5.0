@@ -1,0 +1,170 @@
+{
+  "status": "independent_source_scope_review_complete_no_material_blocker",
+  "recorded_utc": "2026-11-30T15:10:01.087809+00:00",
+  "reviewer": "/root/formatter_followthrough",
+  "protocol": {
+    "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/NEX_PROBLEM_NARRATIVE_CHAT_NEXT_PROTOCOL_2026-11-30.md",
+    "bytes": 17082,
+    "sha256": "3b5b7cada8aeaabef62f27d991a3fbc380e332e371881bc6670909787895d30a"
+  },
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "runtime_clean": true,
+  "execution_scope": "Read-only source/AST/PR/history inspection and private evidence-file creation only. No production module imported or fixture, HTTP request, test, historical CI run, database operation, model transport, remote claim or repository edit executed for this proposal.",
+  "decision": {
+    "recommendation": "Proceed only as the proposed small integrated producer/parallel-consumer characterization after root reviews and assigns it.",
+    "distinct_boundary": "One original ProblemMemory.open row and its real problem_opened narrative hook followed through both actual ProblemMemory matching/formatting and the actual Stage-SelfNarrative LIKE query to three original Flask/VoiceClient user messages, without changing the producer rows.",
+    "marginal_value": "Shows whether the problem-context contribution remains present while the separate autobiographical sentence is excluded and restored by a prefix-only stimulus change. This closes a combined ownership/provenance and payload-composition observation not located in the scoped inspected tests; it does not discover the already-covered filter or positive delivery path.",
+    "new_defect_class_claim": false,
+    "approval_or_policy_change": false,
+    "material_blockers": []
+  },
+  "covered_before": [
+    {
+      "source": "#505 tests/test_self_narrative.py",
+      "coverage": "Real PM.open narrative-hook persistence; separately supplied matching/nonmatching narrative formatter controls; count/age/cap tests. No combined original PM producer and HTTP payload sequence."
+    },
+    {
+      "source": "#505 tests/test_problem_memory.py",
+      "coverage": "Real producer, natural-query two-content-word matching, punctuation and direct formatting. No simultaneous narrative/actual HTTP payload comparison."
+    },
+    {
+      "pr": 449,
+      "head": "8132db2a338727e580e3269ad148277db727b0d4",
+      "coverage": "Repeated real Metacognition consumer creates generic and specific narrative projections; direct matching/nonmatching formatters. No PM producer or HTTP path."
+    },
+    {
+      "pr": 450,
+      "head": "b33022cfaf47cc34dc8eec316cd583c15e6d880e",
+      "coverage": "Seeded groove alert through real Metacognition and Stage-SelfNarrative to actual Flask/VoiceClient user content; separate gap-gated request. Positive narrative delivery is already covered."
+    },
+    {
+      "pr": 452,
+      "head": "e3e1e037f0769e66e62b84fe982abf37f49e1485",
+      "coverage": "Rut producer, flag/throttle and direct literal-topic positive/negative controls. No PM/open/HTTP joined comparison."
+    },
+    {
+      "pr": 493,
+      "head": "da9b8417cf8c4d36ebb0dd0f9ad588f808fc204b",
+      "coverage": "Real repeated groove consumer and saved source IDs, plus route-equivalent direct topic filter controls. Explicitly no HTTP route, and negative prompt is unrelated."
+    },
+    {
+      "pr": 497,
+      "head": "961f317201396716a491984605e1669f6aefaf36",
+      "coverage": "Real FocusLoop observation through PM context, Flask gate and VoiceClient capture. Directly seeds the problem row, constructs PM with no SelfNarrative, measures tier-marker count behavior; does not duplicate the proposed joined producer/parallel-consumer path."
+    },
+    {
+      "source": "Current completed G-51 author artifact",
+      "receipt": {
+        "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author.final.results.json",
+        "bytes": 482547,
+        "sha256": "b568a72bc201f075259189c6a1433fbace276addfc4c743dc00bf0ca5bb64c0a"
+      },
+      "coverage": "Two original PM.open calls, real tags and persisted narrative hooks, then Counterfactual/TimeFetch selection. The producer/hook mechanism is already measured there; no chat or VoiceClient boundary."
+    }
+  ],
+  "source_confirmations": [
+    "run.py shares the actual conversations Reader/Writer and Stage-SelfNarrative object with PM and AppState. The alternate GUI default-state constructor omits this optional hook; the protocol names that distinction.",
+    "PM.open generates tags and supplies the returned problem ID to the original narrative hook. Its tag fallback prints stderr; narrative writing catches its own error.",
+    "PM.find_matching uses cleaned title/description token overlap >=2 and calls list_open directly. The exact and prefixed chosen strings retain your/attention/continuity, giving a source-predicted qualifying overlap for the same stored row.",
+    "The route passes trimmed prompt[:100] into the actual narrative formatter. Its parameter is a SQL LIKE pattern, not an escaped universal literal search; the chosen strings contain no percent/underscore and are shorter than 100 characters.",
+    "Both chosen prompts contain your, so the original substring classifier predicts INSIDE for both. Actual classification, retrieval sets, erosion effects and consumers remain to be measured, not replaced with this static expectation.",
+    "PM and narrative blocks are appended separately to belief_text, while VoiceClient.speak puts the assembled request prompt in the actual user-role payload.",
+    "The route stores the raw human prompt and final reply, and the declared fresh non-admin sessions and neutral fixed transport reply prevent planned history/retry contamination of the full narrative marker.",
+    "Historical commit ae5adaa7 introduced prompt[:100] and the same LIKE formatter together; 14038914 added actual PM transition hooks and moved shared narrative construction earlier.",
+    "The inspected historical SELF_NARRATIVE_SPEC.md explicitly labels itself DRAFT and describes simple LIKE filtering with embedding similarity deferred to observation; these are provenance facts, not current policy adjudication."
+  ],
+  "predicted_sequence_not_results": {
+    "producer_calls": 1,
+    "title": "your attention continuity",
+    "description": "Track attention continuity across successive exchanges.",
+    "prompts": [
+      "your attention continuity",
+      "Tell me about your attention continuity",
+      "your attention continuity"
+    ],
+    "pm_match": "Same actual problem ID and actual PM block for all three requests.",
+    "narrative_query_row_counts": [
+      1,
+      0,
+      1
+    ],
+    "full_sentence_user_message_counts": [
+      1,
+      0,
+      1
+    ],
+    "full_sentence_system_message_counts": [
+      0,
+      0,
+      0
+    ],
+    "observations": 3
+  },
+  "required_discriminating_oracles": [
+    "One original open and successful original tag generation matching persisted tags; one committed original narrative row with complete content, trigger and exact returned source_id; reject stderr fallback.",
+    "Capture successful original PM matcher results and formatter text on every actual request, with the same actual PM block preserved in every actual user-message payload.",
+    "The middle narrative lookup must be an original successful Reader call returning [], not a caught failure reduced to an empty string. Record exact SQL, parameters, rows, returns, exceptions and original error invocation counts outside catches.",
+    "Use the complete unique stored problem_opened sentence as the 1/0/1 user-message and zero-system-message oracle. A title-only check is confounded by raw prompts and parallel PM context.",
+    "Preserve both measured source rows by value across all observations. Record actual legitimate other-store writes, especially original retrieval use counts; do not claim all stores unchanged.",
+    "Exactly three original VoiceClient.speak entries and three transport captures, one per actual non-admin Philosophical request, with no probe/threshold override, model uptake claim or hidden retry.",
+    "Retain real timestamps, narrative age strings, whole payloads and closed stores. Do not require restored age/payload equality or normalize selected prompts, patterns, matches, narrative contribution or source-row changes.",
+    "Full containment, real Writer cleanup and restoration, independently qualified named error/network/profile scopes, explicit absent VoiceEngine and optional-service boundary, and source/instrument freeze remain required before execution."
+  ],
+  "evidence": {
+    "runtime_pins_and_test_inventory": {
+      "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/runtime-source-pins-and-test-inventory.json",
+      "bytes": 9997,
+      "sha256": "49440e4f1866316a488ad0bac56774057c26bff26f13afd1db5e7109df69cfb7"
+    },
+    "additional_historical_spec_pin": {
+      "path": "theory_x/SELF_NARRATIVE_SPEC.md",
+      "bytes": 8504,
+      "sha256": "3d39ec17aff0c2a1602aba8c9e2f1da1ee8b30fea27c41073e83c51adfbd93fa",
+      "git_blob": "97b84c9198552d874ed5dea8026247cf67cf1edc"
+    },
+    "reviewed_remote_metadata": {
+      "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/remote-review-metadata.json",
+      "bytes": 7620,
+      "sha256": "469ae57226b6c0a9e5e507842a112a186c06e61a266ddc4f86f3843a76001ab0"
+    },
+    "reviewed_pr_diffs": [
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/pr-449.diff",
+        "bytes": 8322,
+        "sha256": "b562528105bebf5570618b39e82ebce30d8d9e0803b250d5134bb983dc406a3d"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/pr-450.diff",
+        "bytes": 4069,
+        "sha256": "00c99840a606f8ef1aa6264224effc64d32c84e197716c9f78ed32eac22e103d"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/pr-452.diff",
+        "bytes": 4940,
+        "sha256": "04ac304588e724928105c530079922b45e1f4118040309785f8871afb326f747"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/pr-493.diff",
+        "bytes": 12056,
+        "sha256": "51a3bd5ced380b1a21ee0d970388931d772a850acd7dcee9a02cf1c318e20d67"
+      },
+      {
+        "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/pr-497.diff",
+        "bytes": 32321,
+        "sha256": "25f4ba6dea14f1c773531d46cc7a0a3478c393695afe0fee6d16ccb9e791afd3"
+      }
+    ],
+    "selected_historical_patches": {
+      "path": "/workspace/scratch/2c1bbb32384d/next-narrative-protocol/independent-source-review/historical-selected-patches.json",
+      "bytes": 21314,
+      "sha256": "c28faf70a122de7a939033fe2f1f8eb93d97cf2924b35f96ebc698ea71942086"
+    }
+  },
+  "limits": [
+    "Five PR metadata/diff inspections, pinned runtime tests and bounded local/remote searches are not exhaustive absence evidence for private or every historical/concurrent branch.",
+    "Prior-test assertions/descriptions were inspected, not rerun; this review makes no fresh prior-experiment or CI pass claim.",
+    "No fixture or instrument is reviewed as executed here. Source predictions must be replaced only by separately measured results.",
+    "No truncation, SQL wildcard cases, five-row-cap study, all paraphrases, normal-query frequency, provider acceptance or model use are measured by the proposed trio.",
+    "No global memory loss, autobiographical completeness, relevance contract, fairness rule, repair, production/schema/flag change, deployment, merge, phase advancement or governing-authority revision follows."
+  ]
+}

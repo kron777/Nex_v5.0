@@ -1,0 +1,344 @@
+{
+  "schema": "nex.phase0.independent_completed_ci.v1",
+  "verifier": "/root/failure_review",
+  "repository": "kron777/Nex_v5.0",
+  "pull_request": 506,
+  "published_head": "15e272906446cb736cbbf7277e7eca79438da200",
+  "published_tree": "76ec957df66504398ac46258a499f8f95d320901",
+  "local_checkout_head_and_tree_independently_confirmed": true,
+  "workflow_run": {
+    "id": 46423460698,
+    "name": "tests",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 3880,
+    "jobs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46423460698/jobs",
+    "logs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46423460698/logs",
+    "workflow_id": 380422033
+  },
+  "job": {
+    "id": 141864278372,
+    "name": "pytest",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46423460698,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Build disposable test image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify sandbox and run full baseline suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "workflow_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46423460698",
+  "job_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46423460698/job/141864278372",
+  "actual_tested_checkout": {
+    "merge_sha": "a3dff8fdcccc1dc0a0aa22fb094a9cb7e3dc78be",
+    "head_sha": "15e272906446cb736cbbf7277e7eca79438da200",
+    "base_sha": "a5648e35ba71a949259a50a898845f66ec834431",
+    "evidence": "Completed job checkout merge message and the following git log -1 --format=%H output."
+  },
+  "pytest": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "elapsed_seconds": 212.82,
+    "failed": 0,
+    "known_intentional_deselections": 0
+  },
+  "sandbox": {
+    "checkout_status": "",
+    "probe": "OK",
+    "observed_properties": [
+      "unprivileged",
+      "no capabilities",
+      "no credentials",
+      "read-only source",
+      "disposable data/tmpfs",
+      "no default route",
+      "no outbound network"
+    ]
+  },
+  "baseline": {
+    "result": "OK",
+    "statement": "no failures outside the known-intentional set"
+  },
+  "mind_map": {
+    "command": "python mind_map/mind_map.py --check --verify",
+    "result": "passed in the successful shell -eu job step",
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "warning_lines": [
+      "meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+      "meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+      "p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+      "p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    ],
+    "unblock_lines": [
+      "p13_finitude: 2026-11-21 (past due — see warn above)",
+      "p13_finitude: 2026-11-21 (past due — see warn above)"
+    ]
+  },
+  "ancillary_warning_summary": {
+    "pip_as_root_warning_occurrences": 3,
+    "unauthenticated_hf_hub_notice_occurrences": 1,
+    "checkout_node20_deprecation_forced_node24_warning_occurrences": 1
+  },
+  "complete_decoded_log_artifact": "job_141864278372_decoded_log.json",
+  "evidence_excerpts": {
+    "checkout": [
+      {
+        "line": 661,
+        "text": "2026-11-30T12:56:45.6584075Z HEAD is now at a3dff8fd Merge 15e272906446cb736cbbf7277e7eca79438da200 into a5648e35ba71a949259a50a898845f66ec834431"
+      },
+      {
+        "line": 662,
+        "text": "2026-11-30T12:56:45.6587668Z ##[endgroup]"
+      },
+      {
+        "line": 663,
+        "text": "2026-11-30T12:56:45.6590242Z [command]/usr/bin/git log -1 --format=%H"
+      },
+      {
+        "line": 664,
+        "text": "2026-11-30T12:56:45.6591452Z a3dff8fdcccc1dc0a0aa22fb094a9cb7e3dc78be"
+      }
+    ],
+    "verification_command": [
+      {
+        "line": 1222,
+        "text": "2026-11-30T12:58:54.7122766Z ##[group]Run docker run --rm \\"
+      },
+      {
+        "line": 1223,
+        "text": "2026-11-30T12:58:54.7123217Z \u001b[36;1mdocker run --rm \\\u001b[0m"
+      },
+      {
+        "line": 1224,
+        "text": "2026-11-30T12:58:54.7123616Z \u001b[36;1m  --network none \\\u001b[0m"
+      },
+      {
+        "line": 1225,
+        "text": "2026-11-30T12:58:54.7123962Z \u001b[36;1m  --read-only \\\u001b[0m"
+      },
+      {
+        "line": 1226,
+        "text": "2026-11-30T12:58:54.7124252Z \u001b[36;1m  --cap-drop ALL \\\u001b[0m"
+      },
+      {
+        "line": 1227,
+        "text": "2026-11-30T12:58:54.7124670Z \u001b[36;1m  --security-opt no-new-privileges \\\u001b[0m"
+      },
+      {
+        "line": 1228,
+        "text": "2026-11-30T12:58:54.7125035Z \u001b[36;1m  --pids-limit 512 \\\u001b[0m"
+      },
+      {
+        "line": 1229,
+        "text": "2026-11-30T12:58:54.7125370Z \u001b[36;1m  --memory 6g \\\u001b[0m"
+      },
+      {
+        "line": 1230,
+        "text": "2026-11-30T12:58:54.7125690Z \u001b[36;1m  --cpus 2 \\\u001b[0m"
+      },
+      {
+        "line": 1231,
+        "text": "2026-11-30T12:58:54.7126025Z \u001b[36;1m  --tmpfs /tmp:rw,nosuid,nodev,size=4g,mode=1777 \\\u001b[0m"
+      },
+      {
+        "line": 1232,
+        "text": "2026-11-30T12:58:54.7126580Z \u001b[36;1m  --env HOME=/tmp/home \\\u001b[0m"
+      },
+      {
+        "line": 1233,
+        "text": "2026-11-30T12:58:54.7126910Z \u001b[36;1m  --env TMPDIR=/tmp \\\u001b[0m"
+      },
+      {
+        "line": 1234,
+        "text": "2026-11-30T12:58:54.7127254Z \u001b[36;1m  --env XDG_CACHE_HOME=/tmp/cache \\\u001b[0m"
+      },
+      {
+        "line": 1235,
+        "text": "2026-11-30T12:58:54.7127656Z \u001b[36;1m  --env TORCH_HOME=/tmp/torch \\\u001b[0m"
+      },
+      {
+        "line": 1236,
+        "text": "2026-11-30T12:58:54.7128039Z \u001b[36;1m  --env NEX5_DATA_DIR=/tmp/nex5-data \\\u001b[0m"
+      },
+      {
+        "line": 1237,
+        "text": "2026-11-30T12:58:54.7128510Z \u001b[36;1m  --env HF_HOME=/opt/hf-cache \\\u001b[0m"
+      },
+      {
+        "line": 1238,
+        "text": "2026-11-30T12:58:54.7128868Z \u001b[36;1m  --env HF_HUB_OFFLINE=1 \\\u001b[0m"
+      },
+      {
+        "line": 1239,
+        "text": "2026-11-30T12:58:54.7129258Z \u001b[36;1m  --env TRANSFORMERS_OFFLINE=1 \\\u001b[0m"
+      },
+      {
+        "line": 1240,
+        "text": "2026-11-30T12:58:54.7129985Z \u001b[36;1m  --env PYTHONPATH=/workspace \\\u001b[0m"
+      },
+      {
+        "line": 1241,
+        "text": "2026-11-30T12:58:54.7130357Z \u001b[36;1m  --env PYTHONDONTWRITEBYTECODE=1 \\\u001b[0m"
+      },
+      {
+        "line": 1242,
+        "text": "2026-11-30T12:58:54.7130723Z \u001b[36;1m  --env GIT_CONFIG_NOSYSTEM=1 \\\u001b[0m"
+      },
+      {
+        "line": 1243,
+        "text": "2026-11-30T12:58:54.7131079Z \u001b[36;1m  --env GIT_CONFIG_GLOBAL=/dev/null \\\u001b[0m"
+      },
+      {
+        "line": 1244,
+        "text": "2026-11-30T12:58:54.7131474Z \u001b[36;1m  --env GIT_OPTIONAL_LOCKS=0 \\\u001b[0m"
+      },
+      {
+        "line": 1245,
+        "text": "2026-11-30T12:58:54.7131815Z \u001b[36;1m  --workdir /workspace \\\u001b[0m"
+      },
+      {
+        "line": 1246,
+        "text": "2026-11-30T12:58:54.7132199Z \u001b[36;1m  nex5-test-sandbox:${GITHUB_SHA} \\\u001b[0m"
+      },
+      {
+        "line": 1247,
+        "text": "2026-11-30T12:58:54.7133028Z \u001b[36;1m  /bin/sh -eu -c 'mkdir -p \"$HOME\" \"$XDG_CACHE_HOME\" \"$TORCH_HOME\" \"$NEX5_DATA_DIR\" && python ci/test-sandbox/probe.py && python scripts/check_test_baseline.py && python mind_map/mind_map.py --check --verify'\u001b[0m"
+      },
+      {
+        "line": 1248,
+        "text": "2026-11-30T12:58:54.7157005Z shell: /usr/bin/bash -e {0}"
+      },
+      {
+        "line": 1249,
+        "text": "2026-11-30T12:58:54.7157381Z ##[endgroup]"
+      },
+      {
+        "line": 1250,
+        "text": "2026-11-30T12:59:03.9146910Z Sandbox checkout status: ''"
+      },
+      {
+        "line": 1251,
+        "text": "2026-11-30T12:59:03.9227181Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network"
+      },
+      {
+        "line": 1252,
+        "text": "2026-11-30T12:59:04.0484485Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run."
+      }
+    ],
+    "suite_baseline_and_mind_map": [
+      {
+        "line": 1297,
+        "text": "2026-11-30T13:02:37.5892409Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 212.82s (0:03:32)"
+      },
+      {
+        "line": 1298,
+        "text": "2026-11-30T13:02:39.3671974Z "
+      },
+      {
+        "line": 1299,
+        "text": "2026-11-30T13:02:39.3673484Z [baseline] OK — no failures outside the known-intentional set."
+      },
+      {
+        "line": 1300,
+        "text": "2026-11-30T13:02:41.5554348Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+      },
+      {
+        "line": 1301,
+        "text": "2026-11-30T13:02:41.5555154Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md"
+      },
+      {
+        "line": 1302,
+        "text": "2026-11-30T13:02:41.5555766Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt"
+      },
+      {
+        "line": 1303,
+        "text": "2026-11-30T13:02:41.5556394Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+      },
+      {
+        "line": 1304,
+        "text": "2026-11-30T13:02:41.5556882Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+      },
+      {
+        "line": 1305,
+        "text": "2026-11-30T13:02:41.5557961Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)"
+      },
+      {
+        "line": 1306,
+        "text": "2026-11-30T13:02:41.5558667Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)"
+      }
+    ],
+    "ancillary_warnings": [
+      {
+        "line": 970,
+        "text": "2026-11-30T12:56:58.3931954Z #10 2.253 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning."
+      },
+      {
+        "line": 1010,
+        "text": "2026-11-30T12:57:19.3682449Z #10 23.23 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning."
+      },
+      {
+        "line": 1195,
+        "text": "2026-11-30T12:57:41.7423884Z #10 45.60 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning."
+      },
+      {
+        "line": 1199,
+        "text": "2026-11-30T12:57:54.6169513Z #11 5.123 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads."
+      },
+      {
+        "line": 1320,
+        "text": "2026-11-30T13:02:41.9028591Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+      }
+    ]
+  },
+  "scope": [
+    "This is an independent reading of the completed job log and completed-success connector metadata, not an inference from a check label.",
+    "The actual tested checkout is the named synthetic merge of the published head and base.",
+    "The test result does not execute or validate standalone research display fixtures merely because their files are present.",
+    "This receipt makes no claim about later heads, production/native-browser behavior, merge readiness or completion of Gate 0.",
+    "No documentation, production code, PR metadata or remote state was changed for this verification."
+  ],
+  "complete_decoded_log_sha256": "a6bc2a84ceeb069ec2e12aa8b52b8212331e7ea52ca08e51694574f500583634",
+  "complete_decoded_log_bytes": 165380,
+  "complete_decoded_log_lines": 1320,
+  "complete_decoded_log_artifact_sha256": "e6375ebcf54054734843d43ca70b7dc53cebb88a0d1d0dd403c5adf28e9de60b"
+}

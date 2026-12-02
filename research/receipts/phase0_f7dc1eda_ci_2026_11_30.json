@@ -1,0 +1,94 @@
+{
+  "retrieved_via": "Authenticated GitHub connector: fetch_commit_workflow_runs, fetch_workflow_run_jobs, fetch_workflow_job_logs, fetch_commit",
+  "repository": "kron777/Nex_v5.0",
+  "queried_head": "f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f",
+  "run_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46414282360",
+  "job_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46414282360/job/141832897534",
+  "run": {
+    "id": 46414282360,
+    "name": "tests",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 3879,
+    "jobs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46414282360/jobs",
+    "logs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46414282360/logs",
+    "workflow_id": 380422033
+  },
+  "job": {
+    "id": 141832897534,
+    "name": "pytest",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46414282360,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Build disposable test image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify sandbox and run full baseline suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "actual_checkout": {
+    "sha": "de91431f7fed1b272e6589ba9425264b22fa93de",
+    "commit_message": "Merge f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f into a5648e35ba71a949259a50a898845f66ec834431",
+    "commit_url": "https://github.com/kron777/Nex_v5.0/commit/de91431f7fed1b272e6589ba9425264b22fa93de",
+    "head_from_log": "f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f",
+    "base_from_log": "a5648e35ba71a949259a50a898845f66ec834431"
+  },
+  "test_counts": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 169.71
+  },
+  "known_intentional_deselections": 0,
+  "log_excerpts": [
+    "2026-11-30T11:59:23.1316613Z HEAD is now at de91431f Merge f7dc1eda565968c8be0dc7f7b60c7e80170ffd3f into a5648e35ba71a949259a50a898845f66ec834431",
+    "2026-11-30T11:59:23.1328027Z de91431f7fed1b272e6589ba9425264b22fa93de",
+    "2026-11-30T12:00:56.4484948Z #14 unpacking to docker.io/library/nex5-test-sandbox:de91431f7fed1b272e6589ba9425264b22fa93de",
+    "2026-11-30T12:01:13.1877767Z Sandbox checkout status: ''",
+    "2026-11-30T12:01:13.1936569Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network",
+    "2026-11-30T12:01:13.2873355Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run.",
+    "2026-11-30T12:04:03.5697454Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 169.71s (0:02:49)",
+    "2026-11-30T12:04:05.9851241Z [baseline] OK — no failures outside the known-intentional set.",
+    "2026-11-30T12:04:07.6973011Z 30 nodes | 0 unverified | 12 dark | 2 blocked",
+    "2026-11-30T12:04:07.6973295Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+    "2026-11-30T12:04:07.6973576Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+    "2026-11-30T12:04:07.6973863Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+    "2026-11-30T12:04:07.6974063Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+  ],
+  "scope": "Run metadata and job log independently read. Counts are for this run's synthetic merge checkout. This CI receipt does not establish execution of the standalone replay wrapper; its separate local receipt does."
+}

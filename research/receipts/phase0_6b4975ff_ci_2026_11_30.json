@@ -1,0 +1,202 @@
+{
+  "status": "completed_success_independently_verified",
+  "checked_utc": "2026-11-30T15:26:34.846461+00:00",
+  "reviewer": "/root/two_status_fixture",
+  "repository": "kron777/Nex_v5.0",
+  "publication_head": "6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53",
+  "publication_parent": "f1352fafa2e020774cf1cf8943d7c71b7afd46ea",
+  "publication_tree": "3220695c90b20f843939073cd70f3f088d72b6e1",
+  "workflow_run": 46447530182,
+  "job": 141948836544,
+  "workflow_url": "https://github.com/kron777/Nex_v5.0/actions/runs/46447530182",
+  "actual_tested_merge": "ad9829c690427c030855247b8bd4ac0bd82c24a1",
+  "tested_base": "a5648e35ba71a949259a50a898845f66ec834431",
+  "pytest": {
+    "passed": 3079,
+    "skipped": 7,
+    "xfailed": 5,
+    "subtests_passed": 86,
+    "seconds": 256.56,
+    "intentional_deselections": 0
+  },
+  "sandbox": "OK",
+  "sandbox_checkout_status": "",
+  "baseline": "OK",
+  "mind_map": {
+    "nodes": 30,
+    "unverified": 0,
+    "dark": 12,
+    "blocked": 2,
+    "warning_lines": [
+      "2026-11-30T15:18:46.9242768Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md",
+      "2026-11-30T15:18:46.9243606Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt",
+      "2026-11-30T15:18:46.9244320Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+      "2026-11-30T15:18:46.9244825Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE",
+      "2026-11-30T15:18:46.9245659Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)",
+      "2026-11-30T15:18:46.9246354Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)"
+    ]
+  },
+  "runner_warnings": [
+    "2026-11-30T15:18:47.3290076Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ],
+  "log": {
+    "path": "/workspace/scratch/2c1bbb32384d/counterfactual-selection-publication-ci/job_141948836544.log",
+    "bytes": 165794,
+    "lines": 1325,
+    "sha256": "562ad28e18f4557a3443e3a2912ec3d3afe176e013da7a4bcf97988670d56ec5",
+    "encoding": "UTF-8, retaining initial BOM and complete decoded content"
+  },
+  "source_lines": [
+    {
+      "line": 91,
+      "text": "2026-11-30T15:12:08.7121280Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +ad9829c690427c030855247b8bd4ac0bd82c24a1:refs/remotes/pull/506/merge"
+    },
+    {
+      "line": 636,
+      "text": "2026-11-30T15:12:12.2157373Z  * [new ref]           ad9829c690427c030855247b8bd4ac0bd82c24a1 -> pull/506/merge"
+    },
+    {
+      "line": 661,
+      "text": "2026-11-30T15:12:12.2191790Z HEAD is now at ad9829c6 Merge 6b4975ffb19f26dfcd62d0a885c7b9f9ee399a53 into a5648e35ba71a949259a50a898845f66ec834431"
+    },
+    {
+      "line": 663,
+      "text": "2026-11-30T15:12:12.2197515Z [command]/usr/bin/git log -1 --format=%H"
+    },
+    {
+      "line": 664,
+      "text": "2026-11-30T15:12:12.2198659Z ad9829c690427c030855247b8bd4ac0bd82c24a1"
+    },
+    {
+      "line": 1223,
+      "text": "2026-11-30T15:14:09.2286450Z #14 naming to docker.io/library/nex5-test-sandbox:ad9829c690427c030855247b8bd4ac0bd82c24a1 done"
+    },
+    {
+      "line": 1224,
+      "text": "2026-11-30T15:14:09.2287138Z #14 unpacking to docker.io/library/nex5-test-sandbox:ad9829c690427c030855247b8bd4ac0bd82c24a1"
+    },
+    {
+      "line": 1225,
+      "text": "2026-11-30T15:14:21.0234552Z #14 unpacking to docker.io/library/nex5-test-sandbox:ad9829c690427c030855247b8bd4ac0bd82c24a1 11.9s done"
+    },
+    {
+      "line": 1255,
+      "text": "2026-11-30T15:14:24.9254529Z Sandbox checkout status: ''"
+    },
+    {
+      "line": 1256,
+      "text": "2026-11-30T15:14:24.9334352Z TEST SANDBOX PROBE OK: unprivileged, no capabilities, no credentials, read-only source, disposable data/tmpfs, no default route, no outbound network"
+    },
+    {
+      "line": 1257,
+      "text": "2026-11-30T15:14:25.0628773Z [baseline] deselecting 0 known-intentional test(s); any other failure fails the run."
+    },
+    {
+      "line": 1302,
+      "text": "2026-11-30T15:18:42.3813306Z 3079 passed, 7 skipped, 5 xfailed, 86 subtests passed in 256.56s (0:04:16)"
+    },
+    {
+      "line": 1304,
+      "text": "2026-11-30T15:18:44.3929254Z [baseline] OK — no failures outside the known-intentional set."
+    },
+    {
+      "line": 1305,
+      "text": "2026-11-30T15:18:46.9241945Z 30 nodes | 0 unverified | 12 dark | 2 blocked"
+    },
+    {
+      "line": 1306,
+      "text": "2026-11-30T15:18:46.9242768Z   warn  meta.doctrine: cited file missing: VIRTUE_SLATE.md"
+    },
+    {
+      "line": 1307,
+      "text": "2026-11-30T15:18:46.9243606Z   warn  meta.doctrine: cited file missing: mental_factors_inventory_alobha_spec.txt"
+    },
+    {
+      "line": 1308,
+      "text": "2026-11-30T15:18:46.9244320Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    },
+    {
+      "line": 1309,
+      "text": "2026-11-30T15:18:46.9244825Z   warn  p13_finitude: UNBLOCK 2026-11-21 PAST DUE"
+    },
+    {
+      "line": 1310,
+      "text": "2026-11-30T15:18:46.9245659Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)"
+    },
+    {
+      "line": 1311,
+      "text": "2026-11-30T15:18:46.9246354Z   unblock  p13_finitude: 2026-11-21 (past due — see warn above)"
+    },
+    {
+      "line": 1325,
+      "text": "2026-11-30T15:18:47.3290076Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+    }
+  ],
+  "workflow_metadata": {
+    "id": 46447530182,
+    "name": "tests",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 3885,
+    "jobs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46447530182/jobs",
+    "logs_url": "https://api.github.com/repos/kron777/Nex_v5.0/actions/runs/46447530182/logs",
+    "workflow_id": 380422033
+  },
+  "job_metadata": {
+    "id": 141948836544,
+    "name": "pytest",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 46447530182,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Build disposable test image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Verify sandbox and run full baseline suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "workflow_and_launcher_source_pins": {
+    ".github/workflows/tests.yml": {
+      "sha256": "865ed7f3c4605413b93f7f535d16bf620f3ae17e643e85bcf0826dbe19f638b4",
+      "git_blob": "779210ce60397f83f92a16054db27411a9c86cd4"
+    },
+    "scripts/check_test_baseline.py": {
+      "sha256": "0bd894f2be3ab27ed841be86a041905d7612a6c462a7ad73a51901aafb9850fd",
+      "git_blob": "748d80d0c1f09826af993429e843eeed09696639"
+    }
+  },
+  "scope": "Completed repository CI for the named synthetic merge. Original workflow and baseline launcher independently read. Standalone G-51 and extracted G-59 CLI modes are separate experiments, not invoked by this workflow. No later-head success, extra runtime execution, repository edit or remote mutation is claimed."
+}

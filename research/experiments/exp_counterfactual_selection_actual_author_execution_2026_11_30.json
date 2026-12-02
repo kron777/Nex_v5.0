@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/exp_counterfactual_selection_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-counterfactual-selection505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author-run-final",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author.final.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "started_utc": "2026-11-30T14:50:00.961182+00:00",
+  "finished_utc": "2026-11-30T14:50:02.147965+00:00",
+  "returncode": 0,
+  "stdout": "{\"cases\": 3, \"open_calls\": 2, \"output\": \"/workspace/scratch/2c1bbb32384d/counterfactual-selection-evidence/author.final.results.json\", \"selected_problem_ids\": [1, 1, 2], \"semantic_sha256\": \"875f431bc0ce7c63e25c0e404850a5e61999a14adbe2a3a1d1e5b150826578e7\", \"tick_calls\": 3, \"touch_calls\": 1}\n",
+  "stderr": "",
+  "script_sha256": "eb31455e5a0f2af3a6807e521f1792f55fe930310a2a2371ece28a80e5cf3946",
+  "script_unchanged": true
+}

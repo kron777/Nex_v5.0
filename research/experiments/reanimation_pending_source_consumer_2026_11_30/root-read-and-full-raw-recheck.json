@@ -1,0 +1,19 @@
+{
+  "status": "PASS_root_read_and_full_raw_recheck_no_extra_replay",
+  "source_and_five_case_driver_read": true,
+  "manifest_files_verified": 5,
+  "source_revisions_verified": 2,
+  "source_files_verified": 5,
+  "raw_difference_count": 1,
+  "raw_differences": [
+    {
+      "path": "$[\"sqlite_version\"]",
+      "left": "3.46.1",
+      "right": "3.53.1"
+    }
+  ],
+  "five_complete_case_records_equal": true,
+  "naming_correction": "DormancyScanner.pick_dormant; reported top_dormant is not the source method name. The method is not executed by this model.",
+  "original_report_archive_preserved": true,
+  "scope": "Independent unchanged model replay only; no canonical runtime, full Fountain, scheduler or host result."
+}

@@ -1,0 +1,36 @@
+# G-59 — ProblemMemory/Fountain state and cooldown boundary (extracted source model)
+
+30 November 2026. Phase 0/Gate 0 pending. This distinct task does not duplicate G-51's live CounterfactualNode study or alter its reserved section. Prior evidence G-59 and §118 already locate the open-only readers and any-state Fountain selection; G-63 records the duplicate-observation rationale. The new question is whether a selected non-open row is described as open at the next consumer, and whether cross-source duplicate text changes the per-problem cooldown as well as the global attempt floor.
+
+## Source pins and actual observations
+
+Pinned source read from PR #506 head f1352fafa2e020774cf1cf8943d7c71b7afd46ea. No current host inspection. Blob identities and line ranges:
+- theory_x/stage7_sustained/problem_memory.py 720ff939062ffbe52ff36da926f7aff71eb701ec: observe 138–174, resume/list_open/format 233–283, find_matching 285–302, selection/constants 306–372.
+- theory_x/stage6_fountain/generator.py 26061914b1dd80858c3568217cd1ef0c49ce2c51: global constant 1013 (2400 seconds); initialization 1092–1104; writeback 2638–2654; reset 3943–3947; WorldBridge branch and selection 4712–4759.
+- theory_x/sustained/focus_loop.py 7096072a3d347cef5844ee4d7934b62ac86fbe85: surface_to_chat 199–225, suppressed-ping stuck transition 295–304.
+- theory_x/stage_counterfactual/counterfactual_node.py f833fcd9ecd914478bb7d0c156493ac238082aba: 131–155 open-only query. No ticks executed.
+- theory_x/stage7_sustained/problem_classify.py 0f0bd6c331539ce331d4404c4606ca53c5fa799c: real classifier requires non-template and anchor; anchor delegates to crystallizer (c0a5cf1388825e7fc9438cf1188aedd8e2ed8959, 197–202). Classifier not executed here.
+- gui/server.py ecaa6982544e883a50dbf85c5de1e10f74180c67: 1742–1747 open matching; 4290–4300 resume via GET; 4302–4330 observe/plan endpoints. Resume reads without transitioning state; observe and plan update do not set state. Direct formatter emits Open problem irrespective of supplied state, but normal chat selects an open match first. No HTTP executed.
+
+Fountain selector explicitly allows any state; its projected winner contains only id/title/description. The prompt branch renders “A question you posed yourself is still open” without state. It is under the empty WorldBridge branch, not unconditional. The global floor is 2400 s and per-problem cooldown 8 hours based solely on the newest tagged observation, not touch time. observe compares stripped last text before assigning source; a duplicate from a different source can return False without tagging or touching. The generator explicitly advances its own global timestamp even if observe did not append (provided no exception and non-fallback emission), and clears pending selection. Thus the two cooldowns represent different things. No intended lifecycle/wording contract or selected remedy follows.
+
+## Executed narrower fixture
+
+The source archive contains four exact connector-extracted blocks, FNV-1a over code points matched remotely and locally (OBS ea354d64; SELECT d164cd95; WRITE f7892adb; CHOOSE 6e064135). This is an excerpt identity check, not cryptographic authentication of the complete files; Git blob identities above locate the full source. Python executes the extracted class methods and dedented generator selection/writeback blocks in a synthetic adapter. A fixed virtual clock, explicitly eligible classifier stub, synthetic in-memory row projection/Writer, non-stopping and non-emitted fixture branches, and explicit pending reset substitute for actual runtime. SQL strings are asserted but not executed; no real schema, canonical DB, tag generation, generator instance, WorldBridge, model, Flask, GUI or host is invoked. Error sink raises if called; no error escaped. Four eligible rows are seeded, distinct injection times avoid tie ambiguity; candidate 1 has prior focus_loop text and never an injection tag. Candidate 1 state is varied open/stuck/closed; three remaining rows have older injection tags. In each state the first selected id=1 and exact prompt text is identical. The two writeback conditions use whitespace-padded identical text versus new text.
+
+| Condition (each state) | First selected | Synthetic writes | Global timestamp | T+2399 selection | T+2400 selection |
+|---|---:|---:|---|---|---:|
+| Duplicate stripped text from other source | 1 | 0 | T | None | 1 |
+| New text | 1 | 1 | T | None | 2 |
+
+Candidate 1's state is unchanged in all six cases. In the duplicate case all synthetic rows remain unchanged; in the new case a tagged observation and touch are modeled. First prompt strings are identical across states. The three other eligible rows keep the surviving pool at least three after candidate 1 is excluded. No policy or repeated host frequency claim. The duplicate case is not an eight-hour cooldown bypass in a deployed runtime; it demonstrates the narrow projected result under the explicitly controlled input-gap conditions.
+
+Two same-environment Python executions, six cases each, both exit 0 and produce byte-identical complete receipts (34,321 bytes each; SHA-256 db9c6a4933bb9a604fad642c8343ad98b238e3a68ed1567f93b712dbbaeb96a8). No independent reviewer or real timing is claimed. The virtual clock is synthetic from the beginning, not normalization of real telemetry. No source or runtime path was written. The portable probe prints stdout and does not accept an output path. Extract the archive into a new temporary directory and run python probe.py, compare stdout with first.json/second.json. Archive SHA-256 a4c9ed629f0a92286a49ad28cea586efe9a2c940b207ae9ca8bf3d4d832c886d; Git blob 2ff95ebbb8714a80d869608622fc3905405d5c15. Probe SHA-256 48bda9d7bbdea2d01b06e50e96f47cdb8c9da5617d72dd7b2981106bec3e51d5; source_slices.json SHA-256 923a93e02b49f14facbd03fce3df471dcb9b90ca4568c22a462b2b4781f139f1. Both complete raw receipts are retained in the archive. Local paths were newly created.
+
+## Next actual fixture and limits
+
+The three known workspace/runtime locators were absent, /workspace itself absent; Flask import failed; git ls-remote failed DNS. The GitHub connector remained available. A real isolated fixture remains open: use canonical temporary Readers/Writers, real classifier with proven positive anchors, actual open/stuck/closed rows and source-preserving generator observation controls; capture the actual prompt and writeback, prove each persisted observation's source and timestamp and verify the before/at-floor boundary without changing runtime policy. First ensure a clean isolated runtime and unclaimed ownership; no global clock patch or actual background fire required. No production, activation, schema, prompt, authority, host, model uptake, or Gate change. G-59 and E-04 remain open; G-63 is not reopened.
+
+## Separate completed CI verification
+
+For f1352fafa2e020774cf1cf8943d7c71b7afd46ea, completed run 46442776471 / job 141931985116, actual merge ea1d7cc4f7c506ab1fda6866aee1b662b98f125a into a5648e35ba71a949259a50a898845f66ec834431: 3079 passed, 7 skipped, 5 xfailed, 86 subtests, 257.52s, zero intentional deselections; sandbox/baseline/map 30/0/12/2 passed with two missing doctrine files and past-due P13 warnings. This is parent evidence, not collection of the standalone extracted model nor validation of the new publication.

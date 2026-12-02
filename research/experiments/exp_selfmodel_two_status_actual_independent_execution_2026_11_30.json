@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+    "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-evidence/exp_selfmodel_two_status_actual_2026_11_30.py",
+    "--code",
+    "/workspace/scratch/2c1bbb32384d/nex-selfmodel-two-status-review505",
+    "--workdir",
+    "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/run",
+    "--output",
+    "/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/independent.results.json",
+    "--containment-helper",
+    "/workspace/scratch/2c1bbb32384d/nex-limit50-docs/research/experiments/exp_chat_recent_query_failure_2026_11_30.py"
+  ],
+  "returncode": 0,
+  "wall_start": 1796049035.4311955,
+  "wall_end": 1796049036.1665075,
+  "elapsed": 0.7353119850158691,
+  "stdout": "{\"attend_calls\": 1, \"cases\": 3, \"counts\": [[0, 0], [0, 1], [1, 1]], \"output\": \"/workspace/scratch/2c1bbb32384d/selfmodel-two-status-independent/independent.results.json\", \"semantic_sha256\": \"8355a4aab7313c5e251007c022a531342a7904d6aa5c412bfc3d0f277b99ed57\", \"status_calls\": 6}\n",
+  "stderr": "",
+  "script_sha256": "9f3619fe2d8817b54d1339ba539ef649fde12e7723d9924b4449c21aadc64fdb"
+}

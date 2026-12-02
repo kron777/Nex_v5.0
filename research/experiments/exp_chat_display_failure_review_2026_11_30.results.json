@@ -1,0 +1,253 @@
+{
+  "artifact": "Independent review of actual recent GETs with first-insertion modeled display faults",
+  "verdict": "PASS within the disclosed canonical-storage/Flask/extracted-source model scope",
+  "runtime_head": "997d8dac1a2272ba2a8219f2a966a1bda84abba8",
+  "independently_executed": true,
+  "execution": {
+    "command": [
+      "/workspace/scratch/1b942bb52323/nex-test-venv/bin/python",
+      "-B",
+      "/workspace/scratch/2c1bbb32384d/display-failure-evidence/exp_chat_display_failure_2026_11_30.py",
+      "--code",
+      "/workspace/scratch/2c1bbb32384d/nex-display-failure-review505",
+      "--workdir",
+      "/workspace/scratch/2c1bbb32384d/display-failure-independent/run-final",
+      "--output",
+      "/workspace/scratch/2c1bbb32384d/display-failure-independent/independent-results-final.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"actual_source_GET_calls\": 6, \"cases_passed\": 3, \"final_allocation_labels\": [[1, 2, 3], [2], [1, 2]], \"final_fixture_associations\": [[2, 1, 3], [3], [2, 3]], \"output\": \"/workspace/scratch/2c1bbb32384d/display-failure-independent/independent-results-final.json\", \"semantic_sha256\": \"6935c0b14004c2f918309a5eb2e28986bccd925d2b4931522984ed6107a32d75\", \"statuses\": [[200, 200], [200, 200], [200, 200]]}\n",
+    "stderr": "",
+    "instrument_sha256_before": {
+      "exp_chat_display_failure_2026_11_30.py": "133007d03d755ae5d26434ca46ef5f3ce6562a90d4f5ce373d67973ce71381e5",
+      "exp_chat_display_failure_source_2026_11_30.cjs": "5e459c8028dc62da0bdf8f697898c0f3edff253b56186c93dccd2216f33ea47f",
+      "exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+    }
+  },
+  "complete_receipts_compared": 3,
+  "files_sha256": {
+    "/workspace/scratch/2c1bbb32384d/display-failure-evidence/exp_chat_display_failure_final_2026_11_30.results.json": "cb05d97924e6129292da3b7855f6ed64c669b574d2b9cbb97b41e03de8ca7799",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/independent-results-final.json": "77e561e20a817026ba494003dc598c84a725db066bdb06266b97058567a9c33e",
+    "/workspace/scratch/2c1bbb32384d/display-failure-root.results.json": "c7aa9b28cb83087b097b3922bf10bb21ccba84f1a4f4679160d2ef605d709619",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/raw-comparison-final.json": "3d5f6e8faa0accbc2dde074c81816e4eef8dfd2d445ba5e83ebbc46d7d1bfbda",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/root-raw-comparison-final.json": "47c9734bc4c2ed3359b548531e53987bfe7d6bb2796c4b7695c58b360bb21648",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/output-refusals-final.json": "c9f3008e4b416b8e58061f9fd6161d8332731caf6b2b1e37257064b6f6109342",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/execution-final.json": "74534bcc81661a7bf483779401c0e34f7b1629a73e7e6960affe1a6a7e93e579",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/runtime-before.json": "f4f97ffd76e850df001e9a6190b26676a8ec77022affc8a064eaa02b42ce7209",
+    "/workspace/scratch/2c1bbb32384d/display-failure-independent/review_expectations.json": "6629eff2ee6623425311e37c8633154b4de415953e769209b26369aa33201e86",
+    "/workspace/scratch/2c1bbb32384d/display-failure-evidence/exp_chat_display_failure_2026_11_30.py": "133007d03d755ae5d26434ca46ef5f3ce6562a90d4f5ce373d67973ce71381e5",
+    "/workspace/scratch/2c1bbb32384d/display-failure-evidence/exp_chat_display_failure_source_2026_11_30.cjs": "5e459c8028dc62da0bdf8f697898c0f3edff253b56186c93dccd2216f33ea47f",
+    "/workspace/scratch/2c1bbb32384d/display-failure-evidence/exp_chat_recent_query_failure_2026_11_30.py": "1716370ab08fb91e899c34b5ae10dbe9875a7f6fd436017be92a56603954e1b7"
+  },
+  "case_results": [
+    {
+      "case": "normal",
+      "statuses": [
+        200,
+        200
+      ],
+      "source_request_cursors": [
+        1700000000,
+        1700000002
+      ],
+      "response_ids": [
+        [
+          2,
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "response_sha256": [
+        "dc61324b8c20db9b39886e6e280fc9463344a00861f9d632247449dc4fcf5a98",
+        "07d70c041f7e1aa7b910056777cd5dfd4c066714b3e33cb7d23e8ac9ba296242"
+      ],
+      "source_JSON_calls": [
+        1,
+        1
+      ],
+      "new_appends": [
+        2,
+        1
+      ],
+      "cumulative_appends": [
+        2,
+        3
+      ],
+      "final_fixture_row_associations": [
+        2,
+        1,
+        3
+      ],
+      "final_allocation_labels": [
+        1,
+        2,
+        3
+      ],
+      "planned_fault_count": 0,
+      "final_stored_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case": "throw_before_first_insertion",
+      "statuses": [
+        200,
+        200
+      ],
+      "source_request_cursors": [
+        1700000000,
+        1700000002
+      ],
+      "response_ids": [
+        [
+          2,
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "response_sha256": [
+        "dc61324b8c20db9b39886e6e280fc9463344a00861f9d632247449dc4fcf5a98",
+        "07d70c041f7e1aa7b910056777cd5dfd4c066714b3e33cb7d23e8ac9ba296242"
+      ],
+      "source_JSON_calls": [
+        1,
+        1
+      ],
+      "new_appends": [
+        0,
+        1
+      ],
+      "cumulative_appends": [
+        0,
+        1
+      ],
+      "final_fixture_row_associations": [
+        3
+      ],
+      "final_allocation_labels": [
+        2
+      ],
+      "planned_fault_count": 1,
+      "final_stored_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "case": "throw_after_first_insertion",
+      "statuses": [
+        200,
+        200
+      ],
+      "source_request_cursors": [
+        1700000000,
+        1700000002
+      ],
+      "response_ids": [
+        [
+          2,
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "response_sha256": [
+        "dc61324b8c20db9b39886e6e280fc9463344a00861f9d632247449dc4fcf5a98",
+        "07d70c041f7e1aa7b910056777cd5dfd4c066714b3e33cb7d23e8ac9ba296242"
+      ],
+      "source_JSON_calls": [
+        1,
+        1
+      ],
+      "new_appends": [
+        1,
+        1
+      ],
+      "cumulative_appends": [
+        1,
+        2
+      ],
+      "final_fixture_row_associations": [
+        2,
+        3
+      ],
+      "final_allocation_labels": [
+        1,
+        2
+      ],
+      "planned_fault_count": 1,
+      "final_stored_ids": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "actual_source_GETs_per_complete_run": 6,
+  "actual_diagnostic_GETs_per_complete_run": 0,
+  "all_statuses_200_and_all_six_source_JSON_calls_consumed": true,
+  "raw_byte_identity_claimed": false,
+  "raw_difference_count_per_comparison": 12,
+  "raw_difference_allowlist": [
+    "/cases/0/cleanup/state_close_report/deadline_monotonic",
+    "/cases/0/cleanup/state_close_report/elapsed_s",
+    "/cases/0/cleanup/state_close_report/remaining_s",
+    "/cases/0/cleanup/state_close_report/started_monotonic",
+    "/cases/1/cleanup/state_close_report/deadline_monotonic",
+    "/cases/1/cleanup/state_close_report/elapsed_s",
+    "/cases/1/cleanup/state_close_report/remaining_s",
+    "/cases/1/cleanup/state_close_report/started_monotonic",
+    "/cases/2/cleanup/state_close_report/deadline_monotonic",
+    "/cases/2/cleanup/state_close_report/elapsed_s",
+    "/cases/2/cleanup/state_close_report/remaining_s",
+    "/cases/2/cleanup/state_close_report/started_monotonic"
+  ],
+  "independently_recomputed_full_projection_sha256": "6935c0b14004c2f918309a5eb2e28986bccd925d2b4931522984ed6107a32d75",
+  "all_non_timing_fields_exactly_equal": true,
+  "cleanup_timing_validation": "Every raw value is finite and nonnegative; default deadline-start is 12s, elapsed+remaining matches that budget, success is true, deadline_exceeded is false, all error/alive lists are empty.",
+  "runtime_integrity": {
+    "entries_checked_including_ignored": 1101,
+    "regular_files_checked": 1010,
+    "all_entries_unchanged_from_independent_initial_snapshot": true,
+    "runtime_log_directory_absent_before_and_after": true,
+    "checkout_clean": true
+  },
+  "output_refusals": {
+    "cases": [
+      "runtime-contained new output",
+      "existing output",
+      "dangling output symlink"
+    ],
+    "exit_codes": [
+      3,
+      3,
+      3
+    ],
+    "refused_before_workdir_creation": true,
+    "targets_all_three_instruments_and_runtime_preserved": true
+  },
+  "schema_adaptation": "Original synthetic assistant role is invalid under pinned canonical schema; actual rows use nex. All other specified row values/sequence are retained. Same non-user rendering branch is source-established, not a literal identical corpus.",
+  "identity_and_fault_scope": [
+    "Source function excerpts remain verbatim; rebound apiFetch tap returns the original promise unchanged.",
+    "Fault snapshots show cursor T+2 and one consumed response before one planned host Error; the before-insertion fault has zero appends, the after-insertion scroll setter fault has one.",
+    "Fault identity in the source catch is not directly inspected; exact planned sites, operation arrays and model violations are checked outside the catch.",
+    "Instrument allocation IDs and unique rendered row-N associations remain distinct; appendChat receives no production message trace ID.",
+    "All actual database rows remain queried before/after callbacks and after AppState.close; the finite second callback excludes the old rows using its advanced cursor.",
+    "Empty error-ring and absent-log observations are not invocation counts or a global visibility claim."
+  ],
+  "scope_limits": [
+    "Three final controls only; rejected assistant-role development setup is not a passed fourth control.",
+    "No native browser/DOM fault, native timing, live outage or actual external network transport.",
+    "No permanent omission, automatic replay, complete delivery, recovery policy or selected repair claim.",
+    "Prior §189 and separate second-insertion source-model artifacts are not modified or conflated.",
+    "No production, document, PR or remote mutation by this reviewer."
+  ]
+}

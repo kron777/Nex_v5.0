@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-11-30T15:25:20.900039+00:00",
+  "reviewer": "/root/two_status_review",
+  "status": "failed_attempt_trace_oracle_error_independently_confirmed",
+  "failed_source_sha256": "a3e05c1a7ed11fdcd357138c2a5cefc086af80267b3cfcb7c99b0521cdca97e0",
+  "failed_source_capture": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt1.source.json",
+    "sha256": "6a42bc92dd527aaaae5f0b60e79e18c349e43415d3b6abd1a6b0e5c611f7cd67"
+  },
+  "failed_execution_receipt": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author.attempt1.execution.json",
+    "sha256": "a753f643c600878afe8254d4e5764c7ab2ebeebcaa9ae590e2ebb230fc75de37"
+  },
+  "trace": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/exact_title/trace.jsonl",
+    "sha256": "a3313454d48a68eb9d2c6c606398719bd33708bc7a1570a54bda5f6056c1ed39"
+  },
+  "source_written_prompt_log": {
+    "path": "/workspace/scratch/2c1bbb32384d/problem-narrative-evidence/author-run/nex5_last_chat_prompt.log",
+    "sha256": "ff4ac386aa40b3b0062f7aa67a6763662bb9ca5d6d68721ca9ead1af44d3b609"
+  },
+  "actual_trace_prompt_metadata": {
+    "sha256": "sha256:fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+    "length": 861,
+    "value_type": "str"
+  },
+  "independently_computed_from_source_written_log": {
+    "sha256": "sha256:fc4904d7f26c7fbe8b2db1ab67e6ee7068c27c8f3bb98dda4a7396a35d568620",
+    "length": 861,
+    "value_type": "str"
+  },
+  "actual_diagnostic_prompt_sentence_count": 1,
+  "finding": "Pinned influence_trace._safe_metadata intentionally stores text-bearing metadata as digest/UTF-8 byte length/type. Comparing its prompt metadata object to raw text is an instrument assertion error. The independent pre-run source review also missed that assertion mismatch.",
+  "limits": "This forensic check reads the retained first-request trace and source-written prompt diagnostic only. No new application execution, no completed trio claim and no model-use claim. Original failed source/run are preserved; author is correcting only the auxiliary trace oracle."
+}

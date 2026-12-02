@@ -1,0 +1,1299 @@
+{
+  "archive": "independent-evidence.tar.xz",
+  "archive_bytes": 503356,
+  "archive_sha256": "b74d4e2b1122ad49f466f535007663169f61e7716cd2123e71a033651c647194",
+  "member_count": 117,
+  "original_bytes": 54112829,
+  "members": [
+    {
+      "archive_path": "independent/INDEPENDENT_REVIEW_MANIFEST.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/INDEPENDENT_REVIEW_MANIFEST.json",
+      "bytes": 34477,
+      "sha256": "2feebe97e7b9dfb0c04f24979410e504a8616a20ded95d0c550ce7bf6ea22b95"
+    },
+    {
+      "archive_path": "independent/WARRANT_CANONICAL_INDEPENDENT_REVIEW_2026-11-30.md",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/WARRANT_CANONICAL_INDEPENDENT_REVIEW_2026-11-30.md",
+      "bytes": 12019,
+      "sha256": "1e3291e55ad363e8a5d8d2f865be5586284457c7adbe8182d8e91b0f2576f015"
+    },
+    {
+      "archive_path": "independent/audit_canonical_store_copies_once.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/audit_canonical_store_copies_once.py",
+      "bytes": 5257,
+      "sha256": "60d38e612ed651b573f941452313be1675eb0952a819f34595ad76e4eb57409d"
+    },
+    {
+      "archive_path": "independent/audit_canonical_store_copies_v2.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/audit_canonical_store_copies_v2.py",
+      "bytes": 5301,
+      "sha256": "19b6f1c0e5c784b1f1d584fcf4d8c0a9e7195c18e7f4310923d6ce1779cdc970"
+    },
+    {
+      "archive_path": "independent/author.canonical-copy-readback.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author.canonical-copy-readback.json",
+      "bytes": 242177,
+      "sha256": "2ff06839c009abb3b9e948bccd8a42dce79d6edd3b7a4125a2c9cbd961be9101"
+    },
+    {
+      "archive_path": "independent/author.full-source-validation.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author.full-source-validation.json",
+      "bytes": 1464860,
+      "sha256": "16c1552f1d7c8675eaa3e1da8744526b5c9d7697d6e0ddc1a38c94032737d3a3"
+    },
+    {
+      "archive_path": "independent/author.full-source-validation.v3.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author.full-source-validation.v3.json",
+      "bytes": 1464860,
+      "sha256": "16c1552f1d7c8675eaa3e1da8744526b5c9d7697d6e0ddc1a38c94032737d3a3"
+    },
+    {
+      "archive_path": "independent/author.full-source-validation.v4.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author.full-source-validation.v4.json",
+      "bytes": 1466960,
+      "sha256": "f1e1ce69618030ee922e3411cbc9cdec6403954a681b1b435df206677b693932"
+    },
+    {
+      "archive_path": "independent/author_independent.complete-classified-comparison.v4.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author_independent.complete-classified-comparison.v4.json",
+      "bytes": 2703246,
+      "sha256": "70e15ffa2e4331050a0052736e05d0ae198f9c8b6e58884a42fc8c0e920b1058"
+    },
+    {
+      "archive_path": "independent/author_independent.complete_raw_differences.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author_independent.complete_raw_differences.json",
+      "bytes": 4052000,
+      "sha256": "91a3e442fde15e781247a3316bb8eeed5547372ade0734be9a78747f0a5bc3b6"
+    },
+    {
+      "archive_path": "independent/author_root.complete-classified-comparison.v4.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author_root.complete-classified-comparison.v4.json",
+      "bytes": 2702627,
+      "sha256": "18ffcc4dba77762b27acf76c9eabba0ec4f6d65598742abb6d7fc0244ff706e4"
+    },
+    {
+      "archive_path": "independent/author_root.complete_raw_differences.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/author_root.complete_raw_differences.json",
+      "bytes": 4038282,
+      "sha256": "4a799e6724a39c37c026d25dc5d660296c1fdd7a88731caf7a9012e2837f0946"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/beliefs.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/beliefs.db",
+      "bytes": 544768,
+      "sha256": "c9eca0709d2f41bed11cca61f83eba09b7a9db0ef855dd63f3e78921c9e828d2"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/beliefs.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/beliefs.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/conversations.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/conversations.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/conversations.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/dynamic.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/dynamic.db",
+      "bytes": 352256,
+      "sha256": "7d1a648fccc77efdd836f147859d9fadeab30914b27b0ea8a90c79dbbd9f5d10"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/dynamic.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/dynamic.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/intel.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/intel.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/intel.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/probes.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/probes.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/probes.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/sense.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/sense.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/author/sense.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/author/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/beliefs.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/beliefs.db",
+      "bytes": 544768,
+      "sha256": "a4eaf76cfc618c47435552e833010fa962c9a27c7284f2fff41b9b89d6a7a593"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/beliefs.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/beliefs.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/conversations.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/conversations.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/conversations.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/dynamic.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/dynamic.db",
+      "bytes": 352256,
+      "sha256": "aa321dd6c0b7696fe0f0619f528df05bcd9dfa75e5e8bdb5a844945a0cb5a2a9"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/dynamic.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/dynamic.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/intel.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/intel.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/intel.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/probes.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/probes.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/probes.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/sense.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/sense.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/independent/sense.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/independent/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/beliefs.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/beliefs.db",
+      "bytes": 544768,
+      "sha256": "9eaed03e2889af118c7eaf2406ad97ce1beefa786d63269949bfbd327a586d20"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/beliefs.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/beliefs.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/conversations.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/conversations.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/conversations.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/dynamic.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/dynamic.db",
+      "bytes": 352256,
+      "sha256": "33d33214f5346df7129939bc878b139db8da5c75e4b0dc8816d658ce10cb9ead"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/dynamic.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/dynamic.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/intel.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/intel.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/intel.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/probes.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/probes.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/probes.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/sense.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/sense.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/canonical-audit-copies-v2/root/sense.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-copies-v2/root/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/canonical-audit-pre-read-inventory-correction.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-audit-pre-read-inventory-correction.json",
+      "bytes": 680,
+      "sha256": "6d43b347d2fbb9e8b776dbfc36c4600173b1beb636a139f3aa67ae0a71b983d3"
+    },
+    {
+      "archive_path": "independent/canonical-copy-readback-summary.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/canonical-copy-readback-summary.json",
+      "bytes": 356821,
+      "sha256": "9f6229311ee39915c5e2e8de3e87cd256293c68da7ca5e78445d551beb19a68a"
+    },
+    {
+      "archive_path": "independent/complete-review-v1-receipt-schema-correction.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/complete-review-v1-receipt-schema-correction.json",
+      "bytes": 571,
+      "sha256": "d14202e8b1ba33c2bea553eea4eda082dd5a08d2bb6e5fdf03448419272e8104"
+    },
+    {
+      "archive_path": "independent/complete-review-v2-receipt-schema-correction.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/complete-review-v2-receipt-schema-correction.json",
+      "bytes": 708,
+      "sha256": "445df214bd8ce1757b84bfc1dca32b7313e1a93a67adad9b02ac5b16f3ad460e"
+    },
+    {
+      "archive_path": "independent/complete-review-v3-real-SQL-rendering-correction.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/complete-review-v3-real-SQL-rendering-correction.json",
+      "bytes": 6450,
+      "sha256": "adab03c2b8b639032c348160ad63e7c224aa89ad5384d28cf041edf1092d6897"
+    },
+    {
+      "archive_path": "independent/enumerate_complete_raw_differences.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/enumerate_complete_raw_differences.py",
+      "bytes": 2595,
+      "sha256": "170abaff7ea63b2e12bbe28946a3ed37b6014aa2b7d202b5a519828c1f9fed19"
+    },
+    {
+      "archive_path": "independent/evidence/data/beliefs.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/beliefs.db",
+      "bytes": 544768,
+      "sha256": "a4eaf76cfc618c47435552e833010fa962c9a27c7284f2fff41b9b89d6a7a593"
+    },
+    {
+      "archive_path": "independent/evidence/data/beliefs.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/evidence/data/beliefs.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/evidence/data/conversations.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "archive_path": "independent/evidence/data/conversations.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/evidence/data/conversations.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/evidence/data/dynamic.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "aa321dd6c0b7696fe0f0619f528df05bcd9dfa75e5e8bdb5a844945a0cb5a2a9"
+    },
+    {
+      "archive_path": "independent/evidence/data/dynamic.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/evidence/data/dynamic.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/evidence/data/intel.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "archive_path": "independent/evidence/data/intel.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/evidence/data/intel.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/evidence/data/probes.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "archive_path": "independent/evidence/data/probes.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/evidence/data/probes.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/evidence/data/sense.db",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "archive_path": "independent/evidence/data/sense.db-shm",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "archive_path": "independent/evidence/data/sense.db-wal",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/evidence/integrity.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/integrity.json",
+      "bytes": 324856,
+      "sha256": "78c73ab2fbbec229ff12dd1b84c71b649af5d0281997b276653153465b57b446"
+    },
+    {
+      "archive_path": "independent/evidence/partial_observer_records.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/evidence/partial_observer_records.json",
+      "bytes": 7507512,
+      "sha256": "f097dd71a49c44e6e80468296073bae1c2df90eff788d9b0ec0e3657bc658e37"
+    },
+    {
+      "archive_path": "independent/exp_warrant_recorder_canonical_2026_11_30.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/exp_warrant_recorder_canonical_2026_11_30.py",
+      "bytes": 43784,
+      "sha256": "5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b"
+    },
+    {
+      "archive_path": "independent/independent-complete-review.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent-complete-review.json",
+      "bytes": 5442,
+      "sha256": "91354829ea537b8f600418dee30abc12fc5030eb0f2c5bb6c9b33685eb0cabec"
+    },
+    {
+      "archive_path": "independent/independent-execution-plan.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent-execution-plan.json",
+      "bytes": 2054,
+      "sha256": "04a43efa0dafc9efaf6dd8cbae0f742228bac648c9c1d68c87f4581bddaec614"
+    },
+    {
+      "archive_path": "independent/independent-execution.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent-execution.json",
+      "bytes": 3387,
+      "sha256": "deaf0f95b5b9444a0e8f609ba34ca3a59cbd17701fbfb9ab55648ade25a819b0"
+    },
+    {
+      "archive_path": "independent/independent-output-refusal-review.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent-output-refusal-review.json",
+      "bytes": 1615,
+      "sha256": "52e7d193945887ddf070e0b961431830d98d1e1aab8ecb6b991724dd32bb190e"
+    },
+    {
+      "archive_path": "independent/independent-preparation.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent-preparation.json",
+      "bytes": 3353,
+      "sha256": "f32bb219d03a7e12fe2bf767e1c91ce34e34a601de947f17eacc9c180975c906"
+    },
+    {
+      "archive_path": "independent/independent.canonical-copy-readback.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.canonical-copy-readback.json",
+      "bytes": 242200,
+      "sha256": "df2e468626376cf56a47c094558662acfc850d13dd7704f0c2f79a584990fce2"
+    },
+    {
+      "archive_path": "independent/independent.full-source-validation.v3.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.full-source-validation.v3.json",
+      "bytes": 1464879,
+      "sha256": "66b7a9da8162fe037cb5fd2f86e6ddda5774f96f86d97e277002b22cb48c9226"
+    },
+    {
+      "archive_path": "independent/independent.full-source-validation.v4.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.full-source-validation.v4.json",
+      "bytes": 1466979,
+      "sha256": "14452f469ece042ae460eb622537c7c82a6caab68c7d16bd053097b8bd4a8ad4"
+    },
+    {
+      "archive_path": "independent/independent.results.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.results.json",
+      "bytes": 8595480,
+      "sha256": "729e7fc283990d72dc9b91aeacd609bef1eca2fa538a3a55ea70f2b5767ee35c"
+    },
+    {
+      "archive_path": "independent/independent.stderr",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "independent/independent.stdout",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/independent.stdout",
+      "bytes": 438,
+      "sha256": "4c39db6278837c00b40fa6398da70e0a127f3058b2c30144e13fa3f4956d8d6e"
+    },
+    {
+      "archive_path": "independent/output-refusal-review-locator-correction.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/output-refusal-review-locator-correction.json",
+      "bytes": 633,
+      "sha256": "98d217d3a13e36ef1754c4841730b8b7ffa9ca4212f6d6495e937645ab7e8e79"
+    },
+    {
+      "archive_path": "independent/review_complete_warrant.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/review_complete_warrant.py",
+      "bytes": 28145,
+      "sha256": "182dd3728f9c8c8939b04d5fbb2be36bca108a370fff829698298059bcc09c04"
+    },
+    {
+      "archive_path": "independent/review_complete_warrant_v2.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/review_complete_warrant_v2.py",
+      "bytes": 28353,
+      "sha256": "589fbc675f3388720952ca8015802bf577fba50b3694d5cf25569361fb58d259"
+    },
+    {
+      "archive_path": "independent/review_complete_warrant_v3.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/review_complete_warrant_v3.py",
+      "bytes": 28559,
+      "sha256": "8040395c6469190186fa935ed126b424b1e7c44bb9fa21dcfbdd84667b871e85"
+    },
+    {
+      "archive_path": "independent/review_complete_warrant_v4.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/review_complete_warrant_v4.py",
+      "bytes": 29063,
+      "sha256": "6311b14858d6807fa62f9a384c2f9810403711a8559837b0bcbacba662bf1c82"
+    },
+    {
+      "archive_path": "independent/root.canonical-copy-readback.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/root.canonical-copy-readback.json",
+      "bytes": 242149,
+      "sha256": "a48d14ba30d67cc848d5022fcd1f0829dbb83949d84f2f88c242798833ee9c47"
+    },
+    {
+      "archive_path": "independent/root.full-source-validation.v3.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/root.full-source-validation.v3.json",
+      "bytes": 1464243,
+      "sha256": "7dde5c3c27092c573edc1d7079afe1a5e690c30cfaa8a6381d1a124c9884ad58"
+    },
+    {
+      "archive_path": "independent/root.full-source-validation.v4.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/root.full-source-validation.v4.json",
+      "bytes": 1466343,
+      "sha256": "bf6d0b9bcbe6f0b9d6afae11f09c447200e5af9b12cc1d86515a0ff880608a70"
+    },
+    {
+      "archive_path": "independent/root_independent.complete-classified-comparison.v4.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/root_independent.complete-classified-comparison.v4.json",
+      "bytes": 2702633,
+      "sha256": "3c0d6274a62802d192ac407a0ad6936e51df9b43ced5334d34b2fc5ee9ed73a1"
+    },
+    {
+      "archive_path": "independent/root_independent.complete_raw_differences.json",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/root_independent.complete_raw_differences.json",
+      "bytes": 4038312,
+      "sha256": "bd144c50fc145258f2211eee507e715f991f0884d85367e2962686d243a9596d"
+    },
+    {
+      "archive_path": "independent/run_independent_once.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/run_independent_once.py",
+      "bytes": 2953,
+      "sha256": "e3ec0087012568577714d541227f76dfe59935b414bbdde7de0e1ed93ed979a3"
+    },
+    {
+      "archive_path": "independent/verify_refusal_receipt_read_only.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/verify_refusal_receipt_read_only.py",
+      "bytes": 5216,
+      "sha256": "ee3a0165667aeb62c7e0c7609c1e2096b3e8588d5c571b3d2c9a0f2123410627"
+    },
+    {
+      "archive_path": "independent/verify_refusal_receipt_read_only_v2.py",
+      "source_path": "/workspace/scratch/25c5ad78cfdc/warrant-review/verify_refusal_receipt_read_only_v2.py",
+      "bytes": 5269,
+      "sha256": "49c9f7d29774f02eb84db1a9d4dcd2524c9778bda78a24abf8afa116b8d8afdf"
+    }
+  ],
+  "full_member_readback": [
+    {
+      "path": "independent/INDEPENDENT_REVIEW_MANIFEST.json",
+      "bytes": 34477,
+      "sha256": "2feebe97e7b9dfb0c04f24979410e504a8616a20ded95d0c550ce7bf6ea22b95"
+    },
+    {
+      "path": "independent/WARRANT_CANONICAL_INDEPENDENT_REVIEW_2026-11-30.md",
+      "bytes": 12019,
+      "sha256": "1e3291e55ad363e8a5d8d2f865be5586284457c7adbe8182d8e91b0f2576f015"
+    },
+    {
+      "path": "independent/audit_canonical_store_copies_once.py",
+      "bytes": 5257,
+      "sha256": "60d38e612ed651b573f941452313be1675eb0952a819f34595ad76e4eb57409d"
+    },
+    {
+      "path": "independent/audit_canonical_store_copies_v2.py",
+      "bytes": 5301,
+      "sha256": "19b6f1c0e5c784b1f1d584fcf4d8c0a9e7195c18e7f4310923d6ce1779cdc970"
+    },
+    {
+      "path": "independent/author.canonical-copy-readback.json",
+      "bytes": 242177,
+      "sha256": "2ff06839c009abb3b9e948bccd8a42dce79d6edd3b7a4125a2c9cbd961be9101"
+    },
+    {
+      "path": "independent/author.full-source-validation.json",
+      "bytes": 1464860,
+      "sha256": "16c1552f1d7c8675eaa3e1da8744526b5c9d7697d6e0ddc1a38c94032737d3a3"
+    },
+    {
+      "path": "independent/author.full-source-validation.v3.json",
+      "bytes": 1464860,
+      "sha256": "16c1552f1d7c8675eaa3e1da8744526b5c9d7697d6e0ddc1a38c94032737d3a3"
+    },
+    {
+      "path": "independent/author.full-source-validation.v4.json",
+      "bytes": 1466960,
+      "sha256": "f1e1ce69618030ee922e3411cbc9cdec6403954a681b1b435df206677b693932"
+    },
+    {
+      "path": "independent/author_independent.complete-classified-comparison.v4.json",
+      "bytes": 2703246,
+      "sha256": "70e15ffa2e4331050a0052736e05d0ae198f9c8b6e58884a42fc8c0e920b1058"
+    },
+    {
+      "path": "independent/author_independent.complete_raw_differences.json",
+      "bytes": 4052000,
+      "sha256": "91a3e442fde15e781247a3316bb8eeed5547372ade0734be9a78747f0a5bc3b6"
+    },
+    {
+      "path": "independent/author_root.complete-classified-comparison.v4.json",
+      "bytes": 2702627,
+      "sha256": "18ffcc4dba77762b27acf76c9eabba0ec4f6d65598742abb6d7fc0244ff706e4"
+    },
+    {
+      "path": "independent/author_root.complete_raw_differences.json",
+      "bytes": 4038282,
+      "sha256": "4a799e6724a39c37c026d25dc5d660296c1fdd7a88731caf7a9012e2837f0946"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/beliefs.db",
+      "bytes": 544768,
+      "sha256": "c9eca0709d2f41bed11cca61f83eba09b7a9db0ef855dd63f3e78921c9e828d2"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/dynamic.db",
+      "bytes": 352256,
+      "sha256": "7d1a648fccc77efdd836f147859d9fadeab30914b27b0ea8a90c79dbbd9f5d10"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/author/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/beliefs.db",
+      "bytes": 544768,
+      "sha256": "a4eaf76cfc618c47435552e833010fa962c9a27c7284f2fff41b9b89d6a7a593"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/dynamic.db",
+      "bytes": 352256,
+      "sha256": "aa321dd6c0b7696fe0f0619f528df05bcd9dfa75e5e8bdb5a844945a0cb5a2a9"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/independent/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/beliefs.db",
+      "bytes": 544768,
+      "sha256": "9eaed03e2889af118c7eaf2406ad97ce1beefa786d63269949bfbd327a586d20"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/dynamic.db",
+      "bytes": 352256,
+      "sha256": "33d33214f5346df7129939bc878b139db8da5c75e4b0dc8816d658ce10cb9ead"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/canonical-audit-copies-v2/root/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/canonical-audit-pre-read-inventory-correction.json",
+      "bytes": 680,
+      "sha256": "6d43b347d2fbb9e8b776dbfc36c4600173b1beb636a139f3aa67ae0a71b983d3"
+    },
+    {
+      "path": "independent/canonical-copy-readback-summary.json",
+      "bytes": 356821,
+      "sha256": "9f6229311ee39915c5e2e8de3e87cd256293c68da7ca5e78445d551beb19a68a"
+    },
+    {
+      "path": "independent/complete-review-v1-receipt-schema-correction.json",
+      "bytes": 571,
+      "sha256": "d14202e8b1ba33c2bea553eea4eda082dd5a08d2bb6e5fdf03448419272e8104"
+    },
+    {
+      "path": "independent/complete-review-v2-receipt-schema-correction.json",
+      "bytes": 708,
+      "sha256": "445df214bd8ce1757b84bfc1dca32b7313e1a93a67adad9b02ac5b16f3ad460e"
+    },
+    {
+      "path": "independent/complete-review-v3-real-SQL-rendering-correction.json",
+      "bytes": 6450,
+      "sha256": "adab03c2b8b639032c348160ad63e7c224aa89ad5384d28cf041edf1092d6897"
+    },
+    {
+      "path": "independent/enumerate_complete_raw_differences.py",
+      "bytes": 2595,
+      "sha256": "170abaff7ea63b2e12bbe28946a3ed37b6014aa2b7d202b5a519828c1f9fed19"
+    },
+    {
+      "path": "independent/evidence/data/beliefs.db",
+      "bytes": 544768,
+      "sha256": "a4eaf76cfc618c47435552e833010fa962c9a27c7284f2fff41b9b89d6a7a593"
+    },
+    {
+      "path": "independent/evidence/data/beliefs.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/evidence/data/beliefs.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/evidence/data/conversations.db",
+      "bytes": 282624,
+      "sha256": "bb4c859d9597741314db752e5229d4ce6d00ebcc5906d086ebc9f6d55e020782"
+    },
+    {
+      "path": "independent/evidence/data/conversations.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/evidence/data/conversations.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/evidence/data/dynamic.db",
+      "bytes": 352256,
+      "sha256": "aa321dd6c0b7696fe0f0619f528df05bcd9dfa75e5e8bdb5a844945a0cb5a2a9"
+    },
+    {
+      "path": "independent/evidence/data/dynamic.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/evidence/data/dynamic.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/evidence/data/intel.db",
+      "bytes": 32768,
+      "sha256": "59da2bbca071598ed507006aaea1cc3382ab80dcbfaf00fa0bcf50ebbf4fa5a8"
+    },
+    {
+      "path": "independent/evidence/data/intel.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/evidence/data/intel.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/evidence/data/probes.db",
+      "bytes": 32768,
+      "sha256": "6fb53f505c8df53471901428d732e9dc5ab6c0c8d94010a9b862f7b9d2c56f73"
+    },
+    {
+      "path": "independent/evidence/data/probes.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/evidence/data/probes.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/evidence/data/sense.db",
+      "bytes": 20480,
+      "sha256": "ed9937f572825baca6f79a448aade152f90b45fba83bd23eb6c5727ff1a05691"
+    },
+    {
+      "path": "independent/evidence/data/sense.db-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "independent/evidence/data/sense.db-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/evidence/integrity.json",
+      "bytes": 324856,
+      "sha256": "78c73ab2fbbec229ff12dd1b84c71b649af5d0281997b276653153465b57b446"
+    },
+    {
+      "path": "independent/evidence/partial_observer_records.json",
+      "bytes": 7507512,
+      "sha256": "f097dd71a49c44e6e80468296073bae1c2df90eff788d9b0ec0e3657bc658e37"
+    },
+    {
+      "path": "independent/exp_warrant_recorder_canonical_2026_11_30.py",
+      "bytes": 43784,
+      "sha256": "5a522ded0af94a801e5679e934601fa1fa305ad3eb0842cef1458bb4f453907b"
+    },
+    {
+      "path": "independent/independent-complete-review.json",
+      "bytes": 5442,
+      "sha256": "91354829ea537b8f600418dee30abc12fc5030eb0f2c5bb6c9b33685eb0cabec"
+    },
+    {
+      "path": "independent/independent-execution-plan.json",
+      "bytes": 2054,
+      "sha256": "04a43efa0dafc9efaf6dd8cbae0f742228bac648c9c1d68c87f4581bddaec614"
+    },
+    {
+      "path": "independent/independent-execution.json",
+      "bytes": 3387,
+      "sha256": "deaf0f95b5b9444a0e8f609ba34ca3a59cbd17701fbfb9ab55648ade25a819b0"
+    },
+    {
+      "path": "independent/independent-output-refusal-review.json",
+      "bytes": 1615,
+      "sha256": "52e7d193945887ddf070e0b961431830d98d1e1aab8ecb6b991724dd32bb190e"
+    },
+    {
+      "path": "independent/independent-preparation.json",
+      "bytes": 3353,
+      "sha256": "f32bb219d03a7e12fe2bf767e1c91ce34e34a601de947f17eacc9c180975c906"
+    },
+    {
+      "path": "independent/independent.canonical-copy-readback.json",
+      "bytes": 242200,
+      "sha256": "df2e468626376cf56a47c094558662acfc850d13dd7704f0c2f79a584990fce2"
+    },
+    {
+      "path": "independent/independent.full-source-validation.v3.json",
+      "bytes": 1464879,
+      "sha256": "66b7a9da8162fe037cb5fd2f86e6ddda5774f96f86d97e277002b22cb48c9226"
+    },
+    {
+      "path": "independent/independent.full-source-validation.v4.json",
+      "bytes": 1466979,
+      "sha256": "14452f469ece042ae460eb622537c7c82a6caab68c7d16bd053097b8bd4a8ad4"
+    },
+    {
+      "path": "independent/independent.results.json",
+      "bytes": 8595480,
+      "sha256": "729e7fc283990d72dc9b91aeacd609bef1eca2fa538a3a55ea70f2b5767ee35c"
+    },
+    {
+      "path": "independent/independent.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "independent/independent.stdout",
+      "bytes": 438,
+      "sha256": "4c39db6278837c00b40fa6398da70e0a127f3058b2c30144e13fa3f4956d8d6e"
+    },
+    {
+      "path": "independent/output-refusal-review-locator-correction.json",
+      "bytes": 633,
+      "sha256": "98d217d3a13e36ef1754c4841730b8b7ffa9ca4212f6d6495e937645ab7e8e79"
+    },
+    {
+      "path": "independent/review_complete_warrant.py",
+      "bytes": 28145,
+      "sha256": "182dd3728f9c8c8939b04d5fbb2be36bca108a370fff829698298059bcc09c04"
+    },
+    {
+      "path": "independent/review_complete_warrant_v2.py",
+      "bytes": 28353,
+      "sha256": "589fbc675f3388720952ca8015802bf577fba50b3694d5cf25569361fb58d259"
+    },
+    {
+      "path": "independent/review_complete_warrant_v3.py",
+      "bytes": 28559,
+      "sha256": "8040395c6469190186fa935ed126b424b1e7c44bb9fa21dcfbdd84667b871e85"
+    },
+    {
+      "path": "independent/review_complete_warrant_v4.py",
+      "bytes": 29063,
+      "sha256": "6311b14858d6807fa62f9a384c2f9810403711a8559837b0bcbacba662bf1c82"
+    },
+    {
+      "path": "independent/root.canonical-copy-readback.json",
+      "bytes": 242149,
+      "sha256": "a48d14ba30d67cc848d5022fcd1f0829dbb83949d84f2f88c242798833ee9c47"
+    },
+    {
+      "path": "independent/root.full-source-validation.v3.json",
+      "bytes": 1464243,
+      "sha256": "7dde5c3c27092c573edc1d7079afe1a5e690c30cfaa8a6381d1a124c9884ad58"
+    },
+    {
+      "path": "independent/root.full-source-validation.v4.json",
+      "bytes": 1466343,
+      "sha256": "bf6d0b9bcbe6f0b9d6afae11f09c447200e5af9b12cc1d86515a0ff880608a70"
+    },
+    {
+      "path": "independent/root_independent.complete-classified-comparison.v4.json",
+      "bytes": 2702633,
+      "sha256": "3c0d6274a62802d192ac407a0ad6936e51df9b43ced5334d34b2fc5ee9ed73a1"
+    },
+    {
+      "path": "independent/root_independent.complete_raw_differences.json",
+      "bytes": 4038312,
+      "sha256": "bd144c50fc145258f2211eee507e715f991f0884d85367e2962686d243a9596d"
+    },
+    {
+      "path": "independent/run_independent_once.py",
+      "bytes": 2953,
+      "sha256": "e3ec0087012568577714d541227f76dfe59935b414bbdde7de0e1ed93ed979a3"
+    },
+    {
+      "path": "independent/verify_refusal_receipt_read_only.py",
+      "bytes": 5216,
+      "sha256": "ee3a0165667aeb62c7e0c7609c1e2096b3e8588d5c571b3d2c9a0f2123410627"
+    },
+    {
+      "path": "independent/verify_refusal_receipt_read_only_v2.py",
+      "bytes": 5269,
+      "sha256": "49c9f7d29774f02eb84db1a9d4dcd2524c9778bda78a24abf8afa116b8d8afdf"
+    }
+  ],
+  "all_source_bytes_still_match": true
+}
