@@ -12,6 +12,10 @@ log = logging.getLogger("nex5.speech.voices")
 _LOG_SOURCE = "speech.voices"
 
 
+class VoicePersistenceError(RuntimeError):
+    """The requested voice was not committed to configuration."""
+
+
 class VoiceState:
     """Thread-safe current-voice holder, persisted to config table."""
 
@@ -19,6 +23,8 @@ class VoiceState:
         self._writer = beliefs_writer
         self._reader = beliefs_reader
         self._lock = threading.Lock()
+        # Serialize setters without blocking speech readers during DB I/O.
+        self._change_lock = threading.Lock()
         self._current_id: str = initial_voice
         self._current: Voice = get_voice(initial_voice)
 
@@ -31,7 +37,7 @@ class VoiceState:
             return self._current_id
 
     def set_voice(self, voice_id: str) -> bool:
-        """Switch to a new voice. Persists. Returns True if changed."""
+        """Persist then publish a voice; raise VoicePersistenceError on failure."""
         new = get_voice(voice_id)
         # get_voice falls back to default if not found — reject if fallback
         if new.id != voice_id:
@@ -40,18 +46,22 @@ class VoiceState:
                 source=_LOG_SOURCE, level="WARNING",
             )
             return False
-        with self._lock:
-            if voice_id == self._current_id:
-                return False
-            old = self._current_id
-            self._current_id = voice_id
-            self._current = new
-        self._persist(voice_id)
-        errors.record(
-            f"Voice changed: {old} → {voice_id}",
-            source=_LOG_SOURCE, level="INFO",
-        )
-        return True
+        with self._change_lock:
+            with self._lock:
+                if voice_id == self._current_id:
+                    return False
+                old = self._current_id
+            # The synchronous Writer returns only after commit. A refusal
+            # leaves the last published voice intact and allows an exact retry.
+            self._persist(voice_id)
+            with self._lock:
+                self._current_id = voice_id
+                self._current = new
+            errors.record(
+                f"Voice changed: {old} → {voice_id}",
+                source=_LOG_SOURCE, level="INFO",
+            )
+            return True
 
     def _persist(self, voice_id: str) -> None:
         try:
@@ -64,6 +74,7 @@ class VoiceState:
             errors.record(
                 f"Voice persist failed: {e}", source=_LOG_SOURCE, level="WARNING"
             )
+            raise VoicePersistenceError("voice persistence failed") from e
 
     def _load(self) -> Optional[str]:
         try:

@@ -81,6 +81,7 @@ _MIGRATIONS: dict[str, list[str]] = {
         "reason TEXT NOT NULL DEFAULT '', "
         "added_at REAL NOT NULL)",
         "CREATE INDEX IF NOT EXISTS idx_blacklist_pattern ON belief_blacklist(pattern)",
+        "ALTER TABLE beliefs ADD COLUMN last_resumed_at INTEGER",
         "ALTER TABLE beliefs ADD COLUMN reinforce_count INTEGER NOT NULL DEFAULT 0",
         "ALTER TABLE beliefs ADD COLUMN use_count INTEGER NOT NULL DEFAULT 0",
         "ALTER TABLE beliefs ADD COLUMN erosion_stage TEXT NOT NULL DEFAULT 'external'",
@@ -508,6 +509,7 @@ _MIGRATIONS: dict[str, list[str]] = {
         "voice_self_report TEXT, "
         "response_count_5m INTEGER NOT NULL, "
         "avg_response_latency_s REAL, "
+        "response_latency_sample_count INTEGER, "
         "active_conversation_count INTEGER NOT NULL, "
         "topic_diversity INTEGER NOT NULL, "
         "recent_topics_json TEXT NOT NULL DEFAULT '[]', "
@@ -516,6 +518,8 @@ _MIGRATIONS: dict[str, list[str]] = {
         "tags TEXT NOT NULL DEFAULT '[]')",
         "CREATE INDEX IF NOT EXISTS idx_social_presence_taken_at "
         "ON social_presence_snapshots(taken_at DESC)",
+        # NULL denotes legacy snapshots whose measurement coverage is unknown.
+        "ALTER TABLE social_presence_snapshots ADD COLUMN response_latency_sample_count INTEGER",
         # Daily-life schedule (theory_x/life/daily_life.py): each activity fires
         # at most once per local calendar day -- INSERT OR IGNORE relies on the
         # (activity, date_local) key. Previously created in no schema, so a

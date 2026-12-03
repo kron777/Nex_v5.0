@@ -19,7 +19,7 @@ class DormancyScanner:
         """Update dormancy scores for a batch of beliefs. Returns count updated."""
         rows = self._reader.read(
             "SELECT id, created_at, last_referenced_at FROM beliefs "
-            "WHERE source IN ('fountain_insight', 'synergized', 'behavioural_observation') "
+            "WHERE source IN ('fountain_insight', 'synergized', 'behavioural_observation') AND tier < 8 "
             "ORDER BY created_at ASC LIMIT 50"
         )
         if (stop_event is not None and stop_event.is_set()) or len(rows) < MIN_BELIEFS_FOR_SCAN:
@@ -61,7 +61,7 @@ class DormancyScanner:
         rows = self._reader.read(
             "SELECT AVG(created_at) AS avg_ts, MAX(created_at) AS max_ts, "
             "       MIN(created_at) AS min_ts, COUNT(*) AS n FROM beliefs "
-            "WHERE source IN ('fountain_insight', 'synergized')"
+            "WHERE source IN ('fountain_insight', 'synergized') AND tier < 8"
         )
         if not rows or not rows[0]["n"] or rows[0]["n"] < 2:
             return 86400.0
@@ -74,7 +74,7 @@ class DormancyScanner:
         rows = self._reader.read(
             "SELECT d.belief_id, d.dormancy_score, b.content "
             "FROM dormant_beliefs d JOIN beliefs b ON d.belief_id = b.id "
-            "WHERE d.reanimated_at IS NULL "
+            "WHERE d.reanimated_at IS NULL AND b.tier < 8 "
             "ORDER BY d.dormancy_score DESC LIMIT 5"
         )
         return [dict(r) for r in rows]

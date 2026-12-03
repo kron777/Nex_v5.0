@@ -4556,7 +4556,14 @@ def create_app(state: AppState, shutdown_gate: Optional[ShutdownGate] = None) ->
         voice_id = data.get("id", "")
         if not voice_id:
             return jsonify({"error": "missing id"}), 400
-        changed = state.voice_state.set_voice(voice_id)
+        from speech.voices.state import VoicePersistenceError
+        try:
+            changed = state.voice_state.set_voice(voice_id)
+        except VoicePersistenceError:
+            return jsonify({
+                "error": "voice persistence failed",
+                "current": state.voice_state.current_name(),
+            }), 503
         if not changed and state.voice_state.current_name() != voice_id:
             return jsonify({"error": f"unknown voice {voice_id!r}"}), 400
         return jsonify({"changed": changed, "current": state.voice_state.current_name()})

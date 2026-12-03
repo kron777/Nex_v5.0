@@ -74,6 +74,41 @@ def test_failing_test_overrides_a_completion_claim(tmp_path):
     assert rec["verification"]["dimensions"]["guard"]["test_verified"]["status"] == "failed"
 
 
+def test_collection_errors_and_empty_suites_are_evidence_gaps(tmp_path):
+    from rdo.memory import compare, derive_lessons
+
+    for source, status in [
+        ("", "no_tests_collected"),
+        ("raise RuntimeError('fixture collection refusal')\n", "interrupted_or_collection_error"),
+    ]:
+        rec = _verify_slice(tmp_path, {"guard.py": _GUARD_OK, "test_guard.py": source})
+        dim = rec["verification"]["dimensions"]["guard"]
+        assert rec["verdict"] == "partial"
+        assert dim["test_verified"]["status"] == status
+        assert dim["ledger_state"] == "SOURCE_CONFIRMED"
+        actual = ex.feedback_to_learning(rec)
+        assert actual["verification_gaps"] == ["guard"]
+        assert actual["failed_verifications"] == []
+        assert "regressions" not in actual
+        cycle = CycleRecord(id="c", objective="guard", kind=NATIVE_PLANNING)
+        cycle.actual = actual
+        assert not any(p.key.startswith("regression_risk:")
+                       for p in derive_lessons(cycle, compare(cycle)))
+
+
+def test_pytest_exit_code_mapping_keeps_test_failure_distinct(tmp_path, monkeypatch):
+    (tmp_path / "test_guard.py").write_text(_TEST_OK, encoding="utf-8")
+    for code, expected in [
+        (0, ("passed", True)), (1, ("failed", False)),
+        (2, ("interrupted_or_collection_error", None)),
+        (3, ("internal_error", None)), (4, ("usage_error", None)),
+        (5, ("no_tests_collected", None)), (-9, ("error", None)),
+    ]:
+        monkeypatch.setattr(ex.subprocess, "run", lambda *a, **kw:
+                            subprocess.CompletedProcess(a, code, stdout="", stderr=""))
+        assert ex._run_test("test_guard.py", str(tmp_path), ["test_guard.py"]) == expected
+
+
 def test_source_without_test_is_partial(tmp_path):
     req = {"guard": {"source_signature": r"def guard", "source_path": "guard.py"}}  # no test_file
     rec = _verify_slice(tmp_path, {"guard.py": _GUARD_OK}, req=req)
@@ -113,6 +148,8 @@ def test_failed_verification_reopens_and_feeds_learning_with_provenance(tmp_path
     actual = ex.feedback_to_learning(rec)
     assert actual["review_kind"] == "watcher_verified_execution"
     assert "guard" in actual["reopened"]                      # unverified obligation is reopened
+    assert actual["verification_gaps"] == ["guard"]
+    assert "regressions" not in actual
     # the independently-verified outcome is a DISTINCT provenance in the Stage-6 loop
     c = CycleRecord(id="c", objective="o", kind=NATIVE_PLANNING, predicted={"net_new_count": 1})
     c.actual = actual
@@ -184,3 +221,76 @@ def test_allowlisted_test_path_cannot_escape_repo(tmp_path):
     assert d["test_verified"]["status"] == "not_authorized"
     assert d["test_verified"]["execution_authorized"] is False
     assert not marker.exists(), "path traversal must not execute a test outside repo_dir"
+
+
+def test_verification_uses_same_text_coverage_as_reconciliation(tmp_path):
+    from rdo.reconcile import _grep
+
+    req = {"guard": {"source_signature": "enabled = true",
+                     "source_path": "settings.toml", "test_file": "test_guard.py"}}
+    rec = _verify_slice(tmp_path, {
+        "settings.toml": "enabled = true\n",
+        "test_guard.py": "def test_g():\n    assert True\n",
+    }, req=req)
+    data = rec["verification"]["dimensions"]["guard"]["source_implemented"]["data"]
+    assert data["scan_status"] == "matched"
+    assert data["hits"] == _grep("enabled = true", str(tmp_path / "repo_0"), "settings.toml")
+    assert data["hits"] == ["settings.toml:1:enabled = true"]
+    assert rec["verdict"] == "verified"
+    assert rec["verification"]["dimensions"]["guard"]["ledger_state"] == "TEST_PASSED"
+
+
+def test_no_match_and_unavailable_do_not_teach_a_regression(tmp_path, monkeypatch):
+    from rdo.memory import compare, derive_lessons
+
+    req = {"guard": {"source_signature": "needle", "source_path": "settings.toml"}}
+    for files, expected in [
+        ({"settings.toml": "other = true\n"}, "no_match"),
+        ({}, "unavailable"),
+    ]:
+        rec = _verify_slice(tmp_path, files, req=req)
+        dim = rec["verification"]["dimensions"]["guard"]
+        assert rec["verdict"] == "claim_unverified"
+        assert dim["source_implemented"]["data"] == {
+            "hits": [] if expected == "no_match" else None, "scan_status": expected,
+        }
+        assert dim["ledger_state"] == "DECLARED"
+        actual = ex.feedback_to_learning(rec)
+        assert actual["reopened"] == actual["verification_gaps"] == ["guard"]
+        assert "regressions" not in actual
+        cycle = CycleRecord(id="c", objective="verify config", kind=NATIVE_PLANNING)
+        cycle.actual = actual
+        assert not any(p.key.startswith("regression_risk:")
+                       for p in derive_lessons(cycle, compare(cycle)))
+
+
+def test_failed_scan_cannot_confirm_source_from_partial_stdout(tmp_path, monkeypatch):
+    from rdo import reconcile
+
+    req = {"guard": {"source_signature": "needle", "source_path": "settings.toml"}}
+    monkeypatch.setattr(reconcile.subprocess, "run",
+                        lambda *args, **kwargs: subprocess.CompletedProcess(
+                            args, 2, stdout="settings.toml:1:needle\n", stderr="scan failed"))
+    rec = _verify_slice(tmp_path, {"settings.toml": "needle\n"}, req=req)
+    d = rec["verification"]["dimensions"]["guard"]
+    assert d["source_implemented"]["data"] == {"hits": None, "scan_status": "unavailable"}
+    assert d["ledger_state"] == "DECLARED"
+    assert rec["verdict"] == "claim_unverified"
+
+
+def test_source_verification_refuses_outside_repository(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    outside = tmp_path / "outside.md"
+    outside.write_text("needle\n", encoding="utf-8")
+    (repo / "linked.md").symlink_to(outside)
+    req = {"guard": {"source_signature": "needle", "source_path": "linked.md"}}
+    rec = ex.create_execution_record(
+        "exec:source_escape", "cyc7", "verify source",
+        {"key": "wp:guard", "obligation_keys": ["guard"]}, req,
+    )
+    rec = ex.verify(rec, str(repo), str(repo / "ledger.jsonl"))
+    dim = rec["verification"]["dimensions"]["guard"]
+    assert dim["source_implemented"]["data"] == {"hits": None, "scan_status": "unavailable"}
+    assert dim["ledger_state"] == "DECLARED"
+    assert rec["verdict"] == "claim_unverified"
