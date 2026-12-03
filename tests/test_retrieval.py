@@ -209,6 +209,56 @@ class TestFountainRetrieval(unittest.TestCase):
             self.assertEqual(uses(), [1, 0, 0])
         self.assertEqual(reader.read_one("SELECT tier FROM beliefs WHERE id=?", (active,))["tier"], 8)
 
+    def test_dormant_retirement_excluded_at_selection_and_receiving_boundary(self):
+        from unittest.mock import patch
+        from theory_x.diversity import reanimate
+        from theory_x.diversity.dormancy import DormancyScanner
+        from theory_x.stage3_world_model.erosion import ProvenanceErosion
+        writer, reader = self.writers["beliefs"], self.readers["beliefs"]
+        self.gen._erosion = ProvenanceErosion(writer, reader)
+        now = int(time.time())
+
+        def dormant(content, tier, score):
+            bid = writer.write(
+                "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+                "VALUES (?,?,0.7,?,'fountain_insight','systems',0)",
+                (content, tier, now - 100000),
+            )
+            writer.write(
+                "INSERT INTO dormant_beliefs (belief_id,last_active_at,dormancy_score,flagged_at) "
+                "VALUES (?,?,?,?)", (bid, now - 100000, score, now),
+            )
+            return bid
+
+        retired = dormant("Retired dormant memory", 8, 1.0)
+        pending = dormant("Pending dormant memory", 7, 0.9)
+        eligible = dormant("Eligible dormant memory", 7, 0.8)
+        self._insert_belief("New ordinary context decoy", "fountain_insight")
+        self.gen._beliefs_writer = None  # isolate the reanimation receiver from residue
+        self.gen._total_fires = 20
+
+        def used(bid):
+            return reader.read_one("SELECT use_count FROM beliefs WHERE id=?", (bid,))["use_count"]
+
+        with patch.object(reanimate, "_pending_reanimation", None), patch.dict(os.environ, {
+            "NEX5_ASSOC_RECALL": "0", "NEX5_GOVERNOR_OFF": "1",
+            "NEX5_EDGE_WEIGHTED_FOUNTAIN": "0",
+        }):
+            scanner = DormancyScanner(writer, reader)
+            self.assertNotIn(retired, [r["belief_id"] for r in scanner.pick_dormant()])
+            self.assertEqual(reanimate.wake_one(writer, reader)["belief_id"], pending)
+            # Retirement after selection must be checked again on the receiving side.
+            writer.write("UPDATE beliefs SET tier=8 WHERE id=?", (pending,))
+            ids = {r["id"] for r in self.gen._retrieve_context_beliefs(own_n=1, seed_n=0)}
+            self.assertNotIn(pending, ids)
+            self.assertNotIn(retired, ids)
+            self.assertEqual((used(pending), used(retired)), (0, 0))
+            self.assertEqual(reanimate.wake_one(writer, reader)["belief_id"], eligible)
+            ids = {r["id"] for r in self.gen._retrieve_context_beliefs(own_n=1, seed_n=0)}
+            self.assertIn(eligible, ids)
+            self.assertEqual(used(eligible), 1)
+            self.assertIsNone(reanimate.wake_one(writer, reader))
+
     def test_build_prompt_includes_own_content_section(self):
         # The distilled own-content render is gated behind NEX5_OWN_CONTENT_RENDER
         # (default OFF). With it ON, her distilled thinking reaches the prompt as
