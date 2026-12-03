@@ -3866,7 +3866,7 @@ class FountainGenerator:
                 _hot_rows = self._beliefs_reader.read(
                     "SELECT id, content, source, tier, confidence, created_at, branch_id, "
                     "1.0 AS boost_value FROM beliefs "
-                    "WHERE source='hot_observer' AND created_at > ? "
+                    "WHERE source='hot_observer' AND tier < 8 AND created_at > ? "
                     "ORDER BY RANDOM() LIMIT ?",
                     (_hot_cutoff, _HOT_OBSERVER_POOL_LIMIT)
                 )
