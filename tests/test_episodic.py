@@ -195,7 +195,11 @@ class TestFlagOnRecordsAllSources(unittest.TestCase):
         from theory_x.memory import episodic
         now = time.time()
         current = _seed_ghost_flag(self.writers, now - 20)
-        _seed_ghost_flag(self.writers, now + 10)
+        # Ghost flags are unique per Fountain event; this is a distinct event.
+        self.writers["dynamic"].write(
+            "INSERT INTO ghost_flags (fountain_event_id, ts, reason) VALUES (?, ?, ?)",
+            (2, now + 10, "future fixture observation"),
+        )
         _seed_meta_event(self.writers, now + 10)
         _seed_surprise(self.writers, now + 10, 0.95)
         a = _seed_belief(self.writers, "Encoder supports repeatable measurement")
