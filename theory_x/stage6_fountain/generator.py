@@ -1914,6 +1914,7 @@ class FountainGenerator:
             return None
         # Reset for each build, including callers that provide a test builder.
         self._stillness_tracked_world_input = False
+        self._staged_world_input = None
         self._assoc_pending = None
         if trace is None:
             prompt, retrieval_manifest = self._build_prompt(
@@ -2405,6 +2406,13 @@ class FountainGenerator:
             # shutdown arrived during transport. HOLD, alternate emitters,
             # and failed/unknown transport do not acknowledge staged recall.
             self._ack_associative_recall(retrieval_manifest)
+            if self._staged_world_input is not None:
+                try:
+                    self._world_bridge_selector.acknowledge_delivery(
+                        self._staged_world_input, prompt, persist=not _stopping(),
+                    )
+                except Exception:
+                    pass
             if _stopping():
                 return None
             thought = resp.text.strip()
@@ -4710,12 +4718,14 @@ class FountainGenerator:
         _wb_events = None
         if self._world_bridge_selector is not None:
             try:
-                _wb_events = self._world_bridge_selector.select_and_log(mark_injected=True)
+                self._staged_world_input = self._world_bridge_selector.stage_for_prompt()
+                if self._staged_world_input is not None:
+                    _wb_events = self._staged_world_input.events
             except Exception:
                 _wb_events = None
 
-        # Selection already advances the dedup fingerprint history. Do not
-        # take a new stillness HOLD when that would discard tracked fresh input.
+        # Let fresh tracked input reach the normal response path. Selection
+        # does not spend fingerprints; only an acknowledged request does.
         # Exempt streams do not spend a fingerprint and are not a veto.
         if _wb_events:
             from theory_x.world_bridge.selector import DEDUP_EXCLUDED_STREAMS

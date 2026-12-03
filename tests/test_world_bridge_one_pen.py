@@ -101,5 +101,30 @@ class TestWorldBridgeOnePen(unittest.TestCase):
             self.assertIn("Future sensor report", " ".join(r["formatted_text"] for r in rows))
 
 
+    def test_staged_world_input_is_retryable_until_acknowledged(self):
+        from theory_x.world_bridge.selector import WorldBridgeSelector
+        now = int(time.time())
+        self.writers["sense"].write(
+            "INSERT INTO sense_events (stream,payload,provenance,timestamp) VALUES (?,?,?,?)",
+            ("news.test", json.dumps({"title": "Observed tactile encoder"}), "fixture", now),
+        )
+        selector = WorldBridgeSelector(
+            str(self.paths["sense"]), str(self.paths["beliefs"]),
+            sense_reader=self.readers["sense"], beliefs_writer=self.writers["beliefs"],
+        )
+        first = selector.stage_for_prompt()
+        second = selector.stage_for_prompt()
+        self.assertEqual(first.events, second.events)
+        self.assertEqual(len(first.events), 1)
+        self.assertFalse(selector.acknowledge_delivery(first, "Unrelated prompt"))
+        prompt = "  - " + second.events[0]["formatted_text"]
+        self.assertTrue(selector.acknowledge_delivery(second, prompt))
+        self.assertFalse(selector.acknowledge_delivery(second, prompt))
+        r = self.readers["beliefs"]
+        self.assertEqual(r.read_one("SELECT injected FROM world_bridge_log WHERE id=?", (first.log_id,))["injected"], 0)
+        self.assertEqual(r.read_one("SELECT injected FROM world_bridge_log WHERE id=?", (second.log_id,))["injected"], 1)
+        self.assertEqual(selector.stage_for_prompt().events, [])
+
+
 if __name__ == "__main__":
     unittest.main()

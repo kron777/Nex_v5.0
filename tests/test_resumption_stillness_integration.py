@@ -17,7 +17,7 @@ import pytest
 from tests.test_fountain import _make_env, _cleanup, _mock_dynamic_state
 
 
-@pytest.mark.parametrize("arm", ["repeat", "changed", "tracked", "exempt"])
+@pytest.mark.parametrize("arm", ["repeat", "changed", "tracked", "tracked_abort", "exempt"])
 def test_resumption_and_stillness_composed_receiving_path(arm, monkeypatch):
     # Control feature variants rather than depending on the operator's flags.
     flags = {
@@ -148,14 +148,35 @@ def test_resumption_and_stillness_composed_receiving_path(arm, monkeypatch):
         assert not any("Orion" in s.entities for s in CoOccurrenceDetector(
             readers["beliefs"]).detect())
 
-        if arm in ("tracked", "exempt"):
-            stream = "ai_research.arxiv" if arm == "tracked" else "internal.temporal"
-            payload = ({"title": "Distinctive new encoder calibration report"}
-                       if arm == "tracked" else {"iso_local": "2026-12-03T12:00:00"})
+        if arm in ("tracked", "tracked_abort", "exempt"):
+            stream = "internal.temporal" if arm == "exempt" else "ai_research.arxiv"
+            payload = ({"iso_local": "2026-12-03T12:00:00"} if arm == "exempt"
+                       else {"title": "Distinctive new encoder calibration report"})
             writers["sense"].write(
                 "INSERT INTO sense_events (stream, payload, provenance, timestamp) VALUES (?,?,?,?)",
                 (stream, json.dumps(payload), "fixture", int(time.time())),
             )
+
+        if arm == "tracked_abort":
+            from threading import Event
+            stop = Event()
+            original_build = gen._build_prompt
+
+            def aborted_build(*args, **kwargs):
+                result = original_build(*args, **kwargs)
+                stop.set()
+                return result
+
+            with patch.object(gen._evaluator, "score", return_value=0.75), \
+                    patch.object(gen, "_maybe_substrate_voice", return_value=None), \
+                    patch.object(gen, "_build_prompt", side_effect=aborted_build):
+                assert gen.generate(ds, readers["beliefs"], stop_event=stop) is None
+            assert len(prompts) == 1
+            assert not gen._world_bridge_selector._recent_fingerprints
+            receipt = readers["beliefs"].read_one(
+                "SELECT injected FROM world_bridge_log ORDER BY id DESC LIMIT 1"
+            )
+            assert receipt["injected"] == 0
 
         if arm in ("repeat", "exempt"):
             for count in range(1, 4):
@@ -184,8 +205,13 @@ def test_resumption_and_stillness_composed_receiving_path(arm, monkeypatch):
             assert len(prompts) == 2
             assert events()[-1]["stillness_reason"] is None
             assert own_ids(events()[-1]["id"]) == (new_ids if arm == "changed" else old_ids)
-            if arm == "tracked":
+            if arm in ("tracked", "tracked_abort"):
                 assert "Distinctive new encoder calibration report" in prompts[-1]
+                receipt = readers["beliefs"].read_one(
+                    "SELECT injected,notes FROM world_bridge_log ORDER BY id DESC LIMIT 1"
+                )
+                assert receipt["injected"] == 1
+                assert "response_acknowledged" in receipt["notes"]
                 # The real selector consumes the fingerprint once. No third model
                 # request should occur when that same event is selected again.
                 assert fire(gen) is None
