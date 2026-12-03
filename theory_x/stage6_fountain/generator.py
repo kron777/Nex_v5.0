@@ -1915,6 +1915,7 @@ class FountainGenerator:
         # Reset for each build, including callers that provide a test builder.
         self._stillness_tracked_world_input = False
         self._staged_world_input = None
+        self._staged_echo_anchor = None
         self._assoc_pending = None
         if trace is None:
             prompt, retrieval_manifest = self._build_prompt(
@@ -2406,6 +2407,11 @@ class FountainGenerator:
             # shutdown arrived during transport. HOLD, alternate emitters,
             # and failed/unknown transport do not acknowledge staged recall.
             self._ack_associative_recall(retrieval_manifest)
+            _echo = self._staged_echo_anchor
+            if (_echo is not None and _echo[1] in prompt
+                    and getattr(self, "_pending_echo_anchor", None) == _echo[0]):
+                self._pending_echo_anchor = None
+            self._staged_echo_anchor = None
             if self._staged_world_input is not None:
                 try:
                     self._world_bridge_selector.acknowledge_delivery(
@@ -4053,7 +4059,8 @@ class FountainGenerator:
                 pass  # never break a fire
         # Echo-and-extend: if substrate-voice just fired (and a normal LLM
         # fire is now happening), prepend the anchor to the prompt with
-        # instructions to extend from it, not paraphrase. One-shot consume.
+        # instructions to extend from it, not paraphrase. Consume only after
+        # a rendered normal request receives a response.
         _pending = getattr(self, "_pending_echo_anchor", None)
         if _pending:
             _echo_block = (
@@ -4063,7 +4070,7 @@ class FountainGenerator:
                 "Do NOT repeat or paraphrase the anchor.\n"
             )
             focus_block = _echo_block + focus_block
-            self._pending_echo_anchor = None  # consumed
+            self._staged_echo_anchor = (_pending, _echo_block)
         # Inject drive_emergence topic if active (substrate signals what she's drawn to)
         if self._drive_emergence is not None:
             try:
