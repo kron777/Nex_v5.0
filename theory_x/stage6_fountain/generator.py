@@ -1090,6 +1090,9 @@ class FountainGenerator:
         )
         self._last_fountain_output: Optional[str] = None
         self._last_fire_ts: float = 0.0
+        # The prior completed output's focal item is not the per-attempt label.
+        # Only completed output paths advance/clear this recall reference.
+        self._recall_focal_item: Optional[str] = None
         self._total_fires: int = 0
         self._stakes_active: bool = False  # L4: world-contact gate
         self._advancements_breached: bool = False  # L4: maxDF* drift edge-state
@@ -1561,6 +1564,7 @@ class FountainGenerator:
         # Persists across quiescent fires; cleared on first LLM-fire consume.
         self._pending_echo_anchor = anchor_content
         self._last_fountain_output = anchor_content
+        self._recall_focal_item = None  # substrate replay has no wide focal item
         self._last_fire_ts = ts_now
         self._total_fires += 1
 
@@ -1907,6 +1911,7 @@ class FountainGenerator:
                 trace.remember("fountain_output_parent", _quiescent_event_trace_id)
             self._link_activation_to_event()
             self._last_fountain_output = _strip_metadata(thought)
+            self._recall_focal_item = None
             self._last_fire_ts = ts_now
             self._total_fires += 1
             error_channel.record(
@@ -2596,6 +2601,7 @@ class FountainGenerator:
                 trace.remember("fountain_event_delta", _fallback_event_trace_id)
             self._link_activation_to_event()
             self._last_fountain_output = _strip_metadata(thought)
+            self._recall_focal_item = None
             self._last_fire_ts = ts_now
             self._total_fires += 1
             error_channel.record(
@@ -2892,6 +2898,9 @@ class FountainGenerator:
         # before optional attachments so a stop during the pair cannot leave the
         # process-local counters behind the durable event rows.
         self._last_fountain_output = _strip_metadata(thought)
+        # The normal prompt was received and its core output pair committed.
+        # Alternate emitters did not use that prompt's selected focal item.
+        self._recall_focal_item = _fire_focal if not _emitted else None
         self._last_fire_ts = ts_now
         self._total_fires += 1
 
@@ -3496,10 +3505,10 @@ class FountainGenerator:
         computed at query time — the missing 'select by what is being thought
         about' that every existing retrieval path lacks (all order by recency).
 
-        The thread = the PRIOR fire's focal item (`self._last_focal_item`): the
-        current fire's item is not chosen until AFTER retrieval (the pipeline
-        picks it from the retrieved seeds), so associating on the current item
-        would need a two-phase retrieval restructure. R52 measured revisits as a
+        The thread = the prior completed output's focal item
+        (`self._recall_focal_item`). The current attempt's label is reset before
+        retrieval, then chosen later. Never use a HOLD or aborted attempt's
+        focal label as if it were the prior completed thought. R52 measured revisits as a
         6h burst (median gap 1.1h, 97.7% within 6h), so the prior subject is
         almost always still the live thread — the clean available signal.
 
@@ -3515,7 +3524,7 @@ class FountainGenerator:
         caller then falls back to pure recency/nearness. Never stalls a fire.
         """
         try:
-            query = getattr(self, "_last_focal_item", None)
+            query = getattr(self, "_recall_focal_item", None)
             if not query or self._beliefs_reader is None:
                 return []
             from theory_x.stage6_fountain.crystallizer import _fidelity_tokens
@@ -3727,8 +3736,8 @@ class FountainGenerator:
             _picked_ids = {(_r["id"] if hasattr(_r, "__getitem__") else _r.id) for _r in _own_picked}
             for _r in own_rows:
                 _rid = _r["id"] if hasattr(_r, "__getitem__") else _r.id
-                if _rid in _picked_ids:
-                    continue
+                if _rid in _picked_ids or _rid in _assoc_ids:
+                    continue  # dedicated recall slots must stay distinct even in a thin pool
                 _own_picked.append(_r)
                 if len(_own_picked) >= own_n:
                     break
@@ -3867,7 +3876,7 @@ class FountainGenerator:
                 _hot_rows = self._beliefs_reader.read(
                     "SELECT id, content, source, tier, confidence, created_at, branch_id, "
                     "1.0 AS boost_value FROM beliefs "
-                    "WHERE source='hot_observer' AND created_at > ? "
+                    "WHERE source='hot_observer' AND tier < 8 AND created_at > ? "
                     "ORDER BY RANDOM() LIMIT ?",
                     (_hot_cutoff, _HOT_OBSERVER_POOL_LIMIT)
                 )

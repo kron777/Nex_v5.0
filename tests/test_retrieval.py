@@ -174,6 +174,41 @@ class TestFountainRetrieval(unittest.TestCase):
         self.assertEqual(len(own), 1)
         self.assertEqual(own[0]["tier"], 7)
 
+    def test_retired_hot_observation_stays_out_of_retrieval_and_use(self):
+        from unittest.mock import patch
+        from theory_x.stage3_world_model.erosion import ProvenanceErosion
+        from theory_x.stage6_fountain.generator import _HOT_OBSERVER_LOOKBACK_SECS
+        writer, reader = self.writers["beliefs"], self.readers["beliefs"]
+        self.gen._erosion = ProvenanceErosion(writer, reader)
+        active = writer.write(
+            "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+            "VALUES (?,7,0.6,?,'hot_observer','systems',0)",
+            ("Active HOT observation about encoder accuracy", int(time.time())),
+        )
+        retired = writer.write(
+            "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+            "VALUES (?,8,0.6,?,'hot_observer','systems',0)",
+            ("Retired HOT observation must not be recalled", int(time.time())),
+        )
+        aged = writer.write(
+            "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+            "VALUES (?,3,0.6,?,'hot_observer','systems',0)",
+            ("Aged HOT observation outside the lookback", int(time.time()) - _HOT_OBSERVER_LOOKBACK_SECS - 100),
+        )
+        def selected():
+            return [r["id"] for r in self.gen._retrieve_context_beliefs(own_n=1, seed_n=0)
+                    if r["source"] == "hot_observer"]
+        def uses():
+            return [reader.read_one("SELECT use_count FROM beliefs WHERE id=?", (bid,))["use_count"]
+                    for bid in (active, retired, aged)]
+        with patch.dict(os.environ, {"NEX5_ASSOC_RECALL": "0", "NEX5_GOVERNOR_OFF": "1"}):
+            self.assertEqual(selected(), [active])
+            self.assertEqual(uses(), [1, 0, 0])
+            writer.write("UPDATE beliefs SET tier=8 WHERE id=?", (active,))
+            self.assertEqual(selected(), [])
+            self.assertEqual(uses(), [1, 0, 0])
+        self.assertEqual(reader.read_one("SELECT tier FROM beliefs WHERE id=?", (active,))["tier"], 8)
+
     def test_build_prompt_includes_own_content_section(self):
         # The distilled own-content render is gated behind NEX5_OWN_CONTENT_RENDER
         # (default OFF). With it ON, her distilled thinking reaches the prompt as
