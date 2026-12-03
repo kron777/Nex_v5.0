@@ -78,14 +78,11 @@ class HoldingZoneResolver:
                     source=_LOG_SOURCE, level="INFO",
                 )
                 if new_count >= 3:
-                    self._zone.promote_to_belief(held["id"], held)
-                    self._zone.mark_resolved(
-                        held["id"],
-                        "accepted",
-                        "corroboration_threshold_3",
-                        trigger_preview=packet.content[:80],
+                    belief_id = self._zone.accept_corroborated(
+                        held["id"], held, trigger_preview=packet.content[:80],
                     )
-                    self._resolution_count += 1
+                    if belief_id is not None:
+                        self._resolution_count += 1
         except Exception as exc:
             errors.record(
                 f"on_gate_accept corroboration error: {exc}",
