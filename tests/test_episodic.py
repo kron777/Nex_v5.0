@@ -254,14 +254,42 @@ class TestQueryAndReconstruct(unittest.TestCase):
         self.assertIsNotNone(ep)
         self.assertIn("a genuine coincidence", ep["account"])
         self.assertIn("I am quietly attentive", ep["account"])
+        self.assertIn("5.0 seconds later", ep["account"])
+        self.assertEqual(ep["affect_lookup_status"], "bound")
 
     def test_reconstruct_reports_no_affect_plainly(self):
         from theory_x.memory import episodic
         now = time.time()
         _seed_ghost_flag(self.writers, now - 60)
+        from theory_x.stage_tom import self_binding
+        self_binding._ensure_table()  # healthy empty association source
         self._record()
         ep = episodic.reconstruct_episode(self.readers["dynamic"], now - 60)
         self.assertIn("no affect snapshot", ep["account"])
+        self.assertEqual(ep["affect_lookup_status"], "no_snapshot")
+
+    def test_affect_lookup_refusal_is_not_reported_as_absence(self):
+        from unittest.mock import patch
+        from theory_x.memory import episodic
+        now = time.time()
+        _seed_ghost_flag(self.writers, now - 60)
+        _seed_self_state(self.writers, now - 55, synthesis="An observed state")
+        reader = self.readers["dynamic"]
+        read_one = reader.read_one
+
+        def refuse_affect(sql, *args, **kwargs):
+            if "FROM self_state_history" in sql:
+                raise RuntimeError("fixture affect read refusal")
+            return read_one(sql, *args, **kwargs)
+
+        with patch.object(reader, "read_one", side_effect=refuse_affect):
+            self.assertEqual(self._record()[0]["affect_lookup_status"], "unavailable")
+        ep = episodic.reconstruct_episode(reader, now - 60)
+        self.assertIn("affect lookup was unavailable", ep["account"])
+        self.assertNotIn("no affect snapshot", ep["account"])
+        # Recovery cannot retroactively rewrite the original historical receipt.
+        self.assertEqual(self._record(), [])
+        self.assertEqual(episodic.reconstruct_episode(reader, now - 60), ep)
 
     def test_reconstruct_prefers_most_salient_not_just_nearest(self):
         from theory_x.memory import episodic

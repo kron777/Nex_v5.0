@@ -54,20 +54,21 @@ _GHOST_FLAG_SALIENCE = 0.9
 _HELD_TENSION_SALIENCE = 0.7
 
 
-def _nearest_affect(dyn_reader, ts: float) -> tuple[Optional[float], Optional[str]]:
+def _nearest_affect(dyn_reader, ts: float) -> tuple[Optional[float], Optional[str], str]:
+    """Return the association and the outcome of the observation, separately."""
     try:
         row = dyn_reader.read_one(
             "SELECT bound_at, synthesis FROM self_state_history "
-            "ORDER BY ABS(bound_at - ?) LIMIT 1",
+            "ORDER BY ABS(bound_at - ?), bound_at ASC LIMIT 1",
             (ts,),
         )
+        if row is None or row["bound_at"] is None:
+            return None, None, "no_snapshot"
+        if abs(row["bound_at"] - ts) > _AFFECT_MAX_GAP_S:
+            return None, None, "no_snapshot"
+        return row["bound_at"], row["synthesis"], "bound"
     except Exception:
-        return None, None
-    if row is None or row["bound_at"] is None:
-        return None, None
-    if abs(row["bound_at"] - ts) > _AFFECT_MAX_GAP_S:
-        return None, None
-    return row["bound_at"], row["synthesis"]
+        return None, None, "unavailable"
 
 
 def _clip(text: str, n: int = 200) -> str:
@@ -187,20 +188,23 @@ def record_episodes(
     for c in candidates:
         if _already_recorded(dyn_reader, c["source_kind"], c["source_id"]):
             continue
-        affect_bound_at, affect_synthesis = _nearest_affect(dyn_reader, c["created_at"])
+        affect_bound_at, affect_synthesis, affect_status = _nearest_affect(
+            dyn_reader, c["created_at"],
+        )
         try:
             dyn_writer.write(
                 "INSERT INTO episodes "
                 "(created_at, source_kind, source_id, what, salience, "
-                "affect_bound_at, affect_synthesis, recorded_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "affect_bound_at, affect_synthesis, affect_lookup_status, recorded_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (c["created_at"], c["source_kind"], c["source_id"], c["what"],
-                 c["salience"], affect_bound_at, affect_synthesis, time.time()),
+                 c["salience"], affect_bound_at, affect_synthesis, affect_status, time.time()),
             )
         except Exception:
             continue
         c["affect_bound_at"] = affect_bound_at
         c["affect_synthesis"] = affect_synthesis
+        c["affect_lookup_status"] = affect_status
         recorded.append(c)
     return recorded
 
@@ -244,9 +248,23 @@ def reconstruct_episode(dyn_reader, around_ts: float, window_s: float = 1800.0) 
         return None
     row = dict(row)
     when = time.strftime("%Y-%m-%d %H:%M", time.localtime(row["created_at"]))
-    if row["affect_synthesis"]:
-        account = f"Around {when}, {row['what']} At the time, {row['affect_synthesis']}"
+    prefix = f"Around {when}, {row['what']}"
+    if row["affect_synthesis"] and row["affect_bound_at"] is not None:
+        delta = row["affect_bound_at"] - row["created_at"]
+        if delta > 0:
+            timing = f"In a snapshot {delta:.1f} seconds later"
+        elif delta < 0:
+            timing = f"In a snapshot {-delta:.1f} seconds earlier"
+        else:
+            timing = "In a snapshot at the same recorded time"
+        account = f"{prefix} {timing}, {row['affect_synthesis']}"
+    elif row.get("affect_lookup_status") == "no_snapshot":
+        account = f"{prefix} (no affect snapshot was close enough in time)"
+    elif row.get("affect_lookup_status") == "unavailable":
+        account = f"{prefix} (affect lookup was unavailable when recorded)"
+    elif row.get("affect_lookup_status") == "bound":
+        account = f"{prefix} (associated snapshot has no recorded synthesis)"
     else:
-        account = f"Around {when}, {row['what']} (no affect snapshot was close enough in time)"
+        account = f"{prefix} (affect association provenance is unknown)"
     row["account"] = account
     return row

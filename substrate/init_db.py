@@ -387,6 +387,8 @@ _MIGRATIONS: dict[str, list[str]] = {
         "ON belief_edges(review_status)",
     ],
     "dynamic": [
+        # NULL denotes a legacy episode whose affect lookup outcome is unknown.
+        "ALTER TABLE episodes ADD COLUMN affect_lookup_status TEXT",
         "CREATE TABLE IF NOT EXISTS daemon_kv ("
         "key TEXT PRIMARY KEY, value TEXT, updated_at REAL)",
         "ALTER TABLE daemon_kv ADD COLUMN updated_at REAL",
