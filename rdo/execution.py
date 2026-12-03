@@ -111,7 +111,20 @@ def _run_test(test_file: str, repo_dir: str,
     try:
         r = subprocess.run([sys.executable, "-m", "pytest", relative, "-q"],
                            cwd=repo_dir, capture_output=True, text=True, timeout=120)
-        return ("passed" if r.returncode == 0 else "failed"), (r.returncode == 0)
+        # pytest ExitCode: only 1 is a completed failing test run. Interrupt,
+        # collection/usage/internal errors and no collected tests are gaps,
+        # not demonstrated behavioral regressions.
+        if r.returncode == 0:
+            return "passed", True
+        if r.returncode == 1:
+            return "failed", False
+        status = {
+            2: "interrupted_or_collection_error",
+            3: "internal_error",
+            4: "usage_error",
+            5: "no_tests_collected",
+        }.get(r.returncode, "error")
+        return status, None
     except (OSError, subprocess.SubprocessError):
         return "error", None
 

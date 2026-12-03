@@ -74,6 +74,41 @@ def test_failing_test_overrides_a_completion_claim(tmp_path):
     assert rec["verification"]["dimensions"]["guard"]["test_verified"]["status"] == "failed"
 
 
+def test_collection_errors_and_empty_suites_are_evidence_gaps(tmp_path):
+    from rdo.memory import compare, derive_lessons
+
+    for source, status in [
+        ("", "no_tests_collected"),
+        ("raise RuntimeError('fixture collection refusal')\n", "interrupted_or_collection_error"),
+    ]:
+        rec = _verify_slice(tmp_path, {"guard.py": _GUARD_OK, "test_guard.py": source})
+        dim = rec["verification"]["dimensions"]["guard"]
+        assert rec["verdict"] == "partial"
+        assert dim["test_verified"]["status"] == status
+        assert dim["ledger_state"] == "SOURCE_CONFIRMED"
+        actual = ex.feedback_to_learning(rec)
+        assert actual["verification_gaps"] == ["guard"]
+        assert actual["failed_verifications"] == []
+        assert "regressions" not in actual
+        cycle = CycleRecord(id="c", objective="guard", kind=NATIVE_PLANNING)
+        cycle.actual = actual
+        assert not any(p.key.startswith("regression_risk:")
+                       for p in derive_lessons(cycle, compare(cycle)))
+
+
+def test_pytest_exit_code_mapping_keeps_test_failure_distinct(tmp_path, monkeypatch):
+    (tmp_path / "test_guard.py").write_text(_TEST_OK, encoding="utf-8")
+    for code, expected in [
+        (0, ("passed", True)), (1, ("failed", False)),
+        (2, ("interrupted_or_collection_error", None)),
+        (3, ("internal_error", None)), (4, ("usage_error", None)),
+        (5, ("no_tests_collected", None)), (-9, ("error", None)),
+    ]:
+        monkeypatch.setattr(ex.subprocess, "run", lambda *a, **kw:
+                            subprocess.CompletedProcess(a, code, stdout="", stderr=""))
+        assert ex._run_test("test_guard.py", str(tmp_path), ["test_guard.py"]) == expected
+
+
 def test_source_without_test_is_partial(tmp_path):
     req = {"guard": {"source_signature": r"def guard", "source_path": "guard.py"}}  # no test_file
     rec = _verify_slice(tmp_path, {"guard.py": _GUARD_OK}, req=req)
