@@ -380,8 +380,8 @@ def _release_matching(cx, by, text, ts, ref, counterparty=None) -> int:
         topic = set(json.loads(r["claimed_state"])["discharge"].get("topic") or
                     _tokens(json.loads(r["claimed_state"])["obligation"]))
         if topic and len(topic & words) >= min(2, len(topic)):
-            record_release(r["id"], by, ts, ref, cx=cx)
-            n += 1
+            if record_release(r["id"], by, ts, ref, cx=cx):
+                n += 1
     return n
 
 
@@ -392,25 +392,28 @@ def record_release(
     ref,
     cx=None,
     conversations_writer: Writer | None = None,
-) -> None:
-    """Record a release; caller transaction or canonical conversations Writer."""
-    if cx is not None:
-        cx.execute(
+) -> bool:
+    """Record the first release of an open commitment; never overwrite history.
+
+    Return whether the guarded transition changed one row. Attribution and
+    deadline/chronology triggers still apply to eligible updates.
+    """
+    def _release(conn):
+        cur = conn.execute(
             "UPDATE commitments SET released_by=?, released_at=?, release_ref=? "
-            "WHERE id=?",
+            "WHERE id=? AND state='open' AND released_by IS NULL",
             (by, at, ref, commitment_id),
         )
-        return
+        return cur.rowcount == 1
+
+    if cx is not None:
+        return _release(cx)
     owns_writer = conversations_writer is None
     writer = conversations_writer
     try:
         if writer is None:
             writer = Writer(str(CONVERSATIONS_DB), name="commitments_release")
-        writer.write(
-            "UPDATE commitments SET released_by=?, released_at=?, release_ref=? "
-            "WHERE id=?",
-            (by, at, ref, commitment_id),
-        )
+        return writer.transaction(_release)
     finally:
         if owns_writer and writer is not None:
             writer.close()

@@ -246,6 +246,30 @@ class TestReleaseGuard(_Store):
         self.assertEqual(len(self._rows()), 1)
 
 
+    def test_release_is_first_write_only_and_terminal_history_is_preserved(self):
+        cid = self._commit()
+        self.assertTrue(C.record_release(cid, "counterparty", T0 + 60, "chat:first"))
+        first = self._rows()[0]
+        self.assertFalse(C.record_release(cid, "self", T0 + 120, "fountain:later"))
+        self.assertEqual(self._rows()[0], first)
+        X.reconcile(now=T0 + 3 * HOUR)
+        terminal = self._rows()[0]
+        self.assertEqual(terminal["state"], "released")
+        self.assertFalse(C.record_release(cid, "self", T0 + 180, "fountain:overwrite"))
+        self.assertEqual(self._rows()[0], terminal)
+        self.assertFalse(C.record_release(999999, "self", T0 + 180, "absent"))
+
+    def test_direct_release_cannot_modify_an_unreleased_terminal_commitment(self):
+        cid = self._commit("I will reflect on the threshold problem within 2 hours.")
+        self._fire(T0 + HOUR, "An unrelated operational observation about the weather")
+        X.reconcile(now=T0 + 3 * HOUR)
+        terminal = self._rows()[0]
+        self.assertNotEqual(terminal["state"], "open")
+        self.assertIsNone(terminal["released_by"])
+        self.assertFalse(C.record_release(cid, "self", T0 + 60, "late-arriving"))
+        self.assertEqual(self._rows()[0], terminal)
+
+
 class TestTerminals(_Store):
     """Positive evidence only; released is an act; no opportunity is not a breach."""
 
