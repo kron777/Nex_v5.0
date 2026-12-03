@@ -81,6 +81,7 @@ _MIGRATIONS: dict[str, list[str]] = {
         "reason TEXT NOT NULL DEFAULT '', "
         "added_at REAL NOT NULL)",
         "CREATE INDEX IF NOT EXISTS idx_blacklist_pattern ON belief_blacklist(pattern)",
+        "ALTER TABLE beliefs ADD COLUMN last_resumed_at INTEGER",
         "ALTER TABLE beliefs ADD COLUMN reinforce_count INTEGER NOT NULL DEFAULT 0",
         "ALTER TABLE beliefs ADD COLUMN use_count INTEGER NOT NULL DEFAULT 0",
         "ALTER TABLE beliefs ADD COLUMN erosion_stage TEXT NOT NULL DEFAULT 'external'",
