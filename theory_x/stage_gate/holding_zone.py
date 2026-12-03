@@ -132,45 +132,61 @@ class HoldingZone:
         """Increment corroboration_count. Returns new count or -1 on error."""
         now = time.time()
         try:
-            self._writer.write(
-                "UPDATE held_thoughts "
-                "SET corroboration_count = corroboration_count + 1, last_seen_at = ? "
-                "WHERE id = ? AND status = 'holding'",
-                (now, held_id),
-            )
-            row = self._reader.read_one(
-                "SELECT corroboration_count FROM held_thoughts WHERE id = ?",
-                (held_id,),
-            )
-            return row["corroboration_count"] if row else -1
+            def _increment(conn):
+                changed = conn.execute(
+                    "UPDATE held_thoughts "
+                    "SET corroboration_count = corroboration_count + 1, last_seen_at = ? "
+                    "WHERE id = ? AND status = 'holding'",
+                    (now, held_id),
+                )
+                if changed.rowcount != 1:
+                    return -1
+                row = conn.execute(
+                    "SELECT corroboration_count FROM held_thoughts WHERE id = ?",
+                    (held_id,),
+                ).fetchone()
+                return int(row[0]) if row else -1
+            return self._writer.transaction(_increment)
         except Exception as exc:
             errors.record(f"increment_corroboration error: {exc}",
                           source=_LOG_SOURCE, exc=exc)
             return -1
 
-    def mark_resolved(self, held_id: int, terminal_status: str,
-                      action_reason: str, trigger_preview: str = "") -> None:
-        """Write terminal status and audit row. No-op if row is already terminal."""
+    def _transition_with_audit(self, held_id: int, expected_status: str,
+                               terminal_status: str, action_reason: str,
+                               trigger_preview: str = "") -> bool:
+        """Commit exactly one guarded state transition and its audit together."""
         try:
-            self._writer.write(
-                "UPDATE held_thoughts SET status = ? "
-                "WHERE id = ? AND status = 'holding'",
-                (terminal_status, held_id),
-            )
-            self._writer.write(
-                "INSERT INTO held_resolutions "
-                "(held_id, ts, action, reason, trigger_packet_preview) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (
-                    held_id,
-                    time.time(),
-                    terminal_status,
-                    action_reason,
-                    trigger_preview[:80],
-                ),
-            )
+            now = time.time()
+
+            def _transition(conn):
+                changed = conn.execute(
+                    "UPDATE held_thoughts SET status=? WHERE id=? AND status=?",
+                    (terminal_status, held_id, expected_status),
+                )
+                if changed.rowcount != 1:
+                    return False
+                audit = conn.execute(
+                    "INSERT INTO held_resolutions "
+                    "(held_id, ts, action, reason, trigger_packet_preview) "
+                    "VALUES (?, ?, ?, ?, ?)",
+                    (held_id, now, terminal_status, action_reason, trigger_preview[:80]),
+                )
+                if audit.rowcount != 1:
+                    raise RuntimeError("held transition audit was not written")
+                return True
+
+            return self._writer.transaction(_transition)
         except Exception as exc:
-            errors.record(f"mark_resolved error: {exc}", source=_LOG_SOURCE, exc=exc)
+            errors.record(f"held transition error: {exc}", source=_LOG_SOURCE, exc=exc)
+            return False
+
+    def mark_resolved(self, held_id: int, terminal_status: str,
+                      action_reason: str, trigger_preview: str = "") -> bool:
+        """Return True only when an active held thought and audit commit."""
+        return self._transition_with_audit(
+            held_id, "holding", terminal_status, action_reason, trigger_preview,
+        )
 
     def accept_corroborated(self, held_id: int, row: dict,
                             trigger_preview: str = "") -> Optional[int]:
@@ -311,30 +327,11 @@ class HoldingZone:
         action: str,
         reason: str,
         reshaped_preview: Optional[str] = None,
-    ) -> None:
-        """Write terminal status and audit row for a reshape_pending thought."""
-        try:
-            self._writer.write(
-                "UPDATE held_thoughts SET status = ? "
-                "WHERE id = ? AND status = 'reshape_pending'",
-                (action, held_id),
-            )
-            self._writer.write(
-                "INSERT INTO held_resolutions "
-                "(held_id, ts, action, reason, trigger_packet_preview) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (
-                    held_id,
-                    time.time(),
-                    action,
-                    reason,
-                    (reshaped_preview or "")[:80],
-                ),
-            )
-        except Exception as exc:
-            errors.record(
-                f"mark_reshape_complete error: {exc}", source=_LOG_SOURCE, exc=exc
-            )
+    ) -> bool:
+        """Record reshape terminal state and audit as one guarded transition."""
+        return self._transition_with_audit(
+            held_id, "reshape_pending", action, reason, reshaped_preview or "",
+        )
 
     def fade_stale(self, now_ts: float,
                    max_age_seconds: float = _FADE_SECONDS) -> int:
@@ -348,16 +345,19 @@ class HoldingZone:
             )
             if not stale:
                 return 0
+            faded = 0
             for row in stale:
-                self.mark_resolved(
+                if self.mark_resolved(
                     row["id"], "faded",
                     f"stale_after_{int(max_age_seconds)}s",
+                ):
+                    faded += 1
+            if faded:
+                errors.record(
+                    f"holding_zone: faded {faded} stale held thoughts",
+                    source=_LOG_SOURCE, level="INFO",
                 )
-            errors.record(
-                f"holding_zone: faded {len(stale)} stale held thoughts",
-                source=_LOG_SOURCE, level="INFO",
-            )
-            return len(stale)
+            return faded
         except Exception as exc:
             errors.record(f"fade_stale error: {exc}", source=_LOG_SOURCE, exc=exc)
             return 0
