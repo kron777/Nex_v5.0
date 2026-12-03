@@ -11,8 +11,9 @@ from tests.test_fountain import _make_env, _cleanup, _mock_dynamic_state
 
 
 @pytest.mark.parametrize("enabled", [False, True])
+@pytest.mark.parametrize("render_second", [False, True])
 def test_prior_completed_focal_reaches_recall_and_survives_aborted_attempt(
-        enabled, monkeypatch):
+        enabled, render_second, monkeypatch):
     flags = {
         "NEX5_ASSOC_RECALL": "1" if enabled else "0",
         "NEX5_ASSOC_N": "1",
@@ -89,6 +90,7 @@ def test_prior_completed_focal_reaches_recall_and_survives_aborted_attempt(
             assert gen._recall_focal_item == topics[0]
             assert all(text not in prompts[0] for text in related)
 
+            monkeypatch.setenv("NEX5_OWN_CONTENT_RENDER", "1" if render_second else "0")
             assert gen.generate(ds, readers["beliefs"], stop_event=stop) is None
             assert stop.is_set()
             assert gen._last_focal_item == topics[1]
@@ -97,15 +99,17 @@ def test_prior_completed_focal_reaches_recall_and_survives_aborted_attempt(
                 "SELECT COUNT(*) AS n FROM fountain_events"
             )["n"] == 1
             stop.clear()
+            monkeypatch.setenv("NEX5_OWN_CONTENT_RENDER", "1")
 
             assert gen.generate(ds, readers["beliefs"])
             assert gen._recall_focal_item == topics[2]
             assert len(prompts) == 3
-            assert (related[0] in prompts[1]) == enabled
-            # The existing 6h shown damper has consumed the first candidate;
-            # a second candidate from the SAME committed thread is available.
-            assert (related[1] in prompts[2]) == enabled
-            assert related[0] not in prompts[2]
+            assert (related[0] in prompts[1]) == (enabled and render_second)
+            # Transport acknowledged the first recall only if it was rendered.
+            # An unrendered selection must remain eligible on the next attempt.
+            expected = 1 if render_second else 0
+            assert (related[expected] in prompts[2]) == enabled
+            assert related[1 - expected] not in prompts[2]
             rows = readers["dynamic"].read(
                 "SELECT id, focal_item FROM fountain_events ORDER BY id"
             )
@@ -114,7 +118,7 @@ def test_prior_completed_focal_reaches_recall_and_survives_aborted_attempt(
                 "SELECT belief_id FROM fountain_retrieval_log WHERE fire_id=? AND slot='own_render'",
                 (rows[-1]["id"],),
             )}
-            assert (ids[1] in received) == enabled
+            assert (ids[expected] in received) == enabled
 
             # Explicit cadence control for the no-focal quiescent route.
             gen._total_fires = 4

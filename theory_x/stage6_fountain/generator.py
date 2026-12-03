@@ -1959,6 +1959,7 @@ class FountainGenerator:
             return None
         # Reset for each build, including callers that provide a test builder.
         self._stillness_tracked_world_input = False
+        self._assoc_pending = None
         if trace is None:
             prompt, retrieval_manifest = self._build_prompt(
                 status, belief_count, tier_dist, disturbance=disturbance, koan=koan,
@@ -2445,6 +2446,10 @@ class FountainGenerator:
                              self_report_examples=False),
                 beliefs=None,
             )
+            # A successful normal request reached the receiver even when
+            # shutdown arrived during transport. HOLD, alternate emitters,
+            # and failed/unknown transport do not acknowledge staged recall.
+            self._ack_associative_recall(retrieval_manifest)
             if _stopping():
                 return None
             thought = resp.text.strip()
@@ -3514,8 +3519,9 @@ class FountainGenerator:
 
         Dampers (R52, mandatory): dedicated slots (caller steals them from the
         recency own-budget, never merges); overlap ranked at query time, never a
-        stored score; a 6h per-thread already-shown set so the burst doesn't
-        re-serve the same priors every fire. Pool is own content, tier<8 (so it
+        stored score; a 6h per-thread already-shown set acknowledged only
+        after a successful normal request carrying rendered recall IDs.
+        Pool is own content, tier<8 (so it
         sees her own conclusions, unlike BeliefRetriever's tier-6-blind pool),
         recency-ordered but wide (NEX5_ASSOC_POOL, default 1500 ~ weeks) so it
         reaches PAST the immediate recency window.
@@ -3523,6 +3529,7 @@ class FountainGenerator:
         FAIL-SAFE: returns [] on any error or when there is no thread yet — the
         caller then falls back to pure recency/nearness. Never stalls a fire.
         """
+        self._assoc_pending = None
         try:
             query = getattr(self, "_recall_focal_item", None)
             if not query or self._beliefs_reader is None:
@@ -3568,12 +3575,29 @@ class FountainGenerator:
                 scored.append((ov / len(q_set), bid, r))
             scored.sort(key=lambda x: x[0], reverse=True)
             top = scored[:n]
-            for _s, bid, _r in top:
-                seen[bid] = now
             shown[query] = seen
+            self._assoc_pending = (query, frozenset(bid for _s, bid, _r in top))
             return [dict(r) for _s, _bid, r in top]
         except Exception:
+            self._assoc_pending = None
             return []
+
+    def _ack_associative_recall(self, retrieval_manifest) -> None:
+        """Spend the recall damper only on rendered IDs in an acknowledged request."""
+        pending = getattr(self, "_assoc_pending", None)
+        self._assoc_pending = None
+        if pending is None:
+            return
+        try:
+            query, selected = pending
+            delivered = selected & own_signature(retrieval_manifest)
+            if delivered:
+                seen = self._assoc_shown.setdefault(query, {})
+                now = time.time()
+                for bid in delivered:
+                    seen[bid] = now
+        except Exception:
+            pass  # optional accounting must not change a successful voice result
 
     def _retrieve_context_beliefs(self, own_n: int = 7, seed_n: int = 2) -> list:  # noqa: E501
         """Retrieve beliefs for fountain context.
@@ -3601,6 +3625,7 @@ class FountainGenerator:
         Residue: up to 2 beliefs from the previous cycle are prepended as candidates.
         Reanimation: every 20th fire, one dormant belief is prepended.
         """
+        self._assoc_pending = None
         if self._beliefs_reader is None:
             return []
         from theory_x.diversity.boost import BOOST_TIME_BONUS_SECONDS

@@ -51,6 +51,13 @@ def _assoc(shim, n):
     return FountainGenerator._associative_recall.__get__(shim, _Shim)(n)
 
 
+def _ack(shim, rows):
+    from theory_x.stage6_fountain.generator import FountainGenerator
+    FountainGenerator._ack_associative_recall.__get__(shim, _Shim)(
+        [(r["id"], "own_render", i, None) for i, r in enumerate(rows)]
+    )
+
+
 class TestAssociativeRecall(unittest.TestCase):
 
     def setUp(self):
@@ -111,9 +118,15 @@ class TestAssociativeRecall(unittest.TestCase):
         shim = _Shim(self.r, "bitcoin ethereum markets")
         first = _assoc(shim, 2)
         self.assertEqual(len(first), 2)
-        # same thread again within 6h: both already shown -> nothing new
+        # Selection alone does not spend the damper.
         second = _assoc(shim, 2)
-        self.assertEqual(second, [])
+        self.assertEqual(second, first)
+        # Acknowledge one rendered row, leaving the other available.
+        _ack(shim, second[:1])
+        remaining = _assoc(shim, 2)
+        self.assertEqual(remaining, second[1:])
+        _ack(shim, remaining)
+        self.assertEqual(_assoc(shim, 2), [])
 
     def test_fail_safe_on_reader_error(self):
         class _Boom:
