@@ -222,26 +222,27 @@ class SocialPresence:
 
     # ── Voice / style aspect ──────────────────────────────────────────────────
 
-    def _voice_style(self) -> dict:
+    def _voice_style(self, *, now: Optional[float] = None) -> dict:
         """§3.1 — observed voice + style metrics from recent outputs."""
-        cutoff = time.time() - self._OUTPUT_WINDOW_S
+        now = time.time() if now is None else now
+        cutoff = now - self._OUTPUT_WINDOW_S
 
         # Collect outputs: assistant messages
         msg_rows = self._cr.read(
             "SELECT content FROM messages "
-            "WHERE role = 'nex' AND timestamp > ?",
-            (int(cutoff),),
+            "WHERE role = 'nex' AND timestamp > ? AND timestamp <= ?",
+            (int(cutoff), now),
         )
         # Speech queue (in beliefs.db, queued_at REAL)
         sq_rows = self._br.read(
-            "SELECT content FROM speech_queue WHERE queued_at > ?",
-            (cutoff,),
+            "SELECT content FROM speech_queue WHERE queued_at > ? AND queued_at <= ?",
+            (cutoff, now),
         )
         # Self-authored beliefs
         belief_rows = self._br.read(
             f"SELECT content FROM beliefs "
-            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ?",
-            (int(cutoff),),
+            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ? AND created_at <= ?",
+            (int(cutoff), now),
         )
 
         all_texts = [
@@ -285,9 +286,9 @@ class SocialPresence:
 
     # ── Engagement patterns aspect ────────────────────────────────────────────
 
-    def _engagement(self) -> dict:
+    def _engagement(self, *, now: Optional[float] = None) -> dict:
         """§3.3 — observed engagement patterns from interaction history."""
-        now = time.time()
+        now = time.time() if now is None else now
         cutoff_5m = int(now) - self._OUTPUT_WINDOW_S
         cutoff_latency = int(now) - self._LATENCY_WINDOW_S
         cutoff_session = int(now) - self._ACTIVE_SESSION_WINDOW_S
@@ -295,30 +296,30 @@ class SocialPresence:
         # Response count last 5m
         resp_row = self._cr.read_one(
             "SELECT COUNT(*) AS n FROM messages "
-            "WHERE role = 'nex' AND timestamp > ?",
-            (cutoff_5m,),
+            "WHERE role = 'nex' AND timestamp > ? AND timestamp <= ?",
+            (cutoff_5m, now),
         )
         response_count = int(resp_row["n"]) if resp_row else 0
 
         # Active conversations last hour
         active_row = self._cr.read_one(
             "SELECT COUNT(DISTINCT session_id) AS n FROM messages "
-            "WHERE timestamp > ?",
-            (cutoff_session,),
+            "WHERE timestamp > ? AND timestamp <= ?",
+            (cutoff_session, now),
         )
         active_count = int(active_row["n"]) if active_row else 0
 
         active_sess_rows = self._cr.read(
-            "SELECT DISTINCT session_id FROM messages WHERE timestamp > ? LIMIT 20",
-            (cutoff_session,),
+            "SELECT DISTINCT session_id FROM messages WHERE timestamp > ? AND timestamp <= ? LIMIT 20",
+            (cutoff_session, now),
         )
         active_sessions = [r["session_id"] for r in active_sess_rows]
 
         # Average response latency: pair stored NEX turns with preceding user turns
         latency_rows = self._cr.read(
             "SELECT session_id, role, timestamp FROM messages "
-            "WHERE timestamp > ? ORDER BY session_id, timestamp, id",
-            (cutoff_latency,),
+            "WHERE timestamp > ? AND timestamp <= ? ORDER BY session_id, timestamp, id",
+            (cutoff_latency, now),
         )
         latencies: list[float] = []
         if latency_rows:
@@ -344,9 +345,9 @@ class SocialPresence:
         # Topic diversity: distinct tag themes from recent self-authored beliefs
         tag_rows = self._br.read(
             f"SELECT tags FROM beliefs "
-            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ? "
+            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ? AND created_at <= ? "
             "ORDER BY created_at DESC LIMIT 20",
-            (cutoff_5m,),
+            (cutoff_5m, now),
         )
         theme_freq: dict[str, int] = {}
         for r in tag_rows:
@@ -450,12 +451,13 @@ class SocialPresence:
 
     def current_state(self) -> dict:
         """Full social-presence view, computed live. Never written to disk here."""
-        v = self._voice_style()
-        e = self._engagement()
+        now = time.time()
+        v = self._voice_style(now=now)
+        e = self._engagement(now=now)
         v["self_report"] = self._build_voice_self_report(v)
         e["self_report"] = self._build_engagement_self_report(e)
         return {
-            "taken_at": time.time(),
+            "taken_at": now,
             "voice_style": v,
             "engagement": e,
         }

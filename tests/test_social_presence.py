@@ -405,6 +405,43 @@ class TestEngagementSelfReport(unittest.TestCase):
         self.assertIn("0.0 seconds", e["self_report"])
         self.assertNotIn("unavailable", e["self_report"])
 
+    def test_social_observation_excludes_future_messages_and_topics(self):
+        from unittest.mock import patch
+        now = int(time.time())
+        w = self.writers["conversations"]
+        for session, role, ts, content in (
+            ("present", "user", now - 30, "Question"),
+            ("present", "nex", now - 23, "Present reply"),
+            ("future", "user", now + 10, "Future question"),
+            ("future", "nex", now + 21, "Future reply"),
+        ):
+            w.write("INSERT INTO messages (session_id,role,content,timestamp) VALUES (?,?,?,?)",
+                    (session, role, content, ts))
+        from theory_x.stage_social import social_presence as social
+        bw = self.writers["beliefs"]
+        for ts, topic in ((now - 10, "presenttopic"), (now + 21, "futuretopic")):
+            bw.write("INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked,tags) "
+                     "VALUES (?,6,0.6,?,'fountain_insight','systems',0,?)",
+                     ("An observation of " + topic, ts, '["' + topic + '"]'))
+        sp = _make_sp(self.writers, self.readers)
+        with patch.object(social.time, "time", return_value=now):
+            state = sp.current_state()
+        e = state["engagement"]
+        self.assertEqual(state["taken_at"], now)
+        self.assertEqual(e["response_count_5m"], 1)
+        self.assertEqual(e["active_sessions"], ["present"])
+        self.assertEqual(e["response_latency_sample_count"], 1)
+        self.assertEqual(e["avg_response_latency_s"], 7.0)
+        self.assertNotIn("futuretopic", e["recent_topics"])
+        self.assertIn("presenttopic", e["recent_topics"])
+        self.assertNotIn("futuretopic", [r["word"] for r in state["voice_style"]["vocabulary_top_words"]])
+        with patch.object(social.time, "time", return_value=now + 21):
+            later = sp.current_state()["engagement"]
+        self.assertEqual(later["response_count_5m"], 2)
+        self.assertEqual(later["response_latency_sample_count"], 2)
+        self.assertEqual(later["avg_response_latency_s"], 9.0)
+        self.assertIn("futuretopic", later["recent_topics"])
+
     def test_engagement_self_report_mentions_focus(self):
         _seed_fountain_beliefs(self.writers, n=3)
         sp = _make_sp(self.writers, self.readers)
