@@ -923,7 +923,7 @@ def _select_wide_mode(seeds, drift_fallback_prob=0.30):
             _c = connect(str(_dbp_wm()["beliefs"]), timeout=5)
             _rows = _c.execute(
                 "SELECT content FROM beliefs WHERE source='precipitated_from_sense' "
-                "AND length(content) > 25 ORDER BY rowid DESC LIMIT 40").fetchall()
+                "AND tier < 8 AND length(content) > 25 ORDER BY rowid DESC LIMIT 40").fetchall()
             _c.close()
             import re as _re_wm
             # exclude self-narration AND koan/tao/philosophy content — the wide
