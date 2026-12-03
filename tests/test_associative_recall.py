@@ -43,7 +43,7 @@ class _Shim:
     """Minimal stand-in exposing only what _associative_recall reads."""
     def __init__(self, reader, focal):
         self._beliefs_reader = reader
-        self._last_focal_item = focal
+        self._recall_focal_item = focal
 
 
 def _assoc(shim, n):
