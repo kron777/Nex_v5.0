@@ -1207,53 +1207,11 @@ class FountainGenerator:
             base_speak_probability=float(os.environ.get("NEX5_SPEECH_PROB", 1.0)),
             initial_ts=_gov_initial_ts,
         )
-        # Schema migration: fountain_retrieval_log in dynamic.db.
-        # belief_id is stored as a bare integer (no cross-DB FK — beliefs live in
-        # beliefs.db, not dynamic.db; SQLite does not support cross-file FKs).
+        # Retrieval history is a persistent cognitive/evidence input, not a
+        # disposable cache. Schema maintenance is independent of warrant logging.
         try:
-            # Drop the table if it was created with the old (broken) cross-DB FK schema.
-            # NEX5_WARRANT_RECORD (default OFF): that drop was a one-off migration
-            # left running unconditionally, so it destroyed the whole log on every
-            # restart and per-belief retrieval use could never accrue. When armed,
-            # drop ONLY if the old FK into beliefs is actually present.
-            _drop_rlog = True
-            if os.environ.get("NEX5_WARRANT_RECORD") == "1":
-                try:
-                    _fks = self._dynamic_reader.read(
-                        "PRAGMA foreign_key_list(fountain_retrieval_log)")
-                    _drop_rlog = any(r["table"] == "beliefs" for r in _fks)
-                except Exception:
-                    _drop_rlog = False      # can't tell -> keep the data
-            if _drop_rlog:
-                self._dynamic_writer.write(
-                    "DROP TABLE IF EXISTS fountain_retrieval_log"
-                )
-                self._dynamic_writer.write(
-                    "DROP INDEX IF EXISTS idx_fountain_retrieval_log_fire"
-                )
-                self._dynamic_writer.write(
-                    "DROP INDEX IF EXISTS idx_fountain_retrieval_log_ts"
-                )
-            self._dynamic_writer.write(
-                "CREATE TABLE IF NOT EXISTS fountain_retrieval_log ("
-                "    id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                "    fire_id INTEGER NOT NULL,"
-                "    belief_id INTEGER NOT NULL,"
-                "    slot TEXT NOT NULL,"
-                "    rank INTEGER,"
-                "    boost_value REAL,"
-                "    ts REAL NOT NULL,"
-                "    FOREIGN KEY (fire_id) REFERENCES fountain_events(id)"
-                ")"
-            )
-            self._dynamic_writer.write(
-                "CREATE INDEX IF NOT EXISTS idx_fountain_retrieval_log_fire "
-                "ON fountain_retrieval_log(fire_id)"
-            )
-            self._dynamic_writer.write(
-                "CREATE INDEX IF NOT EXISTS idx_fountain_retrieval_log_ts "
-                "ON fountain_retrieval_log(ts)"
-            )
+            from theory_x.stage6_fountain.retrieval_history import ensure_retrieval_history
+            ensure_retrieval_history(self._dynamic_writer)
         except Exception as e:
             error_channel.record(
                 f"fountain_retrieval_log schema init failed: {e}",
@@ -1262,13 +1220,10 @@ class FountainGenerator:
 
         # 2026-08-08 (round 37): PROMPT BLOCK MANIFEST.
         #
-        # fountain_retrieval_log above records which BELIEFS entered a prompt,
-        # but only for three slots (seed, own_sense, spectrum) and -- note the
-        # DROP TABLE at the top of this method -- it is destroyed on every
-        # restart, so it can never answer a retrospective question. Rounds 31,
-        # 32 and 33 each had to reconstruct "which block carried X into this
-        # fire" by live-sampling /tmp/nex5_last_prompt.log, which holds exactly
-        # one prompt and is overwritten every fire.
+        # fountain_retrieval_log above records which BELIEFS entered a prompt.
+        # The separate block manifest records non-belief prompt structure too.
+        # Both histories survive construction; the old unconditional retrieval
+        # table drop was removed so restraint and retrospective queries agree.
         #
         # This table records the SHAPE of every prompt: one row per block, with
         # a content hash, its length, its ordinal position, and a bounded

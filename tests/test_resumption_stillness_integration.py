@@ -22,7 +22,7 @@ def test_resumption_and_stillness_composed_receiving_path(arm, monkeypatch):
     # Control feature variants rather than depending on the operator's flags.
     flags = {
         "NEX5_OWN_CONTENT_RENDER": "1",
-        "NEX5_WARRANT_RECORD": "1",  # preserve historical retrieval log on reconstruction
+        "NEX5_WARRANT_RECORD": "0",  # valid history must survive even without warrant logging
         "NEX5_ASSOC_RECALL": "0",
         "NEX5_EDGE_WEIGHTED_FOUNTAIN": "0",
         "NEX5_GOVERNOR_OFF": "1",
