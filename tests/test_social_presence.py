@@ -466,6 +466,31 @@ class TestEngagementHistory(unittest.TestCase):
     def tearDown(self):
         _cleanup(self.writers, self.tmp)
 
+    def test_latency_history_preserves_legacy_unknown_empty_and_measured_zero(self):
+        from unittest.mock import patch
+        now = int(time.time())
+        w = self.writers["dynamic"]
+        # Simulate a snapshot created by the old writer (no coverage field).
+        w.write(
+            "INSERT INTO social_presence_snapshots "
+            "(taken_at,total_output_count_5m,response_count_5m,avg_response_latency_s,"
+            "active_conversation_count,topic_diversity) VALUES (?,0,0,0,0,0)",
+            (now - 20,),
+        )
+        sp = _make_sp(self.writers, self.readers)
+        with patch("theory_x.stage_social.social_presence.time.time", return_value=now - 10):
+            sp._snapshot()
+        for role in ("user", "nex"):
+            self.writers["conversations"].write(
+                "INSERT INTO messages (session_id,role,content,timestamp) VALUES (?,?,?,?)",
+                ("fixture", role, "fixture", now - 5),
+            )
+        with patch("theory_x.stage_social.social_presence.time.time", return_value=now):
+            sp._snapshot()
+        rows = sp.engagement_history()
+        self.assertEqual([r["response_latency_sample_count"] for r in rows], [None, 0, 1])
+        self.assertEqual([r["avg_response_latency_s"] for r in rows], [0.0, 0.0, 0.0])
+
     def test_engagement_history_returns_series(self):
         sp = _make_sp(self.writers, self.readers)
         sp._snapshot()

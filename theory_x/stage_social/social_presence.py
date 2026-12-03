@@ -419,11 +419,11 @@ class SocialPresence:
             "taken_at, total_output_count_5m, avg_sentence_length_words, "
             "question_ratio, vocab_distinctiveness, avg_arousal_during_outputs, "
             "vocabulary_top_words_json, voice_self_report, "
-            "response_count_5m, avg_response_latency_s, "
+            "response_count_5m, avg_response_latency_s, response_latency_sample_count, "
             "active_conversation_count, topic_diversity, "
             "recent_topics_json, active_sessions_json, "
             "engagement_self_report, tags"
-            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 state["taken_at"],
                 v["total_output_count_5m"],
@@ -435,6 +435,7 @@ class SocialPresence:
                 v["self_report"],
                 e["response_count_5m"],
                 e["avg_response_latency_s"],
+                e["response_latency_sample_count"],
                 e["active_conversation_count"],
                 e["topic_diversity"],
                 json.dumps(e["recent_topics"]),
@@ -504,10 +505,11 @@ class SocialPresence:
         return [dict(r) for r in rows]
 
     def engagement_history(self, window_s: int = 3600) -> list[dict]:
+        """Historic means with coverage: None=legacy unknown, 0=no pairs."""
         cutoff = time.time() - window_s
         rows = self._dr.read(
             "SELECT taken_at, response_count_5m, avg_response_latency_s, "
-            "active_conversation_count, topic_diversity "
+            "response_latency_sample_count, active_conversation_count, topic_diversity "
             "FROM social_presence_snapshots WHERE taken_at >= ? "
             "ORDER BY taken_at ASC",
             (cutoff,),
