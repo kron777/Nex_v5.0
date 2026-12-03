@@ -54,13 +54,16 @@ _GHOST_FLAG_SALIENCE = 0.9
 _HELD_TENSION_SALIENCE = 0.7
 
 
-def _nearest_affect(dyn_reader, ts: float) -> tuple[Optional[float], Optional[str], str]:
-    """Return the association and the outcome of the observation, separately."""
+def _nearest_affect(dyn_reader, ts: float, *, observed_at: Optional[float] = None
+                    ) -> tuple[Optional[float], Optional[str], str]:
+    """Return the nearest snapshot available by the observation cutoff."""
+    observed_at = time.time() if observed_at is None else observed_at
     try:
         row = dyn_reader.read_one(
             "SELECT bound_at, synthesis FROM self_state_history "
+            "WHERE bound_at <= ? "
             "ORDER BY ABS(bound_at - ?), bound_at ASC LIMIT 1",
-            (ts,),
+            (observed_at, ts),
         )
         if row is None or row["bound_at"] is None:
             return None, None, "no_snapshot"
@@ -186,10 +189,14 @@ def record_episodes(
     )
     recorded = []
     for c in candidates:
+        # All four sources share the same observation window. A future-dated
+        # event stays available for a later scan; it is not an episode yet.
+        if not window_start < c["created_at"] <= now:
+            continue
         if _already_recorded(dyn_reader, c["source_kind"], c["source_id"]):
             continue
         affect_bound_at, affect_synthesis, affect_status = _nearest_affect(
-            dyn_reader, c["created_at"],
+            dyn_reader, c["created_at"], observed_at=now,
         )
         try:
             dyn_writer.write(
@@ -218,7 +225,8 @@ def query_episodes(
     if os.environ.get(_FLAG) != "1":
         return []
     since = since if since is not None else 0.0
-    until = until if until is not None else time.time()
+    now = time.time()
+    until = min(until, now) if until is not None else now
     try:
         rows = dyn_reader.read(
             "SELECT * FROM episodes WHERE created_at >= ? AND created_at <= ? "
@@ -240,7 +248,7 @@ def reconstruct_episode(dyn_reader, around_ts: float, window_s: float = 1800.0) 
         row = dyn_reader.read_one(
             "SELECT * FROM episodes WHERE created_at >= ? AND created_at <= ? "
             "ORDER BY salience DESC, ABS(created_at - ?) ASC LIMIT 1",
-            (around_ts - window_s, around_ts + window_s, around_ts),
+            (around_ts - window_s, min(around_ts + window_s, time.time()), around_ts),
         )
     except Exception:
         return None

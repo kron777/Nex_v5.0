@@ -191,6 +191,43 @@ class TestFlagOnRecordsAllSources(unittest.TestCase):
         self.assertIsNone(recorded[0]["affect_bound_at"])
         self.assertIsNone(recorded[0]["affect_synthesis"])
 
+    def test_future_sources_and_affect_are_not_admitted_before_observation(self):
+        from theory_x.memory import episodic
+        now = time.time()
+        current = _seed_ghost_flag(self.writers, now - 20)
+        _seed_ghost_flag(self.writers, now + 10)
+        _seed_meta_event(self.writers, now + 10)
+        _seed_surprise(self.writers, now + 10, 0.95)
+        a = _seed_belief(self.writers, "Encoder supports repeatable measurement")
+        b = _seed_belief(self.writers, "Encoder needs recalibration")
+        _seed_held_tension(self.writers, now + 10, a, b)
+        _seed_self_state(self.writers, now - 100, synthesis="Observed past state")
+        _seed_self_state(self.writers, now + 1, synthesis="Not yet observed state")
+
+        def record(at):
+            return episodic.record_episodes(
+                self.readers["conversations"], self.readers["dynamic"],
+                self.writers["dynamic"], self.readers["beliefs"], now=at)
+
+        rows = record(now)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["source_id"], current)
+        self.assertEqual(rows[0]["affect_synthesis"], "Observed past state")
+        self.assertEqual(record(now), [])
+        later = record(now + 11)
+        self.assertEqual({r["source_kind"] for r in later},
+                         {"ghost_flag", "meta_cognition", "surprise", "held_tension"})
+        self.assertEqual(len(later), 4)
+        self.assertTrue(all(r["affect_synthesis"] == "Not yet observed state" for r in later))
+        self.assertEqual(record(now + 11), [])
+        # Default present-tense reads do not expose the deliberately future-dated
+        # fixture rows even though a later simulated scan has stored them.
+        from unittest.mock import patch
+        with patch("theory_x.memory.episodic.time.time", return_value=now):
+            self.assertEqual(len(episodic.query_episodes(self.readers["dynamic"])), 1)
+            self.assertIsNone(episodic.reconstruct_episode(
+                self.readers["dynamic"], now + 10, window_s=1))
+
     def test_idempotent_on_second_run(self):
         now = time.time()
         _seed_ghost_flag(self.writers, now - 60)
