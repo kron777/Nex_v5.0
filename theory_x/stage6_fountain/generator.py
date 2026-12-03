@@ -14,6 +14,7 @@ import os
 import re
 import time
 import threading
+from sqlite3 import OperationalError
 from typing import Optional
 
 logger = logging.getLogger("theory_x.stage6_fountain")
@@ -3604,7 +3605,8 @@ class FountainGenerator:
         time-bonus. A boost of B treats the belief as if created
         BOOST_TIME_BONUS_SECONDS × (B - 1.0) seconds more recently than its
         actual created_at. Bounded — boost yields a window of relevance,
-        then fresh content displaces it.
+        then fresh content displaces it. A restart may also lift the
+        context rank via last_resumed_at without changing the belief's age.
 
         Residue: up to 2 beliefs from the previous cycle are prepended as candidates.
         Reanimation: every 20th fire, one dormant belief is prepended.
@@ -3637,15 +3639,33 @@ class FountainGenerator:
         own_placeholders = ",".join("?" * len(_OWN_CONTENT_SOURCES))
         seed_placeholders = ",".join("?" * len(_SEED_SOURCES))
         oversample_n = own_n * len(_OWN_CONTENT_SOURCES)
+        own_query = (
+            f"SELECT b.id, b.content, b.source, b.tier, b.confidence, b.created_at, b.branch_id, "
+            f"       COALESCE(bb.boost_value, 1.0) AS boost_value "
+            f"FROM beliefs b LEFT JOIN belief_boost bb ON b.id = bb.belief_id "
+            f"WHERE b.source IN ({own_placeholders}) AND b.tier < 8 "
+        )
+        own_params = (*_OWN_CONTENT_SOURCES, BOOST_TIME_BONUS_SECONDS, oversample_n)
+        # Activation affects only the context order. Keep returned created_at
+        # unchanged, including the timestamp exposed to downstream readers.
         try:
-            own_rows = self._beliefs_reader.read(
-                f"SELECT b.id, b.content, b.source, b.tier, b.confidence, b.created_at, b.branch_id, "
-                f"       COALESCE(bb.boost_value, 1.0) AS boost_value "
-                f"FROM beliefs b LEFT JOIN belief_boost bb ON b.id = bb.belief_id "
-                f"WHERE b.source IN ({own_placeholders}) AND b.tier < 8 "
-                f"ORDER BY (b.created_at + (COALESCE(bb.boost_value, 1.0) - 1.0) * ?) DESC LIMIT ?",
-                (*_OWN_CONTENT_SOURCES, BOOST_TIME_BONUS_SECONDS, oversample_n),
-            )
+            try:
+                own_rows = self._beliefs_reader.read(
+                    own_query +
+                    "ORDER BY (MAX(b.created_at, COALESCE(b.last_resumed_at - 1, b.created_at)) "
+                    "+ (COALESCE(bb.boost_value, 1.0) - 1.0) * ?) DESC LIMIT ?",
+                    own_params,
+                )
+            except OperationalError as exc:
+                if str(exc) != "no such column: b.last_resumed_at":
+                    raise
+                # Read-only/legacy snapshots may not have the additive column.
+                # Preserve normal context retrieval, never rewrite created_at.
+                own_rows = self._beliefs_reader.read(
+                    own_query +
+                    "ORDER BY (b.created_at + (COALESCE(bb.boost_value, 1.0) - 1.0) * ?) DESC LIMIT ?",
+                    own_params,
+                )
         except Exception:
             own_rows = []
 
