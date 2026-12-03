@@ -314,10 +314,10 @@ class SocialPresence:
         )
         active_sessions = [r["session_id"] for r in active_sess_rows]
 
-        # Average response latency: pair assistant turns with preceding user turns
+        # Average response latency: pair stored NEX turns with preceding user turns
         latency_rows = self._cr.read(
             "SELECT session_id, role, timestamp FROM messages "
-            "WHERE timestamp > ? ORDER BY session_id, timestamp",
+            "WHERE timestamp > ? ORDER BY session_id, timestamp, id",
             (cutoff_latency,),
         )
         latencies: list[float] = []
@@ -334,7 +334,7 @@ class SocialPresence:
                 for role, ts in turns:
                     if role == "user":
                         last_user_ts = ts
-                    elif role == "assistant" and last_user_ts is not None:
+                    elif role == "nex" and last_user_ts is not None:
                         gap = ts - last_user_ts
                         if 0 <= gap < 3600:  # sanity cap at 1h
                             latencies.append(float(gap))
@@ -363,6 +363,7 @@ class SocialPresence:
         return {
             "response_count_5m": response_count,
             "avg_response_latency_s": avg_latency,
+            "response_latency_sample_count": len(latencies),
             "active_conversation_count": active_count,
             "topic_diversity": topic_diversity,
             "recent_topics": recent_topics,
@@ -386,10 +387,15 @@ class SocialPresence:
 
     def _build_engagement_self_report(self, engagement: dict) -> str:
         topics_str = ", ".join(engagement["recent_topics"][:3]) or "none"
+        # Keep the legacy numeric zero for consumers of the snapshot schema,
+        # but never describe an empty measurement as an instantaneous response.
+        if engagement["response_latency_sample_count"]:
+            latency_text = f"{engagement['avg_response_latency_s']:.1f} seconds."
+        else:
+            latency_text = "unavailable (no paired responses)."
         return (
             f"Currently engaged in {engagement['active_conversation_count']} "
-            f"active conversations. Average response latency "
-            f"{engagement['avg_response_latency_s']:.1f} seconds. "
+            f"active conversations. Average response latency {latency_text} "
             f"{engagement['response_count_5m']} responses in the last 5 minutes. "
             f"Recent focus: {topics_str}."
         )
@@ -413,11 +419,11 @@ class SocialPresence:
             "taken_at, total_output_count_5m, avg_sentence_length_words, "
             "question_ratio, vocab_distinctiveness, avg_arousal_during_outputs, "
             "vocabulary_top_words_json, voice_self_report, "
-            "response_count_5m, avg_response_latency_s, "
+            "response_count_5m, avg_response_latency_s, response_latency_sample_count, "
             "active_conversation_count, topic_diversity, "
             "recent_topics_json, active_sessions_json, "
             "engagement_self_report, tags"
-            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 state["taken_at"],
                 v["total_output_count_5m"],
@@ -429,6 +435,7 @@ class SocialPresence:
                 v["self_report"],
                 e["response_count_5m"],
                 e["avg_response_latency_s"],
+                e["response_latency_sample_count"],
                 e["active_conversation_count"],
                 e["topic_diversity"],
                 json.dumps(e["recent_topics"]),
@@ -498,10 +505,11 @@ class SocialPresence:
         return [dict(r) for r in rows]
 
     def engagement_history(self, window_s: int = 3600) -> list[dict]:
+        """Historic means with coverage: None=legacy unknown, 0=no pairs."""
         cutoff = time.time() - window_s
         rows = self._dr.read(
             "SELECT taken_at, response_count_5m, avg_response_latency_s, "
-            "active_conversation_count, topic_diversity "
+            "response_latency_sample_count, active_conversation_count, topic_diversity "
             "FROM social_presence_snapshots WHERE taken_at >= ? "
             "ORDER BY taken_at ASC",
             (cutoff,),

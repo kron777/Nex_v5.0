@@ -372,9 +372,14 @@ def _consolidation_loop(state: DynamicState, stop: threading.Event) -> None:
     sense_reader = state.readers["sense"]
     while not stop.is_set():
         try:
-            active = consolidation_pass(state.tree, sense_reader)
+            conversations_reader = state.readers.get("conversations")
+            # No canonical history reader means unknown activity, not silence.
+            active = (consolidation_pass(state.tree, sense_reader,
+                                         conversations_reader=conversations_reader)
+                      if conversations_reader is not None else False)
             state._consolidation_active = active
         except Exception as exc:
+            state._consolidation_active = False
             errors.record(f"consolidation_loop error: {exc}", source=_LOG_SOURCE, exc=exc)
         stop.wait(60.0)
 

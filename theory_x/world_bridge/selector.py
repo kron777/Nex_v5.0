@@ -155,10 +155,10 @@ class WorldBridgeSelector:
                 """
                 SELECT stream, MAX(timestamp) AS last_ts
                 FROM sense_events
-                WHERE timestamp > ?
+                WHERE timestamp > ? AND timestamp <= ?
                 GROUP BY stream
                 """,
-                (now - CADENCE_LOOKBACK_SECONDS,),
+                (now - CADENCE_LOOKBACK_SECONDS, now),
             )
         except Exception as e:
             logger.debug("WorldBridge: stream identification failed: %s", e)
@@ -179,7 +179,7 @@ class WorldBridgeSelector:
             cadence = cadences.get(stream, DEFAULT_FRESHNESS_WINDOW_SECONDS / CADENCE_MULTIPLIER)
             window = max(60, cadence * CADENCE_MULTIPLIER)
 
-            if (now - last_ts) <= window:
+            if 0 <= (now - last_ts) <= window:
                 active.append({
                     "stream": stream,
                     "last_ts": last_ts,
@@ -199,10 +199,10 @@ class WorldBridgeSelector:
                 """
                 SELECT stream, timestamp
                 FROM sense_events
-                WHERE timestamp > ?
+                WHERE timestamp > ? AND timestamp <= ?
                 ORDER BY stream, timestamp ASC
                 """,
-                (now - CADENCE_LOOKBACK_SECONDS,),
+                (now - CADENCE_LOOKBACK_SECONDS, now),
             )
         except Exception as e:
             logger.debug("WorldBridge: cadence calc failed: %s", e)
@@ -230,7 +230,8 @@ class WorldBridgeSelector:
         self, active_streams: List[Dict[str, Any]]
     ) -> List[Dict[str, Any]]:
         """
-        Latest event per active stream, capped at MAX_SELECTIONS.
+        Latest observed eligible timestamp per active stream, capped at MAX_SELECTIONS.
+        Do not replace an already identified event with a later, unqualified row.
         Soft variety: cap internal streams at 2 of 5.
         """
         # Freshest stream first
@@ -255,11 +256,11 @@ class WorldBridgeSelector:
                     """
                     SELECT id, stream, timestamp, payload
                     FROM sense_events
-                    WHERE stream = ?
-                    ORDER BY timestamp DESC
+                    WHERE stream = ? AND timestamp = ?
+                    ORDER BY id DESC
                     LIMIT 1
                     """,
-                    (s["stream"],),
+                    (s["stream"], s["last_ts"]),
                 )
                 if row:
                     events.append(dict(row))

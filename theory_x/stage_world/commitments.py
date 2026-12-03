@@ -96,6 +96,16 @@ _RELEASE_GUARD = (
     "or after the deadline'); END"
 )
 
+# Separate additive guard: existing databases already have the attribution
+# trigger, so CREATE IF NOT EXISTS on that trigger would not upgrade it.
+_RELEASE_CHRONOLOGY_GUARD = (
+    "CREATE TRIGGER IF NOT EXISTS trg_commitments_release_chronology "
+    "BEFORE UPDATE OF released_by, released_at ON commitments "
+    "WHEN NEW.released_by IS NOT NULL AND NEW.released_at < OLD.made_at "
+    "BEGIN SELECT nex_guard('commitments: release precedes the commitment'); "
+    "SELECT RAISE(ABORT, 'commitments: release precedes the commitment'); END"
+)
+
 _COMMIT = re.compile(
     r"\bI(?: will|'ll| am going to|'m going to| commit to| promise to)\s+"
     r"(?P<body>[^.?!;\n]{3,220})", re.IGNORECASE)
@@ -153,6 +163,7 @@ def ensure_schema(
             )
             ensure_frozen_columns(cx, "commitments")
             cx.execute(_RELEASE_GUARD)
+            cx.execute(_RELEASE_CHRONOLOGY_GUARD)
 
         writer.transaction(_ensure)
     finally:
@@ -320,6 +331,11 @@ def scan(
                  bool(r["admin"]), r["role"])
                 for r in msgs
             ]
+            # Order the currently observed batch by stored event time, not by
+            # which database was read first. Stable ties preserve the existing
+            # order; second-resolution chat timestamps cannot resolve subsecond
+            # cross-stream chronology. No replay of earlier cursor ranges.
+            utterances.sort(key=lambda u: u[2])
             for source, rid, ts, text, admin, role in utterances:
                 if role == "nex":
                     for i, item in enumerate(parse(text, ts, operator_present=admin)):
@@ -358,7 +374,7 @@ def _release_matching(cx, by, text, ts, ref, counterparty=None) -> int:
     n = 0
     for r in cx.execute("SELECT id, claimed_state, counterparty FROM commitments WHERE "
                         "kind='commitment' AND state='open' AND released_by IS NULL "
-                        "AND resolve_at > ?", (ts,)).fetchall():
+                        "AND made_at <= ? AND resolve_at > ?", (ts, ts)).fetchall():
         if by == "counterparty" and r["counterparty"] != counterparty:
             continue
         topic = set(json.loads(r["claimed_state"])["discharge"].get("topic") or

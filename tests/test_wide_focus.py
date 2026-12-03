@@ -88,6 +88,26 @@ class TestWideFocus(unittest.TestCase):
         # item 2b: the workspace (momentum "continue it") line stays DRIFT-only
         self.assertNotIn("[WORKSPACE] test winner line", p)
 
+    def test_retired_feed_content_cannot_become_wide_focal_item(self):
+        from theory_x.stage6_fountain import generator as g
+        import time
+        writer = self.writers["beliefs"]
+        active = "A robotics controller adjusts its grip using a tactile sensor"
+        retired = "Retired report describes an obsolete industrial sensor assembly"
+        for content, tier in ((active, 7), (retired, 8)):
+            writer.write(
+                "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+                "VALUES (?,?,0.6,?,'precipitated_from_sense','systems',0)",
+                (content, tier, int(time.time())),
+            )
+        flags = {"NEX5_FOCUS_ROTATE": "0", "NEX5_CURIOSITY": "0", "NEX5_STAKES_DEEP": "0"}
+        with mock.patch.dict(os.environ, flags), mock.patch.object(g, "_WIDE_MODES_ON", True):
+            choice = g._select_wide_mode([], drift_fallback_prob=0)
+            self.assertIsNotNone(choice)
+            self.assertEqual(choice[1]["item"], active)
+            writer.write("UPDATE beliefs SET tier=8 WHERE content=?", (active,))
+            self.assertIsNone(g._select_wide_mode([], drift_fallback_prob=0))
+
     def test_drift_prompt_unchanged_by_flag(self):
         os.environ.pop("NEX5_WIDE_FOCUS", None)
         off = self._prompt(wide=False)
