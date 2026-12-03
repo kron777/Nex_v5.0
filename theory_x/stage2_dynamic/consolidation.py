@@ -1,8 +1,8 @@
 """Consolidation — quiet-triggered memory consolidation pass.
 
-When external activity has been quiet for > 300s (no recent user message
-detected via internal.temporal stream), consolidation_active is set True
-and the consolidation pass runs.
+When a recorded user message is older than 300s, the runtime consolidation
+loop may run its existing decay and prune pass. Runtime eligibility uses a
+fresh conversation-store read, not an assumed field in the clock payload.
 """
 from __future__ import annotations
 
@@ -40,9 +40,30 @@ def _external_quiet(sense_reader: Reader) -> bool:
         return False
 
 
-def consolidation_pass(tree: BonsaiTree, sense_reader: Reader) -> bool:
-    """Run a consolidation pass if quiet. Returns True if consolidation ran."""
-    quiet = _external_quiet(sense_reader)
+def _conversation_quiet(conversations_reader: Reader) -> bool:
+    """Use the canonical message history; unknown activity is not quiet."""
+    try:
+        row = conversations_reader.read_one(
+            "SELECT MAX(timestamp) AS last_user_ts FROM messages WHERE role='user'"
+        )
+        if row is None or row["last_user_ts"] is None:
+            return False
+        return time.time() - float(row["last_user_ts"]) > _QUIET_THRESHOLD_SECONDS
+    except Exception as exc:
+        errors.record(f"consolidation conversation check error: {exc}",
+                      source=_LOG_SOURCE, exc=exc)
+        return False
+
+
+def consolidation_pass(tree: BonsaiTree, sense_reader: Reader,
+                       *, conversations_reader: Optional[Reader] = None) -> bool:
+    """Run the existing consolidation pass if quiet.
+
+    The live loop supplies the conversations reader. Preserve the explicitly
+    supplied legacy sense-only path for older callers and fixtures.
+    """
+    quiet = (_conversation_quiet(conversations_reader)
+             if conversations_reader is not None else _external_quiet(sense_reader))
     if not quiet:
         return False
 
