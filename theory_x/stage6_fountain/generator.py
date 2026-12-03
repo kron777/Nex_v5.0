@@ -2613,34 +2613,6 @@ class FountainGenerator:
         if _stopping():
             return None
 
-        # Session 40: problem-feedback loop write-back. Only credit a
-        # problem if `thought` actually came from the `prompt` that carried
-        # the injection -- `_emitted` ends up True here iff an earlier
-        # fallback (RECONCILE is the live one; SUBSTRATE_EMIT is env-gated
-        # off; SYNTH_EMIT and RECONCILE_PXB removed session 49, were dead
-        # code) produced `thought` from its OWN unrelated prompt
-        # instead. Crediting that would falsely count reconcile boilerplate
-        # as a self-sustained reference to the injected problem.
-        if _stopping():
-            return None
-        if (not _emitted) and self._pending_problem_injection is not None and self._problem_memory is not None:
-            if _stopping():
-                return None
-            try:
-                _pi_id = int(self._pending_problem_injection["id"])
-                self._problem_memory.observe(_pi_id, thought, source="problem_injection")
-                # Cooldown floor applies whether or not observe() actually
-                # appended (it no-ops on an exact-duplicate text) -- she
-                # "tried" this cycle either way; don't let a stuck LLM
-                # output spam retries every fire until something new comes.
-                self._last_problem_injection_ts = time.time()
-            except Exception as _pie:
-                error_channel.record(
-                    f"problem_injection write-back failed: {_pie}",
-                    source="stage6_fountain", exc=_pie,
-                )
-        self._pending_problem_injection = None
-
         hot_branch = None
         branches = status.get("branches", [])
         sorted_b = []
@@ -2865,6 +2837,27 @@ class FountainGenerator:
 
         # The core sense/fountain event pair is complete. Optional attachments
         # and crystallization are not started after shutdown is observed.
+        if _stopping():
+            return thought
+
+        # Credit a selected problem only after the normal response's core
+        # event pair has committed. This is an optional cross-store writeback,
+        # not an atomic transaction spanning the three stores.
+        _problem_injection = self._pending_problem_injection
+        self._pending_problem_injection = None
+        if (fountain_event_id and not _emitted and _problem_injection is not None
+                and self._problem_memory is not None):
+            try:
+                _pi_id = int(_problem_injection["id"])
+                self._problem_memory.observe(_pi_id, thought, source="problem_injection")
+                # Preserve the attempt cooldown for duplicate/refused feedback
+                # according to observe()'s existing return contract.
+                self._last_problem_injection_ts = time.time()
+            except Exception as _pie:
+                error_channel.record(
+                    f"problem_injection write-back failed: {_pie}",
+                    source="stage6_fountain", exc=_pie,
+                )
         if _stopping():
             return thought
 
