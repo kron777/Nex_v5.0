@@ -2780,24 +2780,9 @@ class FountainGenerator:
                 )
             except Exception:
                 pass  # never stall a fire
-        # Binding/Momentum: capture the carried thread for the next fire.
         if _stopping():
             return None
-        if os.environ.get("NEX5_MOMENTUM", "1") == "1":
-            try:
-                from theory_x.stage_tom.momentum import capture_momentum
-                capture_momentum(
-                    thought or "",
-                    _carry_branch or "",
-                    dynamic_reader=self._dynamic_reader,
-                    dynamic_writer=self._dynamic_writer,
-                    trace=trace,
-                )
-            except Exception:
-                pass  # never stall a fire
-
-        if _stopping():
-            return None
+        _momentum_captured = False
         ts_now = time.time()
         payload = json.dumps(
             {"thought": thought, "readiness": readiness, "hot_branch": hot_branch}
@@ -2866,6 +2851,23 @@ class FountainGenerator:
 
         # The core sense/fountain event pair is complete. Optional attachments
         # and crystallization are not started after shutdown is observed.
+        if _stopping():
+            return thought
+
+        # A carried fragment must refer to a completed fire, never a candidate
+        # that failed to persist. Record the exact event identity for resolution.
+        if fountain_event_id and os.environ.get("NEX5_MOMENTUM", "1") == "1":
+            try:
+                from theory_x.stage_tom.momentum import capture_momentum
+                _momentum_captured = capture_momentum(
+                    thought or "", _carry_branch or "",
+                    dynamic_reader=self._dynamic_reader,
+                    dynamic_writer=self._dynamic_writer,
+                    fountain_event_id=fountain_event_id,
+                    trace=trace,
+                )
+            except Exception:
+                pass
         if _stopping():
             return thought
 
@@ -3043,6 +3045,7 @@ class FountainGenerator:
                 )
 
         crystallized_id = None
+        _crystallization_outcome_known = False
         # Paraphrase-burst dampener (NEX5_FOUNTAIN_DEDUP): suppress this fire from
         # crystallizing if it near-duplicates a recent sibling fire (keep best-of).
         _burst_suppress = False
@@ -3107,6 +3110,7 @@ class FountainGenerator:
                 if trace is not None:
                     _crystallize_kwargs["trace"] = trace
                 crystallized_id = self._crystallizer.crystallize(**_crystallize_kwargs)
+                _crystallization_outcome_known = True
                 if crystallized_id:
                     error_channel.record(
                         f"Fountain insight crystallized as belief {crystallized_id}",
@@ -3124,13 +3128,16 @@ class FountainGenerator:
         # resolved (crystallized a belief) or stalled. Extends the existing
         # momentum continuity note — no parallel table. Fail-safe: no-op if the
         # thread is missing/exhausted; never stalls a fire.
-        if not _stopping() and os.environ.get("NEX5_CARRYOVER") == "1":
+        if (not _stopping() and _momentum_captured
+                and (_crystallization_outcome_known or _burst_suppress)
+                and os.environ.get("NEX5_CARRYOVER") == "1"):
             try:
                 from theory_x.stage_tom.momentum import stamp_resolution
                 stamp_resolution(
                     bool(crystallized_id),
                     dynamic_reader=self._dynamic_reader,
                     dynamic_writer=self._dynamic_writer,
+                    expected_event_id=fountain_event_id,
                     trace=trace,
                 )
             except Exception:

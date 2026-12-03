@@ -83,7 +83,8 @@ def _ensure_table(reader: Reader, writer: Writer) -> None:
             " surprise_score REAL DEFAULT 0.0,"
             " surprise_note TEXT,"
             " carry_count INTEGER DEFAULT 1,"
-            " resolved INTEGER"
+            " resolved INTEGER,"
+            " source_event_id INTEGER"
             ")"
         )
         return
@@ -95,6 +96,8 @@ def _ensure_table(reader: Reader, writer: Writer) -> None:
         )
     if "resolved" not in columns:
         writer.write("ALTER TABLE momentum ADD COLUMN resolved INTEGER")
+    if "source_event_id" not in columns:
+        writer.write("ALTER TABLE momentum ADD COLUMN source_event_id INTEGER")
 
 
 def _distinctive_words(text: str) -> set[str]:
@@ -119,6 +122,7 @@ def capture_momentum(
     *,
     dynamic_reader: Optional[Reader] = None,
     dynamic_writer: Optional[Writer] = None,
+    fountain_event_id: Optional[int] = None,
 ) -> bool:
     """Write the carried thread through the shared dynamic.db Writer. Fail-safe."""
     own_writer = dynamic_writer is None
@@ -165,14 +169,17 @@ def capture_momentum(
         fragment = thought[:120].rstrip(".,;: ")
         writer.write(
             "INSERT INTO momentum (id, updated_at, branch, thought_fragment, "
-            " surprise_score, surprise_note, carry_count) VALUES (1, ?, ?, ?, ?, ?, ?) "
+            " surprise_score, surprise_note, carry_count, source_event_id, resolved) "
+            "VALUES (1, ?, ?, ?, ?, ?, ?, ?, NULL) "
             "ON CONFLICT(id) DO UPDATE SET "
             " updated_at=excluded.updated_at, branch=excluded.branch, "
             " thought_fragment=excluded.thought_fragment, "
             " surprise_score=excluded.surprise_score, "
             " surprise_note=excluded.surprise_note, "
-            " carry_count=excluded.carry_count",
-            (time.time(), branch or "", fragment, surprise_score, surprise_note, new_carry),
+            " carry_count=excluded.carry_count, source_event_id=excluded.source_event_id, "
+            " resolved=NULL",
+            (time.time(), branch or "", fragment, surprise_score, surprise_note, new_carry,
+             fountain_event_id),
         )
         if trace is not None:
             trace.writer_delta(
@@ -203,24 +210,25 @@ def stamp_resolution(
     *,
     dynamic_reader: Optional[Reader] = None,
     dynamic_writer: Optional[Writer] = None,
+    expected_event_id: Optional[int] = None,
 ) -> bool:
-    """Stamp the current thread's outcome through the shared dynamic Writer."""
+    """Stamp only the captured event's outcome; legacy callers may omit its ID."""
     own_writer = dynamic_writer is None
     reader = dynamic_reader or Reader(dynamic_db)
     writer = dynamic_writer or Writer(dynamic_db, name="momentum")
     try:
         _ensure_table(reader, writer)
-        row = reader.read_one(
-            "SELECT carry_count FROM momentum WHERE id = 1"
-        )
-        if not row:
+        def apply(conn):
+            sql = ("UPDATE momentum SET resolved=? WHERE id=1 "
+                   "AND COALESCE(carry_count,0)<=?")
+            params = [1 if resolved else 0, _MAX_CARRY]
+            if expected_event_id is not None:
+                sql += " AND source_event_id=?"
+                params.append(expected_event_id)
+            return conn.execute(sql, params).rowcount == 1
+
+        if not writer.transaction(apply):
             return False
-        if (row["carry_count"] or 0) > _MAX_CARRY:
-            return False
-        writer.write(
-            "UPDATE momentum SET resolved = ? WHERE id = 1",
-            (1 if resolved else 0,),
-        )
         if trace is not None:
             trace.writer_delta(
                 database="dynamic",
