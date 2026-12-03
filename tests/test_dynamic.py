@@ -694,5 +694,71 @@ class TestArchitectureCompliance(unittest.TestCase):
                              f"{mod} missing THEORY_X_STAGE = 2")
 
 
+
+class TestConsolidationConversationWire(unittest.TestCase):
+    def setUp(self):
+        self.writers, self.readers, self.tmp = _make_env()
+
+    def tearDown(self):
+        _cleanup(self.writers, self.tmp)
+
+    def test_live_loop_uses_current_user_history_not_temporal_payload(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        from theory_x.stage2_dynamic import _consolidation_loop
+        from theory_x.stage1_sense.internal.temporal import Temporal
+
+        now = int(time.time())
+        writer = self.writers["conversations"]
+        # The real clock adapter has no last-user-message age field.
+        event = Temporal(self.writers["sense"]).poll()[0]
+        self.writers["sense"].write(
+            "INSERT INTO sense_events (stream,payload,provenance,timestamp) VALUES (?,?,?,?)",
+            (event.stream, event.payload, event.provenance, event.timestamp),
+        )
+        self.assertNotIn("seconds_since_last_user_message", json.loads(event.payload))
+
+        tree = Mock()
+        tree.prune_pass.return_value = []
+        state = SimpleNamespace(tree=tree, readers=self.readers, _consolidation_active=False)
+
+        def tick():
+            stop = threading.Event()
+            # Execute one real loop iteration without starting a background worker.
+            with patch.object(stop, "wait", side_effect=lambda _timeout: stop.set()), \
+                    patch("theory_x.stage2_dynamic.consolidation.time.time", return_value=now):
+                _consolidation_loop(state, stop)
+            return state._consolidation_active
+
+        def message(role, timestamp):
+            writer.write(
+                "INSERT INTO messages (session_id,role,content,timestamp) VALUES (?,?,?,?)",
+                ("fixture", role, "fixture", timestamp),
+            )
+
+        self.assertFalse(tick())  # no observed user history
+        message("user", now - 300)
+        self.assertFalse(tick())  # exact boundary is not over 300s
+        writer.write("UPDATE messages SET timestamp=? WHERE role='user'", (now - 301,))
+        message("nex", now - 5)
+        self.assertTrue(tick())   # latest user, not the latest NEX reply
+        tree.decay_pass.assert_called_once_with()
+        tree.prune_pass.assert_called_once_with()
+        # A new user message wins even if an old legacy clock claims quiet.
+        self.writers["sense"].write(
+            "INSERT INTO sense_events (stream,payload,provenance,timestamp) VALUES (?,?,?,?)",
+            ("internal.temporal", json.dumps({"seconds_since_last_user_message": 900}),
+             "fixture", now),
+        )
+        message("user", now - 1)
+        self.assertFalse(tick())
+        with patch.object(self.readers["conversations"], "read_one",
+                          side_effect=RuntimeError("fixture read refused")):
+            self.assertFalse(tick())
+        state.readers = {"sense": self.readers["sense"]}
+        self.assertFalse(tick())
+        tree.decay_pass.assert_called_once_with()
+        tree.prune_pass.assert_called_once_with()
+
 if __name__ == "__main__":
     unittest.main()

@@ -352,6 +352,59 @@ class TestEngagementSelfReport(unittest.TestCase):
         self.assertIn("latency", report)
         self.assertIn("responses", report)
 
+    def test_latency_pairs_actual_nex_roles_by_session(self):
+        now = int(time.time())
+        w = self.writers["conversations"]
+        # Two genuine pairs (7 and 41 seconds); unrelated response, system
+        # row, and unanswered user turn must not inflate the sample count.
+        turns = [
+            ("a", "user", now - 100),
+            ("b", "user", now - 90),
+            ("c", "nex", now - 85),
+            ("a", "system", now - 98),
+            ("a", "nex", now - 93),
+            ("b", "nex", now - 49),
+            ("d", "user", now - 20),
+        ]
+        for session, role, ts in turns:
+            w.write(
+                "INSERT INTO messages (session_id, role, content, timestamp) VALUES (?,?,?,?)",
+                (session, role, "fixture", ts),
+            )
+        sp = _make_sp(self.writers, self.readers)
+        e = sp.current_state()["engagement"]
+        self.assertEqual(e["response_latency_sample_count"], 2)
+        self.assertEqual(e["avg_response_latency_s"], 24.0)
+        self.assertIn("24.0 seconds", e["self_report"])
+        sp._snapshot()
+        row = self.readers["dynamic"].read_one(
+            "SELECT avg_response_latency_s, engagement_self_report "
+            "FROM social_presence_snapshots ORDER BY id DESC LIMIT 1"
+        )
+        self.assertEqual(row["avg_response_latency_s"], 24.0)
+        self.assertIn("24.0 seconds", row["engagement_self_report"])
+
+    def test_unmeasured_latency_differs_from_same_second_pair(self):
+        now = int(time.time())
+        w = self.writers["conversations"]
+        w.write(
+            "INSERT INTO messages (session_id, role, content, timestamp) VALUES (?,?,?,?)",
+            ("a", "user", "Question", now - 10),
+        )
+        sp = _make_sp(self.writers, self.readers)
+        e = sp.current_state()["engagement"]
+        self.assertEqual(e["response_latency_sample_count"], 0)
+        self.assertIn("unavailable", e["self_report"])
+        w.write(
+            "INSERT INTO messages (session_id, role, content, timestamp) VALUES (?,?,?,?)",
+            ("a", "nex", "Answer", now - 10),
+        )
+        e = sp.current_state()["engagement"]
+        self.assertEqual(e["response_latency_sample_count"], 1)
+        self.assertEqual(e["avg_response_latency_s"], 0.0)
+        self.assertIn("0.0 seconds", e["self_report"])
+        self.assertNotIn("unavailable", e["self_report"])
+
     def test_engagement_self_report_mentions_focus(self):
         _seed_fountain_beliefs(self.writers, n=3)
         sp = _make_sp(self.writers, self.readers)

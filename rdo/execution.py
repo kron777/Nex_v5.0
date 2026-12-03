@@ -23,7 +23,7 @@ from typing import Dict, List, Optional
 from watcher.evidence import Evidence, host_placeholder, utc_now
 from watcher.ledger import ConnectionLedger
 
-from .belief_audit import _grep   # read-only, .sql-aware evidence grep
+from .reconcile import _grep   # shared bounded, extension-independent source scan
 
 
 def create_execution_record(execution_id: str, cycle_id: str, objective: str,
@@ -156,6 +156,7 @@ def verify(record: dict, repo_dir: str, ledger_path: str,
         # SOURCE dimension (cloud, read-only grep of the after-state)
         hits = _grep(req["source_signature"], repo_dir, req.get("source_path"))
         source_ok = bool(hits)
+        scan_status = "unavailable" if hits is None else ("matched" if hits else "no_match")
         if source_ok and ledger.current_state(cid) == "DECLARED":
             ledger.record(cid, "SOURCE_CONFIRMED", evidence_refs=hits[:1])
         # TEST dimension (cloud, independent run). A declared test path is not permission:
@@ -173,7 +174,7 @@ def verify(record: dict, repo_dir: str, ledger_path: str,
         # RUNTIME dimension (host-only) — kept separate and UNKNOWN
         runtime = host_placeholder(f"runtime:{ob}", "host: a live trace",
                                    "runtime observation is host-only (NEX in standby) — UNKNOWN")
-        source_ev = Evidence(f"source:{ob}", {"hits": hits}, "cloud",
+        source_ev = Evidence(f"source:{ob}", {"hits": hits, "scan_status": scan_status}, "cloud",
                              "static" if source_ok else "unknown",
                              req.get("source_path") or repo_dir,
                              modifier=None if source_ok else "unverified")
@@ -204,15 +205,26 @@ def feedback_to_learning(record: dict) -> dict:
     Stage-6 loop, provenance preserved. Obligations that fail verification are reopened."""
     per = (record.get("verification") or {}).get("per_obligation_verdict", {})
     reopened = sorted(ob for ob, v in per.items() if v in ("failed", "claim_unverified"))
-    return {
+    # A missing or unavailable source anchor is a verification gap, not an
+    # observed behavioural regression. Keep the obligation open without
+    # teaching Stage 6 a false regression-risk lesson.
+    gaps = sorted(ob for ob, v in per.items() if v in ("claim_unverified", "partial"))
+    failed = sorted(ob for ob, v in per.items() if v == "failed")
+    actual = {
         "review_kind": "watcher_verified_execution",   # independent; NOT planning review, NOT a bare claim
         "reviewer": "watcher (independent evidence)",
         "verdict": record.get("verdict"),
         "verified_obligations": sorted(ob for ob, v in per.items() if v == "verified"),
         "reopened": reopened,
-        "regressions": reopened,                        # failed verification feeds the loop as regressions
-        "notes": "independently verified via the Watcher ledger; runtime is host-only UNKNOWN",
+        "verification_gaps": gaps,
+        "failed_verifications": failed,
+        "notes": "independent Watcher evidence; source gaps are not regressions; runtime is host-only UNKNOWN",
     }
+    # Preserve the existing failed-test feedback signal, but do not report
+    # zero regressions when the verification itself is incomplete.
+    if failed or not gaps:
+        actual["regressions"] = failed
+    return actual
 
 
 def save_record(record: dict, path: str) -> str:

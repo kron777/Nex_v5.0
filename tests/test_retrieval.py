@@ -97,6 +97,74 @@ class TestFountainRetrieval(unittest.TestCase):
         for i in range(len(own) - 1):
             self.assertGreaterEqual(own[i]["created_at"], own[i + 1]["created_at"])
 
+    def test_resumption_restores_context_without_fabricating_recent_evidence(self):
+        import json
+        from pathlib import Path
+        from unittest.mock import patch
+        from substrate import db_paths
+        from theory_x.memory.resumption import ResumptionSeeder
+        from theory_x.signals.detectors import CoOccurrenceDetector
+
+        writer = self.writers["beliefs"]
+        reader = self.readers["beliefs"]
+        now = int(time.time())
+        old = now - 7200
+
+        def insert(text, branch, ts):
+            return writer.write(
+                "INSERT INTO beliefs (content, tier, confidence, created_at, source, branch_id, locked) "
+                "VALUES (?, 6, 0.7, ?, 'fountain_insight', ?, 0)",
+                (text, ts, branch),
+            )
+
+        first = insert("Orion calibration remembered", "robotics", old)
+        second = insert("Orion observation remembered", "physics", old)
+        decoy = insert("unrelated recent context", "systems", now - 60)
+        detector = CoOccurrenceDetector(reader)
+        def orion_signals():
+            return [s for s in detector.detect() if "Orion" in s.entities]
+
+        self.assertEqual(orion_signals(), [])
+        before = reader.read(
+            "SELECT id, created_at FROM beliefs WHERE id IN (?, ?, ?) ORDER BY created_at DESC",
+            (first, second, decoy),
+        )
+        self.assertEqual(before[0]["id"], decoy)
+
+        snapshot = Path(self.tmp) / "state_snapshot.json"
+        snapshot.write_text(json.dumps({
+            "snapshot_ts": now, "recent_belief_ids": [first, second],
+        }))
+        paths = db_paths()
+        result = ResumptionSeeder(
+            str(paths["beliefs"]), str(paths["probes"]), str(snapshot),
+            beliefs_writer=writer, probes_writer=self.writers["probes"],
+        ).run()
+        self.assertEqual(result["promoted_count"], 2)
+        self.assertTrue(result["executed"])
+        with patch.dict(os.environ, {
+            "NEX5_ASSOC_RECALL": "0", "NEX5_EDGE_WEIGHTED_FOUNTAIN": "0",
+            "NEX5_GOVERNOR_OFF": "1",
+        }):
+            rows = self.gen._retrieve_context_beliefs(own_n=2, seed_n=0)
+        chosen = [r for r in rows if r["id"] in (first, second, decoy)]
+        self.assertEqual({r["id"] for r in chosen}, {first, second})
+        self.assertTrue(all(r["created_at"] == old for r in chosen))
+        for bid in (first, second):
+            stored = reader.read_one(
+                "SELECT created_at, last_resumed_at, last_referenced_at FROM beliefs WHERE id=?",
+                (bid,),
+            )
+            self.assertEqual(stored["created_at"], old)
+            self.assertGreaterEqual(stored["last_resumed_at"], now)
+            self.assertIsNone(stored["last_referenced_at"])
+        self.assertEqual(orion_signals(), [])
+
+        # A genuine newly acquired pair can still trigger the existing detector.
+        insert("Orion detected again", "robotics", now)
+        insert("Orion measured again", "physics", now)
+        self.assertEqual(len(orion_signals()), 1)
+
     def test_tier_ignored_retrieves_t7(self):
         # T7 beliefs should still be retrieved
         self._insert_belief("A T7 thought I had a while ago", "fountain_insight", tier=7)
@@ -105,6 +173,41 @@ class TestFountainRetrieval(unittest.TestCase):
         own = [r for r in rows if r["source"] == "fountain_insight"]
         self.assertEqual(len(own), 1)
         self.assertEqual(own[0]["tier"], 7)
+
+    def test_retired_hot_observation_stays_out_of_retrieval_and_use(self):
+        from unittest.mock import patch
+        from theory_x.stage3_world_model.erosion import ProvenanceErosion
+        from theory_x.stage6_fountain.generator import _HOT_OBSERVER_LOOKBACK_SECS
+        writer, reader = self.writers["beliefs"], self.readers["beliefs"]
+        self.gen._erosion = ProvenanceErosion(writer, reader)
+        active = writer.write(
+            "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+            "VALUES (?,7,0.6,?,'hot_observer','systems',0)",
+            ("Active HOT observation about encoder accuracy", int(time.time())),
+        )
+        retired = writer.write(
+            "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+            "VALUES (?,8,0.6,?,'hot_observer','systems',0)",
+            ("Retired HOT observation must not be recalled", int(time.time())),
+        )
+        aged = writer.write(
+            "INSERT INTO beliefs (content,tier,confidence,created_at,source,branch_id,locked) "
+            "VALUES (?,3,0.6,?,'hot_observer','systems',0)",
+            ("Aged HOT observation outside the lookback", int(time.time()) - _HOT_OBSERVER_LOOKBACK_SECS - 100),
+        )
+        def selected():
+            return [r["id"] for r in self.gen._retrieve_context_beliefs(own_n=1, seed_n=0)
+                    if r["source"] == "hot_observer"]
+        def uses():
+            return [reader.read_one("SELECT use_count FROM beliefs WHERE id=?", (bid,))["use_count"]
+                    for bid in (active, retired, aged)]
+        with patch.dict(os.environ, {"NEX5_ASSOC_RECALL": "0", "NEX5_GOVERNOR_OFF": "1"}):
+            self.assertEqual(selected(), [active])
+            self.assertEqual(uses(), [1, 0, 0])
+            writer.write("UPDATE beliefs SET tier=8 WHERE id=?", (active,))
+            self.assertEqual(selected(), [])
+            self.assertEqual(uses(), [1, 0, 0])
+        self.assertEqual(reader.read_one("SELECT tier FROM beliefs WHERE id=?", (active,))["tier"], 8)
 
     def test_build_prompt_includes_own_content_section(self):
         # The distilled own-content render is gated behind NEX5_OWN_CONTENT_RENDER

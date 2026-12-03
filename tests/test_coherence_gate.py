@@ -195,6 +195,54 @@ class TestGateOutcomes(unittest.TestCase):
         self.assertEqual(decision.outcome, GateOutcome.HOLD)
         self.assertIn("hold:jaccard", decision.reason)
 
+    def test_goal_manager_open_goals_reach_gate_until_closed(self):
+        from theory_x.stage8_goal_manager.goal_manager import GoalManager
+        from theory_x.stage_gate.coherence_gate import ThoughtPacket, GateOutcome
+
+        manager = GoalManager(self.writers["conversations"],
+                              self.readers["conversations"])
+        goal_id = manager.open("Encoder calibration", priority=0.8)
+        positive = ThoughtPacket(content="Encoder calibration improves positioning.",
+                                 source_node="fountain", confidence=0.7)
+        negative = ThoughtPacket(content="Encoder calibration is not achievable.",
+                                 source_node="fountain", confidence=0.7)
+        self.assertEqual(manager.get_active()["id"], goal_id)
+        accepted = self.gate.check(positive)
+        self.assertEqual(accepted.outcome, GateOutcome.ACCEPT)
+        self.assertEqual(accepted.reason, f"accept:novel_connects_goal_{goal_id}")
+        held = self.gate.check(negative)
+        self.assertEqual(held.outcome, GateOutcome.HOLD)
+        self.assertEqual(held.reason, f"hold:negates_goal_{goal_id}")
+
+        manager.complete(goal_id)
+        self.assertEqual(self.gate.check(positive).reason, "accept:novel_no_conflict")
+        self.assertEqual(self.gate.check(negative).reason, "accept:novel_no_conflict")
+
+        cancelled_id = manager.open("Encoder calibration", priority=0.8)
+        manager.cancel(cancelled_id)
+        self.assertEqual(self.gate.check(negative).reason, "accept:novel_no_conflict")
+
+    def test_goal_gate_ties_follow_oldest_open_then_id(self):
+        from theory_x.stage8_goal_manager.goal_manager import GoalManager
+        from theory_x.stage_gate.coherence_gate import ThoughtPacket, GateOutcome
+
+        manager = GoalManager(self.writers["conversations"],
+                              self.readers["conversations"])
+        first = manager.open("Encoder calibration", priority=0.8)
+        second = manager.open("Encoder calibration", priority=0.8)
+        writer = self.writers["conversations"]
+        writer.write("UPDATE goals SET created_at=? WHERE id=?", (200, first))
+        writer.write("UPDATE goals SET created_at=? WHERE id=?", (100, second))
+        packet = ThoughtPacket(content="Encoder calibration improves positioning.",
+                               source_node="fountain", confidence=0.7)
+        self.assertEqual(manager.get_active()["id"], second)
+        self.assertEqual(self.gate.check(packet).reason,
+                         f"accept:novel_connects_goal_{second}")
+        writer.write("UPDATE goals SET created_at=? WHERE id=?", (100, first))
+        decision = self.gate.check(packet)
+        self.assertEqual(decision.outcome, GateOutcome.ACCEPT)
+        self.assertEqual(decision.reason, f"accept:novel_connects_goal_{first}")
+
     def test_goal_negation_held(self):
         """Thought that negates an active goal framing → HOLD."""
         from theory_x.stage_gate.coherence_gate import ThoughtPacket, GateOutcome

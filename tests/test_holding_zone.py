@@ -186,6 +186,54 @@ class TestCorroborationThreshold(unittest.TestCase):
         self.assertEqual(resolutions[0]["action"], "accepted")
 
 
+    def test_promotion_and_audit_failure_are_atomic_and_retryable(self):
+        from unittest.mock import patch
+        from theory_x.stage_gate.holding_zone import HoldingZone
+        from theory_x.tag_protocol.writer_wrapper import TaggingBeliefWriter
+        raw = self.writers["beliefs"]
+        reader = self.readers["beliefs"]
+        held_content = "sustained attention robotics involves pattern recognition carefully always."
+        corr = _packet("sustained attention robotics reveals pattern recognition emerging.")
+
+        with patch.dict(os.environ, {"NEX5_INTAKE_RESONANCE_OFF": "1"}), \
+                patch("theory_x.tag_protocol.writer_wrapper.generate", return_value=["robotics"]):
+            zone = HoldingZone(TaggingBeliefWriter(raw), reader)
+            resolver = _make_resolver(zone, self.writers)
+            hid = zone.hold(_packet(held_content), "hold:jaccard_0.50")
+            self.assertIsNotNone(hid)
+            resolver.on_gate_accept(corr)
+            resolver.on_gate_accept(corr)
+            def state():
+                held = reader.read_one("SELECT status FROM held_thoughts WHERE id=?", (hid,))
+                beliefs = reader.read("SELECT tags FROM beliefs WHERE content=?", (held_content,))
+                audit = reader.read("SELECT action FROM held_resolutions WHERE held_id=?", (hid,))
+                return held["status"], beliefs, audit, resolver._resolution_count
+
+            raw.write(
+                "CREATE TRIGGER refuse_held_belief BEFORE INSERT ON beliefs "
+                "WHEN NEW.content = 'sustained attention robotics involves pattern recognition carefully always.' "
+                "BEGIN SELECT RAISE(ABORT, 'fixture belief refusal'); END"
+            )
+            resolver.on_gate_accept(corr)
+            self.assertEqual(state(), ("holding", [], [], 0))
+            raw.write("DROP TRIGGER refuse_held_belief")
+            raw.write(
+                "CREATE TRIGGER refuse_held_audit BEFORE INSERT ON held_resolutions "
+                "WHEN NEW.action = 'accepted' "
+                "BEGIN SELECT RAISE(ABORT, 'fixture audit refusal'); END"
+            )
+            resolver.on_gate_accept(corr)
+            self.assertEqual(state(), ("holding", [], [], 0))
+            raw.write("DROP TRIGGER refuse_held_audit")
+            resolver.on_gate_accept(corr)
+            status, beliefs, audit, count = state()
+            self.assertEqual((status, len(beliefs), len(audit), count), ("accepted", 1, 1, 1))
+            self.assertEqual(beliefs[0]["tags"], '["robotics"]')
+            self.assertEqual(audit[0]["action"], "accepted")
+            resolver.on_gate_accept(corr)
+            self.assertEqual(state(), (status, beliefs, audit, count))
+
+
 class TestContradiction(unittest.TestCase):
 
     def setUp(self):
