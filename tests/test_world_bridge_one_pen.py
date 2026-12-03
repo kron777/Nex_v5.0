@@ -71,5 +71,35 @@ class TestWorldBridgeOnePen(unittest.TestCase):
         self.assertEqual(row["notes"], "ok")
 
 
+    def test_future_event_neither_extends_cadence_nor_masks_current_event(self):
+        from theory_x.world_bridge import selector as wb
+        now = int(time.time())
+        for stream, ts, title in (
+            ("news.test", now - 120, "Earlier sensor report"),
+            ("news.test", now - 60, "Current eligible sensor report"),
+            ("news.test", now + 600, "Future sensor report"),
+            ("news.future", now + 20, "Future only stream"),
+        ):
+            self.writers["sense"].write(
+                "INSERT INTO sense_events (stream,payload,provenance,timestamp) VALUES (?,?,?,?)",
+                (stream, json.dumps({"title": title}), "fixture", ts),
+            )
+        selector = wb.WorldBridgeSelector(
+            str(self.paths["sense"]), str(self.paths["beliefs"]),
+            sense_reader=self.readers["sense"], beliefs_writer=self.writers["beliefs"],
+        )
+        with patch.object(wb.time, "time", return_value=now):
+            self.assertEqual(selector._compute_stream_cadences(now), {"news.test": 60.0})
+            active = selector._identify_active_streams()
+            self.assertEqual([(r["stream"], r["last_ts"]) for r in active], [("news.test", now - 60)])
+            rows = selector.select_and_log()
+            self.assertEqual(len(rows), 1)
+            self.assertIn("Current eligible sensor report", rows[0]["formatted_text"])
+            self.assertEqual(rows[0]["timestamp"], now - 60)
+        with patch.object(wb.time, "time", return_value=now + 600):
+            rows = selector.select_and_log()
+            self.assertIn("Future sensor report", " ".join(r["formatted_text"] for r in rows))
+
+
 if __name__ == "__main__":
     unittest.main()

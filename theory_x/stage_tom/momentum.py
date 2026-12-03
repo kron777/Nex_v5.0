@@ -249,8 +249,9 @@ def read_momentum(
     dynamic_db: str = _DYNAMIC_DB,
     *,
     dynamic_reader: Optional[Reader] = None,
+    now: Optional[float] = None,
 ) -> Optional[str]:
-    """Read the carried thread without creating or mutating its table."""
+    """Read the observed carried thread without creating or mutating its table."""
     reader = dynamic_reader or Reader(dynamic_db)
     try:
         row = reader.read_one(
@@ -267,7 +268,8 @@ def read_momentum(
         carry_count = row["carry_count"] or 1
         resolved = row["resolved"]
 
-        if time.time() - (updated_at or 0) > _STALE_SECS:
+        observed_at = time.time() if now is None else now
+        if not 0 <= observed_at - (updated_at or 0) <= _STALE_SECS:
             return None
         if not fragment or carry_count > _MAX_CARRY:
             return None

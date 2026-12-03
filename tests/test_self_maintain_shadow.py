@@ -147,6 +147,39 @@ class TestTick(unittest.TestCase):
         self.assertEqual(s, float(a))
 
 
+    def test_own_setpoint_requires_distinct_observed_hours(self):
+        from unittest.mock import patch
+        now = int(self.now // 3600) * 3600 + 1800
+        a = self._active()
+        before = _beliefs_hash(self.r["beliefs"])
+        with patch.object(self.shadow, "_setpoint", return_value=(float(a), "fixture")):
+            for i in range(24):
+                self.shadow.tick(now=now - 100 + i)
+            self.shadow.tick(now=now + 3600)
+        self.assertEqual(self.shadow._setpoint(now), (None, "insufficient"))
+        with patch.object(self.shadow, "_setpoint", return_value=(float(a), "fixture")):
+            for h in range(1, 24):
+                self.shadow.tick(now=now - h * 3600)
+        self.assertEqual(self.shadow._setpoint(now), (float(a), "own_log"))
+        self.assertEqual(_beliefs_hash(self.r["beliefs"]), before)
+
+    def test_future_interoception_does_not_complete_hourly_coverage(self):
+        from theory_x.stage_self_maintain.shadow import _TABLE
+        now = int(self.now // 3600) * 3600 + 1800
+        self.w["dynamic"].write(_TABLE, ())
+        sw = self.w["sense"]
+        payload = json.dumps({"tier_counts": {"3": 100, "6": 900}})
+        for h in range(1, 24):
+            sw.write("INSERT INTO sense_events (stream,payload,timestamp) VALUES (?,?,?)",
+                     ("internal.interoception", payload, now - h * 3600))
+        sw.write("INSERT INTO sense_events (stream,payload,timestamp) VALUES (?,?,?)",
+                 ("internal.interoception", payload, now + 3600))
+        self.assertEqual(self.shadow._setpoint(now), (None, "insufficient"))
+        sw.write("INSERT INTO sense_events (stream,payload,timestamp) VALUES (?,?,?)",
+                 ("internal.interoception", payload, now))
+        self.assertEqual(self.shadow._setpoint(now), (999.0, "interoception"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
