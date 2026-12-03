@@ -172,6 +172,64 @@ class HoldingZone:
         except Exception as exc:
             errors.record(f"mark_resolved error: {exc}", source=_LOG_SOURCE, exc=exc)
 
+    def accept_corroborated(self, held_id: int, row: dict,
+                            trigger_preview: str = "") -> Optional[int]:
+        """Atomically promote, resolve and audit a corroborated held thought.
+
+        The canonical beliefs Writer owns the transaction. When wrapped,
+        prepare the insert through the normal tag/intake path on the caller
+        thread before entering the transaction. A losing or refused transition
+        never records acceptance or leaves behind a duplicate belief.
+        """
+        tier = _SOURCE_TIER.get(row["source_node"] or "", _DEFAULT_TIER)
+        now = time.time()
+        sql = (
+            "INSERT INTO beliefs "
+            "(content, tier, confidence, created_at, source, branch_id, locked) "
+            "VALUES (?, ?, ?, ?, ?, ?, 0)"
+        )
+        params = (row["content"], tier, row["confidence"], now,
+                  row["source_node"], row["branch_id"])
+        try:
+            prepare = getattr(self._writer, "prepare_write", None)
+            if prepare is not None:
+                sql, params = prepare(sql, params)
+
+            def _accept(conn):
+                changed = conn.execute(
+                    "UPDATE held_thoughts SET status='accepted' "
+                    "WHERE id=? AND status='holding' AND corroboration_count>=?",
+                    (held_id, _CORROBORATION_THRESHOLD),
+                )
+                if changed.rowcount != 1:
+                    return None
+                inserted = conn.execute(sql, params)
+                if inserted.rowcount != 1:
+                    raise RuntimeError("held belief insert did not write exactly one row")
+                belief_id = inserted.lastrowid
+                audit = conn.execute(
+                    "INSERT INTO held_resolutions "
+                    "(held_id, ts, action, reason, trigger_packet_preview) "
+                    "VALUES (?, ?, 'accepted', 'corroboration_threshold_3', ?)",
+                    (held_id, now, trigger_preview[:80]),
+                )
+                if audit.rowcount != 1:
+                    raise RuntimeError("held acceptance audit was not written")
+                return belief_id
+
+            belief_id = self._writer.transaction(_accept)
+            if belief_id is not None:
+                errors.record(
+                    f"held_thought promoted: held_id={held_id} belief_id={belief_id} "
+                    f"tier={tier}: {row['content'][:60]}",
+                    source=_LOG_SOURCE, level="INFO",
+                )
+            return belief_id
+        except Exception as exc:
+            errors.record(f"accept_corroborated error: {exc}",
+                          source=_LOG_SOURCE, exc=exc)
+            return None
+
     def promote_to_belief(self, held_id: int, row: dict) -> Optional[int]:
         """Write held thought as a real belief. Returns belief_id or None."""
         tier = _SOURCE_TIER.get(row["source_node"] or "", _DEFAULT_TIER)
