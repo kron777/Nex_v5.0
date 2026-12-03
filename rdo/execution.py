@@ -17,6 +17,8 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -109,13 +111,27 @@ def _run_test(test_file: str, repo_dir: str,
     if relative is None:
         return "not_authorized", None
     try:
-        r = subprocess.run([sys.executable, "-m", "pytest", relative, "-q"],
-                           cwd=repo_dir, capture_output=True, text=True, timeout=120)
-        # pytest ExitCode: only 1 is a completed failing test run. Interrupt,
-        # collection/usage/internal errors and no collected tests are gaps,
-        # not demonstrated behavioral regressions.
-        if r.returncode == 0:
-            return "passed", True
+        # Use a fresh per-run receipt outside the repository. Exit zero
+        # alone is insufficient: pytest also succeeds when every test skips.
+        with tempfile.TemporaryDirectory(prefix="rdo-test-") as tmp:
+            receipt = Path(tmp) / "results.xml"
+            r = subprocess.run(
+                [sys.executable, "-m", "pytest", relative, "-q", f"--junitxml={receipt}"],
+                cwd=repo_dir, capture_output=True, text=True, timeout=120,
+            )
+            if r.returncode == 0:
+                try:
+                    cases = list(ET.parse(receipt).getroot().iter("testcase"))
+                except (OSError, ET.ParseError):
+                    return "test_receipt_unavailable", None
+                if any(c.find("failure") is not None or c.find("error") is not None
+                       for c in cases):
+                    return "test_receipt_inconsistent", None
+                if not any(c.find("skipped") is None for c in cases):
+                    return "no_passing_tests", None
+                return "passed", True
+        # pytest ExitCode: nonzero runner/collection/usage errors and no
+        # collected tests are gaps, not demonstrated behavioral regressions.
         if r.returncode == 1:
             return "failed", False
         status = {
