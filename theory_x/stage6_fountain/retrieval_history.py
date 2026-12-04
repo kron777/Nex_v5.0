@@ -23,6 +23,18 @@ def ensure_retrieval_history(writer):
             ).fetchone()
             if existing:
                 raise RuntimeError("replacement retrieval history already exists; preserved")
+            # The retained rows may have been pruned below the historical
+            # AUTOINCREMENT watermark already consumed by WarrantRecorder.
+            # Preserve the allocation boundary, not just MAX(id).
+            sequence = None
+            if conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE name='sqlite_sequence' AND type='table'"
+            ).fetchone():
+                sequence = conn.execute(
+                    "SELECT seq FROM sqlite_sequence WHERE name=?",
+                    ("fountain_retrieval_log",),
+                ).fetchone()
+            previous_sequence = int(sequence[0]) if sequence is not None else None
             # Static DDL is discoverable by the fresh-schema SQL guard.
             conn.execute(
                 "CREATE TABLE IF NOT EXISTS fountain_retrieval_log_replacement ("
@@ -39,6 +51,18 @@ def ensure_retrieval_history(writer):
             conn.execute(
                 "ALTER TABLE fountain_retrieval_log_replacement RENAME TO fountain_retrieval_log"
             )
+            if previous_sequence is not None:
+                # sqlite_sequence has no UNIQUE constraint on name. Update the
+                # renamed entry or create it when no old rows survived.
+                conn.execute(
+                    "UPDATE sqlite_sequence SET seq=MAX(seq, ?) WHERE name=?",
+                    (previous_sequence, "fountain_retrieval_log"),
+                )
+                conn.execute(
+                    "INSERT INTO sqlite_sequence(name,seq) SELECT ?,? "
+                    "WHERE NOT EXISTS (SELECT 1 FROM sqlite_sequence WHERE name=?)",
+                    ("fountain_retrieval_log", previous_sequence, "fountain_retrieval_log"),
+                )
         else:
             conn.execute(
                 "CREATE TABLE IF NOT EXISTS fountain_retrieval_log ("
