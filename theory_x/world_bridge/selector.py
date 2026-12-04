@@ -1,24 +1,4 @@
-"""
-World Bridge — Phase A: Selection logger.
-
-Per Design v0.2. Selects sense events that would be injected
-into the fountain composition prompt. Phase A: logs only.
-Phase B (future): inject into generator.py:604.
-
-Selection algorithm:
-  1. Active external + qualitative-internal streams in freshness window
-  2. One event per stream, capped at 5
-  3. Stream-type variety prioritization
-  4. Format with minimal generic parser
-
-Audit corrections applied:
-  - timestamp column (not ts)
-  - signals/log in beliefs.db (not dynamic.db)
-  - Live cadence computation (no stored table)
-  - crypto.* skipped (noise-filtered upstream and here)
-  - internal.meta_awareness uses specific fields, not raw truncation
-"""
-
+"""Select fresh sense events and record confirmed World Bridge deliveries."""
 from __future__ import annotations
 
 import html
@@ -89,7 +69,7 @@ class StagedWorldInput:
 class WorldBridgeSelector:
     """
     Selects sense events for World Bridge injection.
-    Phase A: select + log only, no prompt modification.
+    Staging leaves the recent-delivery history unchanged until acknowledgement.
     """
 
     def __init__(
@@ -155,8 +135,11 @@ class WorldBridgeSelector:
             raw_events = self._pick_events(active_streams)
             formatted = self._format_selections(raw_events)
             pre_dedup = len(formatted)
-            formatted = self._dedup(formatted, remember=not staged)
+            formatted = self._dedup(formatted, remember=False)
             skipped = pre_dedup - len(formatted)
+            formatted = self._fit(formatted)
+            if not staged:
+                formatted = self._dedup(formatted, remember=True)
             notes = f"ok_deduped_{skipped}" if skipped else "ok"
             if staged:
                 notes = "staged_" + notes
@@ -245,10 +228,15 @@ class WorldBridgeSelector:
         try:
             rows = self._sense_reader.read(
                 """
-                SELECT stream, MAX(timestamp) AS last_ts
-                FROM sense_events
-                WHERE timestamp > ? AND timestamp <= ?
-                GROUP BY stream
+                WITH ranked AS (
+                    SELECT id, ROW_NUMBER() OVER (
+                        PARTITION BY stream ORDER BY timestamp DESC, id DESC
+                    ) AS rn
+                    FROM sense_events WHERE timestamp > ? AND timestamp <= ?
+                )
+                SELECT e.id, e.stream, e.timestamp AS last_ts, e.payload
+                FROM ranked JOIN sense_events e ON e.id=ranked.id
+                WHERE ranked.rn=1 ORDER BY e.timestamp DESC, e.id DESC
                 """,
                 (now - CADENCE_LOOKBACK_SECONDS, now),
             )
@@ -261,7 +249,7 @@ class WorldBridgeSelector:
             stream = row["stream"]
             last_ts = row["last_ts"]
 
-            if NOISE_PREFIX_PATTERN.match(stream):
+            if not isinstance(stream, str) or not stream.strip() or NOISE_PREFIX_PATTERN.match(stream):
                 continue
             if stream in NOISY_INTERNAL_STREAMS:
                 continue
@@ -275,6 +263,7 @@ class WorldBridgeSelector:
                 active.append({
                     "stream": stream,
                     "last_ts": last_ts,
+                    "id": row["id"], "payload": row["payload"],
                     "freshness_window": window,
                     "cadence": cadence,
                 })
@@ -283,13 +272,13 @@ class WorldBridgeSelector:
 
     def _compute_stream_cadences(self, now: float) -> Dict[str, float]:
         """
-        Live cadence — same math as SilenceDetector.
+        Each poll contributes one distinct timestamp, regardless of batch size.
         Returns mean inter-event gap per stream over last hour.
         """
         try:
             rows = self._sense_reader.read(
                 """
-                SELECT stream, timestamp
+                SELECT DISTINCT stream, timestamp
                 FROM sense_events
                 WHERE timestamp > ? AND timestamp <= ?
                 ORDER BY stream, timestamp ASC
@@ -321,69 +310,42 @@ class WorldBridgeSelector:
     def _pick_events(
         self, active_streams: List[Dict[str, Any]]
     ) -> List[Dict[str, Any]]:
-        """
-        Latest observed eligible timestamp per active stream, capped at MAX_SELECTIONS.
-        Do not replace an already identified event with a later, unqualified row.
-        Soft variety: cap internal streams at 2 of 5.
-        """
-        # Freshest stream first
-        sorted_streams = sorted(active_streams, key=lambda s: s["last_ts"], reverse=True)
+        """Keep the exact observed rows. Apply quotas only after filtering."""
+        return [
+            {"stream": s["stream"], "timestamp": s["last_ts"], "payload": s["payload"],
+             "id": s["id"]} for s in active_streams
+        ]
 
-        selected: List[Dict[str, Any]] = []
-        internal_count = 0
-        for s in sorted_streams:
-            if len(selected) >= MAX_SELECTIONS:
-                break
-            is_internal = s["stream"].startswith("internal.")
-            if is_internal and internal_count >= 2:
-                continue
-            selected.append(s)
-            if is_internal:
-                internal_count += 1
-
-        events: List[Dict[str, Any]] = []
-        try:
-            for s in selected:
-                row = self._sense_reader.read_one(
-                    """
-                    SELECT id, stream, timestamp, payload
-                    FROM sense_events
-                    WHERE stream = ? AND timestamp = ?
-                    ORDER BY id DESC
-                    LIMIT 1
-                    """,
-                    (s["stream"], s["last_ts"]),
-                )
-                if row:
-                    events.append(dict(row))
-        except Exception as e:
-            logger.debug("WorldBridge: event fetch failed: %s", e)
-
-        return events
-
-    # ------------------------------------------------------------------ #
-    # Formatting                                                           #
-    # ------------------------------------------------------------------ #
-
-    def _format_selections(
-        self, events: List[Dict[str, Any]]
-    ) -> List[Dict[str, Any]]:
-        """Returns list of {stream, formatted_text, timestamp}, within char budget."""
+    def _format_selections(self, events):
         formatted = []
-        budget = TOTAL_INJECTION_CHAR_BUDGET
         for ev in events:
             text = self._parse_payload(ev["stream"], ev.get("payload") or "")
-            if not text:
-                continue
-            if len(text) > budget:
-                break
-            formatted.append({
-                "stream": ev["stream"],
-                "formatted_text": text,
-                "timestamp": ev["timestamp"],
-            })
-            budget -= len(text)
+            if text:
+                formatted.append({
+                    "stream": ev["stream"], "formatted_text": text,
+                    "timestamp": ev["timestamp"], "event_id": ev["id"],
+                })
         return formatted
+
+    @staticmethod
+    def _fit(events):
+        """Budget rendered bullets including indentation and newline."""
+        selected = []
+        budget = TOTAL_INJECTION_CHAR_BUDGET
+        internal = 0
+        for event in events:
+            if len(selected) >= MAX_SELECTIONS:
+                break
+            is_internal = event["stream"].startswith("internal.")
+            if is_internal and internal >= 2:
+                continue
+            cost = len(event["formatted_text"]) + len("  - \n")
+            if cost > budget:
+                continue
+            selected.append(event)
+            budget -= cost
+            internal += int(is_internal)
+        return selected
 
     def _parse_payload(self, stream: str, payload: str) -> str:
         """

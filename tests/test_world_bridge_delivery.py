@@ -83,3 +83,54 @@ def test_competing_stages_cannot_both_claim_delivery(bridge):
     assert left.acknowledge_delivery(a, render(a))
     assert not right.acknowledge_delivery(b, render(b))
     assert len(r.read("SELECT * FROM world_bridge_log WHERE injected=1")) == 1
+
+
+def test_same_second_poll_batch_does_not_collapse_cadence(bridge):
+    make, add, _, _ = bridge
+    for _ in range(10):
+        add(offset=-150)
+    add(offset=-90)
+    sel = make()
+    assert sel._compute_stream_cadences(time.time())["news.test"] == 60
+    assert sel.stage_for_prompt().events
+
+
+def test_identity_frozen_even_for_equal_timestamp_insert(bridge, monkeypatch):
+    make, add, _, _ = bridge
+    monkeypatch.setattr(time, "time", lambda: 10000)
+    add()
+    sel = make()
+    streams = sel._identify_active_streams()
+    add(payload={"title": "different"})
+    assert sel._pick_events(streams)[0]["id"] == streams[0]["id"]
+    assert "encoder" in sel._pick_events(streams)[0]["payload"]
+    assert "different" in sel.stage_for_prompt().events[0]["formatted_text"]
+
+
+def test_dedup_does_not_spend_selection_slots(bridge):
+    make, add, _, _ = bridge
+    add("news.eligible", {"title": "older unique report"}, -10)
+    for i in range(6):
+        add(f"news.duplicate{i}")
+    events = make().stage_for_prompt().events
+    assert len(events) == 2 and "older unique" in events[-1]["formatted_text"]
+
+
+def test_budget_includes_bullets_and_skips_oversized_entries(bridge, monkeypatch):
+    make, add, _, _ = bridge
+    add("news.huge", {"title": "x" * 100})
+    add("news.ok", {"title": "small"}, -1)
+    add("news.last", {"title": "last"}, -2)
+    monkeypatch.setattr(wb, "TOTAL_INJECTION_CHAR_BUDGET", 24)
+    stage = make().stage_for_prompt()
+    assert render(stage) == "  - [news] small"
+
+
+def test_only_renderable_internal_events_spend_quota(bridge):
+    make, add, _, _ = bridge
+    add("internal.meta_awareness", [])
+    add("internal.temporal", {"iso": "today"}, -1)
+    add("internal.interoception", {"total_beliefs": 7, "locked_beliefs": 1}, -2)
+    add("internal.proprioception", {"title": "later"}, -3)
+    assert [e["stream"] for e in make().stage_for_prompt().events] == [
+        "internal.temporal", "internal.interoception"]
