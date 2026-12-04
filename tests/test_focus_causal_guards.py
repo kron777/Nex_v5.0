@@ -94,3 +94,18 @@ def test_focus_ping_does_not_reopen_closed_problem_or_repeat_transition(ping_sto
     assert not fl._surface_to_chat(writer, 11, "other focus")
     assert reader.read_one("SELECT state FROM open_problems WHERE id=11")[0] == "stuck"
     assert len(reader.read("SELECT id FROM messages")) == 1
+
+
+def test_global_cooldown_is_checked_inside_actual_ping_transaction(ping_store):
+    writer, reader = ping_store
+    with patch.object(fl.time, "time", return_value=1000):
+        assert fl._surface_to_chat(writer, 1, "test focus", global_cooldown=1200)
+    # A second caller may have observed an empty notification history earlier.
+    with patch.object(fl.time, "time", return_value=1001):
+        assert not fl._surface_to_chat(writer, 11, "other focus", global_cooldown=1200)
+        assert reader.read_one("SELECT state FROM open_problems WHERE id=11")[0] == "stuck"
+        assert len(reader.read("SELECT id FROM messages")) == 1
+    writer.write("UPDATE open_problems SET state='open' WHERE id=11")
+    with patch.object(fl.time, "time", return_value=2201):
+        assert fl._surface_to_chat(writer, 11, "other focus", global_cooldown=1200)
+        assert len(reader.read("SELECT id FROM messages")) == 2

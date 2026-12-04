@@ -27,3 +27,17 @@ def test_pending_wake_is_preserved_until_consumer_pop(tmp_path, monkeypatch):
         assert len(reader.read("SELECT belief_id FROM dormant_beliefs WHERE reanimated_at IS NOT NULL")) == 2
     finally:
         writer.close()
+
+
+def test_staged_handoff_survives_abandoned_selection_and_stale_receipt(monkeypatch):
+    first = {"belief_id": 1, "content": "first"}
+    second = {"belief_id": 2, "content": "second"}
+    monkeypatch.setattr(reanimate, "_pending_reanimation", first)
+    assert reanimate.peek_reanimated() is first
+    assert reanimate.peek_reanimated() is first
+    assert not reanimate.acknowledge_reanimated(dict(first))
+    assert reanimate.acknowledge_reanimated(first)
+    monkeypatch.setattr(reanimate, "_pending_reanimation", second)
+    assert not reanimate.acknowledge_reanimated(first)
+    assert reanimate.peek_reanimated() is second
+    assert reanimate.acknowledge_reanimated(second)

@@ -65,48 +65,44 @@ class ProvenanceErosion:
         except Exception as exc:
             errors.record(f"record_reinforce error: {exc}", source=_LOG_SOURCE, exc=exc)
 
-    def _erosion_check(self, belief_id: int) -> None:
-        """Advance erosion stage if threshold reached. Skip protected sources."""
-        try:
-            row = self._reader.read_one(
-                "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs "
-                "WHERE id = ?",
-                (belief_id,),
+    def _advance_if_eligible(self, belief_id: int, cause: str) -> bool:
+        """Recheck and advance inside the single writer transaction."""
+        def apply(conn):
+            row = conn.execute(
+                "SELECT source, erosion_stage, reinforce_count, locked FROM beliefs "
+                "WHERE id = ?", (belief_id,),
+            ).fetchone()
+            if row is None or row[0] in PROTECTED_SOURCES or row[3]:
+                return None
+            stage = row[1] or "external"
+            threshold = THRESHOLDS.get(stage)
+            if threshold is None or row[2] < threshold:
+                return None
+            new_stage = EROSION_STAGES[EROSION_STAGES.index(stage) + 1]
+            conn.execute(
+                "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, "
+                "confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
+                (new_stage, belief_id),
             )
-        except Exception as exc:
-            errors.record(f"erosion_check read error: {exc}", source=_LOG_SOURCE, exc=exc)
-            return
+            return stage, new_stage
+        transition = self._writer.transaction(apply)
+        if transition is None:
+            return False
+        stage, new_stage = transition
+        # Preserve the existing best-effort post-commit undo-log contract.
+        log_undo(self._writer, "eroded", (belief_id,),
+                 cause_ref=f"{cause}:{stage}->{new_stage}")
+        return True
 
-        if row is None:
-            return
-        if row["source"] in PROTECTED_SOURCES:
-            return
-        if row["locked"]:
-            return
-
-        stage = row["erosion_stage"] or "external"
-        threshold = THRESHOLDS.get(stage)
-        if threshold is None:
-            return  # already at nex_core
-
-        if row["reinforce_count"] >= threshold:
-            current_idx = EROSION_STAGES.index(stage) if stage in EROSION_STAGES else 0
-            next_idx = min(current_idx + 1, len(EROSION_STAGES) - 1)
-            new_stage = EROSION_STAGES[next_idx]
-            try:
-                self._writer.write(
-                    "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, "
-                    "confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
-                    (new_stage, belief_id),
-                )
-                log_undo(self._writer, "eroded", (belief_id,),
-                         cause_ref=f"erosion_check:{stage}->{new_stage}")
+    def _erosion_check(self, belief_id: int) -> None:
+        """Advance once, only if the currently persisted belief qualifies."""
+        try:
+            if self._advance_if_eligible(belief_id, "erosion_check"):
                 errors.record(
-                    f"belief {belief_id} eroded to stage '{new_stage}'",
-                    source=_LOG_SOURCE, level="INFO",
+                    f"belief {belief_id} eroded", source=_LOG_SOURCE, level="INFO",
                 )
-            except Exception as exc:
-                errors.record(f"erosion_check write error: {exc}", source=_LOG_SOURCE, exc=exc)
+        except Exception as exc:
+            errors.record(f"erosion_check write error: {exc}", source=_LOG_SOURCE, exc=exc)
 
     def erosion_pass(self) -> int:
         """Check every eligible belief in stable ID order using bounded keyset pages.
@@ -140,28 +136,15 @@ class ProvenanceErosion:
             for row in rows:
                 if row["source"] in PROTECTED_SOURCES:
                     continue
-                stage = row["erosion_stage"] or "external"
-                threshold = THRESHOLDS.get(stage)
-                if threshold is None:
+                threshold = THRESHOLDS.get(row["erosion_stage"] or "external")
+                if threshold is None or row["reinforce_count"] < threshold:
                     continue
-                if row["reinforce_count"] >= threshold:
-                    current_idx = EROSION_STAGES.index(stage) if stage in EROSION_STAGES else 0
-                    next_idx = min(current_idx + 1, len(EROSION_STAGES) - 1)
-                    new_stage = EROSION_STAGES[next_idx]
-                    try:
-                        self._writer.write(
-                            "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, "
-                            "confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
-                            (new_stage, row["id"]),
-                        )
+                try:
+                    if self._advance_if_eligible(row["id"], "erosion_pass"):
                         advanced += 1
-                        log_undo(self._writer, "eroded", (row["id"],),
-                                 cause_ref=f"erosion_pass:{stage}->{new_stage}")
-                    except Exception as exc:
-                        errors.record(
-                            f"erosion_pass write error for belief {row['id']}: {exc}",
-                            source=_LOG_SOURCE, exc=exc,
-                        )
+                except Exception as exc:
+                    errors.record(f"erosion_pass write error for belief {row['id']}: {exc}",
+                                  source=_LOG_SOURCE, exc=exc)
 
             if len(rows) < _PAGE_SIZE:
                 break

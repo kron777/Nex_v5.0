@@ -47,3 +47,19 @@ def pop_reanimated() -> Optional[dict]:
         result = _pending_reanimation
         _pending_reanimation = None
         return result
+
+
+def peek_reanimated() -> Optional[dict]:
+    """Stage the current handoff without consuming it."""
+    with _pending_lock:
+        return _pending_reanimation
+
+
+def acknowledge_reanimated(candidate: dict) -> bool:
+    """Consume only the exact staged handoff; a stale receipt cannot clear a new one."""
+    global _pending_reanimation
+    with _pending_lock:
+        if candidate is None or _pending_reanimation is not candidate:
+            return False
+        _pending_reanimation = None
+        return True

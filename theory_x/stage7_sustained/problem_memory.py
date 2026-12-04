@@ -71,12 +71,11 @@ class ProblemMemory:
 
     def tick(self, context=None) -> dict:
         """Refresh open-problem cache; return state."""
-        now = time.time()
-        with self._lock:
-            if self._cached_open is None or (now - self._cache_ts) > self._CACHE_TTL:
-                self._cached_open = self.list_open()
-                self._cache_ts = now
         return self.state()
+
+    def _invalidate_open_cache(self) -> None:
+        with self._lock:
+            self._cached_open = None
 
     def decay(self, now: float) -> None:
         """Auto-close problems stale > _STALE_DAYS."""
@@ -86,12 +85,15 @@ class ProblemMemory:
             "WHERE state='open' AND last_touched_at < ?",
             (now, now, cutoff),
         )
-        with self._lock:
-            self._cached_open = None  # invalidate cache after decay
+        self._invalidate_open_cache()
 
     def state(self, now: Optional[float] = None) -> dict:
-        now = now or time.time()
+        observed_at = time.time()
+        now = observed_at if now is None else now
         with self._lock:
+            if self._cached_open is None or (observed_at - self._cache_ts) > self._CACHE_TTL:
+                self._cached_open = self.list_open()
+                self._cache_ts = observed_at
             problems = self._cached_open or []
             oldest_age = None
             if problems:
@@ -120,6 +122,7 @@ class ProblemMemory:
             "VALUES (?, ?, 'open', ?, ?, ?)",
             (title, description, now, now, _tags_json),
         )
+        self._invalidate_open_cache()
         log.info("problem opened: '%s' (id=%s)", title, rowid)
         if self._self_narrative is not None:
             try:
@@ -149,6 +152,8 @@ class ProblemMemory:
         appended, _ = append_observation(
             self._writer, problem_id, observation, source=source
         )
+        if appended:
+            self._invalidate_open_cache()
         return appended
 
     def touch(self, problem_id: int) -> None:
@@ -167,6 +172,7 @@ class ProblemMemory:
             "UPDATE open_problems SET last_touched_at = ? WHERE id = ?",
             (time.time(), problem_id),
         )
+        self._invalidate_open_cache()
         log.info("problem %s touched (LRU rotation, no observation appended)", problem_id)
 
     def update_plan(self, problem_id: int, plan: str) -> None:
@@ -175,25 +181,27 @@ class ProblemMemory:
             "UPDATE open_problems SET plan = ?, last_touched_at = ? WHERE id = ?",
             (plan, time.time(), problem_id),
         )
+        self._invalidate_open_cache()
 
     def close(self, problem_id: int) -> None:
         """Mark problem as closed."""
         now = time.time()
-        _title = f"problem {problem_id}"
-        if self._self_narrative is not None:
-            try:
-                _row = self._reader.read_one(
-                    "SELECT title FROM open_problems WHERE id = ?", (problem_id,)
-                )
-                if _row:
-                    _title = _row["title"]
-            except Exception:
-                pass
-        self._writer.write(
-            "UPDATE open_problems SET state = 'closed', resolved_at = ?, "
-            "last_touched_at = ? WHERE id = ?",
-            (now, now, problem_id),
-        )
+        def apply(conn):
+            row = conn.execute(
+                "SELECT title, state FROM open_problems WHERE id = ?", (problem_id,),
+            ).fetchone()
+            if row is None or row[1] == "closed":
+                return None
+            conn.execute(
+                "UPDATE open_problems SET state = 'closed', resolved_at = ?, "
+                "last_touched_at = ? WHERE id = ?", (now, now, problem_id),
+            )
+            return (row[0] or f"problem {problem_id}",)
+        result = self._writer.transaction(apply)
+        if result is None:
+            return
+        _title = result[0]
+        self._invalidate_open_cache()
         log.info("problem %s closed", problem_id)
         if self._self_narrative is not None:
             try:

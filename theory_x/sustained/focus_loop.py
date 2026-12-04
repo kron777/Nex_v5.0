@@ -183,7 +183,8 @@ def _global_ping_age(conversations_reader: Reader) -> float:
 
 
 def _surface_to_chat(
-    conversations_writer: Writer, problem_id: int, title: str
+    conversations_writer: Writer, problem_id: int, title: str,
+    *, global_cooldown: float | None = None,
 ) -> bool:
     """Atomically write the focus ping and stuck transition via one Writer."""
     message = (
@@ -192,6 +193,29 @@ def _surface_to_chat(
         f"Can you help me think about it?"
     )
     def apply(conn):
+        if global_cooldown is not None:
+            now = time.time()
+            last = conn.execute(
+                "SELECT MAX(timestamp) FROM messages "
+                "WHERE role='nex' AND session_id=? AND content LIKE ?",
+                (INTERNAL_SESSION_ID, "I keep returning to my current focus%"),
+            ).fetchone()[0]
+            previous = conn.execute(
+                "SELECT MAX(timestamp) FROM messages "
+                "WHERE role='nex' AND session_id=? AND content LIKE ? "
+                "AND instr(content, ?) > 0",
+                (INTERNAL_SESSION_ID, "I keep returning to my current focus%",
+                 f" (#{problem_id}). Can you help me think about it?"),
+            ).fetchone()[0]
+            if previous is not None and now - previous <= PING_COOLDOWN_SECONDS:
+                return False
+            if last is not None and now - last <= global_cooldown:
+                # Same silent stuck policy, now checked under the write lock.
+                conn.execute(
+                    "UPDATE open_problems SET state='stuck' WHERE id=? AND state='open'",
+                    (problem_id,),
+                )
+                return False
         changed = conn.execute(
             "UPDATE open_problems SET state='stuck' WHERE id=? AND state='open'",
             (problem_id,),
@@ -278,21 +302,10 @@ def focus_tick(state=None) -> dict:
                 "NEX5_FOCUS_PING_GLOBAL_COOLDOWN",
                 GLOBAL_PING_COOLDOWN_SECONDS,
             ))
-            if (
-                _last_ping_age(conversations_reader, problem_id) > PING_COOLDOWN_SECONDS
-                and _global_ping_age(conversations_reader) > global_cooldown
-            ):
-                stuck = _surface_to_chat(conversations_writer, problem_id, title)
-            elif _last_ping_age(conversations_reader, problem_id) > PING_COOLDOWN_SECONDS:
-                conversations_writer.write(
-                    "UPDATE open_problems SET state='stuck' WHERE id=? AND state='open'",
-                    (problem_id,),
-                )
-                log.info(
-                    "focus_loop: problem %s stuck but global ping cooldown "
-                    "active (%.0fs since last); silenced",
-                    problem_id, _global_ping_age(conversations_reader),
-                )
+            stuck = _surface_to_chat(
+                conversations_writer, problem_id, title,
+                global_cooldown=global_cooldown,
+            )
 
         return {
             "focus": problem_id,

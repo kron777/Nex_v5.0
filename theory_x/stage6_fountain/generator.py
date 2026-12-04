@@ -1916,6 +1916,7 @@ class FountainGenerator:
         self._stillness_tracked_world_input = False
         self._staged_world_input = None
         self._staged_echo_anchor = None
+        self._staged_reanimation = None
         self._assoc_pending = None
         if trace is None:
             prompt, retrieval_manifest = self._build_prompt(
@@ -2337,6 +2338,11 @@ class FountainGenerator:
             # shutdown arrived during transport. HOLD, alternate emitters,
             # and failed/unknown transport do not acknowledge staged recall.
             self._ack_associative_recall(retrieval_manifest)
+            _wake = getattr(self, "_staged_reanimation", None)
+            if _wake is not None and any(entry[0] == _wake[0]["belief_id"] for entry in retrieval_manifest):
+                from theory_x.diversity.reanimate import acknowledge_reanimated
+                acknowledge_reanimated(_wake[0])
+            self._staged_reanimation = None
             _echo = self._staged_echo_anchor
             if (_echo is not None and _echo[1] in prompt
                     and getattr(self, "_pending_echo_anchor", None) == _echo[0]):
@@ -3841,15 +3847,20 @@ class FountainGenerator:
         # Reanimation fire: inject one dormant belief at the active cadence
         if self._total_fires > 0 and self._total_fires % _reanim_cadence == 0:
             try:
-                from theory_x.diversity.reanimate import pop_reanimated
-                reanimated = pop_reanimated()
+                from theory_x.diversity.reanimate import peek_reanimated, acknowledge_reanimated
+                reanimated = peek_reanimated()
                 if reanimated and self._beliefs_reader is not None:
                     rows = self._beliefs_reader.read(
                         "SELECT id, content, source, tier, confidence, created_at FROM beliefs "
                         "WHERE id=? AND tier < 8", (reanimated["belief_id"],)
                     )
                     if rows:
-                        result.extend([dict(r) for r in rows])
+                        wake_row = dict(rows[0])
+                        self._staged_reanimation = (reanimated, wake_row)
+                        result.append(wake_row)
+                    else:
+                        # A successful read confirms the candidate is gone or retired.
+                        acknowledge_reanimated(reanimated)
             except Exception:
                 pass
 
@@ -3966,6 +3977,7 @@ class FountainGenerator:
         # this fire takes a different branch (e.g. _wb_events is truthy
         # this time and the input-gap block below never runs).
         self._pending_problem_injection = None
+        self._staged_reanimation = None
 
         mode = self._mode_state.current() if self._mode_state else get_mode("normal")
         context_beliefs = self._retrieve_context_beliefs(
@@ -4731,6 +4743,16 @@ class FountainGenerator:
                     except Exception:
                         pass
                 prompt_parts.append("")
+
+        # A dormant candidate may have a source outside the own/seed render
+        # buckets, or have been removed by render dedup. Give it one explicit
+        # slot rather than claiming delivery based on selection alone.
+        _wake = getattr(self, "_staged_reanimation", None)
+        if _wake is not None and not any(entry[0] == _wake[0]["belief_id"] for entry in retrieval_manifest):
+            prompt_parts.append("A dormant memory has resurfaced:")
+            prompt_parts.append(f"  {_wake[1]['content']}")
+            prompt_parts.append("")
+            retrieval_manifest.append((_wake[0]["belief_id"], "dormant_reanimation", 1, None))
 
         _wb_events = None
         if self._world_bridge_selector is not None:
