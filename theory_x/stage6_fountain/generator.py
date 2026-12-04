@@ -2754,20 +2754,6 @@ class FountainGenerator:
                 _carry_branch = hot_branch  # never distort the carry
         if _stopping():
             return None
-        if _stopping():
-            return None
-        if os.environ.get("NEX5_HOT_OBSERVER") == "1":
-            try:
-                from theory_x.stage_tom.hot_observer import observe as _hot_obs
-                _hot_obs(
-                    thought or "",
-                    _carry_branch or "",
-                    beliefs_writer=self._beliefs_writer,
-                )
-            except Exception:
-                pass  # never stall a fire
-        if _stopping():
-            return None
         _momentum_captured = False
         ts_now = time.time()
         payload = json.dumps(
@@ -2837,6 +2823,20 @@ class FountainGenerator:
 
         # The core sense/fountain event pair is complete. Optional attachments
         # and crystallization are not started after shutdown is observed.
+        if _stopping():
+            return thought
+
+        # HOT cadence and meta-belief credit belong to a persisted fire.
+        if fountain_event_id and os.environ.get("NEX5_HOT_OBSERVER") == "1":
+            try:
+                from theory_x.stage_tom.hot_observer import observe as _hot_obs
+                _hot_obs(
+                    thought or "",
+                    _carry_branch or "",
+                    beliefs_writer=self._beliefs_writer,
+                )
+            except Exception:
+                pass  # never stall a fire
         if _stopping():
             return thought
 
