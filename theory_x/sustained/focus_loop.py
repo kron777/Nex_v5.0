@@ -89,10 +89,11 @@ def _update_current_focus(
 
 
 def _latest_fountain_thought(dynamic_reader: Reader) -> str | None:
+    now = time.time()
     row = dynamic_reader.read_one(
         "SELECT thought FROM fountain_events WHERE thought != '' "
-        "AND ts > (strftime('%s','now') - 600) "
-        "ORDER BY ts DESC LIMIT 1"
+        "AND ts > ? AND ts <= ? ORDER BY ts DESC, id DESC LIMIT 1",
+        (now - 600, now),
     )
     if not row or not row["thought"]:
         return None
@@ -252,10 +253,10 @@ def focus_tick(state=None) -> dict:
         thought = _latest_fountain_thought(dynamic_reader)
         observation_added = 0
         if thought and len(thought.strip()) >= 300 and _related_to_focus(thought, title):
-            new_count = _append_observation(
-                conversations_reader, conversations_writer, problem_id, thought
+            added, new_count = _append_observation_result(
+                conversations_writer, problem_id, thought
             )
-            if new_count != observation_count:
+            if added:
                 observation_added = 1
                 log.debug(
                     "focus_loop: appended obs to #%s (now %s)",
