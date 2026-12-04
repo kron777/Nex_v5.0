@@ -107,11 +107,20 @@ class TaggingBeliefWriter:
         self._probe_tried = False  # lazy init guard
 
     def write(self, sql: str, params: Sequence[Any] = ()) -> Any:
+        sql, params = self.prepare_write(sql, params)
+        return self._inner.write(sql, params)
+
+    def prepare_write(self, sql: str, params: Sequence[Any] = ()) -> tuple[str, tuple]:
+        """Prepare the usual tagged INSERT before a canonical Writer transaction.
+
+        Run on the caller thread: the optional intake probe can use the inner
+        Writer. Never call this from inside that Writer's transaction callback.
+        """
         params = tuple(params)
 
         # 1 — only intercept INSERT INTO beliefs
         if not _INSERT_BELIEFS_RE.search(sql):
-            return self._inner.write(sql, params)
+            return sql, params
 
         # 2 — parse the column list
         parsed = _parse_insert(sql)
@@ -121,13 +130,13 @@ class TaggingBeliefWriter:
                 f"{sql[:100]!r}",
                 file=sys.stderr,
             )
-            return self._inner.write(sql, params)
+            return sql, params
 
         col_names, val_tokens = parsed
 
         # 3 — skip if caller already provided tags
         if "tags" in col_names:
-            return self._inner.write(sql, params)
+            return sql, params
 
         # 4 — locate content in params
         content_idx = _content_param_index(col_names, val_tokens)
@@ -137,7 +146,7 @@ class TaggingBeliefWriter:
                 f"{sql[:100]!r}",
                 file=sys.stderr,
             )
-            return self._inner.write(sql, params)
+            return sql, params
 
         # 4b — §8 intake resonance probe (UNIVERSAL chokepoint:
         # every belief from every writer passes here). Observational,
@@ -165,7 +174,11 @@ class TaggingBeliefWriter:
         new_sql, new_params = _inject_tags_into_sql(
             sql, params, str(params[content_idx])
         )
-        return self._inner.write(new_sql, new_params)
+        return new_sql, new_params
+
+    def transaction(self, callback):
+        """Delegate a transaction over explicitly prepared statements."""
+        return self._inner.transaction(callback)
 
     def write_many(self, statements) -> list[Any]:
         return self._inner.write_many(statements)

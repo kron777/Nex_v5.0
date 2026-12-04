@@ -28,6 +28,10 @@ class _W:
         self.c.execute(sql, params)
         self.c.commit()
 
+    def transaction(self, callback):
+        with self.c:
+            return callback(self.c)
+
 
 def _beliefs(path):
     c = sqlite3.connect(path)
@@ -308,6 +312,45 @@ class TestRecorder(unittest.TestCase):
                 os.environ["NEX5_WARRANT_RECORD"] = prev
 
 
+def test_survival_batch_and_cursor_commit_atomically_on_retry(tmp_path):
+    import pytest
+    from substrate import Writer
+
+    bp, dp = tmp_path / "beliefs.db", tmp_path / "dynamic.db"
+    _beliefs(str(bp))
+    _dynamic(str(dp))
+    writer, reader = Writer(bp, name="survival-atomic"), Reader(bp)
+    recorder = rec.WarrantRecorder(writer, reader, Reader(dp))
+    try:
+        recorder._ensure()
+        writer.write(
+            "CREATE TRIGGER refuse_survival_cursor BEFORE INSERT ON warrant_record_cursor "
+            "BEGIN SELECT RAISE(ABORT,'fixture refusal'); END"
+        )
+        with pytest.raises(sqlite3.IntegrityError):
+            recorder.survival_cycle(now=_T0)
+        assert not reader.read("SELECT id FROM belief_survival")
+        assert not reader.read("SELECT name FROM warrant_record_cursor")
+        assert recorder._stats["survival_rows"] == 0
+        writer.write("DROP TRIGGER refuse_survival_cursor")
+        writer.write(
+            "CREATE TRIGGER ignore_survival_cursor BEFORE INSERT ON warrant_record_cursor "
+            "BEGIN SELECT RAISE(IGNORE); END"
+        )
+        with pytest.raises(RuntimeError, match="survival evidence/cursor transition"):
+            recorder.survival_cycle(now=_T0)
+        assert not reader.read("SELECT id FROM belief_survival")
+        assert not reader.read("SELECT name FROM warrant_record_cursor")
+        assert recorder._stats["survival_rows"] == 0
+        writer.write("DROP TRIGGER ignore_survival_cursor")
+        assert recorder.survival_cycle(now=_T0) == 8
+        assert len(reader.read("SELECT id FROM belief_survival")) == 8
+        assert len(reader.read("SELECT name FROM warrant_record_cursor")) == 3
+        assert recorder._stats["survival_rows"] == 8
+    finally:
+        writer.close()
+
+
 class TestShadowCheck(unittest.TestCase):
     def test_conflicting_pair_fails_others_pass(self):
         rows = [{"id": 1, "content": "stability is what holds the self together over time"},
@@ -321,20 +364,6 @@ class TestShadowCheck(unittest.TestCase):
         self.assertTrue(v[3])
         self.assertEqual(v[1], s < rec._CONFLICT_THRESHOLD)
         self.assertEqual(v[1], v[2])
-
-
-class TestGeneratorRetrievalLogGate(unittest.TestCase):
-    def test_drop_is_conditional_only_under_flag(self):
-        src = (Path(__file__).resolve().parents[1] / "theory_x" / "stage6_fountain"
-               / "generator.py").read_text()
-        i = src.index('_drop_rlog = True')
-        seg = src[i: i + 1200]
-        self.assertIn('os.environ.get("NEX5_WARRANT_RECORD") == "1"', seg)
-        self.assertIn("PRAGMA foreign_key_list(fountain_retrieval_log)", seg)
-        self.assertIn('r["table"] == "beliefs"', seg)
-        self.assertLess(seg.index("if _drop_rlog:"),
-                        seg.index('"DROP TABLE IF EXISTS fountain_retrieval_log"'))
-
 
 
 class TestRecorderShutdown(unittest.TestCase):

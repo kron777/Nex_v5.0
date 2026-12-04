@@ -196,6 +196,7 @@ CREATE TABLE IF NOT EXISTS episodes (
     salience          REAL NOT NULL DEFAULT 0.5,
     affect_bound_at   REAL,
     affect_synthesis  TEXT,
+    affect_lookup_status TEXT,
     recorded_at       REAL NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_episodes_source ON episodes(source_kind, source_id);
