@@ -12,10 +12,11 @@ instead of starting fresh every 2 minutes.
 from __future__ import annotations
 import json
 import logging
+import math
+import os
 from substrate import Reader, Writer
 import threading
 import time
-from pathlib import Path
 
 log = logging.getLogger("theory_x.sustained.focus_loop")
 
@@ -131,28 +132,34 @@ def _append_observation_result(conversations_writer, problem_id, observation, *,
     )
 
 
-def _check_stuck(conversations_reader: Reader, problem_id: int) -> bool:
-    """Stuck if last STUCK_WINDOW observations are pairwise too similar."""
-    row = conversations_reader.read_one(
-        "SELECT observations, state FROM open_problems WHERE id=?", (problem_id,)
-    )
-    if not row:
-        return False
-    if row["state"] != "open":
-        return False  # no longer an eligible focus
+def _check_stuck(conversations_reader: Reader, problem_id: int, *, snapshot=None) -> bool:
+    """Test one observation snapshot without holding the database write lock."""
+    if snapshot is None:
+        row = conversations_reader.read_one(
+            "SELECT observations FROM open_problems WHERE id=? AND state='open'", (problem_id,)
+        )
+        if row is None:
+            return False
+        snapshot = row["observations"]
     try:
-        observations = json.loads(row["observations"]) if row["observations"] else []
-    except Exception:
+        observations = json.loads(snapshot)
+    except (ValueError, TypeError, RecursionError):
         return False
-    if len(observations) < STUCK_WINDOW:
+    if not isinstance(observations, list) or len(observations) < STUCK_WINDOW:
         return False
-    recent = [item["text"] for item in observations[-STUCK_WINDOW:]]
+    recent = []
+    for item in observations[-STUCK_WINDOW:]:
+        text = item.get("text") if isinstance(item, dict) else item
+        if not isinstance(text, str) or not text.strip():
+            return False
+        recent.append(text)
     try:
         from theory_x.diversity.embeddings import embed, cosine
         vectors = [embed(text) for text in recent]
         for i in range(len(vectors)):
             for j in range(i + 1, len(vectors)):
-                if cosine(vectors[i], vectors[j]) < STUCK_SIMILARITY:
+                score = cosine(vectors[i], vectors[j])
+                if not math.isfinite(score) or score < STUCK_SIMILARITY:
                     return False
         return True
     except Exception as exc:
@@ -160,34 +167,40 @@ def _check_stuck(conversations_reader: Reader, problem_id: int) -> bool:
         return False
 
 
-def _last_ping_age(conversations_reader: Reader, problem_id: int) -> float:
-    row = conversations_reader.read_one(
-        "SELECT MAX(timestamp) AS last_ts FROM messages "
-        "WHERE role='nex' AND session_id=? AND content LIKE ? "
-        "AND instr(content, ?) > 0",
-        (INTERNAL_SESSION_ID, "I keep returning to my current focus%",
-         f" (#{problem_id}). Can you help me think about it?"),
-    )
-    if not row or not row["last_ts"]:
-        return 1e12
-    return time.time() - row["last_ts"]
+def _ping_query(now, problem_id=None):
+    sql = ("SELECT MAX(timestamp) AS last_ts FROM messages "
+           "WHERE role='nex' AND session_id=? AND content LIKE ? AND timestamp<=?")
+    params = (INTERNAL_SESSION_ID, "I keep returning to my current focus%", now)
+    if problem_id is not None:
+        suffix = f" (#{problem_id}). Can you help me think about it?"
+        sql += " AND substr(content, -length(?))=?"
+        params += (suffix, suffix)
+    return sql, params
+
+
+def _last_ping_age(conversations_reader: Reader, problem_id: int | None) -> float:
+    now = time.time()
+    row = conversations_reader.read_one(*_ping_query(now, problem_id))
+    return 1e12 if not row or row["last_ts"] is None else now - row["last_ts"]
 
 
 def _global_ping_age(conversations_reader: Reader) -> float:
-    """Age (seconds) of the most recent focus-ping for ANY problem."""
-    row = conversations_reader.read_one(
-        "SELECT MAX(timestamp) AS last_ts FROM messages "
-        "WHERE role='nex' AND session_id=? AND content LIKE ?",
-        (INTERNAL_SESSION_ID, "I keep returning to my current focus%"),
-    )
-    if not row or not row["last_ts"]:
-        return 1e12
-    return time.time() - row["last_ts"]
+    return _last_ping_age(conversations_reader, None)
+
+
+def _configured_cooldown():
+    try:
+        seconds = float(os.getenv("NEX5_FOCUS_PING_GLOBAL_COOLDOWN", GLOBAL_PING_COOLDOWN_SECONDS))
+        if math.isfinite(seconds) and seconds >= 0:
+            return seconds
+    except ValueError:
+        pass
+    return GLOBAL_PING_COOLDOWN_SECONDS
 
 
 def _surface_to_chat(
     conversations_writer: Writer, problem_id: int, title: str,
-    *, global_cooldown: float | None = None,
+    *, global_cooldown: float | None = None, expected_history: str | None = None,
 ) -> bool:
     """Atomically write the focus ping and stuck transition via one Writer."""
     message = (
@@ -196,20 +209,16 @@ def _surface_to_chat(
         f"Can you help me think about it?"
     )
     def apply(conn):
+        target = conn.execute(
+            "SELECT observations FROM open_problems WHERE id=? AND state='open' AND title=?",
+            (problem_id, title),
+        ).fetchone()
+        if target is None or (expected_history is not None and target[0] != expected_history):
+            return False
+        now = time.time()
         if global_cooldown is not None:
-            now = time.time()
-            last = conn.execute(
-                "SELECT MAX(timestamp) FROM messages "
-                "WHERE role='nex' AND session_id=? AND content LIKE ?",
-                (INTERNAL_SESSION_ID, "I keep returning to my current focus%"),
-            ).fetchone()[0]
-            previous = conn.execute(
-                "SELECT MAX(timestamp) FROM messages "
-                "WHERE role='nex' AND session_id=? AND content LIKE ? "
-                "AND instr(content, ?) > 0",
-                (INTERNAL_SESSION_ID, "I keep returning to my current focus%",
-                 f" (#{problem_id}). Can you help me think about it?"),
-            ).fetchone()[0]
+            last = conn.execute(*_ping_query(now)).fetchone()[0]
+            previous = conn.execute(*_ping_query(now, problem_id)).fetchone()[0]
             if previous is not None and now - previous <= PING_COOLDOWN_SECONDS:
                 return False
             if last is not None and now - last <= global_cooldown:
@@ -228,14 +237,18 @@ def _surface_to_chat(
         conn.execute(
             "INSERT INTO sessions (id, started_at, admin, user_label) "
             "VALUES (?, ?, 0, ?) ON CONFLICT(id) DO NOTHING",
-            (INTERNAL_SESSION_ID, int(time.time()), "focus_loop"),
+            (INTERNAL_SESSION_ID, int(now), "focus_loop"),
         )
-        conn.execute(
+        if not conn.execute("SELECT 1 FROM sessions WHERE id=?", (INTERNAL_SESSION_ID,)).fetchone():
+            raise RuntimeError("focus session was not created")
+        inserted = conn.execute(
             "INSERT INTO messages "
             "(session_id, role, content, register, timestamp) "
             "VALUES (?, 'nex', ?, 'Internal', ?)",
-            (INTERNAL_SESSION_ID, message, int(time.time())),
-        )
+            (INTERNAL_SESSION_ID, message, int(now)),
+        ).rowcount
+        if inserted != 1:
+            raise RuntimeError("focus notification was not saved")
         return True
 
     changed = conversations_writer.transaction(apply)
@@ -321,15 +334,11 @@ def focus_tick(state=None) -> dict:
                 )
 
         stuck = False
-        if _check_stuck(conversations_reader, problem_id):
-            import os as _os
-            global_cooldown = float(_os.environ.get(
-                "NEX5_FOCUS_PING_GLOBAL_COOLDOWN",
-                GLOBAL_PING_COOLDOWN_SECONDS,
-            ))
+        snapshot = current()
+        if snapshot and _check_stuck(conversations_reader, problem_id, snapshot=snapshot["observations"]):
             stuck = _surface_to_chat(
                 conversations_writer, problem_id, title,
-                global_cooldown=global_cooldown,
+                global_cooldown=_configured_cooldown(), expected_history=snapshot["observations"],
             )
 
         # The two stores cannot share a transaction. Reconcile after a
