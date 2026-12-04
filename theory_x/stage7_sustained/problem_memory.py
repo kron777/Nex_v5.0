@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import sys
 import threading
 import time
@@ -325,12 +326,12 @@ class ProblemMemory:
         """
         from theory_x.stage7_sustained.problem_classify import is_real_question
 
-        now = now or time.time()
+        now = time.time() if now is None else now
         cutoff = now - self._INJECTION_LOOKBACK_DAYS * 86400
         rows = self._reader.read(
             "SELECT id, title, description, observations FROM open_problems "
-            "WHERE created_at > ?",
-            (cutoff,),
+            "WHERE created_at > ? AND created_at <= ? ORDER BY created_at, id",
+            (cutoff, now),
         )
 
         pool = []
@@ -340,15 +341,16 @@ class ProblemMemory:
             if not is_real_question(title, desc):
                 continue
             try:
-                obs = json.loads(row["observations"] or "[]")
-            except (json.JSONDecodeError, TypeError):
-                obs = []
-            last_injected = None
-            for o in obs:
-                if isinstance(o, dict) and o.get("source") == "problem_injection":
-                    ts = o.get("ts")
-                    if ts and (last_injected is None or ts > last_injected):
-                        last_injected = ts
+                obs = parse_observations(row["observations"])
+            except ValueError:
+                # Damaged evidence cannot establish that cooldown elapsed.
+                continue
+            receipts = [item.get("ts") for item in obs
+                        if isinstance(item, dict) and item.get("source") == "problem_injection"]
+            if any(type(ts) not in (int, float) or not 0 <= ts <= now
+                   or not math.isfinite(ts) for ts in receipts):
+                continue
+            last_injected = max(receipts, default=None)
             if (last_injected is not None
                     and (now - last_injected) < self._INJECTION_COOLDOWN_HOURS * 3600):
                 continue
@@ -360,6 +362,7 @@ class ProblemMemory:
         if len(pool) < self._INJECTION_MIN_POOL:
             return None
 
-        pool.sort(key=lambda p: p["_last_injected"])  # never-injected first, then oldest
+        # Stable ties preserve creation order, then id, from the source query.
+        pool.sort(key=lambda p: p["_last_injected"])
         winner = pool[0]
         return {"id": winner["id"], "title": winner["title"], "description": winner["description"]}

@@ -62,3 +62,45 @@ def test_invalid_history_is_visible_and_excluded_from_prompt(problems):
     assert pm.resume(pid)["observations_invalid"]
     assert pm.format_for_prompt(pid) == ""
     assert r.read_one("SELECT observations FROM open_problems")[0] == "[{}]"
+
+
+def seed(w, times):
+    for index, ts in enumerate(times):
+        w.write("INSERT INTO open_problems(title,description,created_at,last_touched_at) "
+                "VALUES(?,?,?,?)", (f"How does sensor {index} respond?", "probe", ts, ts))
+
+
+def test_epoch_reference_is_not_replaced_with_wall_clock(problems):
+    pm, w, _, _ = problems
+    seed(w, [0, 0, 0])
+    assert pm.select_for_injection(now=0)["id"] == 1
+
+
+def test_future_questions_cannot_satisfy_minimum_pool(problems):
+    pm, w, _, _ = problems
+    seed(w, [10, 20, 101])
+    assert pm.select_for_injection(now=100) is None
+    assert pm.select_for_injection(now=101)["id"] == 1
+
+
+def test_corrupt_history_does_not_look_never_injected(problems):
+    pm, w, _, _ = problems
+    seed(w, [10, 20, 30, 40])
+    w.write("UPDATE open_problems SET observations='bad' WHERE id=1")
+    assert pm.select_for_injection(now=100)["id"] == 2
+
+
+@pytest.mark.parametrize("ts", [None, True, "9", float("nan"), float("inf"), 101, 0])
+def test_bad_or_recent_receipt_is_local_to_its_question(problems, ts):
+    pm, w, _, _ = problems
+    seed(w, [0, 10, 20, 30])
+    raw = json.dumps([{"text": "earlier", "source": "problem_injection", "ts": ts}])
+    w.write("UPDATE open_problems SET observations=? WHERE id=1", (raw,))
+    assert pm.select_for_injection(now=100)["id"] == 2
+
+
+def test_ties_use_creation_order_and_keep_closed_questions(problems):
+    pm, w, _, _ = problems
+    seed(w, [30, 10, 10])
+    pm.close(2)
+    assert pm.select_for_injection(now=100)["id"] == 2
