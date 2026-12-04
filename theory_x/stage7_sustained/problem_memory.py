@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import sys
 import threading
 import time
@@ -22,6 +23,7 @@ from typing import Optional
 
 import errors
 from substrate import Writer, Reader
+from .observation_append import parse_observations
 
 log = logging.getLogger("theory_x.stage7_sustained.problem_memory")
 
@@ -71,12 +73,12 @@ class ProblemMemory:
 
     def tick(self, context=None) -> dict:
         """Refresh open-problem cache; return state."""
-        now = time.time()
-        with self._lock:
-            if self._cached_open is None or (now - self._cache_ts) > self._CACHE_TTL:
-                self._cached_open = self.list_open()
-                self._cache_ts = now
+        self._invalidate_open_cache()
         return self.state()
+
+    def _invalidate_open_cache(self) -> None:
+        with self._lock:
+            self._cached_open = None
 
     def decay(self, now: float) -> None:
         """Auto-close problems stale > _STALE_DAYS."""
@@ -86,22 +88,29 @@ class ProblemMemory:
             "WHERE state='open' AND last_touched_at < ?",
             (now, now, cutoff),
         )
-        with self._lock:
-            self._cached_open = None  # invalidate cache after decay
+        self._invalidate_open_cache()
 
     def state(self, now: Optional[float] = None) -> dict:
-        now = now or time.time()
+        now = time.time() if now is None else now
+        observed_at = time.monotonic()
         with self._lock:
+            if self._cached_open is None or (observed_at - self._cache_ts) > self._CACHE_TTL:
+                # State needs only timestamps. Avoid parsing every observation
+                # history when another producer has changed the open set.
+                self._cached_open = self._reader.read(
+                    "SELECT last_touched_at FROM open_problems WHERE state='open'"
+                )
+                self._cache_ts = observed_at
             problems = self._cached_open or []
             oldest_age = None
             if problems:
                 oldest_ts = min(p["last_touched_at"] for p in problems)
-                oldest_age = round((now - oldest_ts) / 86400, 1)
+                oldest_age = round(max(0, now - oldest_ts) / 86400, 1)
             return {
                 "name": self.name,
                 "open_count": len(problems),
                 "oldest_age_days": oldest_age,
-                "cache_age_s": round(now - self._cache_ts, 1),
+                "cache_age_s": round(max(0, observed_at - self._cache_ts), 1),
             }
 
     def open(self, title: str, description: str) -> int:
@@ -114,12 +123,15 @@ class ProblemMemory:
         except Exception as _e:
             print(f"open_problems tag gen failed: {_e}", file=sys.stderr)
             _tags_json = "[]"
-        rowid = self._writer.write(
+        [(rowid, inserted)] = self._writer.write_many_with_counts([(
             "INSERT INTO open_problems "
             "(title, description, state, created_at, last_touched_at, tags) "
             "VALUES (?, ?, 'open', ?, ?, ?)",
             (title, description, now, now, _tags_json),
-        )
+        )])
+        if inserted != 1:
+            raise RuntimeError("problem was not created")
+        self._invalidate_open_cache()
         log.info("problem opened: '%s' (id=%s)", title, rowid)
         if self._self_narrative is not None:
             try:
@@ -140,38 +152,18 @@ class ProblemMemory:
         """Append an observation to the problem's observations list.
 
         No-ops (returns False) if `observation` is byte-identical to the
-        last entry already on file. FocusLoop's separate
-        `_append_observation()` path has the same last-entry guard (fixed
-        2026-07-24); this method preserves the invariant for other callers,
-        including the problem-injection write-back (source="problem_injection",
-        session 40). Keep the two producer paths independently covered by tests.
+        last entry already on file. FocusLoop and problem-injection writeback
+        share the transactional append, with independent producer tests.
 
         Returns True if a new entry was actually appended.
         """
-        row = self._reader.read_one(
-            "SELECT observations FROM open_problems WHERE id = ?",
-            (problem_id,),
+        from theory_x.stage7_sustained.observation_append import append_observation
+        appended, _ = append_observation(
+            self._writer, problem_id, observation, source=source
         )
-        if row is None:
-            return False
-        try:
-            obs_list = json.loads(row["observations"] or "[]")
-        except (json.JSONDecodeError, TypeError):
-            obs_list = []
-        if obs_list:
-            _last = obs_list[-1]
-            _last_text = _last.get("text", "") if isinstance(_last, dict) else str(_last)
-            if observation.strip() == _last_text.strip():
-                return False
-        entry = {"text": observation, "ts": time.time()}
-        if source:
-            entry["source"] = source
-        obs_list.append(entry)
-        self._writer.write(
-            "UPDATE open_problems SET observations = ?, last_touched_at = ? WHERE id = ?",
-            (json.dumps(obs_list), time.time(), problem_id),
-        )
-        return True
+        if appended:
+            self._invalidate_open_cache()
+        return appended
 
     def touch(self, problem_id: int) -> None:
         """Bump last_touched_at without appending an observation.
@@ -186,36 +178,41 @@ class ProblemMemory:
         substantial to add.
         """
         self._writer.write(
-            "UPDATE open_problems SET last_touched_at = ? WHERE id = ?",
+            "UPDATE open_problems SET last_touched_at = MAX(last_touched_at, ?) WHERE id = ?",
             (time.time(), problem_id),
         )
+        self._invalidate_open_cache()
         log.info("problem %s touched (LRU rotation, no observation appended)", problem_id)
 
     def update_plan(self, problem_id: int, plan: str) -> None:
         """Update the plan field."""
         self._writer.write(
-            "UPDATE open_problems SET plan = ?, last_touched_at = ? WHERE id = ?",
+            "UPDATE open_problems SET plan = ?, last_touched_at = MAX(last_touched_at, ?) WHERE id = ?",
             (plan, time.time(), problem_id),
         )
+        self._invalidate_open_cache()
 
     def close(self, problem_id: int) -> None:
         """Mark problem as closed."""
         now = time.time()
-        _title = f"problem {problem_id}"
-        if self._self_narrative is not None:
-            try:
-                _row = self._reader.read_one(
-                    "SELECT title FROM open_problems WHERE id = ?", (problem_id,)
-                )
-                if _row:
-                    _title = _row["title"]
-            except Exception:
-                pass
-        self._writer.write(
-            "UPDATE open_problems SET state = 'closed', resolved_at = ?, "
-            "last_touched_at = ? WHERE id = ?",
-            (now, now, problem_id),
-        )
+        def apply(conn):
+            row = conn.execute(
+                "SELECT title, state FROM open_problems WHERE id = ?", (problem_id,),
+            ).fetchone()
+            if row is None or row[1] == "closed":
+                return None
+            changed = conn.execute(
+                "UPDATE open_problems SET state = 'closed', resolved_at = ?, "
+                "last_touched_at = MAX(last_touched_at, ?) WHERE id = ?", (now, now, problem_id),
+            ).rowcount
+            if changed != 1:
+                return None
+            return (row[0] or f"problem {problem_id}",)
+        result = self._writer.transaction(apply)
+        if result is None:
+            return
+        _title = result[0]
+        self._invalidate_open_cache()
         log.info("problem %s closed", problem_id)
         if self._self_narrative is not None:
             try:
@@ -239,34 +236,31 @@ class ProblemMemory:
         )
         if row is None:
             return None
-        d = dict(row)
+        return self._record(row)
+
+    @staticmethod
+    def _record(row):
+        record = dict(row)
         try:
-            d["observations"] = json.loads(d["observations"] or "[]")
-        except (json.JSONDecodeError, TypeError):
-            d["observations"] = []
-        return d
+            record["observations"] = parse_observations(record["observations"])
+        except ValueError:
+            record["observations"] = []
+            record["observations_invalid"] = True
+        return record
 
     def list_open(self) -> list[dict]:
         """Return all open problems ordered by last_touched_at DESC."""
         rows = self._reader.read(
             "SELECT id, title, description, state, created_at, last_touched_at, "
             "plan, observations FROM open_problems WHERE state = 'open' "
-            "ORDER BY last_touched_at DESC"
+            "ORDER BY last_touched_at DESC, id ASC"
         )
-        result = []
-        for row in rows:
-            d = dict(row)
-            try:
-                d["observations"] = json.loads(d["observations"] or "[]")
-            except (json.JSONDecodeError, TypeError):
-                d["observations"] = []
-            result.append(d)
-        return result
+        return [self._record(row) for row in rows]
 
     def format_for_prompt(self, problem_id: int) -> str:
         """Format a problem as a compact block for system prompt injection."""
         p = self.resume(problem_id)
-        if p is None:
+        if p is None or p.get("observations_invalid"):
             return ""
         plan_str = p["plan"] or "none yet"
         lines = [
@@ -332,12 +326,12 @@ class ProblemMemory:
         """
         from theory_x.stage7_sustained.problem_classify import is_real_question
 
-        now = now or time.time()
+        now = time.time() if now is None else now
         cutoff = now - self._INJECTION_LOOKBACK_DAYS * 86400
         rows = self._reader.read(
             "SELECT id, title, description, observations FROM open_problems "
-            "WHERE created_at > ?",
-            (cutoff,),
+            "WHERE created_at > ? AND created_at <= ? ORDER BY created_at, id",
+            (cutoff, now),
         )
 
         pool = []
@@ -347,15 +341,16 @@ class ProblemMemory:
             if not is_real_question(title, desc):
                 continue
             try:
-                obs = json.loads(row["observations"] or "[]")
-            except (json.JSONDecodeError, TypeError):
-                obs = []
-            last_injected = None
-            for o in obs:
-                if isinstance(o, dict) and o.get("source") == "problem_injection":
-                    ts = o.get("ts")
-                    if ts and (last_injected is None or ts > last_injected):
-                        last_injected = ts
+                obs = parse_observations(row["observations"])
+            except ValueError:
+                # Damaged evidence cannot establish that cooldown elapsed.
+                continue
+            receipts = [item.get("ts") for item in obs
+                        if isinstance(item, dict) and item.get("source") == "problem_injection"]
+            if any(type(ts) not in (int, float) or not 0 <= ts <= now
+                   or not math.isfinite(ts) for ts in receipts):
+                continue
+            last_injected = max(receipts, default=None)
             if (last_injected is not None
                     and (now - last_injected) < self._INJECTION_COOLDOWN_HOURS * 3600):
                 continue
@@ -367,6 +362,7 @@ class ProblemMemory:
         if len(pool) < self._INJECTION_MIN_POOL:
             return None
 
-        pool.sort(key=lambda p: p["_last_injected"])  # never-injected first, then oldest
+        # Stable ties preserve creation order, then id, from the source query.
+        pool.sort(key=lambda p: p["_last_injected"])
         winner = pool[0]
         return {"id": winner["id"], "title": winner["title"], "description": winner["description"]}

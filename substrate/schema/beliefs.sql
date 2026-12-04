@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS beliefs (
     tier                 INTEGER NOT NULL CHECK (tier BETWEEN 0 AND 8),
     confidence           REAL NOT NULL,
     created_at           INTEGER NOT NULL,
+    last_resumed_at      INTEGER,  -- activation time; never new belief creation
     last_promoted_at     INTEGER,
     last_demoted_at      INTEGER,
     promotion_log        TEXT NOT NULL DEFAULT '[]',
@@ -233,6 +234,13 @@ CREATE TABLE IF NOT EXISTS dormant_beliefs (
     flagged_at         REAL NOT NULL,
     reanimated_at      REAL,
     FOREIGN KEY (belief_id) REFERENCES beliefs(id)
+);
+
+-- One outstanding reservation, cleared by a token-matched delivery receipt.
+CREATE TABLE IF NOT EXISTS dormant_handoff (
+    slot INTEGER PRIMARY KEY CHECK(slot=1),
+    belief_id INTEGER NOT NULL,
+    receipt TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS residue (

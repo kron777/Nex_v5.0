@@ -755,6 +755,7 @@ def main() -> None:
         beliefs_db_path=str(paths["beliefs"]),
         sense_reader=readers["sense"],
         beliefs_writer=writers["beliefs"],
+        beliefs_reader=readers["beliefs"],
     )
     fountain = build_fountain(writers, readers, voice, dynamic_state=dynamic,
                               problem_memory=problem_memory, mode_state=mode_state,
