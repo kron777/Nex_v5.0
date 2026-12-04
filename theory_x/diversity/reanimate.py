@@ -22,19 +22,33 @@ def wake_one(writer, reader, *, stop_event=None) -> Optional[dict]:
             return None
         if stop_event is not None and stop_event.is_set():
             return None
-        rows = reader.read(
-            "SELECT d.belief_id, b.content FROM dormant_beliefs d "
-            "JOIN beliefs b ON d.belief_id = b.id "
-            "WHERE d.reanimated_at IS NULL AND b.tier < 8 "
-            "ORDER BY d.dormancy_score DESC LIMIT 1"
-        )
-        if not rows or (stop_event is not None and stop_event.is_set()):
+        # Reserve the candidate under the canonical Writer's transaction,
+        # not a separate Reader snapshot. The local lock protects the handoff
+        # slot, while the transaction protects persisted reservation state.
+        def reserve(conn):
+            if stop_event is not None and stop_event.is_set():
+                return None
+            row = conn.execute(
+                "SELECT d.belief_id, b.content FROM dormant_beliefs d "
+                "JOIN beliefs b ON d.belief_id = b.id "
+                "WHERE d.reanimated_at IS NULL AND b.tier < 8 "
+                "ORDER BY d.dormancy_score DESC, d.belief_id ASC LIMIT 1"
+            ).fetchone()
+            if row is None or (stop_event is not None and stop_event.is_set()):
+                return None
+            changed = conn.execute(
+                "UPDATE dormant_beliefs SET reanimated_at=? "
+                "WHERE belief_id=? AND reanimated_at IS NULL "
+                "AND EXISTS (SELECT 1 FROM beliefs b WHERE b.id=dormant_beliefs.belief_id AND b.tier < 8)",
+                (time.time(), row[0]),
+            ).rowcount
+            if changed != 1:
+                return None
+            return {"belief_id": row[0], "content": row[1]}
+
+        row = writer.transaction(reserve)
+        if row is None:
             return None
-        row = dict(rows[0])
-        writer.write(
-            "UPDATE dormant_beliefs SET reanimated_at=? WHERE belief_id=?",
-            (time.time(), row["belief_id"]),
-        )
         _pending_reanimation = row
         log.info("Reanimated dormant belief_id=%d", row["belief_id"])
         return row
