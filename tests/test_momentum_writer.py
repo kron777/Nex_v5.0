@@ -131,3 +131,28 @@ def test_legacy_schema_migrates_once_without_expected_error_events(tmp_path, mon
         assert reported_errors == []
     finally:
         writer.close()
+
+
+def test_new_fragment_clears_previous_outcome_and_guards_event_identity(tmp_path, monkeypatch):
+    reader, writer = _handles(tmp_path / "dynamic.db")
+    monkeypatch.setenv("NEX5_CARRYOVER", "1")
+    try:
+        assert capture_momentum("The first encoder calibration has reached a conclusion.",
+                                "systems", dynamic_reader=reader, dynamic_writer=writer,
+                                fountain_event_id=11)
+        assert stamp_resolution(True, dynamic_reader=reader, dynamic_writer=writer,
+                                expected_event_id=11)
+        assert "settled into a belief" in read_momentum(dynamic_reader=reader)
+        assert capture_momentum("A new optical measurement is waiting for further evidence.",
+                                "optics", dynamic_reader=reader, dynamic_writer=writer,
+                                fountain_event_id=12)
+        row = reader.read_one("SELECT source_event_id,resolved FROM momentum WHERE id=1")
+        assert tuple(row) == (12, None)
+        assert not stamp_resolution(True, dynamic_reader=reader, dynamic_writer=writer,
+                                    expected_event_id=11)
+        assert "settled into a belief" not in read_momentum(dynamic_reader=reader)
+        assert stamp_resolution(False, dynamic_reader=reader, dynamic_writer=writer,
+                                expected_event_id=12)
+        assert "nothing settled" in read_momentum(dynamic_reader=reader)
+    finally:
+        writer.close()

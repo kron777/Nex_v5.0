@@ -319,27 +319,16 @@ class TestErosionTracking(unittest.TestCase):
         from unittest import mock
         from theory_x.stage3_world_model import erosion as erosion_mod
 
-        class _WriterFailingForBelief:
-            def __init__(self, inner, belief_id):
-                self._inner, self._belief_id = inner, belief_id
-
-            def write(self, sql, params=()):
-                if (sql.startswith("UPDATE beliefs SET erosion_stage")
-                        and params and params[-1] == self._belief_id):
-                    raise RuntimeError("injected update failure")
-                return self._inner.write(sql, params)
-
-            def write_many(self, statements):
-                return self._inner.write_many(statements)
-
         ids = self._ready_rows(5)
         failing_id = ids[1]
         w, r = self.writers["beliefs"], self.readers["beliefs"]
         before = self._state(ids)
+        # Refuse the actual transition inside the canonical Writer.
+        w.write(f"CREATE TRIGGER refuse_erosion BEFORE UPDATE OF erosion_stage ON beliefs "
+                f"WHEN OLD.id={int(failing_id)} BEGIN SELECT RAISE(ABORT,'injected update failure'); END")
         with mock.patch.object(erosion_mod, "_PAGE_SIZE", 2), \
                 mock.patch.object(erosion_mod.errors, "record") as rec:
-            advanced = erosion_mod.ProvenanceErosion(
-                _WriterFailingForBelief(w, failing_id), r).erosion_pass()
+            advanced = erosion_mod.ProvenanceErosion(w, r).erosion_pass()
             self.assertEqual(advanced, 4)
             self.assertTrue(any(f"belief {failing_id}" in str(c.args[0])
                                 for c in rec.call_args_list))
@@ -355,8 +344,28 @@ class TestErosionTracking(unittest.TestCase):
                                 for b in ids if b != failing_id))
 
             # the skipped belief is still eligible and the next pass takes it
+            w.write("DROP TRIGGER refuse_erosion")
             self.assertEqual(erosion_mod.ProvenanceErosion(w, r).erosion_pass(), 1)
         self.assertEqual(sorted(self._eroded_undo_ids()), sorted(ids))
+
+    def test_stale_scan_rechecks_current_lock_and_stage(self):
+        from theory_x.stage3_world_model import erosion as mod
+        ids = self._ready_rows(2)
+        w, r = self.writers["beliefs"], self.readers["beliefs"]
+        real = mod.ProvenanceErosion(w, r)
+        class InterveningReader:
+            def read(self, sql, params=()):
+                rows = r.read(sql, params)
+                if rows:
+                    real._erosion_check(ids[0])
+                    w.write("UPDATE beliefs SET locked=1 WHERE id=?", (ids[1],))
+                return rows
+        self.assertEqual(mod.ProvenanceErosion(w, InterveningReader()).erosion_pass(), 0)
+        state = self._state(ids)
+        self.assertEqual(state[ids[0]]["erosion_stage"], "nex_absorbed")
+        self.assertAlmostEqual(state[ids[0]]["confidence"], 0.62)
+        self.assertEqual(state[ids[1]]["erosion_stage"], "external")
+        self.assertEqual(self._eroded_undo_ids(), [ids[0]])
 
 
 if __name__ == "__main__":

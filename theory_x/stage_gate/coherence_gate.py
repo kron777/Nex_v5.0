@@ -445,9 +445,12 @@ class CoherenceGate:
 
         if self._conversations_reader is not None:
             try:
+                # GoalManager.open persists 'open'; keep legacy 'active'
+                # rows eligible and exclude completed/cancelled goals.
                 goals = self._conversations_reader.read(
                     "SELECT id, title FROM goals "
-                    "WHERE state='active' ORDER BY priority DESC LIMIT 5"
+                    "WHERE state IN ('open', 'active') "
+                    "ORDER BY priority DESC, created_at ASC, id ASC LIMIT 5"
                 )
             except Exception as exc:
                 errors.record(f"gate goals read: {exc}", source=_LOG_SOURCE)

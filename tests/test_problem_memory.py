@@ -329,6 +329,48 @@ class TestDecay(unittest.TestCase):
         self.assertIsNone(self.pm._cached_open,
             "decay() must invalidate the open-problem cache")
 
+class TestProblemStateCausality(unittest.TestCase):
+    def test_own_mutations_refresh_state_without_waiting_for_ttl(self):
+        from theory_x.stage7_sustained.problem_memory import ProblemMemory
+        import time
+        writers, readers, tmp = _make_env()
+        try:
+            pm = ProblemMemory(writers["conversations"], readers["conversations"])
+            self.assertEqual(pm.tick()["open_count"], 0)
+            pid = pm.open("fresh cached problem", "observe state")
+            self.assertEqual(pm.tick()["open_count"], 1)
+            writers["conversations"].write(
+                "UPDATE open_problems SET last_touched_at=? WHERE id=?",
+                (time.time()-86400, pid))
+            pm._invalidate_open_cache()
+            self.assertGreaterEqual(pm.tick()["oldest_age_days"], 1)
+            pm.observe(pid, "fresh feedback")
+            self.assertEqual(pm.tick()["oldest_age_days"], 0)
+            pm.close(pid)
+            self.assertEqual(pm.state()["open_count"], 0)
+        finally:
+            _cleanup(writers, tmp)
+
+    def test_close_narrative_requires_actual_transition(self):
+        from theory_x.stage7_sustained.problem_memory import ProblemMemory
+        from unittest.mock import Mock
+        writers, readers, tmp = _make_env()
+        try:
+            narrative = Mock()
+            pm = ProblemMemory(writers["conversations"], readers["conversations"], narrative)
+            pid = pm.open("a real problem", "close once")
+            narrative.reset_mock()
+            pm.close(pid)
+            before = pm.resume(pid)
+            pm.close(pid)
+            pm.close(pid+100000)
+            self.assertEqual(pm.resume(pid)["resolved_at"], before["resolved_at"])
+            self.assertEqual(pm.resume(pid)["last_touched_at"], before["last_touched_at"])
+            narrative.write_narrative.assert_called_once_with(
+                "Problem resolved: 'a real problem'", "problem_closed", pid)
+        finally:
+            _cleanup(writers, tmp)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -218,6 +218,58 @@ class TestReleaseGuard(_Store):
         self.assertEqual(by, ["self", "counterparty"])
 
 
+    def test_earlier_release_cannot_apply_to_later_commitment_in_same_batch(self):
+        self._chat(T0, "user", "no need to tell me about the margin question")
+        self._fire(T0 + 60, "I'll tell Jon about the margin question within 3 hours")
+        self.assertEqual(C.scan()["releases"], 0)
+        row = self._rows()[0]
+        self.assertIsNone(row["released_by"])
+        # A backdated release in a subsequent cursor batch is refused too.
+        self._chat(T0 + 10, "user", "no need to tell me about the margin question")
+        self.assertEqual(C.scan()["releases"], 0)
+        self.assertIsNone(self._rows()[0]["released_by"])
+        with self.assertLogs("substrate.guard", "ERROR"):
+            with self.assertRaisesRegex(sqlite3.IntegrityError, "precedes the commitment"):
+                C.record_release(row["id"], "counterparty", T0 + 10, "fixture")
+        self._chat(T0 + 120, "user", "no need to tell me about the margin question")
+        self.assertEqual(C.scan()["releases"], 1)
+        self.assertEqual(self._rows()[0]["released_at"], T0 + 120)
+
+    def test_later_fountain_release_reaches_earlier_chat_commitment_in_batch(self):
+        self._chat(T0, "nex", "I will reflect on the threshold problem within 2 hours.")
+        self._fire(T0 + 60, "I release my plan to reflect on the threshold problem.")
+        self.assertEqual(C.scan()["releases"], 1)
+        row = self._rows()[0]
+        self.assertEqual(row["released_by"], "self")
+        self.assertEqual(row["released_at"], T0 + 60)
+        self.assertEqual(C.scan()["releases"], 0)
+        self.assertEqual(len(self._rows()), 1)
+
+
+    def test_release_is_first_write_only_and_terminal_history_is_preserved(self):
+        cid = self._commit()
+        self.assertTrue(C.record_release(cid, "counterparty", T0 + 60, "chat:first"))
+        first = self._rows()[0]
+        self.assertFalse(C.record_release(cid, "self", T0 + 120, "fountain:later"))
+        self.assertEqual(self._rows()[0], first)
+        X.reconcile(now=T0 + 3 * HOUR)
+        terminal = self._rows()[0]
+        self.assertEqual(terminal["state"], "released")
+        self.assertFalse(C.record_release(cid, "self", T0 + 180, "fountain:overwrite"))
+        self.assertEqual(self._rows()[0], terminal)
+        self.assertFalse(C.record_release(999999, "self", T0 + 180, "absent"))
+
+    def test_direct_release_cannot_modify_an_unreleased_terminal_commitment(self):
+        cid = self._commit("I will reflect on the threshold problem within 2 hours.")
+        self._fire(T0 + HOUR, "An unrelated operational observation about the weather")
+        X.reconcile(now=T0 + 3 * HOUR)
+        terminal = self._rows()[0]
+        self.assertNotEqual(terminal["state"], "open")
+        self.assertIsNone(terminal["released_by"])
+        self.assertFalse(C.record_release(cid, "self", T0 + 60, "late-arriving"))
+        self.assertEqual(self._rows()[0], terminal)
+
+
 class TestTerminals(_Store):
     """Positive evidence only; released is an act; no opportunity is not a breach."""
 

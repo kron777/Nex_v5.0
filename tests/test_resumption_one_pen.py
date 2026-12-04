@@ -14,9 +14,9 @@ def test_resumption_uses_injected_beliefs_and_probes_writers(tmp_path):
     snapshot_path = tmp_path / "state_snapshot.json"
 
     cx = connect(beliefs_path)
-    cx.execute("CREATE TABLE beliefs (id INTEGER PRIMARY KEY, created_at INTEGER)")
+    cx.execute("CREATE TABLE beliefs (id INTEGER PRIMARY KEY, created_at INTEGER, last_resumed_at INTEGER)")
     cx.executemany(
-        "INSERT INTO beliefs VALUES (?, ?)",
+        "INSERT INTO beliefs (id, created_at) VALUES (?, ?)",
         [(1, 100), (2, 200), (3, 300)],
     )
     cx.commit()
@@ -53,10 +53,11 @@ def test_resumption_uses_injected_beliefs_and_probes_writers(tmp_path):
         assert result["probes_reissued"] == 2
 
         beliefs = Reader(beliefs_path)
-        rows = beliefs.read("SELECT id, created_at FROM beliefs ORDER BY id")
-        assert rows[0]["created_at"] == rows[1]["created_at"]
-        assert int(time.time()) - 2 <= rows[0]["created_at"] <= int(time.time()) - 1
-        assert rows[2]["created_at"] == 300
+        rows = beliefs.read("SELECT id, created_at, last_resumed_at FROM beliefs ORDER BY id")
+        assert [r["created_at"] for r in rows] == [100, 200, 300]
+        assert rows[0]["last_resumed_at"] == rows[1]["last_resumed_at"]
+        assert int(time.time()) - 2 <= rows[0]["last_resumed_at"] <= int(time.time())
+        assert rows[2]["last_resumed_at"] is None
 
         probes = Reader(probes_path)
         first = probes.read_one("SELECT asked_at, notes FROM probes WHERE id=10")

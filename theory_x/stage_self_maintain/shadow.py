@@ -40,7 +40,7 @@ TICK_S = 3600
 FIRST_DELAY_S = 600         # let boot settle before the first tick
 WINDOW_S = 7 * 86400
 MIN_HISTORY_HOURS = 24
-VERSION = "phaseA-1"
+VERSION = "phaseA-2"
 
 _TABLE = (
     "CREATE TABLE IF NOT EXISTS self_maintain_shadow ("
@@ -82,16 +82,23 @@ class SelfMaintainShadow:
         self, now: float, *, stop_event: Optional[threading.Event] = None
     ) -> tuple[Optional[float], str]:
         own = self._dr.read(
-            "SELECT active_count FROM self_maintain_shadow WHERE ts >= ?", (now - WINDOW_S,))
+            "SELECT ts, active_count FROM self_maintain_shadow "
+            "WHERE ts >= ? AND ts <= ? ORDER BY ts ASC, id ASC",
+            (now - WINDOW_S, now),
+        )
         if stop_event is not None and stop_event.is_set():
             return None, "stopped"
-        if len(own) >= MIN_HISTORY_HOURS:
-            return float(statistics.median(r["active_count"] for r in own)), "own_log"
+        # Repeated ticks in one hour are not independent hourly coverage.
+        # Use the last observed value per hour, as for interoception.
+        own_hourly = {int(r["ts"]) // 3600: r["active_count"] for r in own}
+        if len(own_hourly) >= MIN_HISTORY_HOURS:
+            return float(statistics.median(own_hourly.values())), "own_log"
         hourly: dict[int, int] = {}
         rows = self._sr.read(
             "SELECT timestamp, payload FROM sense_events "
-            "WHERE stream = 'internal.interoception' AND timestamp >= ? ORDER BY timestamp",
-            (now - WINDOW_S,))
+            "WHERE stream = 'internal.interoception' AND timestamp >= ? AND timestamp <= ? "
+            "ORDER BY timestamp ASC, id ASC",
+            (now - WINDOW_S, now))
         if stop_event is not None and stop_event.is_set():
             return None, "stopped"
         for r in rows:
@@ -168,7 +175,8 @@ class SelfMaintainShadow:
         if stop_event is not None and stop_event.is_set():
             return None
         created_row = self._br.read_one(
-            "SELECT COUNT(*) AS n FROM beliefs WHERE created_at >= ?", (now - 3600,))
+            "SELECT COUNT(*) AS n FROM beliefs WHERE created_at >= ? AND created_at <= ?",
+            (now - 3600, now))
         if stop_event is not None and stop_event.is_set():
             return None
         rec = {
