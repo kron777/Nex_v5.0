@@ -368,5 +368,29 @@ class TestErosionTracking(unittest.TestCase):
         self.assertEqual(self._eroded_undo_ids(), [ids[0]])
 
 
+    def test_retired_or_silently_ignored_transition_never_earns_advancement(self):
+        from theory_x.stage3_world_model import erosion as mod
+        retired, refused, eligible = self._ready_rows(3)
+        w, r = self.writers["beliefs"], self.readers["beliefs"]
+        w.write("UPDATE beliefs SET tier=8 WHERE id=?", (retired,))
+        w.write(f"CREATE TRIGGER ignore_erosion BEFORE UPDATE OF erosion_stage ON beliefs "
+                f"WHEN OLD.id={int(refused)} BEGIN SELECT RAISE(IGNORE); END")
+        erosion = mod.ProvenanceErosion(w, r)
+        before = self._state([retired, refused, eligible])
+        # Direct check and scan share the same transaction guard.
+        erosion._erosion_check(retired)
+        erosion._erosion_check(refused)
+        self.assertEqual(erosion.erosion_pass(), 1)
+        state = self._state([retired, refused, eligible])
+        for bid in (retired, refused):
+            self.assertEqual(state[bid], before[bid])
+        self.assertEqual(state[eligible]["erosion_stage"], "nex_absorbed")
+        self.assertEqual(self._eroded_undo_ids(), [eligible])
+        w.write("DROP TRIGGER ignore_erosion")
+        self.assertEqual(erosion.erosion_pass(), 1)
+        self.assertEqual(self._state([retired])[retired], before[retired])
+        self.assertEqual(sorted(self._eroded_undo_ids()), sorted([eligible, refused]))
+
+
 if __name__ == "__main__":
     unittest.main()

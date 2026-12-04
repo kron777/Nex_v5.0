@@ -69,22 +69,22 @@ class ProvenanceErosion:
         """Recheck and advance inside the single writer transaction."""
         def apply(conn):
             row = conn.execute(
-                "SELECT source, erosion_stage, reinforce_count, locked FROM beliefs "
+                "SELECT source, erosion_stage, reinforce_count, locked, tier FROM beliefs "
                 "WHERE id = ?", (belief_id,),
             ).fetchone()
-            if row is None or row[0] in PROTECTED_SOURCES or row[3]:
+            if row is None or row[0] in PROTECTED_SOURCES or row[3] or row[4] >= 8:
                 return None
             stage = row[1] or "external"
             threshold = THRESHOLDS.get(stage)
             if threshold is None or row[2] < threshold:
                 return None
             new_stage = EROSION_STAGES[EROSION_STAGES.index(stage) + 1]
-            conn.execute(
+            changed = conn.execute(
                 "UPDATE beliefs SET erosion_stage = ?, reinforce_count = 0, "
                 "confidence = MIN(1.0, confidence + 0.02) WHERE id = ?",
                 (new_stage, belief_id),
-            )
-            return stage, new_stage
+            ).rowcount
+            return (stage, new_stage) if changed == 1 else None
         transition = self._writer.transaction(apply)
         if transition is None:
             return False
@@ -118,7 +118,7 @@ class ProvenanceErosion:
             try:
                 rows = self._reader.read(
                     "SELECT id, source, erosion_stage, reinforce_count, locked FROM beliefs "
-                    "WHERE locked = 0 AND erosion_stage != 'nex_core' AND id > ? "
+                    "WHERE locked = 0 AND tier < 8 AND erosion_stage != 'nex_core' AND id > ? "
                     "ORDER BY id ASC LIMIT ?",
                     (last_id, _PAGE_SIZE),
                 )
