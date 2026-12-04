@@ -114,34 +114,17 @@ def _append_observation(
     problem_id: int,
     observation: str,
 ) -> int:
-    """Append observation; return the resulting count.
+    """Append observation; return the resulting count (compatibility API)."""
+    _, count = _append_observation_result(conversations_writer, problem_id, observation)
+    return count
 
-    No-ops if the new observation is byte-identical to the last entry already
-    on file. The read uses Reader and the mutation is submitted through the
-    one-pen conversations Writer.
-    """
-    row = conversations_reader.read_one(
-        "SELECT observations FROM open_problems WHERE id=?", (problem_id,)
+
+def _append_observation_result(conversations_writer, problem_id, observation):
+    from theory_x.stage7_sustained.observation_append import append_observation
+    return append_observation(
+        conversations_writer, problem_id, observation,
+        max_observations=MAX_OBSERVATIONS,
     )
-    if not row:
-        return 0
-    try:
-        observations = json.loads(row["observations"]) if row["observations"] else []
-    except Exception:
-        observations = []
-    if observations:
-        last = observations[-1]
-        last_text = last.get("text", "") if isinstance(last, dict) else str(last)
-        if observation.strip() == last_text.strip():
-            return len(observations)
-    observations.append({"text": observation, "ts": time.time()})
-    if len(observations) > MAX_OBSERVATIONS:
-        observations = observations[-MAX_OBSERVATIONS:]
-    conversations_writer.write(
-        "UPDATE open_problems SET observations=?, last_touched_at=? WHERE id=?",
-        (json.dumps(observations), time.time(), problem_id),
-    )
-    return len(observations)
 
 
 def _check_stuck(conversations_reader: Reader, problem_id: int) -> bool:
