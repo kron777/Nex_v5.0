@@ -82,6 +82,7 @@ def test_competing_stages_cannot_both_claim_delivery(bridge):
     a, b = left.stage_for_prompt(), right.stage_for_prompt()
     assert left.acknowledge_delivery(a, render(a))
     assert not right.acknowledge_delivery(b, render(b))
+    assert right.stage_for_prompt().events == []
     assert len(r.read("SELECT * FROM world_bridge_log WHERE injected=1")) == 1
 
 
@@ -134,3 +135,16 @@ def test_only_renderable_internal_events_spend_quota(bridge):
     add("internal.proprioception", {"title": "later"}, -3)
     assert [e["stream"] for e in make().stage_for_prompt().events] == [
         "internal.temporal", "internal.interoception"]
+
+
+def test_replay_history_is_bounded_by_ack_order(bridge, monkeypatch):
+    make, add, w, r = bridge
+    monkeypatch.setattr(wb, "DEDUP_HISTORY_SIZE", 2)
+    sel = make()
+    for title in ("first", "second", "third"):
+        add(payload={"title": title})
+        stage = sel.stage_for_prompt()
+        assert sel.acknowledge_delivery(stage, render(stage))
+    assert r.count("world_bridge_recent") == 2
+    add(payload={"title": "first"})
+    assert make().stage_for_prompt().events[0]["formatted_text"] == "[news] first"

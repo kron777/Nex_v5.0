@@ -78,31 +78,36 @@ class WorldBridgeSelector:
         beliefs_db_path: str,
         sense_reader: Reader | None = None,
         beliefs_writer: Writer | None = None,
+        beliefs_reader: Reader | None = None,
     ) -> None:
         self._sense_db = sense_db_path
         self._beliefs_db = beliefs_db_path
         self._sense_reader = sense_reader or Reader(sense_db_path)
         self._beliefs_writer = beliefs_writer
+        self._beliefs_reader = beliefs_reader or Reader(beliefs_db_path)
         self._recent_fingerprints: deque = deque(maxlen=DEDUP_HISTORY_SIZE)
         self._receipt_lock = threading.Lock()
         self._owner = object()
-        self._restored = False
+        self._last_receipt_seq = 0
 
     def _restore_history(self):
         """The compact receipt history is in delivery order, independent of staging."""
         with self._receipt_lock:
-            if self._restored:
-                return
             try:
-                rows = Reader(self._beliefs_db).read(
-                    "SELECT fingerprint FROM world_bridge_recent ORDER BY seq DESC LIMIT ?",
-                    (DEDUP_HISTORY_SIZE,),
+                rows = self._beliefs_reader.read(
+                    "SELECT seq,fingerprint FROM world_bridge_recent "
+                    "WHERE seq>? ORDER BY seq DESC LIMIT ?",
+                    (self._last_receipt_seq, DEDUP_HISTORY_SIZE),
                 )
             except Exception as exc:
                 logger.debug("World Bridge history unavailable: %s", exc)
                 return
-            self._recent_fingerprints.extend(row[0] for row in reversed(rows))
-            self._restored = True
+            # A different selector may have committed since our last stage.
+            for seq, fp in reversed(rows):
+                if fp in self._recent_fingerprints:
+                    self._recent_fingerprints.remove(fp)
+                self._recent_fingerprints.append(fp)
+                self._last_receipt_seq = seq
 
     def select_and_log(
         self,
@@ -171,6 +176,10 @@ class WorldBridgeSelector:
                         if e["stream"] not in DEDUP_EXCLUDED_STREAMS]
 
         def commit(conn):
+            if any(conn.execute(
+                "SELECT 1 FROM world_bridge_recent WHERE fingerprint=?", (fp,)
+            ).fetchone() for fp in fingerprints):
+                return False
             changed = conn.execute(
                 "UPDATE world_bridge_log SET injected=1, "
                 "notes=COALESCE(notes,'') || ';response_acknowledged' "
