@@ -52,9 +52,9 @@ def _title_keywords(title: str) -> set[str]:
 def _pick_focus(
     beliefs_reader: Reader, conversations_reader: Reader
 ) -> tuple[int, str, int] | None:
-    """Return (problem_id, title, connection_count) for the most-connected open problem."""
+    """Return the open problem with the most active (non-retired) connections."""
     problems = conversations_reader.read(
-        "SELECT id, title FROM open_problems WHERE state='open'"
+        "SELECT id, title FROM open_problems WHERE state='open' ORDER BY id ASC"
     )
     if not problems:
         return None
@@ -64,10 +64,13 @@ def _pick_focus(
         keywords = _title_keywords(title or "")
         if not keywords:
             continue
-        where = " OR ".join("content LIKE ?" for _ in keywords)
-        params = tuple(f"%{keyword}%" for keyword in keywords)
+        ordered = sorted(keywords)
+        where = " OR ".join("content LIKE ?" for _ in ordered)
+        params = tuple(f"%{keyword}%" for keyword in ordered)
+        # Retired history is still retained for audit, but must not decide
+        # present sustained attention.
         row = beliefs_reader.read_one(
-            f"SELECT COUNT(*) AS n FROM beliefs WHERE ({where})", params
+            f"SELECT COUNT(*) AS n FROM beliefs WHERE tier < 8 AND ({where})", params
         )
         count = int(row["n"]) if row else 0
         if best is None or count > best[2]:
