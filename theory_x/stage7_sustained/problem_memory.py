@@ -22,6 +22,7 @@ from typing import Optional
 
 import errors
 from substrate import Writer, Reader
+from .observation_append import parse_observations
 
 log = logging.getLogger("theory_x.stage7_sustained.problem_memory")
 
@@ -71,6 +72,7 @@ class ProblemMemory:
 
     def tick(self, context=None) -> dict:
         """Refresh open-problem cache; return state."""
+        self._invalidate_open_cache()
         return self.state()
 
     def _invalidate_open_cache(self) -> None:
@@ -88,22 +90,26 @@ class ProblemMemory:
         self._invalidate_open_cache()
 
     def state(self, now: Optional[float] = None) -> dict:
-        observed_at = time.time()
-        now = observed_at if now is None else now
+        now = time.time() if now is None else now
+        observed_at = time.monotonic()
         with self._lock:
             if self._cached_open is None or (observed_at - self._cache_ts) > self._CACHE_TTL:
-                self._cached_open = self.list_open()
+                # State needs only timestamps. Avoid parsing every observation
+                # history when another producer has changed the open set.
+                self._cached_open = self._reader.read(
+                    "SELECT last_touched_at FROM open_problems WHERE state='open'"
+                )
                 self._cache_ts = observed_at
             problems = self._cached_open or []
             oldest_age = None
             if problems:
                 oldest_ts = min(p["last_touched_at"] for p in problems)
-                oldest_age = round((now - oldest_ts) / 86400, 1)
+                oldest_age = round(max(0, now - oldest_ts) / 86400, 1)
             return {
                 "name": self.name,
                 "open_count": len(problems),
                 "oldest_age_days": oldest_age,
-                "cache_age_s": round(now - self._cache_ts, 1),
+                "cache_age_s": round(max(0, observed_at - self._cache_ts), 1),
             }
 
     def open(self, title: str, description: str) -> int:
@@ -116,12 +122,14 @@ class ProblemMemory:
         except Exception as _e:
             print(f"open_problems tag gen failed: {_e}", file=sys.stderr)
             _tags_json = "[]"
-        rowid = self._writer.write(
+        [(rowid, inserted)] = self._writer.write_many_with_counts([(
             "INSERT INTO open_problems "
             "(title, description, state, created_at, last_touched_at, tags) "
             "VALUES (?, ?, 'open', ?, ?, ?)",
             (title, description, now, now, _tags_json),
-        )
+        )])
+        if inserted != 1:
+            raise RuntimeError("problem was not created")
         self._invalidate_open_cache()
         log.info("problem opened: '%s' (id=%s)", title, rowid)
         if self._self_narrative is not None:
@@ -169,7 +177,7 @@ class ProblemMemory:
         substantial to add.
         """
         self._writer.write(
-            "UPDATE open_problems SET last_touched_at = ? WHERE id = ?",
+            "UPDATE open_problems SET last_touched_at = MAX(last_touched_at, ?) WHERE id = ?",
             (time.time(), problem_id),
         )
         self._invalidate_open_cache()
@@ -178,7 +186,7 @@ class ProblemMemory:
     def update_plan(self, problem_id: int, plan: str) -> None:
         """Update the plan field."""
         self._writer.write(
-            "UPDATE open_problems SET plan = ?, last_touched_at = ? WHERE id = ?",
+            "UPDATE open_problems SET plan = ?, last_touched_at = MAX(last_touched_at, ?) WHERE id = ?",
             (plan, time.time(), problem_id),
         )
         self._invalidate_open_cache()
@@ -192,10 +200,12 @@ class ProblemMemory:
             ).fetchone()
             if row is None or row[1] == "closed":
                 return None
-            conn.execute(
+            changed = conn.execute(
                 "UPDATE open_problems SET state = 'closed', resolved_at = ?, "
-                "last_touched_at = ? WHERE id = ?", (now, now, problem_id),
-            )
+                "last_touched_at = MAX(last_touched_at, ?) WHERE id = ?", (now, now, problem_id),
+            ).rowcount
+            if changed != 1:
+                return None
             return (row[0] or f"problem {problem_id}",)
         result = self._writer.transaction(apply)
         if result is None:
@@ -225,34 +235,31 @@ class ProblemMemory:
         )
         if row is None:
             return None
-        d = dict(row)
+        return self._record(row)
+
+    @staticmethod
+    def _record(row):
+        record = dict(row)
         try:
-            d["observations"] = json.loads(d["observations"] or "[]")
-        except (json.JSONDecodeError, TypeError):
-            d["observations"] = []
-        return d
+            record["observations"] = parse_observations(record["observations"])
+        except ValueError:
+            record["observations"] = []
+            record["observations_invalid"] = True
+        return record
 
     def list_open(self) -> list[dict]:
         """Return all open problems ordered by last_touched_at DESC."""
         rows = self._reader.read(
             "SELECT id, title, description, state, created_at, last_touched_at, "
             "plan, observations FROM open_problems WHERE state = 'open' "
-            "ORDER BY last_touched_at DESC"
+            "ORDER BY last_touched_at DESC, id ASC"
         )
-        result = []
-        for row in rows:
-            d = dict(row)
-            try:
-                d["observations"] = json.loads(d["observations"] or "[]")
-            except (json.JSONDecodeError, TypeError):
-                d["observations"] = []
-            result.append(d)
-        return result
+        return [self._record(row) for row in rows]
 
     def format_for_prompt(self, problem_id: int) -> str:
         """Format a problem as a compact block for system prompt injection."""
         p = self.resume(problem_id)
-        if p is None:
+        if p is None or p.get("observations_invalid"):
             return ""
         plan_str = p["plan"] or "none yet"
         lines = [
