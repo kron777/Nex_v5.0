@@ -10,11 +10,11 @@ Reverses the hum-drum: gives her a thread to hold across many fires
 instead of starting fresh every 2 minutes.
 """
 from __future__ import annotations
-import json
 import logging
 import math
 import os
 from substrate import Reader, Writer
+from theory_x.stage7_sustained.observation_append import parse_observations
 import threading
 import time
 
@@ -142,16 +142,14 @@ def _check_stuck(conversations_reader: Reader, problem_id: int, *, snapshot=None
             return False
         snapshot = row["observations"]
     try:
-        observations = json.loads(snapshot)
-    except (ValueError, TypeError, RecursionError):
+        observations = parse_observations(snapshot)
+    except ValueError:
         return False
-    if not isinstance(observations, list) or len(observations) < STUCK_WINDOW:
+    if len(observations) < STUCK_WINDOW:
         return False
     recent = []
     for item in observations[-STUCK_WINDOW:]:
         text = item.get("text") if isinstance(item, dict) else item
-        if not isinstance(text, str) or not text.strip():
-            return False
         recent.append(text)
     try:
         from theory_x.diversity.embeddings import embed, cosine
@@ -311,9 +309,7 @@ def focus_tick(state=None) -> dict:
             clear_selected()
             return {"focus": None, "obs_added": 0, "stuck": False}
         try:
-            history = json.loads(row["observations"] or "[]")
-            if not isinstance(history, list):
-                raise ValueError("invalid observation list")
+            history = parse_observations(row["observations"])
         except (TypeError, ValueError):
             log.warning("Skipping focus with malformed history for problem %s", problem_id)
             clear_selected()

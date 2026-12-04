@@ -5,6 +5,21 @@ import json
 import time
 
 
+def parse_observations(raw):
+    """Read legacy text and attributed entries without rewriting bad history."""
+    try:
+        entries = json.loads(raw if raw is not None else "[]")
+    except (ValueError, TypeError, RecursionError) as exc:
+        raise ValueError("malformed problem observations; original history preserved") from exc
+    if not isinstance(entries, list):
+        raise ValueError("problem observations must be a list; original history preserved")
+    for item in entries:
+        text = item.get("text") if isinstance(item, dict) else item
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("invalid observation text; original history preserved")
+    return entries
+
+
 def append_observation(writer, problem_id: int, observation: str, *,
                        source: str | None = None,
                        max_observations: int | None = None,
@@ -16,18 +31,18 @@ def append_observation(writer, problem_id: int, observation: str, *,
     existing FocusLoop retention limit applies only when its caller requests
     it; ProblemMemory's unbounded append contract remains unchanged.
     """
+    if max_observations is not None and (type(max_observations) is not int or max_observations < 1):
+        raise ValueError("observation limit must be a positive integer")
+
     def apply(conn):
         row = conn.execute(
             "SELECT observations, state, title FROM open_problems WHERE id = ?", (problem_id,)
         ).fetchone()
         if row is None:
             return False, 0
-        try:
-            entries = json.loads(row[0] or "[]")
-        except (json.JSONDecodeError, TypeError) as exc:
-            raise ValueError("malformed problem observations; original history preserved") from exc
-        if not isinstance(entries, list):
-            raise ValueError("problem observations must be a list")
+        entries = parse_observations(row[0])
+        if not isinstance(observation, str) or not observation.strip():
+            return False, len(entries)
         if require_open and row[1] != "open":
             return False, len(entries)
         if expected_title is not None and row[2] != expected_title:
@@ -41,13 +56,17 @@ def append_observation(writer, problem_id: int, observation: str, *,
         entry = {"text": observation, "ts": now}
         if source:
             entry["source"] = source
+        previous_count = len(entries)
         entries.append(entry)
         if max_observations is not None and len(entries) > max_observations:
             entries = entries[-max_observations:]
-        conn.execute(
-            "UPDATE open_problems SET observations = ?, last_touched_at = ? WHERE id = ?",
+        changed = conn.execute(
+            "UPDATE open_problems SET observations = ?, "
+            "last_touched_at = MAX(last_touched_at, ?) WHERE id = ?",
             (json.dumps(entries), now, problem_id),
-        )
+        ).rowcount
+        if changed != 1:
+            return False, previous_count
         return True, len(entries)
 
     return writer.transaction(apply)
