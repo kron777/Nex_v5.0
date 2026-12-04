@@ -147,7 +147,7 @@ class WarrantRecorder:
         )
         return (float(r["value"]), int(r["tie_id"] or 0)) if r else (0.0, 0)
 
-    def _set_cursors(self, vals: dict) -> None:
+    def _cursor_statements(self, vals: dict) -> list:
         rows = []
         for key, value in vals.items():
             cursor_value, tie_id = value if isinstance(value, tuple) else (value, 0)
@@ -156,7 +156,10 @@ class WarrantRecorder:
                 "ON CONFLICT(name) DO UPDATE SET value=excluded.value, tie_id=excluded.tie_id",
                 (key, cursor_value, tie_id),
             ))
-        write_batch(self._w, rows)
+        return rows
+
+    def _set_cursors(self, vals: dict) -> None:
+        write_batch(self._w, self._cursor_statements(vals))
 
     def _tuple_cursor(self, name: str, default: tuple) -> tuple:
         import json
@@ -228,13 +231,27 @@ class WarrantRecorder:
         if stop_event is not None and stop_event.is_set():
             return 0
         tier = {r["id"]: r["tier"] for r in window}
-        write_batch(self._w, [(
+        # Unlike use-day pairs, survival checks are append-only and have no
+        # idempotent key. Their cursor must commit with their evidence.
+        statements = [(
             "INSERT INTO belief_survival (belief_id, ts, check_type, passed, tier) "
             "VALUES (?, ?, 'conflict_window', ?, ?)", (bid, now, int(ok), tier[bid]))
-            for bid, ok in verdict.items()])
-        self._set_cursors(cursors)
-        self._stats["survival_rows"] += len(verdict)
-        return len(verdict)
+            for bid, ok in verdict.items()]
+        if not statements:
+            return 0
+        statements.extend(self._cursor_statements(cursors))
+
+        def apply(conn):
+            if stop_event is not None and stop_event.is_set():
+                return 0
+            for sql, params in statements:
+                if conn.execute(sql, params).rowcount != 1:
+                    raise RuntimeError("survival evidence/cursor transition not committed")
+            return len(verdict)
+
+        committed = self._w.transaction(apply)
+        self._stats["survival_rows"] += committed
+        return committed
 
     # ── 2. use days ─────────────────────────────────────────────────────────
     def use_cycle(self, now: Optional[float] = None, *, stop_event=None) -> int:
