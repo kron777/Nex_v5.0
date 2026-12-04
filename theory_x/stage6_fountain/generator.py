@@ -2586,6 +2586,15 @@ class FountainGenerator:
                         self._total_fires, thought[:80])
             return thought
 
+        # Alternate emitters did not use the normal prompt. Its candidate
+        # selection remains traceable, but must not become delivered context
+        # in the event, retrieval history, warrant reader, or crystallizer.
+        if _emitted:
+            retrieval_manifest = []
+            self._last_prompt_blocks = []
+            self._last_fire_mode = None
+            self._last_focal_item = None
+
         # Prepare all potentially blocking, read-only/LLM post-processing before
         # the core fire persistence pair. If shutdown arrives during condensing
         # or emphasis scoring, abort before recording the sense/fountain events.
