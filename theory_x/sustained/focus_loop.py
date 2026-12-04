@@ -89,10 +89,11 @@ def _update_current_focus(
 
 
 def _latest_fountain_thought(dynamic_reader: Reader) -> str | None:
+    now = time.time()
     row = dynamic_reader.read_one(
         "SELECT thought FROM fountain_events WHERE thought != '' "
-        "AND ts > (strftime('%s','now') - 600) "
-        "ORDER BY ts DESC LIMIT 1"
+        "AND ts > ? AND ts <= ? ORDER BY ts DESC, id DESC LIMIT 1",
+        (now - 600, now),
     )
     if not row or not row["thought"]:
         return None
@@ -114,34 +115,17 @@ def _append_observation(
     problem_id: int,
     observation: str,
 ) -> int:
-    """Append observation; return the resulting count.
+    """Append observation; return the resulting count (compatibility API)."""
+    _, count = _append_observation_result(conversations_writer, problem_id, observation)
+    return count
 
-    No-ops if the new observation is byte-identical to the last entry already
-    on file. The read uses Reader and the mutation is submitted through the
-    one-pen conversations Writer.
-    """
-    row = conversations_reader.read_one(
-        "SELECT observations FROM open_problems WHERE id=?", (problem_id,)
+
+def _append_observation_result(conversations_writer, problem_id, observation):
+    from theory_x.stage7_sustained.observation_append import append_observation
+    return append_observation(
+        conversations_writer, problem_id, observation,
+        max_observations=MAX_OBSERVATIONS, require_open=True,
     )
-    if not row:
-        return 0
-    try:
-        observations = json.loads(row["observations"]) if row["observations"] else []
-    except Exception:
-        observations = []
-    if observations:
-        last = observations[-1]
-        last_text = last.get("text", "") if isinstance(last, dict) else str(last)
-        if observation.strip() == last_text.strip():
-            return len(observations)
-    observations.append({"text": observation, "ts": time.time()})
-    if len(observations) > MAX_OBSERVATIONS:
-        observations = observations[-MAX_OBSERVATIONS:]
-    conversations_writer.write(
-        "UPDATE open_problems SET observations=?, last_touched_at=? WHERE id=?",
-        (json.dumps(observations), time.time(), problem_id),
-    )
-    return len(observations)
 
 
 def _check_stuck(conversations_reader: Reader, problem_id: int) -> bool:
@@ -151,8 +135,8 @@ def _check_stuck(conversations_reader: Reader, problem_id: int) -> bool:
     )
     if not row:
         return False
-    if row["state"] == "stuck":
-        return False  # already marked
+    if row["state"] != "open":
+        return False  # no longer an eligible focus
     try:
         observations = json.loads(row["observations"]) if row["observations"] else []
     except Exception:
@@ -176,8 +160,10 @@ def _check_stuck(conversations_reader: Reader, problem_id: int) -> bool:
 def _last_ping_age(conversations_reader: Reader, problem_id: int) -> float:
     row = conversations_reader.read_one(
         "SELECT MAX(timestamp) AS last_ts FROM messages "
-        "WHERE role='nex' AND content LIKE ? AND content LIKE ?",
-        ("%focus%", f"%{problem_id}%"),
+        "WHERE role='nex' AND session_id=? AND content LIKE ? "
+        "AND instr(content, ?) > 0",
+        (INTERNAL_SESSION_ID, "I keep returning to my current focus%",
+         f" (#{problem_id}). Can you help me think about it?"),
     )
     if not row or not row["last_ts"]:
         return 1e12
@@ -188,8 +174,8 @@ def _global_ping_age(conversations_reader: Reader) -> float:
     """Age (seconds) of the most recent focus-ping for ANY problem."""
     row = conversations_reader.read_one(
         "SELECT MAX(timestamp) AS last_ts FROM messages "
-        "WHERE role='nex' AND content LIKE ?",
-        ("I keep returning to my current focus%",),
+        "WHERE role='nex' AND session_id=? AND content LIKE ?",
+        (INTERNAL_SESSION_ID, "I keep returning to my current focus%"),
     )
     if not row or not row["last_ts"]:
         return 1e12
@@ -198,31 +184,37 @@ def _global_ping_age(conversations_reader: Reader) -> float:
 
 def _surface_to_chat(
     conversations_writer: Writer, problem_id: int, title: str
-) -> None:
+) -> bool:
     """Atomically write the focus ping and stuck transition via one Writer."""
     message = (
         f"I keep returning to my current focus and arriving at the same place. "
         f"The problem is: \"{title}\" (#{problem_id}). "
         f"Can you help me think about it?"
     )
-    conversations_writer.write_many([
-        (
+    def apply(conn):
+        changed = conn.execute(
+            "UPDATE open_problems SET state='stuck' WHERE id=? AND state='open'",
+            (problem_id,),
+        ).rowcount
+        if changed != 1:
+            return False
+        conn.execute(
             "INSERT INTO sessions (id, started_at, admin, user_label) "
             "VALUES (?, ?, 0, ?) ON CONFLICT(id) DO NOTHING",
             (INTERNAL_SESSION_ID, int(time.time()), "focus_loop"),
-        ),
-        (
+        )
+        conn.execute(
             "INSERT INTO messages "
             "(session_id, role, content, register, timestamp) "
             "VALUES (?, 'nex', ?, 'Internal', ?)",
             (INTERNAL_SESSION_ID, message, int(time.time())),
-        ),
-        (
-            "UPDATE open_problems SET state='stuck' WHERE id=?",
-            (problem_id,),
-        ),
-    ])
-    log.info("focus_loop: surfaced ping for problem %s (%s)", problem_id, title[:60])
+        )
+        return True
+
+    changed = conversations_writer.transaction(apply)
+    if changed:
+        log.info("focus_loop: surfaced ping for problem %s (%s)", problem_id, title[:60])
+    return changed
 
 
 def focus_tick(state=None) -> dict:
@@ -269,10 +261,10 @@ def focus_tick(state=None) -> dict:
         thought = _latest_fountain_thought(dynamic_reader)
         observation_added = 0
         if thought and len(thought.strip()) >= 300 and _related_to_focus(thought, title):
-            new_count = _append_observation(
-                conversations_reader, conversations_writer, problem_id, thought
+            added, new_count = _append_observation_result(
+                conversations_writer, problem_id, thought
             )
-            if new_count != observation_count:
+            if added:
                 observation_added = 1
                 log.debug(
                     "focus_loop: appended obs to #%s (now %s)",
@@ -290,11 +282,10 @@ def focus_tick(state=None) -> dict:
                 _last_ping_age(conversations_reader, problem_id) > PING_COOLDOWN_SECONDS
                 and _global_ping_age(conversations_reader) > global_cooldown
             ):
-                _surface_to_chat(conversations_writer, problem_id, title)
-                stuck = True
+                stuck = _surface_to_chat(conversations_writer, problem_id, title)
             elif _last_ping_age(conversations_reader, problem_id) > PING_COOLDOWN_SECONDS:
                 conversations_writer.write(
-                    "UPDATE open_problems SET state='stuck' WHERE id=?",
+                    "UPDATE open_problems SET state='stuck' WHERE id=? AND state='open'",
                     (problem_id,),
                 )
                 log.info(

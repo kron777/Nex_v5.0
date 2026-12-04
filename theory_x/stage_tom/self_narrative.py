@@ -28,15 +28,15 @@ _SELF_RX = re.compile(
 )
 
 
-def _real_fires(dynamic_db: str, n: int = 6) -> list[str]:
+def _real_fires(dynamic_db: str, n: int = 6, *, now: Optional[float] = None) -> list[str]:
     """Last N substantive fires — no JSON, no pure drift."""
     try:
         con = connect(dynamic_db, timeout=3)
         rows = con.execute(
             "SELECT thought, hot_branch FROM fountain_events "
             "WHERE thought IS NOT NULL AND length(thought) > 20 "
-            "AND thought NOT LIKE '[%' "
-            "ORDER BY ts DESC LIMIT ?", (n * 3,)
+            "AND thought NOT LIKE '[%' AND ts <= ? "
+            "ORDER BY ts DESC, id DESC LIMIT ?", (time.time() if now is None else now, n * 3)
         ).fetchall()
         con.close()
         seen = []
@@ -54,14 +54,14 @@ def _real_fires(dynamic_db: str, n: int = 6) -> list[str]:
         return []
 
 
-def _recent_t6(beliefs_db: str, n: int = 3) -> list[str]:
+def _recent_t6(beliefs_db: str, n: int = 3, *, now: Optional[float] = None) -> list[str]:
     """Most recently promoted T6 deep beliefs."""
     try:
         con = connect(beliefs_db, timeout=3)
         rows = con.execute(
             "SELECT content FROM beliefs WHERE tier=6 "
-            "AND content NOT LIKE '[%' "
-            "ORDER BY created_at DESC LIMIT ?", (n * 4,)
+            "AND content NOT LIKE '[%' AND created_at <= ? "
+            "ORDER BY created_at DESC, id DESC LIMIT ?", (time.time() if now is None else now, n * 4)
         ).fetchall()
         con.close()
         results = []
@@ -75,15 +75,16 @@ def _recent_t6(beliefs_db: str, n: int = 3) -> list[str]:
         return []
 
 
-def _active_branches(dynamic_db: str) -> list[str]:
+def _active_branches(dynamic_db: str, *, now: Optional[float] = None) -> list[str]:
     """Currently hot branches from recent fires."""
+    now = time.time() if now is None else now
     try:
         con = connect(dynamic_db, timeout=3)
         rows = con.execute(
             "SELECT hot_branch, COUNT(*) n FROM fountain_events "
-            "WHERE ts > ? AND hot_branch IS NOT NULL AND hot_branch != '' "
-            "GROUP BY hot_branch ORDER BY n DESC LIMIT 3",
-            (time.time() - 7200,)
+            "WHERE ts > ? AND ts <= ? AND hot_branch IS NOT NULL AND hot_branch != '' "
+            "GROUP BY hot_branch ORDER BY n DESC, hot_branch ASC LIMIT 3",
+            (now - 7200, now)
         ).fetchall()
         con.close()
         return [r[0] for r in rows]
@@ -91,7 +92,7 @@ def _active_branches(dynamic_db: str) -> list[str]:
         return []
 
 
-def _recent_hot(beliefs_db: str) -> Optional[str]:
+def _recent_hot(beliefs_db: str, *, now: Optional[float] = None) -> Optional[str]:
     """Most recent HOT self-observation. Returns full content or None.
 
     2026-07-26: tier < 8 added -- same class of gap as own_rows and
@@ -105,7 +106,8 @@ def _recent_hot(beliefs_db: str) -> Optional[str]:
         con = connect(beliefs_db, timeout=3)
         row = con.execute(
             "SELECT content FROM beliefs WHERE source='hot_observer' "
-            "AND tier < 8 ORDER BY created_at DESC LIMIT 1"
+            "AND tier < 8 AND created_at <= ? ORDER BY created_at DESC, id DESC LIMIT 1",
+            (time.time() if now is None else now,)
         ).fetchone()
         con.close()
         if row and row[0]:
@@ -118,17 +120,18 @@ def _recent_hot(beliefs_db: str) -> Optional[str]:
 def build_narrative(dynamic_db: str, beliefs_db: str) -> Optional[str]:
     """Compose a living account of recent attending. Returns None on failure."""
     try:
-        fires = _real_fires(dynamic_db)
-        t6 = _recent_t6(beliefs_db)
-        branches = _active_branches(dynamic_db)
-        hot = _recent_hot(beliefs_db)
+        now = time.time()
+        fires = _real_fires(dynamic_db, now=now)
+        t6 = _recent_t6(beliefs_db, now=now)
+        branches = _active_branches(dynamic_db, now=now)
+        hot = _recent_hot(beliefs_db, now=now)
 
         # Aggregate self-model: statistical knowledge of habitual patterns.
         # Fail-safe — never blocks the narrative.
         aggregate = None
         try:
             from theory_x.stage_tom.self_model_aggregator import aggregate_self_model
-            aggregate = aggregate_self_model(beliefs_db)
+            aggregate = aggregate_self_model(beliefs_db, now=now)
         except Exception:
             pass
 
@@ -175,7 +178,7 @@ def build_narrative(dynamic_db: str, beliefs_db: str) -> Optional[str]:
         # so this fire opens knowing what it continues from. Fail-safe.
         try:
             from theory_x.stage_tom.momentum import read_momentum
-            _carried = read_momentum(dynamic_db)
+            _carried = read_momentum(dynamic_db, now=now)
             if _carried:
                 lines.insert(0, "")
                 lines.insert(0, _carried)

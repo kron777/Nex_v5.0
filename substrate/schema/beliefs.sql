@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS beliefs (
     tier                 INTEGER NOT NULL CHECK (tier BETWEEN 0 AND 8),
     confidence           REAL NOT NULL,
     created_at           INTEGER NOT NULL,
+    last_resumed_at      INTEGER,  -- activation time; never new belief creation
     last_promoted_at     INTEGER,
     last_demoted_at      INTEGER,
     promotion_log        TEXT NOT NULL DEFAULT '[]',

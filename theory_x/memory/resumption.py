@@ -4,18 +4,17 @@ Memory Layers — Layer B: Resumption seeder.
 Per Design v0.2 Sections 5 + 5b.
 
 On boot, reads state_snapshot.json from the previous session.
-If recent (< 3 days old), promotes real prior beliefs by
-updating their created_at to now-1 second. This places NEX's
-actual prior thoughts in the recent-context slot for the first
-fountain tick post-restart.
+If recent (< 3 days old), promotes real prior beliefs for
+context retrieval by recording last_resumed_at. Original creation
+timestamps are preserved so a remembered thought is not new evidence.
 
 Also re-issues pending probes from the previous session.
 
 No synthesized beliefs. No ventriloquism. Real prior thoughts,
-just promoted to recent. Retrieval query in generator.py orders
-by created_at (with bounded boost time-bonus added), so updating
-created_at to now-1 puts the belief at top of own-slot regardless
-of any boost it carries.
+just promoted to recent context. Fountain own-slot retrieval
+uses the later of creation and resumption-minus-one-second,
+with the existing bounded boost time-bonus. Evidence readers
+continue to use the original creation timestamp.
 """
 
 from __future__ import annotations
@@ -131,7 +130,7 @@ class ResumptionSeeder:
 
     def _promote_beliefs(self, belief_ids: List[int]) -> int:
         """
-        Update created_at = now-1 for these belief IDs through the shared Writer.
+        Record resumption time for these IDs through the shared Writer.
         """
         if not belief_ids:
             return 0
@@ -141,8 +140,8 @@ class ResumptionSeeder:
             now = int(time.time())
             placeholders = ",".join("?" * len(belief_ids))
             results = writer.write_many_with_counts([(
-                f"UPDATE beliefs SET created_at = ? WHERE id IN ({placeholders})",
-                (now - 1, *belief_ids),
+                f"UPDATE beliefs SET last_resumed_at = ? WHERE id IN ({placeholders})",
+                (now, *belief_ids),
             )])
             return results[0][1] if results else 0
         except Exception as e:
