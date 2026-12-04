@@ -65,8 +65,8 @@ def _pick_focus(
         if not keywords:
             continue
         ordered = sorted(keywords)
-        where = " OR ".join("content LIKE ?" for _ in ordered)
-        params = tuple(f"%{keyword}%" for keyword in ordered)
+        where = " OR ".join("instr(lower(content), ?) > 0" for _ in ordered)
+        params = tuple(ordered)
         # Retired history is still retained for audit, but must not decide
         # present sustained attention.
         row = beliefs_reader.read_one(
@@ -94,7 +94,7 @@ def _update_current_focus(
 def _latest_fountain_thought(dynamic_reader: Reader) -> str | None:
     now = time.time()
     row = dynamic_reader.read_one(
-        "SELECT thought FROM fountain_events WHERE thought != '' "
+        "SELECT thought FROM fountain_events WHERE trim(thought, char(9,10,13,32)) != '' "
         "AND ts > ? AND ts <= ? ORDER BY ts DESC, id DESC LIMIT 1",
         (now - 600, now),
     )
@@ -123,11 +123,11 @@ def _append_observation(
     return count
 
 
-def _append_observation_result(conversations_writer, problem_id, observation):
+def _append_observation_result(conversations_writer, problem_id, observation, *, title=None):
     from theory_x.stage7_sustained.observation_append import append_observation
     return append_observation(
         conversations_writer, problem_id, observation,
-        max_observations=MAX_OBSERVATIONS, require_open=True,
+        max_observations=MAX_OBSERVATIONS, require_open=True, expected_title=title,
     )
 
 
@@ -269,27 +269,49 @@ def focus_tick(state=None) -> dict:
         dynamic_writer = state.writers["dynamic"]
 
     try:
+        previous = dynamic_reader.read_one(
+            "SELECT problem_id,picked_at FROM current_focus WHERE id=1"
+        )
         pick = _pick_focus(beliefs_reader, conversations_reader)
         if not pick:
+            if previous:
+                dynamic_writer.write(
+                    "DELETE FROM current_focus WHERE id=1 AND problem_id=? AND picked_at=?",
+                    (previous["problem_id"], previous["picked_at"]),
+                )
             return {"focus": None, "obs_added": 0, "stuck": False}
         problem_id, title, connection_count = pick
 
-        row = conversations_reader.read_one(
-            "SELECT observations FROM open_problems WHERE id=?", (problem_id,)
-        )
-        try:
-            observation_count = len(
-                json.loads(row["observations"]) if row and row["observations"] else []
+        def current():
+            return conversations_reader.read_one(
+                "SELECT observations FROM open_problems "
+                "WHERE id=? AND state='open' AND title=?", (problem_id, title)
             )
-        except Exception:
-            observation_count = 0
-        _update_current_focus(dynamic_writer, problem_id, observation_count)
+
+        def clear_selected():
+            dynamic_writer.write(
+                "DELETE FROM current_focus WHERE id=1 AND problem_id=?", (problem_id,)
+            )
+
+        row = current()
+        if row is None:
+            clear_selected()
+            return {"focus": None, "obs_added": 0, "stuck": False}
+        try:
+            history = json.loads(row["observations"] or "[]")
+            if not isinstance(history, list):
+                raise ValueError("invalid observation list")
+        except (TypeError, ValueError):
+            log.warning("Skipping focus with malformed history for problem %s", problem_id)
+            clear_selected()
+            return {"focus": None, "obs_added": 0, "stuck": False}
+        _update_current_focus(dynamic_writer, problem_id, len(history))
 
         thought = _latest_fountain_thought(dynamic_reader)
         observation_added = 0
         if thought and len(thought.strip()) >= 300 and _related_to_focus(thought, title):
             added, new_count = _append_observation_result(
-                conversations_writer, problem_id, thought
+                conversations_writer, problem_id, thought, title=title
             )
             if added:
                 observation_added = 1
@@ -310,8 +332,13 @@ def focus_tick(state=None) -> dict:
                 global_cooldown=global_cooldown,
             )
 
+        # The two stores cannot share a transaction. Reconcile after a
+        # concurrent close or either a notified or a silent stuck transition.
+        still_open = current() is not None
+        if not still_open:
+            clear_selected()
         return {
-            "focus": problem_id,
+            "focus": problem_id if still_open else None,
             "title": title[:60],
             "connections": connection_count,
             "obs_added": observation_added,

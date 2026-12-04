@@ -8,6 +8,7 @@ import time
 def append_observation(writer, problem_id: int, observation: str, *,
                        source: str | None = None,
                        max_observations: int | None = None,
+                       expected_title: str | None = None,
                        require_open: bool = False) -> tuple[bool, int]:
     """Return (appended, count) from one committed read/modify/write.
 
@@ -17,7 +18,7 @@ def append_observation(writer, problem_id: int, observation: str, *,
     """
     def apply(conn):
         row = conn.execute(
-            "SELECT observations, state FROM open_problems WHERE id = ?", (problem_id,)
+            "SELECT observations, state, title FROM open_problems WHERE id = ?", (problem_id,)
         ).fetchone()
         if row is None:
             return False, 0
@@ -28,6 +29,8 @@ def append_observation(writer, problem_id: int, observation: str, *,
         if not isinstance(entries, list):
             raise ValueError("problem observations must be a list")
         if require_open and row[1] != "open":
+            return False, len(entries)
+        if expected_title is not None and row[2] != expected_title:
             return False, len(entries)
         if entries:
             last = entries[-1]
