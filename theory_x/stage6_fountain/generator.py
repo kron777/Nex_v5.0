@@ -3848,7 +3848,7 @@ class FountainGenerator:
         if self._total_fires > 0 and self._total_fires % _reanim_cadence == 0:
             try:
                 from theory_x.diversity.reanimate import peek_reanimated, acknowledge_reanimated
-                reanimated = peek_reanimated()
+                reanimated = peek_reanimated(self._beliefs_writer)
                 if reanimated and self._beliefs_reader is not None:
                     rows = self._beliefs_reader.read(
                         "SELECT id, content, source, tier, confidence, created_at FROM beliefs "

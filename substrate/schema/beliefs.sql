@@ -236,6 +236,13 @@ CREATE TABLE IF NOT EXISTS dormant_beliefs (
     FOREIGN KEY (belief_id) REFERENCES beliefs(id)
 );
 
+-- One outstanding reservation, cleared by a token-matched delivery receipt.
+CREATE TABLE IF NOT EXISTS dormant_handoff (
+    slot INTEGER PRIMARY KEY CHECK(slot=1),
+    belief_id INTEGER NOT NULL,
+    receipt TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS residue (
     id                 INTEGER PRIMARY KEY AUTOINCREMENT,
     cycle_id           TEXT NOT NULL,
