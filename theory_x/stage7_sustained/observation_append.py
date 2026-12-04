@@ -7,7 +7,8 @@ import time
 
 def append_observation(writer, problem_id: int, observation: str, *,
                        source: str | None = None,
-                       max_observations: int | None = None) -> tuple[bool, int]:
+                       max_observations: int | None = None,
+                       require_open: bool = False) -> tuple[bool, int]:
     """Return (appended, count) from one committed read/modify/write.
 
     Duplicate last text keeps its original attribution and timestamp. The
@@ -16,16 +17,18 @@ def append_observation(writer, problem_id: int, observation: str, *,
     """
     def apply(conn):
         row = conn.execute(
-            "SELECT observations FROM open_problems WHERE id = ?", (problem_id,)
+            "SELECT observations, state FROM open_problems WHERE id = ?", (problem_id,)
         ).fetchone()
         if row is None:
             return False, 0
         try:
             entries = json.loads(row[0] or "[]")
-        except (json.JSONDecodeError, TypeError):
-            entries = []
+        except (json.JSONDecodeError, TypeError) as exc:
+            raise ValueError("malformed problem observations; original history preserved") from exc
         if not isinstance(entries, list):
             raise ValueError("problem observations must be a list")
+        if require_open and row[1] != "open":
+            return False, len(entries)
         if entries:
             last = entries[-1]
             last_text = last.get("text", "") if isinstance(last, dict) else str(last)

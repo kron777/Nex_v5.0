@@ -2057,6 +2057,7 @@ class FountainGenerator:
 
         voice_ok = True
         _emitted = False
+        _reconcile_feedback_problems = []
         # ── SUBSTRATE EMIT (env-gated, default OFF) ───────────────────────────
         # Remove the LLM from the emit path: emit hot activation topology
         # directly instead of flattening it into one Qwen sentence. Tests
@@ -2300,78 +2301,7 @@ class FountainGenerator:
                             return None
                         _emitted = True
                         if os.environ.get("NEX5_RECONCILE_WB") == "1" and self._problem_memory is not None:
-                            import json as _wbjson
-                            for _wbp in _probs[:2]:
-                                if _stopping():
-                                    return None
-                                try:
-                                    _prev = _wbp["observations"] if "observations" in _wbp.keys() else None
-                                    _lasttxt = ""
-                                    _ocount = 0
-                                    if _prev:
-                                        try:
-                                            _pl = _wbjson.loads(_prev)
-                                            if isinstance(_pl, list):
-                                                _ocount = len(_pl)
-                                                if _pl:
-                                                    _le = _pl[-1]
-                                                    _lasttxt = _le.get("text", "") if isinstance(_le, dict) else str(_le)
-                                        except Exception:
-                                            _lasttxt = ""
-                                    _tnorm = thought.strip()
-                                    _tlow = _tnorm.lower()
-                                    # SINGLE-TARGET guard: closes apply ONLY to the problem the
-                                    # deliverable was aimed at (_probs[0]), never its pair-partner.
-                                    # Fixes the pair-closure bug. Write-back (observe) still both.
-                                    _is_target = False
-                                    try:
-                                        _is_target = (int(_wbp["id"]) == int(_probs[0]["id"]))
-                                    except Exception:
-                                        _is_target = False
-                                    _abstain = any(_m in _tlow for _m in (
-                                        "no specific belief", "no belief about", "i don't know",
-                                        "i do not know", "cannot determine", "unable to determine",
-                                        "focus remains elsewhere", "no clear answer",
-                                        "i'm restless", "i am restless",
-                                    ))
-                                    # COMMIT-AND-CLOSE: a mature problem that produces a concrete,
-                                    # non-abstain, non-planning artifact has ANSWERED. Record it
-                                    # and close, instead of looping forever generating phrasings.
-                                    _planning = any(_m in _tlow for _m in (
-                                        "framework", "workshop", "protocol", "pipeline", "develop",
-                                        "design", "implement", "next step", "explore", "investigate",
-                                        "integrate", "methodology",
-                                    ))
-                                    _is_artifact = ((not _abstain) and (not _planning)
-                                                    and 0 < len(_tnorm) <= 700)
-                                    if _stopping():
-                                        return None
-                                    if (os.environ.get("NEX5_ABSTAIN_CLOSE") == "1"
-                                            and _abstain and _ocount >= 10 and _is_target):
-                                        self._problem_memory.close(int(_wbp["id"]))
-                                    elif (os.environ.get("NEX5_COMMIT_CLOSE") == "1"
-                                            and _is_artifact and _ocount >= 10 and _is_target):
-                                        self._problem_memory.observe(int(_wbp["id"]), thought)
-                                        if _stopping():
-                                            return None
-                                        self._problem_memory.close(int(_wbp["id"]))
-                                    elif (len(_tnorm) >= 300
-                                            and _tnorm != _lasttxt.strip()):
-                                        self._problem_memory.observe(int(_wbp["id"]), thought)
-                                    else:
-                                        # 2026-07-24: none of the above qualified (short
-                                        # output, e.g. an abstain collapse below the
-                                        # 300-char observe() floor) -- still touch so
-                                        # this pair ages out of the "oldest
-                                        # last_touched_at first" pairing query instead
-                                        # of freezing as the permanent RECONCILE target.
-                                        self._problem_memory.touch(int(_wbp["id"]))
-                                except Exception as _wbe:
-                                    error_channel.record(
-                                        f"RECONCILE_WB write-back failed for "
-                                        f"problem {_wbp.get('id')}: {_wbe}",
-                                        source="stage6_fountain", exc=_wbe,
-                                    )
+                            _reconcile_feedback_problems = _probs[:2]
                 except Exception:
                     pass
         # ── RECONCILE PROBLEM x HOT-BELIEF: removed 2026-07-25 (session
@@ -2846,6 +2776,84 @@ class FountainGenerator:
                 )
             except Exception:
                 pass  # never stall a fire
+        if _stopping():
+            return thought
+
+        # Reconcile feedback belongs to a completed reconcile fire, not a
+        # speculative voice candidate. Preserve the existing pair policy.
+        if fountain_event_id and _reconcile_feedback_problems:
+            import json as _wbjson
+            for _wbp in _reconcile_feedback_problems:
+                if _stopping():
+                    return thought
+                try:
+                    _prev = _wbp["observations"] if "observations" in _wbp.keys() else None
+                    _lasttxt = ""
+                    _ocount = 0
+                    if _prev:
+                        try:
+                            _pl = _wbjson.loads(_prev)
+                            if isinstance(_pl, list):
+                                _ocount = len(_pl)
+                                if _pl:
+                                    _le = _pl[-1]
+                                    _lasttxt = _le.get("text", "") if isinstance(_le, dict) else str(_le)
+                        except Exception:
+                            _lasttxt = ""
+                    _tnorm = thought.strip()
+                    _tlow = _tnorm.lower()
+                    # SINGLE-TARGET guard: closes apply ONLY to the problem the
+                    # deliverable was aimed at (_probs[0]), never its pair-partner.
+                    # Fixes the pair-closure bug. Write-back (observe) still both.
+                    _is_target = False
+                    try:
+                        _is_target = (int(_wbp["id"]) == int(_reconcile_feedback_problems[0]["id"]))
+                    except Exception:
+                        _is_target = False
+                    _abstain = any(_m in _tlow for _m in (
+                        "no specific belief", "no belief about", "i don't know",
+                        "i do not know", "cannot determine", "unable to determine",
+                        "focus remains elsewhere", "no clear answer",
+                        "i'm restless", "i am restless",
+                    ))
+                    # COMMIT-AND-CLOSE: a mature problem that produces a concrete,
+                    # non-abstain, non-planning artifact has ANSWERED. Record it
+                    # and close, instead of looping forever generating phrasings.
+                    _planning = any(_m in _tlow for _m in (
+                        "framework", "workshop", "protocol", "pipeline", "develop",
+                        "design", "implement", "next step", "explore", "investigate",
+                        "integrate", "methodology",
+                    ))
+                    _is_artifact = ((not _abstain) and (not _planning)
+                                    and 0 < len(_tnorm) <= 700)
+                    if _stopping():
+                        return thought
+                    if (os.environ.get("NEX5_ABSTAIN_CLOSE") == "1"
+                            and _abstain and _ocount >= 10 and _is_target):
+                        self._problem_memory.close(int(_wbp["id"]))
+                    elif (os.environ.get("NEX5_COMMIT_CLOSE") == "1"
+                            and _is_artifact and _ocount >= 10 and _is_target):
+                        self._problem_memory.observe(int(_wbp["id"]), thought)
+                        if _stopping():
+                            return thought
+                        self._problem_memory.close(int(_wbp["id"]))
+                    elif (len(_tnorm) >= 300
+                            and _tnorm != _lasttxt.strip()):
+                        self._problem_memory.observe(int(_wbp["id"]), thought)
+                    else:
+                        # 2026-07-24: none of the above qualified (short
+                        # output, e.g. an abstain collapse below the
+                        # 300-char observe() floor) -- still touch so
+                        # this pair ages out of the "oldest
+                        # last_touched_at first" pairing query instead
+                        # of freezing as the permanent RECONCILE target.
+                        self._problem_memory.touch(int(_wbp["id"]))
+                except Exception as _wbe:
+                    error_channel.record(
+                        f"RECONCILE_WB write-back failed for "
+                        f"problem {_wbp.get('id')}: {_wbe}",
+                        source="stage6_fountain", exc=_wbe,
+                    )
         if _stopping():
             return thought
 
