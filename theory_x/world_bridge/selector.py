@@ -27,6 +27,7 @@ import re
 from substrate import Reader, Writer
 import time
 from collections import defaultdict, deque
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger(__name__)
@@ -75,6 +76,13 @@ NOISY_INTERNAL_STREAMS = {
 NOISE_PREFIX_PATTERN = re.compile(r"^(crypto\.|market\.)", re.IGNORECASE)
 
 
+@dataclass
+class StagedWorldInput:
+    events: List[Dict[str, Any]]
+    log_id: Optional[int]
+    acknowledged: bool = False
+
+
 class WorldBridgeSelector:
     """
     Selects sense events for World Bridge injection.
@@ -99,44 +107,86 @@ class WorldBridgeSelector:
         fountain_event_id: Optional[int] = None,
         mark_injected: bool = False,
     ) -> Optional[List[Dict[str, Any]]]:
-        """
-        Run full pipeline: identify streams, pick events, format, log.
-        Returns the selected event list, or None on failure.
-        Failures do NOT raise — auxiliary subsystem.
-        mark_injected=True records that these events were actually
-        inserted into the composition prompt (Phase B+).
-        """
+        """Legacy immediate-selection API; preserve its existing dedup contract."""
+        result = self._select(fountain_event_id, mark_injected, staged=False)
+        return result.events if result is not None else None
+
+    def stage_for_prompt(self) -> Optional[StagedWorldInput]:
+        """Select without spending fingerprints or claiming delivery."""
+        return self._select(None, False, staged=True)
+
+    def _select(self, fountain_event_id, mark_injected, *, staged):
         if not ENABLED:
             return None
         try:
             active_streams = self._identify_active_streams()
             if not active_streams:
-                self._log_selection(
+                log_id = self._log_selection(
                     fountain_event_id=fountain_event_id,
-                    selections=[],
-                    streams_seen=[],
-                    injected=False,
+                    selections=[], streams_seen=[], injected=False,
                     notes="no_active_streams",
                 )
-                return []
+                return StagedWorldInput([], log_id)
 
             raw_events = self._pick_events(active_streams)
             formatted = self._format_selections(raw_events)
             pre_dedup = len(formatted)
-            formatted = self._dedup(formatted)
+            formatted = self._dedup(formatted, remember=not staged)
             skipped = pre_dedup - len(formatted)
             notes = f"ok_deduped_{skipped}" if skipped else "ok"
-            self._log_selection(
+            if staged:
+                notes = "staged_" + notes
+            log_id = self._log_selection(
                 fountain_event_id=fountain_event_id,
                 selections=formatted,
                 streams_seen=[s["stream"] for s in active_streams],
                 injected=mark_injected,
                 notes=notes,
             )
-            return formatted
+            return StagedWorldInput(formatted, log_id)
         except Exception as e:
             logger.warning("WorldBridge selector error: %s", e)
             return None
+
+    def acknowledge_delivery(self, staged: StagedWorldInput, prompt: str, *,
+                             persist: bool = True) -> bool:
+        """Acknowledge rendered events after a normal VoiceClient response.
+
+        A stage is not a delivery. Stop may forbid further optional writes,
+        so the in-memory receipt can be retained without a durable ack.
+        """
+        if staged is None or staged.acknowledged or not staged.events:
+            return False
+        if not all(f"  - {e['formatted_text']}" in prompt for e in staged.events):
+            return False
+        staged.acknowledged = True
+        for ev in staged.events:
+            if ev.get("stream") not in DEDUP_EXCLUDED_STREAMS:
+                fp = self._event_fingerprint(ev)
+                if fp and fp not in self._recent_fingerprints:
+                    self._recent_fingerprints.append(fp)
+        if not persist or staged.log_id is None:
+            return True
+        owns_writer = self._beliefs_writer is None
+        writer = self._beliefs_writer
+        try:
+            if writer is None:
+                writer = Writer(self._beliefs_db, name="world_bridge")
+            writer.write(
+                "UPDATE world_bridge_log SET injected=1, "
+                "notes=COALESCE(notes,'') || ';response_acknowledged' "
+                "WHERE id=? AND injected=0",
+                (staged.log_id,),
+            )
+        except Exception as e:
+            logger.warning("WorldBridge delivery receipt write failed: %s", e)
+        finally:
+            if owns_writer and writer is not None:
+                try:
+                    writer.close()
+                except Exception:
+                    pass
+        return True
 
     # ------------------------------------------------------------------ #
     # Stream identification                                                #
@@ -155,10 +205,10 @@ class WorldBridgeSelector:
                 """
                 SELECT stream, MAX(timestamp) AS last_ts
                 FROM sense_events
-                WHERE timestamp > ?
+                WHERE timestamp > ? AND timestamp <= ?
                 GROUP BY stream
                 """,
-                (now - CADENCE_LOOKBACK_SECONDS,),
+                (now - CADENCE_LOOKBACK_SECONDS, now),
             )
         except Exception as e:
             logger.debug("WorldBridge: stream identification failed: %s", e)
@@ -179,7 +229,7 @@ class WorldBridgeSelector:
             cadence = cadences.get(stream, DEFAULT_FRESHNESS_WINDOW_SECONDS / CADENCE_MULTIPLIER)
             window = max(60, cadence * CADENCE_MULTIPLIER)
 
-            if (now - last_ts) <= window:
+            if 0 <= (now - last_ts) <= window:
                 active.append({
                     "stream": stream,
                     "last_ts": last_ts,
@@ -199,10 +249,10 @@ class WorldBridgeSelector:
                 """
                 SELECT stream, timestamp
                 FROM sense_events
-                WHERE timestamp > ?
+                WHERE timestamp > ? AND timestamp <= ?
                 ORDER BY stream, timestamp ASC
                 """,
-                (now - CADENCE_LOOKBACK_SECONDS,),
+                (now - CADENCE_LOOKBACK_SECONDS, now),
             )
         except Exception as e:
             logger.debug("WorldBridge: cadence calc failed: %s", e)
@@ -230,7 +280,8 @@ class WorldBridgeSelector:
         self, active_streams: List[Dict[str, Any]]
     ) -> List[Dict[str, Any]]:
         """
-        Latest event per active stream, capped at MAX_SELECTIONS.
+        Latest observed eligible timestamp per active stream, capped at MAX_SELECTIONS.
+        Do not replace an already identified event with a later, unqualified row.
         Soft variety: cap internal streams at 2 of 5.
         """
         # Freshest stream first
@@ -255,11 +306,11 @@ class WorldBridgeSelector:
                     """
                     SELECT id, stream, timestamp, payload
                     FROM sense_events
-                    WHERE stream = ?
-                    ORDER BY timestamp DESC
+                    WHERE stream = ? AND timestamp = ?
+                    ORDER BY id DESC
                     LIMIT 1
                     """,
-                    (s["stream"],),
+                    (s["stream"], s["last_ts"]),
                 )
                 if row:
                     events.append(dict(row))
@@ -422,7 +473,7 @@ class WorldBridgeSelector:
         """
         return event.get("formatted_text", "")
 
-    def _dedup(self, formatted: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def _dedup(self, formatted: List[Dict[str, Any]], *, remember: bool = True) -> List[Dict[str, Any]]:
         """
         Drop events whose fingerprint was already injected recently.
         Streams in DEDUP_EXCLUDED_STREAMS always pass through and are
@@ -430,14 +481,17 @@ class WorldBridgeSelector:
         their repetition is harmless (meta_awareness).
         """
         kept = []
+        seen = set(self._recent_fingerprints)
         for ev in formatted:
             if ev.get("stream") in DEDUP_EXCLUDED_STREAMS:
                 kept.append(ev)
                 continue
             fp = self._event_fingerprint(ev)
-            if fp and fp not in self._recent_fingerprints:
+            if fp and fp not in seen:
                 kept.append(ev)
-                self._recent_fingerprints.append(fp)
+                seen.add(fp)
+                if remember:
+                    self._recent_fingerprints.append(fp)
         return kept
 
     # ------------------------------------------------------------------ #
@@ -451,13 +505,13 @@ class WorldBridgeSelector:
         streams_seen: List[str],
         injected: bool,
         notes: str,
-    ) -> None:
+    ) -> Optional[int]:
         owns_writer = self._beliefs_writer is None
         writer = self._beliefs_writer
         try:
             if writer is None:
                 writer = Writer(self._beliefs_db, name="world_bridge")
-            writer.write(
+            return writer.write(
                 """
                 INSERT INTO world_bridge_log
                   (ts, fountain_event_id, selected_events_json,

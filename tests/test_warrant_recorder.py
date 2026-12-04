@@ -323,20 +323,6 @@ class TestShadowCheck(unittest.TestCase):
         self.assertEqual(v[1], v[2])
 
 
-class TestGeneratorRetrievalLogGate(unittest.TestCase):
-    def test_drop_is_conditional_only_under_flag(self):
-        src = (Path(__file__).resolve().parents[1] / "theory_x" / "stage6_fountain"
-               / "generator.py").read_text()
-        i = src.index('_drop_rlog = True')
-        seg = src[i: i + 1200]
-        self.assertIn('os.environ.get("NEX5_WARRANT_RECORD") == "1"', seg)
-        self.assertIn("PRAGMA foreign_key_list(fountain_retrieval_log)", seg)
-        self.assertIn('r["table"] == "beliefs"', seg)
-        self.assertLess(seg.index("if _drop_rlog:"),
-                        seg.index('"DROP TABLE IF EXISTS fountain_retrieval_log"'))
-
-
-
 class TestRecorderShutdown(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

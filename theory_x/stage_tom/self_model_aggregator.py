@@ -35,21 +35,23 @@ _BRANCH_RX    = re.compile(r"\(branch:\s*([a-z_]+)\)", re.IGNORECASE)
 
 
 def aggregate_self_model(beliefs_db: str | None = None,
-                          lookback_secs: int = _LOOKBACK_SECS) -> Optional[str]:
+                          lookback_secs: int = _LOOKBACK_SECS, *,
+                          now: Optional[float] = None) -> Optional[str]:
     """
     Compose a natural-language summary of habitual self-observation patterns.
     Returns None if not enough data or on error.
     """
     try:
         db = beliefs_db or str(_BELIEFS_DB)
-        cutoff = time.time() - lookback_secs
+        now = time.time() if now is None else now
+        cutoff = now - lookback_secs
         con = connect(db, timeout=5)
         con.row_factory = Row
         rows = con.execute(
             "SELECT content, created_at FROM beliefs "
-            "WHERE source='hot_observer' AND created_at > ? "
-            "ORDER BY created_at DESC",
-            (cutoff,)
+            "WHERE source='hot_observer' AND created_at > ? AND created_at <= ? "
+            "ORDER BY created_at DESC, id DESC",
+            (cutoff, now)
         ).fetchall()
         con.close()
 

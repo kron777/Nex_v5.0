@@ -78,14 +78,11 @@ class HoldingZoneResolver:
                     source=_LOG_SOURCE, level="INFO",
                 )
                 if new_count >= 3:
-                    self._zone.promote_to_belief(held["id"], held)
-                    self._zone.mark_resolved(
-                        held["id"],
-                        "accepted",
-                        "corroboration_threshold_3",
-                        trigger_preview=packet.content[:80],
+                    belief_id = self._zone.accept_corroborated(
+                        held["id"], held, trigger_preview=packet.content[:80],
                     )
-                    self._resolution_count += 1
+                    if belief_id is not None:
+                        self._resolution_count += 1
         except Exception as exc:
             errors.record(
                 f"on_gate_accept corroboration error: {exc}",
@@ -96,12 +93,13 @@ class HoldingZoneResolver:
         try:
             contras = self._zone.find_contradictions(packet)
             for held in contras:
-                self._zone.mark_resolved(
+                if not self._zone.mark_resolved(
                     held["id"],
                     "rejected",
                     "contradicted_by_accept",
                     trigger_preview=packet.content[:80],
-                )
+                ):
+                    continue
                 self._resolution_count += 1
                 errors.record(
                     f"held_thought rejected: held_id={held['id']} "
@@ -233,22 +231,24 @@ class HoldingZoneResolver:
                 # if shutdown began during that work.
                 if stop_event is not None and stop_event.is_set():
                     return
-                self._zone.mark_reshape_complete(
+                if not self._zone.mark_reshape_complete(
                     row["id"],
                     "reshaped",
                     f"transformer_depth_{row['reshape_depth'] + 1}",
                     reshaped_preview=new_packet.content[:80],
-                )
+                ):
+                    continue
                 self._reshape_count += 1
             else:
                 if stop_event is not None and stop_event.is_set():
                     return
-                self._zone.mark_reshape_complete(
+                if not self._zone.mark_reshape_complete(
                     row["id"],
                     "reshape_failed",
                     "transformer_returned_none",
                     None,
-                )
+                ):
+                    continue
             errors.record(
                 f"reshape: held_id={row['id']} → "
                 f"{'reshaped' if new_packet else 'reshape_failed'}: "

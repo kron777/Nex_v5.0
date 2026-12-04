@@ -222,26 +222,27 @@ class SocialPresence:
 
     # ── Voice / style aspect ──────────────────────────────────────────────────
 
-    def _voice_style(self) -> dict:
+    def _voice_style(self, *, now: Optional[float] = None) -> dict:
         """§3.1 — observed voice + style metrics from recent outputs."""
-        cutoff = time.time() - self._OUTPUT_WINDOW_S
+        now = time.time() if now is None else now
+        cutoff = now - self._OUTPUT_WINDOW_S
 
         # Collect outputs: assistant messages
         msg_rows = self._cr.read(
             "SELECT content FROM messages "
-            "WHERE role = 'nex' AND timestamp > ?",
-            (int(cutoff),),
+            "WHERE role = 'nex' AND timestamp > ? AND timestamp <= ?",
+            (int(cutoff), now),
         )
         # Speech queue (in beliefs.db, queued_at REAL)
         sq_rows = self._br.read(
-            "SELECT content FROM speech_queue WHERE queued_at > ?",
-            (cutoff,),
+            "SELECT content FROM speech_queue WHERE queued_at > ? AND queued_at <= ?",
+            (cutoff, now),
         )
         # Self-authored beliefs
         belief_rows = self._br.read(
             f"SELECT content FROM beliefs "
-            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ?",
-            (int(cutoff),),
+            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ? AND created_at <= ?",
+            (int(cutoff), now),
         )
 
         all_texts = [
@@ -285,9 +286,9 @@ class SocialPresence:
 
     # ── Engagement patterns aspect ────────────────────────────────────────────
 
-    def _engagement(self) -> dict:
+    def _engagement(self, *, now: Optional[float] = None) -> dict:
         """§3.3 — observed engagement patterns from interaction history."""
-        now = time.time()
+        now = time.time() if now is None else now
         cutoff_5m = int(now) - self._OUTPUT_WINDOW_S
         cutoff_latency = int(now) - self._LATENCY_WINDOW_S
         cutoff_session = int(now) - self._ACTIVE_SESSION_WINDOW_S
@@ -295,30 +296,30 @@ class SocialPresence:
         # Response count last 5m
         resp_row = self._cr.read_one(
             "SELECT COUNT(*) AS n FROM messages "
-            "WHERE role = 'nex' AND timestamp > ?",
-            (cutoff_5m,),
+            "WHERE role = 'nex' AND timestamp > ? AND timestamp <= ?",
+            (cutoff_5m, now),
         )
         response_count = int(resp_row["n"]) if resp_row else 0
 
         # Active conversations last hour
         active_row = self._cr.read_one(
             "SELECT COUNT(DISTINCT session_id) AS n FROM messages "
-            "WHERE timestamp > ?",
-            (cutoff_session,),
+            "WHERE timestamp > ? AND timestamp <= ?",
+            (cutoff_session, now),
         )
         active_count = int(active_row["n"]) if active_row else 0
 
         active_sess_rows = self._cr.read(
-            "SELECT DISTINCT session_id FROM messages WHERE timestamp > ? LIMIT 20",
-            (cutoff_session,),
+            "SELECT DISTINCT session_id FROM messages WHERE timestamp > ? AND timestamp <= ? LIMIT 20",
+            (cutoff_session, now),
         )
         active_sessions = [r["session_id"] for r in active_sess_rows]
 
-        # Average response latency: pair assistant turns with preceding user turns
+        # Average response latency: pair stored NEX turns with preceding user turns
         latency_rows = self._cr.read(
             "SELECT session_id, role, timestamp FROM messages "
-            "WHERE timestamp > ? ORDER BY session_id, timestamp",
-            (cutoff_latency,),
+            "WHERE timestamp > ? AND timestamp <= ? ORDER BY session_id, timestamp, id",
+            (cutoff_latency, now),
         )
         latencies: list[float] = []
         if latency_rows:
@@ -334,7 +335,7 @@ class SocialPresence:
                 for role, ts in turns:
                     if role == "user":
                         last_user_ts = ts
-                    elif role == "assistant" and last_user_ts is not None:
+                    elif role == "nex" and last_user_ts is not None:
                         gap = ts - last_user_ts
                         if 0 <= gap < 3600:  # sanity cap at 1h
                             latencies.append(float(gap))
@@ -344,9 +345,9 @@ class SocialPresence:
         # Topic diversity: distinct tag themes from recent self-authored beliefs
         tag_rows = self._br.read(
             f"SELECT tags FROM beliefs "
-            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ? "
+            f"WHERE source IN ({_SELF_AUTHORED_SQL}) AND created_at > ? AND created_at <= ? "
             "ORDER BY created_at DESC LIMIT 20",
-            (cutoff_5m,),
+            (cutoff_5m, now),
         )
         theme_freq: dict[str, int] = {}
         for r in tag_rows:
@@ -363,6 +364,7 @@ class SocialPresence:
         return {
             "response_count_5m": response_count,
             "avg_response_latency_s": avg_latency,
+            "response_latency_sample_count": len(latencies),
             "active_conversation_count": active_count,
             "topic_diversity": topic_diversity,
             "recent_topics": recent_topics,
@@ -386,10 +388,15 @@ class SocialPresence:
 
     def _build_engagement_self_report(self, engagement: dict) -> str:
         topics_str = ", ".join(engagement["recent_topics"][:3]) or "none"
+        # Keep the legacy numeric zero for consumers of the snapshot schema,
+        # but never describe an empty measurement as an instantaneous response.
+        if engagement["response_latency_sample_count"]:
+            latency_text = f"{engagement['avg_response_latency_s']:.1f} seconds."
+        else:
+            latency_text = "unavailable (no paired responses)."
         return (
             f"Currently engaged in {engagement['active_conversation_count']} "
-            f"active conversations. Average response latency "
-            f"{engagement['avg_response_latency_s']:.1f} seconds. "
+            f"active conversations. Average response latency {latency_text} "
             f"{engagement['response_count_5m']} responses in the last 5 minutes. "
             f"Recent focus: {topics_str}."
         )
@@ -413,11 +420,11 @@ class SocialPresence:
             "taken_at, total_output_count_5m, avg_sentence_length_words, "
             "question_ratio, vocab_distinctiveness, avg_arousal_during_outputs, "
             "vocabulary_top_words_json, voice_self_report, "
-            "response_count_5m, avg_response_latency_s, "
+            "response_count_5m, avg_response_latency_s, response_latency_sample_count, "
             "active_conversation_count, topic_diversity, "
             "recent_topics_json, active_sessions_json, "
             "engagement_self_report, tags"
-            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 state["taken_at"],
                 v["total_output_count_5m"],
@@ -429,6 +436,7 @@ class SocialPresence:
                 v["self_report"],
                 e["response_count_5m"],
                 e["avg_response_latency_s"],
+                e["response_latency_sample_count"],
                 e["active_conversation_count"],
                 e["topic_diversity"],
                 json.dumps(e["recent_topics"]),
@@ -443,12 +451,13 @@ class SocialPresence:
 
     def current_state(self) -> dict:
         """Full social-presence view, computed live. Never written to disk here."""
-        v = self._voice_style()
-        e = self._engagement()
+        now = time.time()
+        v = self._voice_style(now=now)
+        e = self._engagement(now=now)
         v["self_report"] = self._build_voice_self_report(v)
         e["self_report"] = self._build_engagement_self_report(e)
         return {
-            "taken_at": time.time(),
+            "taken_at": now,
             "voice_style": v,
             "engagement": e,
         }
@@ -498,10 +507,11 @@ class SocialPresence:
         return [dict(r) for r in rows]
 
     def engagement_history(self, window_s: int = 3600) -> list[dict]:
+        """Historic means with coverage: None=legacy unknown, 0=no pairs."""
         cutoff = time.time() - window_s
         rows = self._dr.read(
             "SELECT taken_at, response_count_5m, avg_response_latency_s, "
-            "active_conversation_count, topic_diversity "
+            "response_latency_sample_count, active_conversation_count, topic_diversity "
             "FROM social_presence_snapshots WHERE taken_at >= ? "
             "ORDER BY taken_at ASC",
             (cutoff,),
