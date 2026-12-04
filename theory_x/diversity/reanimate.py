@@ -53,11 +53,17 @@ def wake_one(writer, reader, *, stop_event=None) -> dict | None:
         pending = _recover(conn)
         if pending is not None:
             return pending
+        # Standalone stores may only have the original three reservation
+        # columns. When activity is tracked, reject flags superseded by use.
+        tracks_activity = any(col[1] == "last_active_at"
+                              for col in conn.execute("PRAGMA table_info(dormant_beliefs)"))
+        active_guard = ("AND COALESCE(b.last_referenced_at,b.created_at)<=d.last_active_at "
+                        if tracks_activity else "")
         row = conn.execute(
             "SELECT d.belief_id,b.content FROM dormant_beliefs d "
             "JOIN beliefs b ON d.belief_id=b.id "
             "WHERE d.reanimated_at IS NULL AND b.tier<8 AND trim(b.content)<>'' "
-            "ORDER BY d.dormancy_score DESC,d.belief_id ASC LIMIT 1"
+            + active_guard + "ORDER BY d.dormancy_score DESC,d.belief_id ASC LIMIT 1"
         ).fetchone()
         if row is None or stopping():
             return None

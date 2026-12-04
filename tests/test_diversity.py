@@ -22,6 +22,10 @@ class _StubWriter:
         return self._last_id
 
 
+    def write_many_with_counts(self, statements):
+        return [(self.write(sql, params), 1) for sql, params in statements]
+
+
 class _StubReader:
     def __init__(self, rows_map=None):
         self._rows_map = rows_map or {}
