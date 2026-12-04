@@ -4,17 +4,6 @@ _COLUMNS = (
 )
 
 
-def _create(conn, table):
-    # table is one of two fixed local names, never supplied by an external caller.
-    conn.execute(
-        f"CREATE TABLE IF NOT EXISTS {table} ("
-        "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-        "fire_id INTEGER NOT NULL, belief_id INTEGER NOT NULL,"
-        "slot TEXT NOT NULL, rank INTEGER, boost_value REAL, ts REAL NOT NULL,"
-        "FOREIGN KEY (fire_id) REFERENCES fountain_events(id))"
-    )
-
-
 def ensure_retrieval_history(writer):
     """Create or transactionally migrate a confirmed obsolete cross-file FK.
 
@@ -34,7 +23,14 @@ def ensure_retrieval_history(writer):
             ).fetchone()
             if existing:
                 raise RuntimeError("replacement retrieval history already exists; preserved")
-            _create(conn, "fountain_retrieval_log_replacement")
+            # Static DDL is discoverable by the fresh-schema SQL guard.
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS fountain_retrieval_log_replacement ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                "fire_id INTEGER NOT NULL, belief_id INTEGER NOT NULL,"
+                "slot TEXT NOT NULL, rank INTEGER, boost_value REAL, ts REAL NOT NULL,"
+                "FOREIGN KEY (fire_id) REFERENCES fountain_events(id))"
+            )
             conn.execute(
                 f"INSERT INTO fountain_retrieval_log_replacement ({_COLUMNS}) "
                 f"SELECT {_COLUMNS} FROM fountain_retrieval_log"
@@ -44,7 +40,13 @@ def ensure_retrieval_history(writer):
                 "ALTER TABLE fountain_retrieval_log_replacement RENAME TO fountain_retrieval_log"
             )
         else:
-            _create(conn, "fountain_retrieval_log")
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS fountain_retrieval_log ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                "fire_id INTEGER NOT NULL, belief_id INTEGER NOT NULL,"
+                "slot TEXT NOT NULL, rank INTEGER, boost_value REAL, ts REAL NOT NULL,"
+                "FOREIGN KEY (fire_id) REFERENCES fountain_events(id))"
+            )
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_fountain_retrieval_log_fire "
             "ON fountain_retrieval_log(fire_id)"

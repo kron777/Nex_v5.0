@@ -33,6 +33,7 @@ def test_existing_retrieval_history_survives_reconstruction(tmp_path, legacy):
         ensure_retrieval_history(w)
         assert [tuple(row) for row in r.read("SELECT * FROM fountain_retrieval_log")] == before
         assert {row["table"] for row in r.read("PRAGMA foreign_key_list(fountain_retrieval_log)")} == {"fountain_events"}
+        assert not r.read("SELECT name FROM sqlite_master WHERE name='fountain_retrieval_log_replacement'")
         w.write("INSERT INTO fountain_retrieval_log (fire_id,belief_id,slot,ts) VALUES (1,10,'own_sense',101)")
         assert len(r.read("SELECT id FROM fountain_retrieval_log")) == 2
     finally:
@@ -64,5 +65,30 @@ def test_incompatible_legacy_copy_rolls_back_without_data_loss(tmp_path):
         assert [tuple(row) for row in r.read("SELECT * FROM fountain_retrieval_log")] == [(42,999,9,"own_render",1,0.4,100.0)]
         assert any(row["table"] == "beliefs" for row in r.read("PRAGMA foreign_key_list(fountain_retrieval_log)"))
         assert not r.read("SELECT name FROM sqlite_master WHERE name='fountain_retrieval_log_replacement'")
+    finally:
+        w.close()
+
+
+def test_fresh_creation_has_canonical_columns_and_no_replacement_table(tmp_path):
+    path = tmp_path / "dynamic.db"
+    cx = connect(path)
+    try:
+        cx.execute("CREATE TABLE fountain_events (id INTEGER PRIMARY KEY)")
+        cx.execute("INSERT INTO fountain_events VALUES (1)")
+        cx.commit()
+    finally:
+        cx.close()
+    w = Writer(path, name="retrieval-history-fresh-test")
+    r = Reader(path)
+    try:
+        ensure_retrieval_history(w)
+        ensure_retrieval_history(w)
+        assert [row["name"] for row in r.read("PRAGMA table_info(fountain_retrieval_log)")] == [
+            "id", "fire_id", "belief_id", "slot", "rank", "boost_value", "ts",
+        ]
+        assert {row["table"] for row in r.read("PRAGMA foreign_key_list(fountain_retrieval_log)")} == {"fountain_events"}
+        assert not r.read("SELECT name FROM sqlite_master WHERE name='fountain_retrieval_log_replacement'")
+        w.write("INSERT INTO fountain_retrieval_log (fire_id,belief_id,slot,ts) VALUES (1,9,'own_render',101)")
+        assert len(r.read("SELECT id FROM fountain_retrieval_log")) == 1
     finally:
         w.close()
