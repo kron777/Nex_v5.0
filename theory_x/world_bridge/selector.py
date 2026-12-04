@@ -21,6 +21,7 @@ Audit corrections applied:
 
 from __future__ import annotations
 
+import html
 import json
 import logging
 import re
@@ -392,87 +393,70 @@ class WorldBridgeSelector:
         """
         prefix = self._stream_prefix(stream)
 
-        if stream == "internal.temporal":
-            try:
-                data = json.loads(payload) if payload else {}
-                iso = data.get("iso_local") or data.get("iso") or ""
-                return f"[{prefix}] {iso}" if iso else ""
-            except (json.JSONDecodeError, TypeError):
+        def clean(value):
+            if not isinstance(value, str):
                 return ""
-
-        if stream == "internal.meta_awareness":
-            try:
-                data = json.loads(payload) if payload else {}
-                count = data.get("sense_adapter_count")
-                running = data.get("sense_global_running")
-                if count is not None:
-                    state = "running" if running else "idle"
-                    return f"[{prefix}] {count} adapters {state}"
-            except (json.JSONDecodeError, TypeError):
-                pass
-            return ""
-
-        if stream == "internal.interoception":
-            if not payload:
-                return ""
-            try:
-                data = json.loads(payload)
-                total = data.get("total_beliefs", 0)
-                locked = data.get("locked_beliefs", 0)
-                tier_counts = data.get("tier_counts") or {}
-                parts = [f"{total} beliefs held, {locked} locked"]
-                if tier_counts:
-                    dominant = max(tier_counts, key=lambda k: tier_counts[k])
-                    parts.append(f"dominant tier: {dominant}")
-                delta = data.get("beliefs_since_last_poll")
-                if delta is not None and delta != 0:
-                    sign = "+" if delta > 0 else ""
-                    parts.append(f"{sign}{delta} since last check")
-                return f"[substrate] {', '.join(parts)}"
-            except (json.JSONDecodeError, TypeError):
-                return ""
+            return " ".join(html.unescape(_HTML_TAG.sub(" ", value)).split())
 
         try:
             data = json.loads(payload) if payload else {}
-        except (json.JSONDecodeError, TypeError):
-            data = {}
-
+        except (ValueError, TypeError, RecursionError):
+            data = None
         if not isinstance(data, dict):
-            snippet = str(payload)[:80].replace("\n", " ").strip()
+            if stream in QUALITATIVE_INTERNAL_STREAMS:
+                return ""
+            snippet = clean(payload)[:80]
             return f"[{prefix}] {snippet}" if snippet else ""
 
-        title = str(data.get("title") or data.get("name") or "").strip()
+        if stream == "internal.temporal":
+            iso = clean(data.get("iso_local")) or clean(data.get("iso"))
+            return f"[{prefix}] {iso}" if iso else ""
 
-        body = ""
+        if stream == "internal.meta_awareness":
+            count = data.get("sense_adapter_count")
+            running = data.get("sense_global_running")
+            if type(count) is not int or count < 0 or not isinstance(running, bool):
+                return ""
+            state = "running" if running else "idle"
+            return f"[{prefix}] {count} adapters {state}"
+
+        if stream == "internal.interoception":
+            total = data.get("total_beliefs")
+            locked = data.get("locked_beliefs")
+            if not (type(total) is int and type(locked) is int and 0 <= locked <= total):
+                return ""
+            parts = [f"{total} beliefs held, {locked} locked"]
+            tiers = data.get("tier_counts")
+            if isinstance(tiers, dict) and tiers and all(
+                type(v) is int and v >= 0 and k.isdigit() for k, v in tiers.items()
+            ):
+                parts.append(f"dominant tier: {max(tiers, key=tiers.get)}")
+            delta = data.get("beliefs_since_last_poll")
+            if type(delta) is int and delta:
+                parts.append(f"{delta:+d} since last check")
+            return f"[substrate] {', '.join(parts)}"
+
+        title = clean(data.get("title")) or clean(data.get("name"))
         if INCLUDE_BODIES:
             for field in BODY_FIELDS:
-                val = data.get(field)
-                if val:
-                    body = str(val).strip()
-                    if body:
-                        break
-            if body:
-                body = _ARXIV_BOILERPLATE.sub("", body)
-                body = _HTML_TAG.sub("", body)
-                body = re.sub(r"\s+", " ", body).strip()
+                raw = data.get(field)
+                if not isinstance(raw, str):
+                    continue
+                body = clean(_ARXIV_BOILERPLATE.sub("", raw))
+                if len(body) < 15 or (title and body.casefold().startswith(title.casefold()[:40])):
+                    continue
                 if len(body) > BODY_MAX_CHARS:
-                    body = body[:BODY_MAX_CHARS].rstrip() + "..."
-                # Drop body if it's too short to add value or just echoes the title
-                if len(body) < 15 or body.lower().startswith(title.lower()[:40]):
-                    body = ""
-
-        if title and body:
-            return f"[{prefix}] {title} — {body}"
+                    body = body[:BODY_MAX_CHARS - 3].rstrip() + "..."
+                return f"[{prefix}] {title} — {body}" if title else f"[{prefix}] {body}"
         if title:
             return f"[{prefix}] {title}"
-        if body:
-            return f"[{prefix}] {body}"
-
-        url = str(data.get("url") or data.get("link") or "").strip()
+        url = clean(data.get("url")) or clean(data.get("link"))
         if url:
             return f"[{prefix}] {url[:150]}"
-
-        snippet = str(payload)[:80].replace("\n", " ").strip()
+        # Preserve useful unstructured fields from non-standard adapters.
+        snippet = clean(payload)[:80] if data and not set(data).issubset(
+            {"title", "name", "url", "link", *BODY_FIELDS}
+        ) else ""
         return f"[{prefix}] {snippet}" if snippet else ""
 
     def _stream_prefix(self, stream: str) -> str:
