@@ -140,38 +140,16 @@ class ProblemMemory:
         """Append an observation to the problem's observations list.
 
         No-ops (returns False) if `observation` is byte-identical to the
-        last entry already on file. FocusLoop's separate
-        `_append_observation()` path has the same last-entry guard (fixed
-        2026-07-24); this method preserves the invariant for other callers,
-        including the problem-injection write-back (source="problem_injection",
-        session 40). Keep the two producer paths independently covered by tests.
+        last entry already on file. FocusLoop and problem-injection writeback
+        share the transactional append, with independent producer tests.
 
         Returns True if a new entry was actually appended.
         """
-        row = self._reader.read_one(
-            "SELECT observations FROM open_problems WHERE id = ?",
-            (problem_id,),
+        from theory_x.stage7_sustained.observation_append import append_observation
+        appended, _ = append_observation(
+            self._writer, problem_id, observation, source=source
         )
-        if row is None:
-            return False
-        try:
-            obs_list = json.loads(row["observations"] or "[]")
-        except (json.JSONDecodeError, TypeError):
-            obs_list = []
-        if obs_list:
-            _last = obs_list[-1]
-            _last_text = _last.get("text", "") if isinstance(_last, dict) else str(_last)
-            if observation.strip() == _last_text.strip():
-                return False
-        entry = {"text": observation, "ts": time.time()}
-        if source:
-            entry["source"] = source
-        obs_list.append(entry)
-        self._writer.write(
-            "UPDATE open_problems SET observations = ?, last_touched_at = ? WHERE id = ?",
-            (json.dumps(obs_list), time.time(), problem_id),
-        )
-        return True
+        return appended
 
     def touch(self, problem_id: int) -> None:
         """Bump last_touched_at without appending an observation.

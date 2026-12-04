@@ -191,6 +191,47 @@ class TestFlagOnRecordsAllSources(unittest.TestCase):
         self.assertIsNone(recorded[0]["affect_bound_at"])
         self.assertIsNone(recorded[0]["affect_synthesis"])
 
+    def test_future_sources_and_affect_are_not_admitted_before_observation(self):
+        from theory_x.memory import episodic
+        now = time.time()
+        current = _seed_ghost_flag(self.writers, now - 20)
+        # Ghost flags are unique per Fountain event; this is a distinct event.
+        self.writers["dynamic"].write(
+            "INSERT INTO ghost_flags (fountain_event_id, ts, reason) VALUES (?, ?, ?)",
+            (2, now + 10, "future fixture observation"),
+        )
+        _seed_meta_event(self.writers, now + 10)
+        _seed_surprise(self.writers, now + 10, 0.95)
+        a = _seed_belief(self.writers, "Encoder supports repeatable measurement")
+        b = _seed_belief(self.writers, "Encoder needs recalibration")
+        _seed_held_tension(self.writers, now + 10, a, b)
+        _seed_self_state(self.writers, now - 100, synthesis="Observed past state")
+        _seed_self_state(self.writers, now + 1, synthesis="Not yet observed state")
+
+        def record(at):
+            return episodic.record_episodes(
+                self.readers["conversations"], self.readers["dynamic"],
+                self.writers["dynamic"], self.readers["beliefs"], now=at)
+
+        rows = record(now)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["source_id"], current)
+        self.assertEqual(rows[0]["affect_synthesis"], "Observed past state")
+        self.assertEqual(record(now), [])
+        later = record(now + 11)
+        self.assertEqual({r["source_kind"] for r in later},
+                         {"ghost_flag", "meta_cognition", "surprise", "held_tension"})
+        self.assertEqual(len(later), 4)
+        self.assertTrue(all(r["affect_synthesis"] == "Not yet observed state" for r in later))
+        self.assertEqual(record(now + 11), [])
+        # Default present-tense reads do not expose the deliberately future-dated
+        # fixture rows even though a later simulated scan has stored them.
+        from unittest.mock import patch
+        with patch("theory_x.memory.episodic.time.time", return_value=now):
+            self.assertEqual(len(episodic.query_episodes(self.readers["dynamic"])), 1)
+            self.assertIsNone(episodic.reconstruct_episode(
+                self.readers["dynamic"], now + 10, window_s=1))
+
     def test_idempotent_on_second_run(self):
         now = time.time()
         _seed_ghost_flag(self.writers, now - 60)
@@ -254,14 +295,42 @@ class TestQueryAndReconstruct(unittest.TestCase):
         self.assertIsNotNone(ep)
         self.assertIn("a genuine coincidence", ep["account"])
         self.assertIn("I am quietly attentive", ep["account"])
+        self.assertIn("5.0 seconds later", ep["account"])
+        self.assertEqual(ep["affect_lookup_status"], "bound")
 
     def test_reconstruct_reports_no_affect_plainly(self):
         from theory_x.memory import episodic
         now = time.time()
         _seed_ghost_flag(self.writers, now - 60)
+        from theory_x.stage_tom import self_binding
+        self_binding._ensure_table()  # healthy empty association source
         self._record()
         ep = episodic.reconstruct_episode(self.readers["dynamic"], now - 60)
         self.assertIn("no affect snapshot", ep["account"])
+        self.assertEqual(ep["affect_lookup_status"], "no_snapshot")
+
+    def test_affect_lookup_refusal_is_not_reported_as_absence(self):
+        from unittest.mock import patch
+        from theory_x.memory import episodic
+        now = time.time()
+        _seed_ghost_flag(self.writers, now - 60)
+        _seed_self_state(self.writers, now - 55, synthesis="An observed state")
+        reader = self.readers["dynamic"]
+        read_one = reader.read_one
+
+        def refuse_affect(sql, *args, **kwargs):
+            if "FROM self_state_history" in sql:
+                raise RuntimeError("fixture affect read refusal")
+            return read_one(sql, *args, **kwargs)
+
+        with patch.object(reader, "read_one", side_effect=refuse_affect):
+            self.assertEqual(self._record()[0]["affect_lookup_status"], "unavailable")
+        ep = episodic.reconstruct_episode(reader, now - 60)
+        self.assertIn("affect lookup was unavailable", ep["account"])
+        self.assertNotIn("no affect snapshot", ep["account"])
+        # Recovery cannot retroactively rewrite the original historical receipt.
+        self.assertEqual(self._record(), [])
+        self.assertEqual(episodic.reconstruct_episode(reader, now - 60), ep)
 
     def test_reconstruct_prefers_most_salient_not_just_nearest(self):
         from theory_x.memory import episodic
