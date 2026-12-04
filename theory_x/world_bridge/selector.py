@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import threading
 from substrate import Reader, Writer
 import time
 from collections import defaultdict, deque
@@ -81,6 +82,7 @@ class StagedWorldInput:
     events: List[Dict[str, Any]]
     log_id: Optional[int]
     acknowledged: bool = False
+    owner: object | None = None
 
 
 class WorldBridgeSelector:
@@ -101,6 +103,25 @@ class WorldBridgeSelector:
         self._sense_reader = sense_reader or Reader(sense_db_path)
         self._beliefs_writer = beliefs_writer
         self._recent_fingerprints: deque = deque(maxlen=DEDUP_HISTORY_SIZE)
+        self._receipt_lock = threading.Lock()
+        self._owner = object()
+        self._restored = False
+
+    def _restore_history(self):
+        """The compact receipt history is in delivery order, independent of staging."""
+        with self._receipt_lock:
+            if self._restored:
+                return
+            try:
+                rows = Reader(self._beliefs_db).read(
+                    "SELECT fingerprint FROM world_bridge_recent ORDER BY seq DESC LIMIT ?",
+                    (DEDUP_HISTORY_SIZE,),
+                )
+            except Exception as exc:
+                logger.debug("World Bridge history unavailable: %s", exc)
+                return
+            self._recent_fingerprints.extend(row[0] for row in reversed(rows))
+            self._restored = True
 
     def select_and_log(
         self,
@@ -113,6 +134,8 @@ class WorldBridgeSelector:
 
     def stage_for_prompt(self) -> Optional[StagedWorldInput]:
         """Select without spending fingerprints or claiming delivery."""
+        if ENABLED:
+            self._restore_history()
         return self._select(None, False, staged=True)
 
     def _select(self, fountain_event_id, mark_injected, *, staged):
@@ -143,7 +166,7 @@ class WorldBridgeSelector:
                 injected=mark_injected,
                 notes=notes,
             )
-            return StagedWorldInput(formatted, log_id)
+            return StagedWorldInput(formatted, log_id, owner=self._owner)
         except Exception as e:
             logger.warning("WorldBridge selector error: %s", e)
             return None
@@ -155,38 +178,56 @@ class WorldBridgeSelector:
         A stage is not a delivery. Stop may forbid further optional writes,
         so the in-memory receipt can be retained without a durable ack.
         """
-        if staged is None or staged.acknowledged or not staged.events:
+        if staged is None or staged.owner is not self._owner or not staged.events:
             return False
-        if not all(f"  - {e['formatted_text']}" in prompt for e in staged.events):
+        lines = set(prompt.splitlines())
+        if not all(f"  - {e['formatted_text']}" in lines for e in staged.events):
             return False
-        staged.acknowledged = True
-        for ev in staged.events:
-            if ev.get("stream") not in DEDUP_EXCLUDED_STREAMS:
-                fp = self._event_fingerprint(ev)
-                if fp and fp not in self._recent_fingerprints:
-                    self._recent_fingerprints.append(fp)
-        if not persist or staged.log_id is None:
-            return True
-        owns_writer = self._beliefs_writer is None
-        writer = self._beliefs_writer
-        try:
-            if writer is None:
-                writer = Writer(self._beliefs_db, name="world_bridge")
-            writer.write(
+        fingerprints = [self._event_fingerprint(e) for e in staged.events
+                        if e["stream"] not in DEDUP_EXCLUDED_STREAMS]
+
+        def commit(conn):
+            changed = conn.execute(
                 "UPDATE world_bridge_log SET injected=1, "
                 "notes=COALESCE(notes,'') || ';response_acknowledged' "
-                "WHERE id=? AND injected=0",
-                (staged.log_id,),
+                "WHERE id=? AND injected=0 AND selected_events_json=? AND selection_count=?",
+                (staged.log_id, json.dumps(staged.events, default=str), len(staged.events)),
+            ).rowcount
+            if changed != 1:
+                return False
+            for fp in fingerprints:
+                if conn.execute(
+                    "INSERT INTO world_bridge_recent(fingerprint) VALUES (?)", (fp,)
+                ).rowcount != 1:
+                    raise RuntimeError("World Bridge fingerprint write was ignored")
+            conn.execute(
+                "DELETE FROM world_bridge_recent WHERE seq NOT IN "
+                "(SELECT seq FROM world_bridge_recent ORDER BY seq DESC LIMIT ?)",
+                (DEDUP_HISTORY_SIZE,),
             )
-        except Exception as e:
-            logger.warning("WorldBridge delivery receipt write failed: %s", e)
-        finally:
-            if owns_writer and writer is not None:
+            return True
+
+        with self._receipt_lock:
+            if staged.acknowledged or any(fp in self._recent_fingerprints for fp in fingerprints):
+                return False
+            if persist:
+                if staged.log_id is None:
+                    return False
+                writer = self._beliefs_writer
                 try:
-                    writer.close()
-                except Exception:
-                    pass
-        return True
+                    if writer is None:
+                        writer = Writer(self._beliefs_db, name="world_bridge")
+                    if not writer.transaction(commit):
+                        return False
+                except Exception as exc:
+                    logger.warning("WorldBridge delivery receipt write failed: %s", exc)
+                    return False
+                finally:
+                    if self._beliefs_writer is None and writer is not None:
+                        writer.close()
+            staged.acknowledged = True
+            self._recent_fingerprints.extend(fingerprints)
+            return True
 
     # ------------------------------------------------------------------ #
     # Stream identification                                                #
@@ -481,7 +522,8 @@ class WorldBridgeSelector:
         their repetition is harmless (meta_awareness).
         """
         kept = []
-        seen = set(self._recent_fingerprints)
+        with self._receipt_lock:
+            seen = set(self._recent_fingerprints)
         for ev in formatted:
             if ev.get("stream") in DEDUP_EXCLUDED_STREAMS:
                 kept.append(ev)
@@ -491,7 +533,8 @@ class WorldBridgeSelector:
                 kept.append(ev)
                 seen.add(fp)
                 if remember:
-                    self._recent_fingerprints.append(fp)
+                    with self._receipt_lock:
+                        self._recent_fingerprints.append(fp)
         return kept
 
     # ------------------------------------------------------------------ #
@@ -511,7 +554,7 @@ class WorldBridgeSelector:
         try:
             if writer is None:
                 writer = Writer(self._beliefs_db, name="world_bridge")
-            return writer.write(
+            result = writer.write_many_with_counts([(
                 """
                 INSERT INTO world_bridge_log
                   (ts, fountain_event_id, selected_events_json,
@@ -527,7 +570,8 @@ class WorldBridgeSelector:
                     int(injected),
                     notes,
                 ),
-            )
+            )])
+            return result[0][0] if result[0][1] == 1 else None
         except Exception as e:
             logger.warning("WorldBridge log write failed: %s", e)
         finally:

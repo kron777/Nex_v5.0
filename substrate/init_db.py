@@ -373,6 +373,8 @@ _MIGRATIONS: dict[str, list[str]] = {
         "streams_seen TEXT, "
         "injected INTEGER NOT NULL DEFAULT 0, "
         "notes TEXT)",
+        "CREATE TABLE IF NOT EXISTS world_bridge_recent ("
+        "seq INTEGER PRIMARY KEY AUTOINCREMENT, fingerprint TEXT NOT NULL UNIQUE)",
         "CREATE INDEX IF NOT EXISTS idx_world_bridge_log_ts "
         "ON world_bridge_log(ts DESC)",
         # Marks opposes-edges found (on inspection) not to be a genuine opposition:
